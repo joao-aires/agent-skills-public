@@ -12,6 +12,7 @@
     "eval:full": "node scripts/run.mjs full",
     "judge": "node scripts/judge.mjs",
     "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/contract.test.mjs",
     "validate": "promptfoo validate config -c promptfooconfig.yaml"
   },
   "dependencies": {

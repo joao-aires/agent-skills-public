@@ -1,10 +1,34 @@
 # Agent Skills Public
 
-A collection of reusable skills for coding agents. It packages the activities, methods and technical guidance I use to take software work from a rough request through design, implementation, verification and operation. Each plugin is an independent installation choice: no plugin requires another, and an activity keeps its outcome when optional specialist guidance is absent.
+> **Your coding agent, following your engineering judgment - not a fresh guess every session.**
 
-It is for people who use an agent such as Claude Code, Codex, OpenCode, Pi or VS Code with GitHub Copilot and want consistent engineering judgment rather than an ad-hoc prompt for each task. The repository is maintained for my own work and published as-is. Package and link checks run in CI; behavioral coverage is partial and recorded in the [evaluation notes](evals/README.md#recorded-evidence-and-limits).
+A library of independently installable skill bundles that take software work from a rough request through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
 
-## Quick start
+[![CI / Plugins](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/github/license/joao-aires/agent-skills-public.svg)](LICENSE)
+
+## Who it is for
+
+Developers and teams who use a coding agent such as Claude Code, Codex, OpenCode, Pi or VS Code with GitHub Copilot and want repeatable engineering judgment: scoped work, durable artifacts and verification instead of a new improvisation each session.
+
+The repository is maintained for my own work and published as-is. Manifest, link and packaging tests run in CI; behavioral coverage is partial and recorded in the [evidence page](docs/evidence.md).
+
+## What you get
+
+The `sdlc` bundle covers the full lifecycle. Add other bundles only for the capabilities the work needs. Every bundle installs independently.
+
+| Bundle group | Includes | Use it for |
+| --- | --- | --- |
+| Full lifecycle | [sdlc](plugins/sdlc/) | Planning, requirements, design, implementation, testing, delivery, operations, security and governance |
+| Product and interface | [strategy](plugins/strategy/), [frontend-development](plugins/frontend-development/), [frontend-reactjs-development](plugins/frontend-reactjs-development/), [frontend-native-development](plugins/frontend-native-development/) | Product direction, interface design and frontend delivery |
+| Services, data and platforms | [backend-development](plugins/backend-development/), [backend-python-development](plugins/backend-python-development/), [database-development](plugins/database-development/), [database-postgresql-development](plugins/database-postgresql-development/), [saas-development](plugins/saas-development/), [browser-extension-development](plugins/browser-extension-development/) | Service contracts, persistence, SaaS behavior and browser extensions |
+| AI systems | [ai-development](plugins/ai-development/), [ai-python-development](plugins/ai-python-development/), [ai-adk-development](plugins/ai-adk-development/), [ai-langchain-development](plugins/ai-langchain-development/) | AI feature design, evaluation, operation and implementation |
+| Delivery and stack expertise | [operations-platforms](plugins/operations-platforms/), [development-tooling](plugins/development-tooling/), [typescript-development](plugins/typescript-development/), [go-development](plugins/go-development/) | Platforms, CI/CD, diagnostics and language guidance |
+| Communication and explanation | [documentation](plugins/documentation/), [visualization](plugins/visualization/) | Writing craft, agent-instruction craft, diagrams and interactive explanation |
+
+The collection has 21 plugins: 9 generic and 12 technical. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
+
+## Quickstart
 
 The published packages live on the generated `claude-marketplace` branch, which holds complete bundles and catalogs for Claude Code and Codex. You do not need this checkout to install them.
 
@@ -23,7 +47,15 @@ codex plugin marketplace add joao-aires/agent-skills-public --ref claude-marketp
 
 Open the plugin browser in a supported Codex client, install `sdlc` from Agent Skills Public, then start a new session.
 
-For a local build instead, you need Git and Python 3.10+. Follow [installation](docs/installation.md#build-the-bundles) to create a virtual environment, build the bundles and load them in your client. The same page covers OpenCode, Pi, VS Code, ChatGPT desktop and updates.
+**Local build, one command**
+
+From a checkout with the [validation dependencies installed](docs/installation.md#build-the-bundles):
+
+```bash
+python scripts/install_local.py --plugin sdlc --destination ./built-plugins --client claude
+```
+
+The script builds the selected bundles, prints the exact client command or configuration fragment, and writes only the build destination. It does not edit your client configuration. [Installation](docs/installation.md) covers every client route, updates and uninstall.
 
 ### First useful result
 
@@ -41,72 +73,55 @@ Expect the agent to inspect the repository, ask only about choices that material
 
 If you do not know which activity fits, use `/sdlc:activity-system` or ask `activity-system` for help.
 
-## What it does
+## How it works
 
-The `sdlc` bundle covers the full lifecycle: planning, requirements, design, implementation, testing, delivery, operations, security and governance. Add other bundles only for the capabilities the work needs.
+![An activity produces an artifact, which carries evidence; evidence can reopen the decision](docs/images/activity-artifact-evidence.svg)
 
-| Need | Install |
-| --- | --- |
-| Full software lifecycle, artifact guides, architecture and verification | [sdlc](plugins/sdlc/) |
-| Product and business direction | [strategy](plugins/strategy/) |
-| Interface design, design research and frontend implementation | [frontend-development](plugins/frontend-development/); [frontend-reactjs-development](plugins/frontend-reactjs-development/) or [frontend-native-development](plugins/frontend-native-development/) for an accepted stack |
-| Service design and backend implementation | [backend-development](plugins/backend-development/); [backend-python-development](plugins/backend-python-development/) for Python |
-| AI feature design, evaluation and operation | [ai-development](plugins/ai-development/); [ai-python-development](plugins/ai-python-development/), [ai-adk-development](plugins/ai-adk-development/) or [ai-langchain-development](plugins/ai-langchain-development/) for an implementation |
-| Data and database engineering | [database-development](plugins/database-development/); [database-postgresql-development](plugins/database-postgresql-development/) for PostgreSQL |
-| SaaS product behavior | [saas-development](plugins/saas-development/) |
-| Browser extensions | [browser-extension-development](plugins/browser-extension-development/) |
-| Platforms, delivery tooling and diagnostics | [operations-platforms](plugins/operations-platforms/), [development-tooling](plugins/development-tooling/) |
-| TypeScript or Go implementation | [typescript-development](plugins/typescript-development/), [go-development](plugins/go-development/) |
-| Writing, agent-instruction craft, diagrams and interactive explanation | [documentation](plugins/documentation/), [visualization](plugins/visualization/) |
-| Optional local SDLC state for OpenCode | [integrations/sdlc-mod](integrations/sdlc-mod/) |
+An **activity** is the requested engagement: what it produces and where it deliberately stops. An **artifact** is the durable output, with a type, home, maturity and owner. **Evidence** is what lets the next reader trust the claim: checks, observations, review and explicit limits.
 
-The collection has 21 plugins: 9 generic and 12 technical. Technical guidance applies only when the project has accepted the matching technology. The integration entry is separate from the plugin bundles: it is a local OpenCode plugin, not an Agent Plugin package.
-
-Unlike a prompt collection, each skill names the outcome it owns, where it stops and what evidence completes the work. Plugins remain independent, so installing one does not pull in another or choose a technology for the project.
+A small fix can stay as a compact change record. A consequential design gets a proposal and linked views. An incident gets an incident record and a reviewed postmortem. The shape changes with the work; the activity, artifact and evidence chain does not.
 
 ![Seven SDLC phases from project planning through maintenance, with feedback and shared expertise](docs/images/sdlc-cycle.svg)
 
-The cycle shows outcome dependencies, not a required sequence of skill invocations. Enter at the activity the work needs, repeat implementation and verification as evidence demands, and reopen earlier decisions when product or operating evidence changes. [SDLC coverage](docs/sdlc.md) explains the phases and entry points.
+The cycle shows outcome dependencies, not a compulsory sequence of skill invocations. Enter at the activity the work needs, repeat implementation and verification as evidence demands, and reopen earlier decisions when product or operating evidence changes. [SDLC coverage](docs/sdlc.md) explains the phases and entry points.
 
-## Documentation
+## Evidence and limits
+
+The [evidence page](docs/evidence.md) explains what the evaluation suite measures, what it does not, and how to run it. The [evaluation suite notes](evals/README.md#recorded-evidence-and-limits) hold the current case inventory, recorded runs and known limits.
+
+In short: the suite checks routing and artifact quality on fixture-scale work with one model, through configured skill sources rather than an installed marketplace. It does not establish application correctness, production readiness, compliance or behavior in every client. No model runs on pull requests.
+
+## Documentation map
 
 Start with the [documentation map](docs/README.md) for the full set by reader need.
 
 | Guide | Question it answers |
 | --- | --- |
-| [Installation](docs/installation.md) | How do I build, load, update and check the bundles? |
+| [Installation](docs/installation.md) | How do I build, load, update and uninstall the bundles? |
 | [Usage](docs/usage.md) | Which activity should I request, and what should I expect? |
+| [Worked examples](examples/README.md) | What do an idea, a design and an incident look like as artifacts? |
 | [Architecture](docs/architecture.md) | How do activities, methods and technical guidance compose? |
 | [SDLC coverage](docs/sdlc.md) | Where does each capability fit in the lifecycle? |
 | [Engineering artifacts](docs/artifact-workflow.md) | How do I record a change, choose a home and hand off work? |
-| [Migration](docs/migration.md) | How do I replace an older installation or skill name? |
+| [Evidence](docs/evidence.md) | What does the eval suite measure, and what are its limits? |
 | [Maintainer reference](docs/maintainer-reference.md) | How do I change, validate and evaluate the collection? |
+| [Release process](docs/maintainers/releases.md) | How do I version, tag and publish a bundle? |
+| [Migration](docs/migration.md) | How do I replace an older installation or skill name? |
 
-## Development
+## Contributing, security and support
 
-Use a virtual environment and the validation dependencies from [installation](docs/installation.md#build-the-bundles). From the repository root:
+Issues are welcome for defects, installation problems and focused questions. Pull requests need prior discussion: open or comment on an issue first so scope and ownership are clear. Acquired upstream files are immutable inputs and are not edited directly. [CONTRIBUTING](CONTRIBUTING.md) states the contribution model, local checks and review expectations.
 
-```bash
-python scripts/validate_plugins.py
-python scripts/check_collection.py
-npm --prefix evals run lint
-python -m unittest discover -s tests -v
-python scripts/build_plugins.py --all --destination /tmp/built-agent-plugins
-python scripts/check_collection.py --built /tmp/built-agent-plugins
-```
+Report security problems through [GitHub private vulnerability reporting](https://github.com/joao-aires/agent-skills-public/security/advisories/new), not a public issue. [SECURITY](SECURITY.md) covers prompt-injection and MCP scope.
 
-The destination must be new. The checks validate manifests, metadata, links, source pins, package resources and complete builds; they do not establish client discovery or agent behavior. Diagram sources under `docs/diagrams/` are rendered to `docs/images/` with Mermaid; the [maintainer reference](docs/maintainer-reference.md#maintaining-the-collection) has the command.
-
-## Support and contribution
-
-Use [GitHub Issues](https://github.com/joao-aires/agent-skills-public/issues) for defects and focused questions. There is no response-time commitment. Read [AGENTS.md](AGENTS.md) for repository rules and use the [git-contributions](plugins/sdlc/skills/git-contributions/SKILL.md) method for worktrees, commits and pull requests. Update affected documentation and run the checks above before opening a PR.
+There is no response-time commitment. Use [GitHub Issues](https://github.com/joao-aires/agent-skills-public/issues) for support; [CHANGELOG](CHANGELOG.md) records unreleased repository changes and explains the per-plugin version model.
 
 ## Status and limits
 
 This is a maintained personal collection, not a supported product or a compliance control. It contains instructions and resources only: no generated applications, configured MCP servers, credentials or deployment automation. Optional MCP endpoints are declared in plugin manifests; declaring one does not connect it. The `sdlc-mod` integration is a local state aid and does not grant or record authority.
 
-Guidance is versioned here and installed from a build. A client's discovery, invocation controls and instruction adherence depend on its version and configuration. Behavioral evaluation is incomplete: the [evaluation notes](evals/README.md#recorded-evidence-and-limits) record which scenarios ran, what they observed and what remains unverified. Package checks do not establish application correctness, production readiness or compliance.
+Guidance is versioned here and installed from a build. A client's discovery, invocation controls and instruction adherence depend on its version and configuration. Behavioral evaluation is incomplete: the [evidence page](docs/evidence.md) and [evaluation notes](evals/README.md#recorded-evidence-and-limits) record which scenarios ran, what they observed and what remains unverified. Package checks do not establish application correctness, production readiness or compliance.
 
-## License
+## License and provenance
 
 Repository-authored material is MIT licensed; see [LICENSE](LICENSE). Acquired skills retain their upstream licenses. Generated bundles include per-skill notices, and the [source catalogue](docs/maintainers/sources.md) records origins, pins and adaptations.

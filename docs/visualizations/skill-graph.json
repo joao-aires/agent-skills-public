@@ -20,7 +20,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "88c8e758",
+  "digest": "3d4b7ffc",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/activity-system/references/catalog.md",
@@ -5055,7 +5055,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/develop/SKILL.md",
-    "line": 93
+    "line": 95
    },
    "note": "linked capability"
   },
@@ -5068,7 +5068,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/develop/SKILL.md",
-    "line": 93
+    "line": 95
    },
    "note": "linked capability"
   },
@@ -5081,7 +5081,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/develop/SKILL.md",
-    "line": 93
+    "line": 95
    },
    "note": "linked capability"
   },
@@ -5094,7 +5094,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/develop/SKILL.md",
-    "line": 93
+    "line": 95
    },
    "note": "linked capability"
   },
@@ -5517,7 +5517,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 66
+    "line": 68
    }
   },
   {
@@ -5529,7 +5529,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 66
+    "line": 68
    }
   },
   {
@@ -5541,7 +5541,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 66
+    "line": 68
    }
   },
   {
@@ -5553,7 +5553,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 66
+    "line": 68
    }
   },
   {
@@ -5565,7 +5565,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 67
+    "line": 69
    }
   },
   {
@@ -5577,7 +5577,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 67
+    "line": 69
    }
   },
   {
@@ -5589,7 +5589,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 68
+    "line": 70
    }
   },
   {
@@ -5601,7 +5601,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 68
+    "line": 70
    }
   },
   {
@@ -5613,7 +5613,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 69
+    "line": 71
    }
   },
   {
@@ -5625,7 +5625,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 69
+    "line": 71
    }
   },
   {
@@ -6045,7 +6045,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 66
+    "line": 68
    }
   },
   {
@@ -6057,7 +6057,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 66
+    "line": 68
    }
   },
   {
@@ -6069,7 +6069,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 67
+    "line": 69
    }
   },
   {
@@ -6081,7 +6081,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 68
+    "line": 70
    }
   },
   {
@@ -6093,7 +6093,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 68
+    "line": 70
    }
   },
   {
@@ -6105,7 +6105,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
-    "line": 69
+    "line": 71
    }
   },
   {
@@ -7154,7 +7154,7 @@
    "from": "implement",
    "to": "code-review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "improve",

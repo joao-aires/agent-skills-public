@@ -2,7 +2,7 @@
 
 Build complete bundles, load them through your client's supported route, then inspect discovery in the application workspace. You need Git to clone this repository and Python 3.10+ with the validation dependencies installed. Building then uses committed resources without upstream access or Node.js. Client authentication is separate from building.
 
-[Build](#build-the-bundles) · [Load in a client](#load-them-in-your-client) · [Additional bundles](#select-additional-bundles) · [Optional design connections](#optional-design-connections) · [Optional project connections](#optional-project-connections)
+[Build](#build-the-bundles) · [One-command build](#build-and-print-a-client-fragment) · [Load in a client](#load-them-in-your-client) · [Compatibility](#compatibility-matrix) · [Additional bundles](#select-additional-bundles) · [Uninstall](#uninstall) · [Optional design connections](#optional-design-connections) · [Optional project connections](#optional-project-connections)
 
 ## Build the bundles
 
@@ -20,11 +20,41 @@ export AGENT_PLUGINS_DIR="$(pwd)/built-plugins"
 
 If you already have a checkout, start there instead of cloning again. The builder uses committed upstream skills and their resources for the selected plugin (sdlc by default), applying adaptations only in its output. It does not fetch upstream repositories. The destination must be new. [Additional bundles and rebuilds](#select-additional-bundles) use the same builder.
 
+## Build and print a client fragment
+
+After the environment above, one helper builds selected bundles and prints the command or configuration fragment for a client:
+
+```bash
+python scripts/install_local.py --plugin sdlc --destination ./built-plugins --client claude
+python scripts/install_local.py --plugin sdlc --plugin strategy --destination ./built-more --client opencode
+```
+
+`--client` accepts `claude`, `opencode`, `pi` or `vscode`. The script writes the new build destination only. It does not edit your client configuration, create a marketplace entry or overwrite an existing destination. Copy the printed fragment into the client configuration yourself, then follow the matching section below.
+
+For Codex and ChatGPT desktop, the local route needs a marketplace entry rather than a single path flag; use the copy and JSON steps under [Codex and ChatGPT desktop](#codex-and-chatgpt-desktop).
+
 ## Load them in your client
 
 Open the application repository or an empty project workspace. The `claude-marketplace` distribution branch contains built bundles, a Claude Code catalog at `.claude-plugin/marketplace.json` and a Codex catalog at `.agents/plugins/marketplace.json`. They reference the same complete packages. The [publish workflow](../.github/workflows/publish-claude-marketplace.yml) runs the full validation workflow at the same revision before publishing from `main`; a failed validation prevents publication. Publications retain Git history so an existing clone can fast-forward, and remove files no longer present in the build. Forks publish under their own owner when their Actions configuration permits it.
 
 The client routes below were checked against primary documentation. Catalog generation and resource closure are tested locally; installation, discovery and updates in each native client still need verification for your installed version. Marketplace publication is separate from listing in a public plugin directory.
+
+## Compatibility matrix
+
+"Unverified" means the route has no recorded install-and-discovery run here. "Documented" means the client's primary documentation describes the route and the package shape is compatible. Every route in this table is unverified in this repository; the [evidence page](evidence.md) explains what the checks do establish.
+
+| Client | Route | Verification | Source |
+| --- | --- | --- | --- |
+| Claude Code | Published marketplace, then `claude plugin install` | Unverified; route documented | [Claude Code plugins](https://code.claude.com/docs/en/discover-plugins) |
+| Claude Code | Local build with `--plugin-dir` | Unverified; route documented | [Claude Code CLI reference](https://code.claude.com/docs/en/plugins/cli-reference) |
+| Codex | Published marketplace with `--ref claude-marketplace` | Unverified; route documented | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) |
+| ChatGPT desktop | Repo or personal marketplace entry | Unverified; host documented | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) |
+| OpenCode V2 | Absolute `skills` entries in `opencode.json` | Unverified; route documented | [OpenCode V2 skills](https://opencode.ai/v2/docs/skills/) |
+| OpenCode V1 | Supported skill directory or link | Unverified; route documented | [OpenCode V1 skills](https://docs.opencode.ai/docs/skills/) |
+| Pi coding agent | Absolute `skills` entries in `.pi/settings.json` | Unverified; route documented | [Pi skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) |
+| VS Code with GitHub Copilot | Marketplace setting or `chat.pluginLocations` | Unverified; host-documented and experimental | [VS Code agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins) |
+| Copilot CLI | `--plugin-dir` with a complete built package | Unverified; route documented | [Copilot CLI plugins](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) |
+| Antigravity CLI | Prior local install command | Unverified; confirm against the installed version | Local trial note only |
 
 ### Claude Code
 
@@ -174,7 +204,7 @@ python scripts/build_plugins.py \
   --destination ./built-python-react
 ```
 
-Select an exact plugin name from the [plugin table](../README.md#what-it-does). Unknown names fail the build; there is no separate `delivery` plugin because delivery, operations, security and governance are included in sdlc. Add strategy for product and business work, and documentation or visualization for those capabilities. AI-development supplies generic AI methods without a provider framework; select ai-python-development, ai-adk-development or ai-langchain-development only for an accepted implementation. Tool and infrastructure expertise are explicit additions too.
+Select an exact plugin name from the [plugin table](../README.md#what-you-get). Unknown names fail the build; there is no separate `delivery` plugin because delivery, operations, security and governance are included in sdlc. Add strategy for product and business work, and documentation or visualization for those capabilities. AI-development supplies generic AI methods without a provider framework; select ai-python-development, ai-adk-development or ai-langchain-development only for an accepted implementation. Tool and infrastructure expertise are explicit additions too.
 
 To inspect every package rather than choose an application stack:
 
@@ -197,6 +227,40 @@ For a selected multi-plugin build, repeat the checker's `--plugin` arguments to 
 The build should create one directory per selected plugin, containing its manifest, local and acquired skills, resources and source notices. Confirm that the client lists the bundles or skills you selected. If discovery is incomplete, check that you loaded built directories, used absolute paths where required and preserved the complete directory contents.
 
 Discovery verifies availability. Actual execution and adherence need separate [behavior trials](../evals/README.md). Keep the old installation until its replacement builds and is discoverable; follow [migration](migration.md) for old copies or links. Never overwrite local changes without preserving them.
+
+## Uninstall
+
+Remove only the installation. Project artifacts, engineering records and local edits remain yours unless you deliberately delete them.
+
+**Claude Code**
+
+```bash
+claude plugin uninstall sdlc@agent-skills-public
+```
+
+Add `--scope project` or `--scope local` when the plugin was installed at that scope. To remove the marketplace and every plugin installed from it, run `claude plugin marketplace remove agent-skills-public`; the client names the affected plugins before confirming. Restart the session or run `/reload-plugins` after the change. See [Claude Code's management commands](https://code.claude.com/docs/en/discover-plugins#manage-installed-plugins).
+
+**Codex and ChatGPT desktop**
+
+Remove or disable the plugin in the client's Plugins Directory. To remove the registered source, run:
+
+```bash
+codex plugin marketplace remove agent-skills-public
+```
+
+Start a new session or restart the desktop app. A local marketplace plugin is removed by deleting its marketplace entry and its preserved bundle copy; do not delete a shared project directory that other entries use. See [OpenAI's marketplace commands](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli).
+
+**OpenCode, Pi and other skill-only clients**
+
+Remove the bundle's entries from the `skills` array or skill directory, then reload or start a new session. If you linked a complete package into a skill directory, remove the link, not the built package unless you are also deleting the build. Do not remove only `SKILL.md` from a package that still contains relative resources.
+
+**VS Code with GitHub Copilot**
+
+Uninstall the plugin in Extensions or the Agent Customizations editor. Remove its marketplace reference or `chat.pluginLocations` entry if you added one, and confirm the selection in your active harness. The [VS Code plugin guide](https://code.visualstudio.com/docs/agent-customization/agent-plugins) covers the host behavior.
+
+**Local builds**
+
+Stop passing the bundle to `--plugin-dir` or remove it from the configured path list. Delete the build destination only after confirming that nothing else points at it. Rebuild into a new destination for the next update; do not overwrite a directory the client is using.
 
 ## Optional design connections
 
