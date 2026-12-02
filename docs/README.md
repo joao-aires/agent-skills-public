@@ -5,8 +5,10 @@ These pages describe how to install, use and maintain the collection. Each page 
 | Need | Read |
 | --- | --- |
 | Understand the collection and choose what to install | [Root README](../README.md) |
-| Build, load, update or verify the bundles in a client | [Installation](installation.md) |
+| Build, load, update, uninstall or verify the bundles in a client | [Installation](installation.md) |
 | Choose an activity, path or request pattern | [Usage](usage.md) |
+| See a realistic request become an artifact | [Worked examples](../examples/README.md) |
+| Understand what the eval suite measures and does not | [Evidence](evidence.md) |
 | Understand how activities, methods and technical guidance compose | [Architecture](architecture.md) |
 | Locate capabilities across the lifecycle and its phases | [SDLC coverage](sdlc.md) |
 | Look up skills by area, applicability or origin | [SDLC skill reference](sdlc-reference.md) |
@@ -22,13 +24,16 @@ These pages describe how to install, use and maintain the collection. Each page 
 | Acquire or update committed upstream snapshots | [Upstream maintenance](maintainers/upstreams.md) |
 | Check sources, licenses, adaptations and plugin ownership | [Source catalogue](maintainers/sources.md) |
 | Run evals or inspect recorded evidence and limits | [Evaluation suite](../evals/README.md) |
+| Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
+| Contribute, report a security problem or propose a skill | [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Changelog](../CHANGELOG.md) |
 
 ## How to use this set
 
-- **New user:** root README, then installation and usage.
-- **Contributor:** architecture, metadata, maintainer reference, then the source catalogue.
+- **New user:** root README, then installation, usage and a worked example.
+- **Contributor:** contributing, architecture, metadata, maintainer reference, then the source catalogue.
 - **Working a change:** engineering artifacts, the activity you requested and the matching artifact guide.
 - **Maintaining an artifact:** its contract, its guide and the handoff reference.
+- **Preparing a release:** changelog, release process, then installation and the evaluation limits.
 
 The [artifact catalog](../plugins/sdlc/skills/artifact-system/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md) own artifact types and contract/guide pairing. This page owns only the map of repository documentation.
 

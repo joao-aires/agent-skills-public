@@ -14,6 +14,7 @@ The previous 225-case catalogue is preserved by the annotated tag
 | Command | Cases | Needs a model | Purpose |
 | --- | --- | --- | --- |
 | `npm --prefix evals run lint` | config only | no | Unique ids, valid gate/stage/kind, fixtures, `pr` count, flows |
+| `npm --prefix evals test` | grader contract | no | Known passing and failing outputs through `assertions/contract.mjs` |
 | `npx promptfoo validate config -c evals/promptfooconfig.yaml` | config only | no | promptfoo schema and file references |
 | `npm --prefix evals run eval:pr` | 10 (`gate: pr`) | yes | Per-change gate; deterministic only |
 | `npm --prefix evals run eval:ci` | 10 (`gate: pr`) | yes | CI entry point; same set, writes `.runs/` |
@@ -21,7 +22,7 @@ The previous 225-case catalogue is preserved by the annotated tag
 | `EVAL_FULL=1 npm --prefix evals run eval:full -- --yes` | 18 | yes | Explicit full suite |
 | `npm --prefix evals run judge -- .runs/<run>` | recorded run | judge model | Advisory grade; always exits 0 |
 
-CI runs only lint and config validation on pull requests. No model runs on PRs. The nightly workflow is
+CI runs only lint, config validation and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
 manual or scheduled, uses the model secret, and uploads `.runs/` for 7 days.
 
 ## One complete case

@@ -1,0 +1,88 @@
+name: Installation problem
+description: Report a build, discovery, update or uninstall problem.
+title: "install: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a package builds but a client cannot find, load or remove it. Include the configured route and the output the client prints. Remove tokens, account identifiers and private paths.
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - Claude Code
+        - Codex
+        - ChatGPT desktop
+        - OpenCode V1
+        - OpenCode V2
+        - Pi
+        - VS Code with GitHub Copilot
+        - Copilot CLI
+        - Antigravity CLI
+        - Other skill-capable client
+    validations:
+      required: true
+  - type: input
+    id: client_version
+    attributes:
+      label: Client version
+      placeholder: 2.1.292
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Install route
+      options:
+        - Published marketplace branch
+        - Local build loaded directly
+        - Local marketplace entry
+        - Skill directory source
+        - Generated build inspection only
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: bundle
+    attributes:
+      label: Bundle and version
+      placeholder: sdlc 1.12.3
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Repository revision or marketplace revision
+      placeholder: dcc4aa7
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands and configuration
+      description: The exact build, marketplace or client commands and the relevant configuration fragment.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What the client reported
+      description: Paste the error, discovery list or missing-skill result. Say whether the failure is at build, add, install, discovery or invocation.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks already run
+      description: Include package checks and whether the built directory contains the expected skills.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am loading a complete built package, not an unadapted source directory.
+          required: true
+        - label: I removed credentials, account identifiers and private content.
+          required: true

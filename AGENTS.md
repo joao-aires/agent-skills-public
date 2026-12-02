@@ -38,6 +38,7 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Manifests, metadata, pins, containment and declared relationships | `python scripts/validate_plugins.py` |
 | Maintained links and names | `python scripts/check_collection.py` |
 | Eval config and case lint | `npm --prefix evals run lint` |
+| Grader contract self-test | `npm --prefix evals test` |
 | Deterministic eval gate (needs OpenCode and a model) | `npm --prefix evals run eval:ci` |
 | Artifact/contract/guide registry | `python scripts/artifact_registry.py --check` |
 | Skill graph freshness | `python scripts/skill_graph.py --check` |

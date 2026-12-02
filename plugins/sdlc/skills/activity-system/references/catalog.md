@@ -36,6 +36,8 @@ Review is a composition, not a separate activity. Use the owner for each concern
 
 Run the axes in one review context by default. Split them only when the client supports parallel contexts and the diff is large enough to justify it; say when it was split. Stop at findings. Posting comments, editing source, merging and deploying require their own authority. Do not create a separate review skill for this composition.
 
+Report each finding with [review findings](review-findings.md): what the code or artifact does, what goes wrong, the smallest fix, and what happens if we skip it. Close with what was not checked. That contract composes with these axes; it does not replace them or add another severity scale.
+
 ## Design modes
 
 Design is one activity with several modes. They are not separate activities or phases.

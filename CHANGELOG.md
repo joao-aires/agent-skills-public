@@ -1,0 +1,28 @@
+# Changelog
+
+Notable changes to the repository and its bundles. This file records unreleased work on `main`; a bundle's release notes belong to its tag. See [release process](docs/maintainers/releases.md).
+
+## Unreleased
+
+### Added
+
+- Worked examples for an idea becoming an ECR, an accepted design becoming implementation evidence, and an incident becoming a postmortem.
+- Evidence page covering what the eval suite measures, what it does not, how to run it and where its limits are recorded.
+- Grader self-test that feeds known passing and failing expectations through the eval contract assertion without a model.
+- Local install helper that builds selected bundles and prints a client fragment without editing user configuration.
+- Review finding contract, deferral ledger and minimal-change decision ladder as references in their owning skills.
+- Contribution, security, issue and pull request guidance, and a per-bundle release process.
+
+### Changed
+
+- Root README now leads with the outcome, audience, bundle groups, quickstart, evidence limits and documentation map.
+- Installation guide adds a compatibility matrix, uninstall guidance and the local helper.
+- `sdlc` 1.12.4 packages the three new references.
+
+## Versioning
+
+There is no repository-wide version. Each bundle's `version` in `plugins/<name>/plugin.json` is authoritative for the instructions and resources in that bundle. A packaged change bumps that bundle's version and receives a tag and release note; repository-only changes such as CI, tests or reader documentation do not bump a bundle.
+
+Do not repeat the current versions here. They are read from the manifests and change independently. Generated marketplace revisions are build output; they are not the version of record.
+
+The repository is pre-1.0 for most bundles. A 0.x version communicates that the bundle's shape may still change; it does not promise compatibility between builds. Treat a built package, its notices and the source revision as the identity of what you installed.

@@ -76,3 +76,5 @@ jobs:
         run: npx promptfoo validate config -c promptfooconfig.yaml
       - name: Lint cases and flows
         run: npm --prefix evals run lint
+      - name: Test the grader contract
+        run: npm --prefix evals test
