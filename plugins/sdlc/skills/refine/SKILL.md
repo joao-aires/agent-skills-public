@@ -34,7 +34,7 @@ If the outcome, scope or product priority is still unresolved, apply the [planni
 
 ## Define actionable work
 
-Write requirements that another contributor could implement without reconstructing the conversation. Use the supporting requirements-engineering method when the change warrants elicitation, competing stakeholder needs, quality-attribute analysis, validation, compatibility or traceability. Connect each important requirement to an observable result:
+Use [minimal change](../activity-system/references/minimal-change.md) to prefer existing behavior over new surface; the smallest correct change still carries the acceptance and evidence. Write requirements that another contributor could implement without reconstructing the conversation. Use the supporting requirements-engineering method when the change warrants elicitation, competing stakeholder needs, quality-attribute analysis, validation, compatibility or traceability. Connect each important requirement to an observable result:
 
 - Describe the action, the conditions in which it is available, and the resulting visible or stored state.
 - Explain what happens when the action is denied, cannot finish, or is attempted again, where those cases affect the requested behavior.
