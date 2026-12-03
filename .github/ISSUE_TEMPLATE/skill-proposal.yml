@@ -1,0 +1,88 @@
+name: Skill or bundle proposal
+description: Propose a new skill, bundle, activity or workflow before implementing it.
+title: "proposal: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are issues first. Do not open a pull request that adds a skill or bundle before the maintainer accepts the scope. References and improvements to an existing owner usually fit better than a new skill.
+  - type: input
+    id: result
+    attributes:
+      label: Outcome
+      description: What should the user have afterward, stated as a result rather than a sequence?
+    validations:
+      required: true
+  - type: input
+    id: trigger
+    attributes:
+      label: When should it be selected?
+      description: The request, situation or trigger that should route to it.
+    validations:
+      required: true
+  - type: input
+    id: stopping_point
+    attributes:
+      label: Where does it stop?
+      description: The authority boundary or completion point.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: What evidence completes it?
+      description: Commands, artifacts, observations or review that show the outcome is real.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Proposed kind
+      options:
+        - Activity
+        - Supporting method
+        - System or model
+        - Guide
+        - Reference beside an existing skill
+        - Bundle or package framing
+        - Integration or tooling
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Nearest existing owner
+      description: The skill, bundle or reference that already covers part of this need.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Why is the existing owner insufficient?
+      description: Explain the missing outcome, trigger, evidence or audience. Link files or examples.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: A reference, guide, package README section, upstream skill or no new skill.
+  - type: input
+    id: origin
+    attributes:
+      label: Origin and license
+      description: Authored here, adapted from an upstream source, or undecided. Include a URL and license when upstream.
+  - type: textarea
+    id: maintenance
+    attributes:
+      label: Maintenance cost
+      description: What must be kept current, reviewed or evaluated if this is accepted?
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing skills, references and issues first.
+          required: true
+        - label: I understand that adding a skill or bundle needs explicit acceptance.
+          required: true

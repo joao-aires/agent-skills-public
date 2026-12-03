@@ -17,6 +17,7 @@ Use this page when changing the collection. For installation and everyday use, s
 | Acquire, verify or update committed snapshots | [Upstream maintenance](maintainers/upstreams.md) |
 | Check origins, licenses, adaptations or selection decisions | [Sources and compatibility](maintainers/sources.md) |
 | Run evals or inspect evidence and open limits | [Evaluation suite](../evals/README.md) |
+| Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
 | Classify a skill, pack or domain | [Metadata contract](metadata.md) |
 | Find skills by development phase | [SDLC coverage](sdlc.md) and [skill reference](sdlc-reference.md) |
 | Rename or replace an installed skill | [Migration](migration.md) |

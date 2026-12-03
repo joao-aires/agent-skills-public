@@ -1,0 +1,76 @@
+name: Bug report
+description: Report a defect in a skill, reference, build, check or documentation page.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report a security vulnerability here. Use [private vulnerability reporting](https://github.com/joao-aires/agent-skills-public/security/advisories/new) instead.
+
+        Describe the defect with enough detail to reproduce it. Remove credentials, customer data and private repository content.
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Commit, branch or generated marketplace revision you used.
+      placeholder: dcc4aa7
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skill instruction or reference
+        - Install, update or uninstall
+        - Build or packaging
+        - Validation, eval or CI
+        - Documentation or link
+        - OpenCode integration
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: bundle
+    attributes:
+      label: Bundle and version
+      description: From plugin.json, or the install command you used.
+      placeholder: sdlc 1.12.4
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      description: Claude Code, Codex, OpenCode, Pi, VS Code or another client.
+      placeholder: Claude Code 2.1.292
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the exact command, prompt or request and the relevant output.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Smallest steps, fixture or repository that shows the problem.
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks already run
+      description: Validation, build or client results, with the actual outcome.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed credentials, customer data and private content.
+          required: true
