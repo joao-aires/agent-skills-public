@@ -1,8 +1,10 @@
-# Agent Skills Public
+# Staff
 
-> **Your coding agent, following your engineering judgment - not a fresh guess every session.**
+> **The staff your agent leans on.**
 
-A library of independently installable skill bundles that take software work from a rough request through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
+Staff is the engineering methodology for coding agents: independently installable activities, artifacts and evidence that take software work from a rough request through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
+
+The repository is `agent-skills-public`; Staff is the collection it publishes.
 
 [![CI / Plugins](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/joao-aires/agent-skills-public.svg)](LICENSE)

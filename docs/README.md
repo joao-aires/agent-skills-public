@@ -1,6 +1,6 @@
-# Documentation map
+# Staff documentation
 
-These pages describe how to install, use and maintain the collection. Each page has one dominant purpose; deeper contracts, catalogs and examples live in the owning skill and are linked rather than copied.
+Staff is the engineering methodology for coding agents. These pages describe how to install, use and maintain it. Each page has one dominant purpose; deeper contracts, catalogs and examples live in the owning skill and are linked rather than copied.
 
 | Need | Read |
 | --- | --- |
