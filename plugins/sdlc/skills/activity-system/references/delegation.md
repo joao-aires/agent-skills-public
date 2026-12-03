@@ -34,6 +34,8 @@ Send pointers and permissions, not a transcription. The delegate reads the sourc
 
 An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope. [Handoff](../../artifact-system/references/handoff.md#delegation-envelope) owns the record side of the same fields.
 
+Execution mechanics — the dispatch prompt, per-task review and return record — are in [dispatch](dispatch.md).
+
 ## Context the delegate needs
 
 A delegate starts empty, so context has to be given deliberately. Two rules keep it manageable:
