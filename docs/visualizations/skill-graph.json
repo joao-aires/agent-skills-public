@@ -20,7 +20,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "3d4b7ffc",
+  "digest": "015177a6",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/activity-system/references/catalog.md",
@@ -4951,7 +4951,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-    "line": 87
+    "line": 88
    },
    "note": "linked capability"
   },
@@ -6782,13 +6782,13 @@
    "from": "activity-system",
    "to": "artifact-system",
    "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-   "line": 32
+   "line": 33
   },
   {
    "from": "activity-system",
    "to": "artifact-system",
    "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-   "line": 58
+   "line": 59
   },
   {
    "from": "analyze-capacity-cost",

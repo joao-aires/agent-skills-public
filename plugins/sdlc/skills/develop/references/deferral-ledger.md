@@ -58,4 +58,4 @@ rg -n "shortcut:" .
 
 Reconcile the result with the ledger. Closing a shortcut means making the intended change, running its evidence, removing the marker and ledger row in the same change, and linking the verification. If the team decides the shortcut is permanent, record that as an accepted limitation with its rationale and review date; do not silently delete the marker.
 
-Do not use the ledger to defer trust-boundary validation, data-loss handling, security, accessibility or the evidence needed to support a claim. Those are part of the minimum correct change; see [minimal change](../../implement/references/minimal-change.md). A shortcut that removes them is a defect with a note attached.
+Do not use the ledger to defer trust-boundary validation, data-loss handling, security, accessibility or the evidence needed to support a claim. Those are part of the minimum correct change; see [minimal change](../../activity-system/references/minimal-change.md). A shortcut that removes them is a defect with a note attached.
