@@ -2,7 +2,7 @@
 
 Use this reference when work deliberately takes a shortcut that is safe now but should be revisited. The aim is to keep "later" from becoming "never" without turning every ordinary reversible choice into process.
 
-The marker convention is adapted from Ponytail's `shortcut:` comments ([repository](https://github.com/dietrichgebert/ponytail), commit [`ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`](https://github.com/dietrichgebert/ponytail/commit/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10)). Only the marker and ledger practice is adopted here; the persona, mode levels, commands and benchmark claims are not.
+The marker convention is adapted from Ponytail's `shortcut:` comments ([repository](https://github.com/dietrichgebert/ponytail), commit [`ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`](https://github.com/dietrichgebert/ponytail/commit/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10)).
 
 ## Mark the shortcut
 

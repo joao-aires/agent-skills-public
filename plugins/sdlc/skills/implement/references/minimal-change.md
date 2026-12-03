@@ -2,7 +2,7 @@
 
 Use this ladder when deciding how much solution to add. It is a decision aid, not a rule that every change must be small: the smallest correct change is the one that meets the accepted outcome without adding unnecessary surface.
 
-The ladder is adapted from Ponytail ([repository](https://github.com/dietrichgebert/ponytail), commit [`ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`](https://github.com/dietrichgebert/ponytail/commit/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10)). This repository adopts the ladder only. It does not adopt Ponytail's persona, mode levels, commands or benchmark claims, and it does not treat a lower rung as a reason to skip understanding, safety or evidence.
+The ladder is adapted from Ponytail ([repository](https://github.com/dietrichgebert/ponytail), commit [`ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`](https://github.com/dietrichgebert/ponytail/commit/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10)). This repository uses the ladder, not Ponytail's persona or modes.
 
 ## Before the ladder
 
@@ -19,8 +19,6 @@ Stop at the first rung that holds. State why the lower rungs do not apply when y
 3. **Delete.** Can removing code, configuration or a layer achieve the outcome? Remove the stale path, duplicate implementation or unnecessary abstraction before adding a replacement.
 4. **Simplify.** Can it be one line, one configuration value, a smaller interface or a narrower branch? Keep the change inside the existing structure and conventions.
 5. **Add the minimum.** Only then write the smallest correct implementation that meets the accepted outcome. Leave one focused test where the change has logic, a branch, a parser, money or a security boundary.
-
-Ponytail's ladder separates reuse into existing code, standard library, native platform feature and installed dependency. The grouped form above keeps that order; choose the earliest category that holds.
 
 ## What "minimal" does not mean
 
