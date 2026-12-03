@@ -35,7 +35,7 @@ body:
     attributes:
       label: Bundle and version
       description: From plugin.json, or the install command you used.
-      placeholder: sdlc 1.12.3
+      placeholder: sdlc 1.12.4
   - type: input
     id: client
     attributes:

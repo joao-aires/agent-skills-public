@@ -38,4 +38,4 @@ Model evals were [ ] run / [ ] not run. If run, link the record and state the re
 - [ ] Affected plugin versions were bumped and release notes are prepared when required.
 - [ ] New claims are supported by a run, a recorded limit or an explicit "not checked".
 
-Findings and review comments use the [four-part contract](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/activity-system/references/review-findings.md): what it does, what goes wrong, the smallest fix, and what happens if we skip it.
+Findings and review comments use the [four-part contract](../plugins/sdlc/skills/activity-system/references/review-findings.md): what it does, what goes wrong, the smallest fix, and what happens if we skip it.

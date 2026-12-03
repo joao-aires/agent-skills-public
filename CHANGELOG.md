@@ -18,7 +18,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Root README and documentation map now present the collection as Staff, the engineering methodology for coding agents.
 - Root README now leads with the outcome, audience, bundle groups, quickstart, evidence limits and documentation map.
 - Installation guide adds a compatibility matrix, uninstall guidance and the local helper.
-- `sdlc` 1.12.4 packages the three new references.
+- The three new references are packaged in the `sdlc` bundle.
 
 ## Versioning
 
