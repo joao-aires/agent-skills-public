@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "exceptions": {
+    "plugins/strategy/skills/business-strategy": {
+      "reason": "Activity entry point: the invoked body must keep the six-question method, the mode and option-set gates, and the request-routing, mode and review tables; specialist methods and examples already live in references/."
+    }
+  }
+}

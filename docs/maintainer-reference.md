@@ -12,6 +12,7 @@ Use this page when changing the collection. For installation and everyday use, s
 | --- | --- |
 | Understand composition, discovery and fallback | [Plugin and skill architecture](architecture.md) |
 | Write or revise a package README | [Plugin README template](maintainers/plugin-readme-template.md) |
+| Keep a skill body within its size and reference budget | [Skill size and reference discipline](maintainers/skill-budget.md) |
 | Inspect plugin boundaries and every skill owner | [Plugin ownership map](maintainers/sources.md#plugin-ownership) |
 | Add a framework, language or platform | [Adding stack support](maintainers/adding-stack-support.md) |
 | Acquire, verify or update committed snapshots | [Upstream maintenance](maintainers/upstreams.md) |
