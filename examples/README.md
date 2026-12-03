@@ -1,6 +1,6 @@
 # Worked examples
 
-These examples show the shape of the work: a realistic request, the decisions it forces, the artifact it leaves and the evidence that completes it. They are **illustrative**, not recorded model transcripts. The artifacts are shortened composites and the command output is representative; do not read them as benchmark results or as a run against these revisions.
+These examples show the shape of the work: a realistic request, the decisions it forces, the artifact it leaves and the evidence that completes it. They are illustrative composites, not recorded model transcripts or benchmark results.
 
 | Example | Entry activity | Artifacts | Owning guidance |
 | --- | --- | --- | --- |

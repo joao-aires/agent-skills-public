@@ -1,6 +1,6 @@
 # Review findings
 
-Use this reference when a review produces findings. It is the shared shape for code review, artifact assurance, verification gaps and guide-specific review. It adds a contract to the existing review axes; it does not create a new review skill or a second severity system.
+Use this reference when a review produces findings. It is the shared shape for code review, artifact assurance, verification gaps and guide-specific review. It adds a contract to the existing review axes.
 
 ## The four parts
 
