@@ -25,11 +25,11 @@ If you already have a checkout, start there instead of cloning again. The builde
 After the environment above, one helper builds selected bundles and prints the command or configuration fragment for a client:
 
 ```bash
-python scripts/install_local.py --plugin sdlc --destination ./built-plugins --client claude
+python scripts/install_local.py --plugin sdlc --destination ./built-local --client claude
 python scripts/install_local.py --plugin sdlc --plugin strategy --destination ./built-more --client opencode
 ```
 
-`--client` accepts `claude`, `opencode`, `pi` or `vscode`. The script writes the new build destination only. It does not edit your client configuration, create a marketplace entry or overwrite an existing destination. Copy the printed fragment into the client configuration yourself, then follow the matching section below.
+`--client` accepts `claude`, `opencode`, `pi` or `vscode`. Use a destination that does not exist yet; the helper refuses an existing one. The script writes the new build destination only. It does not edit your client configuration, create a marketplace entry or overwrite an existing destination. Copy the printed fragment into the client configuration yourself, then follow the matching section below.
 
 For Codex and ChatGPT desktop, the local route needs a marketplace entry rather than a single path flag; use the copy and JSON steps under [Codex and ChatGPT desktop](#codex-and-chatgpt-desktop).
 
@@ -37,7 +37,7 @@ For Codex and ChatGPT desktop, the local route needs a marketplace entry rather 
 
 Open the application repository or an empty project workspace. The `claude-marketplace` distribution branch contains built bundles, a Claude Code catalog at `.claude-plugin/marketplace.json` and a Codex catalog at `.agents/plugins/marketplace.json`. They reference the same complete packages. The [publish workflow](../.github/workflows/publish-claude-marketplace.yml) runs the full validation workflow at the same revision before publishing from `main`; a failed validation prevents publication. Publications retain Git history so an existing clone can fast-forward, and remove files no longer present in the build. Forks publish under their own owner when their Actions configuration permits it.
 
-The client routes below were checked against primary documentation. Catalog generation and resource closure are tested locally; installation, discovery and updates in each native client still need verification for your installed version. Marketplace publication is separate from listing in a public plugin directory.
+The client routes below cite primary documentation or, for Antigravity, a local trial note. Catalog generation and resource closure are tested locally; installation, discovery and updates in each native client still need verification for your installed version. Marketplace publication is separate from listing in a public plugin directory.
 
 ## Compatibility matrix
 
