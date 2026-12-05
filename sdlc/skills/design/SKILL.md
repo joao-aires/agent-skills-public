@@ -55,7 +55,7 @@ Read the requirement IDs from the ECR and record how the proposed design satisfi
 
 ## Generate and represent options
 
-For a consequential choice, produce at least three **materially different** options, each from a different lens. Read [option set](references/option-set.md) for triggers, lenses by type, artifact fidelity and anti-patterns.
+Before designing a new component, interface or dependency, apply [minimal change](../activity-system/references/minimal-change.md) to reuse, delete or simplify first; the ladder narrows the option set. For a consequential choice, produce at least three **materially different** options, each from a different lens. Read [option set](references/option-set.md) for triggers, lenses by type, artifact fidelity and anti-patterns.
 
 Consequential means the choice affects responsibility, behavior, ownership, failure, cost, compatibility or a boundary, or is expensive to reverse. Do not turn a local fix into an option exercise.
 

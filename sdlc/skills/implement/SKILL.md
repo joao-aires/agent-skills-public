@@ -26,6 +26,8 @@ State the slice: what will be true afterward, what must not change and what is e
 
 ## Work in verifiable increments
 
+Before adding code, apply the [minimal-change ladder](../activity-system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
+
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
 2. **Test at the narrowest faithful seam.** Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim.
 3. **Run the relevant checks as you go.** Use the project's actual typechecker, linter, test command or build. If a tool is unavailable, say so rather than pretending it ran.
