@@ -86,6 +86,8 @@ When the request spans several threads, this session is the coordinator: it keep
 
 Use [test](../test/SKILL.md) for final review of the integrated change and resolution of material findings. Check convergence against accepted requirements and design at the current implementation revision. Verify PR-summary claims against the cumulative diff and actual latest-head checks. Record any unresolved acceptance gap before reporting completion. Carry the accepted outcome and actual verification evidence into that review. Identify an independent review as such only when it occurred. Revisit the affected design or check if a finding changes its premise.
 
+Record each deliberate, revisitable shortcut with the [deferral ledger](references/deferral-ledger.md): a `shortcut:` marker where it lives, plus its risk, trigger, owner and closure in the change record. Do not use a shortcut for missing safety, accessibility or evidence.
+
 Finish with the implemented user outcome, the checks actually performed, and any unfinished or blocked part. Delivery and learning are part of considering the result, but publishing, deploying or contacting users still follows the established contribution/delivery scope.
 
 ## Composition

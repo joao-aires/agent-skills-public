@@ -57,10 +57,12 @@ def anchors(text):
 def maintained_documents(root):
     managed = {root / s['destination'] for s in load_sources(root, verify=False)}
     documents = {root / "README.md", root / "AGENTS.md",
-                 *(root / "docs").rglob("*.md"), *root.glob("plugins/*/*.md"),
-                 *root.glob("plugins/*/skills/*/**/*.md")}
+                 root / "CONTRIBUTING.md", root / "SECURITY.md", root / "CHANGELOG.md",
+                 root / "evals" / "README.md",
+                 *(root / "docs").rglob("*.md"), *(root / "examples").rglob("*.md"),
+                 *root.glob("plugins/*/*.md"), *root.glob("plugins/*/skills/*/**/*.md")}
     return sorted(d for d in documents
-                  if not any(parent in managed for parent in d.parents))
+                  if d.exists() and not any(parent in managed for parent in d.parents))
 
 
 def relative_links(document):

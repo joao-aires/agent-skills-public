@@ -29,6 +29,7 @@ The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. Thi
 | Select supporting methods and handle absent expertise | [Composition](references/composition.md) |
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
 | Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
+| Decide how much solution to add | [Minimal change](references/minimal-change.md) |
 | Understand an artifact type, home or contract | [Artifact system](../artifact-system/SKILL.md) |
 | Persist a coordination artifact | [Coordination storage](../artifact-system/references/storage/coordination.md) |
 
