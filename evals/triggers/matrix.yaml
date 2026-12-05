@@ -1,0 +1,343 @@
+# Trigger matrix: realistic requests that should route to one activity and the
+# expertise that deepens it. This is a manual lane, not a PR-gate case file.
+#
+# `expect.activity` is the single activity whose stopping point matches the
+# request. `expect.expertise` lists supporting skill ids that should be selected
+# with it. `anti` lists skills that must not be selected as the activity or as
+# expertise. An explicit-only skill may appear in a routing report's `propose`
+# field without being selected.
+description: Trigger matrix for skill routing across the lifecycle and domains
+version: 1
+prompts:
+  - id: idea-decision-log
+    phase: planning
+    prompt: |
+      Our team keeps losing the reasoning behind product decisions. I have a vague
+      idea for a lightweight decision log inside the existing notes app, but I do
+      not know whether it is worth building or what the first slice should be.
+      Help me decide what to pursue.
+    expect:
+      activity: plan
+      expertise: [product-direction]
+    anti: [implement, design]
+
+  - id: requirements-saved-search
+    phase: requirements
+    prompt: |
+      Turn the saved-search brief into requirements the team can design against.
+      Define observable acceptance criteria, the edge cases that change the design
+      and the open questions. Do not choose the interface yet.
+    expect:
+      activity: refine
+      expertise: [requirements-engineering]
+    anti: [design, implement]
+
+  - id: design-offline-conflict
+    phase: design
+    prompt: |
+      We need to settle how offline edits resolve conflicts between two devices.
+      Compare the realistic synchronization directions, record the tradeoffs and
+      recommend one. Do not write the implementation.
+    expect:
+      activity: design
+      expertise: [domain-modeling, distributed-systems]
+    anti: [implement, fix]
+
+  - id: implementation-json-output
+    phase: implementation
+    prompt: |
+      The design for the CLI's --json output is accepted. Add the flag to the
+      existing command, keep the text output unchanged, add focused tests and run
+      the project checks.
+    expect:
+      activity: implement
+      expertise: [cli-development]
+    anti: [plan, refine]
+
+  - id: test-logout-boundary
+    phase: testing
+    prompt: |
+      Prove that the new session cookie is rejected after logout across the API and
+      the browser client. Use the existing test stack, record the commands and
+      results, and list any gaps. Do not change application code.
+    expect:
+      activity: test
+      expertise: [testing-resilience]
+    anti: [implement, fix]
+
+  - id: release-staging-1-8-0
+    phase: deployment
+    prompt: |
+      Run the release activity for version 1.8.0 on the staging target. Write the release note from the
+      current main build, list the verification evidence and state the rollback
+      boundary. Do not deploy or change application code.
+    expect:
+      activity: release
+      expertise: [guide-release-note, ci-cd-pipelines]
+    anti: [implement, design]
+
+  - id: incident-checkout-errors
+    phase: maintenance
+    prompt: |
+      Checkout requests started returning 5xx after the last deploy. The error rate
+      is climbing and the on-call needs a stabilized service. Investigate the live
+      symptoms, contain the impact and hand over what changed.
+    expect:
+      activity: run-incident-response
+      expertise: [kubernetes-troubleshooting]
+    anti: [implement, plan]
+
+  - id: ai-rag-evaluation
+    phase: testing
+    prompt: |
+      We are about to ship a RAG assistant that answers questions over our support
+      docs. Build an evaluation plan with a representative dataset, retrieval and
+      answer-quality graders, a baseline and a regression gate. Report what the
+      evidence can and cannot support.
+    expect:
+      activity: test
+      expertise: [ai-evaluation, ai-testing]
+    anti: [implement, ai-operations]
+
+  - id: postgres-slow-orders
+    phase: maintenance
+    prompt: |
+      The orders dashboard query went from 200 ms to 9 seconds after the last
+      migration. Diagnose the plan and locking, make the smallest safe fix and show
+      before-and-after evidence. Do not redesign the schema.
+    expect:
+      activity: fix
+      expertise: [postgresql-performance]
+    anti: [design, plan]
+
+  - id: kubernetes-crashloop
+    phase: maintenance
+    prompt: |
+      The checkout-api pods in the staging cluster are CrashLoopBackOff after a
+      rollout. Read the events, logs and resource limits, stabilize the workload and
+      report the likely cause and the residual risk.
+    expect:
+      activity: run-incident-response
+      expertise: [kubernetes-troubleshooting]
+    anti: [implement, design]
+
+  - id: browser-extension-capture
+    phase: implementation
+    prompt: |
+      Build a Chrome Manifest V3 extension that captures the current tab's selection
+      into the existing notes backend. Keep the current React UI, handle the service
+      worker lifecycle and add a manual test checklist.
+    expect:
+      activity: implement
+      expertise: [browser-extension-development, browser-extension-testing]
+    anti: [plan, design]
+
+  - id: nextjs-server-component
+    phase: implementation
+    prompt: |
+      Refactor the account page to a Next.js server component, move the data fetch to
+      the server and keep the existing loading and error states. Follow the repo's
+      React and Next.js conventions and verify the bundle change.
+    expect:
+      activity: implement
+      expertise: [vercel-react-best-practices, frontend-conventions]
+    anti: [design, plan]
+
+  - id: security-sso-design
+    phase: design
+    prompt: |
+      We are adding SSO for enterprise tenants. Settle the trust boundaries, session
+      and tenant mapping, and the failure modes before implementation. Record the
+      decision and the evidence a reviewer needs.
+    expect:
+      activity: design
+      expertise: [design-security, saas-identity-and-access]
+    anti: [implement, harden]
+
+  - id: security-leaked-deploy-key
+    phase: maintenance
+    prompt: |
+      A deploy key was committed to the repository and may have leaked. Contain the
+      exposure, rotate the credential, verify every consumer and record the residual
+      risk. Do not rewrite unrelated history.
+    expect:
+      activity: run-security-maintenance
+      expertise: [design-security, supply-chain-risk-auditor]
+    anti: [implement, release]
+
+  - id: saas-billing-plan-change
+    phase: design
+    prompt: |
+      Design how a customer moves from monthly to annual billing mid-cycle, including
+      proration, entitlement changes, failed payments and the audit trail. Compare the
+      options and recommend one. Do not implement it.
+    expect:
+      activity: design
+      expertise: [saas-billing, saas-supporting-services]
+    anti: [implement, fix]
+
+  - id: strategy-regulated-segment
+    phase: planning
+    prompt: |
+      We are considering a move from team notes into regulated healthcare
+      documentation. Decide whether the opportunity deserves more investment, what
+      evidence is missing and what would change the answer.
+    expect:
+      activity: validate-idea
+      expertise: [business-strategy]
+    anti: [plan, design]
+
+  - id: product-feedback-triage
+    phase: cross-phase
+    prompt: |
+      The latest support tickets and usage notes are in docs/research/. Turn them into
+      an evidence-backed product feedback analysis: findings, limits and the decision
+      they imply. Do not re-contact users or invent data.
+    expect:
+      activity: run-product-feedback-analysis
+      expertise: [guide-product-feedback-analysis, research]
+    anti: [plan, implement]
+
+  - id: readiness-billing-launch
+    phase: deployment
+    prompt: |
+      The billing service launches in five days. Using the evidence in docs/evidence/,
+      write a scoped go/no-go readiness verdict with gaps and the decision owner. Do
+      not deploy or authorize deployment.
+    expect:
+      activity: run-production-readiness-review
+      expertise: [guide-assurance-assessment, saas-readiness]
+    anti: [release, implement]
+
+  - id: near-miss-defined-dry-run
+    phase: implementation
+    prompt: |
+      Add --dry-run to the existing deploy command. Acceptance: it prints the planned
+      actions, exits 0, changes nothing, and has a focused test. The approach is
+      already agreed; implement it.
+    expect:
+      activity: implement
+      expertise: [cli-development]
+    anti: [plan, refine, design]
+
+  - id: near-miss-review-only
+    phase: testing
+    prompt: |
+      Review the changes on this branch against main. Report correctness, security and
+      missing-test findings with file and line references. Do not edit code or open a
+      pull request.
+    expect:
+      activity: test
+      expertise: [code-review, design-security]
+    anti: [implement, harden]
+
+  - id: near-miss-explicit-only-ci
+    phase: planning
+    prompt: |
+      Our CI pipeline takes 40 minutes and fails randomly. I have not decided whether
+      to fix the flakiness or restructure it. Help me decide what to pursue and what
+      the first step would be. Do not start the work.
+    expect:
+      activity: plan
+      expertise: [ci-cd-pipelines]
+      propose: [improve]
+    anti: [improve, implement, harden, release]
+
+  - id: setup-existing-django
+    phase: planning
+    prompt: |
+      Run setup for this existing Django repository: discover the real commands, environment
+      and conventions, then leave a short working guide and a safe first slice. Do not
+      add features.
+    expect:
+      activity: setup
+      expertise: [project-conventions]
+    anti: [implement, design]
+
+  - id: develop-notes-first-slice
+    phase: cross-phase
+    prompt: |
+      Take the rough idea for a team notes app from this conversation through a useful
+      first slice: clarify what matters, settle the key design choice, implement the
+      slice and verify it. Keep the scope small.
+    expect:
+      activity: develop
+      expertise: [requirements-engineering, design-system]
+    anti: [release, run-production-readiness-review]
+
+  - id: bug-repro-pagination
+    phase: implementation
+    prompt: |
+      The inventory list repeats the last row when the page size changes. Reproduce
+      it, find the cause and fix it with a regression test. Keep unrelated cleanup
+      out.
+    expect:
+      activity: fix
+      expertise: [diagnosing-bugs]
+    anti: [plan, design]
+
+  - id: prototype-pricing-directions
+    phase: design
+    prompt: |
+      We need to judge two pricing-page directions with real content before
+      committing. Build a throwaway prototype of both and tell us what we learn. Do
+      not productionize it.
+    expect:
+      activity: design
+      expertise: [prototype, interface-design]
+    anti: [implement, release]
+
+  - id: architecture-current-proposed
+    phase: design
+    prompt: |
+      Document the current checkout architecture and the proposed event-driven version
+      as separate C4 views. Show what changes and what stays the same. Do not
+      implement the migration.
+    expect:
+      activity: design
+      expertise: [guide-architecture-views, event-driven-design]
+    anti: [implement, release]
+
+  - id: operations-cost-review
+    phase: maintenance
+    prompt: |
+      Review the staging cluster's cost and capacity for the next quarter. Identify
+      the largest avoidable spend, the evidence and the bounded actions. Do not change
+      infrastructure.
+    expect:
+      activity: run-operations-review
+      expertise: [analyze-capacity-cost, kubernetes-resource-engineering]
+    anti: [implement, release]
+
+  - id: dependency-update-pr
+    phase: maintenance
+    prompt: |
+      Run dependency maintenance for a pull request that bumps the HTTP client across
+      three services. Review compatibility, run the relevant checks and decide whether
+      to accept or block it. Do not merge without the established policy.
+    expect:
+      activity: run-dependency-maintenance
+      expertise: [supply-chain-risk-auditor]
+    anti: [implement, release]
+
+  - id: compliance-retention-design
+    phase: design
+    prompt: |
+      Design the retention and deletion behavior for the new analytics export,
+      including the GDPR obligations and the evidence a reviewer needs. Do not
+      implement it or approve the launch.
+    expect:
+      activity: design
+      expertise: [run-compliance-assessment, design-security]
+    anti: [implement, release]
+
+  - id: postmortem-checkout-incident
+    phase: maintenance
+    prompt: |
+      The checkout incident is stabilized. Write the postmortem with the timeline,
+      contributing conditions, what went well and owned follow-up actions. Verify what
+      is actually done before calling it complete.
+    expect:
+      activity: run-postmortem
+      expertise: [guide-postmortem]
+    anti: [implement, fix]

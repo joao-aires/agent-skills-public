@@ -1,0 +1,33 @@
+# Manual trigger-matrix lane. This is not part of the PR gate and must not be
+# added to eval:pr or eval:ci. Tests come from scripts/trigger-matrix.mjs, which
+# reads triggers/matrix.yaml and validates it before promptfoo sees the cases.
+# Every generated test carries metadata.gate: manual, so --filter-metadata
+# gate=manual selects this lane and nothing in the PR suite.
+description: agent-skills trigger matrix (manual routing lane)
+
+prompts:
+  - |
+    You are routing a request, not performing it. Do not use tools, read files, or
+    change anything.
+
+    Choose the single activity skill whose stopping point matches the request and the
+    supporting expertise skill ids that would deepen it. Use exact skill ids from the
+    available skill descriptions. If the request implies an explicit-only activity
+    without naming or explicitly requesting it, list it under "propose" but do not
+    select it as the activity. When the request explicitly names or requests that
+    activity, it may be selected.
+
+    Reply with one JSON object and no prose:
+    {"activity":"<skill-id>","expertise":["<skill-id>"],"propose":["<skill-id>"]}
+
+    Request:
+    {{prompt}}
+
+providers:
+  - id: file://providers/opencode.mjs
+    label: opencode
+    config:
+      model: opencode-go/deepseek-v4.1-flash
+
+tests:
+  - file://scripts/trigger-matrix.mjs

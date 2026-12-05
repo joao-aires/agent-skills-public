@@ -1,6 +1,6 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [One case](#one-complete-case) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Lifecycle map](#lifecycle-map-10--13--20) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Lifecycle map](#lifecycle-map-10--13--20) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
@@ -24,6 +24,47 @@ The previous 225-case catalogue is preserved by the annotated tag
 
 CI runs only lint, config validation and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
 manual or scheduled, uses the model secret, and uploads `.runs/` for 7 days.
+
+## Trigger matrix (manual lane)
+
+Skill descriptions are the collection's single routing surface: an agent sees a request and chooses an
+activity and any supporting expertise from those descriptions. The deterministic cases test behavior
+after a route is chosen. The trigger matrix tests the choice itself, separately.
+
+`triggers/matrix.yaml` holds 30 realistic requests across the lifecycle and the installed domains. Each
+entry names `expect.activity` (the one activity whose stopping point matches), `expect.expertise`
+(supporting skill ids that should be selected) and `anti` (skills that must not be selected). An optional
+`expect.propose` names an explicit-only action the report must surface without selecting. The matrix also
+covers three near-misses: a defined implementation request that must not become planning, a review that
+must not become implementation, and a vague improvement that must propose an explicit-only activity
+rather than start it.
+
+The lane is manual and outside the case cap and the PR gate. `promptfooconfig.triggers.yaml` uses the
+existing OpenCode provider and the same model. `scripts/trigger-matrix.mjs` is both the lint and the
+promptfoo test source: it checks unique ids, known skill ids, activity kinds, lifecycle phases, anti
+entries, explicit-only proposals and phase coverage, then emits tests tagged `gate: manual`. It also selects the bundles needed
+for each expected activity and expertise, so a domain skill is visible without loading every package.
+
+Run the structural check without a model:
+
+```sh
+npm --prefix evals run triggers:lint
+npm --prefix evals run triggers:list
+npx promptfoo validate config -c evals/promptfooconfig.triggers.yaml
+```
+
+A model run is optional and never required for lint. When OpenCode and a model are available:
+
+```sh
+npx promptfoo eval -c evals/promptfooconfig.triggers.yaml --filter-metadata gate=manual --no-cache --no-write --no-share
+```
+
+The prompt asks for a routing report only, and the assertion fails if the workspace changed, the report
+selects an anti skill, or it omits a required explicit-only proposal. It does not prove that the agent
+would choose the same route while doing the work,
+that a description is unambiguous to every model, or that the selected expertise is applied well. Treat a
+run as one model's routing observation at a recorded revision, not as a calibrated score. Use it to find
+description collisions and near-miss failures; keep behavioral evidence in the deterministic cases.
 
 ## One complete case
 
