@@ -17,7 +17,7 @@ The suite is a small [promptfoo](https://www.promptfoo.dev/) run against configu
 
 Deterministic assertions carry the verdict: files, headings, JSON, commands, diff scope, tools, links, tokens, duration and cost. An optional judge adds advisory prose and never changes a verdict; it is not part of the pull-request gate.
 
-The suite currently has 18 cases: 10 in the pull-request gate and 8 nightly journeys. The [case files](../evals/cases/) and [flows](../evals/flows.yaml) are the maintained inventory; do not treat this page as the count of record.
+The suite currently has 23 cases: 12 in the pull-request gate and 11 nightly journeys. The [case files](../evals/cases/) and [flows](../evals/flows.yaml) are the maintained inventory; do not treat this page as the count of record.
 
 ## What it does not measure
 
@@ -49,7 +49,7 @@ npm --prefix evals run eval:nightly
 EVAL_FULL=1 npm --prefix evals run eval:full -- --yes
 ```
 
-The pull-request gate and CI entry point use the same 10 deterministic cases; nightly adds cross-phase journeys. A run writes `.runs/`, which is git-ignored. Commit a record only when a decision depends on it.
+The pull-request gate and CI entry point use the same 12 deterministic cases; nightly adds cross-phase journeys. A run writes `.runs/`, which is git-ignored. Commit a record only when a decision depends on it.
 
 No model evals run on pull requests. CI runs case lint, config validation and the grader self-test.
 
