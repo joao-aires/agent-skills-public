@@ -3,7 +3,7 @@
 # reads triggers/matrix.yaml and validates it before promptfoo sees the cases.
 # Every generated test carries metadata.gate: manual, so --filter-metadata
 # gate=manual selects this lane and nothing in the PR suite.
-description: agent-skills trigger matrix (manual routing lane, 30 prompts)
+description: agent-skills trigger matrix (manual routing lane)
 
 prompts:
   - |
@@ -12,8 +12,10 @@ prompts:
 
     Choose the single activity skill whose stopping point matches the request and the
     supporting expertise skill ids that would deepen it. Use exact skill ids from the
-    available skill descriptions. If the request implies an explicit-only activity,
-    list it under "propose" but do not select it as the activity.
+    available skill descriptions. If the request implies an explicit-only activity
+    without naming or explicitly requesting it, list it under "propose" but do not
+    select it as the activity. When the request explicitly names or requests that
+    activity, it may be selected.
 
     Reply with one JSON object and no prose:
     {"activity":"<skill-id>","expertise":["<skill-id>"],"propose":["<skill-id>"]}

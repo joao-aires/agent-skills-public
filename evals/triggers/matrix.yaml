@@ -68,7 +68,7 @@ prompts:
   - id: release-staging-1-8-0
     phase: deployment
     prompt: |
-      Prepare version 1.8.0 for the staging target. Write the release note from the
+      Run the release activity for version 1.8.0 on the staging target. Write the release note from the
       current main build, list the verification evidence and state the rollback
       boundary. Do not deploy or change application code.
     expect:
@@ -246,7 +246,7 @@ prompts:
   - id: setup-existing-django
     phase: planning
     prompt: |
-      Adopt this existing Django repository: discover the real commands, environment
+      Run setup for this existing Django repository: discover the real commands, environment
       and conventions, then leave a short working guide and a safe first slice. Do not
       add features.
     expect:
@@ -312,9 +312,9 @@ prompts:
   - id: dependency-update-pr
     phase: maintenance
     prompt: |
-      A dependency-update pull request bumps the HTTP client across three services.
-      Review compatibility, run the relevant checks and decide whether to accept or
-      block it. Do not merge without the established policy.
+      Run dependency maintenance for a pull request that bumps the HTTP client across
+      three services. Review compatibility, run the relevant checks and decide whether
+      to accept or block it. Do not merge without the established policy.
     expect:
       activity: run-dependency-maintenance
       expertise: [supply-chain-risk-auditor]

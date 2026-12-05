@@ -138,7 +138,9 @@ export function validateMatrix(matrix, skills = loadSkills()) {
       if (!skill) {
         errors.push(`${where}: unknown activity skill ${activity}`);
       } else {
-        if (skill.kind && skill.kind !== 'activity') {
+        if (!skill.kind) {
+          errors.push(`${where}: ${activity} has no kind; cannot confirm it is an activity`);
+        } else if (skill.kind !== 'activity') {
           errors.push(`${where}: ${activity} is kind ${skill.kind}, not an activity`);
         }
         if (
@@ -159,7 +161,11 @@ export function validateMatrix(matrix, skills = loadSkills()) {
     for (const name of expertise) {
       if (seenExpertise.has(name)) errors.push(`${where}: duplicate expertise ${name}`);
       seenExpertise.add(name);
-      if (!skills.has(name)) errors.push(`${where}: unknown expertise skill ${name}`);
+      const skill = skills.get(name);
+      if (!skill) errors.push(`${where}: unknown expertise skill ${name}`);
+      else if (skill.kind && !['method', 'workflow', 'guide', 'system'].includes(skill.kind)) {
+        errors.push(`${where}: ${name} is kind ${skill.kind}, not supporting expertise`);
+      }
     }
 
     const propose = list(expect?.propose);
@@ -169,7 +175,10 @@ export function validateMatrix(matrix, skills = loadSkills()) {
       seenPropose.add(name);
       const skill = skills.get(name);
       if (!skill) errors.push(`${where}: unknown propose skill ${name}`);
-      else if (!skill.explicitOnly) errors.push(`${where}: propose ${name} is not marked explicit-only`);
+      else {
+        if (!skill.explicitOnly) errors.push(`${where}: propose ${name} is not marked explicit-only`);
+        if (skill.kind && skill.kind !== 'activity') errors.push(`${where}: propose ${name} is kind ${skill.kind}, not an activity`);
+      }
       if (name === activity) errors.push(`${where}: propose includes the expected activity ${name}`);
     }
 

@@ -76,6 +76,9 @@ export default function trigger(output, context) {
     for (const name of expectedPropose) {
       check(`proposes ${name}`, proposed.has(name));
     }
+    for (const name of proposed) {
+      check(`does not also select proposed ${name}`, !selected.has(name));
+    }
   }
 
   const failures = checks.filter((item) => !item.pass);
