@@ -29,7 +29,7 @@ Write these before prose:
 - external authorities to verify;
 - optional composition and fallback.
 
-A skill that cannot state its stopping point is probably an activity. A skill that cannot state its evidence is probably a topic.
+A skill that can state its stopping point is probably an activity. A skill that cannot state its evidence is probably a topic.
 
 ## Kind and role
 
@@ -102,7 +102,7 @@ Examples:
 | `design` | Activity | Owns the decision, authority, option set and stopping point; delegates domain methods. |
 | `release` | Activity | Owns target, authorization, verification and recovery; pipeline design is separate. |
 | `architecture-patterns` | Method | Owns forces, pattern candidates and costs; the architecture decision stays with `design-system`. |
-| `ai-evaluation` | Activity | Owns the evaluation program; method, runner and delivery remain separate. |
+| `ai-evaluation` | Method | Supplies evaluation program mechanics; the testing activity owns the claim and stopping point. |
 | `guide-ecr` | Guide | Owns the artifact shape; the contract owns required content. |
 | `cli-development` | Method | Owns the command surface; shell implementation and packaging mechanics are separate. |
 

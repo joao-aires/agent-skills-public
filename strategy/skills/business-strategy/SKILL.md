@@ -1,15 +1,17 @@
 ---
 name: business-strategy
-description: Develop, evaluate, compare, and continuously update business and product
-  strategy from first principles. Use for startup ideas, business plans, market entry,
-  wedge/beachhead selection, positioning, competitive analysis, economic power and
-  value capture, market structure, customer behavior and culture, future-market scenarios,
-  TAM/SAM/SOM, pricing, go-to-market, monetization, open-source commercialization,
+description: >-
+  Expertise and methods for business strategy. Develop, evaluate, compare, and continuously
+  update business and product strategy from first principles. Use for startup ideas, business
+  plans, market entry, wedge/beachhead selection, positioning, competitive analysis, economic
+  power and value capture, market structure, customer behavior and culture, future-market
+  scenarios, TAM/SAM/SOM, pricing, go-to-market, monetization, open-source commercialization,
   unit economics, moats, strategic control points, revenue scenarios, valuation, named
-  strategy frameworks, or when the user wants to determine what a product or company
-  should become. Treat the user's initial concept as a hypothesis, not the strategy.
+  strategy frameworks, or when the user wants to determine what a product or company should
+  become. Treat the user's initial concept as a hypothesis, not the strategy. It informs the
+  activity that composes it; that activity owns the decision and stopping point.
 metadata:
-  kind: activity
+  kind: method
   domain: product
   phase: planning
   version: '2.5'
@@ -20,7 +22,7 @@ metadata:
 
 # Business Strategy
 
-Determine the business's opportunity, playing field, advantage and value capture, and stop at an accepted strategy brief or decision. This is a **strategy-thinking system**, not a consulting-report checklist.
+Establish the reasoning for the business's opportunity, playing field, advantage and value capture. The strategy activity that composes this method owns the brief, the decision and the stopping point. This is a **strategy-thinking system**, not a consulting-report checklist.
 
 The objective is to determine:
 
