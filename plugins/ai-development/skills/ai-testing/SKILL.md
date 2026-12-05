@@ -30,7 +30,7 @@ Start from the accepted user task, architecture and consequential failure modes.
 | Verify application behavior, contracts and persisted journeys | `test` when installed |
 | Understand traces and execution signals | `design-system` observability guidance when available; project telemetry tooling |
 
-`ai-testing` owns the evaluation method: what to evaluate and what the evidence can establish. `ai-evaluation` owns the program-level activity that composes this method with a selected implementation and the project's decision authority. An implementation skill owns its runner and API; this method does not require one.
+`ai-testing` owns the evaluation method: what to evaluate and what the evidence can establish. `ai-evaluation` supplies the program-level mechanics that this method composes with a selected implementation; the testing activity owns the claim and stopping point. An implementation skill owns its runner and API; this method does not require one.
 
 ## Define acceptance and evidence levels
 

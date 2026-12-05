@@ -23,7 +23,7 @@ Design, diagnosis, delivery and cost are distinct modes. A rendered manifest is 
 
 ## Responsibilities
 
-| Skill | Type | Owns | Stops at | Not for |
+| Skill | Type | Owns | Returns | Not for |
 | --- | --- | --- | --- | --- |
 | [infra-jvm-optimization](skills/infra-jvm-optimization/SKILL.md) | method | Runtime and infrastructure budget, bottleneck experiment, heap and pool strategy, startup and shutdown, scheduling and autoscaling alignment | A measured improvement or an explicitly unverified configuration proposal | Non-JVM runtimes, cluster provisioning or capacity purchase |
 | [kubernetes-resource-engineering](skills/kubernetes-resource-engineering/SKILL.md) | method | Workload resources, Helm and Kustomize structure, security defaults, probes, storage, networking, ownership and rendered validation | Rendered variants with checks and named exemptions | Cluster provisioning, upgrades or live incident diagnosis |

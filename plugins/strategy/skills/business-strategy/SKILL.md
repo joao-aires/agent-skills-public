@@ -22,7 +22,7 @@ metadata:
 
 # Business Strategy
 
-Determine the business's opportunity, playing field, advantage and value capture, and stop at an accepted strategy brief or decision. This is a **strategy-thinking system**, not a consulting-report checklist.
+Establish the reasoning for the business's opportunity, playing field, advantage and value capture. The strategy activity that composes this method owns the brief, the decision and the stopping point. This is a **strategy-thinking system**, not a consulting-report checklist.
 
 The objective is to determine:
 

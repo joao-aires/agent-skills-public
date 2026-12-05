@@ -1,6 +1,6 @@
 # Evaluation program mechanics
 
-Use this reference when evaluation must support a decision across changes, releases or operating conditions, rather than one bounded check. It covers the mechanics that keep cases, graders and results comparable. The evaluation method itself lives in [AI testing](../SKILL.md) and the program-level decisions and authority live in `ai-evaluation`.
+Use this reference when evaluation must support a decision across changes, releases or operating conditions, rather than one bounded check. It covers the mechanics that keep cases, graders and results comparable. The evaluation method itself lives in [AI testing](../SKILL.md); `ai-evaluation` supplies the program mechanics, and the activity that composes it owns the decisions and authority.
 
 ## Keep a decision and claim register
 

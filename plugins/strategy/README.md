@@ -44,7 +44,7 @@ Start from the user's question, not from the reference tree.
 
 ## Responsibilities
 
-| Skill | Type | Owns | Stops at | Not for |
+| Skill | Type | Owns | Result | Not for |
 | --- | --- | --- | --- | --- |
 | [business-strategy](skills/business-strategy/SKILL.md) | method | Strategy logic: six questions, modes, evidence discipline, references | Strategy analysis and recommendation | The execution plan or product scope |
 | [craft-strategy-brief](skills/craft-strategy-brief/SKILL.md) | method | Craft and review of the strategy brief | A defensible brief | PRD, roadmap or pitch deck |

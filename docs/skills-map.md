@@ -38,8 +38,8 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 | Kind | Skills |
 | --- | ---: |
-| `method` | 104 |
-| `activity` | 30 |
+| `method` | 102 |
+| `activity` | 32 |
 | `guide` | 22 |
 | `workflow` | 9 |
 | `system` | 2 |
@@ -80,6 +80,8 @@ Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [act
 | [set-strategy](../plugins/strategy/skills/set-strategy/SKILL.md) | strategy | planning | Commit to one integrated strategy from competing options. Frame the decision, compare at least three materially different choices, state the cascade, exclusions, economics, falsifiers and opportunity cost, and produce an accepted or explicitly proposed strategy brief. |
 | [test-assumptions](../plugins/strategy/skills/test-assumptions/SKILL.md) | strategy | cross-phase | Design and interpret experiments that buy a specific decision: tie each test to an assumption, precommit the bar, grade the evidence and choose persevere, narrow, repackage, pivot, park or stop. Use when a live thesis needs behavioural evidence; use validate-idea for premise triage. |
 | [validate-idea](../plugins/strategy/skills/validate-idea/SKILL.md) | strategy | planning | Decide whether an early business idea deserves more investment. Challenge the premise, inventory existing evidence, map the decisive assumptions and return go, investigate or stop; use before interviews, pilots or build work, since this activity runs no experiments. |
+| [architecture-diagramming](../plugins/visualization/skills/architecture-diagramming/SKILL.md) | visualization | design | Create or refine responsive, theme-aware HTML architecture diagrams for structural, runtime, data and deployment explanations. Use when a portable HTML diagram is requested or chosen; preserve existing notation and accepted visual direction. |
+| [presentation-building](../plugins/visualization/skills/presentation-building/SKILL.md) | visualization | cross-phase | Create or refine portable single-file HTML slide decks, including narrative, visual direction, responsive/fullscreen layout and optional timeline navigation. Use for HTML presentation work; preserve requested formats and existing deck identity. |
 
 ## Artifact guides
 
