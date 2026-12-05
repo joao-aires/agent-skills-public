@@ -26,6 +26,7 @@ The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. Thi
 | Choose an activity and see its default result | [Activity catalog](references/catalog.md) |
 | Understand transitions, handoffs and stopping points | [Transitions](references/transitions.md) |
 | Track focus, parallel threads and re-entry | [Engagement state](references/engagement-state.md) |
+| Start a delegate, review it per task and close it | [Dispatch](references/dispatch.md) |
 | Select supporting methods and handle absent expertise | [Composition](references/composition.md) |
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
 | Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
