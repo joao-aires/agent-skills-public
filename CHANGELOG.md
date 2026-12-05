@@ -12,6 +12,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Local install helper that builds selected bundles and prints a client fragment without editing user configuration.
 - Review finding contract, deferral ledger and minimal-change decision ladder as references in their owning skills.
 - Contribution, security, issue and pull request guidance, and a per-bundle release process.
+- Dispatch protocol for delegated work: one implementing delegate per thread per phase, per-task and integrated review, a return envelope and host-limited degradation.
 
 ### Changed
 
