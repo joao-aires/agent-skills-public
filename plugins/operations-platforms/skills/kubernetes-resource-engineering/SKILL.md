@@ -1,10 +1,13 @@
 ---
 name: kubernetes-resource-engineering
-description: Design, generate, review and maintain Kubernetes application/infrastructure
-  resources, Helm charts and Kustomize overlays with secure defaults, reliable lifecycle,
-  controller ownership and rendered validation.
+description: >-
+  Expertise and methods for Kubernetes (K8s): application and infrastructure resources,
+  Helm charts, Kustomize overlays, probes, resource budgets, networking, rollout,
+  controller ownership and rendered validation. Use when design, implementation or
+  operations needs Kubernetes-specific judgment. Informs provisioning and live
+  diagnosis; the platform owner and the incident response activity keep those decisions.
 metadata:
-  kind: activity
+  kind: method
   domain: platform
   phase: cross-phase
   scope: stack-specific
@@ -15,7 +18,7 @@ metadata:
 
 # Kubernetes resource engineering
 
-Design and review Kubernetes resources as a connected application in the actual target, and stop at rendered, verified resources or a bounded patch. Follow selectors, references, ports, identities, configuration and storage from the workload to the objects it depends on. Establish which controller owns desired state and which values each environment overrides. The effective rendered resources are the ones whose behavior needs review.
+Establish how Kubernetes resources behave as a connected application in the actual target, and return the reviewed resources or bounded patch to the activity that composes this method. That activity owns the change and the stopping point. Follow selectors, references, ports, identities, configuration and storage from the workload to the objects it depends on. Establish which controller owns desired state and which values each environment overrides. The effective rendered resources are the ones whose behavior needs review.
 
 Assess the lifecycle as well as the shape of each object. Decide how the application starts, becomes ready, accepts traffic, drains and recovers, then check whether probes, rollout settings, resources and dependent jobs support that behavior. A copied base manifest or successful schema check cannot establish those relationships by itself.
 

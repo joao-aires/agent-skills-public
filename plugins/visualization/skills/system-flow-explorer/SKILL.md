@@ -5,10 +5,9 @@ description: Build an explorable, standalone HTML architecture and message-flow 
   service or repository's architecture, capabilities, dataflow, request lifecycle,
   sequence messages, or C4 context/container/component views; also use for brainstorming
   and refining proposed system designs with these views. Keep user scenarios, diagram
-  views, and architecture depth separate. Not for unrelated UI design, generic charts,
-  or application feature implementation.
+  views, and architecture depth separate. For unrelated UI design, generic charts or application feature implementation, use those owners.
 metadata:
-  kind: activity
+  kind: workflow
   domain: visualization
   phase: cross-phase
   scope: generic
@@ -20,7 +19,7 @@ compatibility: Python 3.10+ standard library for validation and rendering. Optio
 
 # System flow explorer
 
-Build an explanation a reader can explore without losing the user scenario, and stop at the rendered explorer with its source JSON. Choose a task the system supports and follow its messages, state changes and external interactions. Structural views show who owns that work. Sequence views show how it unfolds. Depth changes reveal detail within the same explanation rather than creating a different story at each level.
+Build an explanation a reader can explore without losing the user scenario. The workflow completes when the explorer renders and its source JSON is delivered. Choose a task the system supports and follow its messages, state changes and external interactions. Structural views show who owns that work. Sequence views show how it unfolds. Depth changes reveal detail within the same explanation rather than creating a different story at each level.
 
 Produce one self-contained HTML file backed by a canonical JSON model. Use the bundled renderer rather than generating scenario-specific JavaScript. Deliver the source JSON alongside the HTML so later refinement can preserve the identities and evidence behind the views.
 

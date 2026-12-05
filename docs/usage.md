@@ -129,7 +129,7 @@ Follow [installation](installation.md#optional-design-connections) for optional 
 ## Where to look next
 
 
-- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md).
+- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
 - Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifact-system/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md).
 - Software types: [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md).
 - Composition and fallback: [composition](../plugins/sdlc/skills/activity-system/references/composition.md).
