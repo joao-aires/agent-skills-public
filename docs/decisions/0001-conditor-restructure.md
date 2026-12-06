@@ -58,7 +58,7 @@ The goal is a collection that people can use directly and that fits any software
     - `craft-strategy-brief` becomes a reference of `business-strategy`.
     - `test-assumptions` merges into `validate-idea`, which gets two modes: triage and experiment.
 
-Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12.
+Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The target list is in [concepts](../concepts.md#the-core-plugins).
 
 ### Connections and descriptions
 
@@ -83,7 +83,7 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12.
 ### Documentation
 
 19. **Each concept has exactly one owner page.** The docs serve four reader needs: understand, apply, judge and extend.
-    - `docs/concepts.md` owns the model that applies across the repository.
+    - [`docs/concepts.md`](../concepts.md) owns the model that applies across the repository.
     - Plugin READMEs keep the template and describe only their own model.
     - Inventories are generated.
     - `docs/factory.md` covers factory use.
@@ -118,7 +118,7 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12.
 
 Each step is its own pull request and leaves the collection valid.
 
-1. This record and a concepts page that describes the target model and serves as the specification.
+1. This record and the [concepts](../concepts.md) draft, which serves as the specification.
 2. `system` and `artifacts`, with guides moved into references.
 3. Activity changes:
    - add `intake`, `analyze` and `review`

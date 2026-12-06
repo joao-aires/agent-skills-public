@@ -10,7 +10,7 @@ Staff is the engineering methodology for coding agents. These pages describe how
 | See a realistic request become an artifact | [Worked examples](../examples/README.md) |
 | Understand what the eval suite measures and does not | [Evidence](evidence.md) |
 | Understand how activities, methods and technical guidance compose | [Architecture](architecture.md) |
-| See the accepted restructure and its reasons | [Decision 0001](decisions/0001-conditor-restructure.md) |
+| See the target model and the accepted restructure | [Concepts (target)](concepts.md) · [Decision 0001](decisions/0001-conditor-restructure.md) |
 | Locate capabilities across the lifecycle and its phases | [SDLC coverage](sdlc.md) |
 | Look up skills by area, applicability or origin | [SDLC skill reference](sdlc-reference.md) |
 | Record a change, choose an artifact home or hand off work | [Engineering artifacts and workspaces](artifact-workflow.md) |
