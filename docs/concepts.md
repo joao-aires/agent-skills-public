@@ -30,7 +30,7 @@ Two rules keep the lines separable:
 - Core never names a stacks skill. It reaches technical expertise only by capability (see [connections](#connections)).
 - Each line has its own catalogue and builds on its own.
 
-Installs read `<plugin>@conditor`, for example `sdlc@conditor`. Each plugin declares one **pack** in `plugin.json` (`sdlc`, `product`, `craft` or `technical`), and its skills inherit it.
+Installs will read `<plugin>@conditor`, for example `sdlc@conditor`, once the published marketplace is renamed. Until then, the marketplace keeps the repository name, `agent-skills-public`. Each plugin declares one **pack** in `plugin.json` (`sdlc`, `product`, `craft` or `technical`), and its skills inherit it.
 
 ## Kinds of skill
 

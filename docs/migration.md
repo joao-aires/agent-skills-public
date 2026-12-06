@@ -12,6 +12,10 @@ Use this guide to replace an older installation or update saved skill references
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](installation.md).
 
+## Collection name
+
+The collection is named **Conditor**. It was briefly published as Staff, which pointed at staff engineering, while the collection covers business strategy, product management, delivery and operations. Plugin names, skill names and install commands are unchanged: the marketplace still carries the repository name, `agent-skills-public`. When the marketplace is renamed, this section will list the new install commands. [Decision 0001](decisions/0001-conditor-restructure.md) records the reasons.
+
 ## Plugin package split
 
 Choose replacements for the capabilities you use. Plugin-qualified invocations change with their owning package: for example, `/development-workflow:test` becomes `/sdlc:test` where supported. Most skill names remain the same; use [Local skill naming](#local-skill-naming) for renames.

@@ -23,7 +23,7 @@ The goal is a collection that people can use directly and that fits any software
 
 ### Name and packaging
 
-1. **The collection is named Conditor** (Latin: founder, builder). The repository and marketplace carry the name. Plugins keep descriptive names, so installs read `sdlc@conditor` and `strategy@conditor`. The name screen is recorded under [Evidence](#evidence).
+1. **The collection is named Conditor** (Latin: founder, builder). The repository and marketplace carry the name. Plugins keep descriptive names, so installs read `sdlc@conditor` and `strategy@conditor`. The name screen is recorded under [Evidence](#evidence). The documentation adopts the name first. Renaming the published marketplace, and the install commands with it, waits for the repository and organization identifiers. Visual identity work (logo, mascot, imagery) is on hold; when it resumes, a less cartoonish take on the "kitchen map" direction, which maps a pâtisserie's stations to the lifecycle, is the starting point.
 2. **One repository, two lines that can be split later.**
    - **Core line:** `sdlc`, `strategy`, `documentation`, `visualization` and the stack-neutral discipline packs.
    - **Stacks line:** the technical packs.

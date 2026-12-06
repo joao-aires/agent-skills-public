@@ -1,10 +1,10 @@
-# Staff
+# Conditor
 
-> **The staff your agent leans on.**
+> **The method your agents build products with.**
 
-Staff is the engineering methodology for coding agents: independently installable activities, artifacts and evidence that take software work from a rough request through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
+Conditor (Latin: founder, builder) is a product-development methodology for coding agents: independently installable activities, artifacts and evidence that take work from business strategy and product definition through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
 
-The repository is `agent-skills-public`; Staff is the collection it publishes.
+The repository is `agent-skills-public`; Conditor is the collection it publishes. The collection was previously named Staff.
 
 [![CI / Plugins](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/joao-aires/agent-skills-public.svg)](LICENSE)
