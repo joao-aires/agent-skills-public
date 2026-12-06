@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740" width="1000" height="740" role="img" aria-labelledby="t9 d9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t9">The lifecycle as a loop</title>
+<desc id="d9">Seven phases run clockwise from planning to maintenance, each with its Conditor activities. Intake is the way in. Operating evidence flows back to product and strategy, and can reopen requirements or design. Methods in the centre deepen any phase.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="a9r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="a9s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="1000" height="740" class="bg"/>
+<text x="40" y="36" class="tx" font-size="22" font-weight="700" text-anchor="start">The lifecycle as a loop</text>
+<text x="40" y="56" class="mu" font-size="13" font-weight="400" text-anchor="start">Seven outcomes, not stage gates: enter where something is missing, reopen when evidence changes</text>
+<path d="M588.0 196.0909354787843 L685.6410188638104 227.25943048998954" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M785.692667834842 290.3503659687739 L829.1731202926067 416.62485667786495" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M799.1167993765287 486.62485667786495 L693.9672785782551 574.0247773533613" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M563.8593086911454 609.0247773533613 L436.1406913088547 609.0247773533613" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M306.032721421745 574.0247773533613 L200.8832006234714 486.62485667786484" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M170.82687970739335 416.62485667786484 L214.3073321651579 290.3503659687739" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M314.3589811361895 227.25943048998957 L412.0 196.0909354787843" class="ln" fill="none" stroke-width="2" marker-end="url(#a9)" stroke-linejoin="round"/>
+<rect x="415.0" y="136.0" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="500.0" y="160.0" class="tx" font-size="14" font-weight="700" text-anchor="middle">Planning</text>
+<text x="500.0" y="180.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">setup, plan</text>
+<circle cx="571.0" cy="136.0" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="571.0" y="140.5" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">1</text>
+<rect x="688.6410188638104" y="223.35036596877384" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="773.6410188638104" y="247.35036596877384" class="tx" font-size="14" font-weight="700" text-anchor="middle">Requirements</text>
+<text x="773.6410188638104" y="267.3503659687739" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">analyze</text>
+<circle cx="844.6410188638104" cy="223.35036596877384" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="844.6410188638104" y="227.85036596877384" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">2</text>
+<rect x="756.2247692636383" y="419.62485667786495" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="841.2247692636383" y="443.62485667786495" class="tx" font-size="14" font-weight="700" text-anchor="middle">Design</text>
+<text x="841.2247692636383" y="463.62485667786495" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">design</text>
+<circle cx="912.2247692636383" cy="419.62485667786495" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="912.2247692636383" y="424.12485667786495" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">3</text>
+<rect x="566.8593086911454" y="577.0247773533613" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="651.8593086911454" y="601.0247773533613" class="tx" font-size="14" font-weight="700" text-anchor="middle">Implementation</text>
+<text x="651.8593086911454" y="621.0247773533613" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">implement, fix</text>
+<circle cx="722.8593086911454" cy="577.0247773533613" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="722.8593086911454" y="581.5247773533613" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">4</text>
+<rect x="263.1406913088547" y="577.0247773533613" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="348.1406913088547" y="601.0247773533613" class="tx" font-size="14" font-weight="700" text-anchor="middle">Testing</text>
+<text x="348.1406913088547" y="621.0247773533613" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">test, review</text>
+<circle cx="419.1406913088547" cy="577.0247773533613" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="419.1406913088547" y="581.5247773533613" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">5</text>
+<rect x="73.77523073636172" y="419.62485667786484" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="158.77523073636172" y="443.62485667786484" class="tx" font-size="14" font-weight="700" text-anchor="middle">Deployment</text>
+<text x="158.77523073636172" y="463.62485667786484" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">release, readiness review</text>
+<circle cx="229.77523073636172" cy="419.62485667786484" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="229.77523073636172" y="424.12485667786484" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">6</text>
+<rect x="141.35898113618953" y="223.35036596877387" width="170" height="64" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="226.35898113618953" y="247.35036596877387" class="tx" font-size="14" font-weight="700" text-anchor="middle">Maintenance</text>
+<text x="226.35898113618953" y="267.3503659687739" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">improve, harden, run-*</text>
+<circle cx="297.3589811361895" cy="223.35036596877387" r="11" class="bg ln" stroke-width="1.8"/>
+<text x="297.3589811361895" y="227.85036596877387" class="tx" font-size="12.5" font-weight="700" text-anchor="middle">7</text>
+<rect x="350" y="310" width="300" height="124" rx="8" class="met" stroke-width="1.5"/>
+<text x="500" y="334" class="tx" font-size="13" font-weight="700" text-anchor="middle">Methods deepen any phase</text>
+<text x="500" y="354" class="mu" font-size="11" font-weight="400" text-anchor="middle">product-direction, requirements-engineering,</text>
+<text x="500" y="371" class="mu" font-size="11" font-weight="400" text-anchor="middle">software-architecture, software-security,</text>
+<text x="500" y="388" class="mu" font-size="11" font-weight="400" text-anchor="middle">domain-modeling, research, prototype,</text>
+<text x="500" y="405" class="mu" font-size="11" font-weight="400" text-anchor="middle">testing-resilience, project-conventions</text>
+<rect x="30" y="130" width="140" height="48" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="100.0" y="151.0" class="tx" font-size="12.5" font-weight="600" text-anchor="middle">Product and</text>
+<text x="100.0" y="168.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">strategy plugin</text>
+<rect x="210" y="130" width="130" height="48" rx="8" class="act" stroke-width="1.5"/>
+<text x="275.0" y="151.0" class="tx" font-size="13.5" font-weight="600" text-anchor="middle">intake</text>
+<text x="275.0" y="168.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">the way in</text>
+<path d="M172 154 L208 154" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M342 154 L422 154" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a9)" stroke-linejoin="round"/>
+<path d="M140.35898113618953 255.35036596877387 L100 255.35036596877387 L100 180" class="rf" fill="none" stroke-width="1.8" marker-end="url(#a9r)" stroke-linejoin="round"/>
+<text x="108" y="209.35036596877387" class="rtx" font-size="10.5" font-weight="400" text-anchor="start">run-product-feedback-analysis</text>
+<text x="108" y="222.35036596877387" class="rtx" font-size="10.5" font-weight="400" text-anchor="start">feeds product and strategy</text>
+<path d="M314.3589811361895 241.35036596877387 L685.6410188638104 241.35036596877384" class="rf" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a9r)" stroke-linejoin="round"/>
+<text x="500" y="231.35036596877384" class="rtx" font-size="11" font-weight="600" text-anchor="middle">operating evidence reopens requirements or design</text>
+<path d="M436.1406913088547 580.933841874577 L753.2247692636383 479.7157921566493" class="rf" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a9r)" stroke-linejoin="round"/>
+<text x="600" y="548" class="rtx" font-size="11" font-weight="600" text-anchor="middle">a failed check reopens design</text>
+<rect x="40" y="704" width="16" height="12" rx="3" class="zfill zone" stroke-width="1.5"/>
+<text x="62" y="714.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">phase</text>
+<rect x="115.5" y="704" width="16" height="12" rx="3" class="act" stroke-width="1.5"/>
+<text x="137.5" y="714.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">activity</text>
+<rect x="209.9" y="704" width="16" height="12" rx="3" class="met" stroke-width="1.5"/>
+<text x="231.9" y="714.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">method</text>
+<path d="M300 710 L330 710" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a9)" stroke-linejoin="round"/>
+<text x="336" y="714" class="mu" font-size="11.5" font-weight="400" text-anchor="start">next phase</text>
+<path d="M430 710 L460 710" class="rf" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a9r)" stroke-linejoin="round"/>
+<text x="466" y="714" class="mu" font-size="11.5" font-weight="400" text-anchor="start">evidence reopens</text>
+<path d="M600 710 L630 710" class="rf" fill="none" stroke-width="1.6" marker-end="url(#a9r)" stroke-linejoin="round"/>
+<text x="636" y="714" class="mu" font-size="11.5" font-weight="400" text-anchor="start">feedback to product</text>
+</svg>
