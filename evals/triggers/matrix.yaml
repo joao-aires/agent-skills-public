@@ -387,3 +387,67 @@ prompts:
       activity: run-postmortem
       expertise: [artifacts]
     anti: [implement, fix]
+
+  # Requirements prompts that do not name the activity (decision 27 balance).
+  - id: requirements-double-booking-rules
+    phase: requirements
+    prompt: |
+      Before anyone designs the booking flow, we keep arguing about what double booking
+      even means: two patients on one slot, a clinician blocking time after slots are
+      published, cancellations inside 24 hours. Pin down what has to be true and how we
+      would check it.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering]
+    anti: [design, implement]
+
+  - id: requirements-srs-from-prd
+    phase: requirements
+    prompt: |
+      The PRD for the clinic booking product is accepted. Write the requirements spec the
+      design team can rely on, with stable IDs, quality targets and acceptance for each
+      requirement.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering, artifacts]
+    anti: [design, plan]
+
+  - id: requirements-untestable-acceptance
+    phase: requirements
+    prompt: |
+      QA says the acceptance criteria on the export story cannot be tested: "export should
+      be fast and handle large accounts". Rework them so someone can check them, and list
+      what we still need to ask finance.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering]
+    anti: [test, implement]
+
+  - id: requirements-audit-log-promise
+    phase: requirements
+    prompt: |
+      Sales promised a customer "audit logs". Nobody knows which events, who reads them or
+      how long we keep them. Work out what we actually need before anyone estimates it.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering]
+    anti: [plan, implement]
+
+  - id: test-plan-milestone-gates
+    phase: testing
+    prompt: |
+      Before the first milestone starts we need to know how we will prove it works: which
+      test levels we use, what runs in CI and which gates the milestone has to pass.
+    expect:
+      activity: test
+    anti: [implement, plan]
+
+  - id: release-notes-from-history
+    phase: deployment
+    prompt: |
+      Prepare release 2.3.0: draft the release notes from the pull requests merged since
+      2.2.0, list the verification evidence and stop before tagging or publishing anything.
+    expect:
+      activity: release
+      expertise: [artifacts]
+    anti: [implement, run-production-readiness-review]

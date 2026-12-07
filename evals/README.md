@@ -52,7 +52,7 @@ Skill descriptions are the collection's single routing surface: an agent sees a 
 activity and any supporting expertise from those descriptions. The deterministic cases test behavior
 after a route is chosen. The trigger matrix tests the choice itself, separately.
 
-`triggers/matrix.yaml` holds 30 realistic requests across the lifecycle and the installed domains. Each
+`triggers/matrix.yaml` holds 38 realistic requests across the lifecycle and the installed domains. Each
 entry names `expect.activity` (the one activity whose stopping point matches), `expect.expertise`
 (supporting skill ids that should be selected) and `anti` (skills that must not be selected). An optional
 `expect.propose` names an explicit-only action the report must surface without selecting. The matrix also
