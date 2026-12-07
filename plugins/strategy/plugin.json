@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "strategy",
   "version": "0.4.0",
-  "description": "Business strategy triggers, market/competitive/positioning decisions, strategy briefs and local strategy guides.",
+  "description": "Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions.",
   "author": {
     "name": "João Aires"
   },

@@ -290,7 +290,7 @@ The collection has 9 generic capability packages and 12 optional technical packa
 
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
-| `strategy` | Generic | 12 | Business strategy triggers, market/competitive/positioning decisions, strategy briefs and local strategy guides. |
+| `strategy` | Generic | 12 | Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions. |
 | `sdlc` | Generic | 43 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
 | `frontend-development` | Generic | 7 | Integrated interface design, design research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
