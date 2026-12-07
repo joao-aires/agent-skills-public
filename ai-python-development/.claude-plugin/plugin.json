@@ -1,0 +1,10 @@
+{
+  "name": "ai-python-development",
+  "version": "0.3.6",
+  "description": "Python provider/FastMCP integration, DeepEval evaluation suites and Python OpenTelemetry observability.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "LicenseRef-Mixed"
+}

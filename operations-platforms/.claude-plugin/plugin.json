@@ -1,0 +1,10 @@
+{
+  "name": "operations-platforms",
+  "version": "0.2.3",
+  "description": "Selected JVM, Kubernetes, AWS, infrastructure-delivery and Azure AKS implementation, diagnosis and optimization.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "LicenseRef-Mixed"
+}

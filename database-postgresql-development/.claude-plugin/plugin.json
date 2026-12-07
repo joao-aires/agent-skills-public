@@ -1,0 +1,10 @@
+{
+  "name": "database-postgresql-development",
+  "version": "0.2.2",
+  "description": "PostgreSQL schema, transactions, performance and operations, plus an acquired Supabase Postgres best-practices skill and reviewed upstream references.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "LicenseRef-Mixed"
+}

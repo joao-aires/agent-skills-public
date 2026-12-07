@@ -1,0 +1,10 @@
+{
+  "name": "ai-development",
+  "version": "0.15.2",
+  "description": "Provider-independent AI application design, evaluation programs, testing methods and operations; models, context, tools, harnesses and protocols.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "MIT"
+}

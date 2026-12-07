@@ -1,0 +1,10 @@
+{
+  "name": "saas-development",
+  "version": "0.2.3",
+  "description": "SaaS tenant/customer and commercial lifecycle design, supporting services, billing and entitlements, organization identity, dashboards and scoped readiness.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "MIT"
+}

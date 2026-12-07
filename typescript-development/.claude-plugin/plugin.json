@@ -1,0 +1,10 @@
+{
+  "name": "typescript-development",
+  "version": "0.1.3",
+  "description": "TypeScript engineering for accepted runtimes, libraries, services and clients; module/package contracts, validation and verification independent of React.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "MIT"
+}

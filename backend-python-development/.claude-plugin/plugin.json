@@ -1,0 +1,10 @@
+{
+  "name": "backend-python-development",
+  "version": "0.1.4",
+  "description": "Python, FastAPI, SQLAlchemy, Alembic, persistence and Python automation implementation.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "LicenseRef-Mixed"
+}

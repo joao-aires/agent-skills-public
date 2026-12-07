@@ -1,0 +1,10 @@
+{
+  "name": "visualization",
+  "version": "0.1.4",
+  "description": "Architecture diagrams, interactive system explanation and presentations.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "MIT"
+}

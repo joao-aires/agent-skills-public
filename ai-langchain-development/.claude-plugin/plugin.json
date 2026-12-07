@@ -1,0 +1,10 @@
+{
+  "name": "ai-langchain-development",
+  "version": "0.1.1",
+  "description": "LangChain and LangGraph implementation, dependencies and persistence.",
+  "author": {
+    "name": "João Aires"
+  },
+  "repository": "https://github.com/joao-aires/agent-skills-public",
+  "license": "LicenseRef-Mixed"
+}
