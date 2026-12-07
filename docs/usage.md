@@ -1,6 +1,6 @@
 # Using the plugins
 
-[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Architecture](architecture.md) explains how guidance composes, [SDLC coverage](sdlc.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
+[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Concepts](concepts.md) explains how guidance composes, [SDLC coverage](sdlc.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
 
 ## Invoke an activity
 

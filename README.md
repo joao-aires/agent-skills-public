@@ -102,7 +102,7 @@ Start with the [documentation map](docs/README.md) for the full set by reader ne
 | [Installation](docs/installation.md) | How do I build, load, update and uninstall the bundles? |
 | [Usage](docs/usage.md) | Which activity should I request, and what should I expect? |
 | [Worked examples](examples/README.md) | What do an idea, a design and an incident look like as artifacts? |
-| [Architecture](docs/architecture.md) | How do activities, methods and technical guidance compose? |
+| [Concepts](docs/concepts.md) | How do activities, artifacts, evidence and plugins fit together? |
 | [SDLC coverage](docs/sdlc.md) | Where does each capability fit in the lifecycle? |
 | [Engineering artifacts](docs/artifact-workflow.md) | How do I record a change, choose a home and hand off work? |
 | [Evidence](docs/evidence.md) | What does the eval suite measure, and what are its limits? |

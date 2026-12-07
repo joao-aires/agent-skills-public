@@ -10,7 +10,7 @@ Use this page when changing the collection. For installation and everyday use, s
 
 | Need | Reference |
 | --- | --- |
-| Understand composition, discovery and fallback | [Plugin and skill architecture](architecture.md) |
+| Understand the model: kinds, loading, connections and fallback | [Concepts](concepts.md) |
 | Write or revise a package README | [Plugin README template](maintainers/plugin-readme-template.md) |
 | Inspect plugin boundaries and every skill owner | [Plugin ownership map](maintainers/sources.md#plugin-ownership) |
 | Add a framework, language or platform | [Adding stack support](maintainers/adding-stack-support.md) |
@@ -18,7 +18,7 @@ Use this page when changing the collection. For installation and everyday use, s
 | Check origins, licenses, adaptations or selection decisions | [Sources and compatibility](maintainers/sources.md) |
 | Run evals or inspect evidence and open limits | [Evaluation suite](../evals/README.md) |
 | Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
-| Classify a skill, pack or domain | [Metadata contract](metadata.md) |
+| Classify a skill, pack or domain | [Metadata reference](metadata.md) |
 | Find skills by development phase | [SDLC coverage](sdlc.md) and [skill reference](sdlc-reference.md) |
 | Rename or replace an installed skill | [Migration](migration.md) |
 

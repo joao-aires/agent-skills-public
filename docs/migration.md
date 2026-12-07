@@ -230,7 +230,7 @@ The repository's own guides moved from `documentation/` to `docs/`. Relative lin
 | --- | --- |
 | `documentation/` | `docs/` |
 | `documentation/start-here.md` | `docs/usage.md#choose-a-path` |
-| `documentation/railway-analogy.md` | Removed; `docs/architecture.md` explains composition and fallback |
+| `documentation/railway-analogy.md` | Removed; `docs/concepts.md` explains composition and fallback |
 | `documentation/maintainers/capability-expansion.md` | Removed; `docs/maintainers/sources.md` and the maintainer guide own current decisions |
 | `documentation/maintainers/guidance-audit.md` | Removed; `skill-authoring` and the maintainer guide own the authoring rule |
 

@@ -53,12 +53,12 @@ Use the virtual environment and dependencies in [installation](docs/installation
 
 | Need | Source |
 | --- | --- |
-| Composition, discovery and fallback | [Architecture](docs/architecture.md) |
-| Artifact model, planes and homes | [SDLC plugin README](plugins/sdlc/README.md) |
+| Shared model: kinds, loading, connections, fallback and authority | [Concepts](docs/concepts.md) |
+| Activity, artifact, plane and home models | [SDLC plugin README](plugins/sdlc/README.md), [artifact model](plugins/sdlc/skills/artifacts/references/model.md) |
 | Software types and required design evidence | [Software types](plugins/sdlc/skills/artifacts/references/software-types.md) |
 | Design options, proposal, validation and review | [Design activity](plugins/sdlc/skills/design/SKILL.md), [design proposal](plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
 | Focus, parallel threads and reopens | [Engagement state](plugins/sdlc/skills/system/references/engagement-state.md) |
-| Skill, pack and phase metadata | [Metadata contract](docs/metadata.md) |
+| Allowed metadata values and validation rules | [Metadata reference](docs/metadata.md) |
 | Contribution procedure, naming and build/check commands | [Maintainer guide](docs/maintainer-reference.md) |
 | Sources, licenses, adaptations and ownership | [Source catalogue](docs/maintainers/sources.md) |
 | Eval suite, cases and recorded limits | [Evaluation suite](evals/README.md) |

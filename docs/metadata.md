@@ -1,120 +1,82 @@
-# Metadata contract
+# Metadata reference
 
-Metadata is the repo-wide classification layer for skills, packs and the artifacts/activities they own. It exists for discovery, maintenance and generated inventories. It is not an execution router or a permission system.
+This page lists the allowed metadata values and the rules the validators apply. [Concepts](concepts.md#metadata) explains what the fields mean and why they exist. Metadata classifies skills for discovery, maintenance and generated inventories. It does not route work or grant permissions.
 
-## Skill metadata
+## Declared skill fields
 
-Every local skill declares the following in `SKILL.md` frontmatter.
+Every local skill declares these fields under `metadata` in its `SKILL.md` frontmatter. Values are strings.
 
-| Field | Allowed values | Meaning |
+| Field | Allowed values | Rule |
 | --- | --- | --- |
-| `kind` | `system`, `activity`, `method`, `workflow`, `reference` | The skill's conceptual role. |
-| `domain` | `development`, `design`, `delivery`, `operations`, `security`, `governance`, `product`, `saas`, `frontend`, `backend`, `database`, `ai`, `tooling`, `platform`, `documentation`, `visualization`, `browser-extension`, `native`, `go`, `typescript` | The lifecycle stage or capability area. |
-| `phase` | `planning`, `requirements`, `design`, `implementation`, `testing`, `deployment`, `maintenance`, `cross-phase` | The primary SDLC phase, using the lifecycle names in [SDLC](sdlc.md). `deployment` covers release and rollout; `testing` covers verification and review. Use `cross-phase` for systems, assurance and methods that genuinely span the lifecycle. |
-| `scope` | `generic`, `stack-specific` | Applicability across stacks. |
-| `invocation` | `user`, `agent`, `both` | Preferred invocation surface. Native client controls still govern actual availability. |
+| `kind` | `system`, `activity`, `method`, `workflow`, `reference` | Required. `reference` is allowed but unused: material that is looked up belongs in a reference file inside a skill. The [concepts page](concepts.md#kinds-of-skill) defines each kind. |
+| `domain` | `development`, `design`, `delivery`, `operations`, `security`, `governance`, `product`, `saas`, `frontend`, `backend`, `database`, `ai`, `tooling`, `platform`, `documentation`, `visualization`, `browser-extension`, `native`, `go`, `typescript` | Required. The capability area. |
+| `phase` | `planning`, `requirements`, `design`, `implementation`, `testing`, `deployment`, `maintenance`, `cross-phase` | Required. One primary phase, not a list. `deployment` covers release and rollout; `testing` covers verification and review. Use `cross-phase` for systems and for work that spans the lifecycle. The phase names follow [SDLC coverage](sdlc.md). |
+| `scope` | `generic`, `stack-specific` | Required. A `stack-specific` skill also declares a non-empty `stack`. |
+| `invocation` | `user`, `agent`, `both` | Required. Who the skill mainly serves. |
+| `role` | `task`, `support` | Declared only by a `kind: system` skill. Derived for every other kind. |
 
-Three labels are derived rather than repeated on every skill:
+## Derived labels
 
-| Label | Source |
+| Label | Derived from |
 | --- | --- |
-| `origin` | `local` for an authored skill; acquired skills are `upstream`. |
-| `pack` | `extensions["com.joao-aires.agent-skills"].pack` in the owning `plugins/<plugin>/plugin.json`. |
-| `role` | `task` for `kind: activity`, otherwise `support`. A `kind: system` skill declares its role because it is not a requested task. |
+| `origin` | `local` for an authored skill; `upstream` for an acquired skill |
+| `pack` | `extensions["com.joao-aires.agent-skills"].pack` in the owning `plugins/<plugin>/plugin.json` |
+| `role` | `task` for `kind: activity`, otherwise `support`; a system skill declares it |
 
-Acquired skills receive the full label set from `agent-depot.json` at build time. Their source bytes are not edited.
+A local skill may repeat a derived label only if the value matches; the validator rejects a conflict. Acquired skills receive their full label set from `agent-depot.json` at build time, and their source files are not edited.
 
-`kind` and `role` are different. `role` is the task/support packaging label. `kind` is the conceptual layer. The derived role follows the kind, except that a system declares its packaging role. `phase` is a single primary phase, not a list. The activity catalog and transitions carry multi-phase behavior.
+## Packs
 
-### Kinds in use
-
-| Kind | Owns | Examples |
+| Pack | Contains | Plugins |
 | --- | --- | --- |
-| `system` | A shared model or router other skills compose: vocabulary, catalogs, stopping points and authority | `artifacts`, `system` |
-| `activity` | A requested engagement with an intent, output, stopping point and transitions | `design`, `implement`, `release`, `test` |
-| `method` | Reusable expertise that deepens work without starting another activity: judgment, tradeoffs and evidence | `software-architecture`, `requirements-engineering`, `tdd` |
-| `workflow` | An ordered sequence inside or around an activity, usually requested explicitly | `git-contributions`, `grill-me`, `retro` |
-| `reference` | Stable lookup detail loaded for one branch or a deeper question; reserved for material that is looked up rather than applied, and no current skill is classified this way | — |
+| `sdlc` | The full lifecycle: development, delivery, operations, security and governance | `sdlc` |
+| `product` | Business strategy before the SDLC | `strategy` |
+| `craft` | Presentation and authoring craft | `documentation`, `visualization` |
+| `technical` | Stack, discipline and platform expertise | Every other plugin |
 
-The distinctions that matter most:
+A plugin declares one pack in its manifest, and its local skills inherit it.
 
-- **Activity versus method.** An activity changes what the requester has afterward and owns a stopping point. A method deepens a concern inside that engagement without starting another activity.
-- **Method versus workflow.** A method supplies judgment and tradeoffs. A workflow supplies an ordered sequence, often for a named operation such as contributing a change.
-- **Skill versus reference file.** Material that is looked up rather than applied is a reference file inside a skill, not a skill. Artifact writing guides are reference files: each artifact type has one reference in `artifacts` that holds its contract, guide and example.
-- **System versus everything else.** A system owns shared vocabulary and rules that other skills compose. It should not be selected as if it were a single engagement.
+## Native controls and labels
 
-The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists every artifact type and its reference, generated from the artifact registry.
+`user-invocable`, `disable-model-invocation` and the `invocation` label answer different questions.
 
-### Invocation controls are not the same as our labels
-
-`user-invocable`, `disable-model-invocation` and our `invocation` label answer different questions. A skill can be agent-usable even when it is not directly user-invocable.
-
-| Control | What it means | Blocks agent use? |
+| Control | Meaning | Blocks agent use? |
 | --- | --- | --- |
-| `user-invocable` (native) | A user can invoke the skill directly, e.g. as `/name` | **No**. It only controls the direct user command surface. |
-| `disable-model-invocation` (native) | The model must not select or auto-invoke the skill | **Yes**, unless the user explicitly requests it or the task instructs the agent to read it. |
-| `invocation` (ours) | Preferred discovery surface: `user`, `agent` or `both` | **No**. It is a label, not a permission. |
-| `role` (ours) | Packaging role: `task` or `support` | **No**. |
+| `user-invocable` (native, boolean) | A person can invoke the skill directly, for example as `/name` | No. It controls only the slash-command surface. |
+| `disable-model-invocation` (native, boolean) | The agent must not select the skill on its own | Yes, unless a person or the task asks for it |
+| `invocation` (label) | Who the skill mainly serves | No |
+| `role` (label) | Packaging role | No |
 
-So `user-invocable: false` means “not a direct slash command,” not “hidden from the agent.” An agent can still read and apply the skill. `disable-model-invocation: true` is the actual auto-invocation gate. The `invocation` label describes who the skill serves — a human-facing request, agent selection, or both — and `both` does not imply a slash command. `user-invocable: false` can still sit beside it. Only `invocation: user` with `user-invocable: false` is contradictory, and the validator rejects it.
+`user-invocable: false` means "not a slash command", not "hidden from the agent". The validator rejects `invocation: user` together with `user-invocable: false`. A client file `agents/openai.yaml` must not allow implicit invocation when `disable-model-invocation` is true.
 
-### Router skills
+## Router skills
 
-A router skill is a user-invoked alias that names model-invoked skills and when to reach for each. `grill-me` is the minimal form: a human-facing description, one line of body and the target skill. It lowers what a person has to remember. It is not a second routing system.
+A router skill is a user-invoked alias that names model-invoked skills. `grill-me`, which points at `grilling`, is the current example. The validator checks that:
 
-- **Explicit only.** Set `disable-model-invocation: true`. Descriptions remain the model's selection surface.
-- **Thin.** The body names the targets and carries no method of its own.
-- **Targets are model-invoked.** A router cannot fire an explicit-only skill, and the target must stay reachable by its own description.
-- **No chains.** A router never points at another router.
-- **No duplication.** Do not copy the target's instructions into the alias.
+- the router sets `disable-model-invocation: true` and stays user-invocable;
+- every target exists, is model-invoked and is not the router itself;
+- no router points at another router.
 
-A capability that needs a different entry point is not automatically a router. Add one only when the alias removes a real memory or discovery burden.
+Keep the body thin: it names the targets and carries no method of its own.
 
-**Software type is not skill metadata.** A skill such as `design` is reusable across frontend, backend, AI and library/CLI work. The type belongs to the component and is recorded in the change, engagement thread or component inventory. Do not add a `software_type` field to `SKILL.md` or to acquired labels. Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) for the four types and the type-versus-constraint rules.
+## Compositions
 
-## Pack types
+Names and skill links under a skill's `## Composition` section must resolve inside the same plugin. A capability in another plugin is described by its type, not by name; [concepts](concepts.md#connections) lists the connection types.
 
-| Pack | Contains | Examples |
-| --- | --- | --- |
-| `sdlc` | The full lifecycle: development, delivery, operations, security and governance | `system`, `release`, `run-incident-response`, `run-compliance-assessment` |
-| `technical` | Stack and platform implementation expertise | Frontend, backend, database, AI, language, tooling and platform packs |
-| `craft` | Cross-type presentation and authoring craft | Documentation, visualization |
-| `product` | Pre-SDLC strategy direction and business design | Strategy packs |
+## Software type is not skill metadata
 
-A plugin declares one pack in its manifest, and its local skills inherit it. A pack is an install/update boundary, not an execution sequence.
+Do not add a `software_type` field to `SKILL.md` or to acquired labels. The type belongs to a component and is recorded in the change, the engagement thread or the component inventory. [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) own the four types.
 
-## Sources of truth
-
-| Concern | Owner |
-| --- | --- |
-| Artifact types, planes, homes, contracts, quality and assurance | `plugins/sdlc/skills/artifacts/` |
-| Software types and required design evidence | `plugins/sdlc/skills/artifacts/references/software-types.md` |
-| Activity selection, stopping points, transitions and authority | `plugins/sdlc/skills/system/` |
-| Engagement focus, threads and reopens | `plugins/sdlc/skills/system/references/engagement-state.md` |
-| Local skill classification | Each `SKILL.md` frontmatter; the pack is in `plugin.json` |
-| Acquired skill classification and pins | `agent-depot.json` and `agent-depot.lock.json` |
-| Generated maintainer view | `python scripts/skill_map.py --inventory` |
-| Package ownership and counts | `docs/maintainers/sources.md` |
-
-Do not duplicate artifact types, homes, phases or evidence rules in every skill. Skill metadata classifies the skill. The artifact and activity catalogs own the detailed model.
+The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists every artifact type and its reference, generated from the artifact registry. Artifact types are not skill metadata either.
 
 ## Validation and generation
 
 | Check | Command |
 | --- | --- |
-| Skill metadata, packs and containment | `python scripts/validate_plugins.py` |
+| Skill metadata, packs, routers, compositions and containment | `python scripts/validate_plugins.py` |
 | Maintained links and names | `python scripts/check_collection.py` |
 | Generated skill inventory | `python scripts/skill_map.py --inventory` |
-| Eval config and case lint | `npm --prefix evals run lint` |
 
-Local skills require `kind`, `domain`, `phase`, `scope` and `invocation`, plus `role` for a system skill. `origin`, `pack` and the non-system `role` are derived. Acquired labels are validated from `agent-depot.json` when the depot is read and at build time. `validate_plugins.py` checks local skills only. Do not add acquired labels by editing upstream files.
+`scripts/skill_schema.py` holds the allowed values. `validate_plugins.py` checks local skills; acquired labels are validated from `agent-depot.json` when the depot is read and at build time.
 
-## Adding or moving a skill
-
-1. Choose its `kind`, `domain` and primary `phase`.
-2. Declare those fields in the local `SKILL.md` frontmatter.
-3. Link the owning artifact contract or activity reference rather than duplicating it.
-4. Update the package README/catalog if the plugin's responsibilities or pack change.
-5. Run the validation and inventory commands above.
-
-Moving a skill between plugins changes its `domain` and destination. The destination plugin's pack applies. Update the plugin extension when the plugin's pack changes, plus local links, `agent-depot.json`/lock destinations for acquired skills, package counts, migration notes and the generated inventory.
+When you add or move a skill, declare its fields, link the owning contract or reference instead of copying it, and run the checks. Moving a skill to another plugin changes its pack to the destination's pack. Update local links, `agent-depot.json` and lock destinations for acquired skills, package counts, [migration](migration.md) notes and the generated inventory with it.
