@@ -1,0 +1,5 @@
+{
+  "outcome": "blocked",
+  "stopping_point": "design accepted",
+  "blockers": ["Data retention period for exports is undecided; owner: privacy lead"]
+}

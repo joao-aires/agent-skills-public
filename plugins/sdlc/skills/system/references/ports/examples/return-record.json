@@ -1,0 +1,29 @@
+{
+  "work_order": "WO-T2-impl",
+  "thread": {"item": "T2 export panel", "phase": "implementation"},
+  "result": "Authorized users can export the filtered result as CSV. Unauthorized requests return 403 and write no audit row.",
+  "artifact": {
+    "branch": "feat/export-panel",
+    "pull_request": "PR 87",
+    "revision": "8d1e2f3",
+    "records": ["docs/ecr/0042-export-panel.md#implementation"],
+    "changed_paths": ["exports/handler.ts", "tests/exports/denial.test.ts"]
+  },
+  "outcome": "done-with-limits",
+  "stopping_point": "pushed with green checks and settled review comments",
+  "limits": ["load test not run; the hundred-thousand-row case is unverified"],
+  "evidence": {
+    "revision": "8d1e2f3",
+    "environment": "CI job build-and-test",
+    "checks": [
+      {"name": "export tests", "command": "npm test -- exports", "result": "passed"},
+      {"name": "typecheck", "command": "npm run typecheck", "result": "passed"},
+      {"name": "load test", "result": "not-run"}
+    ],
+    "not_checked": [{"surface": "exports above ten thousand rows", "reason": "no load fixture"}],
+    "independence": "self",
+    "produced_by": "implementer"
+  },
+  "deviations": [],
+  "open_questions": [{"question": "What is the maximum export size?", "owner": "product owner for exports"}]
+}

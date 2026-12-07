@@ -1,12 +1,10 @@
 ---
 name: analyze-capacity-cost
 description: >-
-  Expertise and methods for capacity and cost analysis. Analyze measured capacity and cost —
-  demand and saturation, sizing, unit economics, FinOps allocation, forecasting, optimization
-  evidence and verification. Use for a measured review of an existing or proposed system;
-  capacity and cost plans, targets and accepted tradeoffs belong to design-system and the
-  requirements record. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for capacity and cost analysis: measured demand and saturation, sizing, unit
+  economics, FinOps allocation, forecasting and evidence for optimization claims. Applies when
+  a system's load, headroom or cloud bill is in question, someone asks whether to scale up or
+  down, or a cost or capacity claim needs measurement.
 metadata:
   kind: method
   domain: operations
@@ -18,11 +16,11 @@ user-invocable: true
 
 # Analyze capacity and cost from evidence
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 Capacity asks whether the system can serve observed or projected demand with acceptable latency and failure behavior. Cost asks which resources deliver that outcome and at what measured spend. Both are analysis questions here. The demand plan, sizing decision, cost tradeoff and accepted budget belong to design and the requirements record; this method supplies and tests the evidence behind them.
 
-[Design system](../design-system/SKILL.md) owns capacity and cost planning through its [capacity planning](../design-system/references/capacity-planning.md) and [cost planning](../design-system/references/cost-planning.md) references, and owns the design tradeoff. The ECR records the accepted decision. Provider-specific cost mechanics belong to installed platform expertise selected by capability, such as `aws-platform` or `operations-platforms`; do not import another provider's procedure.
+[Software architecture](../software-architecture/SKILL.md) owns capacity and cost planning through its [capacity planning](../software-architecture/references/capacity-planning.md) and [cost planning](../software-architecture/references/cost-planning.md) references, and owns the design tradeoff. The ECR records the accepted decision. Provider-specific cost mechanics come from the selected provider's platform expertise; do not import another provider's procedure.
 
 ## Establish the measured question
 
@@ -66,4 +64,10 @@ For each claim, state the cost or capacity driver, baseline period, comparison, 
 
 Use the ECR or design record for a planning decision and its evidence. Use [Run operations review](../run-operations-review/SKILL.md) for a recurring measured review, and keep original ages and findings rather than resetting them. Tie each finding to an owner and the decision it can trigger.
 
-Hand implementation changes to the relevant activity. Route provider-specific cost mechanics by capability, and measurement-quality questions to [observability](../design-system/references/observability-and-monitoring.md). Do not claim production savings or capacity from a local estimate alone.
+Hand implementation changes to the relevant activity. Route provider-specific cost mechanics to platform expertise, and measurement-quality questions to [observability](../software-architecture/references/observability-and-monitoring.md). Do not claim production savings or capacity from a local estimate alone.
+
+## Composition
+
+- **Operations platform.** For the selected provider's pricing, scaling, allocation and cost tooling, use installed cloud platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

@@ -12,10 +12,11 @@
     "eval:full": "node scripts/run.mjs full",
     "judge": "node scripts/judge.mjs",
     "lint": "node scripts/lint.mjs",
-    "test": "node --test tests/contract.test.mjs",
+    "test": "node --test tests/contract.test.mjs tests/cases.test.mjs tests/trigger.test.mjs tests/record.test.mjs",
     "triggers:lint": "node scripts/trigger-matrix.mjs",
     "triggers:list": "node scripts/trigger-matrix.mjs --list",
-    "validate": "promptfoo validate config -c promptfooconfig.yaml"
+    "validate": "promptfoo validate config -c promptfooconfig.yaml",
+    "record:keep": "node scripts/keep.mjs"
   },
   "dependencies": {
     "js-yaml": "4.1.0",

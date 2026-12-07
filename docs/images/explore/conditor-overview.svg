@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-labelledby="t1 d1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t1">Conditor in one picture</title>
+<desc id="d1">Conditor has a core line and a stacks line. The sdlc and strategy plugins cover strategy, product, delivery and operations. Every activity produces an artifact, the artifact carries evidence, and evidence can reopen a decision.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="a1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="a1s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="1000" height="720" class="bg"/>
+<text x="40" y="38" class="tx" font-size="22" font-weight="700" text-anchor="start">Conditor in one picture</text>
+<text x="40" y="58" class="mu" font-size="13" font-weight="400" text-anchor="start">A methodology for coding agents, from business strategy to operations</text>
+<rect x="40" y="80" width="205" height="50" rx="8" class="zone" stroke-width="1.5"/>
+<text x="142.5" y="102.0" class="tx" font-size="14" font-weight="600" text-anchor="middle">Strategy</text>
+<text x="142.5" y="119.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">where to play</text>
+<path d="M247 105 L273 105" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a1)" stroke-linejoin="round"/>
+<rect x="275" y="80" width="205" height="50" rx="8" class="zone" stroke-width="1.5"/>
+<text x="377.5" y="102.0" class="tx" font-size="14" font-weight="600" text-anchor="middle">Product</text>
+<text x="377.5" y="119.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">what to build</text>
+<path d="M482 105 L508 105" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a1)" stroke-linejoin="round"/>
+<rect x="510" y="80" width="205" height="50" rx="8" class="zone" stroke-width="1.5"/>
+<text x="612.5" y="102.0" class="tx" font-size="14" font-weight="600" text-anchor="middle">Delivery</text>
+<text x="612.5" y="119.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">how to build it</text>
+<path d="M717 105 L743 105" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a1)" stroke-linejoin="round"/>
+<rect x="745" y="80" width="205" height="50" rx="8" class="zone" stroke-width="1.5"/>
+<text x="847.5" y="102.0" class="tx" font-size="14" font-weight="600" text-anchor="middle">Operations</text>
+<text x="847.5" y="119.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">how it runs</text>
+<rect x="40" y="146" width="205" height="44" rx="8" class="card" stroke-width="1.5"/>
+<text x="142.5" y="165.0" class="tx" font-size="13" font-weight="600" text-anchor="middle">strategy plugin</text>
+<text x="142.5" y="182.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">12 skills</text>
+<rect x="275" y="146" width="685" height="44" rx="8" class="card" stroke-width="1.5"/>
+<text x="617.5" y="165.0" class="tx" font-size="13" font-weight="600" text-anchor="middle">sdlc plugin</text>
+<text x="617.5" y="182.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">39 skills: intake, delivery phases, operations activities</text>
+<text x="40" y="208" class="mu" font-size="11.5" font-weight="400" text-anchor="start">Product direction is a method in sdlc; intake is the gate between product and delivery</text>
+<rect x="40" y="226" width="580" height="230" rx="12" class="zfill zone" stroke-width="1.5"/>
+<text x="58" y="250" class="tx" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.5">CORE LINE</text>
+<text x="150" y="250" class="mu" font-size="11.5" font-weight="400" text-anchor="start">stack-neutral; never names a stacks skill</text>
+<rect x="58" y="266" width="164" height="66" rx="8" class="card" stroke-width="1.5"/>
+<text x="140.0" y="296.0" class="tx" font-size="13.5" font-weight="600" text-anchor="middle">sdlc</text>
+<text x="140.0" y="313.0" class="mu" font-size="11" font-weight="400" text-anchor="middle">activities, methods, system</text>
+<rect x="234" y="266" width="164" height="66" rx="8" class="card" stroke-width="1.5"/>
+<text x="316.0" y="296.0" class="tx" font-size="13.5" font-weight="600" text-anchor="middle">strategy</text>
+<text x="316.0" y="313.0" class="mu" font-size="11" font-weight="400" text-anchor="middle">business strategy activities</text>
+<rect x="410" y="266" width="164" height="66" rx="8" class="card" stroke-width="1.5"/>
+<text x="492.0" y="296.0" class="tx" font-size="13.5" font-weight="600" text-anchor="middle">documentation</text>
+<text x="492.0" y="313.0" class="mu" font-size="11" font-weight="400" text-anchor="middle">writing craft</text>
+<rect x="58" y="346" width="164" height="66" rx="8" class="card" stroke-width="1.5"/>
+<text x="140.0" y="376.0" class="tx" font-size="13.5" font-weight="600" text-anchor="middle">visualization</text>
+<text x="140.0" y="393.0" class="mu" font-size="11" font-weight="400" text-anchor="middle">diagrams, explanation</text>
+<rect x="234" y="346" width="164" height="66" rx="8" class="card" stroke-width="1.5"/>
+<text x="316.0" y="376.0" class="tx" font-size="13.5" font-weight="600" text-anchor="middle">discipline packs</text>
+<text x="316.0" y="393.0" class="mu" font-size="11" font-weight="400" text-anchor="middle">stack-neutral expertise</text>
+<text x="492" y="360" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">Installs read</text>
+<text x="492" y="378" class="tx" font-size="12.5" font-weight="600" text-anchor="middle">sdlc@conditor</text>
+<text x="492" y="396" class="tx" font-size="12.5" font-weight="600" text-anchor="middle">strategy@conditor</text>
+<text x="58" y="436" class="mu" font-size="11.5" font-weight="400" text-anchor="start">Each plugin installs independently; sdlc is the default build.</text>
+<rect x="680" y="226" width="280" height="230" rx="12" class="zfill zone" stroke-width="1.5"/>
+<text x="698" y="250" class="tx" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.5">STACKS LINE</text>
+<text x="698" y="270" class="mu" font-size="11.5" font-weight="400" text-anchor="start">technical packs, added by capability</text>
+<text x="698" y="294" class="tx" font-size="12.5" font-weight="400" text-anchor="start">frontend, -reactjs, -native</text>
+<text x="698" y="314" class="tx" font-size="12.5" font-weight="400" text-anchor="start">backend, backend-python</text>
+<text x="698" y="334" class="tx" font-size="12.5" font-weight="400" text-anchor="start">database, database-postgresql</text>
+<text x="698" y="354" class="tx" font-size="12.5" font-weight="400" text-anchor="start">ai, -python, -langchain, -adk</text>
+<text x="698" y="374" class="tx" font-size="12.5" font-weight="400" text-anchor="start">typescript, go</text>
+<text x="698" y="394" class="tx" font-size="12.5" font-weight="400" text-anchor="start">saas, browser-extension</text>
+<text x="698" y="414" class="tx" font-size="12.5" font-weight="400" text-anchor="start">development-tooling</text>
+<text x="698" y="434" class="tx" font-size="12.5" font-weight="400" text-anchor="start">operations-platforms</text>
+<path d="M622 340 L676 340" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a1)" stroke-linejoin="round"/>
+<text x="650" y="326" class="mu" font-size="11" font-weight="400" text-anchor="middle">by</text>
+<text x="650" y="358" class="mu" font-size="11" font-weight="400" text-anchor="middle">capability</text>
+<text x="650" y="372" class="mu" font-size="11" font-weight="400" text-anchor="middle">only</text>
+<text x="40" y="492" class="tx" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.5">THE SPINE OF EVERY ACTIVITY</text>
+<rect x="40" y="508" width="250" height="76" rx="8" class="act" stroke-width="1.5"/>
+<text x="165.0" y="543.0" class="tx" font-size="16" font-weight="600" text-anchor="middle">Activity</text>
+<text x="165.0" y="560.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">requested, with a stopping point</text>
+<rect x="375" y="508" width="250" height="76" rx="8" class="sys" stroke-width="1.5"/>
+<text x="500.0" y="543.0" class="tx" font-size="16" font-weight="600" text-anchor="middle">Artifact</text>
+<text x="500.0" y="560.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">durable output in a known home</text>
+<rect x="710" y="508" width="250" height="76" rx="8" class="card" stroke-width="1.5"/>
+<text x="835.0" y="543.0" class="tx" font-size="16" font-weight="600" text-anchor="middle">Evidence</text>
+<text x="835.0" y="560.0" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">what shows the work holds</text>
+<path d="M292 546 L373 546" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a1)" stroke-linejoin="round"/>
+<path d="M627 546 L708 546" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a1)" stroke-linejoin="round"/>
+<text x="332" y="538" class="mu" font-size="11" font-weight="400" text-anchor="middle">produces</text>
+<text x="667" y="538" class="mu" font-size="11" font-weight="400" text-anchor="middle">carries</text>
+<path d="M835 586 L835 628 L165 628 L165 588" class="rf" fill="none" stroke-width="1.8" marker-end="url(#a1r)" stroke-linejoin="round"/>
+<text x="500" y="646" class="rtx" font-size="12.5" font-weight="600" text-anchor="middle">evidence can reopen a decision</text>
+<text x="500" y="664" class="mu" font-size="11.5" font-weight="400" text-anchor="middle">a failed test or a production signal sends work back to the owning activity</text>
+<rect x="40" y="694" width="16" height="12" rx="3" class="act" stroke-width="1.5"/>
+<text x="62" y="704.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">activity</text>
+<rect x="134.4" y="694" width="16" height="12" rx="3" class="sys" stroke-width="1.5"/>
+<text x="156.4" y="704.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">system</text>
+<rect x="216.2" y="694" width="16" height="12" rx="3" class="zone" stroke-width="1.5"/>
+<text x="238.2" y="704.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">line (group of packs)</text>
+<rect x="392.5" y="694" width="16" height="12" rx="3" class="card" stroke-width="1.5"/>
+<text x="414.5" y="704.5" class="mu" font-size="11.5" font-weight="400" text-anchor="start">plugin / pack</text>
+<path d="M520 700 L550 700" class="ln" fill="none" stroke-width="1.6" marker-end="url(#a1)" stroke-linejoin="round"/>
+<text x="556" y="704" class="mu" font-size="11.5" font-weight="400" text-anchor="start">flow</text>
+<path d="M600 700 L630 700" class="rf" fill="none" stroke-width="1.6" marker-end="url(#a1r)" stroke-linejoin="round"/>
+<text x="636" y="704" class="mu" font-size="11.5" font-weight="400" text-anchor="start">reopen</text>
+</svg>

@@ -1,6 +1,10 @@
 ---
 name: model-finances
-description: 'Build a driver-based financial model for a strategy or business model: revenue drivers, cost structure, unit economics, runway and conservative/base/upside plus strategic-downside scenarios. Use for planning, sensitivity and what-must-be-true questions; not for valuation opinions or fundraising process.'
+description: >-
+  Strategy activity that builds a driver-based financial model: revenue drivers, cost
+  structure, unit economics, runway, and conservative, base, upside and strategic-downside
+  scenarios. Applies when the discussion turns to projections, burn, runway, sensitivities or
+  what must be true for the numbers to work.
 user-invocable: true
 metadata:
   kind: activity
@@ -15,8 +19,6 @@ metadata:
 Expose the assumptions that drive an outcome instead of presenting one impressive number. Stop at a model with its drivers, scenarios and sensitivity made explicit. A model is a set of arguments, not a forecast.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [financial scenario modeling](../business-strategy/references/financial-scenario-modeling.md) and [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md). Tie pricing to [pricing and packaging](../business-strategy/references/pricing-and-packaging.md), market size to [market sizing](../business-strategy/references/market-sizing.md), and record per-segment economics with the [unit economics record](../business-strategy/assets/unit-economics-record.md).
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Own the request
 

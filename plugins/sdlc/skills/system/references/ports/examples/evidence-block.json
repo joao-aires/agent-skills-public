@@ -1,0 +1,25 @@
+{
+  "revision": "7c9d0e1",
+  "environment": "local, Node 22",
+  "checks": [
+    {"name": "export tests", "command": "npm test -- exports", "result": "passed"},
+    {"name": "typecheck", "command": "npm run typecheck", "result": "passed"}
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "title": "Audit row written before the permission check",
+      "location": "exports/handler.ts:54",
+      "axis": "spec",
+      "what": "The handler writes the audit row, then checks permission.",
+      "problem": "A denied export leaves an audit row, which REQ-13 forbids. Observed in the denial test fixture.",
+      "fix": "Move the permission check before the audit write and add a denial regression test.",
+      "if_skipped": "Audit logs record exports that never happened; the security owner would have to accept that."
+    }
+  ],
+  "not_checked": [
+    {"surface": "load behavior above ten thousand rows", "reason": "no load fixture in this repository"}
+  ],
+  "independence": "independent",
+  "produced_by": "reviewer R1"
+}

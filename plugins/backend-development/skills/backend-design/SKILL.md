@@ -1,11 +1,10 @@
 ---
 name: backend-design
 description: >-
-  Expertise and methods for backend design. Define application-service behavior, authority,
-  state and interface contracts independently of a framework. Use for APIs, durable jobs,
-  stored data or integration changes before dependent implementation; preserve accepted
-  behavior for local fixes. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for backend design: application-service behavior, authority, state, transactions and
+  interface contracts, independent of framework. Applies when a change adds or alters an API,
+  a durable job, stored data or an integration, or the discussion turns to who may change
+  what, what happens on failure or retry, or what a caller can rely on.
 user-invocable: true
 metadata:
   kind: method
@@ -17,7 +16,7 @@ metadata:
 
 # Define backend behavior before choosing implementation details
 
-Establish the observable service behavior and its failure boundaries. Use system architecture expertise when service, client, data or deployment boundaries need architectural decisions; this discipline owns behavior inside and between the selected boundaries. Technical conventions own concrete framework, driver and runtime APIs.
+Establish the observable service behavior and its failure boundaries. Use the architecture connection under [Composition](#composition) when service, client, data or deployment boundaries need architectural decisions; this discipline owns behavior inside and between the selected boundaries. Technical conventions own concrete framework, driver and runtime APIs.
 
 ## Establish authority and invariants
 
@@ -49,7 +48,7 @@ For work that must survive process loss, retain accepted intent, a stable logica
 
 Best-effort work need not acquire a durable queue without a requirement.
 
-Bound calls, resource consumption, retries and total deadlines according to the journey. Make failures diagnosable without leaking sensitive data. Use relevant reliability/operations guidance for operating objectives and recovery, without introducing a platform solely to fill a checklist.
+Bound calls, resource consumption, retries and total deadlines according to the journey. Make failures diagnosable without leaking sensitive data. Use the operations connection for operating objectives and recovery, without introducing a platform solely to fill a checklist.
 
 ## Keep contracts useful to consumers
 
@@ -64,6 +63,15 @@ Describe the affected flow or state/contract in the existing design note or conv
 
 ## Carry decisions into implementation and verification
 
-Return the proposed/accepted contract, invariants, changed boundaries, unresolved choices and evidence needed. Load relevant technical guidance from the observed inventory for framework APIs, persistence and packaging; absence of Python guidance does not select Python or block another accepted stack.
+Return the proposed/accepted contract, invariants, changed boundaries, unresolved choices and evidence needed. Use the stack connection for framework APIs, persistence and packaging; absence of Python guidance does not select Python or block another accepted stack.
 
 Use change-verification expertise to exercise successful, denied, failure and recovery outcomes at the appropriate boundary. Include transaction rollback, duplicate effects or restart behavior where affected. Generated types or a transport success cannot establish semantic compatibility. Design-only work ends with the contract and verification needs; implementation remains within the requested activity.
+
+## Composition
+
+- **Stack.** For framework APIs, persistence and packaging in the accepted stack, use installed stack expertise when it is available.
+- **Discipline.** For architectural boundary decisions and for verifying successful, denied, failure and recovery outcomes, use installed software architecture and verification expertise when it is available.
+- **Operations platform.** For operating objectives and recovery, use installed reliability and operations expertise when it is available.
+- **Security and privacy.** For changed trust and data boundaries, use installed authority and data-flow assessment expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

@@ -108,7 +108,7 @@ A plan that reports no changes can still be wrong if the tool did not refresh, u
 | Secret in state or plan | Unavoidable for some providers | Protect and restrict state; redact logs; avoid exporting plans |
 | Plaintext in Git | Never | Remove, rotate, purge reachable copies; assume permanent exposure |
 
-Infrastructure delivery owns the reference and the delivery path; the application's configuration contract and secret consumption belong to `application-configuration`.
+Infrastructure delivery owns the reference and the delivery path; the application's configuration contract and secret consumption belong to application configuration expertise.
 
 ## Failure modes
 

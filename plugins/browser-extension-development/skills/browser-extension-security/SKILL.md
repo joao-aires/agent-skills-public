@@ -1,10 +1,10 @@
 ---
 name: browser-extension-security
 description: >-
-  Expertise and methods for Chrome MV3 security. Design, implement or review Chrome MV3
-  permissions and extension trust boundaries. Use for manifest grants, content-script
-  messaging, privileged fetch/injection, extension storage and browser-to-backend identity. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for Chrome MV3 security: permissions and extension trust boundaries, covering
+  manifest grants, content-script messaging, privileged fetch and injection, extension storage
+  and browser-to-backend identity. Applies when an extension requests permissions, handles
+  page data or credentials, or talks to a backend.
 user-invocable: false
 metadata:
   kind: method
@@ -61,4 +61,10 @@ Choose storage by lifetime and exposure. `storage.local` and `storage.sync` are 
 
 Exercise permitted and denied messages, unsupported sites, absent grants, navigation races and applicable account/resource boundaries. Inspect production resources for remote executable code, excessive exposure and accidentally bundled credentials. Show the path from untrusted input to an actual effect before assigning exploitability or severity; absence of TypeScript or a matching grep result alone is not a vulnerability.
 
-Use available general security/privacy expertise for broader threat and identity decisions; otherwise investigate with project evidence and [primary sources](../../references/sources.md). Return concrete findings, fixes when authorized, actual checks and remaining uncertainty. Store policy assessment belongs with [delivery readiness](../browser-extension-delivery/SKILL.md), and cannot guarantee approval.
+Use the connections under [Composition](#composition) for broader threat and identity decisions; otherwise investigate with project evidence and [primary sources](../../references/sources.md). Return concrete findings, fixes when authorized, actual checks and remaining uncertainty. Store policy assessment belongs with [delivery readiness](../browser-extension-delivery/SKILL.md), and cannot guarantee approval.
+
+## Composition
+
+- **Security and privacy.** For threat and identity decisions beyond the extension boundary, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

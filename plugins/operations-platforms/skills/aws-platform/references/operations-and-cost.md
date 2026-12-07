@@ -79,7 +79,7 @@ A DNS failover record does not make a stateless application stateful-safe or mov
 
 Secrets Manager and Parameter Store have different features, limits and cost models. Choose by requirement, not by which name appears first in a tutorial. Base64 or encrypted-at-rest storage does not remove the need for access control.
 
-Application-side consumption, precedence and reload belong to `application-configuration`; the wider credential lifecycle belongs to security maintenance.
+Application-side consumption, precedence and reload belong to application configuration expertise; the wider credential lifecycle belongs to security maintenance.
 
 ## Well-Architected lens
 

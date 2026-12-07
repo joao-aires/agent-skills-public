@@ -39,7 +39,7 @@ If a candidate contradicts an accepted ADR, surface it only when the friction is
 
 When a before/after comparison communicates faster than prose, use available visualization or interface-design expertise to build one for each candidate: involved files, the problem, the bounded change, the expected locality and leverage, how tests would improve, a side-by-side before/after view of the structure, and the strength label. End with the candidate to tackle first and why.
 
-Keep the report outside the repository — a temporary directory is usually enough — unless the user asks for a durable artifact; if they do, resolve its home through [artifact homes](../../artifact-system/references/homes.md). The report presents the findings; it is not a new artifact type and does not authorize implementation.
+Keep the report outside the repository — a temporary directory is usually enough — unless the user asks for a durable artifact; if they do, resolve its home through [artifact homes](../../artifacts/references/homes.md). The report presents the findings; it is not a new artifact type and does not authorize implementation.
 
 ## Return findings
 

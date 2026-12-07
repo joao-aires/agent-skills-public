@@ -1,10 +1,13 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Lifecycle map](#lifecycle-map-10--13--20) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. V1 has 18 cases. The cap is about 60; do not add a case per skill or per guide.
+optional judge is advisory. The suite has 30 cases: 12 in the pull-request gate and 18 nightly. The
+case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
+when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
+add a case per skill or per guide.
 
 The previous 225-case catalogue is preserved by the annotated tag
 `evals-baseline-2026-11` (commit `11788bf`). The JSON files are gone from the working tree.
@@ -13,17 +16,35 @@ The previous 225-case catalogue is preserved by the annotated tag
 
 | Command | Cases | Needs a model | Purpose |
 | --- | --- | --- | --- |
-| `npm --prefix evals run lint` | config only | no | Unique ids, valid gate/stage/kind, fixtures, `pr` count, flows |
-| `npm --prefix evals test` | grader contract | no | Known passing and failing outputs through `assertions/contract.mjs` |
+| `npm --prefix evals run lint` | config only | no | Unique ids, valid gate/stage/kind, fixtures, bundles, `pr` count, flows, documented counts |
+| `npm --prefix evals test` | grader contract | no | Known outputs through the contract and trigger assertions; every case fails a do-nothing and a prompt-echo run; record format |
 | `npx promptfoo validate config -c evals/promptfooconfig.yaml` | config only | no | promptfoo schema and file references |
-| `npm --prefix evals run eval:pr` | 10 (`gate: pr`) | yes | Per-change gate; deterministic only |
-| `npm --prefix evals run eval:ci` | 10 (`gate: pr`) | yes | CI entry point; same set, writes `.runs/` |
-| `npm --prefix evals run eval:nightly` | 8 (`gate: nightly`) | yes | Longer journeys and cross-phase checks |
-| `EVAL_FULL=1 npm --prefix evals run eval:full -- --yes` | 18 | yes | Explicit full suite |
+| `npm --prefix evals run eval:pr` | `gate: pr` | yes | Per-change gate; deterministic only |
+| `npm --prefix evals run eval:ci` | `gate: pr` | yes | CI entry point; same set, writes `.runs/` |
+| `npm --prefix evals run eval:nightly` | `gate: nightly` | yes | Longer journeys and cross-phase checks |
+| `EVAL_FULL=1 npm --prefix evals run eval:full -- --yes` | every case | yes | Explicit full suite; run it before a release |
 | `npm --prefix evals run judge -- .runs/<run>` | recorded run | judge model | Advisory grade; always exits 0 |
 
-CI runs only lint, config validation and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
-manual or scheduled, uses the model secret, and uploads `.runs/` for 7 days.
+CI runs only case lint, trigger-matrix lint, config validation for both configurations and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
+manual or scheduled, builds every bundle its cases declare (`node scripts/bundles.mjs --gate nightly`),
+uses the model secret, and uploads `.runs/` for 7 days. Without the secret it skips with a notice.
+
+### Baseline and repeats
+
+Every model run takes two options, after `--` when run through npm:
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `--repeats N` | `EVAL_REPEATS`, else 1 for `case`, `pr` and `ci` and 3 for `nightly` and `full` | Runs each case N times; each run is recorded separately. A gate fails if any repeat of the Conditor variant fails |
+| `--variant conditor\|baseline\|both` | `EVAL_VARIANTS` or `conditor` | `baseline` runs the same case and fixture with no Conditor skills configured |
+
+```sh
+npm --prefix evals run eval:case -- compact-ecr-local-fix --variant both --repeats 3
+```
+
+The baseline answers "what does the same model do without Conditor?". It never gates: only the
+`conditor` runs set the exit code. A baseline session still sees skills installed globally for the user
+(see [limits](#recorded-evidence-and-limits)).
 
 ## Trigger matrix (manual lane)
 
@@ -31,7 +52,7 @@ Skill descriptions are the collection's single routing surface: an agent sees a 
 activity and any supporting expertise from those descriptions. The deterministic cases test behavior
 after a route is chosen. The trigger matrix tests the choice itself, separately.
 
-`triggers/matrix.yaml` holds 30 realistic requests across the lifecycle and the installed domains. Each
+`triggers/matrix.yaml` holds 38 realistic requests across the lifecycle and the installed domains. Each
 entry names `expect.activity` (the one activity whose stopping point matches), `expect.expertise`
 (supporting skill ids that should be selected) and `anti` (skills that must not be selected). An optional
 `expect.propose` names an explicit-only action the report must surface without selecting. The matrix also
@@ -42,10 +63,14 @@ rather than start it.
 The lane is manual and outside the case cap and the PR gate. `promptfooconfig.triggers.yaml` uses the
 existing OpenCode provider and the same model. `scripts/trigger-matrix.mjs` is both the lint and the
 promptfoo test source: it checks unique ids, known skill ids, activity kinds, lifecycle phases, anti
-entries, explicit-only proposals and phase coverage, then emits tests tagged `gate: manual`. It also selects the bundles needed
-for each expected activity and expertise, so a domain skill is visible without loading every package.
+entries, explicit-only proposals and phase coverage, then emits tests tagged `gate: manual`.
 
-Run the structural check without a model:
+Every prompt runs against one fixed inventory, `inventory.bundles` in the matrix, so the installed set
+never reveals the expected answer. Lint requires the inventory to contain every bundle the matrix refers
+to (expected, proposed and anti skills) and at least three distractor bundles that no prompt expects.
+`node scripts/bundles.mjs --triggers` prints the set to build.
+
+CI runs the structural check on every push and pull request. Run it locally without a model:
 
 ```sh
 npm --prefix evals run triggers:lint
@@ -59,12 +84,22 @@ A model run is optional and never required for lint. When OpenCode and a model a
 npx promptfoo eval -c evals/promptfooconfig.triggers.yaml --filter-metadata gate=manual --no-cache --no-write --no-share
 ```
 
-The prompt asks for a routing report only, and the assertion fails if the workspace changed, the report
-selects an anti skill, or it omits a required explicit-only proposal. It does not prove that the agent
-would choose the same route while doing the work,
-that a description is unambiguous to every model, or that the selected expertise is applied well. Treat a
-run as one model's routing observation at a recorded revision, not as a calibrated score. Use it to find
-description collisions and near-miss failures; keep behavioral evidence in the deterministic cases.
+The prompt asks the agent to load the skills it would use and then report its route as JSON, without
+changing files. The assertion scores what the session loaded, read from the trace's tool calls: a call to
+the skill tool (OpenCode 2.4 takes `id`; `name` is also accepted) or a read of a
+`<skill>/SKILL.md` file, by the read tool or a shell command that prints it. Listing or searching for
+the path does not count. It fails if the workspace changed, the expected activity or expertise was not
+loaded, an anti skill or an unrequested explicit-only skill was loaded, or the report omits a required
+proposal. The self-reported route is advisory: mismatches appear in the reason but do not fail the case.
+Set `EVAL_TRIGGER_SCORE=report` to score the self-report instead, for a client whose trace does not show
+skill loads.
+
+The tool-call shape was read from the OpenCode 2.4 binary's skill tool schema; no model run has yet
+confirmed it in a recorded trace, and CI pins OpenCode 2.3. Check the first recorded run's `loaded:` list
+before trusting a score. A load is still not proof that the agent would choose the same route while doing
+the work, that a description is unambiguous to every model, or that the loaded expertise is applied well.
+Treat a run as one model's routing observation at a recorded revision, not as a calibrated score. Use it
+to find description collisions and near-miss failures; keep behavioral evidence in the deterministic cases.
 
 ## One complete case
 
@@ -98,11 +133,46 @@ The provider copies `fixtures/bug-fix` to a fresh temporary workspace, runs one 
 then snapshots the workspace. `contract.mjs` reads `vars.expect` and checks files, headings, commands,
 diff scope, tools and budget. Four expectation groups is the normal maximum.
 
+## Conversation cases
+
+Skills should be found from the situation, not only from a named request (decision 27 in the
+[restructure record](../docs/decisions/0001-conditor-restructure.md)). A conversation case sends
+`vars.prompt` and then each entry of `vars.conversation.followups` to the same OpenCode session, one
+`opencode run --session <id>` per turn, in the same workspace. The follow-ups sit in an object because
+promptfoo expands a top-level array var into a test grid. `timeout_sec` applies to each turn, and a turn
+that exits non-zero ends the conversation. Continuation relies on `--session`, which the OpenCode 2.4.4
+help describes as "Session ID to continue, or to create if it does not exist". No recorded run has
+confirmed it yet, so check the first record's per-turn `loaded_skills` and outputs before trusting a score.
+
+The provider records each turn's tool calls, loaded skills, changed files, tokens, cost and duration.
+`expect.turns` has one entry per turn, and lint checks the count and the skill names:
+
+| Key | Fails when |
+| --- | --- |
+| `loaded`, `loaded_any`, `not_loaded` | The turn did not load a named skill, loaded none of a set, or loaded an excluded one |
+| `writes` | No file the turn changed matches the glob |
+| `writes_only` | The turn changed a file outside the listed homes |
+| `output_matches` | The turn's answer does not match the pattern |
+| `stage` | Never; it labels the turn in failure reasons and in the record's per-stage usage |
+
+Loaded skills are read from the trace as in the [trigger matrix](#trigger-matrix-manual-lane). The same
+keys under `expect.skills` score a whole single-prompt session. `expect.usage` fails unless every turn
+recorded a token count and a cost; it sets no threshold. `files.any_matches` passes when at least one
+file under a glob matches each pattern, for documents whose exact file name is the agent's choice within
+a home, and `files.not_matches` fails on a pattern that must not appear.
+
+`drift-greenfield-prd-to-milestone` moves from product talk to requirements, the booking interface and
+"are we ready for M0?" without naming a skill or a document. The fixture's `AGENTS.md` carries an
+artifact home map, so the expected homes come from the project, not from the prompt.
+
+The trigger matrix stays single-turn: its prompt forbids file changes, and a drift scenario is scored on
+where documents were written as well as on what loaded.
+
 ## Deterministic and advisory
 
 | Lane | Owns | Can fail CI | Input |
 | --- | --- | --- | --- |
-| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, tokens/time | Yes | The workspace and trace |
+| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time | Yes | The workspace and trace |
 | Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality | No; always exits 0 | Output, changed-file list and file excerpts |
 
 The judge never receives a summary as a substitute for files, never changes a verdict, and records
@@ -136,22 +206,29 @@ $OPENCODE_BIN run --standalone --archived --auto --format json \
 `promptfooconfig.control.yaml` + `control/failing.yaml` is a deliberate failing control. Run it to
 confirm the wrapper exits 100; it is not part of the suite.
 
-## Lifecycle map (10 / 13 / 20)
+## Gates
 
-| Level | Count | Meaning |
+| Gate | Runs | Meaning |
 | --- | --- | --- |
-| PR gate | 10 | Every change: discovery, scope, small/large records, release boundary, dependency policy, artifacts |
-| Release subset | 13 | The ten PR cases plus `new-application`, `artifact-workspace-cross-phase` and `production-readiness-review-scope`; a release decision should not skip these journeys |
-| Review threshold | 20 | Before adding more cases, review coverage and cost. V1 is 18; the hard cap is about 60 |
+| `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
+| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `manual` | trigger matrix only | Routing observations; outside the case cap |
 
-The eight nightly cases add cross-phase journeys, stack-mismatch, fixture authentication, readiness and
-current-versus-proposed architecture. They exist because a PR-sized fixture cannot show those outcomes.
+There is no separate release gate or subset. Before a release decision, run the full suite
+(`eval:full`), which is every `pr` and `nightly` case. The suite has reached about 30 cases: review
+coverage and the per-stage cost in a full run's record before adding more. The hard cap is about 60.
 
 ## Records and retention
 
-`.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw.json` and `traces/`. The record
-is the comparable unit; raw promptfoo output is kept for debugging. CI retains `.runs/` for 7 days.
-Commit a record only when a decision depends on it.
+`.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw/<variant>-r<repeat>.json` and
+`traces/<variant>/r<repeat>/`. The record (schema 3) keeps one entry per case, variant and repeat, with
+revision, model, provider, verdict, tokens, cost and duration, the skills loaded and one entry per turn,
+plus per-case tallies across repeats and usage per stage. CI
+retains `.runs/` for 7 days.
+
+Commit a record only when a decision depends on it: `npm run record:keep -- .runs/<run-dir>` copies the
+record and summary to `records/<date>-<revision>[-<gate>]/`. [Run records](records/README.md) describes
+the location, every field and how to produce one. No record has been committed for the current harness.
 
 `records/legacy/` keeps three earlier records: `browser-extension/`,
 `engineering-artifact-workspace/assessment.md` and `independent-scenarios/assessment.md`. They predate
@@ -170,7 +247,7 @@ the maintained source; a recorded pass belongs to its recorded revision.
 | --- | --- |
 | No installed-client run | Skill discovery is exercised through configured sources, not a marketplace install |
 | Copy, not a sandbox | A shell-capable agent can read or write outside the copied workspace |
-| Config isolated, data home shared | Globally installed skills and credentials are visible to the session |
+| Config isolated, data home shared | Globally installed skills and credentials are visible to the session, including the baseline variant |
 | No Docker isolation | Local tools, network and user config are part of the run |
 | Judge uncalibrated | Advisory text is useful for review, not a measurement |
 | One model | Results do not transfer to another model or client |

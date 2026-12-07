@@ -7,9 +7,9 @@ import yaml
 from scripts.skill_metadata import local_skill_labels
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
+ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifacts/references'
 DESIGN = ROOT / 'plugins/sdlc/skills/design'
-ACTIVITY = ROOT / 'plugins/sdlc/skills/activity-system'
+ACTIVITY = ROOT / 'plugins/sdlc/skills/system'
 
 
 class DesignSystemTests(unittest.TestCase):
@@ -35,7 +35,7 @@ class DesignSystemTests(unittest.TestCase):
         self.assertNotIn('software_type:', text)
 
     def test_design_proposal_contract_has_required_sections(self):
-        text = (ARTIFACTS / 'contracts/design-proposal.md').read_text()
+        text = (ARTIFACTS / 'types/design-proposal.md').read_text()
         for heading in ('## Affected software types', '## Options',
                         '## Linked design artifacts', '## Tradeoffs and failure behavior',
                         '## Seam decisions', '## Recommendation and decision'):
@@ -45,8 +45,8 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('materially different', text.lower())
 
     def test_one_contract_per_artifact_type(self):
-        text = (ARTIFACTS / 'contracts/README.md').read_text()
-        self.assertIn('one contract per artifact', text.lower())
+        text = (ARTIFACTS / 'types/README.md').read_text()
+        self.assertIn('one reference per artifact', text.lower())
         self.assertIn('not one per software type', text.lower())
         self.assertIn('design-proposal.md', text)
 
@@ -102,46 +102,20 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('software-types.md', guide)
         self.assertIn('design-proposal.md', guide)
 
-    def test_artifact_guides_are_explicit_guides(self):
-        guides = sorted((ROOT / 'plugins/sdlc/skills').glob('guide-*/SKILL.md'))
-        self.assertEqual(len(guides), 22)
-        for path in guides:
-            with self.subTest(guide=path.parent.name):
-                self.assertTrue(path.parent.name.startswith('guide-'))
-                front = path.read_text().split('---', 2)[1]
-                metadata = yaml.safe_load(front)
-                labels = local_skill_labels(metadata, path)
-                self.assertEqual(labels['kind'], 'guide')
-                self.assertEqual(labels['pack'], 'sdlc')
-                self.assertEqual(labels['role'], 'support')
-                self.assertEqual(labels['invocation'], 'both')
-                text = path.read_text()
-                for heading in ('## Minimum content', '## Common failures', '## Handoff'):
-                    self.assertIn(heading, text)
-
-    def test_metadata_defines_the_guide_kind(self):
+    def test_metadata_has_no_guide_kind(self):
         text = (ROOT / 'docs/metadata.md').read_text()
-        for kind in ('system', 'activity', 'method', 'workflow', 'guide', 'reference'):
+        for kind in ('system', 'activity', 'method', 'workflow', 'reference'):
             with self.subTest(kind=kind):
                 self.assertIn(f'`{kind}`', text)
-        self.assertIn('`kind: guide`', text)
-        self.assertIn('`guide-adr`', text)
-        self.assertIn('artifact guide registry', text.lower())
+        self.assertNotIn('`kind: guide`', text)
+        self.assertIn('artifact catalog', text.lower())
 
-    def test_skill_map_includes_guides_and_counts(self):
+    def test_skill_map_counts_skills_and_points_at_the_catalog(self):
         text = (ROOT / 'docs/skills-map.md').read_text()
         expected = len(list((ROOT / 'plugins').glob('*/skills/*/SKILL.md')))
         self.assertIn(f'{expected} skills', text)
-        for name in ('guide-design-spec', 'guide-architecture-views',
-                     'guide-state-machine', 'guide-compatibility-matrix',
-                     'guide-runbook', 'guide-prd', 'guide-rfc', 'guide-adr',
-                     'guide-ecr', 'guide-design-proposal', 'guide-system-documentation',
-                     'guide-incident-record', 'guide-postmortem',
-                     'guide-assurance-assessment', 'guide-issue', 'guide-pr',
-                     'guide-research-report', 'guide-release-note', 'guide-readme',
-                     'guide-product-feedback-analysis', 'guide-roadmap', 'guide-data-model'):
-            self.assertIn(name, text)
-
+        self.assertIn('artifacts/references/catalog.md', text)
+        self.assertNotIn('guide-adr', text)
 
 if __name__ == '__main__':
     unittest.main()

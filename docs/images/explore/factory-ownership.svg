@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 664" width="1000" height="664" role="img" aria-labelledby="t8 d8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t8">Who owns what in a software factory</title>
+<desc id="d8">Nine jobs against three owners: your product team, Conditor and your factory software. A filled mark means owns, a ring means contributes. Conditor owns readiness, the method and the forms; your software owns queue, sandbox, credentials, the independent review runtime and telemetry; people own what to build and approval.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="a8r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="a8s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="1000" height="664" class="bg"/>
+<text x="40" y="36" class="tx" font-size="22" font-weight="700" text-anchor="start">Who owns what</text>
+<text x="40" y="56" class="mu" font-size="13" font-weight="400" text-anchor="start">Filled mark owns the job; ring contributes</text>
+<rect x="520" y="76" width="140" height="40" rx="8" class="card" stroke-width="1.5"/>
+<text x="590.0" y="100.2" class="tx" font-size="12" font-weight="600" text-anchor="middle">Your product team</text>
+<rect x="680" y="76" width="140" height="40" rx="8" class="act" stroke-width="1.5"/>
+<text x="750.0" y="100.2" class="tx" font-size="12" font-weight="600" text-anchor="middle">Conditor</text>
+<rect x="840" y="76" width="140" height="40" rx="8" class="host" stroke-width="1.5"/>
+<text x="910.0" y="100.2" class="tx" font-size="12" font-weight="600" text-anchor="middle">Your factory software</text>
+<rect x="40" y="128" width="920" height="48" rx="6" class="zfill"/>
+<text x="56" y="157" class="tx" font-size="13" font-weight="600" text-anchor="start">Decide what is worth building</text>
+<circle cx="590" cy="152" r="10" class="lnf"/>
+<text x="56" y="201" class="tx" font-size="13" font-weight="600" text-anchor="start">Check a ticket is ready, set its risk tier</text>
+<text x="56" y="218" class="mu" font-size="11" font-weight="400" text-anchor="start">intake</text>
+<circle cx="750" cy="204" r="10" class="lnf"/>
+<rect x="40" y="232" width="920" height="48" rx="6" class="zfill"/>
+<text x="56" y="253" class="tx" font-size="13" font-weight="600" text-anchor="start">Define work orders, return records, decision requests</text>
+<text x="56" y="270" class="mu" font-size="11" font-weight="400" text-anchor="start">the forms</text>
+<circle cx="750" cy="256" r="10" class="lnf"/>
+<text x="56" y="305" class="tx" font-size="13" font-weight="600" text-anchor="start">Follow analyze, design, implement, test</text>
+<text x="56" y="322" class="mu" font-size="11" font-weight="400" text-anchor="start">the method</text>
+<circle cx="750" cy="308" r="10" class="lnf"/>
+<rect x="40" y="336" width="920" height="48" rx="6" class="zfill"/>
+<text x="56" y="365" class="tx" font-size="13" font-weight="600" text-anchor="start">Queue, assignment and leases</text>
+<circle cx="910" cy="360" r="10" class="lnf"/>
+<text x="56" y="417" class="tx" font-size="13" font-weight="600" text-anchor="start">Sandbox and credentials</text>
+<circle cx="910" cy="412" r="10" class="lnf"/>
+<rect x="40" y="440" width="920" height="48" rx="6" class="zfill"/>
+<text x="56" y="461" class="tx" font-size="13" font-weight="600" text-anchor="start">Independent reviewer runtime</text>
+<text x="56" y="478" class="mu" font-size="11" font-weight="400" text-anchor="start">Conditor says what to check</text>
+<circle cx="750" cy="464" r="9" class="bg ln" stroke-width="2"/>
+<circle cx="910" cy="464" r="10" class="lnf"/>
+<text x="56" y="513" class="tx" font-size="13" font-weight="600" text-anchor="start">Approve the exact commit</text>
+<text x="56" y="530" class="mu" font-size="11" font-weight="400" text-anchor="start">a person decides; software enforces the pin</text>
+<circle cx="590" cy="516" r="10" class="lnf"/>
+<circle cx="910" cy="516" r="9" class="bg ln" stroke-width="2"/>
+<rect x="40" y="544" width="920" height="48" rx="6" class="zfill"/>
+<text x="56" y="565" class="tx" font-size="13" font-weight="600" text-anchor="start">Telemetry and logs</text>
+<text x="56" y="582" class="mu" font-size="11" font-weight="400" text-anchor="start">Conditor says what evidence to expect</text>
+<circle cx="750" cy="568" r="9" class="bg ln" stroke-width="2"/>
+<circle cx="910" cy="568" r="10" class="lnf"/>
+<text x="500" y="632" class="tx" font-size="14" font-weight="700" text-anchor="middle">Conditor defines the work and the forms; your software runs the agents and enforces the controls.</text>
+<circle cx="760" cy="590" r="0"/>
+</svg>

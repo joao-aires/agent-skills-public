@@ -1,11 +1,10 @@
 ---
 name: run-dependency-maintenance
 description: >-
-  Run dependency and runtime maintenance: review updates, compatibility, release
-  notes and dependent code paths, and handle dependency-update pull requests with CI
-  evidence. Use for explicit or configured maintenance jobs; auto-merge only under an
-  established eligible-update policy. Not for vulnerability triage or general
-  supply-chain audit.
+  Activity that updates supported dependencies and runtimes within authority and stops at a
+  verified change or a reported blocker, including dependency-update pull requests with CI
+  evidence. Applies when updates are pending, a dependency or runtime reaches end of support,
+  a scheduled maintenance job runs, or someone asks to bump versions.
 user-invocable: true
 disable-model-invocation: true
 metadata:
@@ -20,9 +19,7 @@ metadata:
 
 Update supported dependencies and runtimes within authority, and stop at a verified application change or a reported blocker. This activity does not own vulnerability triage or remediation, general supply-chain audit, package-manager or toolchain adoption, or release authorization.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Read [project-conventions](../project-conventions/SKILL.md) for supported dependencies and [git-contributions](../git-contributions/SKILL.md) for authorized update changes.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [project-conventions](../project-conventions/SKILL.md) for supported dependencies and [git-contributions](../git-contributions/SKILL.md) for authorized update changes.
 
 ## Review the proposed update
 
@@ -38,8 +35,8 @@ Resolve the named repository/update PRs and any trusted maintenance policy. Use 
 | Concern | Owner |
 | --- | --- |
 | Vulnerability prioritization, patching and remediation | [run-security-maintenance](../run-security-maintenance/SKILL.md) or [harden](../harden/SKILL.md) |
-| Supply-chain risk audit and lockfile coverage | Installed supply-chain auditing expertise |
-| Package-manager, build-tool or runtime adoption | `tooling-conventions` and accepted stack guidance |
+| Supply-chain risk audit and lockfile coverage | Supply-chain auditing expertise (see Composition) |
+| Package-manager, build-tool or runtime adoption | Stack and tooling expertise (see Composition) and the accepted stack decision |
 | Release authorization and deployment | [release](../release/SKILL.md) |
 | Merge authority | Repository policy and the authorized operator |
 
@@ -54,3 +51,10 @@ Inspect CI and test affected behavior. Resolve conflicts or patch failures only 
 | Ambiguous or high-risk change | Keep it open with the evidence and reason. |
 
 Revalidate after every head change. Never merge a different unreviewed revision. Reuse existing update PRs and report per-item disposition, evidence and blockers. No finding is a valid result.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Security and privacy.** For supply-chain risk and lockfile coverage audits, use installed supply-chain auditing expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

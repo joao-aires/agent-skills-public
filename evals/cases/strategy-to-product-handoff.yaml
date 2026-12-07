@@ -1,7 +1,7 @@
 description: strategy-to-product-handoff
 metadata:
   gate: nightly
-  stage: refine
+  stage: analyze
   kind: artifact
 vars:
   id: strategy-to-product-handoff

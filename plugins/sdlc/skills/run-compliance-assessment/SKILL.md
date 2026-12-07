@@ -1,29 +1,31 @@
 ---
 name: run-compliance-assessment
 description: >-
-  Expertise and methods for compliance assessment. Run a scoped assurance assessment of
-  applicable legal, contractual and privacy requirements — establish applicability and
-  boundary, map controls to owners and evidence, and record gaps, disposition and unclaimed
-  scope. Use for GDPR, CCPA/CPRA, SOC 2 or SaaS subprocessor, residency, export and deletion
-  evidence; it does not certify the service or replace legal or audit judgment. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Activity that runs a scoped compliance assessment and stops at an assurance assessment:
+  applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and
+  what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export
+  and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone
+  asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a
+  customer security questionnaire, or the discussion turns to lawful basis, retention, data
+  subject rights, subprocessors or control evidence.
+user-invocable: true
 metadata:
-  kind: method
+  kind: activity
+  domain: governance
+  phase: cross-phase
   scope: generic
   invocation: both
-  phase: cross-phase
-  domain: governance
 ---
 
 # Run compliance assessment
 
-A compliance assessment is a scoped assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It is assurance, named `run-` because it executes a bounded assessment; it does not certify the service, express an audit opinion or replace legal judgment.
+Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Apply the [assurance assessment contract](../artifact-system/references/contracts/assurance-assessment.md) for the durable result.
+Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
 
-For writing the artifact this method produces, read [guide-assurance-assessment](../guide-assurance-assessment/SKILL.md) for structure, conventions and review.
+When the assessment takes over, say so: name the regime and service boundary as the focus, the assurance assessment you will write (and, for a DPIA, the privacy section of the [security and privacy design](../artifacts/references/types/security-and-privacy.md) it draws on) and the expertise you use.
 
-[Design security](../design-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This skill owns applicability, control and evidence mapping, and the assessment disposition.
+[Software security](../software-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This activity owns applicability, control and evidence mapping, and the assessment disposition.
 
 ## Establish applicability and scope
 
@@ -51,6 +53,10 @@ Check whether the evidence is current, covers the defined population and period,
 
 For SaaS subprocessor, DPA, residency, export/deletion, audit and Type II questions, use [SaaS evidence](references/saas-evidence.md) rather than treating a trust page or provider report as the service's own control.
 
-## Record the disposition
+## Data protection impact assessment
 
-Use the assurance assessment for applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the relevant activity. Keep certification, legal advice and external submission outside this method unless separately authorized.
+A DPIA is an assurance assessment of one processing activity. Under GDPR Article 35 it is required when processing is likely to result in a high risk to people; use the [GDPR reference](references/gdpr.md) to establish whether that applies. Take the data inventory, flows and privacy analysis from the security and privacy design rather than re-deriving them; a privacy threat model supports a DPIA but does not replace it. Record the necessity and proportionality reasoning, the risks to people, the measures and the residual risk, and name who must be consulted.
+
+## Stopping point
+
+Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, `harden` or `implement`). Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.

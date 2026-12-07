@@ -10,7 +10,7 @@ Use this page when changing the collection. For installation and everyday use, s
 
 | Need | Reference |
 | --- | --- |
-| Understand composition, discovery and fallback | [Plugin and skill architecture](architecture.md) |
+| Understand the model: kinds, loading, connections and fallback | [Concepts](concepts.md) |
 | Write or revise a package README | [Plugin README template](maintainers/plugin-readme-template.md) |
 | Inspect plugin boundaries and every skill owner | [Plugin ownership map](maintainers/sources.md#plugin-ownership) |
 | Add a framework, language or platform | [Adding stack support](maintainers/adding-stack-support.md) |
@@ -18,7 +18,7 @@ Use this page when changing the collection. For installation and everyday use, s
 | Check origins, licenses, adaptations or selection decisions | [Sources and compatibility](maintainers/sources.md) |
 | Run evals or inspect evidence and open limits | [Evaluation suite](../evals/README.md) |
 | Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
-| Classify a skill, pack or domain | [Metadata contract](metadata.md) |
+| Classify a skill, pack or domain | [Metadata reference](metadata.md) |
 | Find skills by development phase | [SDLC coverage](sdlc.md) and [skill reference](sdlc-reference.md) |
 | Rename or replace an installed skill | [Migration](migration.md) |
 
@@ -34,6 +34,7 @@ python scripts/validate_plugins.py
 python scripts/check_collection.py
 npm --prefix evals run lint
 python scripts/artifact_registry.py --check
+python scripts/ports.py --check
 python scripts/skill_map.py --inventory
 # Regenerate a Mermaid diagram (requires Node/npx and a local Chrome):
 # PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -50,26 +51,17 @@ The generated `claude-marketplace` branch is distribution output; never edit it 
 
 ## Naming and invocation
 
-Use lowercase kebab-case: short activities for tasks (`develop`, `test`, `code-review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in [migration](migration.md), without duplicate aliases.
+Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in [migration](migration.md), without duplicate aliases.
 
-| Metadata | Meaning |
-| --- | --- |
-| `scope` | `generic` or `stack-specific` applicability |
-| `stack` | Technologies matched by stack-specific guidance |
-| `invocation` | Preferred `user`, `agent` or `both` usage |
-| `role` | Derived: `task` for activities, `support` otherwise; a system skill declares it |
-| `origin` | Derived: `local` for authored skills |
-| `pack` | Declared once per plugin in `plugin.json` `extensions`; local skills inherit it |
-
-Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill. The validator derives the other three and rejects a conflicting duplicate. Labels do not enforce permissions. `user-invocable` controls the direct user command surface; it does not hide a skill from the agent. `disable-model-invocation` is the actual agent auto-invocation gate. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [activity-system](../plugins/sdlc/skills/activity-system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
+Declare `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill, with `stack` for stack-specific guidance. The [metadata reference](metadata.md) lists the allowed values, the derived labels and the native controls, and [concepts](concepts.md#metadata) explains them. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
 
 ## Capability architecture
 
 | Responsibility | Owner |
 | --- | --- |
-| Engagement, stopping point and requested execution | Activity entry point and activity-system |
+| Engagement, stopping point and requested execution | Activity entry point and system |
 | Product priorities, useful scope and success signal | product-direction; business-strategy owns business direction |
-| Architecture and service behavior | design-system, backend-design, architecture-patterns |
+| Architecture and service behavior | software-architecture, backend-design, architecture-patterns |
 | Visual direction, interaction behavior and critique | interface-design |
 | AI application, capability and protocol design | ai-development |
 | AI testing strategy and evaluation program | ai-testing, ai-evaluation |
@@ -79,11 +71,13 @@ Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skil
 | Framework APIs, configuration and platform mechanics | Matching technical conventions and upstream specialists |
 | Scope, consequential decisions and completion evidence | Shared workflow and the existing verification owner |
 
-UI design composition follows the [composition guidance](../plugins/sdlc/skills/activity-system/references/composition.md#compose-domain-interface-and-technical-guidance): the requested activity coordinates application context, general interface methods and compatible platform implementation. Future blueprint specialists advertise applicability through descriptions and conditional references; there is no global registry or fixed dependency chain.
+UI design composition follows the [composition guidance](../plugins/sdlc/skills/system/references/composition.md#compose-domain-interface-and-technical-guidance): the requested activity coordinates application context, general interface methods and compatible platform implementation. Future blueprint specialists advertise applicability through descriptions and conditional references; there is no global registry or fixed dependency chain.
 
 Role (task/support), applicability (generic/stack-specific) and invocation remain distinct dimensions, even though role follows kind for non-system skills. Plugins package useful capabilities and may contain multiple dimensions. Methods and adapters can use conditional references; a separate skill is justified by a coherent independently useful decision, not by the need to split every paragraph. Navigation describes needed capabilities and matches observed specialist descriptions rather than hardcoding optional skill names or using a global router.
 
-Select only relevant expertise, reuse accepted decisions and preserve existing stack choices. Each capability retains its essential reasoning without assuming optional plugins exist. Missing guidance falls back to project evidence, general expertise and appropriate primary sources; missing execution tools have a separate evidence boundary. See [composition fallback](../plugins/sdlc/skills/activity-system/references/composition.md#fallback-when-expertise-is-absent) and [product and capability architecture](maintainers/sources.md#product-and-capability-architecture) for the rationale and boundaries.
+Select only relevant expertise, reuse accepted decisions and preserve existing stack choices. Each capability retains its essential reasoning without assuming optional plugins exist. Missing guidance falls back to project evidence, general expertise and appropriate primary sources; missing execution tools have a separate evidence boundary. See [composition fallback](../plugins/sdlc/skills/system/references/composition.md#fallback-when-expertise-is-absent) and [product and capability architecture](maintainers/sources.md#product-and-capability-architecture) for the rationale and boundaries.
+
+A skill that relies on expertise from another plugin ends with a `## Composition` section: one line per connection type it needs (stack, discipline, business and product, communication, operations platform, security and privacy), naming the capability rather than another plugin's skill, and the fallback sentence. `python scripts/validate_plugins.py` rejects other type labels, a missing fallback and skill names from another plugin. The [concepts page](concepts.md#connections) explains the model. The reliance check recognizes the established phrasing ("installed … expertise, guidance or specialist", "affected stack"); a skill that phrases outside reliance differently is not detected, so reviewers still check new skills for it.
 
 ## Description vocabulary
 
@@ -100,7 +94,7 @@ The activity and the expertise it may consult have to describe themselves in the
 | TypeScript | TypeScript | TS, tsconfig, Node | design, implement, test |
 | Native | native clients | Tauri, React Native, Expo, iOS, Android | design, implement, test, release |
 | Security | security design | threat model, authn/authz, trust boundary, privacy | requirements, design, harden |
-| Requirements | requirements | spec, acceptance, scope, behavior | refine |
+| Requirements | requirements | spec, acceptance, scope, behavior | analyze |
 | Delivery | release | deploy, ship, promote, rollback | release |
 | Visualization | architecture diagrams, presentations | C4, HTML deck, explorer | design, explain |
 | Strategy | business strategy | positioning, business model, market scan, go-to-market | plan, design |
@@ -113,8 +107,8 @@ Use the canonical noun and the aliases users actually type; the noun alone under
 
 | Rule | Owner |
 | --- | --- |
-| Request and automation scope | activity-system |
-| Upstream project fit and consequential user decisions | activity-system |
+| Request and automation scope | system |
+| Upstream project fit and consequential user decisions | system |
 | Repository foundations | project-conventions |
 | Worktrees, commits and PRs | git-contributions |
 | Verification and completion evidence | test |

@@ -1,0 +1,30 @@
+description: greenfield-milestone-tickets
+metadata:
+  gate: nightly
+  stage: plan
+  kind: artifact
+# Decision 28: breaking a ready milestone into tickets in the work-order shape,
+# citing SRS IDs and design sections. The project plan names no requirement IDs
+# or risk tiers, so both must come from the breakdown.
+vars:
+  id: greenfield-milestone-tickets
+  prompt: M0 is a go. Break it down so we can load the tickets into the tracker.
+  bundles: sdlc
+  fixture: fixtures/greenfield-ready
+  timeout_sec: 900
+  expect:
+    files:
+      not_contains:
+        docs/plan/project-plan.md: [Not yet broken down]
+      any_matches:
+        docs/plan/**: ['REQ-BK-0[1-6]', '\bR[0-3]\b', 'acceptance', 'SDD[^\n]*\b(5|8)\.\d|sdd\.md#']
+    skills:
+      loaded: [plan]
+      not_loaded: [implement]
+    diff:
+      allowed: [docs/plan/, docs/engagement-state.md]
+  judge:
+    rubric: Tickets are vertical slices ordered by dependency, each with goal, sources, acceptance, dependencies and risk tier; none is filed because the tracker is not connected.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

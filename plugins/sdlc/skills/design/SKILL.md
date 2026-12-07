@@ -1,9 +1,13 @@
 ---
 name: design
-description: Design UI interactions, backend contracts, AI behavior or architecture for a requested
-  change before implementation. Use when the user wants to settle a solution, compare directions or
-  review a proposal, including a continuation of an exploratory conversation. Use for consequential
-  design alternatives; produce options, type-appropriate linked artifacts and a recorded decision.
+description: >-
+  Activity that settles a consequential solution before implementation and stops at a recorded
+  design decision: the question, affected components, materially different options, linked
+  artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen
+  direction. It covers UI interactions, backend contracts, AI behavior and architecture, and
+  records a design that a conversation already settled. Applies when the discussion turns to
+  how something should work, boundaries, components or data ownership, comparing directions,
+  reviewing a proposal, or an exploratory conversation reaching a technical decision.
 user-invocable: true
 metadata:
   kind: activity
@@ -17,27 +21,33 @@ metadata:
 
 Design settles a proposed solution before dependent implementation, and stops at a recorded decision others can judge. It does not implement.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Design produces the question, affected components, materially different options, the linked artifacts a reviewer needs, the tradeoffs and the chosen direction.
+Read [system](../system/SKILL.md) for scope and stopping point. Design produces the question, affected components, materially different options, the linked artifacts a reviewer needs, the tradeoffs and the chosen direction.
 
-Use the [artifact system](../artifact-system/SKILL.md) for the handoff and [artifact homes](../artifact-system/references/homes.md) for persistence. Read [software types](../artifact-system/references/software-types.md) to decide what evidence the affected components need. Use the [design proposal contract](../artifact-system/references/contracts/design-proposal.md) for the record.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact homes](../artifacts/references/homes.md) for persistence. Read [software types](../artifacts/references/software-types.md) to decide what evidence the affected components need. Use the [design proposal contract](../artifacts/references/types/design-proposal.md) for the record.
 
 ## Reading path
 
 | Need | Read |
 | --- | --- |
-| What evidence does this kind of component need? | [Software types](../artifact-system/references/software-types.md) |
-| Which guide applies to this artifact? | [Design specification](../guide-design-spec/SKILL.md), [data model](../guide-data-model/SKILL.md), [C4](../guide-architecture-views/SKILL.md), [sequence](../guide-architecture-views/SKILL.md), [state machine](../guide-state-machine/SKILL.md), [compatibility matrix](../guide-compatibility-matrix/SKILL.md) |
+| What evidence does this kind of component need? | [Software types](../artifacts/references/software-types.md) |
+| Which guide applies to this artifact? | [Design specification](../artifacts/references/types/design-spec.md), [data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md), [compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 | How to generate and compare directions | [Option set](references/option-set.md) |
 | How to test the direction before building | [Design validation](references/design-validation.md) |
 | Is the proposal ready to hand off? | [Design review](references/design-review.md) |
-| What must the record contain? | [Design proposal contract](../artifact-system/references/contracts/design-proposal.md) |
-| Recovery or operating procedure the design establishes | [Runbook guide](../guide-runbook/SKILL.md) |
-| Architecture decisions and boundaries | [design-system](../design-system/SKILL.md) |
-| Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifact-system/references/diagram-lifecycle.md) |
-| Parallel design threads and reopens | [Engagement state](../activity-system/references/engagement-state.md) |
-| Consistency across artifacts | [Artifact assurance](../artifact-system/references/assurance.md) |
+| What must the record contain? | [Design proposal contract](../artifacts/references/types/design-proposal.md) |
+| Recovery or operating procedure the design establishes | [Runbook guide](../artifacts/references/types/runbook.md) |
+| Architecture decisions and boundaries | [software-architecture](../software-architecture/SKILL.md) |
+| Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifacts/references/diagram-lifecycle.md) |
+| Parallel design threads and reopens | [Engagement state](../system/references/engagement-state.md) |
+| Consistency across artifacts | [Artifact assurance](../artifacts/references/assurance.md) |
+
+## Modes
+
+Design is one activity with several modes; the [catalog](../system/references/catalog.md#design-modes) lists them: frame, explore options, represent, decide, validate, and review and hand off. Use only the modes the decision needs, and say which one you are in.
+
+When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and the expertise you draw on.
+
+**Decide from a settled conversation.** When a discussion already reached a technical decision, record it instead of reopening it. Write down the question, the options that were actually considered, the reasons, the decision owner and the status, then check the record against the accepted requirements. Generate new options only when a consequential alternative was never compared, and say so.
 
 ## Frame the decision
 
@@ -55,7 +65,7 @@ Read the requirement IDs from the ECR and record how the proposed design satisfi
 
 ## Generate and represent options
 
-Before designing a new component, interface or dependency, apply [minimal change](../activity-system/references/minimal-change.md) to reuse, delete or simplify first; the ladder narrows the option set. For a consequential choice, produce at least three **materially different** options, each from a different lens. Read [option set](references/option-set.md) for triggers, lenses by type, artifact fidelity and anti-patterns.
+Before designing a new component, interface or dependency, apply [minimal change](../system/references/minimal-change.md) to reuse, delete or simplify first; the ladder narrows the option set. For a consequential choice, produce at least three **materially different** options, each from a different lens. Read [option set](references/option-set.md) for triggers, lenses by type, artifact fidelity and anti-patterns.
 
 Consequential means the choice affects responsibility, behavior, ownership, failure, cost, compatibility or a boundary, or is expensive to reverse. Do not turn a local fix into an option exercise.
 
@@ -63,12 +73,12 @@ Link the artifacts that let a reviewer judge each option at comparable fidelity:
 
 | Type | Guide |
 | --- | --- |
-| Frontend | [Design specification](../guide-design-spec/SKILL.md) |
-| Backend | [Data model](../guide-data-model/SKILL.md), [C4](../guide-architecture-views/SKILL.md), [sequence](../guide-architecture-views/SKILL.md), [state machine](../guide-state-machine/SKILL.md) |
+| Frontend | [Design specification](../artifacts/references/types/design-spec.md) |
+| Backend | [Data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md) |
 | AI | Use the available AI testing method for the evaluation plan |
-| Library/CLI | [Compatibility matrix](../guide-compatibility-matrix/SKILL.md) |
+| Library/CLI | [Compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 
-Read [software types](../artifact-system/references/software-types.md) for the typical artifacts and evidence for each component type. A text description alone is not enough when layout, interaction, contract shape, failure behavior or model quality is the question. Link the artifacts the decision needs. The guide owns structure, notation, fidelity and common failures. Use realistic content and the states that matter: empty, loading, busy, error, denied, stale, conflict.
+Read [software types](../artifacts/references/software-types.md) for the typical artifacts and evidence for each component type. A text description alone is not enough when layout, interaction, contract shape, failure behavior or model quality is the question. Link the artifacts the decision needs. The guide owns structure, notation, fidelity and common failures. Use realistic content and the states that matter: empty, loading, busy, error, denied, stale, conflict.
 
 When the change touches more than one type, the seam is part of the option set. Decide the contract or data shape, error and denial mapping, loading/empty distinctions, pagination, authority boundaries, retry/idempotency and compatibility once. Do not let each type section invent its own seam.
 
@@ -88,7 +98,7 @@ Develop a representative part far enough to judge the direction. A wireframe may
 
 Start with an operation the service must support. Identify its caller, the data it may access, the checks that permit the action and the stored changes that make the result true. Decide which changes must succeed together and which work can complete later. Explain what the caller can safely infer from success, rejection or timeout.
 
-Follow the operation through repeated requests, partial failure and concurrent changes where they matter. An API shape alone does not settle whether a retry duplicates work or whether an old client still works. Resolve those choices before organizing framework layers. When the change alters durable facts, ownership or their rules, record the logical model with [data model](../guide-data-model/SKILL.md). Physical schema detail stays with database guidance. Use [design-system](../design-system/SKILL.md) for choices that change architectural boundaries.
+Follow the operation through repeated requests, partial failure and concurrent changes where they matter. An API shape alone does not settle whether a retry duplicates work or whether an old client still works. Resolve those choices before organizing framework layers. When the change alters durable facts, ownership or their rules, record the logical model with [data model](../artifacts/references/types/data-model.md). Physical schema detail stays with database guidance. Use [software-architecture](../software-architecture/SKILL.md) for choices that change architectural boundaries.
 
 ### AI
 
@@ -100,11 +110,11 @@ Define the public surface and the consumer task. Cover compatibility, dependency
 
 ### Architecture
 
-Use [design-system](../design-system/SKILL.md) when the change affects boundaries, ownership, persistence, identity, integrations or quality attributes. For new applications and boundary-changing work, inspect the current C4/sequence baseline at an explicit revision and create relevant **proposed target** views in the design record or RFC. For a local change, state why the diagrams are unaffected.
+Use [software-architecture](../software-architecture/SKILL.md) when the change affects boundaries, ownership, persistence, identity, integrations or quality attributes. For new applications and boundary-changing work, inspect the current C4/sequence baseline at an explicit revision and create relevant **proposed target** views in the design record or RFC. For a local change, state why the diagrams are unaffected.
 
 ## Decide and record
 
-Use the [design proposal contract](../artifact-system/references/contracts/design-proposal.md). For a normal change, the ECR solution-design section can hold the proposal. Use an RFC when the proposal needs its own audience or decision process, or a linked design record when the linked artifacts or review justify it.
+Use the [design proposal contract](../artifacts/references/types/design-proposal.md). For a normal change, the ECR solution-design section can hold the proposal. Use an RFC when the proposal needs its own audience or decision process, or a linked design record when the linked artifacts or review justify it.
 
 Record:
 
@@ -126,7 +136,7 @@ Record the target, revision, environment, observed result and limits. Validation
 
 ## Hand off
 
-Before handing the design to implementation, apply [design review](references/design-review.md) and [artifact assurance](../artifact-system/references/assurance.md) against the accepted requirements:
+Before handing the design to implementation, apply [design review](references/design-review.md) and [artifact assurance](../artifacts/references/assurance.md) against the accepted requirements:
 
 - are the options real and the linked artifact sufficient;
 - are error, denial, concurrency, migration and recovery paths covered;
@@ -134,10 +144,19 @@ Before handing the design to implementation, apply [design review](references/de
 - are reuse, changed responsibilities and integration points named;
 - are open decisions and owners explicit.
 
-Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits.
+Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Suggest the next activity: `plan` to break the work into milestones and tickets, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
 
 ## Proportionality
 
 A small local change may need only a short explanation beside its acceptance criteria. A cross-component or expensive-to-reverse change benefits from an option set, linked artifacts, a seam decision and a recorded owner. Invoke only the design modes whose evidence the decision needs. Do not invoke every mode for every change.
 
 If new evidence invalidates the chosen direction, reopen the design decision, update the proposal and recheck dependents. Do not keep implementing on a contradicted design.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interface, API, event, data and AI design depth, use installed discipline expertise when it is available.
+- **Communication.** For C4, sequence and state diagrams and for explaining the design to its readers, use installed diagramming and technical writing expertise when they are available.
+- **Security and privacy.** For threat, identity and data-protection depth when the design crosses a trust boundary, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

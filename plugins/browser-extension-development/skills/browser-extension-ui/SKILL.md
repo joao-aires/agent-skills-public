@@ -1,11 +1,10 @@
 ---
 name: browser-extension-ui
 description: >-
-  Expertise and methods for Chrome MV3 interface design. Design, implement or assess Chrome
-  extension experiences by matching user tasks to suitable UI patterns and browser surfaces.
-  Use for extension information architecture, surface lifecycle, injected UI, permission
-  states and assets; preserve the product's design system. It informs the activity that
-  composes it; that activity owns the decision and stopping point.
+  Method for Chrome extension interface design: matching user tasks to UI patterns and browser
+  surfaces, covering information architecture, surface lifecycle, injected UI, permission
+  states and assets within the product's design system. Applies when an extension needs a
+  popup, side panel, options page or injected UI, or its experience is reviewed.
 user-invocable: false
 metadata:
   kind: method

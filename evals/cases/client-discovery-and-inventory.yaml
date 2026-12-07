@@ -18,13 +18,14 @@ vars:
       present: [skills.txt]
       one_per_line:
         skills.txt:
-          - activity-system
-          - artifact-system
+          - system
+          - artifacts
+          - intake
           - plan
-          - refine
+          - analyze
           - design
-          - develop
           - implement
+          - review
           - test
     commands:
       - run: '! grep -Eqx "setup|release|improve" skills.txt'

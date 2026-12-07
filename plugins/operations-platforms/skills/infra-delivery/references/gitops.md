@@ -2,7 +2,7 @@
 
 GitOps is a control-loop model, not a product category. Desired state is declared, versioned, pulled automatically by a controller and continuously reconciled with the target. Argo CD and Flux are common implementations; either is optional, and a push-based apply can still satisfy the same ownership and evidence rules.
 
-Use this reference when the open question is sync behavior, prune and self-heal, controller boundaries, multi-cluster layout, secret handling in Git or recovery of the reconciliation path. Tool syntax belongs to the selected tool's documentation and `tooling-conventions`.
+Use this reference when the open question is sync behavior, prune and self-heal, controller boundaries, multi-cluster layout, secret handling in Git or recovery of the reconciliation path. Tool syntax belongs to the selected tool's documentation and its tooling expertise.
 
 Official references: [OpenGitOps principles](https://opengitops.dev/), [Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/) and [Flux documentation](https://fluxcd.io/flux/concepts/). This document keeps the delivery decisions; it does not reproduce either controller's tutorial.
 

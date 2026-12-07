@@ -1,12 +1,10 @@
 ---
 name: explain
 description: >-
-  Expertise and methods for concept explanation. Explain a concept to a specific reader so they can
-  predict, apply or decide, using intuition, bounded analogy, mechanism, a worked example,
-  boundary cases and a comprehension check. Use for quick intuition, deep mechanism, decision
-  or code explanation, and correcting a misconception. A conversational craft method, not an
-  artifact contract. It informs the activity that composes it; that activity owns the decision
-  and stopping point.
+  Method for concept explanation: helping a specific reader predict, apply or decide, through
+  intuition, bounded analogy, mechanism, a worked example, boundary cases and a comprehension
+  check. Applies when someone asks how or why something works, wants intuition or a deep
+  mechanism, needs code explained or holds a misconception.
 user-invocable: true
 metadata:
   kind: method

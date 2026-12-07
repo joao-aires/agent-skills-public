@@ -1,14 +1,11 @@
 ---
 name: architecture-patterns
 description: >-
-  Expertise and methods for backend architecture patterns. Select and compare backend
-  architecture patterns — modular monolith, layered, hexagonal/ports-and-adapters,
-  clean/onion, CQRS, event sourcing, microservices and serverless — by the forces that justify
-  them, their costs and migration path. Use when an architecture proposal or option comparison
-  needs pattern candidates, a fit check or a tradeoff review; the architecture decision,
-  service behavior, event contracts and cross-service failure reasoning stay with their owning
-  capabilities. It informs the activity that composes it; that activity owns the decision and
-  stopping point.
+  Method for backend architecture patterns: modular monolith, layered, hexagonal, clean, CQRS,
+  event sourcing, microservices and serverless, judged by the forces that justify them, their
+  costs and migration path. Applies when an architecture proposal needs pattern candidates, a
+  fit check or a tradeoff review, or the discussion turns to splitting a monolith or adopting
+  a named pattern.
 user-invocable: true
 metadata:
   kind: method
@@ -22,7 +19,7 @@ metadata:
 
 An architecture pattern is a reusable answer to recurring forces. The name is shorthand for a set of boundaries, dependencies and operational obligations; it is not evidence that those obligations fit this system. Pattern selection is the work of matching candidate structures to accepted constraints and naming what each one costs.
 
-This skill owns the pattern vocabulary, fit conditions, tradeoffs, operational consequences and the shape of a migration. It does not own the architecture decision: `design-system` establishes constraints, compares options, selects boundaries and records the decision. `backend-design` owns service behavior, authority, transactions and recovery inside those boundaries. `event-driven-design` owns event and message contracts, including how a projection consumes and evolves them. `distributed-systems` owns cross-service consistency, failure and capacity reasoning. Use this skill to supply and test candidates inside those activities; it does not authorize a pattern.
+This skill owns the pattern vocabulary, fit conditions, tradeoffs, operational consequences and the shape of a migration. It does not own the architecture decision: architecture expertise (see [Composition](#composition)) establishes constraints, compares options, selects boundaries and records the decision. [Backend design](../backend-design/SKILL.md) owns service behavior, authority, transactions and recovery inside those boundaries. [Event-driven design](../event-driven-design/SKILL.md) owns event and message contracts, including how a projection consumes and evolves them. [Distributed systems](../distributed-systems/SKILL.md) owns cross-service consistency, failure and capacity reasoning. Use this skill to supply and test candidates inside those activities; it does not authorize a pattern.
 
 Pattern-first design reverses the burden of proof: it chooses a familiar name and then invents requirements that justify it. Start with the forces. A pattern that answers no force is decoration, and a pattern whose operational cost exceeds the force it answers is a liability.
 
@@ -83,24 +80,11 @@ A distributed monolith is not a staging step to microservices; it is the cost of
 
 - Compare two or three materially different candidates. Hexagonal, clean and onion share one dependency-direction decision and count as one option, not three.
 - Name the first reversible migration step, the compatibility window and the rollback before committing. A change that requires a big-bang rewrite is not ready to select.
-- Record the forces, candidates, rejected options, accepted costs, evidence and reopen trigger in the existing design proposal or ECR owned by `design-system`. Do not create a separate pattern-selection artifact or a pattern ADR series.
+- Record the forces, candidates, rejected options, accepted costs, evidence and reopen trigger in the existing design proposal or ECR owned by the architecture decision. Do not create a separate pattern-selection artifact or a pattern ADR series.
 - State when no pattern is warranted and the current structure is retained. "No change" is a decision with a reason.
 - Require structural and behavioral evidence: dependency rules, module or adapter contract tests, independent deployment, failure isolation, projection lag, cost at peak and a rollback drill. A diagram, framework scaffold or successful build does not prove the pattern works.
 
 Read [pattern selection](references/pattern-selection.md) for the full matrix, coherent and contradictory combinations, and per-pattern evidence. Read [migration paths](references/migration-paths.md) before proposing a structural change.
-
-## Composition
-
-| Need | Use |
-| --- | --- |
-| Architecture constraints, option set, boundaries and the design record | Installed system architecture and design guidance |
-| Service behavior, authority, transactions, idempotency and recovery inside a boundary | `backend-design` |
-| Event, command and message contracts, ordering, replay and consumer topology | `event-driven-design` |
-| Cross-service consistency, failure, capacity and recovery reasoning | `distributed-systems` |
-| Framework layering, dependency injection, module tooling and packaging mechanics | The selected stack conventions |
-| Design proposal, C4, sequence and state artifacts | The artifact system's design guidance |
-
-The selection reasoning works when these capabilities are absent: keep the forces, costs, migration and evidence explicit in the existing design record. Do not lower the evidence standard because a specialist is unavailable.
 
 ## Sources and fit
 
@@ -113,3 +97,10 @@ The selection reasoning works when these capabilities are absent: keep the force
 - [AWS Well-Architected Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) and [Google Cloud Architecture Framework](https://cloud.google.com/architecture/framework) inform operational, reliability and cost review; [Google Cloud: Microservices architecture](https://cloud.google.com/architecture/microservices-architecture-introduction) covers decomposition and service boundaries. Verify current limits and service behavior in the selected platform's documentation.
 
 These sources describe patterns and their consequences. They do not establish this project's constraints, authority model, budget or acceptable operational risk; no text is copied. Checked 2026-11-16.
+
+## Composition
+
+- **Stack.** For framework layering, dependency injection, module tooling and packaging mechanics, use installed stack expertise when it is available.
+- **Discipline.** For architecture constraints, the option set, boundaries and the design record with its C4, sequence and state views, use installed software architecture expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

@@ -21,6 +21,7 @@ Closes #
 | Manifests and metadata | `python scripts/validate_plugins.py` | |
 | Links, names and inventories | `python scripts/check_collection.py` | |
 | Artifact registry | `python scripts/artifact_registry.py --check` | |
+| Factory ports | `python scripts/ports.py --check` | |
 | Skill graph | `python scripts/skill_graph.py --check` | |
 | Packaging tests | `python -m unittest discover -s tests` | |
 | Eval lint | `npm --prefix evals run lint` | |
@@ -38,4 +39,4 @@ Model evals were [ ] run / [ ] not run. If run, link the record and state the re
 - [ ] Affected plugin versions were bumped and release notes are prepared when required.
 - [ ] New claims are supported by a run, a recorded limit or an explicit "not checked".
 
-Findings and review comments use the [four-part contract](../plugins/sdlc/skills/activity-system/references/review-findings.md): what it does, what goes wrong, the smallest fix, and what happens if we skip it.
+Findings and review comments use the [four-part contract](../plugins/sdlc/skills/system/references/review-findings.md): what it does, what goes wrong, the smallest fix, and what happens if we skip it.

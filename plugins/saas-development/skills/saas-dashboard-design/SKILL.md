@@ -1,11 +1,10 @@
 ---
 name: saas-dashboard-design
 description: >-
-  Expertise and methods for SaaS dashboard design. Design or improve SaaS customer and
-  operator dashboards around decisions, tenant context and actionable workflows. Use for
-  dashboard information architecture, metrics, tables, administration and realistic interface
-  states across frontend stacks. It informs the activity that composes it; that activity owns
-  the decision and stopping point.
+  Method for SaaS dashboard design: customer and operator dashboards built around decisions,
+  tenant context and actionable workflows, covering information architecture, metrics, tables,
+  administration and realistic states. Applies when a SaaS dashboard or admin console is
+  designed or improved.
 license: MIT
 metadata:
   kind: method
@@ -31,7 +30,7 @@ Make organization/workspace, time range, environment and relevant resource scope
 
 Give each summary or metric a decision it supports. Establish what a change in the value would lead the user to do, then choose the surrounding explanation and route to detail. Compare layouts using realistic data distributions, including long names, large counts and uneven activity, rather than arranging identical cards around invented metrics.
 
-Domain facts shape the interface **before** visual synthesis: define the objects, tenant/resource scope, evidence and consequential decisions that the experience must make legible. Contribute candidate task/overview/list/detail structures and data-interaction contracts to available general interface design reasoning. Let that method refine hierarchy, navigation and visual consistency without replacing these domain semantics. The selected technical platform also informs feasible layout and state behavior before decisions are finalized. When generic design expertise is unavailable, preserve a coherent task-oriented design using the accepted system, real data and these domain requirements. Use the accepted stack's components/tokens; the skill does not require a framework, design tool or chart library.
+Domain facts shape the interface **before** visual synthesis: define the objects, tenant/resource scope, evidence and consequential decisions that the experience must make legible. Contribute candidate task/overview/list/detail structures and data-interaction contracts to the interface design connection under [Composition](#composition). Let that method refine hierarchy, navigation and visual consistency without replacing these domain semantics. The selected technical platform also informs feasible layout and state behavior before decisions are finalized. When generic design expertise is unavailable, preserve a coherent task-oriented design using the accepted system, real data and these domain requirements. Use the accepted stack's components/tokens; the skill does not require a framework, design tool or chart library.
 
 ## Make data and actions interpretable
 
@@ -63,3 +62,10 @@ Verify realistic content, keyboard/focus, accessible names, zoom, responsive lay
 This domain method remains independently usable and can provide the design result directly; a separate generic interface skill is not an obligatory dependency or a competing design approval step. When implementing, inspect the rendered target; a component story or screenshot does not establish full functional behavior. Check server isolation and persisted outcomes separately.
 
 Return the design rationale, affected states and actual evidence at the requested stopping point.
+
+## Composition
+
+- **Stack.** For the accepted stack's components, tokens and feasible layout and state behavior, use installed stack expertise when it is available.
+- **Discipline.** For hierarchy, navigation and visual consistency, use installed interface design expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

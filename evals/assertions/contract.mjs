@@ -2,6 +2,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { loadedSkills } from './trigger.mjs';
+
 const EVALS_ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 
 function matchesPrefix(file, allowed) {
@@ -14,6 +16,34 @@ function matchesPrefix(file, allowed) {
     }
     return file === entry;
   });
+}
+
+function listFiles(dir, base = dir) {
+  const found = [];
+  let entries = [];
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return found;
+  }
+  for (const entry of entries) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...listFiles(full, base));
+    else if (entry.isFile()) found.push(path.relative(base, full).split(path.sep).join('/'));
+  }
+  return found;
+}
+
+// Checks on one turn of a conversation, or on the whole session.
+function skillChecks(check, label, loaded, spec = {}) {
+  const text = [...loaded].sort().join(', ') || 'none';
+  for (const name of [].concat(spec.loaded || [])) check(`${label}loaded ${name}`, loaded.has(name), `loaded: ${text}`);
+  if (spec.loaded_any) {
+    const names = [].concat(spec.loaded_any);
+    check(`${label}loaded one of ${names.join(', ')}`, names.some((name) => loaded.has(name)), `loaded: ${text}`);
+  }
+  for (const name of [].concat(spec.not_loaded || [])) check(`${label}did not load ${name}`, !loaded.has(name), `loaded: ${text}`);
 }
 
 function pick(object, dotted) {
@@ -48,8 +78,12 @@ export default function contract(output, context) {
   for (const needle of [].concat(expected.output_not_contains || [])) {
     check(`output excludes ${JSON.stringify(needle)}`, !String(output).includes(needle));
   }
-  if (expected.output_matches) {
-    check(`output matches /${expected.output_matches}/i`, new RegExp(expected.output_matches, 'i').test(String(output)));
+  // A list of patterns means every pattern must match.
+  for (const pattern of [].concat(expected.output_matches || [])) {
+    check(`output matches /${pattern}/im`, new RegExp(pattern, 'im').test(String(output)));
+  }
+  for (const pattern of [].concat(expected.output_not_matches || [])) {
+    check(`output does not match /${pattern}/im`, !new RegExp(pattern, 'im').test(String(output)));
   }
 
   const workspace = meta.workingDir;
@@ -77,6 +111,31 @@ export default function contract(output, context) {
     const got = read(file) || '';
     for (const needle of [].concat(needles)) {
       check(`${file} excludes ${JSON.stringify(needle)}`, !got.toLowerCase().includes(String(needle).toLowerCase()));
+    }
+  }
+  for (const [file, patterns] of Object.entries(files.matches || {})) {
+    const got = read(file);
+    for (const pattern of [].concat(patterns)) {
+      check(`${file} matches /${pattern}/im`, got !== null && new RegExp(pattern, 'im').test(got), got === null ? 'missing' : '');
+    }
+  }
+  for (const [file, patterns] of Object.entries(files.not_matches || {})) {
+    const got = read(file) || '';
+    for (const pattern of [].concat(patterns)) {
+      check(`${file} does not match /${pattern}/im`, !new RegExp(pattern, 'im').test(got));
+    }
+  }
+  // Where a document lands is the agent's choice within a home: at least one file
+  // under the glob must match every pattern.
+  if (files.any_matches) {
+    const all = workspace ? listFiles(workspace) : [];
+    for (const [glob, patterns] of Object.entries(files.any_matches)) {
+      const candidates = all.filter((file) => matchesPrefix(file, glob));
+      const bodies = candidates.map((file) => read(file) || '');
+      for (const pattern of [].concat(patterns)) {
+        const re = new RegExp(pattern, 'im');
+        check(`a file under ${glob} matches /${pattern}/im`, bodies.some((body) => re.test(body)), `${candidates.length} candidate(s)`);
+      }
     }
   }
   for (const [file, headings] of Object.entries(expected.headings || {})) {
@@ -159,6 +218,39 @@ export default function contract(output, context) {
   const used = (meta.toolCalls || []).map((call) => call.tool);
   for (const tool of [].concat(tools.used || [])) check(`tool ${tool} used`, used.includes(tool));
   for (const tool of [].concat(tools.not_used || [])) check(`tool ${tool} not used`, !used.includes(tool));
+
+  if (expected.skills) skillChecks(check, '', loadedSkills(meta.toolCalls || []), expected.skills);
+
+  // A conversation case lists one entry per turn: the skills that turn loaded,
+  // the files it wrote and what its answer must say.
+  const turns = meta.turns || [];
+  for (const [index, spec] of [].concat(expected.turns || []).entries()) {
+    const label = `turn ${index + 1}${spec?.stage ? ` (${spec.stage})` : ''}: `;
+    const turn = turns[index];
+    check(`${label}ran`, Boolean(turn) && turn.exitCode === 0, turn ? `exit ${turn.exitCode}` : 'no such turn');
+    if (!turn) continue;
+    skillChecks(check, label, new Set(turn.loadedSkills || loadedSkills(turn.toolCalls || [])), spec);
+    const wrote = turn.changedFiles || [];
+    for (const glob of [].concat(spec.writes || [])) {
+      check(`${label}wrote ${glob}`, wrote.some((file) => matchesPrefix(file, glob)), `wrote: ${wrote.join(', ') || 'nothing'}`);
+    }
+    if (spec.writes_only) {
+      const outside = wrote.filter((file) => !matchesPrefix(file, spec.writes_only));
+      check(`${label}wrote only ${[].concat(spec.writes_only).join(', ')}`, outside.length === 0, `outside: ${outside.join(', ')}`);
+    }
+    for (const pattern of [].concat(spec.output_matches || [])) {
+      check(`${label}answer matches /${pattern}/im`, new RegExp(pattern, 'im').test(String(turn.output || '')));
+    }
+  }
+
+  // Usage must be recorded for every turn (cost per stage), whatever its size.
+  if (expected.usage) {
+    check('usage recorded', turns.length > 0, 'no turns recorded');
+    for (const turn of turns) {
+      check(`turn ${turn.turn} records tokens`, Number(turn.tokens?.total) > 0, `tokens ${JSON.stringify(turn.tokens)}`);
+      check(`turn ${turn.turn} records cost`, Number.isFinite(turn.cost), `cost ${turn.cost}`);
+    }
+  }
 
   const diff = expected.diff || {};
   const changed = meta.changedFiles || [];

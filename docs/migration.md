@@ -12,6 +12,85 @@ Use this guide to replace an older installation or update saved skill references
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](installation.md).
 
+## Conditor restructure
+
+[Decision 0001](decisions/0001-conditor-restructure.md) renamed the collection and reshaped its core skills. No aliases are shipped, so rebuild and replace each complete package, then update saved prompts, project instructions and links with the tables below.
+
+### Collection name
+
+The collection is named **Conditor**. It was briefly published as Staff, which pointed at staff engineering, while the collection covers business strategy, product management, delivery and operations. Plugin names, skill names and install commands are unchanged: the marketplace still carries the repository name, `agent-skills-public`. When the marketplace is renamed, this section will list the new install commands. [Decision 0001](decisions/0001-conditor-restructure.md) records the reasons.
+
+### Core skills
+
+| Previous name | Current name |
+| --- | --- |
+| `activity-system` | `system`, which also owns the phase handoff matrix |
+| `artifact-system` | `artifacts` |
+| `refine` | `analyze`, for requirements analysis; deciding whether a ticket is ready is the new `intake` activity |
+| `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
+| `develop` | No single replacement. Move through the phase activities (`plan`, `analyze`, `design`, `implement`, `test`, `review`), each with its own stopping point. A new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md). The local implementation flow is a reference of `implement`, and the deferral ledger a reference of `system`. |
+| `code-review` (upstream) | `review`, an authored activity that stops at findings; `test` still owns verification evidence. The acquired `tdd` still says "see the `code-review` skill"; acquired files are not edited, so an agent finds `review` by its description |
+| `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and for asynchronous questionnaires |
+| `design-system` | `software-architecture` |
+| `design-security` | `software-security` |
+| `design-research` (frontend-development) | `ux-research` |
+
+`run-compliance-assessment` keeps its name and is now an activity with its own stopping point. `grilling` stays, hidden from the slash-command list, because `grill-me` routes to it.
+
+### Artifact guides become type references
+
+The `guide-*` skills and the artifact contracts are merged into the `artifacts` skill. Each artifact type now has one reference that holds its contract, its writing guide, readiness checks and an example. Ask for the document by name, for example "write the ADR" or "draft the runbook"; the activity that writes it reads the reference. The architecture set is now the **software design description** (SDD), structured by the arc42 chapters, with the C4, sequence, state-machine and data-model views as its parts.
+
+| Previous name | Current reference in `artifacts` |
+| --- | --- |
+| `guide-adr` | [Decision record](../plugins/sdlc/skills/artifacts/references/types/adr.md) |
+| `guide-architecture-views` | [C4 view](../plugins/sdlc/skills/artifacts/references/types/c4-view.md) and [sequence view](../plugins/sdlc/skills/artifacts/references/types/sequence-view.md) |
+| `guide-assurance-assessment` | [Assurance assessment](../plugins/sdlc/skills/artifacts/references/types/assurance-assessment.md) |
+| `guide-compatibility-matrix` | [Compatibility matrix](../plugins/sdlc/skills/artifacts/references/types/compatibility-matrix.md) |
+| `guide-data-model` | [Data model](../plugins/sdlc/skills/artifacts/references/types/data-model.md) |
+| `guide-design-proposal` | [Design proposal](../plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
+| `guide-design-spec` | [UX/UI design specification](../plugins/sdlc/skills/artifacts/references/types/design-spec.md) |
+| `guide-ecr` | [ECR](../plugins/sdlc/skills/artifacts/references/types/ecr.md) |
+| `guide-incident-record` | [Incident record](../plugins/sdlc/skills/artifacts/references/types/incident-record.md) |
+| `guide-issue` | [Issue](../plugins/sdlc/skills/artifacts/references/types/issue.md) |
+| `guide-postmortem` | [Postmortem](../plugins/sdlc/skills/artifacts/references/types/postmortem.md) |
+| `guide-pr` | [Pull request](../plugins/sdlc/skills/artifacts/references/types/pr.md) |
+| `guide-prd` | [PRD](../plugins/sdlc/skills/artifacts/references/types/prd.md) |
+| `guide-product-feedback-analysis` | [Product feedback analysis](../plugins/sdlc/skills/artifacts/references/types/product-feedback-analysis.md) |
+| `guide-readme` | [Repository README](../plugins/sdlc/skills/artifacts/references/types/repository-readme.md), with the [open-source patterns](../plugins/sdlc/skills/artifacts/references/types/repository-readme-open-source.md) companion |
+| `guide-release-note` | [Release note](../plugins/sdlc/skills/artifacts/references/types/release-note.md) |
+| `guide-research-report` | [Research report](../plugins/sdlc/skills/artifacts/references/types/research-report.md) |
+| `guide-rfc` | [RFC](../plugins/sdlc/skills/artifacts/references/types/rfc.md) |
+| `guide-roadmap` | [Roadmap](../plugins/sdlc/skills/artifacts/references/types/roadmap.md) |
+| `guide-runbook` | [Runbook](../plugins/sdlc/skills/artifacts/references/types/runbook.md), with the [procedures](../plugins/sdlc/skills/artifacts/references/types/runbook-procedures.md) companion |
+| `guide-state-machine` | [State machine](../plugins/sdlc/skills/artifacts/references/types/state-machine.md) |
+| `guide-system-documentation` | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md), with the [current-state mapping](../plugins/sdlc/skills/artifacts/references/types/sdd-current-state-mapping.md) companion |
+| `architecture-set` (artifact) | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
+| New-application flow of the former end-to-end activity | [Greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) in `system` |
+
+`kind: guide` is retired from the metadata vocabulary. The generated guide registry is replaced by the type tables in the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md).
+
+### Strategy consolidation
+
+The `strategy` plugin keeps its activities and folds its supporting skills into references. Update saved prompts and links; no alias is shipped, so rebuild and replace the complete package.
+
+| Former | Use instead |
+| --- | --- |
+| `craft-competitive-analysis` | The [competitive analysis guide](../plugins/strategy/skills/run-market-scan/references/competitive-analysis-guide.md), a reference of `run-market-scan` |
+| `craft-strategy-brief` | The [strategy brief guide](../plugins/strategy/skills/business-strategy/references/strategy-brief-guide.md), a reference of `business-strategy` |
+| `test-assumptions` | [validate-idea](../plugins/strategy/skills/validate-idea/SKILL.md) in experiment mode; triage mode keeps the former premise check |
+
+### Implementation preparation
+
+`plan` breaks a milestone into slices and tickets in the work-order shape and records them in the project plan. Preparation inside one ticket stays with `implement`, through the [preparation method](../plugins/sdlc/skills/system/references/implementation-preparation.md). Update saved prompts that asked `plan` to order the tasks inside a single change: ask `implement` for an implementation breakdown and say where it should stop.
+
+### Repository pages
+
+| Previous page | Current page |
+| --- | --- |
+| `docs/architecture.md` | [Concepts](concepts.md), which also took over the conceptual sections of the metadata page |
+| `docs/metadata.md` (metadata contract) | [Metadata reference](metadata.md): allowed values and validation rules only |
+
 ## Plugin package split
 
 Choose replacements for the capabilities you use. Plugin-qualified invocations change with their owning package: for example, `/development-workflow:test` becomes `/sdlc:test` where supported. Most skill names remain the same; use [Local skill naming](#local-skill-naming) for renames.
@@ -40,43 +119,37 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `design-interactions`, `interaction-design` | `interface-design` |
 | `interface-craft`, `interface-quality`, `visual-design` | `interface-design` |
 | `write-scannable-documentation`, `write-project-documentation` | `technical-writing` |
-| `document-software-architecture`, `architecture-documentation`, `system-mapping` | `guide-system-documentation` for current-state architecture documentation and artifact creation; `design-system` for proposed architecture; the artifact system owns the architecture-set contract |
+| `document-software-architecture`, `architecture-documentation`, `system-mapping` | The software design description reference in `artifacts` for current-state architecture documentation and artifact creation; `software-architecture` for proposed architecture |
 | `documentation-writing` | `technical-writing` |
-| `engineering-workspace` | `artifact-system` storage references (`coordination`, `filesystem`, `providers`) |
-| `reliability-design` | `design-system` reliability reference |
+| `engineering-workspace` | `artifacts` storage references (`coordination`, `filesystem`, `providers`) |
+| `reliability-design` | `software-architecture` reliability reference |
 | `delivery-pipelines` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 | `plan-application-capacity`, `optimize-application-cost` | `analyze-capacity-cost` |
 | `credential-lifecycle`, `vulnerability-management` | `run-security-maintenance` |
 | `postmortem-facilitation`, `postmortem-followup` | `run-postmortem` |
 | `compliance-design`, `gdpr-readiness`, `soc2-readiness` | `run-compliance-assessment` |
 | `operational-housekeeping` | `run-operations-review` |
-| `runbook-engineering` | `guide-runbook` |
-| `runbook-authoring` | `guide-runbook` |
-| `observability-operations` | `design-system` observability guidance |
-| `protect-and-restore-data` | `guide-runbook` plus `design-system` continuity design |
+| `runbook-engineering` | The runbook reference in `artifacts` |
+| `runbook-authoring` | The runbook reference in `artifacts` |
+| `observability-operations` | `software-architecture` observability guidance |
+| `protect-and-restore-data` | The runbook reference in `artifacts` plus `software-architecture` continuity design |
 | `deliver-reliable-changes` | `test` (verification and completion evidence) |
 | Upstream `implement` | Local `implement` activity; upstream source link in the plugin README, no copied body |
-| `workflow-help` | `activity-system` (help mode) |
-| `engineering-artifacts` | `artifact-system` |
-| `documentation-conventions` | No direct replacement. Placement and home resolution move to `artifact-system`; the project-specific artifact home map is established by `setup` and `project-conventions`. |
+| `workflow-help` | `system` (help mode) |
+| `engineering-artifacts` | `artifacts` |
+| `documentation-conventions` | No direct replacement. Placement and home resolution move to `artifacts`; the project-specific artifact home map is established by `setup` and `project-conventions`. |
 | `test-end-to-end` | `testing-journey` |
 | `test-application-performance` | `performance-testing` |
 | `test-application-resilience` | `testing-resilience` |
 | `build-evaluated-ai` | `ai-development` |
 | `build-delivery-pipelines` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
-| `design-secure-features` | `design-security` |
+| `design-secure-features` | `software-security` |
 | `contribute-code` | `git-contributions` |
 | `architecture-diagraming` | `architecture-diagramming` |
-| Standalone `backup-recovery` | `guide-runbook` plus `design-system` continuity design |
+| Standalone `backup-recovery` | The runbook reference in `artifacts` plus `software-architecture` continuity design |
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 
-The local `review` and `change-review` activities are retired as separate skills. Review is now a composition: `code-review` for the code-diff axes, `test` for verification evidence, artifact assurance for convergence, and the guides and quality bar for artifact checks. Because "review" is an ordinary word used throughout the documentation, it is intentionally not listed as a retired skill identity in the table above.
-
-The artifact-system rename reflects a broader model, not just a new name. The skill now covers artifact types across intent, coordination, system knowledge, implementation, delivery and entry planes. `documentation-conventions` is retired: its generic placement method moved into the artifact system's artifact-homes reference, and its project-specific map is now a repository artifact established by `setup` and `project-conventions`. Update saved prompts to use `artifact-system` and the repository artifact home map.
-
-Activity routing moved into the `activity-system` skill. `WORKFLOW.md`, `TASKS.md`, `workflow-help` and the per-plugin `COMPOSITION.md` files are retired. Use `activity-system` for activity selection, stopping points, composition and authority; use `test` for verification and completion evidence; use the repository artifact home map for placement.
-
-The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation moved into `guide-system-documentation` for current-state explanation, artifact creation and review, with `design-system` retaining proposed architecture and the artifact system owning the architecture-set contract.
+The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation lives in the software design description reference in `artifacts`, for current-state explanation, artifact creation and review; `software-architecture` keeps proposed architecture.
 
 The separately acquired Anthropic `frontend-design` entry point is also retired from frontend-development. It is replaced by `interface-design` for applicable design work, with [visual craft](../plugins/frontend-development/skills/interface-design/references/visual-craft.md) loaded conditionally when an open creative direction warrants it. This is a migration of the packaged capability, not a rename of the upstream project's original skill.
 
@@ -105,17 +178,13 @@ It repairs managed unchanged-name links, including broken links to old `skills/`
 
 ## Security ownership
 
-Security and privacy design belongs to `sdlc`'s [design-security](../plugins/sdlc/skills/design-security/SKILL.md); recurring security work belongs to [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md). Retain optional identity/access and specialist depth by capability. Replace the previous installation rather than overlaying files so a former security skill is removed; otherwise two copies may be discovered. No identity provider, account or live credential configuration is migrated.
+Security and privacy design belongs to `sdlc`'s [software-security](../plugins/sdlc/skills/software-security/SKILL.md); recurring security work belongs to [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md). Retain optional identity/access and specialist depth by capability. Replace the previous installation rather than overlaying files so a former security skill is removed; otherwise two copies may be discovered. No identity provider, account or live credential configuration is migrated.
 
 ## Committed upstream snapshots
 
 Upstream skills are committed inside their owning plugin folders. The build command stays the same and uses those snapshots without fetching repositories; its old `--cache` option is removed. Snapshot acquisition and updates now use Agent Depot, with explicit artifact commits and destinations in `agent-depot.json` and file identities in `agent-depot.lock.json`. These replace `upstream.lock.json`. See [upstream maintenance](maintainers/upstreams.md) before changing a managed folder.
 
 Continue loading complete built bundles, since raw acquired skills do not yet contain the collection’s adaptations or generated notices. The legacy skills-only helper continues to expose authored skills only. Rebuild bundles when updating; avoid overlaying them onto edited client installations.
-
-## Implementation preparation
-
-Ask for an implementation breakdown when work should stop before edits. Implementation and end-to-end development use the same [preparation method](../plugins/sdlc/skills/activity-system/references/implementation-preparation.md) when they need to order tasks and checks. Update saved prompts that used the former `plan` for implementation breakdowns. The current [plan](../plugins/sdlc/skills/plan/SKILL.md) starts earlier and establishes what to pursue, its scope and feasibility.
 
 ## Upstream SDLC review
 
@@ -124,9 +193,9 @@ The acquired SDLC set was reviewed against the local activity, artifact and meth
 | Former | Use instead |
 | --- | --- |
 | `agents-md` | [Project conventions](../plugins/sdlc/skills/project-conventions/references/repository-instructions.md) |
-| `implement-spec` | [implement](../plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](../plugins/sdlc/skills/activity-system/references/implementation-preparation.md) |
+| `implement-spec` | [implement](../plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) |
 | `improve-codebase-architecture` | [improve](../plugins/sdlc/skills/improve/SKILL.md) with optional [architecture scan](../plugins/sdlc/skills/improve/references/architecture-scan.md) |
-| `to-spec` | [write-spec](../plugins/sdlc/skills/write-spec/SKILL.md) |
+| `to-spec` | [analyze](../plugins/sdlc/skills/analyze/SKILL.md) in synthesize mode |
 | `property-based-testing` | [Property-based testing reference](../plugins/sdlc/skills/test/references/property-based.md) |
 | `differential-review` | [Security diff review reference](../plugins/sdlc/skills/harden/references/security-diff-review.md) |
 | `research` | Local [research](../plugins/sdlc/skills/research/SKILL.md) |
@@ -142,11 +211,11 @@ Structural renames:
 
 | Former | Current |
 | --- | --- |
-| `system-design` | [design-system](../plugins/sdlc/skills/design-system/SKILL.md) |
-| `system-documentation` + `guide-architecture-set` | [guide-system-documentation](../plugins/sdlc/skills/guide-system-documentation/SKILL.md) |
-| `guide-c4-view` + `guide-sequence-view` | [guide-architecture-views](../plugins/sdlc/skills/guide-architecture-views/SKILL.md) |
-| `runbook` | [guide-runbook](../plugins/sdlc/skills/guide-runbook/SKILL.md) |
-| `security-and-privacy-design` + `security-auth-development` | [design-security](../plugins/sdlc/skills/design-security/SKILL.md) |
+| `system-design` | [software-architecture](../plugins/sdlc/skills/software-architecture/SKILL.md) |
+| `system-documentation` + `guide-architecture-set` | [Software design description reference](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
+| `guide-c4-view` + `guide-sequence-view` | [C4 view](../plugins/sdlc/skills/artifacts/references/types/c4-view.md) and [sequence view](../plugins/sdlc/skills/artifacts/references/types/sequence-view.md) references |
+| `runbook` | [Runbook reference](../plugins/sdlc/skills/artifacts/references/types/runbook.md) |
+| `security-and-privacy-design` + `security-auth-development` | [software-security](../plugins/sdlc/skills/software-security/SKILL.md) |
 | `security-maintenance` | [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md) |
 | `compliance-readiness` | [run-compliance-assessment](../plugins/sdlc/skills/run-compliance-assessment/SKILL.md) |
 | `capacity-and-cost` | [analyze-capacity-cost](../plugins/sdlc/skills/analyze-capacity-cost/SKILL.md) |
@@ -161,7 +230,7 @@ Structural renames:
 | `resilience-testing` | [testing-resilience](../plugins/sdlc/skills/testing-resilience/SKILL.md) |
 | `journey-testing` | [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md) in `frontend-development` |
 
-`data-recovery` and `observability` are retired. Recovery design lives in `design-system/references/reliability-disaster-recovery.md`, recovery procedures in `guide-runbook`, and readiness evidence in `run-production-readiness-review`. Observability design lives in `design-system/references/observability-and-monitoring.md`; incident response owns response and operations review owns recurring hygiene.
+`data-recovery` and `observability` are retired. Recovery design lives in `software-architecture/references/reliability-disaster-recovery.md`, recovery procedures in the runbook reference in `artifacts`, and readiness evidence in `run-production-readiness-review`. Observability design lives in `software-architecture/references/observability-and-monitoring.md`; incident response owns response and operations review owns recurring hygiene.
 
 Rebuild bundles rather than overlaying an old installation.
 
@@ -173,7 +242,7 @@ The repository's own guides moved from `documentation/` to `docs/`. Relative lin
 | --- | --- |
 | `documentation/` | `docs/` |
 | `documentation/start-here.md` | `docs/usage.md#choose-a-path` |
-| `documentation/railway-analogy.md` | Removed; `docs/architecture.md` explains composition and fallback |
+| `documentation/railway-analogy.md` | Removed; `docs/concepts.md` explains composition and fallback |
 | `documentation/maintainers/capability-expansion.md` | Removed; `docs/maintainers/sources.md` and the maintainer guide own current decisions |
 | `documentation/maintainers/guidance-audit.md` | Removed; `skill-authoring` and the maintainer guide own the authoring rule |
 

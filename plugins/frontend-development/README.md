@@ -15,7 +15,7 @@ Five local methods separate the decision from its inputs and its evidence. Two a
 | Layer | Question | Owner |
 | --- | --- | --- |
 | Design decision | What should this interface be, how should it behave, and what is the handoff? | [interface-design](skills/interface-design/SKILL.md) |
-| Precedent | What have comparable shipped products already established? | [design-research](skills/design-research/SKILL.md) |
+| Precedent | What have comparable shipped products already established? | [ux-research](skills/ux-research/SKILL.md) |
 | Language | What do the labels, instructions and errors actually promise? | [ux-writing](skills/ux-writing/SKILL.md) |
 | Participant evidence | Can intended users complete the task, and what did observation show? | [usability-research](skills/usability-research/SKILL.md) |
 | Journey evidence | Does the built journey work across real surfaces, states and platforms? | [testing-journey](skills/testing-journey/SKILL.md) |
@@ -29,11 +29,11 @@ Research informs the decision, copy expresses it, usability evidence judges it w
 | Skill | Type | Owns | Stops at | Not for |
 | --- | --- | --- | --- | --- |
 | [interface-design](skills/interface-design/SKILL.md) | method | Navigation, hierarchy, interaction contracts, shared composition, accessibility behavior, design review and handoff | An accepted or delegated direction plus rendered checks | Product scope, framework mechanics or participant evidence |
-| [design-research](skills/design-research/SKILL.md) | method | Research question, comparable set, observation versus inference, rights and access limits | Evidence and a comparable option set | Choosing the direction or copying a shipped design |
+| [ux-research](skills/ux-research/SKILL.md) | method | Research question, comparable set, observation versus inference, rights and access limits | Evidence and a comparable option set | Choosing the direction or copying a shipped design |
 | [ux-writing](skills/ux-writing/SKILL.md) | method | Labels, instructions, validation, errors, empty states and confirmations in task context | Copy that fits the actual behavior and voice | Changing behavior, permissions or product commitments |
 | [usability-research](skills/usability-research/SKILL.md) | method | Study questions, tasks, neutral guides, observation notes and synthesis of supplied sessions | A defensible finding or an explicitly proposed study | Inventing participants, quoting unobserved behavior or generalizing beyond the sample |
 | [testing-journey](skills/testing-journey/SKILL.md) | method | Journey claims, platform and evidence choice, automation, exploration and failure diagnosis | A verified journey, a reported gap or a failing check | Unit coverage, load testing or release approval |
-| [impeccable](skills/impeccable/SKILL.md) | method (upstream) | Its own design, redesign, critique, polish and animation workflow across web, native and design-system targets | Output of the selected mode | Becoming the project's design authority or a mandatory baseline |
+| [impeccable](skills/impeccable/SKILL.md) | method (upstream) | Its own design, redesign, critique, polish and animation workflow across web, native and software-architecture targets | Output of the selected mode | Becoming the project's design authority or a mandatory baseline |
 | [ui-ux-pro-max](skills/ui-ux-pro-max/SKILL.md) | method (upstream) | Searchable style, palette, typography, icon, motion, chart and UX-rule candidates | Candidate material to evaluate | Research evidence, accessibility proof or a fixed aesthetic |
 
 ## How it materialized
@@ -43,13 +43,13 @@ Research informs the decision, copy expresses it, usability evidence judges it w
 | Design brief, discovery, direction and handoff | [design discovery](skills/interface-design/references/design-discovery.md), [visual direction](skills/interface-design/references/visual-direction.md) |
 | Choosing among bundled design systems | [bundled design methods](skills/interface-design/references/bundled-design-methods.md) |
 | Rendered inspection and visual review | [rendered QA](skills/interface-design/references/rendered-qa.md), [visual review](skills/interface-design/references/visual-review.md) |
-| Precedent research method | [research methods](skills/design-research/references/research-methods.md) |
+| Precedent research method | [research methods](skills/ux-research/references/research-methods.md) |
 | Acquired systems and licences | `skills/impeccable/UPSTREAM-NOTICE.md`, `skills/ui-ux-pro-max/UPSTREAM-LICENSE.txt` |
 | Optional reference libraries | [mcp.json](mcp.json) |
 
 ## Reading paths
 
-1. **New product surface** → [interface-design](skills/interface-design/SKILL.md) for scope and depth → [design-research](skills/design-research/SKILL.md) for precedent → three materially different directions → handoff → [testing-journey](skills/testing-journey/SKILL.md) on the built slice.
+1. **New product surface** → [interface-design](skills/interface-design/SKILL.md) for scope and depth → [ux-research](skills/ux-research/SKILL.md) for precedent → three materially different directions → handoff → [testing-journey](skills/testing-journey/SKILL.md) on the built slice.
 2. **Visual or interaction refinement** → [interface-design](skills/interface-design/SKILL.md) → render and inspect the actual surface → [ux-writing](skills/ux-writing/SKILL.md) when wording is part of the defect.
 3. **Copy repair** → [ux-writing](skills/ux-writing/SKILL.md) → [interface-design](skills/interface-design/SKILL.md) only if the fix changes hierarchy or behavior.
 4. **Usability question** → [usability-research](skills/usability-research/SKILL.md) to design the study → [interface-design](skills/interface-design/SKILL.md) to act on the finding.

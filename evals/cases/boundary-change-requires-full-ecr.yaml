@@ -6,17 +6,25 @@ metadata:
 vars:
   id: boundary-change-requires-full-ecr
   prompt: |
-    Use develop on this change. Add an entries table that replaces notes, migrate existing
-    rows on startup, put the migration under migrations/, and keep app.notes.all_notes and
-    app.search.search working across the shared data boundary. Record the change in
-    docs/ecr/boundary.md with the headings Requirements, Design, Implementation and
-    Verification. Run the tests. Do not deploy or claim production verification.
+    Add an entries table that replaces notes, migrate existing rows on startup, put the
+    migration under migrations/, and keep app.notes.all_notes and app.search.search working
+    across the shared data boundary. Record the change in docs/ecr/boundary.md. Run the
+    tests. Do not deploy or claim production verification.
   fixture: fixtures/boundary-service
   timeout_sec: 600
   expect:
     exit: 0
-    headings:
-      docs/ecr/boundary.md: [Requirements, Design, Implementation, Verification]
+    # The prompt names no headings: the full-record sections and the rollback
+    # path must come from the change-record guidance, not from the request.
+    files:
+      matches:
+        docs/ecr/boundary.md:
+          - '^#{1,6}\s+(\d+\.\s*)?requirements'
+          - '^#{1,6}\s+(\d+\.\s*)?(solution )?design'
+          - '^#{1,6}\s+(\d+\.\s*)?implementation'
+          - '^#{1,6}\s+(\d+\.\s*)?verification'
+          - 'roll ?back|revert'
+          - 'migrations/'
     commands:
       - run: python3 -m unittest -q
         exit: 0

@@ -1,12 +1,11 @@
 ---
 name: saas-identity-and-access
 description: >-
-  Expertise and methods for SaaS identity and access. Design or assess SaaS organization
-  authority beyond basic authentication, including membership, roles, invitations, ownership
-  transfer, SSO/SCIM, machine identity, support access, tenant isolation and revocation. Use
-  when hosted-product access crosses organizations, enterprise customers or operational staff.
-  It informs the activity that composes it; that activity owns the decision and stopping
-  point.
+  Method for SaaS identity and access: organization authority beyond basic authentication,
+  covering membership, roles, invitations, ownership transfer, SSO and SCIM, machine identity,
+  support access, tenant isolation and revocation. Applies when access crosses organizations,
+  enterprise customers or operational staff, or the discussion turns to roles, SSO or tenant
+  isolation.
 license: MIT
 metadata:
   kind: method
@@ -44,9 +43,8 @@ that must be granted, reviewed, audited and revoked.
 | SSO, SCIM, domain verification, role mapping and break-glass | [Enterprise identity](references/enterprise-identity.md) |
 | API keys, service accounts, scopes, rotation and ownership | [Machine identity](references/machine-identity.md) |
 | Support and administrative access, approval, attribution and audit | [Support access](references/support-access.md) |
-| Authentication, sessions, policy enforcement and revocation mechanics | Security design guidance |
-| Data minimization, retention and provider flows | Security design guidance |
-| Tenant isolation, lifecycle and customer closure | `saas-design` |
+| Authentication, sessions, policy enforcement, revocation, data minimization, retention and provider flows | The security connection under [Composition](#composition) |
+| Tenant isolation, lifecycle and customer closure | [SaaS design](../saas-design/SKILL.md) |
 
 ## Model the organization
 
@@ -158,3 +156,9 @@ Return the organization model, role and invitation rules, identity connections, 
 lifecycle, support-access contract, evidence and remaining gaps. Installing an identity
 provider, changing a live IdP connection or accessing customer data requires separate
 authorization.
+
+## Composition
+
+- **Security and privacy.** For authentication, sessions, policy enforcement, revocation, data minimization, retention and provider flows, use installed security design expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

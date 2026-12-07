@@ -1,9 +1,10 @@
 ---
 name: git-contributions
-description: Develop a feature in an isolated Git worktree, make Conventional Commits
-  and publish a concise pull request to the correct repository. Apply by default when
-  starting feature work, continuing a feature branch, committing changes or preparing
-  a PR; respect plan-only requests and existing contribution conventions.
+description: >-
+  Workflow for Git contributions: an isolated worktree per feature, Conventional Commits and a
+  concise pull request to the correct repository, following existing contribution conventions
+  and plan-only requests. Applies when feature work starts or continues on a branch, changes
+  are committed or a pull request is prepared.
 metadata:
   kind: workflow
   domain: development
@@ -15,9 +16,9 @@ user-invocable: false
 
 # Make reviewable contributions
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
-For writing the artifact this activity produces, read [guide-pr](../guide-pr/SKILL.md) for structure, conventions and review.
+For writing the artifact this activity produces, read [pull request reference](../artifacts/references/types/pr.md) for structure, conventions and review.
 
 Make the contribution easy to inspect and reproduce. Keep the objective's implementation, tests and documentation together in its worktree, and preserve unrelated work. Before publishing, check that the branch contains the intended change against the intended base and that the description explains the result to someone who has not read the conversation.
 
@@ -58,10 +59,8 @@ Do not disable, bypass or weaken a check to make it green. If the failure is unr
 
 ## Publish the reader view
 
-Create or update the PR body using the [PR contract](../artifact-system/references/contracts/pr.md) and the [quality bar](../artifact-system/references/quality-bar.md). The workflow owns isolation, commits, push and publication mechanics; the contract owns the reviewer-facing why, what changed, design impact, validation at the current head, risk, links and visibility.
+Create or update the PR body using the [PR contract](../artifacts/references/types/pr.md) and the [quality bar](../artifacts/references/quality-bar.md). The workflow owns isolation, commits, push and publication mechanics; the contract owns the reviewer-facing why, what changed, design impact, validation at the current head, risk, links and visibility.
 
-Before describing the PR as review-ready, apply [artifact assurance](../artifact-system/references/assurance.md) to compare the *cumulative diff* (base to current head), current-head checks, material ECR design/acceptance, actual architecture/doc changes and reviewer description. Correct authorized discrepancies or report exact blockers; the PR is a projection, not a second ECR. Before reporting completion, verify the published head, diff and required checks. Report the PR link and actual state. Keep the worktree available for review fixes until its work is safely preserved and no longer needed.
+Before describing the PR as review-ready, apply [artifact assurance](../artifacts/references/assurance.md) to compare the *cumulative diff* (base to current head), current-head checks, material ECR design/acceptance, actual architecture/doc changes and reviewer description. Correct authorized discrepancies or report exact blockers; the PR is a projection, not a second ECR. Before reporting completion, verify the published head, diff and required checks. Report the PR link and actual state. Keep the worktree available for review fixes until its work is safely preserved and no longer needed.
 
-## Composition
-
-Use [artifact-system](../artifact-system/SKILL.md) for the PR reviewer view: why, actual changes, design/diagram departures, observed checks, risk and canonical ECR/issue links. Use [coordination storage](../artifact-system/references/storage/coordination.md) only to resolve verified ECR destinations. Do not publish private workspace content to public PRs.
+Use [artifacts](../artifacts/SKILL.md) for the PR reviewer view: why, actual changes, design/diagram departures, observed checks, risk and canonical ECR/issue links. Use [coordination storage](../artifacts/references/storage/coordination.md) only to resolve verified ECR destinations. Do not publish private workspace content to public PRs.

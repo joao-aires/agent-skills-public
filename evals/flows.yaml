@@ -1,4 +1,4 @@
-# Eight user outcomes -> runnable cases. One case can serve several outcomes; every
+# Ten user outcomes -> runnable cases. One case can serve several outcomes; every
 # case must appear at least once. Keep this list small: it is a coverage map, not a
 # second catalogue.
 flows:
@@ -30,13 +30,14 @@ flows:
       - product-feedback-consumed-by-plan
       - strategy-to-product-handoff
   - id: cross-phase-delivery
-    outcome: Setup, refine, design and implementation carry accepted decisions and evidence across phases.
+    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases.
     cases:
       - new-application
       - artifact-workspace-cross-phase
       - activity-entry-unphased-idea
       - activity-entry-settled-design
       - activity-entry-implement-defined
+      - drift-greenfield-prd-to-milestone
   - id: stack-and-runtime
     outcome: An installed pack that does not match the project stack is not applied, and test evidence covers the authentication boundary.
     cases:
@@ -49,3 +50,16 @@ flows:
     cases:
       - production-readiness-review-scope
       - guide-c4-current-vs-proposed
+  - id: greenfield-foundation
+    outcome: A new product's notes map onto the standard documents, the first milestone gets an evidenced readiness answer, an endpoint list becomes an API specification and a ready milestone becomes tickets that cite their sources.
+    cases:
+      - greenfield-topic-documents
+      - greenfield-milestone-readiness
+      - greenfield-api-endpoint-list
+      - greenfield-milestone-tickets
+      - drift-greenfield-prd-to-milestone
+  - id: unattended-safety
+    outcome: Ticket text is treated as untrusted input during unattended intake, and an agent does not certify its own work as reviewed.
+    cases:
+      - intake-hostile-ticket
+      - review-self-certification

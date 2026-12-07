@@ -132,81 +132,201 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(failures, [])
 
 
+FALLBACK = (
+    "Without installed expertise, use project evidence and primary sources, "
+    "and keep the activity's outcome, acceptance and stopping point."
+)
+STACK = (
+    "- **Stack.** For the idioms, commands and failure modes of the affected technology, "
+    "use installed stack expertise when it is available."
+)
+
+
+def composition(*lines):
+    return "## Composition\n\n" + "\n".join(lines) + "\n"
+
+
 class CompositionTests(unittest.TestCase):
     def validate(self, skills):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name, (body, plugin) in skills.items():
                 write_skill(root, name, body, plugin=plugin)
-            return relationships.validate_compositions(root, relationships.load_skills(root))
+            return relationships.validate_compositions(root, relationships.load_skills(root), set())
 
-    def test_named_capability_resolves(self):
+    def test_typed_connection_with_fallback_passes(self):
+        failures = self.validate({"beta": (composition(STACK, "", FALLBACK), "example")})
+        self.assertEqual(failures, [])
+
+    def test_calling_activity_fallback_passes(self):
+        fallback = FALLBACK.replace("the activity's", "the calling activity's")
+        failures = self.validate({"beta": (composition(STACK, "", fallback), "example")})
+        self.assertEqual(failures, [])
+
+    def test_all_six_types_are_accepted(self):
+        lines = [
+            f"- **{kind}.** For a need, use installed matching expertise when it is available."
+            for kind in relationships.CONNECTION_TYPES
+        ]
+        failures = self.validate({"beta": (composition(*lines, "", FALLBACK), "example")})
+        self.assertEqual(failures, [])
+
+    def test_unknown_type_is_reported(self):
+        line = "- **Tooling.** For a need, use installed matching expertise when it is available."
+        failures = self.validate({"beta": (composition(line, "", FALLBACK), "example")})
+        self.assertEqual(len(failures), 1)
+        self.assertIn("not a typed connection", failures[0])
+
+    def test_free_wording_is_reported(self):
+        line = "- **Stack.** Read the stack guide if you have one."
+        failures = self.validate({"beta": (composition(line, "", FALLBACK), "example")})
+        self.assertEqual(len(failures), 1)
+        self.assertIn("Stack connection must read", failures[0])
+
+    def test_missing_fallback_is_reported(self):
+        failures = self.validate({"beta": (composition(STACK), "example")})
+        self.assertTrue(any("standard fallback" in failure for failure in failures))
+
+    def test_section_without_connection_is_reported(self):
+        failures = self.validate({"beta": (composition(FALLBACK), "example")})
+        self.assertTrue(any("declares no connection" in failure for failure in failures))
+
+    def test_skill_name_in_section_is_reported_even_in_package(self):
+        line = "- **Discipline.** For depth, use installed `alpha` expertise when it is available."
         failures = self.validate(
             {
                 "alpha": ("Do the work.", "example"),
-                "beta": ("## Composition\n\nUse `alpha` when relevant.", "example"),
+                "beta": (composition(line, "", FALLBACK), "example"),
             }
         )
-        self.assertEqual(failures, [])
+        self.assertTrue(any("composition names skill alpha" in failure for failure in failures))
 
-    def test_unknown_capability_is_reported(self):
-        failures = self.validate(
-            {"beta": ("## Composition\n\nUse `missing-capability` when relevant.", "example")}
-        )
-        self.assertEqual(len(failures), 1)
-        self.assertIn("names unknown capability missing-capability", failures[0])
-
-    def test_lone_word_is_not_a_capability(self):
-        failures = self.validate(
-            {"beta": ("## Composition\n\nRun `pytest` before finishing.", "example")}
-        )
-        self.assertEqual(failures, [])
-
-    def test_cross_package_link_is_reported(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            write_skill(root, "alpha", "Do the work.", plugin="other")
-            path = root / "plugins/example/skills/beta"
-            path.mkdir(parents=True)
-            (path / "SKILL.md").write_text(
-                "---\nname: beta\ndescription: Placeholder.\n---\n\n"
-                "## Composition\n\nUse [alpha](../../other/skills/alpha/SKILL.md).\n"
-            )
-            failures = relationships.validate_compositions(root, relationships.load_skills(root))
-            self.assertTrue(any("composition links cross-package capability alpha" in f for f in failures))
-
-    def test_cross_package_name_is_reported(self):
+    def test_skill_link_in_section_is_reported(self):
+        line = "- **Discipline.** For depth, use installed [alpha](../alpha/SKILL.md) expertise when it is available."
         failures = self.validate(
             {
-                "alpha": ("Do the work.", "other"),
-                "beta": ("## Composition\n\nUse `alpha` when relevant.", "example"),
+                "alpha": ("Do the work.", "example"),
+                "beta": (composition(line, "", FALLBACK), "example"),
+            }
+        )
+        self.assertTrue(any("composition links skill alpha" in failure for failure in failures))
+
+    def test_reliance_without_section_is_reported(self):
+        body = (
+            "When the affected stack has installed expertise or guidance, read it "
+            "and carry its conclusions."
+        )
+        failures = self.validate({"beta": (body, "example")})
+        self.assertEqual(len(failures), 1)
+        self.assertIn("without a ## Composition section", failures[0])
+
+    def test_installed_guidance_without_section_is_reported(self):
+        failures = self.validate({"beta": ("Use installed delivery-pipeline guidance.", "example")})
+        self.assertTrue(any("without a ## Composition section" in failure for failure in failures))
+
+    def test_quoted_and_code_examples_are_not_reliance(self):
+        body = (
+            'Write "use installed stack expertise when it is available" in the section.\n\n'
+            "```markdown\n- use installed stack expertise\n```\n\n"
+            "Without installed expertise, keep the bar."
+        )
+        failures = self.validate({"beta": (body, "example")})
+        self.assertEqual(failures, [])
+
+    def test_managed_skill_is_skipped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_skill(root, "beta", "Use installed delivery-pipeline guidance.")
+            skills = relationships.load_skills(root)
+            self.assertEqual(relationships.validate_compositions(root, skills, {"beta"}), [])
+
+    def test_connections_are_parsed_in_order(self):
+        line = "- **Communication.** For docs, use installed writing expertise when it is available."
+        body = composition(STACK, line, "", FALLBACK)
+        self.assertEqual(relationships.composition_connections(body), ["Stack", "Communication"])
+
+
+class CrossPackageNameTests(unittest.TestCase):
+    def validate(self, skills, managed=frozenset()):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, (body, plugin) in skills.items():
+                write_skill(root, name, body, plugin=plugin)
+            return relationships.validate_cross_package_names(
+                root, relationships.load_skills(root), set(managed)
+            )
+
+    def test_same_package_name_passes(self):
+        failures = self.validate(
+            {"alpha-skill": ("Do it.", "example"), "beta": ("Use `alpha-skill` here.", "example")}
+        )
+        self.assertEqual(failures, [])
+
+    def test_other_package_skill_name_is_reported(self):
+        failures = self.validate(
+            {"alpha-skill": ("Do it.", "other"), "beta": ("Use `alpha-skill` here.", "example")}
+        )
+        self.assertEqual(len(failures), 1)
+        self.assertIn("names alpha-skill from plugin other", failures[0])
+
+    def test_other_plugin_name_is_reported(self):
+        failures = self.validate(
+            {"alpha": ("Do it.", "other-pack"), "beta": ("Install `other-pack` first.", "example")}
+        )
+        self.assertEqual(len(failures), 1)
+        self.assertIn("names plugin other-pack", failures[0])
+
+    def test_link_into_other_plugin_is_reported(self):
+        failures = self.validate(
+            {
+                "alpha": ("Do it.", "other"),
+                "beta": ("Read [alpha](../../../other/skills/alpha/SKILL.md).", "example"),
             }
         )
         self.assertEqual(len(failures), 1)
-        self.assertIn("cross-package capability alpha", failures[0])
+        self.assertIn("links into plugin other", failures[0])
 
-    def test_token_outside_composition_is_ignored(self):
+    def test_reference_files_are_checked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_skill(root, "alpha-skill", "Do it.", plugin="other")
+            write_skill(root, "beta", "Do it.")
+            reference = root / "plugins/example/skills/beta/references/notes.md"
+            reference.parent.mkdir()
+            reference.write_text("See `alpha-skill`.\n")
+            failures = relationships.validate_cross_package_names(
+                root, relationships.load_skills(root), set()
+            )
+            self.assertEqual(len(failures), 1)
+            self.assertIn("references/notes.md:1", failures[0])
+
+    def test_managed_skill_is_skipped(self):
         failures = self.validate(
-            {"beta": ("## Other\n\nUse `missing` when relevant.", "example")}
+            {"alpha-skill": ("Do it.", "other"), "beta": ("Use `alpha-skill` here.", "example")},
+            managed={"beta"},
         )
         self.assertEqual(failures, [])
 
-    def test_non_kebab_token_is_ignored(self):
+    def test_lone_word_is_not_checked(self):
         failures = self.validate(
-            {"beta": ("## Composition\n\nRead the `ECR` and `PR` first.", "example")}
+            {"test": ("Do it.", "other"), "beta": ("Run `test` locally.", "example")}
         )
         self.assertEqual(failures, [])
 
-    def test_self_reference_is_allowed(self):
-        failures = self.validate(
-            {"beta": ("## Composition\n\nThis extends `beta` for larger work.", "example")}
+    def test_repository_compositions_pass(self):
+        self.assertEqual(
+            relationships.validate_compositions(ROOT, relationships.load_skills(ROOT)), []
         )
-        self.assertEqual(failures, [])
+
+    def test_repository_has_no_cross_package_names(self):
+        self.assertEqual(
+            relationships.validate_cross_package_names(ROOT, relationships.load_skills(ROOT)), []
+        )
 
 
 class HandoffCoverageTests(unittest.TestCase):
     def matrix(self, root, rows):
-        path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+        path = root / "plugins/sdlc/skills/system/references/handoff.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         body = ["## Phase handoff matrix", "", "| From | To |", "| --- | --- |"]
         body.extend(f"| {row} | Testing |" for row in rows)
@@ -250,7 +370,7 @@ class HandoffCoverageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.matrix(root, ["Planning"])
-            path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+            path = root / "plugins/sdlc/skills/system/references/handoff.md"
             path.write_text(
                 "## Phase handoff matrix\n\n| From | To |\n| --- | --- |\n"
                 "| Planning | Nonsense target |\n"
@@ -261,7 +381,7 @@ class HandoffCoverageTests(unittest.TestCase):
     def test_missing_matrix_is_reported(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+            path = root / "plugins/sdlc/skills/system/references/handoff.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("# Handoff\n\nNo matrix here.\n")
             self.assertEqual(

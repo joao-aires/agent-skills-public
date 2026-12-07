@@ -1,6 +1,6 @@
 # Requirements dimensions
 
-Use this reference when a change needs more than the obvious functional path: to find the areas it lands in, choose the dimensions that materially constrain them, and state design requirements for surfaces a person or another system observes. It does not define the artifact; the [ECR contract](../../artifact-system/references/contracts/ecr.md#3-requirements-and-acceptance) owns the template.
+Use this reference when a change needs more than the obvious functional path: to find the areas it lands in, choose the dimensions that materially constrain them, and state design requirements for surfaces a person or another system observes. It does not define the artifact; the [ECR contract](../../artifacts/references/types/ecr.md#3-requirements-and-acceptance) owns the template.
 
 ## Start with affected areas
 

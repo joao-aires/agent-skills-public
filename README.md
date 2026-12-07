@@ -1,10 +1,10 @@
-# Staff
+# Conditor
 
-> **The staff your agent leans on.**
+> **The method your agents build products with.**
 
-Staff is the engineering methodology for coding agents: independently installable activities, artifacts and evidence that take software work from a rough request through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
+Conditor (Latin: founder, builder) is a product-development methodology for coding agents: independently installable activities, artifacts and evidence that take work from business strategy and product definition through design, implementation, verification and operation. Each activity states its outcome, its stopping point and the evidence that completes it.
 
-The repository is `agent-skills-public`; Staff is the collection it publishes.
+The repository is `agent-skills-public`; Conditor is the collection it publishes. The collection was previously named Staff.
 
 [![CI / Plugins](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/joao-aires/agent-skills-public.svg)](LICENSE)
@@ -28,7 +28,7 @@ The `sdlc` bundle covers the full lifecycle. Add other bundles only for the capa
 | Delivery and stack expertise | [operations-platforms](plugins/operations-platforms/), [development-tooling](plugins/development-tooling/), [typescript-development](plugins/typescript-development/), [go-development](plugins/go-development/) | Platforms, CI/CD, diagnostics and language guidance |
 | Communication and explanation | [documentation](plugins/documentation/), [visualization](plugins/visualization/) | Writing craft, agent-instruction craft, diagrams and interactive explanation |
 
-The collection has 21 plugins: 9 generic and 12 technical. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
+The collection has 21 plugins with 139 skills: 9 generic plugins and 12 technical ones. `sdlc` alone has 40 skills, and `strategy` has 12. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
 
 ## Quickstart
 
@@ -64,16 +64,28 @@ The script builds the selected bundles, prints the exact client command or confi
 Open an application repository and start a new session so the client discovers the installed skills. Then request an activity by name and state the outcome and stopping point:
 
 ```text
-Use develop to add read-only sharing to saved searches. Preserve the existing
+Use implement to add read-only sharing to saved searches. Preserve the existing
 architecture, UI and private defaults. Ask about consequential decisions,
 state reversible assumptions and prepare a PR without merging.
 ```
 
-In Claude Code the explicit form is `/sdlc:develop`; in Codex, select `develop` in the skill picker. A plain request such as "Use develop to..." works where the client supports selection by name.
+In Claude Code the explicit form is `/sdlc:implement`; in Codex, select `implement` in the skill picker. A plain request such as "Use implement to..." works where the client supports selection by name.
 
 Expect the agent to inspect the repository, ask only about choices that materially change the result, make reversible assumptions explicit, implement a working slice and report checks and gaps. It stops where you asked it to; merge, deployment and external writes need separate authority.
 
-If you do not know which activity fits, use `/sdlc:activity-system` or ask `activity-system` for help.
+If you do not know which activity fits, use `/sdlc:system` or ask `system` for help.
+
+### Where to start
+
+Most work enters at one of these activities and moves on when its stopping point is reached:
+
+1. **`intake`** decides whether a request or ticket is ready, needs clarification, needs a product decision, is deferred or is rejected, and assigns a risk tier.
+2. **`analyze`** turns a ready request into testable requirements. **`design`** settles consequential choices with options and a recorded decision, before any code.
+3. **`plan`** defines milestones, answers "are we ready for this milestone?" and breaks it into tickets.
+4. **`implement`** builds one ticket to a pushed change with green checks. **`test`** gathers evidence, and **`review`** reports findings on the diff.
+5. **`release`** prepares a readiness assessment or carries out an authorized delivery.
+
+A defect goes straight to `fix`, and a live incident to `run-incident-response`. A new product follows the greenfield foundation path through the same activities: `plan` sets the purpose, `analyze` and `design` write the standing documents the first milestone needs, `setup` lays the foundations and `plan` answers whether the milestone is ready. [Usage](docs/usage.md) covers more paths.
 
 ## How it works
 
@@ -102,7 +114,8 @@ Start with the [documentation map](docs/README.md) for the full set by reader ne
 | [Installation](docs/installation.md) | How do I build, load, update and uninstall the bundles? |
 | [Usage](docs/usage.md) | Which activity should I request, and what should I expect? |
 | [Worked examples](examples/README.md) | What do an idea, a design and an incident look like as artifacts? |
-| [Architecture](docs/architecture.md) | How do activities, methods and technical guidance compose? |
+| [Concepts](docs/concepts.md) | How do activities, artifacts, evidence and plugins fit together? |
+| [Factory use](docs/factory.md) | How do I run Conditor with queued agent work? |
 | [SDLC coverage](docs/sdlc.md) | Where does each capability fit in the lifecycle? |
 | [Engineering artifacts](docs/artifact-workflow.md) | How do I record a change, choose a home and hand off work? |
 | [Evidence](docs/evidence.md) | What does the eval suite measure, and what are its limits? |

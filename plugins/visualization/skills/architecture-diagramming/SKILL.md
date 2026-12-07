@@ -1,9 +1,10 @@
 ---
 name: architecture-diagramming
 description: >-
-  Create or refine responsive, theme-aware HTML architecture diagrams for structural, runtime,
-  data and deployment explanations. Use when a portable HTML diagram is requested or chosen;
-  preserve existing notation and accepted visual direction.
+  Activity that creates or refines a responsive, theme-aware HTML architecture diagram and
+  stops at a rendered diagram that answers the named question about structure, runtime, data
+  or deployment. Applies when someone asks for an architecture diagram, wants to show how a
+  system fits together, or a document needs a portable diagram.
 metadata:
   kind: activity
   domain: visualization

@@ -1,9 +1,11 @@
 ---
 name: improve
-description: Assess codebase improvement opportunities or implement a specified improvement
-  objective. Use for architecture, performance, reliability, testability, UX consistency
-  or developer-experience work; bare invocation discovers prioritized evidence-backed
-  opportunities.
+description: >-
+  Activity that assesses codebase improvement opportunities or carries out a named
+  improvement, and stops at evidence-backed proposals or the requested verified change.
+  Applies when the discussion turns to architecture, performance, reliability, testability, UX
+  consistency or developer experience, code feels hard to change, or someone asks what to
+  improve next.
 user-invocable: true
 disable-model-invocation: true
 metadata:
@@ -18,9 +20,7 @@ metadata:
 
 Assess codebase improvement opportunities or carry out a specified improvement objective, and stop at evidence-backed proposals or the requested verified change.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Read [verification](../test/SKILL.md) for baseline and verification, [git-contributions](../git-contributions/SKILL.md) for implementation when requested.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [verification](../test/SKILL.md) for baseline and verification, [git-contributions](../git-contributions/SKILL.md) for implementation when requested.
 
 ## Assess opportunities
 
@@ -54,3 +54,10 @@ Choose the relevant analysis without imposing another process:
 | Architecture | Examine responsibilities, dependency direction, ownership, coupling/change hotspots, seams and testability. The [architecture scan](references/architecture-scan.md) offers hotspot-weighted candidates, the deletion test and recommendation strength when an architecture assessment is requested; use [codebase-design](../codebase-design/SKILL.md) and domain modeling where useful. Neither the scan nor its optional before/after report is mandatory. |
 
 More abstractions are not inherently better. Tracker proposals/creation and live experiments follow the task's explicit scope.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interaction and visual critique, consequential copy and usability evidence, use installed interface design, UX writing and user research expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

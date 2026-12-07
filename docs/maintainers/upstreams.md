@@ -72,7 +72,7 @@ For a chosen artifact, request an exact candidate without editing its accepted s
 
 ```bash
 node .agent-depot/tool/dist/cli.js plan \
-  --artifact development--code-review \
+  --artifact development--tdd \
   --to <full-candidate-commit> \
   --output /tmp/upstream-candidate.json
 ```

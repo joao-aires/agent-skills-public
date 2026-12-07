@@ -1,11 +1,10 @@
 ---
 name: kubernetes-resource-engineering
 description: >-
-  Expertise and methods for Kubernetes (K8s): application and infrastructure resources,
-  Helm charts, Kustomize overlays, probes, resource budgets, networking, rollout,
-  controller ownership and rendered validation. Use when design, implementation or
-  operations needs Kubernetes-specific judgment. Informs provisioning and live
-  diagnosis; the platform owner and the incident response activity keep those decisions.
+  Method for Kubernetes (K8s) resources: application and infrastructure manifests, Helm
+  charts, Kustomize overlays, probes, resource budgets, networking, rollout, controller
+  ownership and rendered validation. Applies when design, implementation or operations
+  involves Kubernetes objects, or a chart or manifest is written or reviewed.
 metadata:
   kind: method
   domain: platform
@@ -51,4 +50,11 @@ Establish Deployments/jobs/stateful/infrastructure roles, target namespace, imag
 
 ## Completion evidence
 
-Return resource/config/chart changes, target render matrix, security/reliability rationale, tests/schema/policy/admission results and specific exemptions or inaccessible live checks. Use `infra-jvm-optimization` for measured runtime tuning, credential management expertise for secret authority and continuity/disaster-recovery expertise for restore design rather than duplicate their workflows.
+Return resource/config/chart changes, target render matrix, security/reliability rationale, tests/schema/policy/admission results and specific exemptions or inaccessible live checks. Use [JVM optimization](../infra-jvm-optimization/SKILL.md) for measured runtime tuning, and the connections under [Composition](#composition) for secret authority and restore design, rather than duplicate their workflows.
+
+## Composition
+
+- **Discipline.** For continuity and disaster-recovery restore design, use installed continuity expertise when it is available.
+- **Security and privacy.** For secret authority and credential management, use installed security maintenance expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

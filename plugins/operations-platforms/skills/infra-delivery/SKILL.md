@@ -1,12 +1,11 @@
 ---
 name: infra-delivery
 description: >-
-  Expertise and methods for infrastructure delivery. Define and deliver infrastructure and
-  platform configuration as reconciled desired state across Kubernetes and cloud targets. Use
-  for infrastructure-as-code choice, repository structure, environment promotion, policy and
-  rendered-state validation, Argo CD/Flux GitOps reconciliation, drift, pruning and recovery.
-  It informs the activity that composes it; that activity owns the decision and stopping
-  point.
+  Method for infrastructure delivery: infrastructure and platform configuration as reconciled
+  desired state across Kubernetes and cloud targets, covering infrastructure-as-code choice,
+  repository structure, promotion, policy and rendered-state validation, Argo CD or Flux
+  GitOps, drift and recovery. Applies when infrastructure is defined in code, environments are
+  promoted or live state drifts.
 metadata:
   kind: method
   domain: platform
@@ -20,7 +19,7 @@ user-invocable: true
 
 Infrastructure delivery is the control loop that turns a reviewed declaration into an observed target and keeps them converged. It owns the declaration, its promotion, the reconciler and the response to drift. Infrastructure-as-code is part of this method; it is not a separate skill.
 
-This method does not own the meaning of the resources being delivered, the provider's service design, the pipeline's stage contract or the release decision. `kubernetes-resource-engineering` owns Kubernetes object semantics, lifecycle and rendered resource behavior; `aws-platform` owns AWS service choices and account mechanics; `ci-cd-pipelines` owns verification, artifact and deployment stages; `release` establishes the release boundary, authorizes the target action and verifies the served outcome. When those capabilities are absent, keep this method's ownership, validation and evidence decisions using the project's tools and the actual target.
+This method does not own the meaning of the resources being delivered, the provider's service design, the pipeline's stage contract or the release decision. [Kubernetes resource engineering](../kubernetes-resource-engineering/SKILL.md) owns Kubernetes object semantics, lifecycle and rendered resource behavior; [AWS platform](../aws-platform/SKILL.md) owns AWS service choices and account mechanics. Verification, artifact and deployment stages, and the release boundary, authorization and served outcome, come from the connections under [Composition](#composition).
 
 ## Establish the delivery contract
 
@@ -56,7 +55,7 @@ Record why the chosen mechanism fits the target, who owns its state and how drif
 - Promote by version or reference, not by copying a directory and editing it. Copies diverge silently and make a fixed defect reappear in one environment.
 - Pin providers, modules and controller versions, and commit the lock files the tool produces. An unpinned resolver makes yesterday's plan unreproducible.
 - Keep state and credentials out of the repository. Separate state per environment, account and component where the blast radius requires it; encrypt, lock and restrict access to the backend.
-- Store secret references, not values. Encrypted Git material is encryption at rest inside the repository, not custody; its decryption key needs the same authority as the secret. Application consumption belongs to `application-configuration`.
+- Store secret references, not values. Encrypted Git material is encryption at rest inside the repository, not custody; its decryption key needs the same authority as the secret. Application consumption belongs to application configuration expertise.
 - Keep policy, generated manifests and tests in discoverable locations. Do not hand-edit generated output.
 - Mark ownership and review boundaries in code ownership metadata. A path that changes production account permissions deserves a different reviewer from a documentation change.
 - Keep environment conditionals out of shared modules when they make one environment's change alter another's behavior. Branch on declared inputs, not on the environment name embedded in a template.
@@ -111,14 +110,12 @@ Recovery includes the delivery system itself: lost state, a failed controller, a
 
 | Concern | Owner |
 | --- | --- |
-| Kubernetes resource semantics, selectors, probes, storage, workload lifecycle | `kubernetes-resource-engineering` |
-| AWS service selection, account and network design | `aws-platform` |
-| Verification stages, artifact identity, promotion and pipeline gates | `ci-cd-pipelines` |
-| Release boundary, authorization and served-outcome verification | `release` |
-| Application configuration keys, precedence and secret consumption | `application-configuration` |
-| Capacity, scaling and cost tradeoffs | `analyze-capacity-cost` |
-| Provider CLI, workflow syntax and execution mechanics | `tooling-conventions` |
-| Credential rotation, revocation and exposure response | security maintenance and incident response capabilities |
+| Kubernetes resource semantics, selectors, probes, storage, workload lifecycle | [Kubernetes resource engineering](../kubernetes-resource-engineering/SKILL.md) |
+| AWS service selection, account and network design | [AWS platform](../aws-platform/SKILL.md) |
+| Verification stages, artifact identity, promotion, pipeline gates, release boundary and served-outcome verification | The release connection under [Composition](#composition) |
+| Application configuration, capacity and cost, backup and data recovery design | The discipline connection under [Composition](#composition) |
+| Provider CLI, workflow syntax and execution mechanics | The stack connection under [Composition](#composition) |
+| Credential rotation, revocation and exposure response | The security connection under [Composition](#composition) |
 
 Infrastructure-as-code is intentionally not a separate skill. Its model, repository, promotion, validation and drift concerns are the substance of this method; creating a parallel skill would split one control loop across two owners.
 
@@ -135,22 +132,6 @@ Separate these states and attach the actual revision and target:
 
 A merged commit, a successful pipeline, a healthy sync status or a clean plan each proves only its own stage. None alone proves that the target serves the intended state or that an application built on it works.
 
-## Composition
-
-Use installed guidance by capability; absence changes depth, not the outcomes above.
-
-| Need | Capability |
-| --- | --- |
-| Kubernetes manifests, charts, overlays and rendered behavior | `kubernetes-resource-engineering` |
-| AWS accounts, IAM, VPC and service choices | `aws-platform` |
-| Verification, artifact and promotion stage design | Installed delivery-pipeline stage and gate design guidance |
-| Authorized release, rollout verification and recovery | Installed release, rollout-verification and recovery guidance |
-| Configuration schema, environment values and secret consumption | Installed configuration and secret-consumption guidance |
-| Capacity and cost effect of the delivered platform | Installed capacity and cost analysis guidance |
-| Provider syntax, CLI and adapter mechanics | Selected provider's tooling and CLI guidance |
-| Backup, restore and data recovery design | Installed continuity and disaster-recovery guidance, and runbook guidance |
-| Security review of trust boundaries and credentials | security design and maintenance capabilities |
-
 ## Sources
 
 Primary references for the reconciliation model and tool mechanics. Checked 2026-11-16.
@@ -161,3 +142,12 @@ Primary references for the reconciliation model and tool mechanics. Checked 2026
 - Tool mechanics: [Terraform](https://developer.hashicorp.com/terraform/docs), [OpenTofu](https://opentofu.org/docs/), [CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html), [CDK](https://docs.aws.amazon.com/cdk/v2/guide/home.html), [Pulumi](https://www.pulumi.com/docs/), [Ansible](https://docs.ansible.com/ansible/latest/) and [Open Policy Agent](https://www.openpolicyagent.org/docs/latest/).
 
 These references explain mechanisms and principles. They do not define this project's ownership map, target authority or recovery promise; no text is copied.
+
+## Composition
+
+- **Stack.** For the selected provider's CLI, workflow syntax and adapter mechanics, use installed tooling expertise when it is available.
+- **Discipline.** For application configuration and secret consumption, the capacity and cost effect of the platform, and backup, restore and data recovery design with its runbooks, use installed configuration, capacity and continuity expertise when it is available.
+- **Operations platform.** For verification, artifact and promotion stage design, authorized release, rollout verification and recovery, use installed delivery pipeline and release expertise when it is available.
+- **Security and privacy.** For trust boundaries, credential rotation, revocation and exposure response, use installed security design and maintenance expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

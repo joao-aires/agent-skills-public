@@ -1,10 +1,10 @@
 ---
 name: research
 description: >-
-  Expertise and methods for research. Investigate a question against primary sources and
-  return traceable findings. Use when facts or behavior must be verified before a planning,
-  refinement or design decision, or when reading work is delegated to a background agent. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for research: investigating a question against primary sources and returning
+  traceable findings with what they establish and what they do not. Applies when facts or
+  behavior must be verified before a planning, requirements or design decision, sources
+  disagree, or reading work is delegated to a background agent.
 user-invocable: true
 metadata:
   kind: method
@@ -16,21 +16,21 @@ metadata:
 
 # Research: turn a question into traceable findings
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 Existing user evidence that drives a product decision belongs to [run-product-feedback-analysis](../run-product-feedback-analysis/SKILL.md) and its analysis artifact; use a research report for any other bounded inquiry and link the analysis rather than restating it.
 
-Research reduces the uncertainty that blocks a decision. The result is a defensible answer: what the evidence establishes, what it does not, and what the decision owner should do next. The [research report contract](../artifact-system/references/contracts/research-report.md) owns the record when one is warranted; [guide-research-report](../guide-research-report/SKILL.md) owns its craft. Use [artifact system](../artifact-system/SKILL.md) to choose the record and [artifact homes](../artifact-system/references/homes.md) to place it.
+Research reduces the uncertainty that blocks a decision. The result is a defensible answer: what the evidence establishes, what it does not, and what the decision owner should do next. The [research report contract](../artifacts/references/types/research-report.md) owns the record when one is warranted; [research report reference](../artifacts/references/types/research-report.md) owns its craft. Use [artifacts](../artifacts/SKILL.md) to choose the record and [artifact homes](../artifacts/references/homes.md) to place it.
 
 ## Reading path
 
 | Need | Read |
 | --- | --- |
-| What must the report contain? | [Research report contract](../artifact-system/references/contracts/research-report.md) |
-| How should it be written and reviewed? | [guide-research-report](../guide-research-report/SKILL.md) |
+| What must the report contain? | [Research report contract](../artifacts/references/types/research-report.md) |
+| How should it be written and reviewed? | [research report reference](../artifacts/references/types/research-report.md) |
 | Source hierarchy, claim table and stopping test | [Investigation notes](references/investigation.md) |
-| Where does the record live? | [Artifact homes](../artifact-system/references/homes.md) |
-| What happens to the findings? | [plan](../plan/SKILL.md), [refine](../refine/SKILL.md), [design](../design/SKILL.md) |
+| Where does the record live? | [Artifact homes](../artifacts/references/homes.md) |
+| What happens to the findings? | [plan](../plan/SKILL.md), [analyze](../analyze/SKILL.md), [design](../design/SKILL.md) |
 
 ## Frame the decision-changing question
 
@@ -84,4 +84,4 @@ Return:
 - the credible alternatives and why they lost;
 - the unresolved question, its owner and the next evidence that would settle it.
 
-Do not record an accepted design, implementation plan or verification claim. Hand the findings to [plan](../plan/SKILL.md), [refine](../refine/SKILL.md) or [design](../design/SKILL.md) and let that activity own its decision. Stop when further work would improve phrasing or confidence without changing the decision. If the evidence is insufficient, say so and name what would settle it; do not fill the gap with a recommendation the evidence cannot carry.
+Do not record an accepted design, implementation plan or verification claim. Hand the findings to [plan](../plan/SKILL.md), [analyze](../analyze/SKILL.md) or [design](../design/SKILL.md) and let that activity own its decision. Stop when further work would improve phrasing or confidence without changing the decision. If the evidence is insufficient, say so and name what would settle it; do not fill the gap with a recommendation the evidence cannot carry.

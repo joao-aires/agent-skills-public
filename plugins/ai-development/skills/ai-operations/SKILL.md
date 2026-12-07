@@ -1,11 +1,10 @@
 ---
 name: ai-operations
 description: >-
-  Expertise and methods for AI operations. Define and improve AI operating behavior across
-  task observability, quality monitoring, latency/cost, provider limits, drift, rollout and
-  recovery. Use for AI production readiness, operational diagnosis or learning from live
-  behavior independently of a language, telemetry SDK or monitoring backend. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for AI operations: task observability, quality monitoring, latency and cost, provider
+  limits, drift, rollout and recovery of AI features in production, independent of language or
+  monitoring backend. Applies when an AI feature approaches production, live AI behavior
+  degrades or costs rise, or the discussion turns to monitoring, drift or provider limits.
 metadata:
   kind: method
   domain: ai
@@ -17,7 +16,7 @@ user-invocable: false
 
 # Operate AI capabilities against user outcomes
 
-Use the accepted task, architecture, authority and operating constraints. This method owns AI-specific operational decisions and evidence, not SDK initialization, a monitoring vendor or all incident/deployment procedures. Reuse established service operations and seek relevant reliability, capacity, security or delivery expertise when available; absence does not remove responsibility for the affected outcome. Planning an operating change does not authorize live mutation or data export.
+Use the accepted task, architecture, authority and operating constraints. This method owns AI-specific operational decisions and evidence, not SDK initialization, a monitoring vendor or all incident/deployment procedures. Reuse established service operations and the connections under [Composition](#composition); absence does not remove responsibility for the affected outcome. Planning an operating change does not authorize live mutation or data export.
 
 ## Define meaningful operating signals
 
@@ -75,3 +74,11 @@ Version and promote the compatible application/model/prompt/retrieval/tool confi
 Verify the affected user outcome and real received/queryable signals at the authorized target. Check telemetry loss/overhead and failure isolation when material. Configuration or SDK startup does not establish collection, and sampled observations do not establish complete coverage.
 
 Report actual operating evidence, known blind spots and next actions; keep runbooks and recovery assumptions current.
+
+## Composition
+
+- **Stack.** For instrumentation in the actual runtime and selected telemetry backend, use installed stack expertise when it is available.
+- **Operations platform.** For reliability, capacity, incident response and delivery, use installed operations and release expertise when it is available.
+- **Security and privacy.** For incident containment, credential exposure and task-content privacy, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

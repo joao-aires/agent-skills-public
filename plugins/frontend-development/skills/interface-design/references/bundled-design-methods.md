@@ -7,7 +7,7 @@ No listed method is a mandatory baseline. Choose a primary method from the decis
 | Need | Method and bounded input | Completion evidence |
 | --- | --- | --- |
 | Open visual identity or palette/type exploration | [UI/UX Pro Max](../../ui-ux-pro-max/SKILL.md): product, task, constraints and actual stack | Inspect candidate fit and translate useful choices into the existing brief/tokens. Optional, not a mandatory baseline. |
-| Comparable products, flow precedent or visual reference research | [Design research](../../design-research/SKILL.md): decision question, platform, product category, user goal and access limits | Dated sources with product names and canonical URLs, observation separated from inference, and a direction set or an explicit evidence gap. |
+| Comparable products, flow precedent or visual reference research | [UX research](../../ux-research/SKILL.md): decision question, platform, product category, user goal and access limits | Dated sources with product names and canonical URLs, observation separated from inference, and a direction set or an explicit evidence gap. |
 | Scoped UX concern with no broad redesign | One targeted Pro Max domain search if useful; existing project evidence first | Result addresses the actual question; unrelated style suggestions discarded. |
 | Rendered critique or refinement | [Impeccable](../../impeccable/SKILL.md): target, accepted brief, requested command and edit boundary | Findings identify screen/state and observed impact; authorized repairs are re-rendered. |
 | Expressive motion/editor | Creative implementation reference plus compatible bundled animation guidance | Purposeful mechanism, usable static/reduced-motion fallback, measured runtime evidence. |

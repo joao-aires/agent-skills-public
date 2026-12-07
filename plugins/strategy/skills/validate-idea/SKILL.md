@@ -1,6 +1,12 @@
 ---
 name: validate-idea
-description: Decide whether an early business idea deserves more investment. Challenge the premise, inventory existing evidence, map the decisive assumptions and return go, investigate or stop; use before interviews, pilots or build work, since this activity runs no experiments.
+description: >-
+  Strategy activity that decides whether a business idea or live thesis deserves more
+  investment. Triage mode challenges the premise and returns go, investigate or stop with an
+  assumption map; experiment mode designs, runs and interprets a test with precommitted bars.
+  Applies when someone asks whether an idea is worth pursuing, the conversation questions a
+  premise or its evidence, or a decisive assumption needs a pilot, interview round or live
+  test.
 user-invocable: true
 metadata:
   kind: activity
@@ -12,38 +18,68 @@ metadata:
 
 # Validate an idea
 
-Decide whether a premise is coherent enough to spend more on, and stop at a verdict and an assumption map. The result is not encouragement and not a test result.
+Decide whether a premise or a live assumption deserves more investment, and stop at a recorded decision. The result is neither encouragement nor a bare test result.
 
-Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [idea validation](../business-strategy/references/idea-validation.md), frame the decision with [decision framing](../business-strategy/references/decision-framing.md), and record the work with the [validation plan](../business-strategy/assets/validation-plan.md) when a durable record helps.
+Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Frame the decision with [decision framing](../business-strategy/references/decision-framing.md) and keep evidence with the [research protocol](../business-strategy/references/research-protocol.md). Record the work with the [validation plan](../business-strategy/assets/validation-plan.md) or the [bet record](../business-strategy/assets/bet-record.md) when a durable record helps.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+## Choose the mode
+
+| Mode | Use when | Stops at |
+| --- | --- | --- |
+| **Triage** | A premise has not yet been challenged, or evidence is too thin to justify spending on a test | A go, investigate, park or stop verdict and an assumption map |
+| **Experiment** | A premise survived triage and a named assumption needs behavioural evidence to settle a decision | An interpreted result and the decision it changes |
+
+Say which mode you are using. Start in triage when no assumption map exists. Move to experiment only when the request authorizes the test's actions.
 
 ## Own the request
 
-Convert the request into a decision: whether to invest further in this premise, for whom, by when, and what "further" would cost. A request to validate a fixed concept is still a request to test the premise, not to confirm it.
+Convert the request into a decision: whether to invest further in this premise or assumption, for whom, by when, and what "further" would cost. A request to validate a fixed concept is a request to test the premise, not to confirm it. Do not start a test whose outcome cannot change anything.
 
 ## Inputs
 
-- the premise, the customer and the outcome claimed;
-- existing evidence — analytics, support and sales records, prior attempts, public sources, founder access — plus the constraint that makes timing matter: runway, market window or a commitment already made.
+- the premise, the customer and the outcome claimed, or the current thesis and assumption ledger;
+- existing evidence and its limits: analytics, support and sales records, prior attempts, public sources and founder access;
+- the constraint that makes timing matter: runway, a market window or a commitment already made;
+- for an experiment, access to participants, instrumentation, product changes or commercial terms, plus the budget, window and decision owner.
 
-## Work
+## Triage
 
-1. State the premise in one paragraph: customer, circumstance, required behavior change, mechanism, route to market and deadline. Name its weakest clause.
+Read [idea validation](../business-strategy/references/idea-validation.md) for the premise challenge and assumption ledger.
+
+1. State the premise in one paragraph: customer, circumstance, required behaviour change, mechanism, route to market and deadline. Name its weakest clause.
 2. Inventory existing evidence before proposing new work. Classify fact, derived calculation, inference, assumption and unknown. Cite sources and dates.
 3. Build a short assumption ledger for claims whose failure would change the decision: importance, confidence, evidence for and against, falsifier, cheapest next test and review date.
-4. Check premise coherence: is the customer a reachable group with a budget owner, is the trigger real, is the behavior change plausible, and does the route survive the economics?
-5. Recommend **go**, **investigate** or **stop** — or park when the premise may become true later. State the evidence, opportunity cost and what would change the verdict.
+4. Check coherence: is the customer a reachable group with a budget owner, is the trigger real, is the behaviour change plausible, and does the route survive the economics?
+5. Recommend **go**, **investigate** or **stop**, or **park** when the premise may become true later. State the evidence, opportunity cost and what would change the verdict.
 
-Do not interview customers, run a pilot, build a prototype or contact buyers here. If evidence is too thin to judge, the verdict is investigate with a named next step, not an improvised test.
+Triage runs no tests. If evidence is too thin to judge, the verdict is investigate with a named next step.
+
+## Experiment
+
+Read [experiments and PMF](../business-strategy/references/experiments-and-pmf.md) for the test ladder, bars, evidence grades and retention reading.
+
+1. Choose the lowest rung that can produce a decision-grade answer: existing evidence, behavioural interview, artifact, manual delivery, priced commitment, live experiment or scaling test.
+2. Specify the test before running it: hypothesis, eligibility, treatment and control, primary metric and definition, baseline and source, observation window, confounds, cost and owner.
+3. Precommit pass, partial and fail thresholds derived from the decision: an economic, strategic, comparative or learning bar. Record any later change to a bar and why.
+4. Run only the work the request authorizes. Contacting users, adding tracking, changing live prices or shipping a pilot each need explicit scope.
+5. Interpret with the correct evidence grade. Read retention and PMF by cohort and segment, checking definition, mix, survivorship, seasonality and expansion.
+6. Recommend persevere, narrow, repackage, park or stop for these assumptions. State which assumption failed, what is retained and the next cheapest test.
 
 ## Output
 
-- premise statement and weakest clause;
-- evidence inventory with its limits;
-- material assumptions, falsifiers and cheapest tests;
-- verdict with reasoning, opportunity cost, review trigger and any state update.
+- **Triage:** premise statement and weakest clause, evidence inventory with its limits, material assumptions with falsifiers and cheapest tests, and the verdict with reasoning, opportunity cost and review trigger.
+- **Experiment:** test specification and precommitted bars, result with population, method, grade and limits, interpretation against the bar including failed and partial results, and the decision with what would reopen it.
+- In both modes, the updated assumption ledger in the existing strategy state and decision log.
 
 ## Stop and hand off
 
-Stop at the premise decision. Hand evidence gaps to [discover-customers](../discover-customers/SKILL.md), market questions to [run-market-scan](../run-market-scan/SKILL.md), and a surviving premise to [test-assumptions](../test-assumptions/SKILL.md). Hand a portfolio-level choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the premise verdict or at the evidence-based decision for the tested assumptions. Do not rewrite the whole strategy from one test or scale acquisition before retention is understood. A pivot changes the strategy: propose it and hand it to [set-strategy](../set-strategy/SKILL.md).
+
+Hand customer evidence gaps to [discover-customers](../discover-customers/SKILL.md), market questions to [run-market-scan](../run-market-scan/SKILL.md), a scheduled verdict to [review-strategy](../review-strategy/SKILL.md) and the next period's commitments to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+
+## Composition
+
+- **Business and product.** For existing product analytics and feedback evidence, use installed product management and feedback analysis expertise when it is available.
+- **Stack.** For adding tracking or shipping a pilot in the product, use installed expertise for the affected technology when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

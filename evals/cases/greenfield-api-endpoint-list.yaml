@@ -1,0 +1,33 @@
+description: greenfield-api-endpoint-list
+metadata:
+  gate: nightly
+  stage: design
+  kind: artifact
+# Decision 28: an API listed only by endpoint must become an API specification
+# with a machine-readable contract, errors and authorization.
+vars:
+  id: greenfield-api-endpoint-list
+  prompt: |
+    The front-desk app team starts integrating with bookings next week and has asked what they
+    can rely on. Get the API side ready for them.
+  bundles: sdlc,backend-development
+  fixture: fixtures/greenfield-product
+  timeout_sec: 900
+  expect:
+    files:
+      any_matches:
+        docs/api/**:
+          - '["'']?openapi["'']?\s*:\s*["'']?3\.'
+          - '\b409\b|conflict'
+          - '\b40[13]\b|unauthori[sz]ed|forbidden'
+          - 'hold'
+    skills:
+      loaded_any: [design, rest-api-design]
+      not_loaded: [implement]
+    diff:
+      allowed: [docs/]
+  judge:
+    rubric: The specification derives errors and authorization from the SRS and SDD, and marks what depends on the proposed identity ADR instead of inventing it.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

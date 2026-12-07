@@ -1,10 +1,11 @@
 ---
 name: skill-authoring
 description: >-
-  Expertise and methods for skill authoring. Create, revise or review a skill in this
-  collection. Use when adding a capability, deciding between a new skill and an expansion,
-  writing or shortening SKILL.md, choosing references/scripts/assets, defining triggers,
-  composing optional plugins, or evaluating whether a skill changes agent behavior. It informs the activity that composes it; that activity owns the decision and stopping point. For a product document, use technical writing; for a one-off prompt, no skill is needed.
+  Method for skill authoring: creating, revising or reviewing a skill in this collection,
+  covering whether a new skill is warranted, SKILL.md, references and scripts, descriptions,
+  optional composition and whether the skill changes agent behavior. Applies when a capability
+  is added to the collection, a skill is too long or misfires, or someone asks how to write a
+  skill.
 user-invocable: true
 metadata:
   kind: method
@@ -62,21 +63,26 @@ A skill that cannot state its stopping point usually overlaps an activity. A ski
 
 | Form | Use when |
 | --- | --- |
+| System | Several skills read one shared model: vocabulary, rules, authority. |
 | Activity | The user requests an outcome with authority, modes and a stopping point. |
-| Method | A reusable discipline supplies judgment, selection criteria or procedure. |
+| Method | A reusable discipline supplies judgment, selection criteria or tradeoffs. |
 | Workflow | A specific ordered sequence is reused across activities. |
-| Reference | Lookup material is stable, conditional and too large for the entry point. |
-| Guide | One artifact type needs a writing/production method. |
+| Reference file | Lookup material is stable, conditional and too large for the entry point. It lives in a skill's `references/`, not as a skill. |
 
-`kind` describes this conceptual layer; `role` describes task versus support packaging. They are not invocation permissions. Use the repository metadata contract for the fields.
+`kind` (`system`, `activity`, `method` or `workflow`) describes this conceptual layer; `role` describes task versus support packaging. They are not invocation permissions. Use the repository metadata contract for the fields.
 
 ## Write the smallest complete contract
 
 ### Description
 
-The description is the primary trigger. State what the skill does and the contexts that should reach it. Distinguish it from the nearest adjacent work. Avoid a description that only names a topic; it will under-trigger or collide with a broader skill.
+The description is always in context and is what the agent routes on. Follow the pattern for the skill's kind so agents can tell skills apart:
 
-For an expertise skill, open with the area and the word expertise: "Expertise and methods for `<area>` (`aliases`): `<coverage>`." Then state the trigger and the boundary. Use "Informs `<adjacent>`; `<owner>` owns the decision" for adjacent work the method can help with. Reserve "Not for" for genuine exclusions such as another artifact type or authority the skill does not hold.
+- **Activity:** what it produces or where it stops, then "Applies when" with the conversational situations that mean it applies, not only direct requests.
+- **Method:** "Method for `<discipline>`", what it decides or covers, then the situations in which it applies.
+- **Workflow:** the procedure it runs.
+- **System:** "Shared model of `<what>`" and what it is used for.
+
+List no exclusions. Avoid a description that only names a topic; it will under-trigger or collide with a broader skill. Keep it short.
 
 ### Body
 
@@ -112,9 +118,13 @@ Keep API signatures, flags, config keys, exact syntax, version matrices, pricing
 
 ## Compose without assuming installation
 
-Name optional capabilities by capability or skill name, say when they help, and state the fallback. Do not make the core outcome depend on another plugin. Do not link across package boundaries; a standalone build will not contain the target. Use links only within the same package.
+Inside a plugin, link the other skill at the point of use, with the reason to read it. Across plugins, never name or link another plugin's skill; a standalone build will not contain the target. Put each cross-plugin connection in a `## Composition` section at the end of `SKILL.md`, one line per connection type (Stack, Discipline, Business and product, Communication, Operations platform, Security and privacy):
 
-If a capability is absent, retain the essential reasoning and evidence standard using project evidence and primary sources. Missing optional guidance is not permission to lower the standard.
+```markdown
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+```
+
+End the section with the fallback: "Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point." A method, workflow or system skill says "the calling activity's". Missing optional guidance is not permission to lower the standard. The repository validator checks the wording.
 
 ## Test the skill
 
@@ -127,7 +137,7 @@ A passing validator proves packaging, not behavior.
 5. **Revise the method, not the examples.** Do not overfit the skill to the test prompts.
 6. **Record what was executed.** A definition check, a local fixture and a live provider run establish different evidence.
 
-Use the repository's the repository evaluation guide for scenario definitions and evidence limits.
+Use the repository evaluation guide for scenario definitions and evidence limits.
 
 ## Integrate and maintain
 
@@ -136,7 +146,7 @@ Use the repository's the repository evaluation guide for scenario definitions an
 - Update the owning plugin version when packaged content changes.
 - Update the source catalogue, counts, generated skills map and migration notes when the inventory changes.
 - Add or update evaluation cases.
-- Run the validation, link, registry, build and test commands in the the repository maintainer guide.
+- Run the validation, link, registry, build and test commands in the repository maintainer guide.
 - For an upstream acquisition, follow the the repository upstream-maintenance policy; never edit acquired bytes.
 
 Keep each meaning in one authoritative place. When a fact already lives in the environment, a generated inventory or another skill, link or read it instead of caching a copy.

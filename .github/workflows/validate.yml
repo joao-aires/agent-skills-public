@@ -34,6 +34,8 @@ jobs:
         run: python scripts/check_collection.py
       - name: Check generated skill graph
         run: python scripts/skill_graph.py --check
+      - name: Check factory port schemas, examples and field tables
+        run: python scripts/ports.py --check
       - name: Build every pinned plugin
         run: >-
           python scripts/build_plugins.py
@@ -74,7 +76,12 @@ jobs:
       - name: Validate the promptfoo configuration
         working-directory: evals
         run: npx promptfoo validate config -c promptfooconfig.yaml
+      - name: Validate the trigger matrix configuration
+        working-directory: evals
+        run: npx promptfoo validate config -c promptfooconfig.triggers.yaml
       - name: Lint cases and flows
         run: npm --prefix evals run lint
+      - name: Lint the trigger matrix and its inventory
+        run: npm --prefix evals run triggers:lint
       - name: Test the grader contract
         run: npm --prefix evals test
