@@ -83,6 +83,7 @@ This has two consequences:
   - A workflow names its procedure.
   - A system says it is a shared model.
   - Descriptions list no exclusions.
+- **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to, and at a phase change it suggests the next activity. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
 - **Bodies link conditionally.** A link carries the reason to read it ("when the change crosses a trust boundary, read…"). An agent doing a small change reads little.
 
 ## How skills relate
@@ -119,7 +120,8 @@ The SDLC phases are planning, requirements, design, implementation, testing, dep
 
 - **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
 - **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
-- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` keeps the engagement state: one focus, several threads and explicit reopens.
+- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` keeps the engagement state: one focus, several threads and explicit reopens. `setup` points a project's `AGENTS.md` at it, so a new session starts from where the project stands.
+- **Milestones belong to `plan`.** A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
 
 ### The intake gate
 
@@ -140,7 +142,23 @@ Risk tiers run from **R0** (trivial, reversible) to **R3** (consequential: data,
 `artifacts` owns the artifact model.
 
 - **Each type has one reference** that holds its contract, its writing guide and an example. The contract covers lifecycle, authority, maturity, evidence and handoff; the guide covers how to write it well.
-- **The engineering change record (ECR) is the working record** of one change across phases. PRs, issues and tracker items are views of it, not second copies.
+- **Standing documents describe the product; change records describe one change.**
+
+  | Standing document | Answers |
+  | --- | --- |
+  | PRD | What are we building, for whom and why? |
+  | Software requirements specification | Which testable requirements must hold? |
+  | Software design description (arc42) | How is the system built? |
+  | API specification | What contract do consumers rely on? |
+  | Security and privacy design | What are we protecting, from what, and how? |
+  | Test plan | How do we know it works, at which levels and gates? |
+  | UX/UI design spec | What does the user see and do? |
+  | ADRs | Which decisions were made, and why? |
+  | Project plan | Which milestones and tickets deliver it? |
+  | Developer guide (README and CONTRIBUTING) | How do I build, run and contribute? |
+
+  Each type names the standard it follows where one exists. There are no topic documents: a topic such as a permission model or an ontology becomes a section of one of these.
+- **The engineering change record (ECR) is the working record** of one change across phases. It points at requirement IDs and design sections instead of restating them, and updates the standing documents it affects. PRs, issues and tracker items are views of it, not second copies.
 - **Homes are attributes.** Each project's artifact home map says where each type lives (repository, docs provider or tracker), and `artifacts` resolves it.
 - **Evidence is stated as observed.** A check that did not run is reported as not run. Green CI proves the checks passed at a revision, not that the behavior is correct.
 

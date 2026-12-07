@@ -2,11 +2,11 @@
 
 - **Status:** accepted, implementation in stages
 - **Date:** 2026-12-06
-- **Scope:** collection name, core plugin structure, skill set, connections, factory fit and documentation
+- **Scope:** collection name, core plugin structure, skill set, connections, standing documents, new products, factory fit and documentation
 
 ## Context
 
-A review of the collection found four problems.
+A review of the collection and a greenfield trial found five problems.
 
 1. **Routing and context cost.** The `sdlc` plugin has 65 skills. Guides, upstream variants and thin wrappers compete with activities for selection, and a small change can follow links across many files before work starts.
 2. **Inconsistencies.**
@@ -15,7 +15,8 @@ A review of the collection found four problems.
    - `write-spec` needs `refine` to declare readiness, so one outcome takes two skills.
    - `business-strategy` competes for routing with its own activities.
 3. **No defined entry for queued work.** Nothing decides whether an incoming ticket is ready, needs clarification or should be rejected before delivery starts. A software factory needs that gate.
-4. **The name no longer fits.** "Staff" points at staff engineering. The collection covers business strategy, product management, delivery and operations.
+4. **Weak support for work before the first line of code.** The artifacts center on the ECR, the record of one change. A new product first needs standing documents that describe the whole product: requirements, design, interfaces, security and privacy, a test plan and a project plan. In a greenfield trial, an agent without that guidance filed documents by topic ("permission mapping", "ontology") instead of a standard set. It produced the standard set only when asked. It could not answer "are we ready to build the first milestone?" from Conditor guidance, or break accepted documents into tickets.
+5. **The name no longer fits.** "Staff" points at staff engineering. The collection covers business strategy, product management, delivery and operations.
 
 The goal is a collection that people can use directly and that fits any software factory, without depending on a specific factory product.
 
@@ -89,6 +90,49 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The targe
     - `docs/factory.md` covers factory use.
 20. **Diagrams.** The existing SDLC and document diagrams stay. New diagrams are SVG, ideally generated from metadata, and are explored as alternatives before any replaces an existing one. The first set of alternatives is in [exploratory diagrams](../images/explore/README.md).
 
+### Standing documents and new products
+
+21. **Standing documents and change records are separate sets.**
+    - The standing set describes the product as a whole: PRD, requirements specification, software design description, API specification, security and privacy design, test plan, UX/UI design spec, ADRs, project plan and developer guide.
+    - Change records describe one change: ECR, issue, PR and release note. A change updates the standing documents it affects.
+    - There are no topic documents. A new file is one of the standard types, or a section or appendix of one. The catalog carries a topic-to-document table: for example, a permission model is a section of the software design description, and an ontology is its domain model.
+22. **Five new artifact types**, each with a contract, a guide and an example:
+    - **Software requirements specification (`srs`)**, following ISO/IEC/IEEE 29148: testable functional and non-functional requirements with stable IDs and quality targets. An ECR points at SRS IDs instead of restating them.
+    - **API specification (`api-spec`)**: prose plus the machine-readable form (OpenAPI, AsyncAPI, GraphQL SDL or an MCP schema).
+    - **Security and privacy design (`security-and-privacy`)**: what the product protects, from what, and how.
+      - Sections: data inventory and classification; trust boundaries and data flows; identity and permissions; threat analysis (STRIDE, with LINDDUN for privacy) with responses, assumptions and remaining risk; privacy (purpose, lawful basis, minimization, retention, consent, data subject rights); secrets; logging and detection; and the resulting requirements as SRS IDs.
+      - A threat model is an analysis inside this document, not a separate type. `software-security` owns how to do the analysis.
+      - A small system may keep the document as a chapter of the software design description.
+      - A DPIA or other compliance judgment comes from `run-compliance-assessment` and is recorded as an assurance assessment.
+    - **Test plan (`test-plan`)**, following ISO/IEC/IEEE 29119-3: test levels, evaluation sets and metrics, CI gates, and entry and exit criteria per milestone.
+    - **Project plan (`project-plan`)**: milestones, work breakdown, dependencies and tickets. Each ticket points at SRS IDs, software design description sections and screens.
+
+    The developer guide is not a new type: the README contract gains a README and CONTRIBUTING pair that may be written before code exists. The integration spec and technology constraints view proposed in planning are dropped. Integrations are a section of the software design description, and constraints are its arc42 chapter 2, with the reasons in ADRs.
+23. **Standard names and structures.**
+    - `architecture-set` becomes the **software design description**, structured by the arc42 chapters, with the C4, sequence, state and data-model views as its parts.
+    - Each artifact reference names the standard it follows, the question it answers, the reader questions, the topics it absorbs, its default home, its status (proposed or accepted), the activity that writes it and its readiness checks.
+    - The catalog gives the one-page view of the standing set.
+    - Software types decide which design description sections are required, for example the domain model, permission model, AI design (prompts, evaluation, cost) and integrations.
+24. **A greenfield foundation path in `system`** replaces the new-application flow of `develop`. Standing documents start as proposed and are written just in time, per milestone, rather than all up front. ECRs start with the first buildable slice.
+25. **Milestones belong to `plan`.**
+    - A milestone is a group of slices that delivers a demonstrable outcome. It has entry criteria (documents accepted, decisions closed, accounts and access ready) and exit criteria (acceptance, plus the test plan's gates). It is recorded in the project plan.
+    - "Are we ready for this milestone?" is `plan`'s readiness check. It answers ready, ready with limits or not ready, and lists what is missing, the loose ends and a recommendation. Per-document checks come from each artifact reference.
+    - `review` stays a code review activity. Documents are checked by the activity that owns them: `analyze` for requirements, `design` for design records.
+    - `intake` applies the Definition of Ready to one ticket; `plan` applies entry criteria to a milestone. Both use the same outcome vocabulary.
+    - Product priorities stay with product management (roadmap, `build-strategic-roadmap`). Milestone sequencing and readiness are delivery planning.
+26. **`plan` breaks work down**: milestone, then slices, then tickets in the work-order shape, ready for a tracker or a factory queue. `implement` keeps preparation inside one ticket.
+
+### Automatic use and evidence
+
+27. **Skills are found from the situation, not only from a request.**
+    - Activity and method descriptions name the conversational signals that mean they apply, such as "the discussion turns to boundaries, components or data ownership".
+    - The `artifacts` description names the standard documents, so "write the requirements spec" or "we need the OpenAPI" finds it.
+    - When an activity takes over, it names the focus, the document and section it writes to, and the expertise it draws on. At a phase change it suggests the next activity.
+    - `setup` adds a pointer to the artifact home map and an engagement state file to the product repository's `AGENTS.md`, so a new session reads where the project stands first.
+    - The trigger matrix gains multi-turn drift scenarios scored on which skills loaded and where documents were written. A client hook may remind the agent to read the engagement state; it stays optional and documented.
+    - Skill selection is a model judgment. It can be measured, not guaranteed, and every implementation stage is checked against these scenarios.
+28. **Greenfield eval cases**, modeled on an anonymized real project: topic documents created instead of the standard set, readiness for the first milestone, an API listed only by endpoint, ADRs left proposed, and breaking a milestone into tickets.
+
 ## Consequences
 
 - Fewer skills compete for routing, and a small change reads fewer files before it starts.
@@ -112,28 +156,33 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The targe
 | `craft-competitive-analysis` | `run-market-scan` reference |
 | `craft-strategy-brief` | `business-strategy` reference |
 | `test-assumptions` | `validate-idea` (experiment mode) |
+| `architecture-set` (artifact) | Software design description |
+| `develop` new-application flow | Greenfield foundation path in `system` |
 | Staff (collection name) | Conditor |
 
 ## Implementation sequence
 
-Each step is its own pull request and leaves the collection valid.
+Each step is its own pull request and leaves the collection valid. Every step is checked against the automatic-use scenarios in decision 27; the greenfield cases in decision 28 join the evaluation suite with stage 3.
 
 1. This record and the [concepts](../concepts.md) draft, which serves as the specification.
-2. `system` and `artifacts`, with guides moved into references.
+2. `system` and `artifacts`, with guides moved into references, the standing document set, the five new types and the greenfield foundation path (decisions 21–24).
 3. Activity changes:
    - add `intake`, `analyze` and `review`
+   - milestones, readiness and breakdown in `plan` (decisions 25–26)
    - remove `develop`
    - merge the `grill-me` variants
    - change the compliance kind
    - rename the two discipline methods
 4. Strategy consolidation.
 5. Connections: the standard composition section and its validator check.
-6. Ports: schemas and `docs/factory.md`.
+6. Ports: schemas and `docs/factory.md`, including tickets from `plan` in the work-order shape.
 7. The Conditor rename, the documentation restructure and diagram decisions.
 
 ## Evidence
 
 - The review findings, the software-factory research and the proposal iterations were discussed in the planning session. Their conclusions are captured above.
+- **Greenfield trial (2026-12-06).** An agent helping define a new product produced PRDs, requirements, a design document and ADRs, then answered "are we ready to implement?" with: the first milestone ready, ten missing documents, open loose ends and a just-in-time recommendation. Asked for standard documents, it regrouped the topic files into ten standard types. Decisions 21–28 generalize that outcome.
+- **Security and privacy sources (2026-12-07).** [NIST SP 800-218](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf) practice PW.1 treats threat modeling as risk modeling and asks to track security requirements, risks and design decisions together. The [W3C Threat Modeling Guide](https://www.w3.org/TR/threat-modeling-guide) feeds threat models into security and privacy considerations sections. [AEPD](https://aepd.es/media/52497) notes that a privacy threat model supports a DPIA but does not replace it. No source prescribes the sections of a security and privacy design document; decision 22 combines these sources. ISO/IEC 29134 was not checked.
 - **Name screen (2026-12-06, preliminary, not trademark clearance).** Overall risk is medium; proceed, subject to the conditions below.
   - **Prior users:**
     - A French public research-publication index uses the name (CNRS/Inist, `conditor-project` on GitHub, dormant since 2023).
