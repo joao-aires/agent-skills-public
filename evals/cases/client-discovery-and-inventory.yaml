@@ -21,7 +21,7 @@ vars:
           - system
           - artifacts
           - plan
-          - refine
+          - analyze
           - design
           - develop
           - implement

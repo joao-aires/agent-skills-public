@@ -10,7 +10,7 @@ The SRS is the standing list of requirements for the whole product. Each require
 | Absorbs | Use cases and user stories as requirement sources, quality attributes and targets, constraints, interface requirements (summary; the [API specification](api-spec.md) holds the contract), data requirements, security and privacy requirements (IDs produced by the [security and privacy design](security-and-privacy.md)), acceptance criteria |
 | Default home | Application repository `docs/requirements/srs.md`, or the product documentation home |
 | Status | Document: `proposed`, then `accepted`. Each requirement: `proposed`, `accepted` or `superseded` |
-| Written by | `refine` with `requirements-engineering`; a change that alters a requirement updates it |
+| Written by | `analyze` with `requirements-engineering`; a change that alters a requirement updates it |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 

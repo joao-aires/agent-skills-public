@@ -80,7 +80,7 @@ For a recommended response, identify:
 - The observable outcome and how it will be assessed later.
 - Any remaining assumption that needs investigation before committing to the change.
 
-Hand the artifact to [plan](../plan/SKILL.md) and the available product-direction method as evidence for the next product decision. Plan uses the recorded findings, limits and open questions rather than re-deriving them. Use [refine](../refine/SKILL.md) when the accepted direction needs detailed requirements. Keep the roadmap and relevant decisions aligned without making every comment a backlog commitment.
+Hand the artifact to [plan](../plan/SKILL.md) and the available product-direction method as evidence for the next product decision. Plan uses the recorded findings, limits and open questions rather than re-deriving them. Use [analyze](../analyze/SKILL.md) when the accepted direction needs detailed requirements. Keep the roadmap and relevant decisions aligned without making every comment a backlog commitment.
 
 After the change, check whether the intended outcome improved. Reopen the analysis with a new revision when later evidence changes its conclusions. Contacting or reporting back to users remains subject to the requested scope.
 

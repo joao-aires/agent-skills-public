@@ -4,7 +4,7 @@ These examples show the shape of the work: a realistic request, the decisions it
 
 | Example | Entry activity | Artifacts | Owning guidance |
 | --- | --- | --- | --- |
-| [Idea to ECR](idea-to-ecr.md) | `plan`, then `refine` | Engineering Change Record | [plan](../plugins/sdlc/skills/plan/SKILL.md), [refine](../plugins/sdlc/skills/refine/SKILL.md), [ECR guide](../plugins/sdlc/skills/artifacts/references/types/ecr.md) |
+| [Idea to ECR](idea-to-ecr.md) | `plan`, then `analyze` | Engineering Change Record | [plan](../plugins/sdlc/skills/plan/SKILL.md), [analyze](../plugins/sdlc/skills/analyze/SKILL.md), [ECR guide](../plugins/sdlc/skills/artifacts/references/types/ecr.md) |
 | [Accepted design to implementation evidence](design-to-implementation-evidence.md) | `implement` | ECR design and verification sections, tests, pull request | [implement](../plugins/sdlc/skills/implement/SKILL.md), [test](../plugins/sdlc/skills/test/SKILL.md) |
 | [Incident to postmortem](incident-to-postmortem.md) | `run-incident-response`, then `run-postmortem` | Incident record, reviewed postmortem, actions | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), [run-postmortem](../plugins/sdlc/skills/run-postmortem/SKILL.md) |
 

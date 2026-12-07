@@ -30,7 +30,7 @@ Entry-point labels identify directly requested activities. Specialist labels ide
 | --- | --- |
 | Business direction | `business-strategy` |
 | Product direction, priority or first slice | [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) |
-| Engineering requirements and acceptance | [refine](../plugins/sdlc/skills/refine/SKILL.md), supported by [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) when substantive |
+| Engineering requirements and acceptance | [analyze](../plugins/sdlc/skills/analyze/SKILL.md), supported by [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) when substantive |
 | Architecture, user experience or a contract | `design`, with `design-system`, `interface-design` or `backend-design` expertise when applicable |
 | Dependency-ordered implementation | Request an implementation breakdown |
 | Build an already-defined change | `implement` |
@@ -49,9 +49,9 @@ The same capabilities serve full applications and bounded changes. Reuse accepte
 
 | Starting situation | Typical work and stopping points |
 | --- | --- |
-| Company product request | Product direction sets priority → `refine` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, review and `release` as authorized |
-| Refactor or rearchitecture | Inspect current behavior and maintenance pain → `refine` the preserved contracts, migration constraints and outcome → `design` alternatives and migration boundary → authorized implementation in compatible increments with rollback and checks |
-| Agent-assisted feature or new app | Select `develop` for an authorized end-to-end slice, or `plan`, `refine`, `design` or `implement` for a bounded artifact or stopping point |
+| Company product request | Product direction sets priority → `analyze` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, review and `release` as authorized |
+| Refactor or rearchitecture | Inspect current behavior and maintenance pain → `analyze` the preserved contracts, migration constraints and outcome → `design` alternatives and migration boundary → authorized implementation in compatible increments with rollback and checks |
+| Agent-assisted feature or new app | Select `develop` for an authorized end-to-end slice, or `plan`, `analyze`, `design` or `implement` for a bounded artifact or stopping point |
 | Known bug or narrow change | Use `fix` to reproduce, repair and verify. No planning ceremony or new specification |
 | Incident, recovery or operational drift | Start with the matching operations activity and causal evidence. Turn confirmed learning into a requirement, design change or improvement only when warranted |
 | Exploration, security review or architecture question | Request research, `harden`, `code-review` or specialist expertise; stop at the requested analysis rather than beginning implementation |
@@ -66,7 +66,7 @@ Use [plan](../plugins/sdlc/skills/plan/SKILL.md) to agree why a change is worth 
 
 ### 2. Requirements
 
-Start with [refine](../plugins/sdlc/skills/refine/SKILL.md). For new systems, significant changes, rearchitecture or uncertain requirements, use [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) to elicit needs, define functional and measurable quality constraints, validate conflicts and link acceptance to evidence. Preserve accepted product intent. Requirements can be ready for solution design before implementation architecture is settled.
+Start with [analyze](../plugins/sdlc/skills/analyze/SKILL.md). For new systems, significant changes, rearchitecture or uncertain requirements, use [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) to elicit needs, define functional and measurable quality constraints, validate conflicts and link acceptance to evidence. Preserve accepted product intent. Requirements can be ready for solution design before implementation architecture is settled.
 
 ### 3. Design
 

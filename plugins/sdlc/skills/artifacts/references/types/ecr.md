@@ -10,7 +10,7 @@ An ECR is the reader-oriented account of one coherent engineering change: why it
 | Absorbs | Change-specific requirements, target design summary, implementation plan, verification evidence, history |
 | Default home | Engineering workspace, `../engineering/changes/<name>/ecr.md` |
 | Status | Per claim: proposed, accepted, implemented, verified, released, superseded |
-| Written by | Opened by `plan` or `refine` at the first buildable slice of a change; every activity that works on the change updates its section |
+| Written by | Opened by `plan` or `analyze` at the first buildable slice of a change; every activity that works on the change updates its section |
 
 Apply the [quality bar](../quality-bar.md), the shared [presentation guidance](../../SKILL.md#present-outcomes) and resolve the home with [artifact homes](../homes.md). The format is Markdown-like prose with stable headings. No YAML or JSON manifest and no prescribed file tree is required.
 
@@ -287,7 +287,7 @@ The table below is the ECR's handoff view.
 | Completed activity | ECR content required before describing it as ready |
 | --- | --- |
 | Planning | Desired outcome, scope, feasibility, relevant prerequisites and the next action or decision are clear or linked |
-| Refine | Outcome, affected areas, requirement IDs across applicable dimensions (cited from the SRS where one exists), observable acceptance and open decision owners are sufficient for design |
+| Analyze | Outcome, affected areas, requirement IDs across applicable dimensions (cited from the SRS where one exists), observable acceptance and open decision owners are sufficient for design |
 | Design | Proposed target, affected software types and the seam are understood; material alternatives and linked design artifacts are resolved or blocked; the baseline revision is linked; affected standing documents are listed |
 | Implementation preparation | Dependency-ordered increments reference accepted requirements and design; verification, migration and rollback are covered |
 | Implement | Actual change revision, deviations, standing-document edits and checks are reported |

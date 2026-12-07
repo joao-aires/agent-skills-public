@@ -27,12 +27,12 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 ## Counts
 
-143 skills · 21 plugins · 4 packs · 20 domains
+142 skills · 21 plugins · 4 packs · 20 domains
 
 | Pack | Skills |
 | --- | ---: |
 | `technical` | 76 |
-| `sdlc` | 44 |
+| `sdlc` | 43 |
 | `product` | 12 |
 | `craft` | 11 |
 
@@ -40,7 +40,7 @@ Two core models, a method layer, three cross-cutting dimensions:
 | --- | ---: |
 | `method` | 100 |
 | `activity` | 32 |
-| `workflow` | 9 |
+| `workflow` | 8 |
 | `system` | 2 |
 
 ## Activities
@@ -49,7 +49,8 @@ Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [act
 
 | Activity | Plugin | Phase | Use when |
 | --- | --- | --- | --- |
-| [design](../plugins/sdlc/skills/design/SKILL.md) | sdlc | design | Design UI interactions, backend contracts, AI behavior or architecture for a requested change before implementation. Use when the user wants to settle a solution, compare directions or review a proposal, including a continuation of an exploratory conversation. Use for consequential design alternatives; produce options, type-appropriate linked artifacts and a recorded decision. |
+| [analyze](../plugins/sdlc/skills/analyze/SKILL.md) | sdlc | requirements | Activity that turns a request, brief, ticket or conversation into testable requirements with stable IDs and observable acceptance, written to the software requirements specification or the ECR requirements section. Elicit mode draws out uncertain needs, including interviews grounded in project documents and asynchronous questionnaires; synthesize mode turns a conversation or decision that already happened into requirements. Applies when the discussion turns to what a feature must do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, when a ready ticket still has loose requirements, or when someone asks to write up what was agreed as a spec. |
+| [design](../plugins/sdlc/skills/design/SKILL.md) | sdlc | design | Activity that settles a consequential solution before implementation and stops at a recorded design decision: the question, affected components, materially different options, linked artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen direction. It covers UI interactions, backend contracts, AI behavior and architecture, and records a design that a conversation already settled. Applies when the discussion turns to how something should work, boundaries, components or data ownership, comparing directions, reviewing a proposal, or an exploratory conversation reaching a technical decision. |
 | [develop](../plugins/sdlc/skills/develop/SKILL.md) | sdlc | cross-phase | Take a rough business idea, feature, refactor or improvement through clarification, design, implementation, testing and review in one requested engagement. Use when the user asks to build a feature, including after a discussion of its requirements or design. Reuse agreed decisions and fill only gaps needed to implement safely. |
 | [fix](../plugins/sdlc/skills/fix/SKILL.md) | sdlc | cross-phase | Investigate and repair reported incorrect software behavior when the user asks for a fix. Compare observed behavior with intent, reproduce the defect, apply a focused repair, verify it and hand off the evidence. Use for local or authorized engineering repair after an incident. |
 | [harden](../plugins/sdlc/skills/harden/SKILL.md) | sdlc | cross-phase | Assess and address security/privacy weaknesses in the supplied feature, diff or repository. Use for a scoped hardening task with evidence-backed fixes and verification, preserving accepted architecture and task authority. |
@@ -57,7 +58,6 @@ Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [act
 | [improve](../plugins/sdlc/skills/improve/SKILL.md) | sdlc | cross-phase | Assess codebase improvement opportunities or implement a specified improvement objective. Use for architecture, performance, reliability, testability, UX consistency or developer-experience work; bare invocation discovers prioritized evidence-backed opportunities. |
 | [intake](../plugins/sdlc/skills/intake/SKILL.md) | sdlc | planning | Activity that decides what happens to an incoming request or ticket before delivery starts. It classifies the request, removes duplicates, checks fit with product direction, applies the Definition of Ready, shapes the ticket's requirements and assigns a risk tier (R0 to R3), and ends at ready, needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies when a new ticket, issue, bug report or feature request arrives, someone asks whether a ticket is ready to pick up or what to do with it, a backlog needs triage, or a queue hands over work. |
 | [plan](../plugins/sdlc/skills/plan/SKILL.md) | sdlc | planning | Decide whether and what to pursue for a feature, structural change, product area or new application. Use when discussion turns to what to ship first, what is in scope, whether it is feasible, or how to sequence and coordinate multiple changes. |
-| [refine](../plugins/sdlc/skills/refine/SKILL.md) | sdlc | requirements | Refine a rough idea, brief, conversation or optional tracker item into repository-aware actionable work. Use to establish scope, acceptance criteria, affected UX/API/data boundaries and material questions before implementation, including when a conversation moves from ideation to defining an actionable feature without authorizing code. |
 | [release](../plugins/sdlc/skills/release/SKILL.md) | sdlc | deployment | Prepare, review or verify an application release or deployment, whether merge-triggered continuous deployment or an explicitly authorized target action. Use for release readiness, post-rollout verification or an authorized target action; bare invocation prepares and reports rather than deploying. |
 | [run-dependency-maintenance](../plugins/sdlc/skills/run-dependency-maintenance/SKILL.md) | sdlc | cross-phase | Run dependency and runtime maintenance: review updates, compatibility, release notes and dependent code paths, and handle dependency-update pull requests with CI evidence. Use for explicit or configured maintenance jobs; auto-merge only under an established eligible-update policy. Not for vulnerability triage or general supply-chain audit. |
 | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md) | sdlc | maintenance | Coordinate and investigate active service incidents using impact-led triage, reversible stabilization, causal evidence, escalation, communication and independent recovery verification. Use for live or authorized unattended response, not readiness exercises, recurring review or durable repair. |

@@ -100,7 +100,7 @@ The activity and the expertise it may consult have to describe themselves in the
 | TypeScript | TypeScript | TS, tsconfig, Node | design, implement, test |
 | Native | native clients | Tauri, React Native, Expo, iOS, Android | design, implement, test, release |
 | Security | security design | threat model, authn/authz, trust boundary, privacy | requirements, design, harden |
-| Requirements | requirements | spec, acceptance, scope, behavior | refine |
+| Requirements | requirements | spec, acceptance, scope, behavior | analyze |
 | Delivery | release | deploy, ship, promote, rollback | release |
 | Visualization | architecture diagrams, presentations | C4, HTML deck, explorer | design, explain |
 | Strategy | business strategy | positioning, business model, market scan, go-to-market | plan, design |

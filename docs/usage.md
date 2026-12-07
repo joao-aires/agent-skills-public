@@ -20,7 +20,7 @@ A plain request such as "Use test for the current change" works where selection 
 | A rough idea needs to become working software | `develop` | Clarification, design, implementation, tests and review |
 | A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
 | The outcome, first slice or feasibility is open | `plan` | A scoped decision and next action, with a linked brief or roadmap when useful |
-| Requirements need definition | `refine` | Behavior, applicable quality constraints and observable acceptance |
+| Requirements need definition | `analyze` | Behavior, applicable quality constraints and observable acceptance |
 | Scope is agreed and only a breakdown is requested | Ask for implementation preparation | Bounded increments and their verification |
 | Architecture, UX or a contract is undecided | `design` | Materially different options and one recorded decision |
 | Defined work is ready to build | `implement` | An implemented and verified change |
@@ -33,9 +33,9 @@ A plain request such as "Use test for the current change" works where selection 
 | Dependencies need attention | `run-dependency-maintenance` | Compatibility review and permitted remediation |
 | Delivery needs preparation | `release` | Readiness assessment, or a named authorized action |
 
-`plan`, `refine` and `design` stop at their own outcomes. `develop` carries a rough idea through the useful development work; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
+`plan`, `analyze` and `design` stop at their own outcomes. `develop` carries a rough idea through the useful development work; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
 
-`implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me`, `grill-with-docs`, `to-questionnaire`, `write-spec` and `retro`. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
+`implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me`, `grill-with-docs`, `to-questionnaire` and `retro`. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
 
 ## Choose a path
 
@@ -43,10 +43,10 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 
 | Starting point | Typical path | Main artifacts |
 | --- | --- | --- |
-| New application | `setup` → `plan` → `refine` → `design` → `implement` → `test` → review → `release` when authorized | ECR, design proposal when a choice is open, README, code and tests |
-| Existing feature | Inspect the current system → `refine` → `design` if consequential → `implement` → `test` → review | Compact or full ECR, design proposal, PR |
+| New application | `setup` → `plan` → `analyze` → `design` → `implement` → `test` → review → `release` when authorized | ECR, design proposal when a choice is open, README, code and tests |
+| Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → review | Compact or full ECR, design proposal, PR |
 | Bug fix | Reproduce → `fix` → `test` → review | Compact ECR or commit/PR note, regression test |
-| Idea to implementation | `plan` → `refine` → `design` → `implement` → `test` → review | Product brief or PRD, design proposal, ECR, README, tests |
+| Idea to implementation | `plan` → `analyze` → `design` → `implement` → `test` → review | Product brief or PRD, design proposal, ECR, README, tests |
 
 Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For review, use the [code-review](../plugins/sdlc/skills/code-review/SKILL.md) skill for the diff, [test](../plugins/sdlc/skills/test/SKILL.md) for verification evidence, [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) for cross-artifact convergence and the matching `guide-*` for artifact-specific questions. Review stops at findings.
 
@@ -69,7 +69,7 @@ Provide the outcome, relevant repository and context, constraints and the desire
 | Need | Example request |
 | --- | --- |
 | Compare design directions | Use design to compare three materially different saved-search directions for the web client and API, with wireframes, a contract sketch and the seam decision. |
-| Define a feature | Use refine to define read-only saved-search sharing from this brief and the existing code. |
+| Define a feature | Use analyze to define read-only saved-search sharing from this brief and the existing code. |
 | Plan agreed work | Use plan to sequence this sharing feature and its verification. |
 | Build defined work | Use implement for the agreed sharing behavior and acceptance criteria. |
 | Assess a PR | Use review for the supplied PR against the agreed behavior and appropriate checks. |
@@ -111,7 +111,7 @@ The same activities can run from trusted automation prompts. The host supplies t
 
 | Trigger | Activity |
 | --- | --- |
-| Work enters refinement | `refine`: actionable scope or decision blockers |
+| Work needs requirements | `analyze`: testable requirements or decision blockers |
 | Defined work is ready | `implement`: the supplied conversation, spec or optional ticket |
 | A PR is ready | review composition: the exact base/head and required behavior |
 | Scheduled maintenance | `run-dependency-maintenance` or `improve`: bounded work under the configured policy |

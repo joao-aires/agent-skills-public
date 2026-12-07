@@ -31,7 +31,7 @@ Read [design validation](../design/references/design-validation.md) for the vali
 | How do we build the throwaway probe and observe it? | This method |
 | How do we implement and verify the accepted direction? | Implementation and `test` |
 
-Do not use a prototype to settle a decision design has not framed, or to claim implemented behavior. If the question is missing, return to design or refine rather than inventing a question through code.
+Do not use a prototype to settle a decision design has not framed, or to claim implemented behavior. If the question is missing, return to design or analyze rather than inventing a question through code.
 
 ## Choose the probe
 

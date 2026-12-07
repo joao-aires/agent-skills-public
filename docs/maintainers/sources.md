@@ -76,7 +76,7 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | grilling | Keep | Shared interview primitive, only within requested clarification. |
 | domain-modeling | Replace with local method | Keeps terminology discipline but follows local glossary and ADR homes/formats. |
 | to-questionnaire | Keep | Drafts stakeholder questions when facts are held elsewhere; does not authorize sending them. |
-| Spec synthesis | Replace with local `write-spec` | Synthesis remains useful; tracker publication and the exhaustive story catalogue do not fit. |
+| Spec synthesis | Integrate into `analyze` synthesize mode | Synthesis remains useful; tracker publication and the exhaustive story catalogue do not fit. |
 | implement | Retire acquired entry | Replaced by a local SDLC implementation activity; source link recorded in the plugin README, no copied body. |
 | Dependency-ordered implementation | Integrate into `implement` | Parallel-increment ordering becomes an optional mode; no tracker or second activity. |
 | tdd | Keep | Behavior-focused testing; apply proportionately at established test boundaries. |
@@ -232,7 +232,7 @@ I separate the requested activity, reusable discipline and technical implementat
 | Decision | Ownership and boundary |
 | --- | --- |
 | Business direction | Business-strategy retains its original strategic model and resources. |
-| Product direction | product-direction owns problem evidence, priorities, useful scope, success signals and sequencing. Product-feedback owns evidence synthesis; refine owns the entry point for engineering requirements, supported by requirements-engineering for substantive elicitation, quality constraints and validation. |
+| Product direction | product-direction owns problem evidence, priorities, useful scope, success signals and sequencing. Product-feedback owns evidence synthesis; analyze owns the entry point for engineering requirements, supported by requirements-engineering for substantive elicitation, quality constraints and validation. |
 | System and service design | Design-system owns architectural boundaries; backend-design owns service authority, state, failure and consumer contracts. Python conventions retain concrete runtime/persistence mechanics. |
 | Interface design | Interface-design owns general information architecture, flows, interaction behavior, visual direction/tokens and evidence-based critique. Application/archetype specialists own domain semantics and product-type patterns; React, native and other technical conventions inform feasible design and implement accepted decisions with compatible primitives. |
 | AI design, testing and operations | Ai-development owns application/capability/protocol design; ai-testing owns evaluation strategy/evidence; ai-operations owns AI operating outcomes. Ai-conventions, ai-deepeval-testing and python-ai-observability supply selected Python implementations. Framework and backend deployment expertise remain separate. |
@@ -278,7 +278,7 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 143 skills: 104 local and 39 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 142 skills: 103 local and 39 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
 Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
@@ -291,7 +291,7 @@ The collection has 9 generic capability packages and 12 optional technical packa
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
 | `strategy` | Generic | 12 | Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions. |
-| `sdlc` | Generic | 44 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
+| `sdlc` | Generic | 43 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
 | `frontend-development` | Generic | 7 | Integrated interface design, design research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
 | `ai-development` | Generic | 4 | AI application/architecture and protocol design; evaluation methods and programs; AI-specific operating decisions and evidence. |
@@ -349,7 +349,7 @@ Concrete preferences belong in explicitly selected technical guidance or project
 Each row has one owner. Local links lead to source; upstream links lead to the exact acquired revision. Preserve every skill's complete resources, licenses, native controls and scope. The dispositions record the separation of method outcomes from technical implementation; each package is checked independently.
 
 <details>
-<summary>All 143 skills and their current owners</summary>
+<summary>All 142 skills and their current owners</summary>
 
 | Skill | Origin | Plugin |
 | --- | --- | --- |
@@ -366,6 +366,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [set-strategy](../../plugins/strategy/skills/set-strategy/SKILL.md) | Local | `strategy` |
 | [validate-idea](../../plugins/strategy/skills/validate-idea/SKILL.md) | Local | `strategy` |
 | [system](../../plugins/sdlc/skills/system/SKILL.md) | Local | `sdlc` |
+| [analyze](../../plugins/sdlc/skills/analyze/SKILL.md) | Local | `sdlc` |
 | [analyze-capacity-cost](../../plugins/sdlc/skills/analyze-capacity-cost/SKILL.md) | Local | `sdlc` |
 | [application-configuration](../../plugins/sdlc/skills/application-configuration/SKILL.md) | Local | `sdlc` |
 | [artifacts](../../plugins/sdlc/skills/artifacts/SKILL.md) | Local | `sdlc` |
@@ -390,7 +391,6 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [product-direction](../../plugins/sdlc/skills/product-direction/SKILL.md) | Local | `sdlc` |
 | [project-conventions](../../plugins/sdlc/skills/project-conventions/SKILL.md) | Local | `sdlc` |
 | [prototype](../../plugins/sdlc/skills/prototype/SKILL.md) | Local | `sdlc` |
-| [refine](../../plugins/sdlc/skills/refine/SKILL.md) | Local | `sdlc` |
 | [release](../../plugins/sdlc/skills/release/SKILL.md) | Local | `sdlc` |
 | [requirements-engineering](../../plugins/sdlc/skills/requirements-engineering/SKILL.md) | Local | `sdlc` |
 | [research](../../plugins/sdlc/skills/research/SKILL.md) | Local | `sdlc` |
@@ -408,7 +408,6 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [test](../../plugins/sdlc/skills/test/SKILL.md) | Local | `sdlc` |
 | [testing-resilience](../../plugins/sdlc/skills/testing-resilience/SKILL.md) | Local | `sdlc` |
 | [to-questionnaire](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/to-questionnaire) | Upstream | `sdlc` |
-| [write-spec](../../plugins/sdlc/skills/write-spec/SKILL.md) | Local | `sdlc` |
 | [design-research](../../plugins/frontend-development/skills/design-research/SKILL.md) | Local | `frontend-development` |
 | [impeccable](https://github.com/pbakaus/impeccable/tree/c3bb418ee38ee49a6b999b7752c1368f3123a2bd/plugin/skills/impeccable) | Upstream | `frontend-development` |
 | [interface-design](../../plugins/frontend-development/skills/interface-design/SKILL.md) | Local | `frontend-development` |

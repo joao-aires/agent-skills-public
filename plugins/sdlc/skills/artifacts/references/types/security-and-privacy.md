@@ -111,7 +111,7 @@ Common failures:
 
 ## Handoff
 
-`refine` adds the resulting requirements to the SRS. `implement` builds the controls those requirements describe. `test` covers them in the [test plan](test-plan.md). Operations needs the logging, detection and secrets sections for runbooks. `run-compliance-assessment` uses the privacy section and data inventory as evidence. The phase handoff matrix lives in [handoff](../../../system/references/handoff.md).
+`analyze` adds the resulting requirements to the SRS. `implement` builds the controls those requirements describe. `test` covers them in the [test plan](test-plan.md). Operations needs the logging, detection and secrets sections for runbooks. `run-compliance-assessment` uses the privacy section and data inventory as evidence. The phase handoff matrix lives in [handoff](../../../system/references/handoff.md).
 
 ## Example
 

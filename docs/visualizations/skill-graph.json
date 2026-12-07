@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "e1d50f14",
+  "digest": "74f8f0ad",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -28,7 +28,7 @@
   ]
  },
  "counts": {
-  "capabilities": 143,
+  "capabilities": 142,
   "records": 33,
   "work": 9,
   "edges": 120,
@@ -44,9 +44,9 @@
    "catalog": 76,
    "matrix": 11
   },
-  "mentions": 201,
+  "mentions": 195,
   "isolated_capabilities": 92,
-  "linked_capabilities": 51
+  "linked_capabilities": 50
  },
  "groups": [
   {
@@ -258,6 +258,7 @@
   {
    "id": "sdlc activity",
    "nodes": [
+    "analyze",
     "design",
     "develop",
     "fix",
@@ -266,7 +267,6 @@
     "improve",
     "intake",
     "plan",
-    "refine",
     "release",
     "run-dependency-maintenance",
     "run-incident-response",
@@ -315,8 +315,7 @@
     "grill-with-docs",
     "grilling",
     "retro",
-    "to-questionnaire",
-    "write-spec"
+    "to-questionnaire"
    ]
   },
   {
@@ -2276,6 +2275,29 @@
    "out_degree": 0
   },
   {
+   "id": "analyze",
+   "label": "analyze",
+   "abstraction": "capability",
+   "kind": "activity",
+   "plugin": "sdlc",
+   "phase": "requirements",
+   "pack": "sdlc",
+   "role": "task",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": false,
+   "user_invocable": true,
+   "description": "Activity that turns a request, brief, ticket or conversation into testable requirements with stable IDs and observable acceptance, written to the software requirements specification or the ECR requirements section. Elicit mode draws out uncertain needs, including interviews grounded in project documents and asynchronous questionnaires; synthesize mode turns a conversation or decision that already happened into requirements. Applies when the discussion turns to what a feature must do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, when a ready ticket still has loose requirements, or when someone asks to write up what was agreed as a spec.",
+   "path": "plugins/sdlc/skills/analyze/SKILL.md",
+   "group": "sdlc activity",
+   "constraints": {
+    "invocation": "model-invoked"
+   },
+   "degree": 3,
+   "in_degree": 0,
+   "out_degree": 3
+  },
+  {
    "id": "analyze-capacity-cost",
    "label": "analyze-capacity-cost",
    "abstraction": "capability",
@@ -2403,7 +2425,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Design UI interactions, backend contracts, AI behavior or architecture for a requested change before implementation. Use when the user wants to settle a solution, compare directions or review a proposal, including a continuation of an exploratory conversation. Use for consequential design alternatives; produce options, type-appropriate linked artifacts and a recorded decision.",
+   "description": "Activity that settles a consequential solution before implementation and stops at a recorded design decision: the question, affected components, materially different options, linked artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen direction. It covers UI interactions, backend contracts, AI behavior and architecture, and records a design that a conversation already settled. Applies when the discussion turns to how something should work, boundaries, components or data ownership, comparing directions, reviewing a proposal, or an exploratory conversation reaching a technical decision.",
    "path": "plugins/sdlc/skills/design/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2524,8 +2546,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
-   "in_degree": 2,
+   "degree": 3,
+   "in_degree": 3,
    "out_degree": 0
   },
   {
@@ -2828,29 +2850,6 @@
    "out_degree": 0
   },
   {
-   "id": "refine",
-   "label": "refine",
-   "abstraction": "capability",
-   "kind": "activity",
-   "plugin": "sdlc",
-   "phase": "requirements",
-   "pack": "sdlc",
-   "role": "task",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Refine a rough idea, brief, conversation or optional tracker item into repository-aware actionable work. Use to establish scope, acceptance criteria, affected UX/API/data boundaries and material questions before implementation, including when a conversation moves from ideation to defining an actionable feature without authorizing code.",
-   "path": "plugins/sdlc/skills/refine/SKILL.md",
-   "group": "sdlc activity",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 3,
-   "in_degree": 0,
-   "out_degree": 3
-  },
-  {
    "id": "release",
    "label": "release",
    "abstraction": "capability",
@@ -2886,7 +2885,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": false,
-   "description": "Expertise and methods for requirements engineering. Elicit, analyze, validate and maintain verifiable functional and quality requirements for features, refactors, new systems and architecture changes. Use as supporting expertise during refine when stakeholder needs, behavior, cross-system constraints or acceptance are materially uncertain. It informs the activity that composes it; that activity owns the decision and stopping point.",
+   "description": "Method for requirements engineering: eliciting, analyzing, validating and maintaining verifiable functional and quality requirements with stable IDs and observable acceptance, for features, refactors, new systems and architecture changes. Applies when stakeholder needs conflict, behavior or failure cases are unclear, a quality target needs a number and a way to observe it, or acceptance cannot yet tell success from failure.",
    "path": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -3262,29 +3261,6 @@
    },
    "degree": 0,
    "in_degree": 0,
-   "out_degree": 0
-  },
-  {
-   "id": "write-spec",
-   "label": "write-spec",
-   "abstraction": "capability",
-   "kind": "workflow",
-   "plugin": "sdlc",
-   "phase": "requirements",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Turn an existing conversation, decision or brief into specification content using the ECR problem, requirements and acceptance structure. Use inside refine to synthesize what is already decided, ask only behavior-changing gaps and leave readiness and publication with the owning activity.",
-   "path": "plugins/sdlc/skills/write-spec/SKILL.md",
-   "group": "sdlc workflow",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
    "out_degree": 0
   },
   {
@@ -4822,8 +4798,8 @@
    }
   },
   {
-   "id": "compose:catalog:refine->requirements-engineering",
-   "source": "refine",
+   "id": "compose:catalog:analyze->requirements-engineering",
+   "source": "analyze",
    "target": "requirements-engineering",
    "relation": "compose",
    "mechanism": "catalog",
@@ -4834,9 +4810,9 @@
    }
   },
   {
-   "id": "compose:catalog:refine->write-spec",
-   "source": "refine",
-   "target": "write-spec",
+   "id": "compose:catalog:analyze->domain-modeling",
+   "source": "analyze",
+   "target": "domain-modeling",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -5182,8 +5158,8 @@
    }
   },
   {
-   "id": "produces:catalog:refine->ecr",
-   "source": "refine",
+   "id": "produces:catalog:analyze->ecr",
+   "source": "analyze",
    "target": "ecr",
    "relation": "produces",
    "mechanism": "catalog",
@@ -5990,6 +5966,18 @@
    "line": 20
   },
   {
+   "from": "analyze",
+   "to": "system",
+   "file": "plugins/sdlc/skills/analyze/SKILL.md",
+   "line": 25
+  },
+  {
+   "from": "analyze",
+   "to": "project-conventions",
+   "file": "plugins/sdlc/skills/analyze/SKILL.md",
+   "line": 34
+  },
+  {
    "from": "analyze-capacity-cost",
    "to": "system",
    "file": "plugins/sdlc/skills/analyze-capacity-cost/SKILL.md",
@@ -6017,13 +6005,13 @@
    "from": "design",
    "to": "system",
    "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 20
+   "line": 24
   },
   {
    "from": "design",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 22
+   "line": 26
   },
   {
    "from": "design-security",
@@ -6093,7 +6081,7 @@
   },
   {
    "from": "domain-modeling",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 30
   },
@@ -6105,7 +6093,7 @@
   },
   {
    "from": "domain-modeling",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 85
   },
@@ -6213,7 +6201,7 @@
   },
   {
    "from": "plan",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/plan/SKILL.md",
    "line": 41
   },
@@ -6272,30 +6260,6 @@
    "line": 29
   },
   {
-   "from": "refine",
-   "to": "system",
-   "file": "plugins/sdlc/skills/refine/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "refine",
-   "to": "artifacts",
-   "file": "plugins/sdlc/skills/refine/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "refine",
-   "to": "project-conventions",
-   "file": "plugins/sdlc/skills/refine/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "refine",
-   "to": "plan",
-   "file": "plugins/sdlc/skills/refine/SKILL.md",
-   "line": 35
-  },
-  {
    "from": "release",
    "to": "system",
    "file": "plugins/sdlc/skills/release/SKILL.md",
@@ -6309,7 +6273,7 @@
   },
   {
    "from": "requirements-engineering",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
    "line": 24
   },
@@ -6345,7 +6309,7 @@
   },
   {
    "from": "research",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/research/SKILL.md",
    "line": 33
   },
@@ -6363,7 +6327,7 @@
   },
   {
    "from": "research",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/research/SKILL.md",
    "line": 87
   },
@@ -6513,7 +6477,7 @@
   },
   {
    "from": "run-product-feedback-analysis",
-   "to": "refine",
+   "to": "analyze",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
    "line": 83
   },
@@ -6600,30 +6564,6 @@
    "to": "system",
    "file": "plugins/sdlc/skills/testing-resilience/SKILL.md",
    "line": 21
-  },
-  {
-   "from": "write-spec",
-   "to": "refine",
-   "file": "plugins/sdlc/skills/write-spec/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "write-spec",
-   "to": "requirements-engineering",
-   "file": "plugins/sdlc/skills/write-spec/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "write-spec",
-   "to": "test",
-   "file": "plugins/sdlc/skills/write-spec/SKILL.md",
-   "line": 49
-  },
-  {
-   "from": "write-spec",
-   "to": "tdd",
-   "file": "plugins/sdlc/skills/write-spec/SKILL.md",
-   "line": 49
   },
   {
    "from": "build-strategic-roadmap",

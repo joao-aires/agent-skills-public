@@ -79,7 +79,7 @@ Do not let an aside silently change the phase. If it changes a design premise, s
 ## Stopping points
 
 - **Plan** stops at the decision to proceed, investigate or defer.
-- **Refine** stops when requirements and acceptance are ready for design, or at the precise open decision.
+- **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.
 - **Design** stops when the target is accepted, limited or blocked; it does not implement.
 - **Design validation** stops at validated, limited or blocked; it does not become implementation verification.
 - **Implementation preparation** stops at the breakdown when that is the request.

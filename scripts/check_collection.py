@@ -113,7 +113,9 @@ def check_links(root):
     retired = old_names - current
     # These nouns remain valid artifact or concept names after their former
     # skill was renamed or merged. Link resolution still catches stale paths.
-    ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness"}
+    # "develop" and "refine" are also ordinary verbs used throughout prose.
+    ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness",
+                 "develop", "refine"}
     for asset in sorted([*(root / "docs/diagrams").glob("*.mmd"),
                          *(root / "docs/images").glob("*.svg")]):
         text = asset.read_text()

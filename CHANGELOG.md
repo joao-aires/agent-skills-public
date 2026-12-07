@@ -32,6 +32,8 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Strategy: `test-assumptions` merges into `validate-idea`, which now has a triage mode and an experiment mode.
 - Strategy: `business-strategy` is the plugin's shared reasoning model. The agent no longer selects it on its own; the strategy activities read it and carry the routing. It reaches product and research expertise by capability through a `## Composition` section instead of naming `sdlc` skills.
 - Strategy activity descriptions now say what each produces and name the conversational signals that mean it applies, without exclusion lists. Activities that rely on outside expertise state it in a `## Composition` section with the standard fallback.
+- `refine` is renamed `analyze` and absorbs `write-spec`. Elicit mode covers uncertain needs, with interviews grounded in project documents and asynchronous questionnaires; synthesize mode turns an agreed conversation or decision into requirements. It writes the SRS when one exists or is warranted, otherwise the ECR requirements section. See [migration](docs/migration.md#local-skill-naming).
+- `design` names its modes in the skill and records a design that a conversation already settled through its Decide mode.
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
 ## Versioning

@@ -75,6 +75,8 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `activity-system` | `system`; the phase handoff matrix moved into `system` from the artifact system |
 | Standalone `backup-recovery` | The runbook reference in `artifacts` plus `design-system` continuity design |
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
+| `refine` | `analyze`; requirements analysis rather than ticket grooming, which is now `intake` |
+| `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
 
 The local `review` and `change-review` activities are retired as separate skills. Review is now a composition: `code-review` for the code-diff axes, `test` for verification evidence, artifact assurance for convergence, and the artifact type references and quality bar for artifact checks. Because "review" is an ordinary word used throughout the documentation, it is intentionally not listed as a retired skill identity in the table above.
 
@@ -175,7 +177,7 @@ The acquired SDLC set was reviewed against the local activity, artifact and meth
 | `agents-md` | [Project conventions](../plugins/sdlc/skills/project-conventions/references/repository-instructions.md) |
 | `implement-spec` | [implement](../plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) |
 | `improve-codebase-architecture` | [improve](../plugins/sdlc/skills/improve/SKILL.md) with optional [architecture scan](../plugins/sdlc/skills/improve/references/architecture-scan.md) |
-| `to-spec` | [write-spec](../plugins/sdlc/skills/write-spec/SKILL.md) |
+| `to-spec` | [analyze](../plugins/sdlc/skills/analyze/SKILL.md) in synthesize mode |
 | `property-based-testing` | [Property-based testing reference](../plugins/sdlc/skills/test/references/property-based.md) |
 | `differential-review` | [Security diff review reference](../plugins/sdlc/skills/harden/references/security-diff-review.md) |
 | `research` | Local [research](../plugins/sdlc/skills/research/SKILL.md) |

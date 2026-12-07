@@ -300,7 +300,7 @@ Technical writing and agent-instruction craft live in the documentation plugin. 
 
 ### Explicit upstream workflows
 
-`grill-me`, `grill-with-docs`, `grilling` and `to-questionnaire` remain explicit upstream workflows with their names, bodies and native controls preserved. `write-spec` and `retro` are local explicit workflows. `handoff` moved to `documentation`. The activity catalog lists explicit workflows separately from default activities.
+`grill-me`, `grill-with-docs`, `grilling` and `to-questionnaire` remain explicit upstream workflows with their names, bodies and native controls preserved. `retro` is a local explicit workflow. `handoff` moved to `documentation`. The activity catalog lists explicit workflows separately from default activities.
 
 ## Responsibility map
 
@@ -310,7 +310,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | --- | --- |
 | Systems | `artifacts` (artifact types, planes, homes, contracts, quality, assurance) and `system` (activity selection, stopping points, transitions, engagement state, authority) |
 | Activities | Requested engagements with a result, stopping point and transitions — see below |
-| Workflows | Ordered sequences requested explicitly — `git-contributions`, `write-spec`, `retro`; acquired `grill-me`, `grill-with-docs`, `grilling`, `to-questionnaire` |
+| Workflows | Ordered sequences requested explicitly — `git-contributions`, `retro`; acquired `grill-me`, `grill-with-docs`, `grilling`, `to-questionnaire` |
 | Methods | Subject expertise that deepens work without starting an activity — see below |
 | Acquired methods | Upstream expertise packaged with native controls preserved |
 
@@ -321,7 +321,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `intake` | The outcome for one incoming request or ticket: ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | `setup` | Project foundations, commands and the artifact home map |
 | `plan` | A scoped decision to proceed, investigate or defer |
-| `refine` | Actionable requirements and observable acceptance |
+| `analyze` | Testable requirements and observable acceptance in the SRS or ECR, by elicitation or synthesis |
 | `design` | Options and an accepted, limited or blocked design decision before code |
 | `develop` | A composite engagement from rough idea to a verified slice |
 | `implement` | An implemented and verified change through the contribution flow |
@@ -343,7 +343,6 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | Workflow | Owns |
 | --- | --- |
 | `git-contributions` | Worktree, verification, commit, push and PR mechanics; the PR contract owns the artifact's content |
-| `write-spec` | Turning an existing conversation or decision into a spec |
 | `retro` | Retrospective learning from a coding session |
 
 ### Methods

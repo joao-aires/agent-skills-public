@@ -27,7 +27,7 @@ Domain modeling is the active discipline of deciding what the project's words me
 | Where glossary entries and decisions live | [artifacts](../artifacts/SKILL.md), [artifact homes](../artifacts/references/homes.md) |
 | What a decision record must contain | [Decision record contract](../artifacts/references/types/adr.md), [decision record reference](../artifacts/references/types/adr.md) |
 | Sharper prompts, edge cases and recording triggers | [Terminology notes](references/terminology.md) |
-| Where the method is used | [refine](../refine/SKILL.md), [design](../design/SKILL.md) |
+| Where the method is used | [analyze](../analyze/SKILL.md), [design](../design/SKILL.md) |
 
 ## Find the terms that carry weight
 
@@ -82,6 +82,6 @@ The glossary owns terminology, not rationale. The decision record owns the accep
 
 ## Use it inside the work
 
-Apply this method during [refine](../refine/SKILL.md) when acceptance depends on a term, during [design](../design/SKILL.md) when options change the model, and during a grilling interview when the user's answers expose a boundary. The sharpened language should appear in requirement names, acceptance criteria, interface contracts and tests.
+Apply this method during [analyze](../analyze/SKILL.md) when acceptance depends on a term, during [design](../design/SKILL.md) when options change the model, and during a grilling interview when the user's answers expose a boundary. The sharpened language should appear in requirement names, acceptance criteria, interface contracts and tests.
 
 Stop when the terms that could change behavior or a decision are defined, checked against evidence and recorded in their existing home. Do not chase every synonym or produce a taxonomy the project will not use. Read [terminology notes](references/terminology.md) for sharper prompts, recording triggers and examples.

@@ -70,7 +70,7 @@
 <text x="928.9" y="309.4" text-anchor="middle" font-size="16" font-weight="700" fill="#15233b" >2. Requirements</text>
 <text x="928.9" y="331.4" text-anchor="middle" font-size="13" font-weight="400" fill="#354966" >Define behavior, constraints</text>
 <text x="928.9" y="348.4" text-anchor="middle" font-size="13" font-weight="400" fill="#354966" >and observable acceptance.</text>
-<g data-skill="true" data-use="direct"><rect x="832" y="355.4" width="80" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="872.0" y="370.4" text-anchor="middle" font-size="12" font-weight="500" fill="#176044">refine</text></g><g data-skill="true" data-use="support"><rect x="920" y="355.4" width="106" height="22" rx="5" fill="#fff7f5" stroke="#b96565" stroke-dasharray="3 2"/><text x="973.0" y="370.4" text-anchor="middle" font-size="9" font-weight="500" fill="#903e3e" textLength="94" lengthAdjust="spacingAndGlyphs">requirements-engineering</text></g>
+<g data-skill="true" data-use="direct"><rect x="832" y="355.4" width="80" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="872.0" y="370.4" text-anchor="middle" font-size="12" font-weight="500" fill="#176044">analyze</text></g><g data-skill="true" data-use="support"><rect x="920" y="355.4" width="106" height="22" rx="5" fill="#fff7f5" stroke="#b96565" stroke-dasharray="3 2"/><text x="973.0" y="370.4" text-anchor="middle" font-size="9" font-weight="500" fill="#903e3e" textLength="94" lengthAdjust="spacingAndGlyphs">requirements-engineering</text></g>
 </g>
 <g data-card="true">
 <rect x="878" y="524.3" width="210" height="110" rx="12" fill="white" stroke="#9aaecb"/>

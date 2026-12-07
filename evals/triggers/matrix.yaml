@@ -51,7 +51,7 @@ prompts:
       Define observable acceptance criteria, the edge cases that change the design
       and the open questions. Do not choose the interface yet.
     expect:
-      activity: refine
+      activity: analyze
       expertise: [requirements-engineering]
     anti: [design, implement]
 
@@ -75,7 +75,7 @@ prompts:
     expect:
       activity: implement
       expertise: [cli-development]
-    anti: [plan, refine]
+    anti: [plan, analyze]
 
   - id: test-logout-boundary
     phase: testing
@@ -241,7 +241,7 @@ prompts:
     expect:
       activity: implement
       expertise: [cli-development]
-    anti: [plan, refine, design]
+    anti: [plan, analyze, design]
 
   - id: near-miss-review-only
     phase: testing

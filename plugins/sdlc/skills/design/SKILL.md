@@ -1,9 +1,13 @@
 ---
 name: design
-description: Design UI interactions, backend contracts, AI behavior or architecture for a requested
-  change before implementation. Use when the user wants to settle a solution, compare directions or
-  review a proposal, including a continuation of an exploratory conversation. Use for consequential
-  design alternatives; produce options, type-appropriate linked artifacts and a recorded decision.
+description: >-
+  Activity that settles a consequential solution before implementation and stops at a recorded
+  design decision: the question, affected components, materially different options, linked
+  artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen
+  direction. It covers UI interactions, backend contracts, AI behavior and architecture, and
+  records a design that a conversation already settled. Applies when the discussion turns to
+  how something should work, boundaries, components or data ownership, comparing directions,
+  reviewing a proposal, or an exploratory conversation reaching a technical decision.
 user-invocable: true
 metadata:
   kind: activity
@@ -38,6 +42,14 @@ When the affected stack, architecture or domain has installed expertise or guida
 | Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifacts/references/diagram-lifecycle.md) |
 | Parallel design threads and reopens | [Engagement state](../system/references/engagement-state.md) |
 | Consistency across artifacts | [Artifact assurance](../artifacts/references/assurance.md) |
+
+## Modes
+
+Design is one activity with several modes; the [catalog](../system/references/catalog.md#design-modes) lists them: frame, explore options, represent, decide, validate, and review and hand off. Use only the modes the decision needs, and say which one you are in.
+
+When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and the expertise you draw on.
+
+**Decide from a settled conversation.** When a discussion already reached a technical decision, record it instead of reopening it. Write down the question, the options that were actually considered, the reasons, the decision owner and the status, then check the record against the accepted requirements. Generate new options only when a consequential alternative was never compared, and say so.
 
 ## Frame the decision
 
