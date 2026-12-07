@@ -146,7 +146,7 @@ Before handing the design to implementation, apply [design review](references/de
 - are reuse, changed responsibilities and integration points named;
 - are open decisions and owners explicit.
 
-Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits.
+Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Suggest the next activity: `plan` to break the work into milestones and tickets, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
 
 ## Proportionality
 

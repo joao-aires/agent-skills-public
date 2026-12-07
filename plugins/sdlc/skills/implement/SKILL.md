@@ -1,6 +1,13 @@
 ---
 name: implement
-description: Implement an agreed change in small verified increments. Use when the work is ready to build, whether the client provides slash commands and a Git flow or only local files and tests.
+description: >-
+  Activity that implements one agreed change or ticket in small verified increments and stops
+  at a pushed change with green checks and every review comment settled. It prepares the work
+  inside the ticket, runs checks as it goes, gets an independent review before pushing, watches
+  the pipeline and resolves review comments. Applies when work is ready to build, a ticket is
+  picked up, the discussion turns from what to build to building it, or someone asks to make
+  the change, whether the client offers slash commands and a Git flow or only local files and
+  tests.
 user-invocable: true
 metadata:
   kind: activity
@@ -14,7 +21,9 @@ metadata:
 
 Implement the agreed slice in verified increments and stop at a pushed, green change with every review comment settled.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md) when client commands are missing, run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
+
+When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -22,7 +31,7 @@ When the affected stack, architecture or domain has installed expertise or guida
 
 Read the accepted requirements, design, affected code, tests and project commands. Identify the target revision or, in a non-versioned workspace, the file hashes and environment. If the accepted context is missing or contradictory, stop at the precise blocker instead of guessing.
 
-State the slice: what will be true afterward, what must not change and what is explicitly deferred.
+State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/deferral-ledger.md).
 
 ## Work in verifiable increments
 
@@ -48,13 +57,9 @@ Testing is a separate phase and delegate with its own context. Local checks are 
 
 ## Review before pushing
 
-Read the actual changed behavior from caller to result and compare it with the accepted requirements and the preserved behavior. Use [review](../review/SKILL.md) for the standards and spec axes, [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for cross-artifact convergence.
+Run [review](../review/SKILL.md) on the diff before pushing, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the checks already run and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
 
-The review must come from a context that did not write the change: one dispatched from outside this context, or one started here when the client allows a nested context. Hand it the diff range, the accepted design and requirement IDs, the repository standards, the checks already run and the stopping point. Freshness is what makes the review independent: your own reading of the diff, or a second pass in this context, is not independent assurance — say which one happened. When the client limits nesting, let one review context run both axes itself instead of splitting them further.
-
-The reviewer reports findings with severity, location, impact and fix. It does not rewrite the change. You decide validity and make the fixes. A finding is an argument, not authority over an accepted decision.
-
-If no independent context is available, review inline against the same axes, label it a self-review and record the adaptation.
+Use [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision.
 
 ## Record and commit
 
@@ -85,8 +90,8 @@ A reviewer comment is a claim, not authority. Check it against the accepted deci
 
 After a fix, re-run the affected checks and the review pass for the changed surface. If accepting the comment changes accepted behavior, reopen the decision instead of editing to match.
 
-When the change is not pushed — no repository, or no push authority — the pipeline and comment sections do not apply and the stopping point below is the reviewed change.
-
 ## Stopping point
 
 Stop when the change is committed and pushed, the checks are green at the pushed revision and every review comment is fixed, answered or escalated with a decision request. Return the branch and revision, the checks that passed, each comment's disposition, the remaining gaps and any open decision. Merge, deploy and publish remain separately authorized.
+
+When there is no repository or no push authority, the work stops short of that point: report the reviewed local change and its checks, and name push as the missing step rather than calling the work complete. Suggest the next activity: `test` for the testing phase, then `release` when delivery is requested.

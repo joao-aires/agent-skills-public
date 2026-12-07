@@ -41,6 +41,8 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - `run-compliance-assessment` is now an activity with its own stopping point at the assurance assessment, including data protection impact assessments. It was a method composed by other activities.
 - `plan` owns milestones: it defines them with entry and exit criteria in the project plan, answers whether a milestone is ready (ready, ready with limits or not ready, with what is missing, the loose ends and a recommendation) and breaks a milestone into slices and tickets in the work-order shape. New references cover backlog and prioritization, estimates and spikes, and status updates. `implement` keeps preparation inside one ticket.
 - `release` gains a reference for drafting release notes from history.
+- `implement` has one stopping point, a pushed change with green checks and settled review comments; its catalog row and body now agree. It prepares work inside one ticket, runs `review` before pushing and suggests the next activity.
+- Activities that take over now name the focus, the document and section they write and the expertise they use, and suggest the next activity at a phase change. The phase handoff matrix gains intake, review and project planning rows.
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
 ## Versioning

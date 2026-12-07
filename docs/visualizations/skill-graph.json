@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "921ad66b",
+  "digest": "86ea30a6",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -2583,7 +2583,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Implement an agreed change in small verified increments. Use when the work is ready to build, whether the client provides slash commands and a Git flow or only local files and tests.",
+   "description": "Activity that implements one agreed change or ticket in small verified increments and stops at a pushed change with green checks and every review comment settled. It prepares the work inside the ticket, runs checks as it goes, gets an independent review before pushing, watches the pipeline and resolves review comments. Applies when work is ready to build, a ticket is picked up, the discussion turns from what to build to building it, or someone asks to make the change, whether the client offers slash commands and a Git flow or only local files and tests.",
    "path": "plugins/sdlc/skills/implement/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -5981,19 +5981,19 @@
    "from": "implement",
    "to": "system",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 17
+   "line": 24
   },
   {
    "from": "implement",
    "to": "review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 17
+   "line": 24
   },
   {
    "from": "implement",
    "to": "review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 51
+   "line": 60
   },
   {
    "from": "improve",

@@ -323,7 +323,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `plan` | A scoped decision to proceed, investigate or defer |
 | `analyze` | Testable requirements and observable acceptance in the SRS or ECR, by elicitation or synthesis |
 | `design` | Options and an accepted, limited or blocked design decision before code |
-| `implement` | An implemented and verified change through the contribution flow |
+| `implement` | A pushed change for one ticket, with green checks and every review comment settled |
 | `review` | Standards and spec findings for a code change, depth set by the risk tier |
 | `test` | Checks, observations, results and coverage gaps |
 | `release` | A prepared readiness assessment or an authorized delivery |
