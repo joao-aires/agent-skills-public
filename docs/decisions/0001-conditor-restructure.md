@@ -46,7 +46,7 @@ The goal is a collection that people can use directly and that fits any software
    - ID and acceptance rules move to the ECR reference in `artifacts`.
 8. **`develop` is removed.** The phase activities are well defined, so people move through them directly. The new-application path becomes a documented path in `system`.
 9. **`review` is a new authored activity.** It takes the value of the upstream `code-review` and has its own stopping point at findings. Review is not testing.
-10. **`grill-me` is the only interview skill.** `grilling`, `grill-with-docs` and `to-questionnaire` become its modes: grounded in docs, or as an async questionnaire.
+10. **`grill-me` is the only interview skill.** It is acquired upstream and kept unchanged, so it cannot gain modes. `grilling`, `grill-with-docs` and `to-questionnaire` are removed from the acquisition; interviewing grounded in project documents and the asynchronous questionnaire become guidance in `analyze`'s elicit mode.
 11. **`run-compliance-assessment` becomes an activity.** It is requested directly, produces the assurance assessment and has its own stopping point.
 12. **Methods use discipline names; activities use verbs.**
     - `design-system` becomes `software-architecture`, and `design-security` becomes `software-security`.
@@ -133,6 +133,21 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The targe
     - Skill selection is a model judgment. It can be measured, not guaranteed, and every implementation stage is checked against these scenarios.
 28. **Greenfield eval cases**, modeled on an anonymized real project: topic documents created instead of the standard set, readiness for the first milestone, an API listed only by endpoint, ADRs left proposed, and breaking a milestone into tickets.
 
+### Corrections and gaps carried from the review
+
+29. **Corrections from the collection review** are fixed in the stage that touches the skill:
+    - `implement` has one stopping point: a pushed change with green checks and settled review comments.
+    - Scope labels (`generic`, `technical`), domains, versions and `user-invocable` match the [metadata contract](../metadata.md).
+    - Stale references are removed: "development workflow", the issue-tracker path in the old `code-review` adaptation, the `coordinates` relation in the sdlc README, and missing reading paths to `system` references.
+    - Eval documentation states the actual case counts and release gate.
+30. **Software types live in `artifacts`**, beside the documents whose required sections they decide. `design` reads them.
+31. **Everyday planning work becomes references, not skills**: backlog and prioritization, estimates and spikes, and status updates under `plan`; release notes drafted from history under `release`. `intake` covers triage.
+32. **Run review is a `system` reference.** It turns a flawed or blocked agent run into a context fix, a skill change or an eval case, and gives people managing agents guidance on sampling output, limiting work in progress and owning the gates.
+33. **Evidence is a stage of its own.**
+    - Nightly cases install the bundles they assert on, and the trigger matrix stops revealing the expected skill through the installed set.
+    - Cases run with and without Conditor as a baseline, with repeats, and run records are committed.
+    - New cases cover hostile ticket text, self-certification and cost per stage, alongside decisions 27 and 28.
+
 ## Consequences
 
 - Fewer skills compete for routing, and a small change reads fewer files before it starts.
@@ -149,7 +164,7 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The targe
 | `refine`, `write-spec` | `analyze` |
 | `develop` | Removed; the phase activities, plus the new-application path in `system` |
 | `code-review` (upstream) | `review` |
-| `grilling`, `grill-with-docs`, `to-questionnaire` | `grill-me` modes |
+| `grilling`, `grill-with-docs`, `to-questionnaire` | `grill-me`, with document-grounded and questionnaire guidance in `analyze` |
 | `design-system` | `software-architecture` |
 | `design-security` | `software-security` |
 | `design-research` (frontend) | `ux-research` |
@@ -162,21 +177,23 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The targe
 
 ## Implementation sequence
 
-Each step is its own pull request and leaves the collection valid. Every step is checked against the automatic-use scenarios in decision 27; the greenfield cases in decision 28 join the evaluation suite with stage 3.
+The stages land as ordered groups of commits in one pull request. Each commit leaves the collection valid. Every stage is checked against the automatic-use scenarios in decision 27. Corrections (decision 29) land with the stage that touches each skill.
 
 1. This record and the [concepts](../concepts.md) draft, which serves as the specification.
 2. `system` and `artifacts`, with guides moved into references, the standing document set, the five new types and the greenfield foundation path (decisions 21–24).
 3. Activity changes:
    - add `intake`, `analyze` and `review`
    - milestones, readiness and breakdown in `plan` (decisions 25–26)
+   - planning and release references (decision 31)
    - remove `develop`
-   - merge the `grill-me` variants
+   - retire the interview variants in favour of `grill-me`
    - change the compliance kind
    - rename the two discipline methods
 4. Strategy consolidation.
 5. Connections: the standard composition section and its validator check.
-6. Ports: schemas and `docs/factory.md`, including tickets from `plan` in the work-order shape.
-7. The Conditor rename, the documentation restructure and diagram decisions.
+6. Ports: schemas and `docs/factory.md`, including tickets from `plan` in the work-order shape, and the run review reference (decision 32).
+7. The documentation restructure, plugin README updates, version bumps and diagram decisions. The collection name already changed in the first stage.
+8. Evidence (decision 33), with the automatic-use and greenfield cases.
 
 ## Evidence
 
