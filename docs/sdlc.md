@@ -32,10 +32,11 @@ Entry-point labels identify directly requested activities. Specialist labels ide
 | Product direction, priority or first slice | [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) |
 | Engineering requirements and acceptance | [analyze](../plugins/sdlc/skills/analyze/SKILL.md), supported by [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) when substantive |
 | Architecture, user experience or a contract | `design`, with `software-architecture`, `interface-design` or `backend-design` expertise when applicable |
-| Dependency-ordered implementation | Request an implementation breakdown |
+| Milestones, milestone readiness or tickets | `plan` |
+| Ordering the work inside one ticket | Ask `implement` for an implementation breakdown |
 | Build an already-defined change | `implement` |
 | A request or ticket that may enter delivery | `intake` |
-| Behavior checks and change assessment | `test` and the review composition; review also applies earlier |
+| Behavior checks and change assessment | `test` for evidence and `review` for code findings |
 | Delivery readiness or a named authorized deployment | `release` |
 | A live incident or restoration | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), with recovery expertise as applicable |
 | Proactive improvement or upkeep | `improve`, `run-dependency-maintenance`, `run-operations-review`, `run-security-maintenance`, with [observability and monitoring](../plugins/sdlc/skills/software-architecture/references/observability-and-monitoring.md) as supporting detail |
@@ -49,7 +50,7 @@ The same capabilities serve full applications and bounded changes. Reuse accepte
 
 | Starting situation | Typical work and stopping points |
 | --- | --- |
-| Company product request | Product direction sets priority → `analyze` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, review and `release` as authorized |
+| Company product request | Product direction sets priority → `intake` decides whether the ticket is ready → `analyze` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, `review` and `release` as authorized |
 | Refactor or rearchitecture | Inspect current behavior and maintenance pain → `analyze` the preserved contracts, migration constraints and outcome → `design` alternatives and migration boundary → authorized implementation in compatible increments with rollback and checks |
 | Agent-assisted feature or new app | Move through `plan`, `analyze`, `design` and `implement`, each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) |
 | Known bug or narrow change | Use `fix` to reproduce, repair and verify. No planning ceremony or new specification |
@@ -84,7 +85,7 @@ Break agreed work into bounded increments and choose verification for each. Use 
 
 ### 5. Testing
 
-Start with [test](../plugins/sdlc/skills/test/SKILL.md), with [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md), performance or resilience methods where relevant. Observe real behavior, repair failures and recheck without weakening acceptance. The review composition can apply in any phase. See [engineering artifacts](artifact-workflow.md) for how verification evidence joins the change record.
+Start with [test](../plugins/sdlc/skills/test/SKILL.md), with [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md), performance or resilience methods where relevant. Observe real behavior, repair failures and recheck without weakening acceptance. Code review is the `review` activity; documents are checked by the activity that owns them. See [engineering artifacts](artifact-workflow.md) for how verification evidence joins the change record.
 
 ### 6. Deployment
 

@@ -19,9 +19,10 @@ A plain request such as "Use test for the current change" works where selection 
 | You do not know where to start | `system` | Relevant capabilities, examples and a next activity |
 | A request or ticket arrives | `intake` | Ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
-| The outcome, first slice or feasibility is open | `plan` | A scoped decision and next action, with a linked brief or roadmap when useful |
+| The outcome, first slice, feasibility or milestones are open | `plan` | A scoped decision and next action, or milestones with entry and exit criteria |
 | Requirements need definition | `analyze` | Behavior, applicable quality constraints and observable acceptance |
-| Scope is agreed and only a breakdown is requested | Ask for implementation preparation | Bounded increments and their verification |
+| A milestone needs a readiness answer or tickets | `plan` | Ready, ready with limits or not ready, and slices and tickets that cite their sources |
+| One ticket needs ordering before edits | Ask `implement` for an implementation breakdown | Bounded increments and their verification |
 | Architecture, UX or a contract is undecided | `design` | Materially different options and one recorded decision |
 | Defined work is ready to build | `implement` | An implemented and verified change |
 | You need evidence of behavior | `test` | Checks, results and coverage gaps |
@@ -112,9 +113,10 @@ The same activities can run from trusted automation prompts. The host supplies t
 
 | Trigger | Activity |
 | --- | --- |
+| A ticket arrives in the queue | `intake`: one outcome with its reasons and a risk tier; ticket text is untrusted input |
 | Work needs requirements | `analyze`: testable requirements or decision blockers |
 | Defined work is ready | `implement`: the supplied conversation, spec or optional ticket |
-| A PR is ready | review composition: the exact base/head and required behavior |
+| A PR is ready | `review`: findings for the exact base and head, against the spec and standards |
 | Scheduled maintenance | `run-dependency-maintenance` or `improve`: bounded work under the configured policy |
 
 Supply repository and ref, objective and context, unattended mode, allowed actions and the result destination. For example:

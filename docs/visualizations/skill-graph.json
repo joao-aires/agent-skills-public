@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "86ea30a6",
+  "digest": "0170f597",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,18 +31,18 @@
   "capabilities": 139,
   "records": 33,
   "work": 9,
-  "edges": 116,
+  "edges": 117,
   "by_relation": {
    "compose": 55,
    "route": 1,
    "produces": 49,
-   "handoff": 11
+   "handoff": 12
   },
   "by_mechanism": {
    "section": 26,
    "alias": 1,
    "catalog": 78,
-   "matrix": 11
+   "matrix": 12
   },
   "mentions": 193,
   "isolated_capabilities": 90,
@@ -4143,9 +4143,9 @@
    "group": "work",
    "order": 2,
    "constraints": {},
-   "degree": 2,
+   "degree": 3,
    "in_degree": 1,
-   "out_degree": 1,
+   "out_degree": 2,
    "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
@@ -4171,8 +4171,8 @@
    "group": "work",
    "order": 4,
    "constraints": {},
-   "degree": 3,
-   "in_degree": 2,
+   "degree": 4,
+   "in_degree": 3,
    "out_degree": 1,
    "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
@@ -5580,6 +5580,18 @@
    }
   },
   {
+   "id": "handoff:matrix:work:requirements->work:implementation",
+   "source": "work:requirements",
+   "target": "work:implementation",
+   "relation": "handoff",
+   "mechanism": "matrix",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
+    "line": 39
+   }
+  },
+  {
    "id": "handoff:matrix:work:design->work:implementation",
    "source": "work:design",
    "target": "work:implementation",
@@ -5588,7 +5600,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 39
+    "line": 40
    }
   },
   {
@@ -5600,7 +5612,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 41
+    "line": 42
    }
   },
   {
@@ -5612,7 +5624,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 43
+    "line": 44
    }
   },
   {
@@ -5624,7 +5636,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 44
+    "line": 45
    }
   },
   {
@@ -5636,7 +5648,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 45
+    "line": 46
    }
   },
   {
@@ -5648,7 +5660,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 46
+    "line": 47
    }
   },
   {
@@ -5660,7 +5672,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 47
+    "line": 48
    }
   },
   {
@@ -5672,7 +5684,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 47
+    "line": 48
    }
   }
  ],
