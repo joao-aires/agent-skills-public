@@ -14,6 +14,7 @@ Each type has one reference in [`types/`](types/README.md) that holds its contra
 | Plane | Type | Set | Holds | Reference or guidance |
 | --- | --- | --- | --- | --- |
 | intent | Product requirements document (PRD) | Standing document | User problem, audience, value, outcomes, scope, non-goals and product risks | [prd.md](types/prd.md) |
+| intent | Software requirements specification (SRS) | Standing document | Testable functional and non-functional requirements with stable IDs, quality targets and acceptance | [srs.md](types/srs.md) |
 | intent | Roadmap | Supporting record (product) | Outcomes and sequencing across changes, owners, and proposed versus committed work | [roadmap.md](types/roadmap.md) |
 | intent | Product feedback analysis | Supporting record (product evidence) | Decision question, scoped user evidence, findings, competing explanations and the next decision | [product-feedback-analysis.md](types/product-feedback-analysis.md) |
 | coordination | Engineering change record (ECR) | Change record: the working record of one change across phases | One change: scope, requirement deltas, target design, plan, verification and history | [ecr.md](types/ecr.md) |
@@ -23,7 +24,11 @@ Each type has one reference in [`types/`](types/README.md) that holds its contra
 | coordination | UX/UI design specification | Standing document | Flows, screens, states, content, components, accessibility, responsive behavior and acceptance | [design-spec.md](types/design-spec.md) |
 | coordination | Issue | Change record (a tracker view of work) | Work intent, ownership, acceptance, dependencies and evidence link | [issue.md](types/issue.md) |
 | coordination | Pull request | Change record | The actual diff, why and what changed, design variation, validation and risk | [pr.md](types/pr.md) |
+| coordination | Test plan | Standing document | Test levels, mapping to SRS IDs, evaluation sets and metrics, environments, CI gates and entry and exit criteria per milestone | [test-plan.md](types/test-plan.md) |
+| coordination | Project plan | Standing document | Milestones with entry and exit criteria, work breakdown, dependencies and tickets pointing at SRS IDs, SDD sections and screens | [project-plan.md](types/project-plan.md) |
 | system-knowledge | Software design description (SDD) | Standing document | Context, constraints, building blocks, runtime, deployment, cross-cutting concepts, quality and risks | [sdd.md](types/sdd.md) |
+| system-knowledge | API specification | Standing document | Operations with semantics, auth, errors, versioning and compatibility, plus the machine-readable contract | [api-spec.md](types/api-spec.md) |
+| system-knowledge | Security and privacy design | Standing document; a small system may keep it as a chapter of the [software design description](types/sdd.md) | Data inventory, trust boundaries, identity and permissions, threat analysis, privacy, secrets, logging and resulting requirements | [security-and-privacy.md](types/security-and-privacy.md) |
 | system-knowledge | Data model | Part of the software design description | Entities, relationships, ownership, identity, lifecycle, invariants, retention and evolution of durable data | [data-model.md](types/data-model.md) |
 | system-knowledge | C4 view | Part of the software design description | Boundary, actors, elements, responsibilities and dependencies at one level | [c4-view.md](types/c4-view.md) |
 | system-knowledge | Sequence view | Part of the software design description | Participants, ordering, sync and async work, failure and recovery for one scenario | [sequence-view.md](types/sequence-view.md) |
@@ -32,13 +37,13 @@ Each type has one reference in [`types/`](types/README.md) that holds its contra
 | system-knowledge | Architecture decision record (ADR) | Standing document (the decision log) | One consequential decision: context, options, decision, consequences and status | [adr.md](types/adr.md) |
 | system-knowledge | Assurance assessment | Supporting record (assurance) | Applicability, scope, controls, evidence, gaps and disposition | [assurance-assessment.md](types/assurance-assessment.md) |
 | system-knowledge | Runbook | Operations record | Trigger, impact, diagnosis, mitigation, verification and escalation for a known condition | [runbook.md](types/runbook.md) |
-| system-knowledge | API reference and SLO | Supporting record | Generated contract or monitored target with owner and evidence | API/reliability expertise; home: generated contract plus docs index |
+| system-knowledge | SLO and signal contract | Supporting record | Monitored targets, signals and owners with evidence | Reliability and observability expertise; quality targets come from the SRS; home: monitoring system or operations home, linked from SDD chapter 10 |
 | implementation | Work product | Implementation | Code, tests, migrations and configuration with their evidence | [work-product.md](types/work-product.md) |
 | delivery | Release note | Change record | What shipped, to which target, with migration, verification and recovery | [release-note.md](types/release-note.md) |
 | delivery | Deployment record | Operations record | Actual target state, rollout and observed behavior | delivery method; home: delivery/operations home |
 | delivery | Incident record | Operations record | Impact, severity, response, mitigation, recovery and follow-up | [incident-record.md](types/incident-record.md) |
 | delivery | Postmortem | Operations record | Timeline, contributing conditions, actions and their verification | [postmortem.md](types/postmortem.md) |
-| entry | Repository README | Standing document (entry point) | Purpose, quickstart, documentation map, status and limits | [repository-readme.md](types/repository-readme.md) |
+| entry | Repository README and developer guide | Standing document (entry point; with CONTRIBUTING, the developer guide) | Purpose, quickstart, documentation map, status and limits; with CONTRIBUTING, build, test and contribution workflow | [repository-readme.md](types/repository-readme.md) |
 | entry | Guide or tutorial | Supporting record (entry and knowledge) | A bounded task or learning path with verification and recovery | [guide.md](types/guide.md) |
 | entry | Glossary | Part of the software design description (chapter 12) | Shared domain and system terms | Chapter 12 of the software design description, or the docs index; home: SDD glossary chapter, docs/glossary.md or docs site |
 

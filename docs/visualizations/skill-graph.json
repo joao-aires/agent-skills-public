@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "ae43f798",
+  "digest": "e8756d3b",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -29,7 +29,7 @@
  },
  "counts": {
   "capabilities": 145,
-  "records": 28,
+  "records": 33,
   "work": 9,
   "edges": 117,
   "by_relation": {
@@ -210,6 +210,7 @@
    "id": "records",
    "nodes": [
     "prd",
+    "srs",
     "roadmap",
     "product-feedback-analysis",
     "ecr",
@@ -219,7 +220,11 @@
     "design-spec",
     "issue",
     "pr",
+    "test-plan",
+    "project-plan",
     "sdd",
+    "api-spec",
+    "security-and-privacy",
     "data-model",
     "c4-view",
     "sequence-view",
@@ -228,7 +233,7 @@
     "adr",
     "assurance-assessment",
     "runbook",
-    "api-reference",
+    "slo",
     "work-product",
     "release-note",
     "deployment-record",
@@ -2331,7 +2336,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": false,
-   "description": "Shared artifact model for Conditor, with one reference per artifact type holding its contract, writing guide and example. Covers the standing documents (product requirements document or PRD, software design description or SDD with its C4, sequence, state-machine and data-model views, UX/UI design specification, architecture decision record or ADR, repository README), the change records (engineering change record or ECR, issue, pull request, release note), supporting records (roadmap, product feedback analysis, research report, RFC, design proposal, compatibility matrix, assurance assessment, guide) and operations records (runbook, incident record, postmortem). Also owns homes and storage, the quality bar, assurance, the catalog, diagram lifecycle and software types. Use it to choose, write, place or check any of these documents.",
+   "description": "Shared artifact model for Conditor, with one reference per artifact type holding its contract, writing guide and example. Covers the standing documents (product requirements document or PRD, software requirements specification or SRS, software design description or SDD with its C4, sequence, state-machine and data-model views, API specification such as OpenAPI, AsyncAPI, GraphQL SDL or an MCP schema, security and privacy design with its threat analysis, test plan, UX/UI design specification, architecture decision records or ADRs, project plan, and the developer guide: README and CONTRIBUTING), the change records (engineering change record or ECR, issue, pull request, release note), supporting records (roadmap, product feedback analysis, research report, RFC, design proposal, compatibility matrix, assurance assessment, guide) and operations records (runbook, incident record, postmortem). Also owns homes and storage, the quality bar, assurance, the catalog, diagram lifecycle and software types. Use it to choose, write, place or check any of these documents, or when a discussion produces a topic that needs a home in one of them.",
    "path": "plugins/sdlc/skills/artifacts/SKILL.md",
    "group": "sdlc system",
    "constraints": {
@@ -3716,6 +3721,23 @@
    "path": "types/prd.md"
   },
   {
+   "id": "srs",
+   "label": "srs",
+   "abstraction": "record",
+   "kind": "artifact",
+   "plugin": "records",
+   "plane": "intent",
+   "group": "records",
+   "reference": "types/srs.md",
+   "set": "standing",
+   "home": null,
+   "constraints": {},
+   "degree": 0,
+   "in_degree": 0,
+   "out_degree": 0,
+   "path": "types/srs.md"
+  },
+  {
    "id": "roadmap",
    "label": "roadmap",
    "abstraction": "record",
@@ -3869,6 +3891,40 @@
    "path": "types/pr.md"
   },
   {
+   "id": "test-plan",
+   "label": "test-plan",
+   "abstraction": "record",
+   "kind": "artifact",
+   "plugin": "records",
+   "plane": "coordination",
+   "group": "records",
+   "reference": "types/test-plan.md",
+   "set": "standing",
+   "home": null,
+   "constraints": {},
+   "degree": 0,
+   "in_degree": 0,
+   "out_degree": 0,
+   "path": "types/test-plan.md"
+  },
+  {
+   "id": "project-plan",
+   "label": "project-plan",
+   "abstraction": "record",
+   "kind": "artifact",
+   "plugin": "records",
+   "plane": "coordination",
+   "group": "records",
+   "reference": "types/project-plan.md",
+   "set": "standing",
+   "home": null,
+   "constraints": {},
+   "degree": 0,
+   "in_degree": 0,
+   "out_degree": 0,
+   "path": "types/project-plan.md"
+  },
+  {
    "id": "sdd",
    "label": "sdd",
    "abstraction": "record",
@@ -3884,6 +3940,40 @@
    "in_degree": 0,
    "out_degree": 0,
    "path": "types/sdd.md"
+  },
+  {
+   "id": "api-spec",
+   "label": "api-spec",
+   "abstraction": "record",
+   "kind": "artifact",
+   "plugin": "records",
+   "plane": "system",
+   "group": "records",
+   "reference": "types/api-spec.md",
+   "set": "standing",
+   "home": null,
+   "constraints": {},
+   "degree": 0,
+   "in_degree": 0,
+   "out_degree": 0,
+   "path": "types/api-spec.md"
+  },
+  {
+   "id": "security-and-privacy",
+   "label": "security-and-privacy",
+   "abstraction": "record",
+   "kind": "artifact",
+   "plugin": "records",
+   "plane": "system",
+   "group": "records",
+   "reference": "types/security-and-privacy.md",
+   "set": "standing",
+   "home": null,
+   "constraints": {},
+   "degree": 0,
+   "in_degree": 0,
+   "out_degree": 0,
+   "path": "types/security-and-privacy.md"
   },
   {
    "id": "data-model",
@@ -4022,8 +4112,8 @@
    "path": "types/runbook.md"
   },
   {
-   "id": "api-reference",
-   "label": "api-reference",
+   "id": "slo",
+   "label": "slo",
    "abstraction": "record",
    "kind": "artifact",
    "plugin": "records",
@@ -4031,7 +4121,7 @@
    "group": "records",
    "reference": null,
    "set": "supporting",
-   "home": "generated contract plus docs index",
+   "home": "monitoring system or operations home, linked from SDD chapter 10",
    "constraints": {},
    "degree": 0,
    "in_degree": 0,
@@ -4493,7 +4583,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-    "line": 104
+    "line": 108
    },
    "note": "linked capability"
   },
@@ -5933,7 +6023,7 @@
    "from": "artifacts",
    "to": "system",
    "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-   "line": 31
+   "line": 35
   },
   {
    "from": "design",

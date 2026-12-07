@@ -13,6 +13,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Review finding contract, deferral ledger and minimal-change decision ladder as references in their owning skills.
 - Contribution, security, issue and pull request guidance, and a per-bundle release process.
 - Dispatch protocol for delegated work: one implementing delegate per thread per phase, per-task and integrated review, a return envelope and host-limited degradation.
+- Five standing document types in `artifacts`: software requirements specification (ISO/IEC/IEEE 29148), API specification (prose plus OpenAPI, AsyncAPI, GraphQL SDL or an MCP schema), security and privacy design with its threat analysis, test plan (ISO/IEC/IEEE 29119-3) and project plan. The repository README reference gains a README and CONTRIBUTING pair, the developer guide, that may be written before code exists.
 
 ### Changed
 

@@ -9,7 +9,7 @@ Its parts are the views: [C4 views](c4-view.md), [sequence views](sequence-view.
 | Set | Standing document |
 | Standard | arc42 (12 chapters) for structure, with C4 for structural views. The term follows IEEE 1016. |
 | Answers | How is the system built, how does it behave, and why is it built that way? |
-| Absorbs | Technology constraints (chapter 2), integrations, deployment topology, identity and permissions (the permission model), domain model and ontology (the data model part and the glossary), and AI design (prompts, evaluation, cost) for AI components. A small system may keep the security and privacy design as a chapter. |
+| Absorbs | Technology constraints (chapter 2), integrations, deployment topology, identity and permissions (the permission model), domain model and ontology (the data model part and the glossary), and AI design (prompts, evaluation, cost) for AI components. A small system may keep the [security and privacy design](security-and-privacy.md) as a chapter. |
 | Default home | Application repository `docs/architecture/`, with an index and one file per view where useful. A multi-repo system may use a dedicated architecture repository. |
 | Status | Per section: `proposed`, `accepted`, `current`, `mixed` or `retired`. A new SDD starts `proposed`; a section becomes `accepted` when its design is accepted and `current` once it is implemented and evidenced at a linked revision. |
 | Written by | `design` writes proposed sections. Current-state sections are written from discovery by `setup`, `improve` or any activity that changes the structure. |

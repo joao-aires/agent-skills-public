@@ -1,17 +1,18 @@
 ---
 name: artifacts
 description: >-
-  Shared artifact model for Conditor, with one reference per artifact type holding
-  its contract, writing guide and example. Covers the standing documents (product
-  requirements document or PRD, software design description or SDD with its C4,
-  sequence, state-machine and data-model views, UX/UI design specification,
-  architecture decision record or ADR, repository README), the change records
-  (engineering change record or ECR, issue, pull request, release note), supporting
-  records (roadmap, product feedback analysis, research report, RFC, design proposal,
-  compatibility matrix, assurance assessment, guide) and operations records (runbook,
-  incident record, postmortem). Also owns homes and storage, the quality bar,
-  assurance, the catalog, diagram lifecycle and software types. Use it to choose,
-  write, place or check any of these documents.
+  Shared artifact model: one reference per artifact type with its contract,
+  writing guide and example. Standing documents: PRD, software requirements
+  specification (SRS), software design description (SDD, arc42) with C4, sequence,
+  state-machine and data-model views, API specification (OpenAPI, AsyncAPI,
+  GraphQL SDL, MCP schema), security and privacy design with threat analysis, test
+  plan, UX/UI design spec, ADRs, project plan, and the developer guide (README and
+  CONTRIBUTING). Change records: ECR, issue, pull request, release note. Also
+  roadmap, product feedback analysis, research report, RFC, design proposal,
+  compatibility matrix, assurance assessment, guide, runbook, incident record and
+  postmortem. Owns homes, storage, the quality bar, assurance, the catalog, diagram
+  lifecycle and software types. Use it to choose, write, place or check any of
+  these documents, or when a discussion produces a topic that needs a home in one.
 user-invocable: false
 metadata:
   kind: system
@@ -24,7 +25,7 @@ metadata:
 
 # Artifacts: one model, one reference per type
 
-An **engineering artifact** is a durable, addressable unit of engineering intent, knowledge, implementation or evidence. PRDs, design descriptions, ADRs, ECRs, issues, PRs, runbooks, READMEs, code and tests are all artifacts.
+An **engineering artifact** is a durable, addressable unit of engineering intent, knowledge, implementation or evidence. PRDs, requirements specifications, design descriptions, API specifications, ADRs, ECRs, issues, PRs, runbooks, READMEs, code and tests are all artifacts.
 
 Artifacts fall into two sets. **Standing documents** describe the product as a whole and stay current. **Change records** describe one change; the ECR is the working record of a change, and a change updates the standing documents it affects. Supporting and operations records sit beside them.
 

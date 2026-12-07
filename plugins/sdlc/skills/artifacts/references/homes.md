@@ -11,6 +11,9 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Product brief / PRD | Product/project workspace | Application repository `docs/product/` when the team keeps product docs with code |
 | Roadmap | Product/project workspace | Application repository `docs/product/roadmap.md` |
 | Product feedback analysis | Engineering workspace | Application repository `docs/product/feedback/` when the team keeps durable product knowledge with code |
+| Software requirements specification | Application repository `docs/requirements/srs.md` | Product documentation home |
+| Test plan | Application repository `docs/testing/test-plan.md` | Engineering workspace while proposed |
+| Project plan | Engineering workspace or application repository `docs/plan/` | Tracker project with milestones; tickets stay in the tracker |
 | ECR | Engineering workspace | Connected document provider; authorized filesystem or Git-backed workspace |
 | Research report | Engineering workspace | Application repository only when the report is durable project knowledge and that home is authorized |
 | RFC | Engineering workspace | Application repository `docs/decisions/` or `docs/rfcs/` when the proposal is durable project knowledge |
@@ -19,11 +22,12 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Software design description | Application repository `docs/architecture/` | Dedicated architecture repository for a multi-repo system |
 | Data model | Application repository `docs/architecture/data-model.md` | Database workspace or package-local docs when the model belongs to one database or package; link it from the software design description |
 | ADR / PDR | Application repository `docs/decisions/` | Engineering workspace while the decision is still proposed |
-| API reference | Generated from the contract source, linked from `docs/reference/` | Dedicated reference site |
+| API specification | Contract file beside the code (`openapi/`, `asyncapi/`, schema) plus prose in `docs/api/` | Dedicated reference site generated from the contract |
+| Security and privacy design | Application repository `docs/security/` | A chapter of the software design description for a small system; restricted detail in a restricted home with a pointer |
 | Runbook | Operations repository `ops/<application>/runbooks/` | Application repository `docs/operations/` |
 | SLO | Monitoring system or operations repository | Application repository `docs/operations/` |
 | Release note / changelog | Git provider release or `CHANGELOG.md` | Application repository `docs/releases/` |
-| README | Application repository root | Repo root plus component READMEs |
+| README and CONTRIBUTING | Application repository root | Repo root plus component READMEs |
 | Guide / tutorial | Application repository `docs/guides/` | Dedicated docs site |
 | Glossary | Application repository `docs/glossary.md` | Docs site glossary |
 | Code / tests / migrations | Application repository | Monorepo path or package repository |

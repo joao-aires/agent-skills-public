@@ -120,7 +120,9 @@ def artifact_map():
         ("adr", "adr"), ("rfc", "rfc"), ("ecr", "ecr"), ("assurance", "assurance-assessment"),
         ("release note", "release-note"), ("deployment record", "deployment-record"), ("runbook", "runbook"),
         ("incident record", "incident-record"), ("postmortem", "postmortem"), ("pull request", "pr"),
-        ("pr ", "pr"), ("issue", "issue"), ("work product", "work-product"), ("readme", "repository-readme"),
+        ("pr ", "pr"), ("requirements spec", "srs"), ("srs", "srs"), ("api spec", "api-spec"), ("openapi", "api-spec"),
+        ("security and privacy", "security-and-privacy"), ("threat model", "security-and-privacy"),
+        ("test plan", "test-plan"), ("project plan", "project-plan"), ("issue", "issue"), ("work product", "work-product"), ("readme", "repository-readme"),
     ]
 
     def map_text(text):

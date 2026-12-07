@@ -77,7 +77,7 @@ A full ECR has the seven headings below, in this order. Use truthful `Pending`, 
 
 ### 3. Requirements and acceptance
 
-This section owns the requirement ID and acceptance rules for the collection. The software requirements specification uses the same rules.
+This section owns the requirement ID and acceptance rules for the collection. The [software requirements specification](srs.md) uses the same rules.
 
 - Actors and permitted actions, functional behavior, relevant quality, security and operating constraints, denied, partial and failure paths, and compatibility.
 - Named, observable acceptance cases. For each, state the action, the condition, the result a reader can observe and its status. Include the denial or failure path where it affects the promised behavior.
@@ -184,7 +184,7 @@ Acceptance maps to requirement IDs, not the reverse. Each acceptance row cites t
 
 | Standing document | Update needed | Status |
 | --- | --- | --- |
-| SRS (`srs.md`) | Requirement IDs to add, change or supersede | Pending / Done at <revision> / Not applicable |
+| SRS ([srs.md](srs.md)) | Requirement IDs to add, change or supersede | Pending / Done at <revision> / Not applicable |
 | Software design description ([sdd.md](sdd.md)) | Sections or views to change | |
 | API specification | Operations, schemas or versions to change | |
 | Security and privacy design | Data, boundaries, threats or controls to change | |

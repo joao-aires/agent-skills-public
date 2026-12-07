@@ -1,16 +1,16 @@
-# Repository README: the repository's front door
+# Repository README and developer guide: the repository's front door
 
-A **repository README** is the entry document for a repository. It helps a new reader understand what the project is, whether it is for them, how to start and where the authoritative knowledge lives. It must describe the actual system accurately. It is an entry point, not a second architecture description, API reference or runbook.
+A **repository README** is the entry document for a repository. With `CONTRIBUTING.md` it forms the **developer guide**: the README says what the project is and how to run it, and CONTRIBUTING says how to build, test and contribute. The pair may be written before code exists. It helps a new reader understand what the project is, whether it is for them, how to start and where the authoritative knowledge lives. It must describe the actual system accurately. It is an entry point, not a second architecture description, API reference or runbook.
 
 | Field | Value |
 | --- | --- |
-| Set | Standing document (entry point) |
+| Set | Standing document (entry point; with CONTRIBUTING, the developer guide) |
 | Standard | None; this reference is the shape. It follows GitHub's README conventions and uses an SPDX license identifier. |
-| Answers | What is this project, is it for me, and how do I get it running? |
-| Absorbs | Quickstart, prerequisites, development commands, documentation map, support route, project status and limits, license statement and, for public repositories, the demo, rationale and comparison |
+| Answers | What is this project, is it for me, how do I get it running, and how do I contribute? |
+| Absorbs | Developer onboarding, local environment setup, branch and review workflow, coding conventions summary, quickstart, prerequisites, development commands, documentation map, support route, project status and limits, license statement and, for public repositories, the demo, rationale and comparison |
 | Default home | The repository root; component READMEs live beside their component |
 | Status | `proposed` until the quickstart is verified at the current revision, then `accepted` |
-| Written by | `setup`; updated by any change that alters setup, commands or status |
+| Written by | `setup`, before the first code for a new product; updated by any change that alters setup, commands, workflow or status |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 
@@ -89,6 +89,36 @@ A small diagram or three to five responsibility and flow bullets, with a link to
 the architecture authority.
 ```
 
+### Developer guide: CONTRIBUTING
+
+`CONTRIBUTING.md` sits beside the README at the repository root. It holds what a contributor needs once they have decided to work on the project. It links the README for purpose and quickstart instead of repeating them.
+
+```markdown
+# Contributing to <project>
+
+## Before you start
+Prerequisites, accounts and access a contributor needs; where to ask questions.
+
+## Set up and run
+Clone, install, configure and run locally; expected output; how to reset.
+
+## Build, test and check
+The exact commands for build, tests, lint and the checks CI runs.
+
+## Work on a change
+Branch and commit conventions, where change records and tickets live, how review works and what a pull request must contain.
+
+## Conventions
+The project's coding, naming and documentation conventions, or links to them.
+
+## Where knowledge lives
+Links to the standing documents: requirements, design description, ADRs, API specification, test plan and project plan.
+```
+
+### Before code exists
+
+For a new product, `setup` writes the pair at the start, marked `proposed`. Each section states the intended workflow and toolchain from accepted decisions, and marks commands that do not run yet as planned. The README's status says that no runnable build exists. As each milestone lands, the activity that makes a planned command real updates the section and verifies it. The pair becomes `accepted` when a contributor can go from a clean checkout to a passing check with the stated commands.
+
 ## Write it well
 
 Lead with the useful outcome. Keep the README scannable, with headings readers will search for, real code fences and copyable commands. Use GFM and accessible link text, and avoid emoji clutter. Include a logo only if it helps recognition and has a clear source.
@@ -133,13 +163,15 @@ Common failures:
 
 ## Readiness checks
 
-Read the README as a new contributor:
+Read the README and CONTRIBUTING as a new contributor:
 
 - Do you know what the project is, who it is for and whether it is for you?
 - Can you go from a clean checkout to a working result with the stated prerequisites and expected output?
 - Do you know where to find deeper knowledge, and do the links resolve?
 - Do the commands, paths and images match the current revision?
 - Are unsupported paths and limits clear?
+- Does CONTRIBUTING give the exact build, test and check commands, and are planned commands marked as planned?
+- Does CONTRIBUTING link the standing documents instead of repeating them?
 - Is the license state explicit?
 - For a public repository: is the demo current, honest and explained, and do you know why the project exists and how it differs from the alternatives you know?
 - Are comparison and performance claims supported by a linked method?

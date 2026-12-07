@@ -9,6 +9,14 @@
       "reference": "types/prd.md"
     },
     {
+      "type": "srs",
+      "name": "Software requirements specification (SRS)",
+      "set": "standing",
+      "plane": "intent",
+      "holds": "Testable functional and non-functional requirements with stable IDs, quality targets and acceptance",
+      "reference": "types/srs.md"
+    },
+    {
       "type": "roadmap",
       "name": "Roadmap",
       "set": "supporting",
@@ -81,6 +89,22 @@
       "reference": "types/pr.md"
     },
     {
+      "type": "test-plan",
+      "name": "Test plan",
+      "set": "standing",
+      "plane": "coordination",
+      "holds": "Test levels, mapping to SRS IDs, evaluation sets and metrics, environments, CI gates and entry and exit criteria per milestone",
+      "reference": "types/test-plan.md"
+    },
+    {
+      "type": "project-plan",
+      "name": "Project plan",
+      "set": "standing",
+      "plane": "coordination",
+      "holds": "Milestones with entry and exit criteria, work breakdown, dependencies and tickets pointing at SRS IDs, SDD sections and screens",
+      "reference": "types/project-plan.md"
+    },
+    {
       "type": "sdd",
       "name": "Software design description (SDD)",
       "set": "standing",
@@ -90,6 +114,22 @@
       "companions": [
         "types/sdd-current-state-mapping.md"
       ]
+    },
+    {
+      "type": "api-spec",
+      "name": "API specification",
+      "set": "standing",
+      "plane": "system-knowledge",
+      "holds": "Operations with semantics, auth, errors, versioning and compatibility, plus the machine-readable contract",
+      "reference": "types/api-spec.md"
+    },
+    {
+      "type": "security-and-privacy",
+      "name": "Security and privacy design",
+      "set": "standing",
+      "plane": "system-knowledge",
+      "holds": "Data inventory, trust boundaries, identity and permissions, threat analysis, privacy, secrets, logging and resulting requirements",
+      "reference": "types/security-and-privacy.md"
     },
     {
       "type": "data-model",
@@ -159,13 +199,13 @@
       ]
     },
     {
-      "type": "api-reference",
-      "name": "API reference and SLO",
+      "type": "slo",
+      "name": "SLO and signal contract",
       "set": "supporting",
       "plane": "system-knowledge",
-      "holds": "Generated contract or monitored target with owner and evidence",
-      "guidance": "API/reliability expertise",
-      "home": "generated contract plus docs index"
+      "holds": "Monitored targets, signals and owners with evidence",
+      "guidance": "Reliability and observability expertise; quality targets come from the SRS",
+      "home": "monitoring system or operations home, linked from SDD chapter 10"
     },
     {
       "type": "work-product",
@@ -210,10 +250,10 @@
     },
     {
       "type": "repository-readme",
-      "name": "Repository README",
+      "name": "Repository README and developer guide",
       "set": "standing",
       "plane": "entry",
-      "holds": "Purpose, quickstart, documentation map, status and limits",
+      "holds": "Purpose, quickstart, documentation map, status and limits; with CONTRIBUTING, build, test and contribution workflow",
       "reference": "types/repository-readme.md",
       "companions": [
         "types/repository-readme-open-source.md"
