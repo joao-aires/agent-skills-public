@@ -5,6 +5,8 @@ Every node is one of the three node abstractions (capability, work, record);
 constraints are node attributes. Every edge is one of the three moves (route,
 compose, hand off) or a record link (produces). In-body links are
 emitted separately as `mentions`: evidence, not structure, never counted.
+Cross-plugin connection types declared under `## Composition` are a node
+attribute (`connections`), because they name a type of expertise, not a skill.
 """
 import argparse
 import collections
@@ -19,13 +21,13 @@ import yaml
 try:
     from skill_metadata import local_skill_labels
     from skill_relationships import (
-        BACKTICK_NAME, WORK_KIND, WORK_ORDER, handoff_rows, line_of,
+        WORK_KIND, WORK_ORDER, composition_connections, handoff_rows,
         router_declarations, skill_links, work_targets,
     )
 except ModuleNotFoundError:
     from scripts.skill_metadata import local_skill_labels
     from scripts.skill_relationships import (
-        BACKTICK_NAME, WORK_KIND, WORK_ORDER, handoff_rows, line_of,
+        WORK_KIND, WORK_ORDER, composition_connections, handoff_rows,
         router_declarations, skill_links, work_targets,
     )
 
@@ -95,19 +97,11 @@ def load_skills():
             "explicit": bool(frontmatter.get("disable-model-invocation")),
             "user_invocable": frontmatter.get("user-invocable", True),
             "description": (frontmatter.get("description") or "").strip(),
+            "connections": [kind.lower() for kind in composition_connections(parts[2] if len(parts) == 3 else "")],
             "path": str(relative),
             "body": text,
         }
     return skills
-
-
-def section_range(text, heading):
-    match = re.search(r"^## " + re.escape(heading) + r"\s*$", text, re.M)
-    if not match:
-        return None
-    following = re.search(r"^## ", text[match.end():], re.M)
-    end = match.end() + (following.start() if following else len(text))
-    return match.start(), end
 
 
 def artifact_map():
@@ -185,18 +179,6 @@ def build():
             if target in skill_ids:
                 add(skill["id"], target, "route", "alias", skill["path"], line, "declared", "router skill")
 
-        declared = section_range(text, "Composition")
-        if not declared:
-            continue
-        segment = text[declared[0]:declared[1]]
-        offset = line_of(text, declared[0]) - 1
-        for target, line in skill_links(segment, (ROOT / skill["path"]).parent, skill_ids):
-            add(skill["id"], target, "compose", "section", skill["path"], line + offset, "declared", "linked capability")
-        for match in BACKTICK_NAME.finditer(segment):
-            target = match.group(1)
-            if target in skill_ids and target != skill["id"]:
-                add(skill["id"], target, "compose", "section", skill["path"],
-                    line_of(text, declared[0] + match.start()), "declared", "named capability")
 
     # Compose by catalog index: the row lists supporting expertise.
     catalog_text = (ROOT / CATALOG).read_text()

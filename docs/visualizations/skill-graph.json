@@ -375,6 +375,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Builds ADK (Agent Development Kit) Python agents: LLM agents with tools, graph workflows of function and agent nodes, conditional routing, fan-out and join, schema-validated delegation between agents, human-in-the-loop pauses, and pytest coverage for all of it. Use when asked to create an agent or a workflow, add a tool to one, branch or loop between nodes, run steps in parallel, pause for user approval, or test an agent. Don't use for explaining how ADK works internally or designing its core components (use `adk-architecture`), for an agent that already runs but misbehaves (use `adk-debug`), for authoring a sample under `contributing/` (use `adk-sample-creator`), or for naming, typing, and formatting conventions (use `adk-style`).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-agent-builder/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -398,6 +399,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Explains how the ADK runtime fits together: the node and graph execution model, Context and Event flow, checkpoint and resume, tracing, and the rules governing the public API surface. Use when answering \"how does X work\" about ADK internals, tracing where an event or a piece of state comes from, deciding where a new capability belongs, reviewing a change to BaseNode, Workflow, Runner, Agent, Event or Context, working out why a node re-ran or stayed waiting after a resume, or judging whether a change breaks the public API. Don't use for assembling an agent from existing pieces (use adk-agent-builder), diagnosing one failing run or test (use adk-debug), or formatting and naming conventions (use adk-style).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-architecture/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -421,6 +423,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Diagnoses misbehaving ADK agents by inspecting sessions, events, tool calls, and the exact request that reached the model. Covers the `adk run` CLI and the `adk web` dev server with its session, trace, and debug HTTP endpoints. Use when an agent returns the wrong answer, ignores a tool or swallows a tool error, hangs, loops, emits raw JSON instead of calling tools, is not discovered by `adk web`, when a sub-agent cannot see the parent conversation, or when you need the LLM request/response, token counts, or logs for a run. Don't use for how ADK is designed internally (use `adk-architecture`), for building a new agent or workflow (use `adk-agent-builder`), for environment or dependency setup failures (use `adk-setup`), or for lint and style nits (use `adk-style`).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-debug/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -444,6 +447,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Writes commit messages and pull request descriptions for the adk-python repository: Conventional Commits types and scopes, subject lines that say why a change was made, and the linked-issue and testing-plan sections the PR template requires. Use when writing or rewording a commit message, squashing commits before a pull request, drafting a PR description, or checking that a change is shaped to land. Don't use for generic git mechanics such as rebasing, resolving conflicts, cherry-picking, or branch surgery; those need no skill. Don't use to judge the content of a change (use adk-review) or for code style and naming (use adk-style).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-git/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -467,6 +471,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Reviews the uncommitted changes in an adk-python working tree and reports correctness, design, public-API stability, test, sample and documentation gaps as a prioritized findings report, fixing them only when asked. Use when the user asks to review local changes, wants a self-review before opening a pull request, asks whether a change breaks the public API or needs tests, samples or docs, or asks what is wrong with the current diff. Required for changes to public APIs, core architecture (Runner, Workflow, BaseNode), new features and major refactors. Don't use for a single style nit (use adk-style), for diagnosing a failing test or a misbehaving agent at runtime (use adk-debug), or for wording a commit message or PR description (use adk-git).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-review/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -490,6 +495,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Creates a new sample agent in the ADK Python repository \u2014 the sample directory, its `agent.py`, and its `README.md` \u2014 following the conventions the existing samples already use. Use when the user wants to add a sample or example demonstrating a feature or agent pattern (dynamic nodes, fan-out/fan-in, a standalone tool-using agent), asks where a new sample belongs under `contributing/samples/`, or wants an existing sample's README brought up to the standard structure. Don't use for building a real working agent for the user's own project (use `adk-agent-builder`), or for checking whether the Python blocks in a Markdown file run (use `adk-verify-snippets`).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-sample-creator/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -513,6 +519,7 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Sets up a local ADK Python development environment in a git clone of the open-source adk-python repository: a uv virtual environment, all dependency extras, pre-commit hooks, and a first unit-test run. Runs only when explicitly requested, never on its own. Use when asked to set up, bootstrap, or repair a development checkout, install project dependencies, fix a missing or broken .venv, or prepare a machine for contributing a pull request. Don't use for debugging a running agent (use adk-debug), for commit and pull-request mechanics (use adk-git), or for re-running formatters on a checkout that is already set up (pre-commit run --all-files).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-setup/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -536,6 +543,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Python style and codebase conventions for ADK (Agent Development Kit): private-by-default file visibility, imports, type hints, Pydantic v2 models, formatting, docstrings, logging, async I/O, file and test layout, and unit test structure. Use when writing or editing ADK source or tests, deciding whether a new file or symbol should be public or private, naming or placing a test file, fixing a formatter, linter, or type-check failure (pyink, isort, ruff, mypy, addlicense, compliance-checks), or asking whether code matches house style. Don't use for reviewing a whole changeset (use adk-review), writing a developer guide or design doc for a code unit (use adk-unit-guide or adk-unit-design), building or configuring agents (use adk-agent-builder), or installing the toolchain (use adk-setup).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-style/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -559,6 +567,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Writes an as-built architecture document for one ADK code unit \u2014 purpose, execution flow, data flow, cross-class dependencies, extension points, and the parts that must not change \u2014 to `docs/design/{topic}/{unit}/index.md`. It describes the code as implemented, not a proposed design, and its reader is a developer about to change or extend that unit. Use when asked to \"write a design doc for {file}\", \"document the architecture of {class}\", \"document the extension points of {unit}\", or after adding a core class, node type, or plugin base. Don't use for documentation aimed at developers who only call the unit from their own application \u2014 that is a usage guide with runnable examples under `docs/guides/` (use `adk-unit-guide`). Don't use to answer a framework-wide architecture question (use `adk-architecture`).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-unit-design/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -582,6 +591,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Writes a hands-on developer guide for one ADK code unit \u2014 a minimal runnable example, how it works, a configuration-option table, advanced uses, limitations, and links to related samples \u2014 to `docs/guides/{topic}/{unit}/index.md`, then lists it in the index at `docs/guides/README.md`. Its reader is a developer calling the unit from their own application, at more depth than the published adk.dev documentation carries. Use when asked to \"write a unit guide for {class}\", \"document how to use {feature}\", \"add a guide for {file}\", or after shipping a user-facing class, node, or plugin. Don't use for internals documentation aimed at someone changing or extending the unit \u2014 that is a design document under `docs/design/` (use `adk-unit-design`). Don't use to write a runnable sample under `contributing/samples/` (use `adk-sample-creator`).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-unit-guide/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -605,6 +615,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Checks that every Python code block in a Markdown file actually compiles and runs, by extracting each block to a temporary file, executing it in an isolated subprocess, and writing a pass/fail report with per-snippet coverage. Use when the user asks to verify, test, or validate the code samples in a README, a guide, or a documentation page; wants to know which snippets in a Markdown file are broken or out of date; or asks for a snippet verification report. Don't use for running the project's test suite (run pytest directly), for checking code style or formatting (use `adk-style`), or for authoring a new runnable sample agent (use `adk-sample-creator`).",
+   "connections": [],
    "path": "plugins/ai-adk-development/skills/adk-verify-snippets/SKILL.md",
    "group": "ai-adk-development",
    "constraints": {
@@ -628,6 +639,13 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for provider-independent AI application development: model and tool workflows, context and retrieval, skills, harnesses, MCP, agent interaction and generated UI, with their evaluation and delivery. Applies when a feature calls a model or an agent, the discussion turns to prompts, tools, retrieval or agent behavior, or an AI integration needs a design or review.",
+   "connections": [
+    "stack",
+    "discipline",
+    "communication",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/ai-development/skills/ai-development/SKILL.md",
    "group": "ai-development",
    "constraints": {
@@ -651,6 +669,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for AI evaluation programs: claims, acceptance, datasets and slices, graders, baselines, gates, production sampling, regression and red-teaming, and what the results allow. Applies when a model, RAG pipeline or agent needs evaluation evidence for testing, design or release, or the discussion turns to eval suites, quality gates or regressions in AI output.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/ai-development/skills/ai-evaluation/SKILL.md",
    "group": "ai-development",
    "constraints": {
@@ -674,6 +697,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for AI operations: task observability, quality monitoring, latency and cost, provider limits, drift, rollout and recovery of AI features in production, independent of language or monitoring backend. Applies when an AI feature approaches production, live AI behavior degrades or costs rise, or the discussion turns to monitoring, drift or provider limits.",
+   "connections": [
+    "stack",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/ai-development/skills/ai-operations/SKILL.md",
    "group": "ai-development",
    "constraints": {
@@ -697,6 +725,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for AI testing: what to evaluate and what the evidence proves, with criteria, datasets, graders, regression gates and evidence levels across components, retrieval, agent trajectories, conversations and journeys. Applies when an AI feature needs tests, the discussion turns to non-deterministic output, graders or eval cases, or someone asks how to know a model change is safe.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/ai-development/skills/ai-testing/SKILL.md",
    "group": "ai-development",
    "constraints": {
@@ -720,6 +753,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "INVOKE THIS SKILL when setting up a new project or when asked about package versions, installation, or dependency management for LangChain, LangGraph, LangSmith, or Deep Agents. Covers required packages, minimum versions, environment requirements, versioning best practices, and common community tool packages for both Python and TypeScript.",
+   "connections": [],
    "path": "plugins/ai-langchain-development/skills/langchain-dependencies/SKILL.md",
    "group": "ai-langchain-development",
    "constraints": {
@@ -743,6 +777,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Create LangChain agents with create_agent, define tools, and use middleware for human-in-the-loop and error handling.",
+   "connections": [],
    "path": "plugins/ai-langchain-development/skills/langchain-fundamentals/SKILL.md",
    "group": "ai-langchain-development",
    "constraints": {
@@ -766,6 +801,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "INVOKE THIS SKILL when writing ANY LangGraph code. Covers StateGraph, state schemas, nodes, edges, Command, Send, invoke, streaming, and error handling.",
+   "connections": [],
    "path": "plugins/ai-langchain-development/skills/langgraph-fundamentals/SKILL.md",
    "group": "ai-langchain-development",
    "constraints": {
@@ -789,6 +825,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "INVOKE THIS SKILL when your LangGraph needs to persist state, remember conversations, travel through history, or configure subgraph checkpointer scoping. Covers checkpointers, thread_id, time travel, Store, and subgraph persistence modes.",
+   "connections": [],
    "path": "plugins/ai-langchain-development/skills/langgraph-persistence/SKILL.md",
    "group": "ai-langchain-development",
    "constraints": {
@@ -812,6 +849,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Python AI implementation: model and provider adapters, Gemini integration and standalone FastMCP interfaces with version-matched APIs, keeping established providers and frameworks. Applies when Python code calls a model provider, an MCP server is built or changed in Python, or an AI integration in a Python codebase needs implementation or review.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/ai-python-development/skills/ai-conventions/SKILL.md",
    "group": "ai-python-development",
    "constraints": {
@@ -835,6 +877,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for DeepEval evaluation suites: Python evaluations of model, retrieval, agent trajectory, conversation and end-to-end quality, within the agreed scope for model calls and reporting. Applies when DeepEval is selected or being considered, or a Python AI evaluation needs metrics, test cases or CI wiring.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/ai-python-development/skills/ai-deepeval-testing/SKILL.md",
    "group": "ai-python-development",
    "constraints": {
@@ -858,6 +904,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+   "connections": [],
    "path": "plugins/ai-python-development/skills/mcp-builder/SKILL.md",
    "group": "ai-python-development",
    "constraints": {
@@ -881,6 +928,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Python AI observability: OpenTelemetry and model or framework instrumentation for AI task, tool and retrieval traces, usage and latency signals, and export and privacy configuration. Applies when a Python AI feature needs tracing or metrics, AI behavior must be diagnosed from telemetry, or the discussion turns to what an agent did and what it cost.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/ai-python-development/skills/python-ai-observability/SKILL.md",
    "group": "ai-python-development",
    "constraints": {
@@ -904,6 +955,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for backend architecture patterns: modular monolith, layered, hexagonal, clean, CQRS, event sourcing, microservices and serverless, judged by the forces that justify them, their costs and migration path. Applies when an architecture proposal needs pattern candidates, a fit check or a tradeoff review, or the discussion turns to splitting a monolith or adopting a named pattern.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
    "group": "backend-development",
    "constraints": {
@@ -927,6 +982,12 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for backend design: application-service behavior, authority, state, transactions and interface contracts, independent of framework. Applies when a change adds or alters an API, a durable job, stored data or an integration, or the discussion turns to who may change what, what happens on failure or retry, or what a caller can rely on.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/backend-development/skills/backend-design/SKILL.md",
    "group": "backend-development",
    "constraints": {
@@ -950,6 +1011,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for distributed systems: consistency, replication, partitioning, consensus, time, failure detection, retries, timeouts, idempotency, ambiguous outcomes, multi-region recovery and capacity. Applies when a design or incident depends on behavior across processes, networks or regions, or the discussion turns to duplicates, ordering, split brain or partial failure.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/backend-development/skills/distributed-systems/SKILL.md",
    "group": "backend-development",
    "constraints": {
@@ -973,6 +1038,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for event-driven design: event and message contracts across services, covering meaning, schema evolution, ordering and partitioning, delivery and idempotency, replay, retention and failure handling. Applies when a change publishes or consumes events, introduces asynchronous integration or alters an event contract, or the discussion turns to queues, topics or eventual consistency.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/backend-development/skills/event-driven-design/SKILL.md",
    "group": "backend-development",
    "constraints": {
@@ -996,6 +1065,12 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for GraphQL API design: the schema and contract, covering types, nullability, connections, errors, mutations, idempotency, query cost, field authorization, persisted queries, federation, deprecation and caching. Applies before resolvers are implemented or a schema changes, or when the discussion turns to a GraphQL API's shape, evolution or exposure.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/backend-development/skills/graphql-design/SKILL.md",
    "group": "backend-development",
    "constraints": {
@@ -1019,6 +1094,12 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for REST API design: the HTTP contract, covering resources, method and status semantics, representations, errors, collections, idempotency, conditional requests, versioning, caching, authorization boundaries, rate limits and OpenAPI. Applies before an HTTP interface is implemented or changed, or when the discussion turns to endpoints, payloads, status codes or API versioning.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/backend-development/skills/rest-api-design/SKILL.md",
    "group": "backend-development",
    "constraints": {
@@ -1042,6 +1123,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Python/FastAPI backend implementation: SQLAlchemy, Alembic, persistence, auth, API contracts, jobs and optional AI or FastMCP, within established project constraints. Applies when a Python/FastAPI service is built, extended or reviewed, or the work touches its endpoints, migrations, transactions, integrations or verification.",
+   "connections": [
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/backend-python-development/skills/backend-conventions/SKILL.md",
    "group": "backend-python-development",
    "constraints": {
@@ -1065,6 +1151,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Configures Python projects with modern tooling (uv, ruff, ty). Use when creating projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.",
+   "connections": [],
    "path": "plugins/backend-python-development/skills/modern-python/SKILL.md",
    "group": "backend-python-development",
    "constraints": {
@@ -1088,6 +1175,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Python automation engineering: operational automations and reporting tools with ergonomic CLIs, typed boundaries, reproducible projects, complete API collection, resumable mutations and verified outcomes. Applies when someone needs a Python script or tool to automate an operational task, collect data from an API or apply changes in bulk.",
+   "connections": [],
    "path": "plugins/backend-python-development/skills/python-automation-engineering/SKILL.md",
    "group": "backend-python-development",
    "constraints": {
@@ -1111,6 +1199,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Chrome MV3 delivery: release packages and Chrome Web Store readiness, covering ZIP contents, listing and privacy evidence, update compatibility and authorized upload, submission or publication. Applies when an extension is packaged, submitted or updated in the store, or the discussion turns to store review or listing requirements.",
+   "connections": [
+    "business and product",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/browser-extension-development/skills/browser-extension-delivery/SKILL.md",
    "group": "browser-extension-development",
    "constraints": {
@@ -1134,6 +1227,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Chrome Manifest V3 extensions (MV3, content scripts, service workers, WXT, CRXJS): entrypoints, background lifecycle, messaging, persistence, debugging and migration. Applies when design, implementation, testing or delivery involves a browser extension, or the discussion turns to extension architecture or migration from MV2.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/browser-extension-development/skills/browser-extension-development/SKILL.md",
    "group": "browser-extension-development",
    "constraints": {
@@ -1157,6 +1254,9 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Chrome MV3 security: permissions and extension trust boundaries, covering manifest grants, content-script messaging, privileged fetch and injection, extension storage and browser-to-backend identity. Applies when an extension requests permissions, handles page data or credentials, or talks to a backend.",
+   "connections": [
+    "security and privacy"
+   ],
    "path": "plugins/browser-extension-development/skills/browser-extension-security/SKILL.md",
    "group": "browser-extension-development",
    "constraints": {
@@ -1180,6 +1280,9 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Chrome MV3 testing: unit, component and real-extension tests for worker restart, popup and panel lifecycle, site permissions, messaging and production-package verification with a compatible browser driver. Applies when an extension change needs tests, or a failure appears only in the loaded extension.",
+   "connections": [
+    "discipline"
+   ],
    "path": "plugins/browser-extension-development/skills/browser-extension-testing/SKILL.md",
    "group": "browser-extension-development",
    "constraints": {
@@ -1203,6 +1306,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Chrome extension interface design: matching user tasks to UI patterns and browser surfaces, covering information architecture, surface lifecycle, injected UI, permission states and assets within the product's design system. Applies when an extension needs a popup, side panel, options page or injected UI, or its experience is reviewed.",
+   "connections": [],
    "path": "plugins/browser-extension-development/skills/browser-extension-ui/SKILL.md",
    "group": "browser-extension-development",
    "constraints": {
@@ -1226,6 +1330,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for database design: stored data, constraints, transactions, consistency boundaries, migrations and data lifecycle, independent of engine. Applies when a change adds or alters stored data, the discussion turns to schema, persistence choice or data ownership, or a migration must stay safe for running code.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/database-development/skills/database-design/SKILL.md",
    "group": "database-development",
    "constraints": {
@@ -1249,6 +1358,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for database performance: workload latency, throughput, contention, connections and resources, and comparing improvements while preserving correctness and operating budgets. Applies when queries are slow, the database is saturated, or someone asks whether an index, cache or schema change would help.",
+   "connections": [
+    "stack",
+    "operations platform"
+   ],
    "path": "plugins/database-development/skills/database-performance/SKILL.md",
    "group": "database-development",
    "constraints": {
@@ -1272,6 +1385,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for PostgreSQL (Postgres): schemas, transactions, indexes, migrations, access policies, performance and diagnostics. Applies when design, implementation, testing or operations involves PostgreSQL, or the discussion turns to Postgres features, row-level security or migration behavior.",
+   "connections": [
+    "discipline"
+   ],
    "path": "plugins/database-postgresql-development/skills/postgresql-development/SKILL.md",
    "group": "database-postgresql-development",
    "constraints": {
@@ -1295,6 +1411,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for PostgreSQL operations: backup and recovery, maintenance, replication and upgrades for the actual hosting model, recovery objectives and authorized target. Applies when a Postgres database needs a backup or restore plan, a version upgrade, replication or routine maintenance.",
+   "connections": [],
    "path": "plugins/database-postgresql-development/skills/postgresql-operations/SKILL.md",
    "group": "database-postgresql-development",
    "constraints": {
@@ -1318,6 +1435,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for PostgreSQL performance: query plans, locking, connections and maintenance, diagnosed from representative workload evidence. Applies when Postgres queries are slow, plans regress, connection pools run out, or vacuum and bloat become a concern.",
+   "connections": [],
    "path": "plugins/database-postgresql-development/skills/postgresql-performance/SKILL.md",
    "group": "database-postgresql-development",
    "constraints": {
@@ -1341,6 +1459,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide \u2014 schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+   "connections": [],
    "path": "plugins/database-postgresql-development/skills/supabase-postgres-best-practices/SKILL.md",
    "group": "database-postgresql-development",
    "constraints": {
@@ -1364,6 +1483,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for Bash engineering: CLI utilities, build and operations scripts and CI entrypoints with safe argument handling, explicit failure semantics, portability, testable side effects and documentation. Applies when a shell script is written, refactored or audited, or a script fails in ways that depend on quoting, exit codes or environment.",
+   "connections": [],
    "path": "plugins/development-tooling/skills/bash-engineering/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1387,6 +1507,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for CI/CD delivery: provider-neutral verification, artifact and deployment stages, artifact identity and promotion, environment separation, gates, branching and release flow, recovery and pipeline evidence. Applies when a pipeline is designed or audited, the discussion turns to how a change reaches production, or a gate or promotion step is in question.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1410,6 +1535,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for CLI design: a command-line application's public surface, covering command grammar, input precedence, streams and exit codes, interactivity, help and completion, portability, packaging, updates and compatibility. Applies when a new CLI is shaped, or an existing one changes its commands, flags or output, in any language.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/development-tooling/skills/cli-development/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1433,6 +1562,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Security hardening reviewer for GitHub Actions workflow files (.github/workflows/*.yml). Reasons about the Actions threat model that pattern matchers and general code linters miss \u2014 untrusted-input script injection, privileged triggers running fork code, mutable action references, and over-scoped tokens. Use this skill when asked to review, audit, harden, or secure a GitHub Actions workflow, when writing a new workflow, or for any request like \"is this workflow safe?\", \"review my CI for security issues\", \"why is pull_request_target dangerous here?\", \"pin my actions\", or \"lock down GITHUB_TOKEN permissions\". Covers script injection via ${{ }} interpolation, pull_request_target / workflow_run privilege escalation, SHA-pinning of third-party actions, least-privilege permissions, GITHUB_ENV/GITHUB_OUTPUT injection, secret exposure, OIDC over long-lived credentials, and self-hosted runner exposure on public repositories.",
+   "connections": [],
    "path": "plugins/development-tooling/skills/github-actions-hardening/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1456,6 +1586,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for k6 performance testing: load and performance checks for application journeys, run locally, on a CI runner or against a non-production environment. Applies when latency, concurrency, throughput, saturation or a performance regression needs measured evidence, or someone asks how the system behaves under load.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/development-tooling/skills/performance-testing/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1479,6 +1613,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Automate browser interactions, test web pages and work with Playwright tests.",
+   "connections": [],
    "path": "plugins/development-tooling/skills/playwright-cli/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1502,6 +1637,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile tree, abandoned or archived upstreams, npm publisher concentration, and install-time script execution. Use when asked to audit dependencies, assess supply-chain or third-party package risk, or review a dependency tree before an engagement.",
+   "connections": [],
    "path": "plugins/development-tooling/skills/supply-chain-risk-auditor/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1525,6 +1661,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for repository tooling: implementing selected GitHub Actions, Docker and Compose, local quality tools, telemetry backends and web test drivers, and their compatibility details. Applies when the project has chosen one of these tools and a workflow, container, lint or test-driver configuration is written or fixed.",
+   "connections": [
+    "stack",
+    "operations platform"
+   ],
    "path": "plugins/development-tooling/skills/tooling-conventions/SKILL.md",
    "group": "development-tooling",
    "constraints": {
@@ -1548,6 +1688,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for concept explanation: helping a specific reader predict, apply or decide, through intuition, bounded analogy, mechanism, a worked example, boundary cases and a comprehension check. Applies when someone asks how or why something works, wants intuition or a deep mechanism, needs code explained or holds a misconception.",
+   "connections": [],
    "path": "plugins/documentation/skills/explain/SKILL.md",
    "group": "documentation",
    "constraints": {
@@ -1571,6 +1712,7 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+   "connections": [],
    "path": "plugins/documentation/skills/handoff/SKILL.md",
    "group": "documentation",
    "constraints": {
@@ -1594,6 +1736,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.\nUse when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line\nclosers, staged openers, forced triads, dashes everywhere, inflated claims, sales\nlanguage, stock AI words, bold labels, or filler. Based on Wikipedia's \"Signs of AI writing.\"",
+   "connections": [],
    "path": "plugins/documentation/skills/humanizer/SKILL.md",
    "group": "documentation",
    "constraints": {
@@ -1617,6 +1760,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for skill authoring: creating, revising or reviewing a skill in this collection, covering whether a new skill is warranted, SKILL.md, references and scripts, descriptions, optional composition and whether the skill changes agent behavior. Applies when a capability is added to the collection, a skill is too long or misfires, or someone asks how to write a skill.",
+   "connections": [],
    "path": "plugins/documentation/skills/skill-authoring/SKILL.md",
    "group": "documentation",
    "constraints": {
@@ -1640,6 +1784,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for technical writing: reader fit, explanation, structure, examples and presentation across product and engineering documents such as PRDs, requirements, architecture, decisions, guides and runbooks. Applies when a document is drafted or revised, its reader or purpose is unclear, or someone asks to make documentation clearer or shorter.",
+   "connections": [
+    "discipline"
+   ],
    "path": "plugins/documentation/skills/technical-writing/SKILL.md",
    "group": "documentation",
    "constraints": {
@@ -1663,6 +1810,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+   "connections": [],
    "path": "plugins/documentation/skills/writing-for-agents/SKILL.md",
    "group": "documentation",
    "constraints": {
@@ -1686,6 +1834,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
+   "connections": [],
    "path": "plugins/frontend-development/skills/impeccable/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1709,6 +1858,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for interface design: complete user interfaces across navigation, visual hierarchy, behavior, shared composition and accessibility, within accepted product direction. Applies when new UI is designed, a change crosses screens, a visual refinement or design review is asked for, or a design is handed to implementation.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/frontend-development/skills/interface-design/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1732,6 +1885,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for user-journey testing: defining, automating, exploring and evaluating journeys across web, desktop, mobile and browser-extension applications. Applies when a UI, API or persistence change affects what a user does, authentication, authorization or lifecycle behavior needs checking, or a journey check fails.",
+   "connections": [
+    "stack"
+   ],
    "path": "plugins/frontend-development/skills/testing-journey/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1755,6 +1911,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.",
+   "connections": [],
    "path": "plugins/frontend-development/skills/ui-ux-pro-max/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1778,6 +1935,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for usability research: task-based studies and analysis of supplied observations for an interface or flow, separating proposed studies, heuristic review and participant findings. Applies when the discussion turns to whether users can complete a task, a study, discussion guide or participant tasks are needed, or session notes need synthesis.",
+   "connections": [],
    "path": "plugins/frontend-development/skills/usability-research/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1801,6 +1959,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for UX research on interface precedent: researching shipped products, flows and visual directions, separating observation from inference within access and privacy limits, and feeding a comparable option set. Works without paid reference services. Applies when the discussion turns to how comparable products handle a task, competitive or reference research, design benchmarks, or evidence for an interface pattern before a direction is chosen.",
+   "connections": [],
    "path": "plugins/frontend-development/skills/ux-research/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1824,6 +1983,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for UX writing: interface labels, instructions, validation, errors, empty states and confirmations in their task context, keeping behavior, voice, localization and meaning. Applies when UI copy is written or reviewed, a design or implementation adds user-facing text, or messages confuse users.",
+   "connections": [],
    "path": "plugins/frontend-development/skills/ux-writing/SKILL.md",
    "group": "frontend-development",
    "constraints": {
@@ -1847,6 +2007,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for native client development: TypeScript Tauri desktop clients and iOS or Android clients connected to application backends, covering shell integration, platform lifecycle, secure storage, packaging and native testing. Applies when a desktop or mobile client is built or changed, or the discussion turns to native packaging or platform behavior.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/frontend-native-development/skills/native-client-development/SKILL.md",
    "group": "frontend-native-development",
    "constraints": {
@@ -1870,6 +2035,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for React/Next.js frontend implementation: interfaces built with the selected component system, compatible styling and supplied visual references, covering navigation, forms, styling and frontend architecture. Applies when a React or Next.js interface is built, extended or reviewed, such as a dashboard, customer application, storefront or content site.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/frontend-reactjs-development/skills/frontend-conventions/SKILL.md",
    "group": "frontend-reactjs-development",
    "constraints": {
@@ -1893,6 +2063,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Manages shadcn components and projects \u2014 adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", or \"switch to --preset\".",
+   "connections": [],
    "path": "plugins/frontend-reactjs-development/skills/shadcn/SKILL.md",
    "group": "frontend-reactjs-development",
    "constraints": {
@@ -1916,6 +2087,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Build scalable design systems with Tailwind CSS v4, design tokens, component libraries, and responsive patterns. Use when creating component libraries, implementing design systems, or standardizing UI patterns.",
+   "connections": [],
    "path": "plugins/frontend-reactjs-development/skills/tailwind-design-system/SKILL.md",
    "group": "frontend-reactjs-development",
    "constraints": {
@@ -1939,6 +2111,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
+   "connections": [],
    "path": "plugins/frontend-reactjs-development/skills/vercel-composition-patterns/SKILL.md",
    "group": "frontend-reactjs-development",
    "constraints": {
@@ -1962,6 +2135,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, Next.js pages, data fetching, bundle optimization, or performance improvements.",
+   "connections": [],
    "path": "plugins/frontend-reactjs-development/skills/vercel-react-best-practices/SKILL.md",
    "group": "frontend-reactjs-development",
    "constraints": {
@@ -1985,6 +2159,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for Go implementation: services, libraries and command-line applications, covering modules, package and API boundaries, errors, cancellation, runtime lifecycle and verification without requiring a framework. Applies when Go code is written, extended or reviewed.",
+   "connections": [],
    "path": "plugins/go-development/skills/go-conventions/SKILL.md",
    "group": "go-development",
    "constraints": {
@@ -2008,6 +2183,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Reduce Azure Kubernetes Service (AKS) spending: pod rightsizing, VPA-driven recommendations, cluster-autoscaler tuning, spot node pools, namespace-level cost visibility, and cost-anomaly detection. WHEN: rightsize pods, VPA recommendations, idle nodes, scale-down, autoscaler profile, spot nodes, cheaper compute, cost add-on, namespace cost breakdown, spending anomaly, 'my AKS bill is too high', 'is my app consuming what it requests', resource requests vs actual usage, over-provisioned workloads, spot vs on-demand, per-namespace or per-team cost allocation, 'who's spending what and why'. DO NOT USE FOR: GPU / inference cost and idle GPU pools (use aks-gpu-inference); autoscaler that is failing to scale up during an incident (use aks-troubleshooting); choosing SKUs at cluster-creation time (use aks-cluster-setup).",
+   "connections": [],
    "path": "plugins/operations-platforms/skills/aks-cost-optimization/SKILL.md",
    "group": "operations-platforms",
    "constraints": {
@@ -2031,6 +2207,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for AWS platform design: workloads across identity, network, compute, data, messaging, observability, cost, continuity and edge security, checked against current AWS documentation. Applies when the work involves IAM, VPC, ECS, EKS, Lambda, RDS, S3, SQS, SNS, CloudWatch, Route 53, WAF, Secrets Manager or another AWS service decision.",
+   "connections": [
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/operations-platforms/skills/aws-platform/SKILL.md",
    "group": "operations-platforms",
    "constraints": {
@@ -2054,6 +2235,12 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for infrastructure delivery: infrastructure and platform configuration as reconciled desired state across Kubernetes and cloud targets, covering infrastructure-as-code choice, repository structure, promotion, policy and rendered-state validation, Argo CD or Flux GitOps, drift and recovery. Applies when infrastructure is defined in code, environments are promoted or live state drifts.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
    "group": "operations-platforms",
    "constraints": {
@@ -2077,6 +2264,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for JVM resource optimization: resource efficiency, JVM memory and garbage collection, startup and shutdown, autoscaling, scheduling and resilience, measured before and after. Applies when a JVM service is set up, changes its resource profile, runs out of memory, scales poorly or is due for an optimization review.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/operations-platforms/skills/infra-jvm-optimization/SKILL.md",
    "group": "operations-platforms",
    "constraints": {
@@ -2100,6 +2292,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for Kubernetes (K8s) resources: application and infrastructure manifests, Helm charts, Kustomize overlays, probes, resource budgets, networking, rollout, controller ownership and rendered validation. Applies when design, implementation or operations involves Kubernetes objects, or a chart or manifest is written or reviewed.",
+   "connections": [
+    "discipline",
+    "security and privacy"
+   ],
    "path": "plugins/operations-platforms/skills/kubernetes-resource-engineering/SKILL.md",
    "group": "operations-platforms",
    "constraints": {
@@ -2123,6 +2319,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for Kubernetes troubleshooting: diagnosing a running workload or cluster from observed state, covering pod lifecycle, events, logs, probes, resources and scheduling, DNS and Service endpoints, network policy, storage and managed-cluster differences. Applies when pods crash, stay pending, fail probes or cannot reach each other.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/operations-platforms/skills/kubernetes-troubleshooting/SKILL.md",
    "group": "operations-platforms",
    "constraints": {
@@ -2146,6 +2346,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for SaaS billing: commercial state, entitlements and billing-provider integration, covering plans, prices, trials, upgrades, dunning, cancellation, refunds, tax and the event, reconciliation and entitlement contracts behind paid access. Applies when the discussion turns to pricing plans, paid access, subscriptions or a billing provider.",
+   "connections": [],
    "path": "plugins/saas-development/skills/saas-billing/SKILL.md",
    "group": "saas-development",
    "constraints": {
@@ -2169,6 +2370,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for SaaS dashboard design: customer and operator dashboards built around decisions, tenant context and actionable workflows, covering information architecture, metrics, tables, administration and realistic states. Applies when a SaaS dashboard or admin console is designed or improved.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/saas-development/skills/saas-dashboard-design/SKILL.md",
    "group": "saas-development",
    "constraints": {
@@ -2192,6 +2397,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for SaaS design: tenancy, organization and customer lifecycle and administration, independent of framework or billing provider. Applies when hosted-product behavior crosses identity, commercial and operating boundaries, or the discussion turns to tenants, workspaces, onboarding or account lifecycle.",
+   "connections": [
+    "discipline",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/saas-development/skills/saas-design/SKILL.md",
    "group": "saas-development",
    "constraints": {
@@ -2215,6 +2425,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for SaaS identity and access: organization authority beyond basic authentication, covering membership, roles, invitations, ownership transfer, SSO and SCIM, machine identity, support access, tenant isolation and revocation. Applies when access crosses organizations, enterprise customers or operational staff, or the discussion turns to roles, SSO or tenant isolation.",
+   "connections": [
+    "security and privacy"
+   ],
    "path": "plugins/saas-development/skills/saas-identity-and-access/SKILL.md",
    "group": "saas-development",
    "constraints": {
@@ -2238,6 +2451,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for SaaS readiness: assessing a launch, customer rollout or capability expansion against actual commitments and operating evidence, with a scoped verdict and prioritized gaps. Applies when someone asks whether a SaaS product is ready for a customer, cohort or enterprise deal.",
+   "connections": [
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/saas-development/skills/saas-readiness/SKILL.md",
    "group": "saas-development",
    "constraints": {
@@ -2261,6 +2478,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for SaaS supporting services: build, buy, adopt or defer decisions and integration contracts for analytics, email, observability, hosting and edge, marketing automation, search, queues, notifications and support. Applies when a hosted product needs one of these services, or the discussion turns to choosing or replacing a vendor.",
+   "connections": [],
    "path": "plugins/saas-development/skills/saas-supporting-services/SKILL.md",
    "group": "saas-development",
    "constraints": {
@@ -2284,6 +2502,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that turns a request, brief, ticket or conversation into testable requirements with stable IDs and observable acceptance, written to the software requirements specification or the ECR requirements section. Elicit mode draws out uncertain needs through interviews or questionnaires; synthesize mode writes up what was already agreed. Applies when the discussion turns to what a feature must do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, or a ready ticket still has loose requirements.",
+   "connections": [
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/analyze/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2307,6 +2528,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for capacity and cost analysis: measured demand and saturation, sizing, unit economics, FinOps allocation, forecasting and evidence for optimization claims. Applies when a system's load, headroom or cloud bill is in question, someone asks whether to scale up or down, or a cost or capacity claim needs measurement.",
+   "connections": [
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/analyze-capacity-cost/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2330,6 +2554,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for application configuration: how an application loads, validates and changes configuration and secrets across local, CI and production, covering source precedence, typed settings, environment parity, reload, multi-tenant defaults, feature-flag boundaries and secret-consumption failures. Applies when settings, environment variables, secrets or feature flags are added, or behave differently between environments.",
+   "connections": [
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/application-configuration/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2353,6 +2581,9 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Shared artifact model: one reference per artifact type with its contract, writing guide and example. Standing documents: PRD, software requirements specification (SRS), software design description (SDD, arc42) with C4, sequence, state-machine and data-model views, API specification (OpenAPI, AsyncAPI, GraphQL SDL, MCP schema), security and privacy design with threat analysis, test plan, UX/UI design spec, ADRs, project plan, and the developer guide (README and CONTRIBUTING). Change records: ECR, issue, pull request, release note. Also roadmap, product feedback analysis, research report, RFC, design proposal, compatibility matrix, assurance assessment, guide, runbook, incident record and postmortem. Owns homes, storage, the quality bar, assurance, the catalog, diagram lifecycle and software types. Use it to choose, write, place or check any of these documents, or when a discussion produces a topic that needs a home in one.",
+   "connections": [
+    "communication"
+   ],
    "path": "plugins/sdlc/skills/artifacts/SKILL.md",
    "group": "sdlc system",
    "constraints": {
@@ -2376,6 +2607,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+   "connections": [],
    "path": "plugins/sdlc/skills/codebase-design/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2399,6 +2631,12 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that settles a consequential solution before implementation and stops at a recorded design decision: the question, affected components, materially different options, linked artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen direction. It covers UI interactions, backend contracts, AI behavior and architecture, and records a design that a conversation already settled. Applies when the discussion turns to how something should work, boundaries, components or data ownership, comparing directions, reviewing a proposal, or an exploratory conversation reaching a technical decision.",
+   "connections": [
+    "stack",
+    "discipline",
+    "communication",
+    "security and privacy"
+   ],
    "path": "plugins/sdlc/skills/design/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2422,6 +2660,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+   "connections": [],
    "path": "plugins/sdlc/skills/diagnosing-bugs/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2445,6 +2684,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for domain modeling: sharpening a project's domain language and boundaries while designing, and recording resolved terms in a glossary or decision record. Applies when terms are overloaded or inconsistent, people use different words for the same thing, boundaries between concepts are unclear, or a naming choice has consequences.",
+   "connections": [],
    "path": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2468,6 +2708,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that repairs reported incorrect behavior and stops at a verified source change with its evidence: the intended behavior established, the defect reproduced, a focused repair and the original failure path checked. Applies when someone reports a bug, an error or a regression, behavior differs from what was intended, or an incident needs a durable code repair.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/fix/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2491,6 +2735,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Workflow for Git contributions: an isolated worktree per feature, Conventional Commits and a concise pull request to the correct repository, following existing contribution conventions and plan-only requests. Applies when feature work starts or continues on a branch, changes are committed or a pull request is prepared.",
+   "connections": [],
    "path": "plugins/sdlc/skills/git-contributions/SKILL.md",
    "group": "sdlc workflow",
    "constraints": {
@@ -2514,6 +2759,7 @@
    "explicit": true,
    "user_invocable": true,
    "description": "A relentless interview to sharpen a plan or design.",
+   "connections": [],
    "path": "plugins/sdlc/skills/grill-me/SKILL.md",
    "group": "sdlc workflow",
    "constraints": {
@@ -2537,6 +2783,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+   "connections": [],
    "path": "plugins/sdlc/skills/grilling/SKILL.md",
    "group": "sdlc workflow",
    "constraints": {
@@ -2560,6 +2807,10 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Activity that removes or bounds a concrete security or privacy weakness in a feature, diff or repository, and stops at verified remediation or a reported gap. Applies when someone asks to secure or harden something, a change handles credentials, personal data or untrusted input, or a security concern is raised about existing code.",
+   "connections": [
+    "stack",
+    "security and privacy"
+   ],
    "path": "plugins/sdlc/skills/harden/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2583,6 +2834,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that implements one agreed change or ticket in small verified increments and stops at a pushed change with green checks and every review comment settled. It prepares the work inside the ticket, gets an independent review before pushing, watches the pipeline and resolves review comments. Applies when work is ready to build, a ticket is picked up, the discussion turns from what to build to building it, or someone asks to make the change.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/implement/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2606,6 +2861,10 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Activity that assesses codebase improvement opportunities or carries out a named improvement, and stops at evidence-backed proposals or the requested verified change. Applies when the discussion turns to architecture, performance, reliability, testability, UX consistency or developer experience, code feels hard to change, or someone asks what to improve next.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/improve/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2629,6 +2888,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that decides what happens to an incoming request or ticket before delivery starts. It classifies it, removes duplicates, checks product fit, applies the Definition of Ready, shapes its requirements and assigns a risk tier (R0 to R3), and ends at ready, needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies when a ticket, issue, bug report or feature request arrives, someone asks whether a ticket is ready, or a backlog needs triage.",
+   "connections": [],
    "path": "plugins/sdlc/skills/intake/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2652,6 +2912,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that plans delivery and stops at a recorded decision, milestone or breakdown: whether and what to pursue, milestones with entry and exit criteria in the project plan, whether a milestone is ready to start, and slices and tickets that cite SRS IDs, design sections and screens. Applies when the discussion turns to what to ship first, scope, sequencing, milestones, \"are we ready to build this?\", breaking work into tickets, the backlog, estimates or a status update.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/plan/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2675,6 +2939,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for product direction: user problems, evidence and constraints turned into priorities, useful first slices, success measures and sequencing. Applies when the discussion turns to what users need, what to build first or why, how success will be measured, or new evidence changes priorities.",
+   "connections": [
+    "discipline",
+    "business and product"
+   ],
    "path": "plugins/sdlc/skills/product-direction/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2698,6 +2966,11 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for project conventions: an application repository's structure, stack constraints, agent instruction files, local setup, quality checks and delivery conventions. Applies when a project is started, organized or adopted, repository guidance, commands or agent instructions need creating or auditing, or the same correction keeps recurring.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/project-conventions/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2721,6 +2994,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for prototyping: a throwaway probe that answers one framed design question about logic, state or a user interface, and a report of what it showed. Applies when a design choice needs observed behavior or a rendered option rather than more discussion, or someone asks to try an idea quickly.",
+   "connections": [],
    "path": "plugins/sdlc/skills/prototype/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2744,6 +3018,11 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Activity that prepares, reviews or verifies an application release or deployment, whether merge-triggered continuous deployment or an explicitly authorized target action, and stops at the readiness assessment or the observed deployment outcome. It drafts the release note from history. Applies when someone asks to prepare or cut a release, write release notes, check readiness to deploy, verify a rollout or roll back; a bare request prepares and reports rather than deploying.",
+   "connections": [
+    "stack",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/sdlc/skills/release/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2767,6 +3046,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for requirements engineering: eliciting, analyzing, validating and maintaining verifiable functional and quality requirements with stable IDs and observable acceptance, for features, refactors, new systems and architecture changes. Applies when stakeholder needs conflict, behavior or failure cases are unclear, a quality target needs a number and a way to observe it, or acceptance cannot yet tell success from failure.",
+   "connections": [],
    "path": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2790,6 +3070,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for research: investigating a question against primary sources and returning traceable findings with what they establish and what they do not. Applies when facts or behavior must be verified before a planning, requirements or design decision, sources disagree, or reading work is delegated to a background agent.",
+   "connections": [],
    "path": "plugins/sdlc/skills/research/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2813,6 +3094,7 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Workflow for a session retrospective: finds the few changes to instructions, checks, navigation and tool use that would make the next session need less correction, and stops at candidates. Applies when someone asks what should change after a run, or a session needed repeated correction.",
+   "connections": [],
    "path": "plugins/sdlc/skills/retro/SKILL.md",
    "group": "sdlc workflow",
    "constraints": {
@@ -2836,6 +3118,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that reviews a code change from a context that did not write it and stops at findings. It reviews the standards and spec axes separately and reports each finding with what the code does, the problem, the smallest fix and the cost of skipping it, plus what was not checked; the risk tier sets the depth. Applies when someone asks to review a branch, pull request or diff, asks whether a change is ready to merge, or an implementation reaches its review step.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/review/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2859,6 +3145,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that runs a scoped compliance assessment and stops at an assurance assessment: applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a customer security questionnaire, or the discussion turns to lawful basis, retention, data subject rights, subprocessors or control evidence.",
+   "connections": [],
    "path": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2882,6 +3169,10 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Activity that updates supported dependencies and runtimes within authority and stops at a verified change or a reported blocker, including dependency-update pull requests with CI evidence. Applies when updates are pending, a dependency or runtime reaches end of support, a scheduled maintenance job runs, or someone asks to bump versions.",
+   "connections": [
+    "stack",
+    "security and privacy"
+   ],
    "path": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2905,6 +3196,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that coordinates an active service incident and stops at a supported mitigation or an explicit handoff: impact-led triage, reversible stabilization, causal evidence, escalation, communication and recovery verification. Applies when a service is down or degraded, users report failures in production, alerts fire, or someone asks for help with an outage.",
+   "connections": [
+    "stack",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/run-incident-response/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2928,6 +3223,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that runs a recurring operations review and stops at accountable findings or bounded remedies, covering capacity, artifact retention, backups, dependency queues, expiring access, scheduled environments and runbook ownership. Applies when a periodic review is due, the discussion turns to operational drift, expiry or cleanup, or someone asks what needs attention in production.",
+   "connections": [
+    "stack",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/run-operations-review/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2951,6 +3250,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that runs an incident postmortem and stops at supported learning actions with owners and verification criteria: evidence reconstructed, causes and response analysed, and controls checked on the real target. Applies after an incident is mitigated, when someone asks what went wrong or how to prevent it, or postmortem actions need follow-up.",
+   "connections": [
+    "stack",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/run-postmortem/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2974,6 +3277,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that turns existing user feedback and usage evidence into a product feedback analysis for a named decision, and stops at recorded findings and their limits. Applies when a shipped feature is reviewed, the discussion turns to adoption, friction, churn or unmet needs, or priorities should come from available evidence.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -2997,6 +3304,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that assesses whether named consumers can depend on a service for a launch, change or resumption, and stops at a readiness decision with evidence and gaps across reliability and SLOs, observability, security, capacity, recovery, runbooks and on-call. Applies when a launch or cutover approaches, someone asks whether a service is production ready, or a new dependency on a service is planned.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -3020,6 +3332,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that maintains credentials and vulnerabilities between feature releases and stops at verified remediation or retained residual risk: inventory, issue, rotate, revoke and retire credentials, and triage, remediate and verify findings. Applies when a scanner reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about security debt in dependencies, images or infrastructure.",
+   "connections": [
+    "stack",
+    "operations platform",
+    "security and privacy"
+   ],
    "path": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -3043,6 +3360,11 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Activity that establishes or repairs a project's technical foundations and stops at the requested foundation change with its evidence: working commands, accepted constraints, repository layout, the artifact home map and a useful first slice. Applies when a new repository is started, an existing one is adopted, commands do not work from a clean checkout, or foundations need repair.",
+   "connections": [
+    "stack",
+    "communication",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/setup/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -3066,6 +3388,12 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for software architecture: strategic structure and tactical system design derived from product outcomes, existing system evidence and operating constraints, covering boundaries, components, data ownership, runtime shape, quality attributes, reliability, observability and decisions that are expensive to reverse. Applies when the discussion turns to boundaries, services or data ownership, monolith or services, integrations, scaling or failure behavior, or a new system needs its first structure.",
+   "connections": [
+    "stack",
+    "discipline",
+    "communication",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/software-architecture/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -3089,6 +3417,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for software security and privacy design: trust boundaries, data flows, authority placement, identity, sessions, federation, machine identity, tenant and resource access, threat analysis and abuse resistance, recorded in the security and privacy design. Applies when a change introduces identities, personal or sensitive data, external inputs, integrations or new authority, or the discussion turns to who may do what, threats, permissions or privacy.",
+   "connections": [
+    "stack",
+    "security and privacy"
+   ],
    "path": "plugins/sdlc/skills/software-security/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -3112,6 +3444,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), run review, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.",
+   "connections": [],
    "path": "plugins/sdlc/skills/system/SKILL.md",
    "group": "sdlc system",
    "constraints": {
@@ -3135,6 +3468,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+   "connections": [],
    "path": "plugins/sdlc/skills/tdd/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -3158,6 +3492,11 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that connects a requested outcome to observable acceptance, selects and runs checks that can observe it, and stops at a verification result stating what was established and the remaining gaps. Applies when a change needs tests or completion evidence, someone asks whether something works or is covered, checks fail or flake, or an implementation reaches verification.",
+   "connections": [
+    "stack",
+    "discipline",
+    "operations platform"
+   ],
    "path": "plugins/sdlc/skills/test/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -3181,6 +3520,10 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Method for resilience testing: controlled failure tests for dependency outages, delays, worker loss and resource exhaustion, and verification of bounded failure handling and recovery in an authorized target. Applies when the discussion turns to what happens if a dependency fails, a timeout or retry policy needs evidence, or recovery behavior has never been exercised.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
    "path": "plugins/sdlc/skills/testing-resilience/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -3204,6 +3547,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that turns an accepted strategy into a bounded operating period: observable outcomes, strategic initiatives, OKRs, capacity, dependencies, cadence and decision rights. Applies when an accepted strategy needs objectives, initiative priorities, OKRs or a plan for the next period.",
+   "connections": [
+    "business and product"
+   ],
    "path": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3227,6 +3573,10 @@
    "explicit": true,
    "user_invocable": true,
    "description": "Business strategy method and the shared reasoning model of the strategy activities: the six strategy questions, modes, option set, evidence discipline, and the references and templates those activities load for opportunity, positioning, economics, durability and falsifiable choices.",
+   "connections": [
+    "business and product",
+    "discipline"
+   ],
    "path": "plugins/strategy/skills/business-strategy/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3250,6 +3600,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that decides who the offer is for, what it is compared with, why the customer should switch and why the claim is credible, and returns a positioning argument with proof gaps and exclusions. Applies when the discussion turns to category, differentiation, value proposition, the comparison set or why customers would choose the offer.",
+   "connections": [],
    "path": "plugins/strategy/skills/define-positioning/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3273,6 +3624,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that decides how the business captures value: who pays, for what outcome, on what metric and packaging, with what unit economics and what makes the position durable. Applies when the conversation turns to pricing, packaging, monetization, margins, the revenue model or whether the economics work.",
+   "connections": [],
    "path": "plugins/strategy/skills/design-business-model/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3296,6 +3648,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that establishes how a target customer behaves today, what the status quo costs and where a new choice would fit, and returns the ICP, jobs, status quo and evidence limits. Applies when the conversation turns to who has the problem, what they do now, interviews, workflows or jobs to be done, or when demand and pricing claims rest on an unverified customer.",
+   "connections": [
+    "discipline"
+   ],
    "path": "plugins/strategy/skills/discover-customers/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3319,6 +3674,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that builds a driver-based financial model: revenue drivers, cost structure, unit economics, runway, and conservative, base, upside and strategic-downside scenarios. Applies when the discussion turns to projections, burn, runway, sensitivities or what must be true for the numbers to work.",
+   "connections": [],
    "path": "plugins/strategy/skills/model-finances/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3342,6 +3698,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that designs a repeatable route to the chosen customer: motion, channels, launch sequence, growth loop, funnel metrics and a bounded first plan. Applies when the conversation turns to launch, channels, a sales-led or self-serve motion, acquisition, or how buyers will find and adopt the offer.",
+   "connections": [
+    "business and product"
+   ],
    "path": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3365,6 +3724,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that prepares a fundraise around a specific milestone: readiness, round size from the cash model, instrument trade-offs, investor pipeline, data room and runway. Applies when the conversation turns to raising money, round size, investors, dilution or whether to fund growth externally.",
+   "connections": [
+    "communication"
+   ],
    "path": "plugins/strategy/skills/raise-capital/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3388,6 +3750,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that re-tests an existing strategy against new evidence and records a continue, narrow, park, pivot or kill verdict. Applies at a scheduled strategy review, when a tripwire fires, when results diverge from the plan, or when someone asks whether the strategy still holds or wants it challenged.",
+   "connections": [
+    "business and product"
+   ],
    "path": "plugins/strategy/skills/review-strategy/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3411,6 +3776,9 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that scans a market, segment, competitor set or trend to the depth a decision needs, and returns the strategic implication, decision-relevant competitor profiles and evidence gaps. Applies when the conversation turns to market size, entry, competitors, substitutes, alternatives or what is changing in a market.",
+   "connections": [
+    "discipline"
+   ],
    "path": "plugins/strategy/skills/run-market-scan/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3434,6 +3802,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that commits to one integrated strategy: it compares at least three materially different options and produces an accepted or explicitly proposed strategy brief with choices, exclusions, economics, falsifiers and opportunity cost. Applies when the discussion turns to what the company should become, where to play and how to win, a choice between directions, or a pivot.",
+   "connections": [
+    "business and product",
+    "communication"
+   ],
    "path": "plugins/strategy/skills/set-strategy/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3457,6 +3829,10 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Strategy activity that decides whether a business idea or live thesis deserves more investment. Triage mode challenges the premise and returns go, investigate or stop with an assumption map; experiment mode designs, runs and interprets a test with precommitted bars. Applies when someone asks whether an idea is worth pursuing, the conversation questions a premise or its evidence, or a decisive assumption needs a pilot, interview round or live test.",
+   "connections": [
+    "business and product",
+    "stack"
+   ],
    "path": "plugins/strategy/skills/validate-idea/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3480,6 +3856,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Method for TypeScript implementation: libraries, services and clients on the accepted runtime and toolchain, covering module and compiler configuration, public types, runtime boundaries, package compatibility and verification. Applies when TypeScript code is written, extended or reviewed, or a type, build or packaging problem appears.",
+   "connections": [],
    "path": "plugins/typescript-development/skills/typescript-conventions/SKILL.md",
    "group": "typescript-development",
    "constraints": {
@@ -3503,6 +3880,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that creates or refines a responsive, theme-aware HTML architecture diagram and stops at a rendered diagram that answers the named question about structure, runtime, data or deployment. Applies when someone asks for an architecture diagram, wants to show how a system fits together, or a document needs a portable diagram.",
+   "connections": [],
    "path": "plugins/visualization/skills/architecture-diagramming/SKILL.md",
    "group": "visualization",
    "constraints": {
@@ -3526,6 +3904,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Activity that creates or refines a portable single-file HTML slide deck and stops at the requested deck with its source and rendering checked, covering narrative, visual direction, layout and optional timeline navigation. Applies when someone asks for slides, a deck or a presentation, or findings need presenting to an audience.",
+   "connections": [],
    "path": "plugins/visualization/skills/presentation-building/SKILL.md",
    "group": "visualization",
    "constraints": {
@@ -3549,6 +3928,7 @@
    "explicit": false,
    "user_invocable": true,
    "description": "Workflow that builds an explorable, standalone HTML architecture and message-flow explorer from repository evidence or a proposed design, with C4 views, sequence messages and request lifecycles kept tied to user scenarios. Applies when someone wants to explore how a service or repository works end to end, or to refine a proposed system design through these views.",
+   "connections": [],
    "path": "plugins/visualization/skills/system-flow-explorer/SKILL.md",
    "group": "visualization",
    "constraints": {
