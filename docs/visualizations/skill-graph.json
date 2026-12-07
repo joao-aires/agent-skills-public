@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "45d3eae9",
+  "digest": "cc616869",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -28,7 +28,7 @@
   ]
  },
  "counts": {
-  "capabilities": 143,
+  "capabilities": 142,
   "records": 33,
   "work": 9,
   "edges": 117,
@@ -44,8 +44,8 @@
    "catalog": 74,
    "matrix": 10
   },
-  "mentions": 207,
-  "isolated_capabilities": 93,
+  "mentions": 200,
+  "isolated_capabilities": 92,
   "linked_capabilities": 50
  },
  "groups": [
@@ -332,7 +332,6 @@
     "review-strategy",
     "run-market-scan",
     "set-strategy",
-    "test-assumptions",
     "validate-idea"
    ]
   },
@@ -3518,29 +3517,6 @@
    "out_degree": 0
   },
   {
-   "id": "test-assumptions",
-   "label": "test-assumptions",
-   "abstraction": "capability",
-   "kind": "activity",
-   "plugin": "strategy",
-   "phase": "cross-phase",
-   "pack": "product",
-   "role": "task",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Design and interpret experiments that buy a specific decision: tie each test to an assumption, precommit the bar, grade the evidence and choose persevere, narrow, repackage, pivot, park or stop. Use when a live thesis needs behavioural evidence; use validate-idea for premise triage.",
-   "path": "plugins/strategy/skills/test-assumptions/SKILL.md",
-   "group": "strategy",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 0,
-   "in_degree": 0,
-   "out_degree": 0
-  },
-  {
    "id": "validate-idea",
    "label": "validate-idea",
    "abstraction": "capability",
@@ -3553,7 +3529,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Decide whether an early business idea deserves more investment. Challenge the premise, inventory existing evidence, map the decisive assumptions and return go, investigate or stop; use before interviews, pilots or build work, since this activity runs no experiments.",
+   "description": "Strategy activity that decides whether a business idea or live thesis deserves more investment. Triage mode challenges the premise and returns go, investigate or stop with an assumption map; experiment mode designs, runs and interprets a test with precommitted bars. Applies when someone asks whether an idea is worth pursuing, the conversation questions a premise or its evidence, or a decisive assumption needs a pilot, interview round or live test.",
    "path": "plugins/strategy/skills/validate-idea/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -6597,7 +6573,7 @@
   },
   {
    "from": "build-strategic-roadmap",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
    "line": 49
   },
@@ -6651,39 +6627,33 @@
   },
   {
    "from": "business-strategy",
-   "to": "test-assumptions",
+   "to": "set-strategy",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
    "line": 50
   },
   {
    "from": "business-strategy",
-   "to": "set-strategy",
+   "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
    "line": 51
   },
   {
    "from": "business-strategy",
-   "to": "build-strategic-roadmap",
+   "to": "review-strategy",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
    "line": 52
   },
   {
    "from": "business-strategy",
-   "to": "review-strategy",
+   "to": "raise-capital",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
    "line": 53
   },
   {
    "from": "business-strategy",
-   "to": "raise-capital",
-   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 54
-  },
-  {
-   "from": "business-strategy",
    "to": "model-finances",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 55
+   "line": 54
   },
   {
    "from": "define-positioning",
@@ -6705,7 +6675,7 @@
   },
   {
    "from": "define-positioning",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
    "line": 49
   },
@@ -6735,7 +6705,7 @@
   },
   {
    "from": "design-business-model",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
    "line": 49
   },
@@ -6759,19 +6729,13 @@
   },
   {
    "from": "discover-customers",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
    "line": 49
   },
   {
    "from": "discover-customers",
    "to": "design-business-model",
-   "file": "plugins/strategy/skills/discover-customers/SKILL.md",
-   "line": 49
-  },
-  {
-   "from": "discover-customers",
-   "to": "validate-idea",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
    "line": 49
   },
@@ -6819,7 +6783,7 @@
   },
   {
    "from": "plan-go-to-market",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
    "line": 49
   },
@@ -6873,7 +6837,7 @@
   },
   {
    "from": "review-strategy",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
    "line": 49
   },
@@ -6927,7 +6891,7 @@
   },
   {
    "from": "run-market-scan",
-   "to": "test-assumptions",
+   "to": "validate-idea",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
    "line": 49
   },
@@ -6963,75 +6927,45 @@
   },
   {
    "from": "set-strategy",
-   "to": "test-assumptions",
-   "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 49
-  },
-  {
-   "from": "test-assumptions",
-   "to": "business-strategy",
-   "file": "plugins/strategy/skills/test-assumptions/SKILL.md",
-   "line": 17
-  },
-  {
-   "from": "test-assumptions",
    "to": "validate-idea",
-   "file": "plugins/strategy/skills/test-assumptions/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "test-assumptions",
-   "to": "set-strategy",
-   "file": "plugins/strategy/skills/test-assumptions/SKILL.md",
-   "line": 38
-  },
-  {
-   "from": "test-assumptions",
-   "to": "set-strategy",
-   "file": "plugins/strategy/skills/test-assumptions/SKILL.md",
-   "line": 49
-  },
-  {
-   "from": "test-assumptions",
-   "to": "review-strategy",
-   "file": "plugins/strategy/skills/test-assumptions/SKILL.md",
-   "line": 49
-  },
-  {
-   "from": "test-assumptions",
-   "to": "build-strategic-roadmap",
-   "file": "plugins/strategy/skills/test-assumptions/SKILL.md",
+   "file": "plugins/strategy/skills/set-strategy/SKILL.md",
    "line": 49
   },
   {
    "from": "validate-idea",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
-   "line": 17
+   "line": 23
+  },
+  {
+   "from": "validate-idea",
+   "to": "set-strategy",
+   "file": "plugins/strategy/skills/validate-idea/SKILL.md",
+   "line": 76
   },
   {
    "from": "validate-idea",
    "to": "discover-customers",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
-   "line": 49
+   "line": 78
   },
   {
    "from": "validate-idea",
    "to": "run-market-scan",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
-   "line": 49
+   "line": 78
   },
   {
    "from": "validate-idea",
-   "to": "test-assumptions",
+   "to": "review-strategy",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
-   "line": 49
+   "line": 78
   },
   {
    "from": "validate-idea",
-   "to": "set-strategy",
+   "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
-   "line": 49
+   "line": 78
   }
  ]
 }

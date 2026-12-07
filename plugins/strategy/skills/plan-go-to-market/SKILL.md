@@ -46,4 +46,4 @@ Frame the decision: which motion and channels should reach this buyer now, what 
 
 ## Stop and hand off
 
-Stop at the commercial plan. Do not commit product scope, feature dates or a delivery roadmap, and do not treat a launch date as a strategy milestone. Hand capacity and strategic initiatives to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), channel or launch hypotheses to [test-assumptions](../test-assumptions/SKILL.md), and model consistency to [model-finances](../model-finances/SKILL.md).
+Stop at the commercial plan. Do not commit product scope, feature dates or a delivery roadmap, and do not treat a launch date as a strategy milestone. Hand capacity and strategic initiatives to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), channel or launch hypotheses to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and model consistency to [model-finances](../model-finances/SKILL.md).

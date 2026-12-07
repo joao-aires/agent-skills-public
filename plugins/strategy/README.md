@@ -27,13 +27,13 @@ Start from the user's question, not from the reference tree.
 
 | User question | Activity | Typical output |
 | --- | --- | --- |
-| Is this idea coherent enough to pursue? | [validate-idea](skills/validate-idea/SKILL.md) | Premise, evidence, assumption ledger, go/investigate/stop |
+| Is this idea coherent enough to pursue? | [validate-idea](skills/validate-idea/SKILL.md), triage mode | Premise, evidence, assumption ledger, go/investigate/stop |
 | Who has the problem, and what do they do today? | [discover-customers](skills/discover-customers/SKILL.md) | ICP, status quo, jobs, evidence limits |
 | What does the market or competition look like? | [run-market-scan](skills/run-market-scan/SKILL.md) | Market, segment, competitor profiles, opening |
 | What is our position and value claim? | [define-positioning](skills/define-positioning/SKILL.md) | Category, alternatives, value, proof, switching anxiety |
 | How do we capture value and make the economics work? | [design-business-model](skills/design-business-model/SKILL.md) | Model, pricing, packaging, unit economics, durability |
 | How do we reach and launch to the buyer? | [plan-go-to-market](skills/plan-go-to-market/SKILL.md) | Motion, channels, launch sequence, funnel, first plan |
-| What evidence would change our mind? | [test-assumptions](skills/test-assumptions/SKILL.md) | Test design, precommitted bars, evidence grade, decision |
+| What evidence would change our mind? | [validate-idea](skills/validate-idea/SKILL.md), experiment mode | Test design, precommitted bars, evidence grade, decision |
 | What should the strategy be? | [set-strategy](skills/set-strategy/SKILL.md) | Integrated choices, exclusions, falsifiers, brief |
 | What are the strategic initiatives and OKRs? | [build-strategic-roadmap](skills/build-strategic-roadmap/SKILL.md) | Outcomes, initiative portfolio, capacity, cadence |
 | Does the strategy still hold? | [review-strategy](skills/review-strategy/SKILL.md) | Tripwires, challenge, continue/narrow/park/pivot/kill |
@@ -68,7 +68,7 @@ These are local working records, not contracts in the SDLC artifact system. Adap
 | --- | --- | --- | --- |
 | Strategy brief | [strategy-brief.md](skills/business-strategy/assets/strategy-brief.md) | [strategy brief guide](skills/business-strategy/references/strategy-brief-guide.md) | Project strategy records |
 | Competitive analysis | [competitive-analysis.md](skills/business-strategy/assets/competitive-analysis.md) | [competitive analysis guide](skills/run-market-scan/references/competitive-analysis-guide.md) | Alongside the market scan or strategy brief |
-| Validation plan and bet record | [validation-plan.md](skills/business-strategy/assets/validation-plan.md), [bet-record.md](skills/business-strategy/assets/bet-record.md) | [test-assumptions](skills/test-assumptions/SKILL.md) | Strategy state or decision log |
+| Validation plan and bet record | [validation-plan.md](skills/business-strategy/assets/validation-plan.md), [bet-record.md](skills/business-strategy/assets/bet-record.md) | [validate-idea](skills/validate-idea/SKILL.md) | Strategy state or decision log |
 | GTM plan | [gtm-plan.md](skills/business-strategy/assets/gtm-plan.md) | [plan-go-to-market](skills/plan-go-to-market/SKILL.md) | Commercial planning record |
 | Operating plan | [operating-plan.md](skills/business-strategy/assets/operating-plan.md) | [build-strategic-roadmap](skills/build-strategic-roadmap/SKILL.md) | Operating record for the period |
 | Capital plan | [capital-plan.md](skills/business-strategy/assets/capital-plan.md) | [raise-capital](skills/raise-capital/SKILL.md) | Finance and fundraising records |
@@ -77,9 +77,9 @@ These are local working records, not contracts in the SDLC artifact system. Adap
 
 ## Reading paths
 
-1. **Early idea** → [validate-idea](skills/validate-idea/SKILL.md) → [discover-customers](skills/discover-customers/SKILL.md) → [test-assumptions](skills/test-assumptions/SKILL.md) → [set-strategy](skills/set-strategy/SKILL.md).
+1. **Early idea** → [validate-idea](skills/validate-idea/SKILL.md) → [discover-customers](skills/discover-customers/SKILL.md) → validate-idea in experiment mode → [set-strategy](skills/set-strategy/SKILL.md).
 2. **Strategy decision** → [run-market-scan](skills/run-market-scan/SKILL.md) → [define-positioning](skills/define-positioning/SKILL.md) → [design-business-model](skills/design-business-model/SKILL.md) → [set-strategy](skills/set-strategy/SKILL.md) → [build-strategic-roadmap](skills/build-strategic-roadmap/SKILL.md).
-3. **Launch** → [plan-go-to-market](skills/plan-go-to-market/SKILL.md) → [model-finances](skills/model-finances/SKILL.md) → [test-assumptions](skills/test-assumptions/SKILL.md).
+3. **Launch** → [plan-go-to-market](skills/plan-go-to-market/SKILL.md) → [model-finances](skills/model-finances/SKILL.md) → [validate-idea](skills/validate-idea/SKILL.md) in experiment mode.
 4. **Ongoing strategy** → [review-strategy](skills/review-strategy/SKILL.md) → [set-strategy](skills/set-strategy/SKILL.md) when a choice changes.
 5. **Fundraising** → [model-finances](skills/model-finances/SKILL.md) → [raise-capital](skills/raise-capital/SKILL.md).
 

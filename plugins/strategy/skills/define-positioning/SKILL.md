@@ -46,4 +46,4 @@ Frame the decision: which customer, comparison set, category frame and value cla
 
 ## Stop and hand off
 
-Stop at the positioning argument. Do not produce campaign copy, a brand system or a pricing decision here. Hand pricing and packaging implications to [design-business-model](../design-business-model/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), proof tests to [test-assumptions](../test-assumptions/SKILL.md), and an integrated strategy choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the positioning argument. Do not produce campaign copy, a brand system or a pricing decision here. Hand pricing and packaging implications to [design-business-model](../design-business-model/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), proof tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and an integrated strategy choice to [set-strategy](../set-strategy/SKILL.md).

@@ -46,4 +46,4 @@ Do not invent personas, quotes, segments, percentages or willingness-to-pay clai
 
 ## Stop and hand off
 
-Stop when the customer reality is sharp enough to change a segment, offer or decision. Hand positioning to [define-positioning](../define-positioning/SKILL.md), demand tests to [test-assumptions](../test-assumptions/SKILL.md), and pricing or model questions to [design-business-model](../design-business-model/SKILL.md). Return changed assumptions to [validate-idea](../validate-idea/SKILL.md) or [set-strategy](../set-strategy/SKILL.md).
+Stop when the customer reality is sharp enough to change a segment, offer or decision. Hand positioning to [define-positioning](../define-positioning/SKILL.md), demand tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and pricing or model questions to [design-business-model](../design-business-model/SKILL.md). Return changed assumptions to validate-idea triage or to [set-strategy](../set-strategy/SKILL.md).

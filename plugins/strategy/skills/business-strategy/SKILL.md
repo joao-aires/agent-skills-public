@@ -41,13 +41,12 @@ This skill owns the strategy logic: the six questions, modes, evidence disciplin
 
 | Request | Activity |
 |---|---|
-| Is this idea worth more investment? | [validate-idea](../validate-idea/SKILL.md) |
+| Is this idea worth more investment, and what experiment would prove or disprove it? | [validate-idea](../validate-idea/SKILL.md) (triage or experiment mode) |
 | Who is the customer, and what do they do today? | [discover-customers](../discover-customers/SKILL.md) |
 | What does the market, segment or competition look like? | [run-market-scan](../run-market-scan/SKILL.md) |
 | What is our position, category and value claim? | [define-positioning](../define-positioning/SKILL.md) |
 | How do we charge, package and make the economics work? | [design-business-model](../design-business-model/SKILL.md) |
 | How do we reach and launch to the buyer? | [plan-go-to-market](../plan-go-to-market/SKILL.md) |
-| What experiment would prove or disprove this? | [test-assumptions](../test-assumptions/SKILL.md) |
 | What should the strategy be, and what are we excluding? | [set-strategy](../set-strategy/SKILL.md) |
 | What are the strategic initiatives, OKRs and capacity? | [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md) |
 | Does the strategy still hold, and should we pivot or stop? | [review-strategy](../review-strategy/SKILL.md) |

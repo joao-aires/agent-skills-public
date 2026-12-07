@@ -4,7 +4,7 @@ The collection separates three things that are easy to confuse: the work someone
 
 Design is typed by **component**: frontend, backend, AI or library/CLI. [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) defines the evidence a design needs for each. A software type is not a skill label, a project-wide category or a reason to split a plugin. Work may keep several threads open at once. [Engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, parallel threads and reopens.
 
-The repository builds 21 independently selectable plugins: 9 generic capability packages and 12 technical packages, containing 143 skills. `sdlc` is the default build and bundles no technical skills. Each plugin declares its pack once in `plugin.json`. Its skills inherit that pack. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill. Distribution uses complete built plugins.
+The repository builds 21 independently selectable plugins: 9 generic capability packages and 12 technical packages, containing 142 skills. `sdlc` is the default build and bundles no technical skills. Each plugin declares its pack once in `plugin.json`. Its skills inherit that pack. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill. Distribution uses complete built plugins.
 
 ## Kinds of guidance
 

@@ -46,4 +46,4 @@ Frame the decision: which business model, pricing metric and packaging should th
 
 ## Stop and hand off
 
-Stop at the model and its economics. Do not build the full multi-year financial model, launch the motion or change live prices. Hand the driver-based model and runway to [model-finances](../model-finances/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), willingness-to-pay tests to [test-assumptions](../test-assumptions/SKILL.md), and the integrated choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the model and its economics. Do not build the full multi-year financial model, launch the motion or change live prices. Hand the driver-based model and runway to [model-finances](../model-finances/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), willingness-to-pay tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and the integrated choice to [set-strategy](../set-strategy/SKILL.md).

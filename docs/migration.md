@@ -139,6 +139,7 @@ The `strategy` plugin keeps its activities and folds its supporting skills into 
 | --- | --- |
 | `craft-competitive-analysis` | The [competitive analysis guide](../plugins/strategy/skills/run-market-scan/references/competitive-analysis-guide.md), a reference of `run-market-scan` |
 | `craft-strategy-brief` | The [strategy brief guide](../plugins/strategy/skills/business-strategy/references/strategy-brief-guide.md), a reference of `business-strategy` |
+| `test-assumptions` | [validate-idea](../plugins/strategy/skills/validate-idea/SKILL.md) in experiment mode; triage mode keeps the former premise check |
 
 ## Legacy links
 

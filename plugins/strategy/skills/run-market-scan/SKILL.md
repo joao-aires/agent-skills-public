@@ -46,4 +46,4 @@ Convert the prompt into a question with a decision attached, and state the marke
 
 ## Stop and hand off
 
-Stop at the market and competitive implication. Do not write the positioning statement, choose the strategy, design the model or commit to entry. Hand positioning to [define-positioning](../define-positioning/SKILL.md), business-model and entry-structure choices to [design-business-model](../design-business-model/SKILL.md), the strategy decision to [set-strategy](../set-strategy/SKILL.md), and testable market claims to [test-assumptions](../test-assumptions/SKILL.md).
+Stop at the market and competitive implication. Do not write the positioning statement, choose the strategy, design the model or commit to entry. Hand positioning to [define-positioning](../define-positioning/SKILL.md), business-model and entry-structure choices to [design-business-model](../design-business-model/SKILL.md), the strategy decision to [set-strategy](../set-strategy/SKILL.md), and testable market claims to [validate-idea](../validate-idea/SKILL.md) in experiment mode.
