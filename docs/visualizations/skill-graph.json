@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "cc616869",
+  "digest": "3396e086",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -3297,13 +3297,13 @@
    "role": "support",
    "scope": "generic",
    "origin": "local",
-   "explicit": false,
+   "explicit": true,
    "user_invocable": true,
-   "description": "Expertise and methods for business strategy. Develop, evaluate, compare, and continuously update business and product strategy from first principles. Use for startup ideas, business plans, market entry, wedge/beachhead selection, positioning, competitive analysis, economic power and value capture, market structure, customer behavior and culture, future-market scenarios, TAM/SAM/SOM, pricing, go-to-market, monetization, open-source commercialization, unit economics, moats, strategic control points, revenue scenarios, valuation, named strategy frameworks, or when the user wants to determine what a product or company should become. Treat the user's initial concept as a hypothesis, not the strategy. It informs the activity that composes it; that activity owns the decision and stopping point.",
+   "description": "Business strategy method and the shared reasoning model of the strategy activities: the six strategy questions, modes, option set, evidence discipline, and the references and templates those activities load for opportunity, positioning, economics, durability and falsifiable choices.",
    "path": "plugins/strategy/skills/business-strategy/SKILL.md",
    "group": "strategy",
    "constraints": {
-    "invocation": "model-invoked"
+    "invocation": "explicit-only"
    },
    "degree": 0,
    "in_degree": 0,
@@ -6593,67 +6593,67 @@
    "from": "business-strategy",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 44
+   "line": 41
   },
   {
    "from": "business-strategy",
    "to": "discover-customers",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 45
+   "line": 42
   },
   {
    "from": "business-strategy",
    "to": "run-market-scan",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 46
+   "line": 43
   },
   {
    "from": "business-strategy",
    "to": "define-positioning",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 47
+   "line": 44
   },
   {
    "from": "business-strategy",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 48
+   "line": 45
   },
   {
    "from": "business-strategy",
    "to": "plan-go-to-market",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 49
+   "line": 46
   },
   {
    "from": "business-strategy",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 50
+   "line": 47
   },
   {
    "from": "business-strategy",
    "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 51
+   "line": 48
   },
   {
    "from": "business-strategy",
    "to": "review-strategy",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 52
+   "line": 49
   },
   {
    "from": "business-strategy",
    "to": "raise-capital",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 53
+   "line": 50
   },
   {
    "from": "business-strategy",
    "to": "model-finances",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 54
+   "line": 51
   },
   {
    "from": "define-positioning",

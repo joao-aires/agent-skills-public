@@ -28,6 +28,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - The artifact catalog separates standing documents from change records, gives a one-page view of the standing set (generated from the type references), routes topics to the document that owns them and states that there are no topic documents. Software types now say which design description sections and standing documents each component type requires.
 - Strategy: `craft-competitive-analysis` is now a reference of `run-market-scan`, and `craft-strategy-brief` a reference of `business-strategy`. See [migration](docs/migration.md#strategy-consolidation).
 - Strategy: `test-assumptions` merges into `validate-idea`, which now has a triage mode and an experiment mode.
+- Strategy: `business-strategy` is the plugin's shared reasoning model. The agent no longer selects it on its own; the strategy activities read it and carry the routing. It reaches product and research expertise by capability through a `## Composition` section instead of naming `sdlc` skills.
 
 ## Versioning
 

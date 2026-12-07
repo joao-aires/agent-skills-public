@@ -48,7 +48,6 @@ Start from the user's question, not from the reference tree.
 | --- | --- | --- | --- | --- |
 | [business-strategy](skills/business-strategy/SKILL.md) | method | Strategy logic: six questions, modes, evidence discipline, references | Strategy analysis and recommendation | The execution plan or product scope |
 | Trigger activities | activity | One requested decision each, with its inputs, output and handoff | The named stopping point | Strategy logic they link to instead of restating |
-| `product-direction` (sdlc) | method | Product problems, slices, success measures within an accepted strategy | The product decision | Business direction, pricing or market choice |
 
 ## How it materialized
 
@@ -86,7 +85,7 @@ These are local working records, not contracts in the SDLC artifact system. Adap
 ## Boundaries
 
 - **SDLC boundary.** Product direction, the PRD, the product roadmap, engineering change records and release plans are outside this plugin. They must remain consistent with an accepted strategy; they are not produced here.
-- **Product boundary.** `product-direction` in `sdlc` decides which product problem and slice to pursue within accepted strategy. It can supply evidence that reopens a strategy question but does not choose the business direction.
+- **Product boundary.** Product management expertise, such as the product direction method in `sdlc`, decides which product problem and slice to pursue within accepted strategy. It can supply evidence that reopens a strategy question but does not choose the business direction.
 - **No artifact contracts.** The records in `assets/` are starting shapes. This package adds no artifact types, homes or evidence contracts to the SDLC model.
 - **No fabricated evidence.** Customer quotes, market sizes, purchase intent, competitor capability and unit economics must be observed, cited or labelled as assumptions. A framework structures reasoning; it does not prove a market fact.
 - **No permission implied.** A recommendation is not an accepted commitment. Only the decision owner's acceptance makes a strategy or a price change authoritative.

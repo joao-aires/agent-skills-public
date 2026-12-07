@@ -1,20 +1,17 @@
 ---
 name: business-strategy
 description: >-
-  Expertise and methods for business strategy. Develop, evaluate, compare, and continuously
-  update business and product strategy from first principles. Use for startup ideas, business
-  plans, market entry, wedge/beachhead selection, positioning, competitive analysis, economic
-  power and value capture, market structure, customer behavior and culture, future-market
-  scenarios, TAM/SAM/SOM, pricing, go-to-market, monetization, open-source commercialization,
-  unit economics, moats, strategic control points, revenue scenarios, valuation, named
-  strategy frameworks, or when the user wants to determine what a product or company should
-  become. Treat the user's initial concept as a hypothesis, not the strategy. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Business strategy method and the shared reasoning model of the strategy activities: the six
+  strategy questions, modes, option set, evidence discipline, and the references and templates
+  those activities load for opportunity, positioning, economics, durability and falsifiable
+  choices.
+user-invocable: true
+disable-model-invocation: true
 metadata:
   kind: method
   domain: product
   phase: planning
-  version: '2.5'
+  version: '2.6'
   scope: generic
   invocation: user
   references: ../../references/sources.md
@@ -22,7 +19,7 @@ metadata:
 
 # Business Strategy
 
-Establish the reasoning for the business's opportunity, playing field, advantage and value capture. The strategy activity that composes this method owns the brief, the decision and the stopping point. This is a **strategy-thinking system**, not a consulting-report checklist.
+Establish the reasoning for the business's opportunity, playing field, advantage and value capture. This is the shared reasoning model of the strategy activities: an activity reads it, and that activity owns the brief, the decision and the stopping point. It is a **strategy-thinking system**, not a consulting-report checklist.
 
 The objective is to determine:
 
@@ -33,11 +30,11 @@ The objective is to determine:
 - why the advantage can persist;
 - what evidence should cause the strategy to change.
 
-For product scope, prioritization, first useful slices and success measures within an accepted strategy, use installed `product-direction` expertise. This skill retains business direction, competitive position, economics and value-capture decisions. Product evidence can reopen strategy without making every feature a new strategy engagement.
+This skill retains business direction, competitive position, economics and value-capture decisions. Product scope, priorities and success measures within an accepted strategy belong to product work; see [Composition](#composition). Product evidence can reopen strategy without making every feature a new strategy engagement.
 
-## Trigger Activities
+## Strategy activities
 
-This skill owns the strategy logic: the six questions, modes, evidence discipline and references. Start from the request through the thin activity that owns its stopping point and handoff. Load only the references that activity needs.
+This skill owns the strategy logic: the six questions, modes, evidence discipline and references. The activities carry the routing: each owns a request, its stopping point and its handoff, and loads only the references it needs. When this skill is invoked directly, start from the activity that owns the question.
 
 | Request | Activity |
 |---|---|
@@ -129,9 +126,9 @@ The names `strategy-state.md` and `decision-log.md` below denote those roles. If
 
 ## Durable Outputs
 
-A strategy engagement may leave durable records such as the **strategy brief** — the current choices, economics, exclusions, assumptions and falsifiers — and the **market and competitive analysis** that supports it. Keep them consistent with the persistent state. Use `assets/strategy-brief.md` as a starting structure when no accepted brief exists. A bounded question can stay in the conversation. When writing or reviewing the brief, read the [strategy brief guide](references/strategy-brief-guide.md). When shaping a competitive analysis, read the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md). When a market or competitive analysis needs a durable, reviewable record, use the SDLC `research-report` contract rather than inventing a second artifact type. Until an artifact contract exists, keep the brief in `strategy-state.md`.
+A strategy engagement may leave durable records such as the **strategy brief** — the current choices, economics, exclusions, assumptions and falsifiers — and the **market and competitive analysis** that supports it. Keep them consistent with the persistent state. Use `assets/strategy-brief.md` as a starting structure when no accepted brief exists. A bounded question can stay in the conversation. When writing or reviewing the brief, read the [strategy brief guide](references/strategy-brief-guide.md). When shaping a competitive analysis, read the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md). When a market or competitive analysis needs a durable, reviewable record, use an installed research report contract rather than inventing a second artifact type. Until an artifact contract exists, keep the brief in `strategy-state.md`.
 
-Product requirements, product roadmaps and engineering change records belong to the development lifecycle (SDLC). Strategy-level outcome and economic measures belong to the operating plan. Product success measures within an accepted strategy belong to `product-direction` in `sdlc`. This skill supplies the direction those artifacts must remain consistent with. It does not produce a second copy of them.
+Product requirements, product roadmaps and engineering change records belong to the development lifecycle (SDLC). Strategy-level outcome and economic measures belong to the operating plan. Product success measures within an accepted strategy belong to product work. This skill supplies the direction those artifacts must remain consistent with. It does not produce a second copy of them.
 
 # Six Fundamental Strategy Questions
 
@@ -510,3 +507,10 @@ Avoid:
 - ending without specifying what would change the recommendation.
 
 The goal is not maximum analytical coverage. It is a better strategic decision with the minimum analysis needed to earn it.
+
+## Composition
+
+- **Business and product.** For product scope, priorities, first useful slices and success measures within an accepted strategy, use installed product management expertise when it is available.
+- **Discipline.** For a durable market or competitive record, use installed research expertise and its report contract when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.
