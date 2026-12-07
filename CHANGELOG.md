@@ -50,6 +50,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - The `sdlc` README describes only the plugin's own activity, artifact, plane and home models and links concepts for the rest. Its artifact graph no longer uses a `coordinates` relation, which is not in the vocabulary.
 - User guides, the root README and the artifact graph diagram use the current activity and artifact names, with intake, milestones in `plan`, `review` and the greenfield path; the root README gains a starting path from `intake` to `release`.
 - The migration page groups every rename from the Conditor restructure in one section.
+- Bundle versions are bumped for every bundle whose packaged content changed: a major version for `sdlc` and a minor version for `frontend-development`, because skills were renamed or removed; a minor version for `strategy`; patch versions for `ai-development`, `ai-python-development`, `backend-development`, `backend-python-development`, `development-tooling`, `documentation`, `operations-platforms`, `saas-development` and `visualization`, whose references and READMEs follow the new names.
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
 ## Versioning
