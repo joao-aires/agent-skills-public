@@ -35,17 +35,17 @@ For Codex and ChatGPT desktop, the local route needs a marketplace entry rather 
 
 ## Load them in your client
 
-Open the application repository or an empty project workspace. The `claude-marketplace` distribution branch contains built bundles, a Claude Code catalog at `.claude-plugin/marketplace.json` and a Codex catalog at `.agents/plugins/marketplace.json`. They reference the same complete packages. The [publish workflow](../.github/workflows/publish-claude-marketplace.yml) runs the full validation workflow at the same revision before publishing from `main`; a failed validation prevents publication. Publications retain Git history so an existing clone can fast-forward, and remove files no longer present in the build. Forks publish under their own owner when their Actions configuration permits it.
+Open the application repository or an empty project workspace. The repository's default branch holds a Claude Code catalog at `.claude-plugin/marketplace.json` whose entries install the built bundles from the distribution branch. The `claude-marketplace` distribution branch contains built bundles, a Claude Code catalog at `.claude-plugin/marketplace.json` and a Codex catalog at `.agents/plugins/marketplace.json`. They reference the same complete packages. The [publish workflow](../.github/workflows/publish-claude-marketplace.yml) runs the full validation workflow at the same revision before publishing from `main`; a failed validation prevents publication. Publications retain Git history so an existing clone can fast-forward, and remove files no longer present in the build. Forks publish under their own owner when their Actions configuration permits it.
 
 The client routes below cite primary documentation or, for Antigravity, a local trial note. Catalog generation and resource closure are tested locally; installation, discovery and updates in each native client still need verification for your installed version. Marketplace publication is separate from listing in a public plugin directory.
 
 ## Compatibility matrix
 
-"Unverified" means the route has no recorded install-and-discovery run here. "Documented" means the client's primary documentation describes the route and the package shape is compatible. Every route in this table is unverified in this repository; the [evidence page](evidence.md) explains what the checks do establish.
+"Unverified" means the route has no recorded install-and-discovery run here. "Documented" means the client's primary documentation describes the route and the package shape is compatible. Only the Claude Code marketplace install has a recorded check; the [evidence page](evidence.md) explains what the checks do establish.
 
 | Client | Route | Verification | Source |
 | --- | --- | --- | --- |
-| Claude Code | Published marketplace, then `claude plugin install` | Unverified; route documented | [Claude Code plugins](https://code.claude.com/docs/en/discover-plugins) |
+| Claude Code | Repository marketplace, then `claude plugin install` | Install checked with Claude Code 2.1.337 on 2026-12-07 (`sdlc` 2.0.0 with 40 skills, `strategy` 0.4.0 with 12); discovery in a session unverified | [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) |
 | Claude Code | Local build with `--plugin-dir` | Unverified; route documented | [Claude Code CLI reference](https://code.claude.com/docs/en/plugins/cli-reference) |
 | Codex | Published marketplace with `--ref claude-marketplace` | Unverified; route documented | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) |
 | ChatGPT desktop | Repo or personal marketplace entry | Unverified; host documented | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) |
@@ -58,12 +58,14 @@ The client routes below cite primary documentation or, for Antigravity, a local 
 
 ### Claude Code
 
-Add the published marketplace and install a bundle:
+Add the marketplace and install a bundle:
 
 ```bash
-claude plugin marketplace add joao-aires/agent-skills-public#claude-marketplace
+claude plugin marketplace add joao-aires/agent-skills-public
 claude plugin install sdlc@agent-skills-public
 ```
+
+Both catalogs install the same built bundles. The default-branch catalog fetches each bundle from the `claude-marketplace` branch as a `git-subdir` source; `joao-aires/agent-skills-public#claude-marketplace` reads the distribution branch's own catalog directly and still works. Both are named `agent-skills-public`, so add only one. Right after a merge, the default-branch catalog can list a version that the distribution branch publishes a few minutes later.
 
 Choose `/sdlc:system` in a new session for help choosing an activity, or request one directly, such as `/sdlc:implement`. Install additional bundles by qualified name, such as `strategy@agent-skills-public`.
 

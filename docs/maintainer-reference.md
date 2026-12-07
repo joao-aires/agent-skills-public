@@ -35,6 +35,7 @@ python scripts/check_collection.py
 npm --prefix evals run lint
 python scripts/artifact_registry.py --check
 python scripts/ports.py --check
+python scripts/build_plugin_marketplaces.py --repository . --check
 python scripts/skill_map.py --inventory
 # Regenerate a Mermaid diagram (requires Node/npx and a local Chrome):
 # PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -46,6 +47,8 @@ python -m unittest discover -s tests -v
 CI builds all pinned bundles and each independently, checks inventories, notices, local-resource parity and duplicate names, and runs explorer smoke checks. Build the complete collection with `python scripts/build_plugins.py --all --destination <new-destination>`, then run `python scripts/check_collection.py --built <destination>`. For a selected build, repeat the checker's `--plugin` arguments to identify its expected packages. The checker rejects missing or extra packages, escaping or transitively missing owned resources, and missing acquisition-framing context. The link checker covers maintained Markdown guides and entry points; it does not fetch external URLs or parse every preserved resource example. Render changed diagrams separately. Evaluation-definition checks validate structure and flow references; behavioral trials remain explicit, separately recorded runs. Packaging checks do not establish application behavior.
 
 The [marketplace publisher](../.github/workflows/publish-claude-marketplace.yml) calls this validation workflow at its own revision before publishing from `main`. It builds complete packages and uses `scripts/build_plugin_marketplaces.py` to add Claude Code and Codex catalogs. Only the publication job has repository write permission; failed validation prevents it from running, including a manual dispatch.
+
+The repository root also holds a Claude Code catalog, `.claude-plugin/marketplace.json`, so `claude plugin marketplace add joao-aires/agent-skills-public` works from the default branch. It is generated from the source manifests: each entry is a `git-subdir` source for the built bundle on the `claude-marketplace` branch, never `plugins/<name>`, because source directories hold unadapted upstream snapshots. Regenerate it with `python scripts/build_plugin_marketplaces.py --repository .` after adding a bundle or changing a manifest's name, description or version; CI and a unit test fail when it is stale. A fork that wants its own root catalog regenerates it with `--url` set to its repository and keeps that URL in the CI check. Between a merge and the next publication the root catalog can list a version the branch has not published yet.
 
 The generated `claude-marketplace` branch is distribution output; never edit it by hand. Each publication retains its parent commit, removes stale build files and pushes without forcing history. Unchanged output creates no commit, and a conflicting remote update fails rather than overwriting it. Branch protection must allow the workflow's ordinary publication push if it covers this branch. Enable Actions in a fork to publish under that fork's owner. Native client installation and update verification remain separate from catalog generation; use [installation](installation.md) for client routes.
 

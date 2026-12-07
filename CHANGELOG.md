@@ -6,6 +6,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Added
 
+- Claude Code marketplace catalog at the repository root, so `claude plugin marketplace add joao-aires/agent-skills-public` works without naming the distribution branch. Entries install the built bundles from `claude-marketplace`; `scripts/build_plugin_marketplaces.py --repository .` generates it and CI checks that it is current.
 - Worked examples for an idea becoming an ECR, an accepted design becoming implementation evidence, and an incident becoming a postmortem.
 - Evidence page covering what the eval suite measures, what it does not, how to run it and where its limits are recorded.
 - Grader self-test that feeds known passing and failing expectations through the eval contract assertion without a model.
