@@ -46,7 +46,7 @@ The goal is a collection that people can use directly and that fits any software
    - ID and acceptance rules move to the ECR reference in `artifacts`.
 8. **`develop` is removed.** The phase activities are well defined, so people move through them directly. The new-application path becomes a documented path in `system`.
 9. **`review` is a new authored activity.** It takes the value of the upstream `code-review` and has its own stopping point at findings. Review is not testing.
-10. **`grill-me` is the only interview skill.** It is acquired upstream and kept unchanged, so it cannot gain modes. `grilling`, `grill-with-docs` and `to-questionnaire` are removed from the acquisition; interviewing grounded in project documents and the asynchronous questionnaire become guidance in `analyze`'s elicit mode.
+10. **`grill-me` is the only interview skill.** It is acquired upstream and kept unchanged, so it cannot gain modes. `grill-with-docs` and `to-questionnaire` are removed from the acquisition; interviewing grounded in project documents and the asynchronous questionnaire become guidance in `analyze`'s elicit mode. `grilling` stays, hidden from the slash-command list, because the upstream `grill-me` only routes to it.
 11. **`run-compliance-assessment` becomes an activity.** It is requested directly, produces the assurance assessment and has its own stopping point.
 12. **Methods use discipline names; activities use verbs.**
     - `design-system` becomes `software-architecture`, and `design-security` becomes `software-security`.
@@ -59,7 +59,7 @@ The goal is a collection that people can use directly and that fits any software
     - `craft-strategy-brief` becomes a reference of `business-strategy`.
     - `test-assumptions` merges into `validate-idea`, which gets two modes: triage and experiment.
 
-Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The target list is in [concepts](../concepts.md#the-core-plugins).
+Result: `sdlc` goes from 65 skills to 40 and `strategy` from 15 to 12. The target list is in [concepts](../concepts.md#the-core-plugins).
 
 ### Connections and descriptions
 
@@ -164,7 +164,7 @@ Result: `sdlc` goes from 65 skills to 39 and `strategy` from 15 to 12. The targe
 | `refine`, `write-spec` | `analyze` |
 | `develop` | Removed; the phase activities, plus the new-application path in `system` |
 | `code-review` (upstream) | `review` |
-| `grilling`, `grill-with-docs`, `to-questionnaire` | `grill-me`, with document-grounded and questionnaire guidance in `analyze` |
+| `grill-with-docs`, `to-questionnaire` | `grill-me`, with document-grounded and questionnaire guidance in `analyze` |
 | `design-system` | `software-architecture` |
 | `design-security` | `software-security` |
 | `design-research` (frontend) | `ux-research` |

@@ -172,7 +172,7 @@ Conditor does not run agents, queue work or enforce controls. It defines the con
 
 ## The core plugins
 
-### `sdlc` (39 skills)
+### `sdlc` (40 skills)
 
 | Kind | Skills |
 | --- | --- |
@@ -182,8 +182,8 @@ Conditor does not run agents, queue work or enforce controls. It defines the con
 | Activities: verify and ship | `review`, `test`, `release`, `run-production-readiness-review` |
 | Activities: operate and improve | `improve`, `harden`, `run-incident-response`, `run-postmortem`, `run-operations-review`, `run-dependency-maintenance`, `run-security-maintenance`, `run-compliance-assessment`, `run-product-feedback-analysis` |
 | Methods | `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience`, `analyze-capacity-cost` |
-| Workflows | `git-contributions`, `grill-me`, `retro` |
-| Upstream, kept as is | `tdd`, `diagnosing-bugs`, `codebase-design` |
+| Workflows | `git-contributions`, `retro` |
+| Upstream, kept as is | `tdd`, `diagnosing-bugs`, `codebase-design`, `grill-me` with `grilling`, the skill it routes to |
 
 ### `strategy` (12 skills)
 
