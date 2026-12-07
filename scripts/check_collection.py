@@ -124,9 +124,8 @@ def check_links(root):
     for document in documents:
         if document.name in {"migration.md", "maintainer-reference.md"}:
             continue
-        # Decision records are historical: they name the skills as they were
-        # when the decision was taken, including the ones it renames.
-        if "decisions" in document.relative_to(root).parts[:2]:
+        # Decision records and the changelog are history: they name what changed.
+        if document == root / "CHANGELOG.md" or (root / "docs/decisions") in document.parents:
             continue
         body = prose(document.read_text())
         # External primary-source URLs may contain legacy names as URL path

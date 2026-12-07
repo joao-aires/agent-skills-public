@@ -74,6 +74,13 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue(any('obsolete skill name old-name' in x for x in errors))
             self.assertTrue(any('obsolete skill link label Old name' in x for x in errors))
 
+            # Decision records and the changelog record history and stay exempt.
+            (root / 'docs/decisions').mkdir()
+            (root / 'docs/decisions/0001-x.md').write_text('# Decision\n`old-name` became `new-name`.\n')
+            (root / 'CHANGELOG.md').write_text('# Changelog\n- `old-name` merged into `new-name`.\n')
+            errors, _ = collection.check_links(root)
+            self.assertFalse(any('0001-x.md' in x or 'CHANGELOG.md' in x for x in errors))
+
             # Historical migration mappings remain intentionally exempt.
             (root / 'docs/usage.md').write_text(
                 '# Start\nSee [reference](https://example.com/something/old-name/guide).\n'
