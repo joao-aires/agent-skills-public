@@ -63,7 +63,9 @@ Direct strategy, design, documentation and specialist requests can end at their 
 
 ### 1. Planning
 
-Use [plan](../plugins/sdlc/skills/plan/SKILL.md) to agree why a change is worth doing, its first useful scope and whether it is feasible. Product expertise supplies discovery and priority, engineering supplies feasibility, and delivery coordination helps when several changes or owners share prerequisites. Record the decision in the ECR or link the existing product brief or roadmap. A planning ticket can hand off a concrete investigation or a change with clear acceptance.
+Use [intake](../plugins/sdlc/skills/intake/SKILL.md) when a request or ticket arrives: it decides whether the ticket is ready, needs clarification, needs a product decision, is deferred or is rejected, and assigns a risk tier.
+
+Use [plan](../plugins/sdlc/skills/plan/SKILL.md) to agree why a change is worth doing, its first useful scope and whether it is feasible. `plan` also owns milestones: it defines each with entry and exit criteria in the [project plan](../plugins/sdlc/skills/artifacts/references/types/project-plan.md), answers "are we ready for this milestone?" and breaks a milestone into slices and tickets in the work-order shape. Product expertise supplies discovery and priority, engineering supplies feasibility, and delivery coordination helps when several changes or owners share prerequisites. Record a change decision in the ECR or link the existing product brief or roadmap.
 
 ### 2. Requirements
 
@@ -107,7 +109,7 @@ Maintenance has four complementary responsibilities: **respond and restore**, **
 - **Feedback.** [run-product-feedback-analysis](../plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md) evaluates existing user evidence and records a product-feedback analysis for product direction. Incident learning covers reliability and can also expose missing requirements or design protections.
 - **Consequential findings.** Follow the [shared decision policy](../plugins/sdlc/skills/system/references/authority.md#consequential-findings) and continue independent authorized work. Do not invent acceptance or account permissions.
 
-[Technical writing](../plugins/documentation/skills/technical-writing/SKILL.md) supplies cross-type writing craft and reader review. [Writing for agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) supplies instruction structure for skills and agent-facing documents. [Guide to system documentation](../plugins/sdlc/skills/artifacts/references/types/sdd.md) explains structural/runtime/interface/deployment views with source evidence. The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns artifact contracts, homes, quality and assurance. Design-system owns design choices.
+[Technical writing](../plugins/documentation/skills/technical-writing/SKILL.md) supplies cross-type writing craft and reader review. [Writing for agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) supplies instruction structure for skills and agent-facing documents. The [software design description reference](../plugins/sdlc/skills/artifacts/references/types/sdd.md) explains structural, runtime, interface and deployment views with source evidence. The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns artifact contracts, homes, quality and assurance. `software-architecture` owns architectural choices.
 
 ## Roles across the phases
 

@@ -44,7 +44,8 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 
 | Starting point | Typical path | Main artifacts |
 | --- | --- | --- |
-| New application | `setup` → `plan` → `analyze` → `design` → `implement` → `test` → `review` → `release` when authorized | ECR, design proposal when a choice is open, README, code and tests |
+| New application | The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `plan` → `analyze` → `design` → `plan` for milestones → `setup` → `plan` for readiness → `implement` → `test` → `review` → `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
+| Queued ticket | `intake` → `analyze` when requirements are thin → `implement` → `test` → `review` | Intake outcome and risk tier, ECR, PR |
 | Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → `review` | Compact or full ECR, design proposal, PR |
 | Bug fix | Reproduce → `fix` → `test` → `review` | Compact ECR or commit/PR note, regression test |
 | Idea to implementation | `plan` → `analyze` → `design` → `implement` → `test` → `review` | Product brief or PRD, design proposal, ECR, README, tests |

@@ -1,6 +1,6 @@
 # Engineering artifacts and workspaces
 
-Every durable engineering output is an artifact: an ECR, PRD, roadmap, product feedback analysis, RFC, ADR, issue, PR, architecture view, data model, runbook, README, guide, code module, test suite or release note. Each has a type, a primary plane, a home, an authority, a maturity and relations. The ECR is the coordination spine for a change, not the only artifact.
+Every durable engineering output is an artifact: a PRD, SRS, software design description, API specification, test plan, project plan, ADR, ECR, issue, PR, data model, runbook, README, guide, code module, test suite or release note. Each has a type, a primary plane, a home, an authority, a maturity and relations. Standing documents describe the product; change records such as the ECR describe one change. The ECR is the working record of a change, not the only artifact.
 
 Use the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill for the shared model, contracts, homes, quality and assurance. This page is the practical route into it.
 
@@ -17,7 +17,8 @@ Use the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill for the s
 | Know what the next phase needs | [Handoff](../plugins/sdlc/skills/system/references/handoff.md) |
 | Persist a coordination record | [Coordination storage](../plugins/sdlc/skills/artifacts/references/storage/coordination.md) |
 | Hand work to an implementer or reviewer | [Issue contract](../plugins/sdlc/skills/artifacts/references/types/issue.md) and [PR contract](../plugins/sdlc/skills/artifacts/references/types/pr.md) |
-| Document the current system or a durable data model | [System documentation guide](../plugins/sdlc/skills/artifacts/references/types/sdd.md), [data model guide](../plugins/sdlc/skills/artifacts/references/types/data-model.md) |
+| Document the system or a durable data model | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md), [data model](../plugins/sdlc/skills/artifacts/references/types/data-model.md) |
+| Write the product's standing documents | The [standing set](../plugins/sdlc/skills/artifacts/references/catalog.md#the-standing-set) in the catalog |
 | Write a runbook, README, guide or release note | [Runbook](../plugins/sdlc/skills/artifacts/references/types/runbook.md), [repository README](../plugins/sdlc/skills/artifacts/references/types/repository-readme.md), [guide](../plugins/sdlc/skills/artifacts/references/types/guide.md), [release note](../plugins/sdlc/skills/artifacts/references/types/release-note.md) |
 | Check sufficiency, links and rendered output | [Artifact quality bar](../plugins/sdlc/skills/artifacts/references/quality-bar.md) |
 | Explain structure and interactions with accurate views | [Diagram lifecycle](../plugins/sdlc/skills/artifacts/references/diagram-lifecycle.md) |
@@ -26,7 +27,7 @@ Use the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill for the s
 
 Each artifact type has one reference that holds its contract, its writing guide, readiness checks and an example. The contract part owns lifecycle, authority, maturity, evidence and handoff. The guide part owns structure, conventions and review. The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists every type and its reference; types without a reference, such as the deployment record, name the guidance that applies.
 
-The artifact graph shows relationships across intent, coordination, system knowledge, implementation, delivery and entry. Intent informs the ECR. The ECR links the design proposal and implementation. The design proposal links the design specification and architecture views. Code and tests produce review and release evidence. Release and operations produce runbook, incident and postmortem knowledge. Learning reopens the ECR. The ECR is one node, not the center.
+The artifact graph shows relationships across intent, coordination, system knowledge, implementation, delivery and entry. Intent informs the ECR. The ECR links the design proposal and implementation. The design proposal links the design specification and the software design description. Code and tests produce review and release evidence. Release and operations produce runbook, incident and postmortem knowledge. Learning reopens the ECR. The ECR is one node, not the center.
 
 ![Artifact graph across intent, coordination, system knowledge, implementation, delivery and entry](images/sdlc-artifact-graph.svg)
 
