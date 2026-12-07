@@ -77,6 +77,8 @@ Role (task/support), applicability (generic/stack-specific) and invocation remai
 
 Select only relevant expertise, reuse accepted decisions and preserve existing stack choices. Each capability retains its essential reasoning without assuming optional plugins exist. Missing guidance falls back to project evidence, general expertise and appropriate primary sources; missing execution tools have a separate evidence boundary. See [composition fallback](../plugins/sdlc/skills/system/references/composition.md#fallback-when-expertise-is-absent) and [product and capability architecture](maintainers/sources.md#product-and-capability-architecture) for the rationale and boundaries.
 
+A skill that relies on expertise from another plugin ends with a `## Composition` section: one line per connection type it needs (stack, discipline, business and product, communication, operations platform, security and privacy), naming the capability rather than another plugin's skill, and the fallback sentence. `python scripts/validate_plugins.py` rejects other type labels, a missing fallback and skill names from another plugin. The [concepts page](concepts.md#connections) explains the model.
+
 ## Description vocabulary
 
 The activity and the expertise it may consult have to describe themselves in the same terms. The activity says "installed expertise or guidance for the affected stack, architecture or domain"; the expertise says what it is expertise for. The bridge is vocabulary, not a skill name.
