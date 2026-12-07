@@ -2,7 +2,7 @@
 
 The `documentation` plugin is a focused writing bundle. It supplies the cross-type craft for making product and engineering ideas understandable: live explanation, document-level technical writing, agent-facing instruction craft and optional prose editing.
 
-It does not own documentation placement, artifact contracts or architecture coverage. Those belong to the artifact system, the activity system and the repository's artifact home map.
+It does not own documentation placement, artifact contracts or architecture coverage. Those belong to the `artifact-system` and `system` skills and the repository's artifact home map.
 
 ## What it owns
 
@@ -22,7 +22,7 @@ The plugin is useful when the question is "how should this be explained or writt
 | Need | Use |
 | --- | --- |
 | What artifact is this, what must it contain, where does it live? | [Artifact system](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/artifact-system/SKILL.md) |
-| What activity applies, and where does it stop? | [Activity system](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/activity-system/SKILL.md) |
+| What activity applies, and where does it stop? | [System](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/system/SKILL.md) |
 | How do I make this idea click for this reader right now? | [Explain](skills/explain/SKILL.md) |
 | How do I write or revise the document? | [Technical writing](skills/technical-writing/SKILL.md) |
 | Which document shape and layout should this use? | [Document types](skills/technical-writing/references/document-types.md), [formatting and layout](skills/technical-writing/references/formatting-and-layout.md) |
@@ -73,4 +73,4 @@ This plugin does not own an architecture document set, a documentation portfolio
 
 ## Migration
 
-`writing-for-agents` moved here from `sdlc`; the documentation bundle now owns agent-facing instruction craft alongside prose and document craft. The former architecture and writing skills are retired names. Use `guide-system-documentation` for current-state architecture documentation and `technical-writing` for writing craft. `explain` is a separate local skill for reader-specific explanation; it does not replace `technical-writing` or `guide-system-documentation`. The former package composition file is retired; composition guidance lives in the activity system. See the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
+`writing-for-agents` moved here from `sdlc`; the documentation bundle now owns agent-facing instruction craft alongside prose and document craft. The former architecture and writing skills are retired names. Use `guide-system-documentation` for current-state architecture documentation and `technical-writing` for writing craft. `explain` is a separate local skill for reader-specific explanation; it does not replace `technical-writing` or `guide-system-documentation`. The former package composition file is retired; composition guidance lives in the `system` skill. See the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).

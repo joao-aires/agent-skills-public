@@ -17,6 +17,6 @@ Each example keeps four things visible:
 3. **The artifact excerpt** that a later reader could act on.
 4. **The evidence and gaps**, stated at the revision the work stopped.
 
-The examples deliberately stop at different points. Planning stops before design; implementation stops before merge or deployment; an incident response stops at recovery and hands learning to a postmortem. The [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md) owns those stopping points.
+The examples deliberately stop at different points. Planning stops before design; implementation stops before merge or deployment; an incident response stops at recovery and hands learning to a postmortem. The [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) owns those stopping points.
 
 For the evidence model behind the excerpts, read [evidence and limits](../docs/evidence.md) and the [evaluation suite](../evals/README.md).

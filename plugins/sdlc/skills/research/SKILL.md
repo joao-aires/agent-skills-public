@@ -16,7 +16,7 @@ metadata:
 
 # Research: turn a question into traceable findings
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 Existing user evidence that drives a product decision belongs to [run-product-feedback-analysis](../run-product-feedback-analysis/SKILL.md) and its analysis artifact; use a research report for any other bounded inquiry and link the analysis rather than restating it.
 

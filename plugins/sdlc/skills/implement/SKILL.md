@@ -14,7 +14,7 @@ metadata:
 
 Implement the agreed slice in verified increments and stop at a pushed, green change with every review comment settled.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Use the [local implementation flow](../develop/references/implementation-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run the review composition (`code-review`, artifact assurance, guides/quality bar) before pushing.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](../develop/references/implementation-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run the review composition (`code-review`, artifact assurance, guides/quality bar) before pushing.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -26,7 +26,7 @@ State the slice: what will be true afterward, what must not change and what is e
 
 ## Work in verifiable increments
 
-Before adding code, apply the [minimal-change ladder](../activity-system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
+Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
 
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
 2. **Test at the narrowest faithful seam.** Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim.
@@ -34,7 +34,7 @@ Before adding code, apply the [minimal-change ladder](../activity-system/referen
 4. **Run the full relevant suite at the end.** Record failed, skipped and unavailable checks.
 5. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
 
-When the authorized work contains independent slices, read [parallel increments](../activity-system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
+When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
 
 ## Use the client when it exists
 

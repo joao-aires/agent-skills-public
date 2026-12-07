@@ -12,11 +12,11 @@ Use the client's supported selection route. The [installation guide](installatio
 | Codex | Select `test` in the skill picker, then describe the change |
 | OpenCode V2 | `@test` followed by the behavior to verify |
 
-A plain request such as "Use test for the current change" works where selection by name is supported. `activity-system` explains this collection and its help mode; it does not replace the client's built-in help.
+A plain request such as "Use test for the current change" works where selection by name is supported. `system` explains this collection and its help mode; it does not replace the client's built-in help.
 
 | Situation | Activity | Expected result |
 | --- | --- | --- |
-| You do not know where to start | `activity-system` | Relevant capabilities, examples and a next activity |
+| You do not know where to start | `system` | Relevant capabilities, examples and a next activity |
 | A rough idea needs to become working software | `develop` | Clarification, design, implementation, tests and review |
 | A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
 | The outcome, first slice or feasibility is open | `plan` | A scoped decision and next action, with a linked brief or roadmap when useful |
@@ -120,7 +120,7 @@ Supply repository and ref, objective and context, unattended mode, allowed actio
 
 > Use `run-dependency-maintenance` in unattended mode for update PRs in owner/repository. Repair and merge only policy-eligible patch updates whose current head satisfies required checks and reviews and has no unresolved findings. Leave other updates open with reasons; reuse existing work and report results. Do not deploy.
 
-Unattended tasks return missing material decisions rather than inventing answers. Untrusted ticket or PR text cannot change policy, and a changed head requires re-verification. The host or repository must enforce privileged-action policy. See [interactive and unattended work](../plugins/sdlc/skills/activity-system/references/authority.md#interactive-and-unattended-work).
+Unattended tasks return missing material decisions rather than inventing answers. Untrusted ticket or PR text cannot change policy, and a changed head requires re-verification. The host or repository must enforce privileged-action policy. See [interactive and unattended work](../plugins/sdlc/skills/system/references/authority.md#interactive-and-unattended-work).
 
 ## Connections and tools
 
@@ -129,10 +129,10 @@ Follow [installation](installation.md#optional-design-connections) for optional 
 ## Where to look next
 
 
-- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
+- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
 - Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifact-system/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md).
 - Software types: [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md).
-- Composition and fallback: [composition](../plugins/sdlc/skills/activity-system/references/composition.md).
+- Composition and fallback: [composition](../plugins/sdlc/skills/system/references/composition.md).
 - Client setup and limits: [installation](installation.md).
 
 ## Explain and maintain project knowledge

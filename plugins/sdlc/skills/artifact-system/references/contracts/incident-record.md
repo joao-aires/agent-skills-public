@@ -51,7 +51,7 @@ Guidance:
 
 ## Handoff
 
-The postmortem facilitator and repair owner must know impact, timeline, mitigation, recovery evidence, current state and follow-up. See [handoff](../handoff.md).
+The postmortem facilitator and repair owner must know impact, timeline, mitigation, recovery evidence, current state and follow-up. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

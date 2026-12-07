@@ -50,7 +50,7 @@ Guidance for each part:
 
 ## Handoff
 
-The reviewer and release consumer must know why, what changed, design impact, validation, release/risk and links. See [handoff](../handoff.md).
+The reviewer and release consumer must know why, what changed, design impact, validation, release/risk and links. See [handoff](../../../system/references/handoff.md).
 
 ## Link obligations
 

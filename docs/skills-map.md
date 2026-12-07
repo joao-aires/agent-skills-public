@@ -46,7 +46,7 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 ## Activities
 
-Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md) adds curated stopping points and outputs for that bundle; this table is the complete list.
+Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) adds curated stopping points and outputs for that bundle; this table is the complete list.
 
 | Activity | Plugin | Phase | Use when |
 | --- | --- | --- | --- |

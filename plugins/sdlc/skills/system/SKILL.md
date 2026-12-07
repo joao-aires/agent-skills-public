@@ -1,6 +1,6 @@
 ---
-name: activity-system
-description: Route development work across activities, stopping points and supporting methods. Use to choose what activity applies, what it produces, where it stops, what may follow, and which artifact or method to use.
+name: system
+description: Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, implementation preparation, minimal change and project fit. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, or ask for help on what to do next.
 user-invocable: true
 metadata:
   kind: system
@@ -11,22 +11,26 @@ metadata:
   role: task
 ---
 
-# Activity system: route the work
+# System: how work moves
 
 An **activity** is a requested engagement with an intent, entry conditions, an output, a stopping point, an authority boundary, the artifacts it produces or consumes, the supporting methods it may use, and the evidence that shows it is complete.
 
-The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. This skill owns the work: what activity applies, what it produces, where it stops, what may follow and which methods may deepen it.
+The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. This skill owns how work moves: which activity applies, what it produces, where it stops, who may authorize what, what the next phase needs and which methods may deepen the work.
 
-> **Activity system in one sentence:** every requested engagement is an activity with an intent, entry conditions, output, stopping point, authority, artifacts and evidence; the activity system is the router that keeps work scoped and composable.
+> **In one sentence:** every requested engagement is an activity with an intent, entry conditions, output, stopping point, authority, artifacts and evidence; `system` is the shared model that keeps work scoped and composable.
 
 ## Reading path
 
 | Need | Read |
 | --- | --- |
 | Choose an activity and see its default result | [Activity catalog](references/catalog.md) |
-| Understand transitions, handoffs and stopping points | [Transitions](references/transitions.md) |
+| Understand transitions and stopping points | [Transitions](references/transitions.md) |
+| Know what the next phase needs at a boundary | [Phase handoff](references/handoff.md) |
 | Track focus, parallel threads and re-entry | [Engagement state](references/engagement-state.md) |
+| Decide whether to hand bounded work to another context | [Delegation](references/delegation.md) |
 | Start a delegate, review it per task and close it | [Dispatch](references/dispatch.md) |
+| Order implementation work and its checks | [Implementation preparation](references/implementation-preparation.md) |
+| Report review findings | [Review findings](references/review-findings.md) |
 | Select supporting methods and handle absent expertise | [Composition](references/composition.md) |
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
 | Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
@@ -80,7 +84,7 @@ When the request is for help, command discovery or “what should I do next,” 
 
 ## Boundaries
 
-The activity system does not grant permission to create issues, publish documents, send messages, merge, deploy or access providers. The requested activity, existing policy and host controls own authorization. Planning, design, review and assessment do not silently authorize implementation.
+`system` does not grant permission to create issues, publish documents, send messages, merge, deploy or access providers. The requested activity, existing policy and host controls own authorization. Planning, design, review and assessment do not silently authorize implementation.
 
 Explicit-only upstream workflows remain explicit. Selecting a supporting discipline does not start a full lifecycle. Read [authority](references/authority.md) for unattended execution, consequential findings and working boundaries.
 

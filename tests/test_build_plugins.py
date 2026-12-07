@@ -44,7 +44,7 @@ class InstallationTests(unittest.TestCase):
             self.assertEqual(metadata['name'], 'implement')
             self.assertTrue(metadata['user-invocable'])
             self.assertTrue(metadata['disable-model-invocation'])
-            self.assertIn('../activity-system/SKILL.md', text)
+            self.assertIn('../system/SKILL.md', text)
             self.assertIn('../git-contributions/SKILL.md', text)
             self.assertIn('../test/SKILL.md', text)
             self.assertTrue(text.endswith('\nOriginal implementation workflow\n'))
@@ -168,7 +168,7 @@ class InstallationTests(unittest.TestCase):
             adapted = root / 'adapted'
             installer.build(root, ['test'], adapted)
             skill_text = (adapted / 'test/skills/example/SKILL.md').read_text()
-            self.assertIn('../activity-system/SKILL.md', skill_text)
+            self.assertIn('../system/SKILL.md', skill_text)
             self.assertIn('documentation/engineering/config.md', skill_text)
             self.assertIn('documentation/decisions/adr/', skill_text)
             self.assertIn('disable-model-invocation: true', skill_text)

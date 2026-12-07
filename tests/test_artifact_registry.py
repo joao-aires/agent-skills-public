@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
 CONTRACTS = ARTIFACTS / 'contracts'
 SKILLS = ROOT / 'plugins/sdlc/skills'
-ACTIVITY_CATALOG = SKILLS / 'activity-system/references/catalog.md'
+ACTIVITY_CATALOG = SKILLS / 'system/references/catalog.md'
 
 
 def load_registry_module():
@@ -92,7 +92,7 @@ class ArtifactConsistencyTests(unittest.TestCase):
         for path in sorted(SKILLS.glob('guide-*/SKILL.md')):
             text = path.read_text()
             with self.subTest(guide=path.parent.name):
-                for forbidden in ('artifact-system', 'activity-system', '/contracts/', 'software-types', 'handoff.md'):
+                for forbidden in ('artifact-system', '/system/', '/contracts/', 'software-types', 'handoff.md'):
                     self.assertNotIn(forbidden, text)
 
     def test_every_guide_has_a_registry_entry(self):

@@ -63,7 +63,7 @@ Read the [issue guide](../../../guide-issue/SKILL.md) for writing conventions, e
 
 ## Handoff
 
-The implementer must know the intended outcome, scope, acceptance, constraints, verification and dependencies. See [handoff](../handoff.md).
+The implementer must know the intended outcome, scope, acceptance, constraints, verification and dependencies. See [handoff](../../../system/references/handoff.md).
 
 ## The issue-only pickup test
 

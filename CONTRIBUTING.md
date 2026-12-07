@@ -63,7 +63,7 @@ The destination must be new. Use a temporary path outside the checkout. Do not r
 - Link the accepted issue and any decision record or artifact that governs the change.
 - Do not claim a client installation, benchmark or behavior that you did not actually run.
 
-Reviews use a four-part finding contract: what the code or artifact does, what goes wrong, the smallest fix, and what happens if we skip it. A review also closes with what was not checked. See [review findings](plugins/sdlc/skills/activity-system/references/review-findings.md).
+Reviews use a four-part finding contract: what the code or artifact does, what goes wrong, the smallest fix, and what happens if we skip it. A review also closes with what was not checked. See [review findings](plugins/sdlc/skills/system/references/review-findings.md).
 
 ## Proposals
 

@@ -61,13 +61,13 @@ Use lowercase kebab-case: short activities for tasks (`develop`, `test`, `code-r
 | `origin` | Derived: `local` for authored skills |
 | `pack` | Declared once per plugin in `plugin.json` `extensions`; local skills inherit it |
 
-Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill. The validator derives the other three and rejects a conflicting duplicate. Labels do not enforce permissions. `user-invocable` controls the direct user command surface; it does not hide a skill from the agent. `disable-model-invocation` is the actual agent auto-invocation gate. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [activity-system](../plugins/sdlc/skills/activity-system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
+Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill. The validator derives the other three and rejects a conflicting duplicate. Labels do not enforce permissions. `user-invocable` controls the direct user command surface; it does not hide a skill from the agent. `disable-model-invocation` is the actual agent auto-invocation gate. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
 
 ## Capability architecture
 
 | Responsibility | Owner |
 | --- | --- |
-| Engagement, stopping point and requested execution | Activity entry point and activity-system |
+| Engagement, stopping point and requested execution | Activity entry point and system |
 | Product priorities, useful scope and success signal | product-direction; business-strategy owns business direction |
 | Architecture and service behavior | design-system, backend-design, architecture-patterns |
 | Visual direction, interaction behavior and critique | interface-design |
@@ -79,11 +79,11 @@ Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skil
 | Framework APIs, configuration and platform mechanics | Matching technical conventions and upstream specialists |
 | Scope, consequential decisions and completion evidence | Shared workflow and the existing verification owner |
 
-UI design composition follows the [composition guidance](../plugins/sdlc/skills/activity-system/references/composition.md#compose-domain-interface-and-technical-guidance): the requested activity coordinates application context, general interface methods and compatible platform implementation. Future blueprint specialists advertise applicability through descriptions and conditional references; there is no global registry or fixed dependency chain.
+UI design composition follows the [composition guidance](../plugins/sdlc/skills/system/references/composition.md#compose-domain-interface-and-technical-guidance): the requested activity coordinates application context, general interface methods and compatible platform implementation. Future blueprint specialists advertise applicability through descriptions and conditional references; there is no global registry or fixed dependency chain.
 
 Role (task/support), applicability (generic/stack-specific) and invocation remain distinct dimensions, even though role follows kind for non-system skills. Plugins package useful capabilities and may contain multiple dimensions. Methods and adapters can use conditional references; a separate skill is justified by a coherent independently useful decision, not by the need to split every paragraph. Navigation describes needed capabilities and matches observed specialist descriptions rather than hardcoding optional skill names or using a global router.
 
-Select only relevant expertise, reuse accepted decisions and preserve existing stack choices. Each capability retains its essential reasoning without assuming optional plugins exist. Missing guidance falls back to project evidence, general expertise and appropriate primary sources; missing execution tools have a separate evidence boundary. See [composition fallback](../plugins/sdlc/skills/activity-system/references/composition.md#fallback-when-expertise-is-absent) and [product and capability architecture](maintainers/sources.md#product-and-capability-architecture) for the rationale and boundaries.
+Select only relevant expertise, reuse accepted decisions and preserve existing stack choices. Each capability retains its essential reasoning without assuming optional plugins exist. Missing guidance falls back to project evidence, general expertise and appropriate primary sources; missing execution tools have a separate evidence boundary. See [composition fallback](../plugins/sdlc/skills/system/references/composition.md#fallback-when-expertise-is-absent) and [product and capability architecture](maintainers/sources.md#product-and-capability-architecture) for the rationale and boundaries.
 
 ## Description vocabulary
 
@@ -113,8 +113,8 @@ Use the canonical noun and the aliases users actually type; the noun alone under
 
 | Rule | Owner |
 | --- | --- |
-| Request and automation scope | activity-system |
-| Upstream project fit and consequential user decisions | activity-system |
+| Request and automation scope | system |
+| Upstream project fit and consequential user decisions | system |
 | Repository foundations | project-conventions |
 | Worktrees, commits and PRs | git-contributions |
 | Verification and completion evidence | test |

@@ -73,7 +73,7 @@ Guidance:
 
 ## Handoff
 
-The design and implementation consumer must know the problem, current state, affected software types, proposal, alternatives, impact and open decision. See [handoff](../handoff.md).
+The design and implementation consumer must know the problem, current state, affected software types, proposal, alternatives, impact and open decision. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

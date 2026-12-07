@@ -41,7 +41,7 @@ Source, contracts, runtime observation, decisions and unknown or inferred edges.
 
 ## Handoff
 
-The design, implementation or operations consumer needs the boundary, elements, responsibilities, directed dependencies, current/proposed status and the evidence. The view may be one of several artifacts in the architecture handoff; see [handoff](../handoff.md).
+The design, implementation or operations consumer needs the boundary, elements, responsibilities, directed dependencies, current/proposed status and the evidence. The view may be one of several artifacts in the architecture handoff; see [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

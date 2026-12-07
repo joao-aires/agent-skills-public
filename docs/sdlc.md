@@ -10,9 +10,9 @@ Work is not a single pipeline. Requirements, design, implementation and testing 
 
 ![Parallel requirements, design, implementation, testing and operations threads with reopen paths](images/sdlc-threads.svg)
 
-The lanes read as follows. Requirements frame outcome and acceptance. Design compares options, links artifacts and records the decision. Implementation builds and checks. Testing produces evidence and review findings. Deployment releases. Maintenance observes and learns. A missing state reopens design, a contradiction reopens the decision, and operating evidence can reopen requirements or design. [Engagement state](../plugins/sdlc/skills/activity-system/references/engagement-state.md) defines the record for focus, threads and reopens.
+The lanes read as follows. Requirements frame outcome and acceptance. Design compares options, links artifacts and records the decision. Implementation builds and checks. Testing produces evidence and review findings. Deployment releases. Maintenance observes and learns. A missing state reopens design, a contradiction reopens the decision, and operating evidence can reopen requirements or design. [Engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) defines the record for focus, threads and reopens.
 
-Every phase starts by checking its inputs, deciding what work is needed and identifying the evidence or decision the next person will need. Scale that preparation to the uncertainty. During implementation, break agreed requirements and design into deliverable increments, dependencies and checks. The [implementation preparation method](../plugins/sdlc/skills/activity-system/references/implementation-preparation.md) supports requests that stop at a breakdown.
+Every phase starts by checking its inputs, deciding what work is needed and identifying the evidence or decision the next person will need. Scale that preparation to the uncertainty. During implementation, break agreed requirements and design into deliverable increments, dependencies and checks. The [implementation preparation method](../plugins/sdlc/skills/system/references/implementation-preparation.md) supports requests that stop at a breakdown.
 
 | Part of the diagram | How it contributes |
 | --- | --- |
@@ -39,7 +39,7 @@ Entry-point labels identify directly requested activities. Specialist labels ide
 | Delivery readiness or a named authorized deployment | `release` |
 | A live incident or restoration | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), with recovery expertise as applicable |
 | Proactive improvement or upkeep | `improve`, `run-dependency-maintenance`, `run-operations-review`, `run-security-maintenance`, with [observability and monitoring](../plugins/sdlc/skills/design-system/references/observability-and-monitoring.md) as supporting detail |
-| Project foundations or activity selection | `setup`, `activity-system` |
+| Project foundations or activity selection | `setup`, `system` |
 
 ## Starting situations
 
@@ -80,7 +80,7 @@ Design may run in parallel with requirements or implementation. A greenfield des
 
 ### 4. Implementation
 
-Break agreed work into bounded increments and choose verification for each. Use [implementation preparation](../plugins/sdlc/skills/activity-system/references/implementation-preparation.md) when dependencies, migration, recovery or coordination warrant an explicit breakdown. Otherwise keep the breakdown in the ECR or the existing plan. Start with `implement` when the work is already defined and explicitly selected, or `develop` for the broader engagement. Use [git-contributions](../plugins/sdlc/skills/git-contributions/SKILL.md) for the objective worktree and matching frontend, backend, AI, database, native or platform expertise. Carry tests and affected documentation with the change.
+Break agreed work into bounded increments and choose verification for each. Use [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) when dependencies, migration, recovery or coordination warrant an explicit breakdown. Otherwise keep the breakdown in the ECR or the existing plan. Start with `implement` when the work is already defined and explicitly selected, or `develop` for the broader engagement. Use [git-contributions](../plugins/sdlc/skills/git-contributions/SKILL.md) for the objective worktree and matching frontend, backend, AI, database, native or platform expertise. Carry tests and affected documentation with the change.
 
 ### 5. Testing
 
@@ -104,7 +104,7 @@ Maintenance has four complementary responsibilities: **respond and restore**, **
 - **Product direction.** [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) owns user problems, priorities, useful scope and success signals. `business-strategy` owns viability and value capture, and `define-positioning` owns the positioning decision. These decisions inform planning and may be reopened by evidence.
 - **Foundations.** `setup` uses [project-conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) and relevant [CI/CD pipeline design](../plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md). Establish foundations after enough product and architecture decisions exist for a new project. Maintain them as conditions change.
 - **Feedback.** [run-product-feedback-analysis](../plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md) evaluates existing user evidence and records a product-feedback analysis for product direction. Incident learning covers reliability and can also expose missing requirements or design protections.
-- **Consequential findings.** Follow the [shared decision policy](../plugins/sdlc/skills/activity-system/references/authority.md#consequential-findings) and continue independent authorized work. Do not invent acceptance or account permissions.
+- **Consequential findings.** Follow the [shared decision policy](../plugins/sdlc/skills/system/references/authority.md#consequential-findings) and continue independent authorized work. Do not invent acceptance or account permissions.
 
 [Technical writing](../plugins/documentation/skills/technical-writing/SKILL.md) supplies cross-type writing craft and reader review. [Writing for agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) supplies instruction structure for skills and agent-facing documents. [Guide to system documentation](../plugins/sdlc/skills/guide-system-documentation/SKILL.md) explains structural/runtime/interface/deployment views with source evidence. The [artifact system](../plugins/sdlc/skills/artifact-system/SKILL.md) owns artifact contracts, homes, quality and assurance. Design-system owns design choices.
 

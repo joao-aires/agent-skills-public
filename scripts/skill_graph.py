@@ -32,8 +32,8 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "docs/visualizations/skill-graph.json"
 OUT_HTML = ROOT / "docs/visualizations/skill-graph.html"
-CATALOG = "plugins/sdlc/skills/activity-system/references/catalog.md"
-HANDOFF = "plugins/sdlc/skills/artifact-system/references/handoff.md"
+CATALOG = "plugins/sdlc/skills/system/references/catalog.md"
+HANDOFF = "plugins/sdlc/skills/system/references/handoff.md"
 REGISTRY = "plugins/sdlc/skills/artifact-system/references/artifact-registry.json"
 
 RELATIONS = {"route", "compose", "handoff", "produces", "guided-by"}

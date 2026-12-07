@@ -15,7 +15,7 @@ user-invocable: false
 
 # Make reviewable contributions
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 For writing the artifact this activity produces, read [guide-pr](../guide-pr/SKILL.md) for structure, conventions and review.
 

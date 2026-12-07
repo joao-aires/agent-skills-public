@@ -16,7 +16,7 @@ metadata:
 
 Review the operating conditions that drift between feature changes, and stop at accountable findings or bounded remedies.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Cover capacity, retention, expiry, ownership and procedures. For each check, establish which decision its result can trigger and the evidence needed to make that decision. A check with no useful response creates recurring reporting work without improving the system.
+Read [system](../system/SKILL.md) for scope and stopping point. Cover capacity, retention, expiry, ownership and procedures. For each check, establish which decision its result can trigger and the evidence needed to make that decision. A check with no useful response creates recurring reporting work without improving the system.
 
 Compare the current observation with the previous finding and local policy. Preserve unresolved age, exceptions and ownership so a repeated run follows work through rather than rediscovering it as new. Keep the review finite and return accountable findings. Deeper remediation can be a separate scoped action.
 

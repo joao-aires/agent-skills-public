@@ -16,7 +16,7 @@ metadata:
 
 # Domain modeling: make the language carry the design
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 Domain modeling is the active discipline of deciding what the project's words mean while the design is still forming. Reading a glossary for vocabulary is not this method. This method changes terms, tests their boundaries against concrete behavior, and records the resolution where the project already keeps shared language and decisions. Use [artifact system](../artifact-system/SKILL.md) to choose the artifact and [artifact homes](../artifact-system/references/homes.md) to place it.
 

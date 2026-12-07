@@ -53,7 +53,7 @@ Guidance:
 
 ## Handoff
 
-The operations consumer must know the summary, changes, migration and compatibility, verification, rollback and references. See [handoff](../handoff.md).
+The operations consumer must know the summary, changes, migration and compatibility, verification, rollback and references. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

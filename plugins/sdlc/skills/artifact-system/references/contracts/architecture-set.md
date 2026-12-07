@@ -65,7 +65,7 @@ Do not update the canonical current view to match a proposal. Reconcile it after
 
 ## Handoff
 
-The design, implementation and operations consumer must know the current and proposed views, component types, interfaces, data ownership, deployment, decisions and evidence. See [handoff](../handoff.md).
+The design, implementation and operations consumer must know the current and proposed views, component types, interfaces, data ownership, deployment, decisions and evidence. See [handoff](../../../system/references/handoff.md).
 
 ## Home and maintenance
 

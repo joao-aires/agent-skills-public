@@ -16,7 +16,7 @@ metadata:
 
 Refine a request into agreed behavior, constraints and observable acceptance, and stop at requirements ready for design or implementation.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. For the ECR requirements section this activity produces, read the [ECR contract](../artifact-system/references/contracts/ecr.md) and apply [requirements-engineering](../requirements-engineering/SKILL.md). When the request also produces an issue, read [guide-issue](../guide-issue/SKILL.md). When an accepted conversation or decision should become a written specification rather than requirements alone, use [write-spec](../write-spec/SKILL.md).
+Read [system](../system/SKILL.md) for scope and stopping point. For the ECR requirements section this activity produces, read the [ECR contract](../artifact-system/references/contracts/ecr.md) and apply [requirements-engineering](../requirements-engineering/SKILL.md). When the request also produces an issue, read [guide-issue](../guide-issue/SKILL.md). When an accepted conversation or decision should become a written specification rather than requirements alone, use [write-spec](../write-spec/SKILL.md).
 
 When a current [product feedback analysis](../artifact-system/references/contracts/product-feedback-analysis.md) exists, use it as evidence for requirements: link its findings, limits and open questions instead of re-deriving or copying the analysis.
 
@@ -36,7 +36,7 @@ If the outcome, scope or product priority is still unresolved, apply the [planni
 
 ## Define actionable work
 
-Use [minimal change](../activity-system/references/minimal-change.md) to prefer existing behavior over new surface; the smallest correct change still carries the acceptance and evidence. Write requirements that another contributor could implement without reconstructing the conversation. Use the supporting requirements-engineering method when the change warrants elicitation, competing stakeholder needs, quality-attribute analysis, validation, compatibility or traceability. Connect each important requirement to an observable result:
+Use [minimal change](../system/references/minimal-change.md) to prefer existing behavior over new surface; the smallest correct change still carries the acceptance and evidence. Write requirements that another contributor could implement without reconstructing the conversation. Use the supporting requirements-engineering method when the change warrants elicitation, competing stakeholder needs, quality-attribute analysis, validation, compatibility or traceability. Connect each important requirement to an observable result:
 
 - Describe the action, the conditions in which it is available, and the resulting visible or stored state.
 - Explain what happens when the action is denied, cannot finish, or is attempted again, where those cases affect the requested behavior.

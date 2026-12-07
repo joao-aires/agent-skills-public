@@ -33,7 +33,7 @@ A <reader> must be able to answer:
 
 ## Handoff
 
-<What the next phase needs and which linked artifacts may supply it. See [handoff](../handoff.md).>
+<What the next phase needs and which linked artifacts may supply it. See [handoff](../../../system/references/handoff.md).>
 
 ## Maturity
 

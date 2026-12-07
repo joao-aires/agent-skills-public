@@ -73,7 +73,7 @@ In Claude Code the explicit form is `/sdlc:develop`; in Codex, select `develop` 
 
 Expect the agent to inspect the repository, ask only about choices that materially change the result, make reversible assumptions explicit, implement a working slice and report checks and gaps. It stops where you asked it to; merge, deployment and external writes need separate authority.
 
-If you do not know which activity fits, use `/sdlc:activity-system` or ask `activity-system` for help.
+If you do not know which activity fits, use `/sdlc:system` or ask `system` for help.
 
 ## How it works
 

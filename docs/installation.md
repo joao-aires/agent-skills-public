@@ -65,7 +65,7 @@ claude plugin marketplace add joao-aires/agent-skills-public#claude-marketplace
 claude plugin install sdlc@agent-skills-public
 ```
 
-Choose `/sdlc:develop` in a new session, or `/sdlc:activity-system` for help choosing an activity. Install additional bundles by qualified name, such as `strategy@agent-skills-public`.
+Choose `/sdlc:develop` in a new session, or `/sdlc:system` for help choosing an activity. Install additional bundles by qualified name, such as `strategy@agent-skills-public`.
 
 Third-party marketplaces have automatic updates disabled by default. In `/plugin`, open Marketplaces, select this marketplace and enable auto-update if desired. To update manually:
 

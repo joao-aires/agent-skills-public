@@ -60,7 +60,7 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `protect-and-restore-data` | `guide-runbook` plus `design-system` continuity design |
 | `deliver-reliable-changes` | `test` (verification and completion evidence) |
 | Upstream `implement` | Local `implement` activity; upstream source link in the plugin README, no copied body |
-| `workflow-help` | `activity-system` (help mode) |
+| `workflow-help` | `system` (help mode) |
 | `engineering-artifacts` | `artifact-system` |
 | `documentation-conventions` | No direct replacement. Placement and home resolution move to `artifact-system`; the project-specific artifact home map is established by `setup` and `project-conventions`. |
 | `test-end-to-end` | `testing-journey` |
@@ -71,6 +71,7 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `design-secure-features` | `design-security` |
 | `contribute-code` | `git-contributions` |
 | `architecture-diagraming` | `architecture-diagramming` |
+| `activity-system` | `system`; the phase handoff matrix moved into `system` from the artifact system |
 | Standalone `backup-recovery` | `guide-runbook` plus `design-system` continuity design |
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 
@@ -78,7 +79,7 @@ The local `review` and `change-review` activities are retired as separate skills
 
 The artifact-system rename reflects a broader model, not just a new name. The skill now covers artifact types across intent, coordination, system knowledge, implementation, delivery and entry planes. `documentation-conventions` is retired: its generic placement method moved into the artifact system's artifact-homes reference, and its project-specific map is now a repository artifact established by `setup` and `project-conventions`. Update saved prompts to use `artifact-system` and the repository artifact home map.
 
-Activity routing moved into the `activity-system` skill. `WORKFLOW.md`, `TASKS.md`, `workflow-help` and the per-plugin `COMPOSITION.md` files are retired. Use `activity-system` for activity selection, stopping points, composition and authority; use `test` for verification and completion evidence; use the repository artifact home map for placement.
+Activity routing moved into the `activity-system` skill, now named `system`. `WORKFLOW.md`, `TASKS.md`, `workflow-help` and the per-plugin `COMPOSITION.md` files are retired. Use `system` for activity selection, stopping points, composition and authority; use `test` for verification and completion evidence; use the repository artifact home map for placement.
 
 The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation moved into `guide-system-documentation` for current-state explanation, artifact creation and review, with `design-system` retaining proposed architecture and the artifact system owning the architecture-set contract.
 
@@ -119,7 +120,7 @@ Continue loading complete built bundles, since raw acquired skills do not yet co
 
 ## Implementation preparation
 
-Ask for an implementation breakdown when work should stop before edits. Implementation and end-to-end development use the same [preparation method](../plugins/sdlc/skills/activity-system/references/implementation-preparation.md) when they need to order tasks and checks. Update saved prompts that used the former `plan` for implementation breakdowns. The current [plan](../plugins/sdlc/skills/plan/SKILL.md) starts earlier and establishes what to pursue, its scope and feasibility.
+Ask for an implementation breakdown when work should stop before edits. Implementation and end-to-end development use the same [preparation method](../plugins/sdlc/skills/system/references/implementation-preparation.md) when they need to order tasks and checks. Update saved prompts that used the former `plan` for implementation breakdowns. The current [plan](../plugins/sdlc/skills/plan/SKILL.md) starts earlier and establishes what to pursue, its scope and feasibility.
 
 ## Upstream SDLC review
 
@@ -128,7 +129,7 @@ The acquired SDLC set was reviewed against the local activity, artifact and meth
 | Former | Use instead |
 | --- | --- |
 | `agents-md` | [Project conventions](../plugins/sdlc/skills/project-conventions/references/repository-instructions.md) |
-| `implement-spec` | [implement](../plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](../plugins/sdlc/skills/activity-system/references/implementation-preparation.md) |
+| `implement-spec` | [implement](../plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) |
 | `improve-codebase-architecture` | [improve](../plugins/sdlc/skills/improve/SKILL.md) with optional [architecture scan](../plugins/sdlc/skills/improve/references/architecture-scan.md) |
 | `to-spec` | [write-spec](../plugins/sdlc/skills/write-spec/SKILL.md) |
 | `property-based-testing` | [Property-based testing reference](../plugins/sdlc/skills/test/references/property-based.md) |

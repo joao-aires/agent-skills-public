@@ -54,7 +54,7 @@ Guidance:
 
 ## Handoff
 
-The implementation and operations consumer must know the decision, context, alternatives, consequences and superseding relation. See [handoff](../handoff.md).
+The implementation and operations consumer must know the decision, context, alternatives, consequences and superseding relation. See [handoff](../../../system/references/handoff.md).
 
 ## Immutability and supersession
 

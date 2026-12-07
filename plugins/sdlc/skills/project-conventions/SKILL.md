@@ -18,7 +18,7 @@ user-invocable: false
 
 # Establish and maintain project conventions
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 For writing the artifact this activity produces, read [guide-readme](../guide-readme/SKILL.md) for structure, conventions and review.
 

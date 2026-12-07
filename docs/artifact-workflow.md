@@ -12,9 +12,9 @@ Use the [artifact system](../plugins/sdlc/skills/artifact-system/SKILL.md) for t
 | Compare design directions and record the choice | [Option set](../plugins/sdlc/skills/design/references/option-set.md), [design proposal](../plugins/sdlc/skills/artifact-system/references/contracts/design-proposal.md), [design validation](../plugins/sdlc/skills/design/references/design-validation.md) |
 | Produce or review an artifact | [Artifact guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md) |
 | Resolve where an artifact lives, or establish the repository map | [Artifact homes](../plugins/sdlc/skills/artifact-system/references/homes.md) and [project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) |
-| Choose an activity and its stopping point | [Activity system](../plugins/sdlc/skills/activity-system/SKILL.md) |
+| Choose an activity and its stopping point | [System](../plugins/sdlc/skills/system/SKILL.md) |
 | Record an engineering change and check its evidence | [ECR contract](../plugins/sdlc/skills/artifact-system/references/contracts/ecr.md) and [artifact assurance](../plugins/sdlc/skills/artifact-system/references/assurance.md) |
-| Know what the next phase needs | [Handoff](../plugins/sdlc/skills/artifact-system/references/handoff.md) |
+| Know what the next phase needs | [Handoff](../plugins/sdlc/skills/system/references/handoff.md) |
 | Persist a coordination record | [Coordination storage](../plugins/sdlc/skills/artifact-system/references/storage/coordination.md) |
 | Hand work to an implementer or reviewer | [Issue contract](../plugins/sdlc/skills/artifact-system/references/contracts/issue.md) and [PR contract](../plugins/sdlc/skills/artifact-system/references/contracts/pr.md) |
 | Document the current system or a durable data model | [System documentation guide](../plugins/sdlc/skills/guide-system-documentation/SKILL.md), [data model guide](../plugins/sdlc/skills/guide-data-model/SKILL.md) |
@@ -34,7 +34,7 @@ The artifact graph shows relationships across intent, coordination, system knowl
 
 ![Artifact graph across intent, coordination, system knowledge, implementation, delivery and entry](images/sdlc-artifact-graph.svg)
 
-A handoff is **content, not a document**. The next phase may need a decision, a design specification, a contract, a test result and an open decision from different artifacts. Read [handoff](../plugins/sdlc/skills/artifact-system/references/handoff.md) for the phase matrix. The ECR is the index, not a copy of every artifact.
+A handoff is **content, not a document**. The next phase may need a decision, a design specification, a contract, a test result and an open decision from different artifacts. Read [handoff](../plugins/sdlc/skills/system/references/handoff.md) for the phase matrix. The ECR is the index, not a copy of every artifact.
 
 ## Planes and homes
 

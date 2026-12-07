@@ -56,7 +56,7 @@ Do not add implementation, verification or release sections merely to look compl
 
 ## Handoff
 
-The decision consumer must know the recommendation, evidence, alternatives, limits and open decision. See [handoff](../handoff.md).
+The decision consumer must know the recommendation, evidence, alternatives, limits and open decision. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

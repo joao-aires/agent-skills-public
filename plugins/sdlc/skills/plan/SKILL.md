@@ -16,7 +16,7 @@ metadata:
 
 Decide whether and what to pursue, and stop at the planning decision, its scope and the next action.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Use this method for an open decision about pursuing or shaping work. When the outcome and scope are settled and the request is to break delivery into tasks and checks, use [implementation preparation](../activity-system/references/implementation-preparation.md) and stop at the requested breakdown.
+Read [system](../system/SKILL.md) for scope and stopping point. Use this method for an open decision about pursuing or shaping work. When the outcome and scope are settled and the request is to break delivery into tasks and checks, use [implementation preparation](../system/references/implementation-preparation.md) and stop at the requested breakdown.
 
 For writing the artifact this activity produces, read [guide-ecr](../guide-ecr/SKILL.md) for structure, conventions and review.
 
@@ -26,7 +26,7 @@ When the affected stack, architecture or domain has installed expertise or guida
 
 ## Decide what to pursue
 
-Use the conversation, accepted product direction, relevant repository facts and feedback as evidence. Reuse settled decisions. Scale the investigation to what could change the decision. Before adding scope, use [minimal change](../activity-system/references/minimal-change.md): the first rungs decide whether the work should exist and what can be reused.
+Use the conversation, accepted product direction, relevant repository facts and feedback as evidence. Reuse settled decisions. Scale the investigation to what could change the decision. Before adding scope, use [minimal change](../system/references/minimal-change.md): the first rungs decide whether the work should exist and what can be reused.
 
 - **Outcome and scope.** Identify who benefits, the problem or engineering outcome, what would count as success, the smallest useful slice and what to defer. Seek installed product discovery and prioritization expertise when user value, priority or the first slice is open. For structural work, ground the outcome in the affected behavior or operating constraint.
 - **Feasibility.** Check constraints, current system boundaries and dependencies that could change the scope or decision to proceed. Identify what is known and what needs investigation. Compare options at the depth needed for that decision. Carry solution choices into design when they require deeper work.

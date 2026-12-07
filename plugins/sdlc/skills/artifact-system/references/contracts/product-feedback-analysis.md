@@ -77,7 +77,7 @@ A [research report](research-report.md) covers any bounded inquiry, including us
 
 ## Handoff
 
-The product direction and planning reader needs the decision question, supported findings, limits, competing explanations, recommended next decision and open questions. Plan uses the artifact as evidence, links the revision it used and summarizes only what the planning decision or ECR needs; it does not re-derive the analysis or create a second evidence narrative. Requirements work links the findings that constrain behavior and acceptance. See [handoff](../handoff.md).
+The product direction and planning reader needs the decision question, supported findings, limits, competing explanations, recommended next decision and open questions. Plan uses the artifact as evidence, links the revision it used and summarizes only what the planning decision or ECR needs; it does not re-derive the analysis or create a second evidence narrative. Requirements work links the findings that constrain behavior and acceptance. See [handoff](../../../system/references/handoff.md).
 
 When later evidence changes a conclusion within the same decision and period, revise the artifact and keep its history and current status. When the decision or period changes, or a conclusion is replaced, create a superseding artifact and reopen the affected decision. Do not keep a second narrative in a planning document.
 

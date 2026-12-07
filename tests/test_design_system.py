@@ -9,7 +9,7 @@ from scripts.skill_metadata import local_skill_labels
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
 DESIGN = ROOT / 'plugins/sdlc/skills/design'
-ACTIVITY = ROOT / 'plugins/sdlc/skills/activity-system'
+ACTIVITY = ROOT / 'plugins/sdlc/skills/system'
 
 
 class DesignSystemTests(unittest.TestCase):

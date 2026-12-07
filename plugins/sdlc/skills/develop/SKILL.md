@@ -16,7 +16,7 @@ metadata:
 
 Take a rough idea, feature, refactor or improvement through clarification, design, implementation, testing and review, and stop at the requested outcome with its verified, reviewed change. Reuse accepted decisions and fill only the gaps needed to implement safely.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. For the ECR this activity keeps current, read [guide-ecr](../guide-ecr/SKILL.md). Read [guide-prd](../guide-prd/SKILL.md) and [guide-issue](../guide-issue/SKILL.md) when those artifacts are produced.
+Read [system](../system/SKILL.md) for scope and stopping point. For the ECR this activity keeps current, read [guide-ecr](../guide-ecr/SKILL.md). Read [guide-prd](../guide-prd/SKILL.md) and [guide-issue](../guide-issue/SKILL.md) when those artifacts are produced.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -35,11 +35,11 @@ Read [new-application flow](references/new-application-flow.md). Reuse sufficien
 
 A named stack or starter kit does not supply missing decisions. Defined existing work reuses accepted context. It does not restart the full lifecycle.
 
-When the work interleaves requirements, design and implementation, keep [engagement state](../activity-system/references/engagement-state.md): one focus, several threads and explicit reopens. Announce a change of stopping point rather than silently crossing it.
+When the work interleaves requirements, design and implementation, keep [engagement state](../system/references/engagement-state.md): one focus, several threads and explicit reopens. Announce a change of stopping point rather than silently crossing it.
 
 When client-specific implementation commands, a typechecker or a Git commit are unavailable, use the [local implementation flow](references/implementation-flow.md). It preserves the implementation outcome without inventing a command surface or an unrequested repository.
 
-When optional guidance assumes commands, Git or tools that are unavailable, follow [composition](../activity-system/references/composition.md) and record the adaptation. Do not treat an upstream default as authority over the accepted project.
+When optional guidance assumes commands, Git or tools that are unavailable, follow [composition](../system/references/composition.md) and record the adaptation. Do not treat an upstream default as authority over the accepted project.
 
 Use [test](../test/SKILL.md) and the review composition (`code-review`, artifact assurance, guides/quality bar) as part of the engagement when implementation is authorized. Their authority still stops at local verification and assessment.
 
@@ -67,7 +67,7 @@ Clarify material user/business outcomes, data/authority boundaries and high-impa
 
 Turn the selected slice into a small set of outcomes that can be demonstrated. Then identify the design choices that could change those outcomes or force substantial rework. Resolve those before coding their dependents, while leaving ordinary implementation details to the implementation work.
 
-At implementation, apply [implementation preparation](../activity-system/references/implementation-preparation.md) when the next increment needs a breakdown. Keep the reasoning connected across phases. At each consequential dependency, apply [artifact assurance](../artifact-system/references/assurance.md) to identify accepted decisions, missing coverage and contradictions **before** dependent work. Carry explicit ready / ready-with-limitations / blocked dispositions into the ECR without interrupting for unnecessary approval. The product outcome should explain the requirements. The requirements should explain the design. The design should explain the implementation order and verification. Producing separate documents with inconsistent decisions does not establish this continuity. Keep one ECR current across performed outcomes, link the product/design authorities, and leave unperformed sections pending. The end-to-end flow needs neither separate phase invocations nor an issue tracker.
+At implementation, apply [implementation preparation](../system/references/implementation-preparation.md) when the next increment needs a breakdown. Keep the reasoning connected across phases. At each consequential dependency, apply [artifact assurance](../artifact-system/references/assurance.md) to identify accepted decisions, missing coverage and contradictions **before** dependent work. Carry explicit ready / ready-with-limitations / blocked dispositions into the ECR without interrupting for unnecessary approval. The product outcome should explain the requirements. The requirements should explain the design. The design should explain the implementation order and verification. Producing separate documents with inconsistent decisions does not establish this continuity. Keep one ECR current across performed outcomes, link the product/design authorities, and leave unperformed sections pending. The end-to-end flow needs neither separate phase invocations nor an issue tracker.
 
 - For meaningful frontend work use available integrated interface-design expertise for product-derived structure, interaction, visual direction and affected-surface coverage. Incorporate relevant domain/archetype and platform constraints before coding; carry their accepted conclusions through the existing implementation handoff. A narrow UI fix reuses the accepted direction without reopening it.
 - For backend work establish authority, invariants, state/failure and compatibility contracts using service-contract design expertise when available.
@@ -80,7 +80,7 @@ Implement in increments that can be exercised, using relevant supporting skills 
 
 [test](../test/SKILL.md) runs this scenario/test/inspect/repair loop and owns the evidence needed to claim completion. Git contributions owns isolation and publication. Reconcile accepted ECR decisions and proposed C4/sequence diagrams with code, test evidence and canonical current-state docs. A merged revision does not establish production deployment. For UI work, inspect the running experience. For stored behavior, check what can be read back through the real application path.
 
-When the request spans several threads, this session is the coordinator: it keeps the thread map, the decisions and the acceptance, and calls a delegate for each phase of each thread. A delegate is one thread in one phase — it receives the [delegation](../activity-system/references/delegation.md) envelope and the artifacts at a revision, and returns artifacts rather than a summary. Two threads at different phases are normal. Know which is where, and keep one writer per file set.
+When the request spans several threads, this session is the coordinator: it keeps the thread map, the decisions and the acceptance, and calls a delegate for each phase of each thread. A delegate is one thread in one phase — it receives the [delegation](../system/references/delegation.md) envelope and the artifacts at a revision, and returns artifacts rather than a summary. Two threads at different phases are normal. Know which is where, and keep one writer per file set.
 
 ## Review and close
 

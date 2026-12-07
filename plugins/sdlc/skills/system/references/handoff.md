@@ -19,7 +19,7 @@ A handoff can be assembled from linked artifacts. The reader should be able to s
 
 ## Delegation envelope
 
-A delegate inside the same engagement receives a **delegation envelope**, not a phase handoff. The fields are owned by [delegation](../../activity-system/references/delegation.md#the-envelope): thread and phase, outcome, inputs at a named revision, acceptance, write scope and return format. Nothing about a next phase travels, because the delegate stays inside its own phase; the bullets above are the content when ownership moves to a different phase.
+A delegate inside the same engagement receives a **delegation envelope**, not a phase handoff. The fields are owned by [delegation](delegation.md#the-envelope): thread and phase, outcome, inputs at a named revision, acceptance, write scope and return format. Nothing about a next phase travels, because the delegate stays inside its own phase; the bullets above are the content when ownership moves to a different phase.
 
 Two fields are easy to drop and expensive to lose:
 

@@ -47,7 +47,7 @@ Link the change record and the evidence, not every file in the repository. A wor
 
 ## Handoff
 
-The verifier and release consumer must know the identity, authority, relations, evidence and limits of the actual change. See [handoff](../handoff.md).
+The verifier and release consumer must know the identity, authority, relations, evidence and limits of the actual change. See [handoff](../../../system/references/handoff.md).
 
 ## Home and maintenance
 

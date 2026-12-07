@@ -62,7 +62,7 @@ Guidance:
 
 ## Handoff
 
-The delivery and product reader needs the outcomes, sequencing, prerequisites, committed versus proposed work and owners. Link the ECRs, PRDs and issues rather than copying them. See [handoff](../handoff.md).
+The delivery and product reader needs the outcomes, sequencing, prerequisites, committed versus proposed work and owners. Link the ECRs, PRDs and issues rather than copying them. See [handoff](../../../system/references/handoff.md).
 
 ## Home and maintenance
 

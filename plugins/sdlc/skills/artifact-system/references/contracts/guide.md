@@ -50,7 +50,7 @@ Guidance:
 
 ## Handoff
 
-The task performer must know the outcome, prerequisites, steps, verification, recovery and next action. See [handoff](../handoff.md).
+The task performer must know the outcome, prerequisites, steps, verification, recovery and next action. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity and evidence
 

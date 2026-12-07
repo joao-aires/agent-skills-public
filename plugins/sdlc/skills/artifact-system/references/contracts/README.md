@@ -14,7 +14,7 @@ A contract is **normative**. It states the artifact's purpose, reader questions,
 | --- | --- | --- |
 | **Contract** | What must this artifact contain and what may it claim? | This directory |
 | **Guidance** | How do I produce and review it well? Examples, structure, anti-patterns, critique | A `kind: guide` skill, technical writing or the domain method |
-| **Handoff** | What does the next phase need, and where does it come from? | The contract's handoff section plus [handoff](../handoff.md) |
+| **Handoff** | What does the next phase need, and where does it come from? | The contract's handoff section plus [handoff](../../../system/references/handoff.md) |
 
 A contract may contain a short handoff section; detailed drafting advice, long examples and review checklists belong in guidance. Do not add a new contract because an artifact needs better guidance.
 
@@ -26,7 +26,7 @@ Every artifact type has a contract and, where the craft is distinct, a guide. Th
 
 A guide owns structure, conventions, examples, common failures and review. The contract owns lifecycle, authority, maturity, evidence and handoff. Guides are self-contained and do not link back into the artifact system.
 
-Read [handoff](../handoff.md) for the phase-to-phase matrix and the rule that a handoff is content, not a document. It may be assembled from several linked artifacts.
+Read [handoff](../../../system/references/handoff.md) for the phase-to-phase matrix and the rule that a handoff is content, not a document. It may be assembled from several linked artifacts.
 
 ## Coordination
 

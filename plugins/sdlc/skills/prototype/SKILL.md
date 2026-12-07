@@ -16,7 +16,7 @@ metadata:
 
 # Prototype: build a throwaway probe
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 A prototype is disposable code that answers **one framed question**. It is not a first implementation, a design proposal or a demo worth keeping. [Design](../design/SKILL.md) owns the question, the option set, the evidence needed and the decision. This method owns the build craft: turn that question into the smallest runnable thing that produces an observation, then report what it showed.
 

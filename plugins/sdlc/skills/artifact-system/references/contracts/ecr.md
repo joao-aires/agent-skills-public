@@ -184,7 +184,7 @@ Read the [ECR guide](../../../guide-ecr/SKILL.md) for writing conventions, examp
 
 ## Handoff
 
-The phase-readiness table is the ECR's handoff view. A handoff may be assembled from this record and linked artifacts: a design specification or C4 view for design, a PR or test evidence for verification, a runbook for operations. Link the authority; do not copy it into the ECR. See [handoff](../handoff.md) for the phase matrix and the rule that a handoff is content, not a document.
+The phase-readiness table is the ECR's handoff view. A handoff may be assembled from this record and linked artifacts: a design specification or C4 view for design, a PR or test evidence for verification, a runbook for operations. Link the authority; do not copy it into the ECR. See [handoff](../../../system/references/handoff.md) for the phase matrix and the rule that a handoff is content, not a document.
 
 ## Multi-work-package ECRs
 

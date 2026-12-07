@@ -206,7 +206,7 @@ class CompositionTests(unittest.TestCase):
 
 class HandoffCoverageTests(unittest.TestCase):
     def matrix(self, root, rows):
-        path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+        path = root / "plugins/sdlc/skills/system/references/handoff.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         body = ["## Phase handoff matrix", "", "| From | To |", "| --- | --- |"]
         body.extend(f"| {row} | Testing |" for row in rows)
@@ -250,7 +250,7 @@ class HandoffCoverageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.matrix(root, ["Planning"])
-            path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+            path = root / "plugins/sdlc/skills/system/references/handoff.md"
             path.write_text(
                 "## Phase handoff matrix\n\n| From | To |\n| --- | --- |\n"
                 "| Planning | Nonsense target |\n"
@@ -261,7 +261,7 @@ class HandoffCoverageTests(unittest.TestCase):
     def test_missing_matrix_is_reported(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+            path = root / "plugins/sdlc/skills/system/references/handoff.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("# Handoff\n\nNo matrix here.\n")
             self.assertEqual(

@@ -18,7 +18,7 @@ metadata:
 
 Prepare or perform an authorized release and stop at the requested readiness assessment or observed deployment outcome.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. For writing the artifact this activity produces, read [guide-release-note](../guide-release-note/SKILL.md) for structure, conventions and review.
+Read [system](../system/SKILL.md) for scope and stopping point. For writing the artifact this activity produces, read [guide-release-note](../guide-release-note/SKILL.md) for structure, conventions and review.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -53,7 +53,7 @@ Before claiming readiness, confirm that every accepted requirement ID has eviden
 
 Record prepared, released, deployed and target-verified states separately in the change record with actual artifact and target evidence when authorized.
 
-Release authority is not delegable. The release delegate executes the authorized action and verifies the result. It does not decide that authorization exists, widen the target or accept a failed verification. Give it the [delegation](../activity-system/references/delegation.md) envelope with the exact target and action. Authorization is read from the project's policy or the user, never inferred from a green pipeline.
+Release authority is not delegable. The release delegate executes the authorized action and verifies the result. It does not decide that authorization exists, widen the target or accept a failed verification. Give it the [delegation](../system/references/delegation.md) envelope with the exact target and action. Authorization is read from the project's policy or the user, never inferred from a green pipeline.
 
 ## Recover deliberately
 

@@ -57,7 +57,7 @@ Guidance:
 
 ## Handoff
 
-The requirements and design consumer must know the audience, outcome, scope, success signal, constraints and open decisions. The handoff may link this brief and the ECR; see [handoff](../handoff.md).
+The requirements and design consumer must know the audience, outcome, scope, success signal, constraints and open decisions. The handoff may link this brief and the ECR; see [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

@@ -217,7 +217,7 @@ def validate_compositions(root, skills):
 
 def handoff_rows(root):
     """Return (from, to, line) for each row of the phase handoff matrix."""
-    path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+    path = root / "plugins/sdlc/skills/system/references/handoff.md"
     if not path.exists():
         return []
     rows = []
@@ -236,7 +236,7 @@ def handoff_rows(root):
 
 
 def validate_handoff_coverage(root):
-    package = root / "plugins/sdlc/skills/artifact-system"
+    package = root / "plugins/sdlc/skills/system"
     if not package.exists():
         # A synthetic package fixture has no lifecycle; the real collection does.
         return []

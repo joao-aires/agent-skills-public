@@ -124,6 +124,10 @@ def check_links(root):
     for document in documents:
         if document.name in {"migration.md", "maintainer-reference.md"}:
             continue
+        # Decision records are historical: they name the skills as they were
+        # when the decision was taken, including the ones it renames.
+        if "decisions" in document.relative_to(root).parts[:2]:
+            continue
         body = prose(document.read_text())
         # External primary-source URLs may contain legacy names as URL path
         # segments (e.g. a provider's /backup-recovery/ page); these are not
@@ -224,12 +228,12 @@ def check_package_links(package, local_names, notices):
     package = package.resolve()
     queue = [*package.glob("*.md"), *(package / "skills" / n / "SKILL.md" for n in local_names)]
     framing = {
-        "workflow-framing": ["../activity-system/SKILL.md"],
+        "workflow-framing": ["../system/SKILL.md"],
         "composition-framing": ["../../README.md"],
         "frontend-framing": ["../frontend-conventions/SKILL.md"],
         "backend-framing": ["../backend-conventions/SKILL.md"],
         "ai-framing": ["../ai-conventions/SKILL.md"],
-        "implementation-entrypoint": ["../activity-system/SKILL.md", "../git-contributions/SKILL.md", "../test/SKILL.md"],
+        "implementation-entrypoint": ["../system/SKILL.md", "../git-contributions/SKILL.md", "../test/SKILL.md"],
     }
     for notice in notices:
         skill = package / "skills" / notice["installed_skill"]

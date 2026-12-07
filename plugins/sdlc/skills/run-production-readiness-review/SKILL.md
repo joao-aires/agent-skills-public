@@ -18,7 +18,7 @@ user-invocable: true
 
 Assess whether named consumers can depend on a service for a bounded launch, change or resumption, and stop at a readiness decision with its evidence and gaps.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Readiness is a claim that named consumers can depend on a named service for a bounded launch, change or resumption. Establish the service or capability, consumers and traffic population, environment, launch mode and requested decision before assessing anything. A new internal service, a public launch, a migration or cutover and a material change to an existing service carry different promises. Assess the actual commitment rather than a universal maturity score.
+Read [system](../system/SKILL.md) for scope and stopping point. Readiness is a claim that named consumers can depend on a named service for a bounded launch, change or resumption. Establish the service or capability, consumers and traffic population, environment, launch mode and requested decision before assessing anything. A new internal service, a public launch, a migration or cutover and a material change to an existing service carry different promises. Assess the actual commitment rather than a universal maturity score.
 
 This activity answers "is this service ready to be depended on?" It does not answer "may we perform this release?" or "is this SaaS offering ready for this customer cohort?".
 

@@ -62,7 +62,7 @@ Guidance:
 
 ## Handoff
 
-The operator must know the trigger, prerequisites, diagnosis, mitigation, verification, escalation and follow-up. See [handoff](../handoff.md).
+The operator must know the trigger, prerequisites, diagnosis, mitigation, verification, escalation and follow-up. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity and evidence
 

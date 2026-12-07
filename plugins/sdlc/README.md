@@ -7,9 +7,9 @@ The `sdlc` plugin is the default bundle for the full software development lifecy
 
 > **Artifact system in one sentence:** every durable engineering output is an artifact with a type, plane, home, authority, maturity, relations and evidence; the artifact system is the shared model that keeps those artifacts sufficient, navigable and consistent.
 
-> **Activity system in one sentence:** every requested engagement is an activity with an intent, entry conditions, output, stopping point, authority, artifacts and evidence; the activity system is the router that keeps work scoped and composable.
+> **System in one sentence:** every requested engagement is an activity with an intent, entry conditions, output, stopping point, authority, artifacts and evidence; the `system` skill is the router that keeps work scoped and composable.
 
-These are the two core models. The activity system decides **what work is being done and where it stops**. The artifact system decides **what durable outputs are produced, where they live, and what evidence they carry**.
+These are the two core models. The `system` skill decides **what work is being done and where it stops**. The artifact system decides **what durable outputs are produced, where they live, and what evidence they carry**.
 
 ## The conceptual model
 
@@ -18,7 +18,7 @@ The rest of the plugin is composed from a small set of concepts. Two are core mo
 | Concept | Question it answers | Status |
 | --- | --- | --- |
 | **Artifact** | What durable output is produced? | Core model — `artifact-system` |
-| **Activity** | What work is requested, and where does it stop? | Core model — `activity-system` |
+| **Activity** | What work is requested, and where does it stop? | Core model — `system` |
 | **Method** | What reusable expertise deepens the work? | Supporting capability — TDD, code review, requirements engineering |
 | **Guide** | How should this one artifact be shaped? | Supporting capability — the `guide-*` artifact guides and their review questions |
 | **Workflow** | What ordered sequence carries the work out? | Composition pattern — e.g. the contribution workflow |
@@ -42,7 +42,7 @@ A workflow is an **ordered execution path inside or around an activity**. It is 
 
 The same distinction applies elsewhere: `release` is an activity, while readiness → promotion → verification → observation is a workflow; `guide-system-documentation` is an artifact guide with a discovery method, while trace → evidence → view is its internal sequence.
 
-If the same ordered sequence is reused across several activities, it can become a formal reference under `activity-system/references/workflows/`. Until then, “workflow” remains a useful label for a method’s internal sequence, not a separate system.
+If the same ordered sequence is reused across several activities, it can become a formal reference under `system/references/workflows/`. Until then, “workflow” remains a useful label for a method’s internal sequence, not a separate system.
 
 ### Skill metadata
 
@@ -77,7 +77,7 @@ Read [software types](skills/artifact-system/references/software-types.md) for s
 
 ## Why the plugin is organized this way
 
-The system separates artifact type and lifecycle, subject matter, writing craft and storage placement. They are orthogonal dimensions: combining them into one universal document method creates overlap. The artifact and activity systems own the shared model, while domain methods and writing craft specialize it.
+The system separates artifact type and lifecycle, subject matter, writing craft and storage placement. They are orthogonal dimensions: combining them into one universal document method creates overlap. The artifact system and the `system` skill own the shared model, while domain methods and writing craft specialize it.
 
 The correction is to separate the dimensions:
 
@@ -127,7 +127,7 @@ An activity is a requested engagement. It has the same kind of explicit shape as
 | Transitions | What can follow, and what must not be silently invoked? |
 | Invocation | User-facing, agent-support or explicit-only? |
 
-Read [activity system](skills/activity-system/SKILL.md) for the routing model. The [activity catalog](skills/activity-system/references/catalog.md) lists the activities, default results and stopping points. [Transitions](skills/activity-system/references/transitions.md) explains handoffs and re-entry. [Engagement state](skills/activity-system/references/engagement-state.md) explains focus, parallel threads and reopens. [Composition](skills/activity-system/references/composition.md) explains how supporting methods are selected. [Authority](skills/activity-system/references/authority.md) explains action scope and unattended work. [Project fit](skills/activity-system/references/project-fit.md) keeps the work proportionate.
+Read [system](skills/system/SKILL.md) for the routing model. The [activity catalog](skills/system/references/catalog.md) lists the activities, default results and stopping points. [Transitions](skills/system/references/transitions.md) explains handoffs and re-entry. [Engagement state](skills/system/references/engagement-state.md) explains focus, parallel threads and reopens. [Composition](skills/system/references/composition.md) explains how supporting methods are selected. [Authority](skills/system/references/authority.md) explains action scope and unattended work. [Project fit](skills/system/references/project-fit.md) keeps the work proportionate.
 
 ## The plane model
 
@@ -238,7 +238,7 @@ The shared artifact model. It owns:
 
 Start at [artifact system](skills/artifact-system/SKILL.md). Use the [catalog](skills/artifact-system/references/catalog.md) to choose a type, the [homes](skills/artifact-system/references/homes.md) reference to resolve a location, the relevant [contract](skills/artifact-system/references/contracts/README.md) for content, and the [quality bar](skills/artifact-system/references/quality-bar.md) before handoff.
 
-### `activity-system`
+### `system`
 
 The shared routing model. It owns:
 
@@ -250,7 +250,7 @@ The shared routing model. It owns:
 - project fit and proportionality;
 - the user-facing help mode.
 
-Start at [activity system](skills/activity-system/SKILL.md). Use the [catalog](skills/activity-system/references/catalog.md) to choose an activity, [transitions](skills/activity-system/references/transitions.md) for handoffs and re-entry, [engagement state](skills/activity-system/references/engagement-state.md) for interleaved work, [composition](skills/activity-system/references/composition.md) for supporting methods, [authority](skills/activity-system/references/authority.md) for action scope and [project fit](skills/activity-system/references/project-fit.md) for proportionality.
+Start at [system](skills/system/SKILL.md). Use the [catalog](skills/system/references/catalog.md) to choose an activity, [transitions](skills/system/references/transitions.md) for handoffs and re-entry, [engagement state](skills/system/references/engagement-state.md) for interleaved work, [composition](skills/system/references/composition.md) for supporting methods, [authority](skills/system/references/authority.md) for action scope and [project fit](skills/system/references/project-fit.md) for proportionality.
 
 ### `design`
 
@@ -298,7 +298,7 @@ The storage mechanics for coordination artifacts now live inside `artifact-syste
 
 ### Domain methods
 
-Requirements engineering, design-system, guide-system-documentation, security, operations, database, frontend, backend and AI skills own their subject methods. The artifact contracts link to them by capability; the activity system composes them without duplicating their content.
+Requirements engineering, design-system, guide-system-documentation, security, operations, database, frontend, backend and AI skills own their subject methods. The artifact contracts link to them by capability; the `system` skill composes them without duplicating their content.
 
 ### Writing craft
 
@@ -310,11 +310,11 @@ Technical writing and agent-instruction craft live in the documentation plugin. 
 
 ## Responsibility map
 
-The conceptual model explains the layers; this map locates them in `sdlc`. It is a map, not a second catalog: choose work from the [activity catalog](skills/activity-system/references/catalog.md) and pair artifacts with guides through the [guide registry](skills/artifact-system/references/guide-registry.md).
+The conceptual model explains the layers; this map locates them in `sdlc`. It is a map, not a second catalog: choose work from the [activity catalog](skills/system/references/catalog.md) and pair artifacts with guides through the [guide registry](skills/artifact-system/references/guide-registry.md).
 
 | Layer | Owns |
 | --- | --- |
-| Systems | `artifact-system` (artifact types, planes, homes, contracts, quality, assurance) and `activity-system` (activity selection, stopping points, transitions, engagement state, authority) |
+| Systems | `artifact-system` (artifact types, planes, homes, contracts, quality, assurance) and `system` (activity selection, stopping points, transitions, engagement state, authority) |
 | Activities | Requested engagements with a result, stopping point and transitions — see below |
 | Workflows | Ordered sequences requested explicitly — `git-contributions`, `write-spec`, `retro`; acquired `grill-me`, `grill-with-docs`, `grilling`, `to-questionnaire` |
 | Methods | Subject expertise that deepens work without starting an activity — see below |
@@ -398,7 +398,7 @@ The `guide-*` skills are `kind: guide`. They own structure, conventions, example
 
 ### For a change
 
-1. Choose the activity in [activity system](skills/activity-system/SKILL.md).
+1. Choose the activity in [system](skills/system/SKILL.md).
 2. Use the [artifact catalog](skills/artifact-system/references/catalog.md) to select the ECR and any linked types.
 3. Resolve the ECR home with [artifact homes](skills/artifact-system/references/homes.md) and [coordination storage](skills/artifact-system/references/storage/coordination.md).
 4. Read the [ECR contract](skills/artifact-system/references/contracts/ecr.md).
@@ -436,7 +436,7 @@ A compact artifact can pass; a long artifact can fail. The test is whether the r
 
 ## Migration
 
-Use `activity-system` for routing, `test` for verification and the repository artifact home map for placement. `guide-system-documentation` explains and records the current system. `writing-for-agents` moved to the documentation bundle; rebuild and reinstall documentation so the skill is discovered from its new owner. For old names and removal notes, see the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
+Use `system` for routing, `test` for verification and the repository artifact home map for placement. `guide-system-documentation` explains and records the current system. `writing-for-agents` moved to the documentation bundle; rebuild and reinstall documentation so the skill is discovered from its new owner. For old names and removal notes, see the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
 
 ## MCP connections
 
@@ -466,12 +466,12 @@ Linear also exposes a read-only endpoint at `https://mcp.linear.app/mcp/readonly
 | Software types and required evidence | [software types](skills/artifact-system/references/software-types.md) |
 | Design options, validation and review | [design activity](skills/design/SKILL.md), [option set](skills/design/references/option-set.md), [design validation](skills/design/references/design-validation.md), [design review](skills/design/references/design-review.md) |
 | Design proposal content | [design proposal contract](skills/artifact-system/references/contracts/design-proposal.md) |
-| What the next phase needs | [handoff](skills/artifact-system/references/handoff.md) |
+| What the next phase needs | [handoff](skills/system/references/handoff.md) |
 | Home resolution and repository map | [artifact homes](skills/artifact-system/references/homes.md) |
 | Readiness, consistency and convergence | [artifact assurance](skills/artifact-system/references/assurance.md) |
-| Activity selection and stopping points | [activity system](skills/activity-system/SKILL.md) |
-| Focus, parallel threads and reopens | [engagement state](skills/activity-system/references/engagement-state.md) |
-| Composition and fallback | [activity composition](skills/activity-system/references/composition.md) |
+| Activity selection and stopping points | [system](skills/system/SKILL.md) |
+| Focus, parallel threads and reopens | [engagement state](skills/system/references/engagement-state.md) |
+| Composition and fallback | [activity composition](skills/system/references/composition.md) |
 | Coordination storage | [coordination storage](skills/artifact-system/references/storage/coordination.md) |
 | Repository foundations | [project conventions](skills/project-conventions/SKILL.md) |
 | User-facing guide | [engineering artifacts and workspaces](https://github.com/joao-aires/agent-skills-public/blob/main/docs/artifact-workflow.md) |

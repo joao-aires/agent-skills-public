@@ -30,7 +30,7 @@ Acquired skills receive the full label set from `agent-depot.json` at build time
 
 | Kind | Owns | Examples |
 | --- | --- | --- |
-| `system` | A shared model or router other skills compose: vocabulary, catalogs, stopping points and authority | `artifact-system`, `activity-system` |
+| `system` | A shared model or router other skills compose: vocabulary, catalogs, stopping points and authority | `artifact-system`, `system` |
 | `activity` | A requested engagement with an intent, output, stopping point and transitions | `design`, `implement`, `release`, `test` |
 | `method` | Reusable expertise that deepens work without starting another activity: judgment, tradeoffs and evidence | `design-system`, `requirements-engineering`, `tdd` |
 | `workflow` | An ordered sequence inside or around an activity, usually requested explicitly | `git-contributions`, `write-spec`, `retro` |
@@ -78,7 +78,7 @@ A capability that needs a different entry point is not automatically a router. A
 
 | Pack | Contains | Examples |
 | --- | --- | --- |
-| `sdlc` | The full lifecycle: development, delivery, operations, security and governance | `activity-system`, `release`, `run-incident-response`, `run-compliance-assessment` |
+| `sdlc` | The full lifecycle: development, delivery, operations, security and governance | `system`, `release`, `run-incident-response`, `run-compliance-assessment` |
 | `technical` | Stack and platform implementation expertise | Frontend, backend, database, AI, language, tooling and platform packs |
 | `craft` | Cross-type presentation and authoring craft | Documentation, visualization |
 | `product` | Pre-SDLC strategy direction and business design | Strategy packs |
@@ -91,8 +91,8 @@ A plugin declares one pack in its manifest, and its local skills inherit it. A p
 | --- | --- |
 | Artifact types, planes, homes, contracts, quality and assurance | `plugins/sdlc/skills/artifact-system/` |
 | Software types and required design evidence | `plugins/sdlc/skills/artifact-system/references/software-types.md` |
-| Activity selection, stopping points, transitions and authority | `plugins/sdlc/skills/activity-system/` |
-| Engagement focus, threads and reopens | `plugins/sdlc/skills/activity-system/references/engagement-state.md` |
+| Activity selection, stopping points, transitions and authority | `plugins/sdlc/skills/system/` |
+| Engagement focus, threads and reopens | `plugins/sdlc/skills/system/references/engagement-state.md` |
 | Local skill classification | Each `SKILL.md` frontmatter; the pack is in `plugin.json` |
 | Acquired skill classification and pins | `agent-depot.json` and `agent-depot.lock.json` |
 | Generated maintainer view | `python scripts/skill_map.py --inventory` |

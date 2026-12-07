@@ -42,7 +42,7 @@ Known failures, limits and what the consumer should do instead.
 
 ## Handoff
 
-The consumer needs the supported and unsupported combinations and the evidence. The release owner needs the bounded claim and any deprecation or migration commitment. See [handoff](../handoff.md).
+The consumer needs the supported and unsupported combinations and the evidence. The release owner needs the bounded claim and any deprecation or migration commitment. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

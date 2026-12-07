@@ -46,7 +46,7 @@ Incident record, evidence, runbooks, SLOs, related incidents and the action trac
 
 ## Handoff
 
-The planning and design consumer must know the causal analysis, actions, owners, verification and open questions. See [handoff](../handoff.md).
+The planning and design consumer must know the causal analysis, actions, owners, verification and open questions. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

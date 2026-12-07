@@ -20,12 +20,12 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "c382a0cd",
+  "digest": "e00b23da",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
-   "plugins/sdlc/skills/activity-system/references/catalog.md",
+   "plugins/sdlc/skills/system/references/catalog.md",
    "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
-   "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "plugins/sdlc/skills/system/references/handoff.md"
   ]
  },
  "counts": {
@@ -327,8 +327,8 @@
   {
    "id": "sdlc system",
    "nodes": [
-    "activity-system",
-    "artifact-system"
+    "artifact-system",
+    "system"
    ]
   },
   {
@@ -2303,29 +2303,6 @@
    "out_degree": 0
   },
   {
-   "id": "activity-system",
-   "label": "activity-system",
-   "abstraction": "capability",
-   "kind": "system",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "task",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Route development work across activities, stopping points and supporting methods. Use to choose what activity applies, what it produces, where it stops, what may follow, and which artifact or method to use.",
-   "path": "plugins/sdlc/skills/activity-system/SKILL.md",
-   "group": "sdlc system",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 0,
-   "out_degree": 1
-  },
-  {
    "id": "analyze-capacity-cost",
    "label": "analyze-capacity-cost",
    "abstraction": "capability",
@@ -3683,6 +3660,29 @@
    "out_degree": 4
   },
   {
+   "id": "system",
+   "label": "system",
+   "abstraction": "capability",
+   "kind": "system",
+   "plugin": "sdlc",
+   "phase": "cross-phase",
+   "pack": "sdlc",
+   "role": "task",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": false,
+   "user_invocable": true,
+   "description": "Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, implementation preparation, minimal change and project fit. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, or ask for help on what to do next.",
+   "path": "plugins/sdlc/skills/system/SKILL.md",
+   "group": "sdlc system",
+   "constraints": {
+    "invocation": "model-invoked"
+   },
+   "degree": 1,
+   "in_degree": 0,
+   "out_degree": 1
+  },
+  {
    "id": "tdd",
    "label": "tdd",
    "abstraction": "capability",
@@ -4722,7 +4722,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:requirements",
@@ -4736,7 +4736,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:design",
@@ -4750,7 +4750,7 @@
    "degree": 3,
    "in_degree": 2,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:implementation",
@@ -4764,7 +4764,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:testing",
@@ -4778,7 +4778,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:deployment",
@@ -4792,7 +4792,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:maintenance",
@@ -4806,7 +4806,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:incident",
@@ -4820,7 +4820,7 @@
    "degree": 2,
    "in_degree": 1,
    "out_degree": 1,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
   {
    "id": "work:postmortem",
@@ -4834,7 +4834,7 @@
    "degree": 3,
    "in_degree": 1,
    "out_degree": 2,
-   "path": "plugins/sdlc/skills/artifact-system/references/handoff.md"
+   "path": "plugins/sdlc/skills/system/references/handoff.md"
   }
  ],
  "edges": [
@@ -4941,19 +4941,6 @@
     "line": 145
    },
    "note": "named capability"
-  },
-  {
-   "id": "compose:section:activity-system->git-contributions",
-   "source": "activity-system",
-   "target": "git-contributions",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-    "line": 89
-   },
-   "note": "linked capability"
   },
   {
    "id": "compose:section:application-configuration->requirements-engineering",
@@ -5255,6 +5242,19 @@
    "note": "linked capability"
   },
   {
+   "id": "compose:section:system->git-contributions",
+   "source": "system",
+   "target": "git-contributions",
+   "relation": "compose",
+   "mechanism": "section",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/SKILL.md",
+    "line": 93
+   },
+   "note": "linked capability"
+  },
+  {
    "id": "compose:section:test->artifact-system",
    "source": "test",
    "target": "artifact-system",
@@ -5288,7 +5288,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 11
    }
   },
@@ -5300,7 +5300,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 11
    }
   },
@@ -5312,7 +5312,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 12
    }
   },
@@ -5324,7 +5324,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 12
    }
   },
@@ -5336,7 +5336,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 13
    }
   },
@@ -5348,7 +5348,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 13
    }
   },
@@ -5360,7 +5360,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 14
    }
   },
@@ -5372,7 +5372,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 16
    }
   },
@@ -5384,7 +5384,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 16
    }
   },
@@ -5396,7 +5396,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 17
    }
   },
@@ -5408,7 +5408,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 18
    }
   },
@@ -5420,7 +5420,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 20
    }
   },
@@ -5432,7 +5432,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 20
    }
   },
@@ -5444,7 +5444,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 21
    }
   },
@@ -5456,7 +5456,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 21
    }
   },
@@ -5468,7 +5468,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 22
    }
   },
@@ -5480,7 +5480,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 23
    }
   },
@@ -5492,7 +5492,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 23
    }
   },
@@ -5504,7 +5504,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 23
    }
   },
@@ -5516,7 +5516,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 68
    }
   },
@@ -5528,7 +5528,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 68
    }
   },
@@ -5540,7 +5540,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 68
    }
   },
@@ -5552,7 +5552,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 68
    }
   },
@@ -5564,7 +5564,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 69
    }
   },
@@ -5576,7 +5576,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 69
    }
   },
@@ -5588,7 +5588,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 70
    }
   },
@@ -5600,7 +5600,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 70
    }
   },
@@ -5612,7 +5612,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 71
    }
   },
@@ -5624,7 +5624,7 @@
    "mechanism": "catalog",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 71
    }
   },
@@ -5636,7 +5636,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 11
    }
   },
@@ -5648,7 +5648,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 11
    }
   },
@@ -5660,7 +5660,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 12
    }
   },
@@ -5672,7 +5672,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 12
    }
   },
@@ -5684,7 +5684,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 12
    }
   },
@@ -5696,7 +5696,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 12
    }
   },
@@ -5708,7 +5708,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 13
    }
   },
@@ -5720,7 +5720,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 14
    }
   },
@@ -5732,7 +5732,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 14
    }
   },
@@ -5744,7 +5744,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 14
    }
   },
@@ -5756,7 +5756,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 14
    }
   },
@@ -5768,7 +5768,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 15
    }
   },
@@ -5780,7 +5780,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 15
    }
   },
@@ -5792,7 +5792,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 15
    }
   },
@@ -5804,7 +5804,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 15
    }
   },
@@ -5816,7 +5816,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 16
    }
   },
@@ -5828,7 +5828,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 16
    }
   },
@@ -5840,7 +5840,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 16
    }
   },
@@ -5852,7 +5852,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 17
    }
   },
@@ -5864,7 +5864,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 18
    }
   },
@@ -5876,7 +5876,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 18
    }
   },
@@ -5888,7 +5888,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 18
    }
   },
@@ -5900,7 +5900,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 19
    }
   },
@@ -5912,7 +5912,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 19
    }
   },
@@ -5924,7 +5924,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 20
    }
   },
@@ -5936,7 +5936,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 20
    }
   },
@@ -5948,7 +5948,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 20
    }
   },
@@ -5960,7 +5960,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 20
    }
   },
@@ -5972,7 +5972,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 21
    }
   },
@@ -5984,7 +5984,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 21
    }
   },
@@ -5996,7 +5996,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 22
    }
   },
@@ -6008,7 +6008,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 22
    }
   },
@@ -6020,7 +6020,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 23
    }
   },
@@ -6032,7 +6032,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 24
    }
   },
@@ -6044,7 +6044,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 68
    }
   },
@@ -6056,7 +6056,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 68
    }
   },
@@ -6068,7 +6068,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 69
    }
   },
@@ -6080,7 +6080,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 70
    }
   },
@@ -6092,7 +6092,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 70
    }
   },
@@ -6104,7 +6104,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 71
    }
   },
@@ -6116,7 +6116,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6129,7 +6129,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6142,7 +6142,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6155,7 +6155,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6168,7 +6168,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6181,7 +6181,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6194,7 +6194,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6207,7 +6207,7 @@
    "mechanism": "catalog",
    "confidence": "derived",
    "provenance": {
-    "file": "plugins/sdlc/skills/activity-system/references/catalog.md",
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
@@ -6496,7 +6496,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 35
    }
   },
@@ -6508,7 +6508,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 36
    }
   },
@@ -6520,7 +6520,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 37
    }
   },
@@ -6532,7 +6532,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 39
    }
   },
@@ -6544,7 +6544,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 40
    }
   },
@@ -6556,7 +6556,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 41
    }
   },
@@ -6568,7 +6568,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 42
    }
   },
@@ -6580,7 +6580,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 43
    }
   },
@@ -6592,7 +6592,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 44
    }
   },
@@ -6604,7 +6604,7 @@
    "mechanism": "matrix",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/handoff.md",
+    "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 44
    }
   }
@@ -6773,26 +6773,8 @@
    "line": 20
   },
   {
-   "from": "activity-system",
-   "to": "artifact-system",
-   "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-   "line": 18
-  },
-  {
-   "from": "activity-system",
-   "to": "artifact-system",
-   "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-   "line": 34
-  },
-  {
-   "from": "activity-system",
-   "to": "artifact-system",
-   "file": "plugins/sdlc/skills/activity-system/SKILL.md",
-   "line": 60
-  },
-  {
    "from": "analyze-capacity-cost",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/analyze-capacity-cost/SKILL.md",
    "line": 21
   },
@@ -6810,13 +6792,13 @@
   },
   {
    "from": "artifact-system",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/artifact-system/SKILL.md",
    "line": 18
   },
   {
    "from": "design",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/design/SKILL.md",
    "line": 20
   },
@@ -6912,7 +6894,7 @@
   },
   {
    "from": "design-security",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/design-security/SKILL.md",
    "line": 22
   },
@@ -6942,7 +6924,7 @@
   },
   {
    "from": "design-system",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/design-system/SKILL.md",
    "line": 23
   },
@@ -6972,7 +6954,7 @@
   },
   {
    "from": "develop",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/develop/SKILL.md",
    "line": 19
   },
@@ -7008,7 +6990,7 @@
   },
   {
    "from": "domain-modeling",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 19
   },
@@ -7062,7 +7044,7 @@
   },
   {
    "from": "fix",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
    "line": 17
   },
@@ -7086,7 +7068,7 @@
   },
   {
    "from": "git-contributions",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/git-contributions/SKILL.md",
    "line": 18
   },
@@ -7134,7 +7116,7 @@
   },
   {
    "from": "harden",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/harden/SKILL.md",
    "line": 20
   },
@@ -7146,7 +7128,7 @@
   },
   {
    "from": "implement",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
    "line": 17
   },
@@ -7158,7 +7140,7 @@
   },
   {
    "from": "improve",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/improve/SKILL.md",
    "line": 21
   },
@@ -7176,7 +7158,7 @@
   },
   {
    "from": "plan",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/plan/SKILL.md",
    "line": 19
   },
@@ -7200,7 +7182,7 @@
   },
   {
    "from": "project-conventions",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/project-conventions/SKILL.md",
    "line": 21
   },
@@ -7242,7 +7224,7 @@
   },
   {
    "from": "prototype",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/prototype/SKILL.md",
    "line": 19
   },
@@ -7260,7 +7242,7 @@
   },
   {
    "from": "refine",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/refine/SKILL.md",
    "line": 19
   },
@@ -7296,7 +7278,7 @@
   },
   {
    "from": "release",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/release/SKILL.md",
    "line": 21
   },
@@ -7308,7 +7290,7 @@
   },
   {
    "from": "requirements-engineering",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
    "line": 20
   },
@@ -7338,7 +7320,7 @@
   },
   {
    "from": "research",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/research/SKILL.md",
    "line": 19
   },
@@ -7422,7 +7404,7 @@
   },
   {
    "from": "run-compliance-assessment",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
    "line": 22
   },
@@ -7452,7 +7434,7 @@
   },
   {
    "from": "run-dependency-maintenance",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
    "line": 23
   },
@@ -7488,7 +7470,7 @@
   },
   {
    "from": "run-incident-response",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
    "line": 20
   },
@@ -7536,13 +7518,13 @@
   },
   {
    "from": "run-operations-review",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-operations-review/SKILL.md",
    "line": 19
   },
   {
    "from": "run-postmortem",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-postmortem/SKILL.md",
    "line": 17
   },
@@ -7554,7 +7536,7 @@
   },
   {
    "from": "run-product-feedback-analysis",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
    "line": 21
   },
@@ -7578,7 +7560,7 @@
   },
   {
    "from": "run-production-readiness-review",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
    "line": 21
   },
@@ -7590,7 +7572,7 @@
   },
   {
    "from": "run-security-maintenance",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
    "line": 16
   },
@@ -7614,7 +7596,7 @@
   },
   {
    "from": "setup",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/setup/SKILL.md",
    "line": 21
   },
@@ -7631,8 +7613,26 @@
    "line": 23
   },
   {
+   "from": "system",
+   "to": "artifact-system",
+   "file": "plugins/sdlc/skills/system/SKILL.md",
+   "line": 18
+  },
+  {
+   "from": "system",
+   "to": "artifact-system",
+   "file": "plugins/sdlc/skills/system/SKILL.md",
+   "line": 38
+  },
+  {
+   "from": "system",
+   "to": "artifact-system",
+   "file": "plugins/sdlc/skills/system/SKILL.md",
+   "line": 64
+  },
+  {
    "from": "test",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/test/SKILL.md",
    "line": 17
   },
@@ -7650,7 +7650,7 @@
   },
   {
    "from": "testing-resilience",
-   "to": "activity-system",
+   "to": "system",
    "file": "plugins/sdlc/skills/testing-resilience/SKILL.md",
    "line": 21
   },

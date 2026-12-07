@@ -14,7 +14,7 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -87,7 +87,7 @@ Stop when acceptance is established or a precise blocker remains. Repeated failu
 
 When this activity runs as a delegated context, it is the testing delegate for one thread. Start from the accepted requirements, the design and the actual revision, and read the evidence yourself. Testing is independent when it did not write the change and did not inherit its reasoning.
 
-If the change can only be verified by asking the implementer what it meant, the handoff is incomplete: name the missing artifact instead of borrowing the other context. The [delegation](../activity-system/references/delegation.md) envelope is what should have carried it.
+If the change can only be verified by asking the implementer what it meant, the handoff is incomplete: name the missing artifact instead of borrowing the other context. The [delegation](../system/references/delegation.md) envelope is what should have carried it.
 
 A verifier that repairs what it just certified removes the independence it was created for. Repair to diagnose — a fixture, a harness, a reproduction — and report the finding. A repair that changes production behavior reopens implementation, and the changed surface is verified again in a fresh pass.
 

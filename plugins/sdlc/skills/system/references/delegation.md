@@ -1,6 +1,6 @@
 # Delegation: hand work to another context
 
-Delegation starts a second context, gives it bounded work and takes back a result. It is the [hand-off](../../artifact-system/references/handoff.md) move inside a phase: a unit of work changes hands, while the requested activity keeps accountability, scope and stopping point. [Composition](composition.md) is the other case — expertise is consulted, but no work changes hands.
+Delegation starts a second context, gives it bounded work and takes back a result. It is the [hand-off](handoff.md) move inside a phase: a unit of work changes hands, while the requested activity keeps accountability, scope and stopping point. [Composition](composition.md) is the other case — expertise is consulted, but no work changes hands.
 
 It exists for three reasons: work that would otherwise flood the current context with logs, diffs or search results; depth that needs a specialist pass; and review that must not share the author's reasoning.
 
@@ -32,7 +32,7 @@ Send pointers and permissions, not a transcription. The delegate reads the sourc
 | Workspace | Worktree or branch, write scope, and the files or decisions not to touch |
 | Return | The artifact, commit or PR, plus evidence, deviations and open questions |
 
-An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope. [Handoff](../../artifact-system/references/handoff.md#delegation-envelope) owns the record side of the same fields.
+An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope. [Handoff](handoff.md#delegation-envelope) owns the record side of the same fields.
 
 Execution mechanics — the dispatch prompt, per-task review and return record — are in [dispatch](dispatch.md).
 

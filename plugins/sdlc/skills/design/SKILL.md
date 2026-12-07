@@ -17,7 +17,7 @@ metadata:
 
 Design settles a proposed solution before dependent implementation, and stops at a recorded decision others can judge. It does not implement.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Design produces the question, affected components, materially different options, the linked artifacts a reviewer needs, the tradeoffs and the chosen direction.
+Read [system](../system/SKILL.md) for scope and stopping point. Design produces the question, affected components, materially different options, the linked artifacts a reviewer needs, the tradeoffs and the chosen direction.
 
 Use the [artifact system](../artifact-system/SKILL.md) for the handoff and [artifact homes](../artifact-system/references/homes.md) for persistence. Read [software types](../artifact-system/references/software-types.md) to decide what evidence the affected components need. Use the [design proposal contract](../artifact-system/references/contracts/design-proposal.md) for the record.
 
@@ -36,7 +36,7 @@ When the affected stack, architecture or domain has installed expertise or guida
 | Recovery or operating procedure the design establishes | [Runbook guide](../guide-runbook/SKILL.md) |
 | Architecture decisions and boundaries | [design-system](../design-system/SKILL.md) |
 | Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifact-system/references/diagram-lifecycle.md) |
-| Parallel design threads and reopens | [Engagement state](../activity-system/references/engagement-state.md) |
+| Parallel design threads and reopens | [Engagement state](../system/references/engagement-state.md) |
 | Consistency across artifacts | [Artifact assurance](../artifact-system/references/assurance.md) |
 
 ## Frame the decision
@@ -55,7 +55,7 @@ Read the requirement IDs from the ECR and record how the proposed design satisfi
 
 ## Generate and represent options
 
-Before designing a new component, interface or dependency, apply [minimal change](../activity-system/references/minimal-change.md) to reuse, delete or simplify first; the ladder narrows the option set. For a consequential choice, produce at least three **materially different** options, each from a different lens. Read [option set](references/option-set.md) for triggers, lenses by type, artifact fidelity and anti-patterns.
+Before designing a new component, interface or dependency, apply [minimal change](../system/references/minimal-change.md) to reuse, delete or simplify first; the ladder narrows the option set. For a consequential choice, produce at least three **materially different** options, each from a different lens. Read [option set](references/option-set.md) for triggers, lenses by type, artifact fidelity and anti-patterns.
 
 Consequential means the choice affects responsibility, behavior, ownership, failure, cost, compatibility or a boundary, or is expensive to reverse. Do not turn a local fix into an option exercise.
 

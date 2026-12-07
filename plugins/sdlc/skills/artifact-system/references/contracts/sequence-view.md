@@ -45,7 +45,7 @@ Contract, source, test, runtime observation or decision supporting the view.
 
 ## Handoff
 
-The implementer or operator needs the scenario, participants, ordering, async behavior, failure path and completion point. The view may be one of several artifacts in the design or architecture handoff; see [handoff](../handoff.md).
+The implementer or operator needs the scenario, participants, ordering, async behavior, failure path and completion point. The view may be one of several artifacts in the design or architecture handoff; see [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

@@ -95,7 +95,7 @@ Do not update the canonical current model to match a proposal. Reconcile it afte
 
 ## Handoff
 
-The design, implementation and operations readers need entity meanings, relationships, ownership and tenancy, identity, lifecycle, invariants, consistency boundaries, retention, compatibility approach and open decisions. Link the physical schema and migrations rather than copying them. See [handoff](../handoff.md).
+The design, implementation and operations readers need entity meanings, relationships, ownership and tenancy, identity, lifecycle, invariants, consistency boundaries, retention, compatibility approach and open decisions. Link the physical schema and migrations rather than copying them. See [handoff](../../../system/references/handoff.md).
 
 ## Home and maintenance
 

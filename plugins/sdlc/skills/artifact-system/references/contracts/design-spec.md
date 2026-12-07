@@ -59,7 +59,7 @@ Unresolved decisions, owners, the tool/file revision and what may start or must 
 
 ## Handoff
 
-The implementer needs the flow, screens, states, content, components, tokens, responsive behavior, accessibility, motion, assets and acceptance criteria. QA needs the same sufficient to verify. The specification may be carried by a design file, a written document, a prototype and a short walkthrough; link each and state the revision. See [handoff](../handoff.md).
+The implementer needs the flow, screens, states, content, components, tokens, responsive behavior, accessibility, motion, assets and acceptance criteria. QA needs the same sufficient to verify. The specification may be carried by a design file, a written document, a prototype and a short walkthrough; link each and state the revision. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

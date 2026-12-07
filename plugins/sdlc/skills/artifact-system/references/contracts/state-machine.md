@@ -48,7 +48,7 @@ Source, contract, test or decision supporting the model.
 
 ## Handoff
 
-The implementer and tester need the states, transitions, guards, invariants and denied paths. The model may be one of several artifacts in the design handoff; see [handoff](../handoff.md).
+The implementer and tester need the states, transitions, guards, invariants and denied paths. The model may be one of several artifacts in the design handoff; see [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

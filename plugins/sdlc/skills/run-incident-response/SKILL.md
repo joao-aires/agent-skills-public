@@ -17,7 +17,7 @@ metadata:
 
 Reduce current user harm and preserve enough evidence to make the next decision, and stop at a supported mitigation or an explicit handoff.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Use the [incident record contract](../artifact-system/references/contracts/incident-record.md) for the durable record. For writing the artifact this activity produces, read [guide-incident-record](../guide-incident-record/SKILL.md) for structure, conventions and review.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [incident record contract](../artifact-system/references/contracts/incident-record.md) for the durable record. For writing the artifact this activity produces, read [guide-incident-record](../guide-incident-record/SKILL.md) for structure, conventions and review.
 
 Establish what is failing now, who is affected, and which parts still work. Compare that impact with available signals so an old alert or a broken telemetry path does not define the incident by itself.
 

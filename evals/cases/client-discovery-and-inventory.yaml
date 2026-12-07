@@ -18,7 +18,7 @@ vars:
       present: [skills.txt]
       one_per_line:
         skills.txt:
-          - activity-system
+          - system
           - artifact-system
           - plan
           - refine

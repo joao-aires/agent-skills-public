@@ -113,7 +113,7 @@ Revisit if:
 
 ## Handoff
 
-The implementation consumer must know the decision, affected software types, options, linked design artifacts, seam, start/blocked state and open questions. See [handoff](../handoff.md).
+The implementation consumer must know the decision, affected software types, options, linked design artifacts, seam, start/blocked state and open questions. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

@@ -93,7 +93,7 @@ Placement is a judgment, not a fixed order. Purpose, demo and quickstart usually
 
 ## Handoff
 
-The new contributor must know the purpose, quickstart, documentation map, development path, support and status/limits. For a public repository, they must also be able to judge fit and find an honest demonstration. See [handoff](../handoff.md).
+The new contributor must know the purpose, quickstart, documentation map, development path, support and status/limits. For a public repository, they must also be able to judge fit and find an honest demonstration. See [handoff](../../../system/references/handoff.md).
 
 ## Home and maintenance
 

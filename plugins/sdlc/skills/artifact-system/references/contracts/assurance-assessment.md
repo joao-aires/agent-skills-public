@@ -43,7 +43,7 @@ Policies, architecture, data flows, provider commitments, tickets and prior asse
 
 ## Handoff
 
-The remediation and decision consumer must know applicability, controls, evidence, gaps and disposition. See [handoff](../handoff.md).
+The remediation and decision consumer must know applicability, controls, evidence, gaps and disposition. See [handoff](../../../system/references/handoff.md).
 
 ## Maturity
 

@@ -15,7 +15,7 @@ metadata:
 
 An **engineering artifact** is a durable, addressable unit of engineering intent, knowledge, implementation or evidence. ECRs, PRDs, roadmaps, RFCs, ADRs, issues, PRs, architecture views, runbooks, READMEs, code and tests are all artifacts. The ECR is the coordination spine for a change, not the only artifact.
 
-Use [the development workflow](../activity-system/SKILL.md) for activity selection. The requested activity sets the stopping point and write authority.
+Use [system](../system/SKILL.md) for activity selection. The requested activity sets the stopping point and write authority.
 
 ## Reading path
 
@@ -26,7 +26,7 @@ Use [the development workflow](../activity-system/SKILL.md) for activity selecti
 | Decide what evidence a frontend, backend, AI or library/CLI design needs | [Software types](references/software-types.md) |
 | Resolve where the artifact lives | [Artifact homes](references/homes.md) |
 | What must this artifact contain? | Its [contract](references/contracts/README.md) |
-| What does the next phase actually need? | [Handoff](references/handoff.md) |
+| What does the next phase actually need? | [Phase handoff](../system/references/handoff.md), owned by `system` |
 | Is it sufficient, navigable and readable? | [Artifact quality bar](references/quality-bar.md) |
 | Are the artifacts consistent and ready? | [Artifact assurance](references/assurance.md) |
 | Does it need a diagram or view? | [Diagram lifecycle](references/diagram-lifecycle.md) |
