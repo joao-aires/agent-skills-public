@@ -86,9 +86,7 @@ These are named workflows, not default activities. They require an explicit requ
 | Workflow | Origin | Use when | Output |
 | --- | --- | --- | --- |
 | [grill-me](../../grill-me/SKILL.md) | Upstream | The user wants a plan or design stress-tested by interview | Sharpened plan or design |
-| [grill-with-docs](../../grill-with-docs/SKILL.md) | Upstream | The same interview should also produce durable decision/glossary notes | Sharpened plan plus docs |
-| [grilling](../../grilling/SKILL.md) | Upstream | A reusable interview technique is needed | Questions that expose assumptions |
-| [to-questionnaire](../../to-questionnaire/SKILL.md) | Upstream | A decision needs input from someone else | Questionnaire |
+| [grilling](../../grilling/SKILL.md) | Upstream | The interview technique `grill-me` calls | Questions that expose assumptions |
 | [retro](../../retro/SKILL.md) | Local | A coding session needs retrospective learning | Retrospective findings |
 
 ## Reading the catalog

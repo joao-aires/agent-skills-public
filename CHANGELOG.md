@@ -34,6 +34,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Strategy activity descriptions now say what each produces and name the conversational signals that mean it applies, without exclusion lists. Activities that rely on outside expertise state it in a `## Composition` section with the standard fallback.
 - `refine` is renamed `analyze` and absorbs `write-spec`. Elicit mode covers uncertain needs, with interviews grounded in project documents and asynchronous questionnaires; synthesize mode turns an agreed conversation or decision into requirements. It writes the SRS when one exists or is warranted, otherwise the ECR requirements section. See [migration](docs/migration.md#local-skill-naming).
 - `design` names its modes in the skill and records a design that a conversation already settled through its Decide mode.
+- `grill-with-docs` and `to-questionnaire` are no longer acquired. `grill-me` is the interview skill; interviews grounded in project documents and asynchronous questionnaires are guidance in `analyze`'s elicit mode. See [migration](docs/migration.md#local-skill-naming).
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
 ## Versioning

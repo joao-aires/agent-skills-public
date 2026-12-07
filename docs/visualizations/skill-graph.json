@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "74f8f0ad",
+  "digest": "818444d9",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -28,25 +28,25 @@
   ]
  },
  "counts": {
-  "capabilities": 142,
+  "capabilities": 140,
   "records": 33,
   "work": 9,
-  "edges": 120,
+  "edges": 118,
   "by_relation": {
    "compose": 57,
-   "route": 3,
+   "route": 1,
    "produces": 49,
    "handoff": 11
   },
   "by_mechanism": {
    "section": 30,
-   "alias": 3,
+   "alias": 1,
    "catalog": 76,
    "matrix": 11
   },
   "mentions": 195,
-  "isolated_capabilities": 92,
-  "linked_capabilities": 50
+  "isolated_capabilities": 91,
+  "linked_capabilities": 49
  },
  "groups": [
   {
@@ -312,10 +312,8 @@
    "nodes": [
     "git-contributions",
     "grill-me",
-    "grill-with-docs",
     "grilling",
-    "retro",
-    "to-questionnaire"
+    "retro"
    ]
   },
   {
@@ -2546,8 +2544,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 3,
-   "in_degree": 3,
+   "degree": 2,
+   "in_degree": 2,
    "out_degree": 0
   },
   {
@@ -2620,29 +2618,6 @@
    "out_degree": 1
   },
   {
-   "id": "grill-with-docs",
-   "label": "grill-with-docs",
-   "abstraction": "capability",
-   "kind": "workflow",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "task",
-   "scope": "generic",
-   "origin": "upstream",
-   "explicit": true,
-   "user_invocable": true,
-   "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
-   "path": "plugins/sdlc/skills/grill-with-docs/SKILL.md",
-   "group": "sdlc workflow",
-   "constraints": {
-    "invocation": "explicit-only"
-   },
-   "degree": 2,
-   "in_degree": 0,
-   "out_degree": 2
-  },
-  {
    "id": "grilling",
    "label": "grilling",
    "abstraction": "capability",
@@ -2661,8 +2636,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
-   "in_degree": 2,
+   "degree": 1,
+   "in_degree": 1,
    "out_degree": 0
   },
   {
@@ -3238,29 +3213,6 @@
    },
    "degree": 2,
    "in_degree": 2,
-   "out_degree": 0
-  },
-  {
-   "id": "to-questionnaire",
-   "label": "to-questionnaire",
-   "abstraction": "capability",
-   "kind": "workflow",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "task",
-   "scope": "generic",
-   "origin": "upstream",
-   "explicit": true,
-   "user_invocable": true,
-   "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
-   "path": "plugins/sdlc/skills/to-questionnaire/SKILL.md",
-   "group": "sdlc workflow",
-   "constraints": {
-    "invocation": "explicit-only"
-   },
-   "degree": 0,
-   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -4589,32 +4541,6 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/grill-me/SKILL.md",
-    "line": 7
-   },
-   "note": "router skill"
-  },
-  {
-   "id": "route:alias:grill-with-docs->grilling",
-   "source": "grill-with-docs",
-   "target": "grilling",
-   "relation": "route",
-   "mechanism": "alias",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/grill-with-docs/SKILL.md",
-    "line": 7
-   },
-   "note": "router skill"
-  },
-  {
-   "id": "route:alias:grill-with-docs->domain-modeling",
-   "source": "grill-with-docs",
-   "target": "domain-modeling",
-   "relation": "route",
-   "mechanism": "alias",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/grill-with-docs/SKILL.md",
     "line": 7
    },
    "note": "router skill"

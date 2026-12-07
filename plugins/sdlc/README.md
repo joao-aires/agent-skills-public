@@ -300,7 +300,7 @@ Technical writing and agent-instruction craft live in the documentation plugin. 
 
 ### Explicit upstream workflows
 
-`grill-me`, `grill-with-docs`, `grilling` and `to-questionnaire` remain explicit upstream workflows with their names, bodies and native controls preserved. `retro` is a local explicit workflow. `handoff` moved to `documentation`. The activity catalog lists explicit workflows separately from default activities.
+`grill-me` is the explicit upstream interview workflow, with its target `grilling`; both keep their names, bodies and native controls. Interviews grounded in project documents and asynchronous questionnaires are guidance in `analyze`'s elicit mode. `retro` is a local explicit workflow. `handoff` moved to `documentation`. The activity catalog lists explicit workflows separately from default activities.
 
 ## Responsibility map
 
@@ -310,7 +310,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | --- | --- |
 | Systems | `artifacts` (artifact types, planes, homes, contracts, quality, assurance) and `system` (activity selection, stopping points, transitions, engagement state, authority) |
 | Activities | Requested engagements with a result, stopping point and transitions — see below |
-| Workflows | Ordered sequences requested explicitly — `git-contributions`, `retro`; acquired `grill-me`, `grill-with-docs`, `grilling`, `to-questionnaire` |
+| Workflows | Ordered sequences requested explicitly — `git-contributions`, `retro`; acquired `grill-me` and its target `grilling` |
 | Methods | Subject expertise that deepens work without starting an activity — see below |
 | Acquired methods | Upstream expertise packaged with native controls preserved |
 
@@ -364,7 +364,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 
 ### Acquired methods
 
-`code-review`, `codebase-design`, `diagnosing-bugs` and `tdd` arrive through Agent Depot with their upstream bodies and native controls. `grill-me`, `grill-with-docs`, `grilling` and `to-questionnaire` are acquired workflows, listed above; they keep their upstream workflow shape and are not local activities. `writing-for-agents` moved to `documentation`, which owns writing craft.
+`code-review`, `codebase-design`, `diagnosing-bugs` and `tdd` arrive through Agent Depot with their upstream bodies and native controls. `grill-me` and `grilling` are acquired workflows, listed above; they keep their upstream workflow shape and are not local activities. `writing-for-agents` moved to `documentation`, which owns writing craft.
 
 ### Intentional hybrids
 

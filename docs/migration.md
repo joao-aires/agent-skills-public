@@ -77,6 +77,7 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 | `refine` | `analyze`; requirements analysis rather than ticket grooming, which is now `intake` |
 | `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
+| `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and asynchronous questionnaires |
 
 The local `review` and `change-review` activities are retired as separate skills. Review is now a composition: `code-review` for the code-diff axes, `test` for verification evidence, artifact assurance for convergence, and the artifact type references and quality bar for artifact checks. Because "review" is an ordinary word used throughout the documentation, it is intentionally not listed as a retired skill identity in the table above.
 

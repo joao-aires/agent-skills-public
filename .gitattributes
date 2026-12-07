@@ -34,7 +34,5 @@ plugins/sdlc/skills/code-review/** -text
 plugins/sdlc/skills/codebase-design/** -text
 plugins/sdlc/skills/diagnosing-bugs/** -text
 plugins/sdlc/skills/grill-me/** -text
-plugins/sdlc/skills/grill-with-docs/** -text
 plugins/sdlc/skills/grilling/** -text
 plugins/sdlc/skills/tdd/** -text
-plugins/sdlc/skills/to-questionnaire/** -text

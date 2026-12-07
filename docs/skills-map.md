@@ -27,12 +27,12 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 ## Counts
 
-142 skills · 21 plugins · 4 packs · 20 domains
+140 skills · 21 plugins · 4 packs · 20 domains
 
 | Pack | Skills |
 | --- | ---: |
 | `technical` | 76 |
-| `sdlc` | 43 |
+| `sdlc` | 41 |
 | `product` | 12 |
 | `craft` | 11 |
 
@@ -40,7 +40,7 @@ Two core models, a method layer, three cross-cutting dimensions:
 | --- | ---: |
 | `method` | 100 |
 | `activity` | 32 |
-| `workflow` | 8 |
+| `workflow` | 6 |
 | `system` | 2 |
 
 ## Activities
