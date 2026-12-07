@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "f6ffc8c1",
+  "digest": "545aa954",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,22 +31,21 @@
   "capabilities": 139,
   "records": 33,
   "work": 9,
-  "edges": 101,
+  "edges": 93,
   "by_relation": {
-   "compose": 39,
    "route": 1,
+   "compose": 31,
    "produces": 49,
    "handoff": 12
   },
   "by_mechanism": {
-   "section": 8,
    "alias": 1,
    "catalog": 80,
    "matrix": 12
   },
-  "mentions": 218,
-  "isolated_capabilities": 92,
-  "linked_capabilities": 47
+  "mentions": 251,
+  "isolated_capabilities": 103,
+  "linked_capabilities": 36
  },
  "groups": [
   {
@@ -657,9 +656,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 1
+   "out_degree": 0
   },
   {
    "id": "ai-operations",
@@ -703,8 +702,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
-   "in_degree": 1,
+   "degree": 0,
+   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -910,9 +909,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 3,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 3
+   "out_degree": 0
   },
   {
    "id": "backend-design",
@@ -933,8 +932,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 3,
-   "in_degree": 3,
+   "degree": 0,
+   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -956,8 +955,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
-   "in_degree": 1,
+   "degree": 0,
+   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -979,8 +978,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
-   "in_degree": 1,
+   "degree": 0,
+   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -1002,9 +1001,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 1
+   "out_degree": 0
   },
   {
    "id": "rest-api-design",
@@ -1025,9 +1024,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 1
+   "out_degree": 0
   },
   {
    "id": "backend-conventions",
@@ -2037,8 +2036,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
-   "in_degree": 1,
+   "degree": 0,
+   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -2060,9 +2059,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 2
+   "out_degree": 0
   },
   {
    "id": "infra-jvm-optimization",
@@ -2106,8 +2105,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
-   "in_degree": 1,
+   "degree": 0,
+   "in_degree": 0,
    "out_degree": 0
   },
   {
@@ -4249,110 +4248,6 @@
  ],
  "edges": [
   {
-   "id": "compose:section:ai-evaluation->ai-testing",
-   "source": "ai-evaluation",
-   "target": "ai-testing",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/ai-development/skills/ai-evaluation/SKILL.md",
-    "line": 34
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:architecture-patterns->backend-design",
-   "source": "architecture-patterns",
-   "target": "backend-design",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
-    "line": 94
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:architecture-patterns->event-driven-design",
-   "source": "architecture-patterns",
-   "target": "event-driven-design",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
-    "line": 95
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:architecture-patterns->distributed-systems",
-   "source": "architecture-patterns",
-   "target": "distributed-systems",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
-    "line": 96
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:graphql-design->backend-design",
-   "source": "graphql-design",
-   "target": "backend-design",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/backend-development/skills/graphql-design/SKILL.md",
-    "line": 136
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:rest-api-design->backend-design",
-   "source": "rest-api-design",
-   "target": "backend-design",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/backend-development/skills/rest-api-design/SKILL.md",
-    "line": 136
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:infra-delivery->kubernetes-resource-engineering",
-   "source": "infra-delivery",
-   "target": "kubernetes-resource-engineering",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
-    "line": 143
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:infra-delivery->aws-platform",
-   "source": "infra-delivery",
-   "target": "aws-platform",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
-    "line": 144
-   },
-   "note": "named capability"
-  },
-  {
    "id": "route:alias:grill-me->grilling",
    "source": "grill-me",
    "target": "grilling",
@@ -5492,6 +5387,36 @@
    "line": 131
   },
   {
+   "from": "ai-evaluation",
+   "to": "ai-testing",
+   "file": "plugins/ai-development/skills/ai-evaluation/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "ai-evaluation",
+   "to": "ai-testing",
+   "file": "plugins/ai-development/skills/ai-evaluation/SKILL.md",
+   "line": 32
+  },
+  {
+   "from": "ai-evaluation",
+   "to": "ai-testing",
+   "file": "plugins/ai-development/skills/ai-evaluation/SKILL.md",
+   "line": 137
+  },
+  {
+   "from": "ai-testing",
+   "to": "ai-evaluation",
+   "file": "plugins/ai-development/skills/ai-testing/SKILL.md",
+   "line": 28
+  },
+  {
+   "from": "ai-conventions",
+   "to": "mcp-builder",
+   "file": "plugins/ai-python-development/skills/ai-conventions/SKILL.md",
+   "line": 42
+  },
+  {
    "from": "ai-conventions",
    "to": "ai-deepeval-testing",
    "file": "plugins/ai-python-development/skills/ai-conventions/SKILL.md",
@@ -5502,6 +5427,42 @@
    "to": "python-ai-observability",
    "file": "plugins/ai-python-development/skills/ai-conventions/SKILL.md",
    "line": 60
+  },
+  {
+   "from": "architecture-patterns",
+   "to": "backend-design",
+   "file": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "architecture-patterns",
+   "to": "event-driven-design",
+   "file": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "architecture-patterns",
+   "to": "distributed-systems",
+   "file": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "distributed-systems",
+   "to": "backend-design",
+   "file": "plugins/backend-development/skills/distributed-systems/SKILL.md",
+   "line": 27
+  },
+  {
+   "from": "graphql-design",
+   "to": "backend-design",
+   "file": "plugins/backend-development/skills/graphql-design/SKILL.md",
+   "line": 134
+  },
+  {
+   "from": "rest-api-design",
+   "to": "backend-design",
+   "file": "plugins/backend-development/skills/rest-api-design/SKILL.md",
+   "line": 134
   },
   {
    "from": "browser-extension-development",
@@ -5544,6 +5505,84 @@
    "to": "browser-extension-testing",
    "file": "plugins/browser-extension-development/skills/browser-extension-ui/SKILL.md",
    "line": 102
+  },
+  {
+   "from": "ci-cd-pipelines",
+   "to": "tooling-conventions",
+   "file": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "ci-cd-pipelines",
+   "to": "github-actions-hardening",
+   "file": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "ci-cd-pipelines",
+   "to": "tooling-conventions",
+   "file": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
+   "line": 30
+  },
+  {
+   "from": "ci-cd-pipelines",
+   "to": "github-actions-hardening",
+   "file": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
+   "line": 31
+  },
+  {
+   "from": "ci-cd-pipelines",
+   "to": "tooling-conventions",
+   "file": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
+   "line": 58
+  },
+  {
+   "from": "ci-cd-pipelines",
+   "to": "github-actions-hardening",
+   "file": "plugins/development-tooling/skills/ci-cd-pipelines/SKILL.md",
+   "line": 58
+  },
+  {
+   "from": "cli-development",
+   "to": "bash-engineering",
+   "file": "plugins/development-tooling/skills/cli-development/SKILL.md",
+   "line": 30
+  },
+  {
+   "from": "performance-testing",
+   "to": "tooling-conventions",
+   "file": "plugins/development-tooling/skills/performance-testing/SKILL.md",
+   "line": 71
+  },
+  {
+   "from": "performance-testing",
+   "to": "github-actions-hardening",
+   "file": "plugins/development-tooling/skills/performance-testing/SKILL.md",
+   "line": 71
+  },
+  {
+   "from": "tooling-conventions",
+   "to": "ci-cd-pipelines",
+   "file": "plugins/development-tooling/skills/tooling-conventions/SKILL.md",
+   "line": 30
+  },
+  {
+   "from": "tooling-conventions",
+   "to": "github-actions-hardening",
+   "file": "plugins/development-tooling/skills/tooling-conventions/SKILL.md",
+   "line": 32
+  },
+  {
+   "from": "tooling-conventions",
+   "to": "playwright-cli",
+   "file": "plugins/development-tooling/skills/tooling-conventions/SKILL.md",
+   "line": 35
+  },
+  {
+   "from": "tooling-conventions",
+   "to": "performance-testing",
+   "file": "plugins/development-tooling/skills/tooling-conventions/SKILL.md",
+   "line": 38
   },
   {
    "from": "skill-authoring",
@@ -5640,6 +5679,60 @@
    "to": "interface-design",
    "file": "plugins/frontend-development/skills/ux-writing/SKILL.md",
    "line": 19
+  },
+  {
+   "from": "aws-platform",
+   "to": "infra-delivery",
+   "file": "plugins/operations-platforms/skills/aws-platform/SKILL.md",
+   "line": 114
+  },
+  {
+   "from": "aws-platform",
+   "to": "kubernetes-resource-engineering",
+   "file": "plugins/operations-platforms/skills/aws-platform/SKILL.md",
+   "line": 115
+  },
+  {
+   "from": "infra-delivery",
+   "to": "kubernetes-resource-engineering",
+   "file": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "infra-delivery",
+   "to": "aws-platform",
+   "file": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "infra-delivery",
+   "to": "kubernetes-resource-engineering",
+   "file": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
+   "line": 113
+  },
+  {
+   "from": "infra-delivery",
+   "to": "aws-platform",
+   "file": "plugins/operations-platforms/skills/infra-delivery/SKILL.md",
+   "line": 114
+  },
+  {
+   "from": "kubernetes-resource-engineering",
+   "to": "infra-jvm-optimization",
+   "file": "plugins/operations-platforms/skills/kubernetes-resource-engineering/SKILL.md",
+   "line": 53
+  },
+  {
+   "from": "kubernetes-troubleshooting",
+   "to": "kubernetes-resource-engineering",
+   "file": "plugins/operations-platforms/skills/kubernetes-troubleshooting/SKILL.md",
+   "line": 61
+  },
+  {
+   "from": "saas-identity-and-access",
+   "to": "saas-design",
+   "file": "plugins/saas-development/skills/saas-identity-and-access/SKILL.md",
+   "line": 47
   },
   {
    "from": "analyze",

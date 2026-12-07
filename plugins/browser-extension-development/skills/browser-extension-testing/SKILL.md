@@ -49,10 +49,16 @@ Select checks from the changed behavior:
 - Reject malformed messages, disallowed contexts and unapproved resources without a protected effect. Include tab/frame navigation or disconnect during an operation when that can change its target.
 - Test existing-user data migration/update when schemas, permissions or lifecycle assumptions change. A clean-install pass does not establish update compatibility.
 
-Use [extension security](../browser-extension-security/SKILL.md) for the authorization contract and [extension UI](../browser-extension-ui/SKILL.md) for rendered surface/portal checks. Use optional general journey, accessibility or visual expertise where available; otherwise retain their task outcomes with existing tools and primary documentation.
+Use [extension security](../browser-extension-security/SKILL.md) for the authorization contract and [extension UI](../browser-extension-ui/SKILL.md) for rendered surface/portal checks. Use the connections under [Composition](#composition) for journey, accessibility or visual depth; otherwise retain their task outcomes with existing tools and primary documentation.
 
 ## Report what actually ran
 
 Keep mocks, loaded-extension checks, real toolbar/panel interaction and external service outcomes separate. Include target/build identities, commands, assertions, failures and unexecuted scenarios. A successful browser launch, screenshot or collection of mock assertions does not establish the complete extension journey. Store submission/publication is outside testing unless explicitly authorized as a separate action.
 
 The [source notes](../../references/sources.md) identify reviewed upstream material and current driver contracts.
+
+## Composition
+
+- **Discipline.** For journey, accessibility and visual verification, use installed journey testing and interface design expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

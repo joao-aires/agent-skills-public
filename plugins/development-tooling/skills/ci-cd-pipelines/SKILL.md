@@ -19,7 +19,7 @@ metadata:
 
 A pipeline is the durable contract between a verified source revision, an immutable artifact and the target that serves it. This method owns the provider-neutral shape of that contract: which stage owns which decision, how identities connect, where gates block promotion, and what evidence a completed delivery leaves behind.
 
-It does not own the release decision or a host's implementation. The `release` activity establishes the boundary, authorizes the target action and verifies the outcome. A selected provider's syntax and execution features belong to `tooling-conventions`, and workflow security belongs to `github-actions-hardening`. No CI host is required by this method; when none is selected, keep the stage and evidence decisions and record the unresolved target.
+It does not own the release decision or a host's implementation. Release and deployment expertise (see [Composition](#composition)) establishes the boundary, authorizes the target action and verifies the outcome. A selected provider's syntax and execution features belong to [tooling conventions](../tooling-conventions/SKILL.md), and workflow security belongs to [GitHub Actions hardening](../github-actions-hardening/SKILL.md). No CI host is required by this method; when none is selected, keep the stage and evidence decisions and record the unresolved target.
 
 ## Reading path
 
@@ -27,10 +27,9 @@ It does not own the release decision or a host's implementation. The `release` a
 | --- | --- |
 | Stage contracts, gate checklists, promotion and recovery decision tables | [Pipeline design](references/pipeline-design.md) |
 | Branching models, release lines, hotfix propagation and migration between models | [Branch to production](references/branch-to-production.md) |
-| Selected provider workflow mechanics, adapters and execution features | `tooling-conventions` |
-| GitHub Actions trust boundaries, injection and token scope | `github-actions-hardening` |
-| Release authority, target verification and reporting states | `release` activity |
-| Artifact destinations, provenance and release-note contracts | Artifact and release-note guidance from available artifact expertise |
+| Selected provider workflow mechanics, adapters and execution features | [Tooling conventions](../tooling-conventions/SKILL.md) |
+| GitHub Actions trust boundaries, injection and token scope | [GitHub Actions hardening](../github-actions-hardening/SKILL.md) |
+| Release authority, target verification and reporting states, artifact destinations, provenance and release-note contracts | The release and artifact connections under [Composition](#composition) |
 
 Read only the reference that matches the open decision.
 
@@ -56,10 +55,18 @@ Use [pipeline design](references/pipeline-design.md) for the stable checklists a
 
 ## Bound the implementation
 
-Provider syntax, reusable interfaces, shell steps, matrices, caches and concurrency mechanics belong to `tooling-conventions`. Security review of the selected host's trust boundaries belongs to `github-actions-hardening`. Artifact destinations and provenance expectations belong to `artifacts`. Use stack and operations guidance by capability when it is installed and relevant; without it, retain the decision and evidence standard here using project commands and the actual target.
+Provider syntax, reusable interfaces, shell steps, matrices, caches and concurrency mechanics belong to [tooling conventions](../tooling-conventions/SKILL.md). Security review of the selected host's trust boundaries belongs to [GitHub Actions hardening](../github-actions-hardening/SKILL.md). Artifact destinations and provenance expectations, and runtime and platform consequences, come from the connections under [Composition](#composition).
 
 An unconfigured target is not a reason to create success-only placeholder jobs. Record the unresolved destination or deployment decision instead of asserting readiness.
 
 ## Report distinct evidence
 
 Separate authored, linted, built, released, deployed and outcome-verified states. A workflow file, a YAML parse, a lint pass or a successful job establishes only its own stage; none proves that the target serves the intended revision or that a customer journey completed. Report which gates and recovery paths were actually exercised, the artifact and target identities, and the remaining gaps.
+
+## Composition
+
+- **Stack.** For runtime, build and packaging consequences of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For artifact destinations, provenance and release-note contracts, use installed artifact and documentation expertise when it is available.
+- **Operations platform.** For the release decision, target authorization, served-outcome verification and the target platform's mechanics, use installed release and operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

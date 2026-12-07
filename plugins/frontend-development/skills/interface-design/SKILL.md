@@ -22,7 +22,7 @@ The package ships several optional design methods. Choose the one that fits the 
 
 For consequential UI work, run UX research before settling the direction, then produce at least three materially different directions at comparable fidelity. Show the directions to the user and ask for focused feedback; when work is unattended or the user delegates, record the chosen direction and assumptions instead. Record what feedback changed and which direction was chosen before implementation. State what each direction optimizes and sacrifices, including empty, loading, error, denied and recovery states. Three cosmetic variants of one direction are not an option set. A routine local change still needs one recommended direction with a short rationale.
 
-Use this skill to support `design`, `implement`, `improve` and `review`. Direct requests to design, inspect or critique do not authorize source edits; authorized implementation preserves behavior and existing design commitments. A visual-only improvement should not redesign navigation, and a changed flow should not unnecessarily reopen branding.
+Use this skill to support design, implementation, improvement and review activities. Direct requests to design, inspect or critique do not authorize source edits; authorized implementation preserves behavior and existing design commitments. A visual-only improvement should not redesign navigation, and a changed flow should not unnecessarily reopen branding.
 
 ## Choose the needed depth
 
@@ -34,7 +34,7 @@ Use this skill to support `design`, `implement`, `improve` and `review`. Direct 
 | Read-only critique | Observed defects, severity, specific surface/state, smallest justified correction and verification gaps |
 | Design handoff and implementation | Shared composition, component/state mapping, responsive variants and actual rendered/behavioral checks |
 
-Establish audience, task, content, platform, roles, accepted choices and scope. Before settling a new design, inspect existing project constraints and relevant **application-archetype/domain** expertise (tasks, objects, data semantics and candidate patterns), **platform/technical** expertise (native surface, actual component-system behavior, accessibility contracts and feasibility), and accepted product evidence. Those inputs shape the design; they are not downstream implementation details. Select optional specialists by capability and installed descriptions, not a hardcoded catalogue or dependency. Distinguish evidence, hypotheses and reversible proposals. Ask only for material unresolved decisions; do not require a brand-asset hunt or research study for routine UI work.
+Establish audience, task, content, platform, roles, accepted choices and scope. Before settling a new design, inspect existing project constraints, the connections under [Composition](#composition) for relevant **application-archetype/domain** expertise (tasks, objects, data semantics and candidate patterns), **platform/technical** expertise (native surface, actual component-system behavior, accessibility contracts and feasibility), and accepted product evidence. Those inputs shape the design; they are not downstream implementation details. Select optional specialists by capability and installed descriptions, not a hardcoded catalogue or dependency. Distinguish evidence, hypotheses and reversible proposals. Ask only for material unresolved decisions; do not require a brand-asset hunt or research study for routine UI work.
 
 ## Discover direction and select supporting methods
 
@@ -79,3 +79,10 @@ Compare related rendered surfaces, inspect content growth and meaningful platfor
 ## Provenance and limits
 
 [Refactoring UI](https://refactoringui.com/) by Adam Wathan and Steve Schoger informs the original contextual heuristics in [visual principles](references/visual-principles.md) and [visual review](references/visual-review.md). The [creative visual-craft reference](references/visual-craft.md) also draws original lessons from the [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design), without reproducing its instructional text. These are judgment aids, not universal style rules. Do not reproduce or distribute copyrighted book passages, images, templates, palettes or assets.
+
+## Composition
+
+- **Stack.** For the native surface, actual component-system behavior, accessibility contracts and implementation feasibility, use installed stack expertise when it is available.
+- **Discipline.** For application-archetype and domain tasks, objects, data semantics and candidate patterns, use installed domain expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

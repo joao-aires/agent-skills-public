@@ -37,7 +37,7 @@ For new services, prefer a supported Python, uv with a committed lockfile, FastA
 
 ## Apply the service contract
 
-Use installed service-contract design expertise for actor authority, invariants, state/failure, transaction and consumer contracts before substantive implementation; seek architecture expertise when consequential boundaries need decisions. Discover optional guidance through the actual inventory rather than another plugin's path. Without it, establish the affected behavior, ownership, failure semantics and observable acceptance in existing notes before coding. A local fix needs no new design ceremony.
+Use the service-contract and architecture connections under [Composition](#composition) for actor authority, invariants, state/failure, transaction and consumer contracts before substantive implementation, and for consequential boundary decisions. Without them, establish the affected behavior, ownership, failure semantics and observable acceptance in existing notes before coding. A local fix needs no new design ceremony.
 
 Map each part of the accepted behavior to its implementation owner. FastAPI handles the HTTP-facing input, response and dependency boundaries; application behavior decides the operation; SQLAlchemy sessions and migrations implement the selected data contract. Keep the substantive operation reusable by endpoints, jobs and tools that must obey the same rules, without forcing every function into a service/repository layer.
 
@@ -132,13 +132,13 @@ Set explicit timeouts, payload limits and cancellation behavior.
 
 ## Implement durable work in the selected runtime
 
-Use service-contract design expertise when installed for durable intent, ownership, idempotency, cancellation and recovery. Persist the accepted operation and progress through the chosen database/worker mechanism; database constraints and supported provider keys protect repeated effects across restarts. FastAPI BackgroundTasks is suitable for best-effort work, not delivery that must survive process loss.
+Use the service-contract connection for durable intent, ownership, idempotency, cancellation and recovery. Persist the accepted operation and progress through the chosen database/worker mechanism; database constraints and supported provider keys protect repeated effects across restarts. FastAPI BackgroundTasks is suitable for best-effort work, not delivery that must survive process loss.
 
 Choose a queue or workflow framework only for an actual durability/concurrency requirement. Verify the configured runtime's acknowledgment, retry and shutdown behavior, including ambiguous remote effects and stale workers. Keep exhausted work observable with an authorized replay/reconciliation route. Technical runtime success does not establish the business outcome.
 
 ## AI and MCP interfaces
 
-For AI, begin with a direct provider adapter if sufficient. Use LangChain/LangGraph or Google ADK when orchestration requires it, without installing both by default. Pair with AI contract and evaluation expertise when available.
+For AI, begin with a direct provider adapter if sufficient. Use LangChain/LangGraph or Google ADK when orchestration requires it, without installing both by default. Pair with the AI connection under [Composition](#composition).
 
 At the application boundary:
 
@@ -149,7 +149,7 @@ At the application boundary:
 
 Gemini can support experiments, but verify current model availability, quotas and pricing rather than assuming every LLM/STT path is free.
 
-For an accepted Python MCP interface, use the chosen version-compatible SDK, seeking relevant protocol implementation expertise when available. Without specialist guidance, verify actual first-party SDK contracts and exercise discovery, denied access and lifecycle cleanup directly. Reuse authorized application services and transaction boundaries; an MCP adapter must not bypass them.
+For an accepted Python MCP interface, use the chosen version-compatible SDK, using the MCP protocol connection under [Composition](#composition). Without it, verify actual first-party SDK contracts and exercise discovery, denied access and lifecycle cleanup directly. Reuse authorized application services and transaction boundaries; an MCP adapter must not bypass them.
 
 ## Deploy FastAPI deliberately
 
@@ -171,13 +171,13 @@ Test domain behavior, API contracts, cross-user/tenant denial, transaction rollb
 - Isolate fixtures and exercise lifespan/startup when affected.
 - Useful checks include reopening persisted data, rejecting unauthorized parent/child access, rolling back partial writes and ensuring duplicate jobs do not duplicate outcomes.
 
-Use installed end-to-end testing, security and delivery expertise, and operations expertise for recovery, capacity and cost needs. Keep secrets and sensitive data out of logs, while retaining useful correlation diagnostics. Report actual checks and remaining gaps without treating a passing suite as production readiness.
+Use the verification, security and operations connections under [Composition](#composition) for end-to-end tests, delivery, recovery, capacity and cost. Keep secrets and sensitive data out of logs, while retaining useful correlation diagnostics. Report actual checks and remaining gaps without treating a passing suite as production readiness.
 
 Routine decisions are inline here. Use bundled modern-python for Python tooling and the AI plugin's MCP/framework skills when those interfaces are needed. Consult [sources and exceptions](references/sources-and-exceptions.md) for unfamiliar auth, driver, migration or platform details; verify current APIs when versions matter.
 
 ## Verify the selected interface implementation
 
-Use service-contract design expertise when installed for supported consumers and compatibility decisions. Preserve stable operation/event identities, update typed clients deliberately and exercise the relevant old/new combinations and retained events. FastAPI OpenAPI and generated types support contract checks; they do not prove semantic compatibility.
+Use the service-contract connection for supported consumers and compatibility decisions. Preserve stable operation/event identities, update typed clients deliberately and exercise the relevant old/new combinations and retained events. FastAPI OpenAPI and generated types support contract checks; they do not prove semantic compatibility.
 
 Use provider validation against OpenAPI plus representative consumer/producer examples and behavior checks. For independently deployed consumers, consumer-driven contracts can help; Pact is optional, and a single application need not acquire a broker or contract-testing platform.
 
@@ -186,3 +186,11 @@ Keep the evidence aligned with supported usage:
 - Use fixtures that represent real consumers and remain aligned with provider verification.
 - Test relevant old/new combinations and retained queued events where applicable.
 - Document intentional breaks and migration/deprecation scope before removing support.
+
+## Composition
+
+- **Discipline.** For service contracts (authority, invariants, durable work, consumers and compatibility), architecture boundaries, AI contracts and evaluation, MCP protocol implementation and end-to-end verification, use installed backend design, software architecture, AI development and verification expertise when it is available.
+- **Operations platform.** For delivery, recovery, capacity and cost, use installed release and operations expertise when it is available.
+- **Security and privacy.** For identity, secrets and sensitive data in the service, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

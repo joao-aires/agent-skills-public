@@ -129,16 +129,9 @@ Observe operation name or hash, client name and version, persisted-query status,
 
 Verification should exercise the schema, not only resolver unit tests: representative client operations, unauthorized fields and types, partial failure and null propagation, nested pagination boundaries, N+1 query counts, depth and cost rejection, persisted-query rejection, deprecated field usage and old/new client combinations.
 
-## Composition
+## Boundaries
 
-| Need | Use |
-| --- | --- |
-| Operation meaning, authority, invariants, durable effects, retries and completion | `backend-design` in this package |
-| Service, data, client or deployment boundaries; federation topology | Installed system architecture guidance |
-| Design record, C4, sequence, state and compatibility artifacts | The artifact system's design-proposal, C4, sequence, state-machine and compatibility-matrix guides |
-| Server, resolver, middleware, datastore and deployment mechanics | The selected stack conventions |
-| Identity, tokens, scopes, threat modeling, metrics, traces, SLOs and alerting | Installed security, identity and observability guidance |
-| Consumer-driven verification and release evidence | The project's test and change-verification guidance |
+Use [backend design](../backend-design/SKILL.md) for operation meaning, authority, invariants, durable effects, retries and completion. Record the design and its compatibility evidence in the project's design record and verification record.
 
 ## Sources and fit
 
@@ -150,3 +143,12 @@ This method is original guidance informed by:
 - [Apollo nullability](https://www.apollographql.com/docs/graphos/schema-design/guides/nullability), [Federation entities](https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/entities/intro), [GraphOS authorization](https://www.apollographql.com/docs/graphos/routing/security/authorization), [request limits](https://www.apollographql.com/docs/graphos/routing/security/request-limits), [persisted queries](https://www.apollographql.com/docs/graphos/platform/security/persisted-queries), [server error handling](https://www.apollographql.com/docs/apollo-server/data/errors) and [DataLoader](https://github.com/graphql/dataloader) for implementation examples, directive behavior, request-size caching versus an approval list, and request-scoped batching. Apollo material describes one implementation and one hosted platform; verify directive and policy support in the chosen runtime.
 
 These sources describe protocol and vendor behavior. They do not define this project's authority model, product behavior or compatibility promises; no text is copied.
+
+## Composition
+
+- **Stack.** For server, resolver, middleware, datastore and deployment mechanics, use installed stack expertise when it is available.
+- **Discipline.** For service, data, client or deployment boundaries and federation topology, the design record and its C4, sequence and state views, and consumer-driven verification, use installed software architecture and verification expertise when it is available.
+- **Operations platform.** For metrics, traces, SLOs, alerting and release evidence, use installed observability and release expertise when it is available.
+- **Security and privacy.** For identity, tokens, scopes and threat modeling, use installed security and identity expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

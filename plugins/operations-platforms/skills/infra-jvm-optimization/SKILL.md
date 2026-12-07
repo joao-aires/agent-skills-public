@@ -21,7 +21,7 @@ Establish how the JVM, application concurrency and hosting resources behave as o
 
 Choose a small experiment that can distinguish the hypothesis from other causes and compare it with the baseline under representative conditions. Optimize cost or throughput subject to user outcomes and stability. A smaller pod or lower heap chart alone is not proof of improvement.
 
-Use JVM flags and ergonomics only for a Java/JVM workload. For Python, Node.js or another runtime, use capacity and demand-modeling expertise and that runtime's current guidance. Do not introduce Java or Kubernetes to use this skill.
+Use JVM flags and ergonomics only for a Java/JVM workload. For Python, Node.js or another runtime, use the connections under [Composition](#composition) and that runtime's current primary documentation. Do not introduce Java or Kubernetes to use this skill.
 
 ## Modes and evidence
 
@@ -53,4 +53,12 @@ Discover runtime/JDK version, architecture/libc, container launch flags, applica
 
 ## Completion evidence
 
-Return the effective configuration matrix, bottleneck evidence, resource budget, experiment changes, representative measurements, rollout status and residual risks. If benchmarks/live access are missing, call the result a configuration proposal, not a verified optimization. Coordinate telemetry with observability expertise and user-outcome requirements with reliability expertise as needed.
+Return the effective configuration matrix, bottleneck evidence, resource budget, experiment changes, representative measurements, rollout status and residual risks. If benchmarks/live access are missing, call the result a configuration proposal, not a verified optimization. Coordinate telemetry and user-outcome requirements through the connections under [Composition](#composition) as needed.
+
+## Composition
+
+- **Stack.** For a non-JVM runtime's tuning, use installed stack expertise when it is available.
+- **Discipline.** For capacity and demand modeling, use installed capacity expertise when it is available.
+- **Operations platform.** For telemetry and reliability objectives, use installed observability and reliability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

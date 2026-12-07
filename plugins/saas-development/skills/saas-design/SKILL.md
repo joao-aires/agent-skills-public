@@ -43,7 +43,7 @@ Define resource ownership, membership, organization switching and privileged adm
 - Carry verified tenant context through queries, caches, files, search, jobs, exports, integrations and AI/tool calls.
 - Authentication, membership, resource permission and paid entitlement answer different questions.
 
-Model invitations, role changes, ownership transfer and tenant closure as domain operations with accepted rules. Support operators need scoped, attributable access and recovery procedures, not an unbounded hidden superuser. Use available identity/access and data expertise to deepen the reasoning; missing specialists do not remove these boundaries or select a framework.
+Model invitations, role changes, ownership transfer and tenant closure as domain operations with accepted rules. Support operators need scoped, attributable access and recovery procedures, not an unbounded hidden superuser. Use the connections under [Composition](#composition) to deepen the reasoning; missing specialists do not remove these boundaries or select a framework.
 
 ## Connect commercial state to service behavior
 
@@ -70,7 +70,7 @@ Define usable onboarding and offboarding, including import/export, retention/del
 - Choose supporting services from the requirement rather than adopting a vendor stack; `saas-supporting-services` owns that decision and its integration contract.
 - Enterprise identity, regional hosting, audit export or contractual support belong only when the target customers require them.
 
-Specify customer administration, self-service and support boundaries. Include useful task/activation signals with deliberate privacy/retention. Seek applicable security, governance, reliability and delivery expertise by capability; their absence does not imply readiness or require installation.
+Specify customer administration, self-service and support boundaries. Include useful task/activation signals with deliberate privacy/retention. Use the connections for security, governance, reliability and delivery; their absence does not imply readiness or require installation.
 
 ## Verify transitions and deliver the requested slice
 
@@ -79,3 +79,11 @@ Connect representative allowed/denied journeys, concurrent/replayed operations, 
 Include the actual service/database/provider boundary when making integration claims. Return accepted/proposed contracts, consequential choices, implementation/verification needs and evidence limits.
 
 A design request stops at design; provider accounts, billing configuration and live publication need their own authorized actions.
+
+## Composition
+
+- **Discipline.** For data ownership and tenant data models, use installed database design expertise when it is available.
+- **Operations platform.** For reliability and delivery of tenant-facing changes, use installed operations and release expertise when it is available.
+- **Security and privacy.** For identity, access, governance and privacy retention, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

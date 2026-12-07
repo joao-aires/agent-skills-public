@@ -95,7 +95,7 @@ Partition count, consumer concurrency, message size, fetch and batch settings, p
 
 Signals worth defining: publish failure rate, end-to-end event age, consumer lag in records and in time, per-partition skew, rebalance rate, retry and dead-letter counts and age, dedupe hits, outbox backlog, schema rejection and deserialization failure. Propagate trace and correlation context; log event id, type and source rather than full sensitive payloads. Publication success is not business-effect success.
 
-Defer SLO targets to reliability design; implement signals with the stack's telemetry tooling, using `software-architecture` observability guidance when available. Define what a healthy flow looks like, including a consumer that is running but not progressing.
+Defer SLO targets to reliability design; implement signals with the stack's telemetry tooling, using the observability connection under [Composition](#composition). Define what a healthy flow looks like, including a consumer that is running but not progressing.
 
 ## Test the contract and its failure modes
 
@@ -105,7 +105,7 @@ Defer SLO targets to reliability design; implement signals with the stack's tele
 - Exercise producer crash after commit and before publish, consumer crash after effect and before commit, rebalance mid-batch, broker unavailability and schema-registry unavailability.
 - For an external effect, prove the provider deduplicates or reconciliation prevents repetition.
 
-Use `testing-resilience` when available for controlled fault experiments, their authorization and their evidence rules. A local or embedded broker, a mocked producer or a successful publish does not establish cluster behavior.
+Use the resilience testing connection under [Composition](#composition) for controlled fault experiments, their authorization and their evidence rules. A local or embedded broker, a mocked producer or a successful publish does not establish cluster behavior.
 
 ## Keep the reasoning when the broker changes
 
@@ -132,3 +132,10 @@ Verify the exact semantics, limits and version support in the selected broker's 
 - [AWS Builder Center: Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) informs bounded retry and jitter. It does not justify retrying a non-idempotent effect.
 
 Broker installation, cluster sizing, upgrade procedure and vendor account setup are operations work, not event contract design. No specific broker, schema format or registry is selected by this skill.
+
+## Composition
+
+- **Discipline.** For controlled fault experiments, their authorization and their evidence rules, use installed resilience testing expertise when it is available.
+- **Operations platform.** For flow signals, SLO targets and telemetry evidence, use installed observability and reliability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

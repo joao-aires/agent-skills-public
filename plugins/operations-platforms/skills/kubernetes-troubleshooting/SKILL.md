@@ -58,7 +58,7 @@ Stop at a supported diagnosis or a precise evidence gap. Do not prescribe a rest
 - Prefer the least destructive discriminating check. Preserve events and logs before a restart or replacement when practical.
 - A rollout restart or pod deletion can mitigate an effect while erasing evidence; label it as mitigation, not cause.
 - Mutate only within granted authority. Deleting pods, PVCs or namespaces, changing probes or policy, scaling and failing over have different consequences.
-- If the cause is intended-state design, hand off to `kubernetes-resource-engineering`; if data is lost or corrupted, use continuity/disaster-recovery expertise; if customers are affected now, use run-incident-response.
+- If the cause is intended-state design, hand off to [Kubernetes resource engineering](../kubernetes-resource-engineering/SKILL.md); if data is lost or corrupted, or customers are affected now, use the connections under [Composition](#composition).
 - Verify the result through the original workload path and independent signals, not only a pod becoming Ready.
 
 ## Distribution and access limits
@@ -73,3 +73,10 @@ Stop at a supported diagnosis or a precise evidence gap. Do not prescribe a rest
 ## Report
 
 Return the symptom and impact, cluster/context/version/namespace, observed facts with their commands and timestamps, the supported interpretation, alternatives ruled out, remaining hypotheses, the safe next action and owner, any mutation and its result, and unavailable evidence. A manifest or a healthy pod is not a substitute for a live cluster observation.
+
+## Composition
+
+- **Discipline.** For data loss or corruption, use installed continuity and disaster-recovery expertise when it is available.
+- **Operations platform.** For an active incident affecting customers, use installed incident response expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

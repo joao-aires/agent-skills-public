@@ -45,7 +45,7 @@ Identify which changes must become visible together for the business result to b
 
 Distinguish repeating an attempt from performing a new business operation. A retry after an uncertain response needs an identity or reconciliation rule that prevents an unintended second effect. Specify how stale writers are detected when overwriting newer state would violate the contract.
 
-A transaction in one store does not make remote side effects atomic. Derive idempotency or reconciliation needs from actual failure boundaries, using suitable service-design expertise when available.
+A transaction in one store does not make remote side effects atomic. Derive idempotency or reconciliation needs from actual failure boundaries, using the service-design connection under [Composition](#composition).
 
 ## Evolve without losing the contract
 
@@ -57,8 +57,16 @@ Assess readers, writers, queued work and supported application versions against 
 
 Code rollback may not undo stored data changes.
 
-Include access, retention, export and deletion across derived stores, providers and restored backups. Define recovery objectives and seek operating expertise for actual restoration evidence. Distinguish missing guidance from missing database access; neither authorizes connecting to an unspecified target.
+Include access, retention, export and deletion across derived stores, providers and restored backups. Define recovery objectives and use the operations connection for actual restoration evidence. Distinguish missing guidance from missing database access; neither authorizes connecting to an unspecified target.
 
 ## Establish useful evidence
 
-Verify invariants under relevant races and failures, migration from representative existing data, old/new consumer compatibility, access isolation and persisted behavior. Select matching engine/driver expertise from available descriptions; otherwise use project evidence and version-matched first-party documentation. Return the accepted/proposed data decisions, change strategy and actual verification limits at the requested stopping point.
+Verify invariants under relevant races and failures, migration from representative existing data, old/new consumer compatibility, access isolation and persisted behavior. Use the stack connection for the engine and driver; otherwise use project evidence and version-matched first-party documentation. Return the accepted/proposed data decisions, change strategy and actual verification limits at the requested stopping point.
+
+## Composition
+
+- **Stack.** For the selected engine, driver and migration tooling, use installed stack expertise when it is available.
+- **Discipline.** For idempotency and reconciliation across service failure boundaries, use installed backend design expertise when it is available.
+- **Operations platform.** For backup, restore and actual restoration evidence, use installed database operations expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

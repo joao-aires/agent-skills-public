@@ -111,15 +111,11 @@ Do not acquire action-heavy AWS skills raw, do not reproduce every service, and 
 
 | Concern | Owner |
 | --- | --- |
-| Infrastructure delivery, IaC choice, GitOps, drift and recovery | `infra-delivery` |
-| Kubernetes resource semantics and rendered behavior | `kubernetes-resource-engineering` |
-| Pipeline stages, gates, artifact identity and promotion | `ci-cd-pipelines` |
-| Release authorization and served-outcome verification | `release` |
-| Application configuration and secret consumption | `application-configuration` |
-| Capacity, scaling and unit-cost tradeoffs | `analyze-capacity-cost` |
-| Backup, restore and data-recovery design | continuity and disaster-recovery design, runbook artifact guidance |
-| IAM/network threat modeling and credential lifecycle | security design and maintenance capabilities |
-| Provider-neutral observability and SLO design | `software-architecture` observability guidance |
+| Infrastructure delivery, IaC choice, GitOps, drift and recovery | [Infrastructure delivery](../infra-delivery/SKILL.md) |
+| Kubernetes resource semantics and rendered behavior | [Kubernetes resource engineering](../kubernetes-resource-engineering/SKILL.md) |
+| Pipeline stages, gates, artifact identity, promotion, release authorization and served-outcome verification | The release connection under [Composition](#composition) |
+| Application configuration, capacity and unit cost, backup and restore design, observability and SLO design | The discipline connection under [Composition](#composition) |
+| IAM/network threat modeling and credential lifecycle | The security connection under [Composition](#composition) |
 
 ## Report evidence
 
@@ -136,3 +132,11 @@ Primary references; verify the current version and regional availability at use 
 - [SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) and [SNS](https://docs.aws.amazon.com/sns/latest/dg/welcome.html).
 - [CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html), [Cost Explorer](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-what-is.html), [tagging best practices](https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html).
 - [AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html), [Route 53 routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html), [WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html), [Secrets Manager rotation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html).
+
+## Composition
+
+- **Discipline.** For application configuration and secret consumption, capacity and unit-cost tradeoffs, continuity and disaster-recovery design with its runbooks, and provider-neutral observability and SLO design, use installed software architecture and configuration expertise when it is available.
+- **Operations platform.** For pipeline stages, gates, artifact identity, promotion, release authorization and served-outcome verification, use installed delivery pipeline and release expertise when it is available.
+- **Security and privacy.** For IAM and network threat modeling and the credential lifecycle, use installed security design and maintenance expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

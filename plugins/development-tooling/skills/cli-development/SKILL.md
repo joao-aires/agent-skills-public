@@ -27,7 +27,7 @@ Exact conventions belong to their authorities: [clig.dev](https://clig.dev/) for
 - Review a surface or a change: [contract checklist](references/cli-contract-checklist.md).
 - Decide streams, JSON, errors and status: [output and exit codes](references/output-and-exit-codes.md).
 - Choose channels, updates, platform claims or deprecation: [packaging and compatibility](references/packaging-and-compatibility.md).
-- Adjacent: `library-cli` for required evidence, `bash-engineering` for shell implementation, `test` when installed for the verification method, compatibility-matrix artifact guidance for tested combinations.
+- Adjacent: [Bash engineering](../bash-engineering/SKILL.md) for shell implementation; the connections under [Composition](#composition) for required library and CLI evidence, the verification method and the compatibility matrix of tested combinations.
 
 ## Frame the surface
 
@@ -147,3 +147,10 @@ Record untested platforms as unsupported rather than implying they work.
 Deliver the accepted surface: grammar and names, input precedence, stream and exit contract, interaction behavior, help and completion, distribution and update policy, and compatibility/deprecation policy. Link the completed [contract checklist](references/cli-contract-checklist.md) where a review record needs item-level evidence.
 
 Report what was designed, implemented and verified separately: process-level test results, a clean-install or invocation result at the claimed entry point, generated help and completion samples when they changed, and the platforms actually exercised. A local `--help` run does not establish packaging, Windows behavior or upgrade safety, and tests, a version flag or a wrapper installer are not by themselves a compatibility claim.
+
+## Composition
+
+- **Stack.** For the selected language's argument parser, packaging and distribution, use installed stack expertise when it is available.
+- **Discipline.** For the evidence a library or CLI design must carry, the verification method and the compatibility matrix of tested combinations, use installed architecture, verification and artifact expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

@@ -130,4 +130,14 @@ Use [AI testing](../ai-testing/SKILL.md) when defining or changing quality crite
 
 Use [AI operations](../ai-operations/SKILL.md) for operating signals, provider/resource limits, quality monitoring, configuration changes and recovery. Keep the task and its effective model/prompt/retrieval/tool configuration identifiable; a provider call completing is not necessarily a completed user outcome.
 
-Seek relevant delivery, security, reliability, documentation and interface expertise when available, retaining the activity's outcome when specialists are absent. Preserve scope and accepted choices, and report implemented behavior, actual checks and unresolved limits. Design, configuration and evaluation do not independently grant release, deployment or account access.
+Use the connections under [Composition](#composition) for delivery, security, reliability, documentation and interface depth. Preserve scope and accepted choices, and report implemented behavior, actual checks and unresolved limits. Design, configuration and evaluation do not independently grant release, deployment or account access.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For architecture, service contracts and interface design around the AI capability, use installed architecture and interface design expertise when it is available.
+- **Communication.** For documentation of the capability and its limits, use installed technical writing expertise when it is available.
+- **Operations platform.** For delivery, reliability and recovery of the configuration, use installed release and operations expertise when it is available.
+- **Security and privacy.** For data use, tool authority and prompt-injection exposure, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

@@ -16,7 +16,7 @@ user-invocable: false
 
 # Operate AI capabilities against user outcomes
 
-Use the accepted task, architecture, authority and operating constraints. This method owns AI-specific operational decisions and evidence, not SDK initialization, a monitoring vendor or all incident/deployment procedures. Reuse established service operations and seek relevant reliability, capacity, security or delivery expertise when available; absence does not remove responsibility for the affected outcome. Planning an operating change does not authorize live mutation or data export.
+Use the accepted task, architecture, authority and operating constraints. This method owns AI-specific operational decisions and evidence, not SDK initialization, a monitoring vendor or all incident/deployment procedures. Reuse established service operations and the connections under [Composition](#composition); absence does not remove responsibility for the affected outcome. Planning an operating change does not authorize live mutation or data export.
 
 ## Define meaningful operating signals
 
@@ -74,3 +74,11 @@ Version and promote the compatible application/model/prompt/retrieval/tool confi
 Verify the affected user outcome and real received/queryable signals at the authorized target. Check telemetry loss/overhead and failure isolation when material. Configuration or SDK startup does not establish collection, and sampled observations do not establish complete coverage.
 
 Report actual operating evidence, known blind spots and next actions; keep runbooks and recovery assumptions current.
+
+## Composition
+
+- **Stack.** For instrumentation in the actual runtime and selected telemetry backend, use installed stack expertise when it is available.
+- **Operations platform.** For reliability, capacity, incident response and delivery, use installed operations and release expertise when it is available.
+- **Security and privacy.** For incident containment, credential exposure and task-content privacy, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

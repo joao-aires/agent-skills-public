@@ -23,10 +23,10 @@ Use it alongside the activities that own the surrounding decisions:
 
 | Owner | Owns |
 | --- | --- |
-| `software-architecture` | Architecture choices, service/data/client/deployment boundaries, option comparison and the design record. |
-| `backend-design` | Service behavior, authority, state, transactions, interface contracts and recovery inside the selected boundaries. |
-| `testing-resilience` (when available) | Controlled fault experiments, their authorization, injection, stop conditions and evidence. |
-| `software-architecture` observability guidance (when available) | Signal contracts, pipeline behavior and telemetry evidence. Instrumentation stays with the stack's telemetry tooling. Reliability design owns SLIs, SLOs and alert policy. |
+| Architecture expertise (see [Composition](#composition)) | Architecture choices, service/data/client/deployment boundaries, option comparison and the design record. |
+| [Backend design](../backend-design/SKILL.md) | Service behavior, authority, state, transactions, interface contracts and recovery inside the selected boundaries. |
+| Resilience testing expertise (see [Composition](#composition)) | Controlled fault experiments, their authorization, injection, stop conditions and evidence. |
+| Observability expertise (see [Composition](#composition)) | Signal contracts, pipeline behavior and telemetry evidence. Instrumentation stays with the stack's telemetry tooling. Reliability design owns SLIs, SLOs and alert policy. |
 | This skill | The cross-service reasoning those owners consume: consistency, replication, partitioning, consensus, time, failure detection, bounded interaction, idempotency, recovery, capacity and how to test the reasoning. |
 
 Event and message contract design belongs to event-driven-design; broker mechanics are not repeated here. Read [failure and consistency](references/failure-and-consistency.md) when selecting a guarantee or diagnosing divergence, and [resilience checklist](references/resilience-checklist.md) when reviewing retries, timeouts, breakers, backpressure and recovery.
@@ -152,7 +152,7 @@ Distinguish four evidence levels: a model, a deterministic simulation, an isolat
 - Test ambiguous outcomes, duplicate delivery, rebalance, failover, restore and repair, not only clean failure.
 - Treat a passing suite as evidence for the exercised conditions, not for all failures.
 
-Use testing-resilience to design and execute controlled experiments, and its authority rules for any shared or non-production target. Testing that only exercises a mocked dependency establishes application handling, not distributed behavior.
+Use resilience testing expertise to design and execute controlled experiments, and its authority rules for any shared or non-production target. Testing that only exercises a mocked dependency establishes application handling, not distributed behavior.
 
 ## Decide and record
 
@@ -185,3 +185,10 @@ Design-only reasoning ends with the decision and the evidence needs; implementat
 - [FoundationDB](https://www.foundationdb.org/files/fdb-paper.pdf) documents deterministic simulation as a testing strategy for distributed state. It is evidence for that method, not a claim that every service needs it.
 
 Checked 2026-11-16. Verify the deployed versions, configuration and platform behavior; a cited mechanism is not evidence that the target system has it enabled.
+
+## Composition
+
+- **Discipline.** For architecture choices, boundaries and the design record, and for controlled fault experiments with their authorization and evidence, use installed software architecture and resilience testing expertise when it is available.
+- **Operations platform.** For signal contracts, telemetry evidence and SLO policy, use installed observability and reliability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

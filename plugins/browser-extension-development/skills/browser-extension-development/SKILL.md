@@ -40,7 +40,7 @@ For existing work, use its framework, package manager, formatter and test runner
 
 Read [framework configuration and migration](references/framework-and-migration.md) when scaffolding, changing entrypoints or moving from MV2. Distinguish authored manifest configuration from generated output. Inspect the production manifest after the build: source configuration alone cannot establish packaged permissions, paths or CSP. A React extension surface runs bundled client code; server rendering and server actions belong to an actual server application, not its popup or worker.
 
-Use available interaction/visual expertise for the experience and matching language/framework expertise for implementation. Without those specialists, derive behavior and visual choices from the accepted product and project, consult primary sources and retain the same verification standards. No optional skill installation is required.
+Use the connections under [Composition](#composition) for the experience and for language and framework implementation. Without them, derive behavior and visual choices from the accepted product and project, consult primary sources and retain the same verification standards. No optional skill installation is required.
 
 ## Make messaging and state explicit
 
@@ -65,3 +65,10 @@ Handle unavailable content scripts, closed tabs, revoked access and invalidated 
 Build the production output, load that output into an isolated supported browser and exercise the user action through its real contexts. Use [extension testing](../browser-extension-testing/SKILL.md) for driver and lifecycle evidence, and [extension UI](../browser-extension-ui/SKILL.md) for actual surfaces. Report the framework/browser/build tested, observed effects and unavailable checks. Unit mocks, a web preview and successful hot reload establish narrower claims than a working packaged extension.
 
 The [source notes](../../references/sources.md) distinguish reviewed upstream ideas from maintained platform guidance.
+
+## Composition
+
+- **Stack.** For the selected language, framework and bundler, use installed stack expertise when it is available.
+- **Discipline.** For interaction and visual design of the extension's surfaces, use installed interface design expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

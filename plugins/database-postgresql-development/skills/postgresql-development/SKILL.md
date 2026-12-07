@@ -19,7 +19,7 @@ user-invocable: true
 
 # Implement the PostgreSQL data contract
 
-Identify the actual PostgreSQL version, hosting model, extensions, application roles, driver and migration tooling. Preserve accepted project choices. Establish the affected invariants and workload; if broader design is unresolved, use available data/service-design expertise or project evidence without requiring another plugin. Read [source selection](../../references/sources.md) for provenance and version-matched primary references.
+Identify the actual PostgreSQL version, hosting model, extensions, application roles, driver and migration tooling. Preserve accepted project choices. Establish the affected invariants and workload; if broader design is unresolved, use the connections under [Composition](#composition) or project evidence. Read [source selection](../../references/sources.md) for provenance and version-matched primary references.
 
 ## Represent facts and authority
 
@@ -69,3 +69,9 @@ Examine lock modes, table size, existing values, write traffic, replicas and con
 - Exercise SQL and migrations on representative PostgreSQL data with actual roles, not an engine substitute.
 - Inspect persisted state after failures, duplicate/conflicting requests and version transitions.
 - Report proposed versus executed work. Keep live mutation inside the user's named target and authorization.
+
+## Composition
+
+- **Discipline.** For broader data model and service design decisions, use installed database design and backend design expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.
