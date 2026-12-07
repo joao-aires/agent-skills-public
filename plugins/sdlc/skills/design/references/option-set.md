@@ -38,7 +38,7 @@ Each option states:
 
 ## Lenses by software type
 
-Choose lenses that actually separate the options. Read [software types](../../artifact-system/references/software-types.md) for the component types.
+Choose lenses that actually separate the options. Read [software types](../../artifacts/references/software-types.md) for the component types.
 
 | Type | Useful lenses |
 | --- | --- |
@@ -94,7 +94,7 @@ Status: proposed | accepted | rejected | superseded
 Revisit if:
 ```
 
-Use the [design proposal contract](../../artifact-system/references/contracts/design-proposal.md) for the full record. Use the [option-set rules](#minimum) above, not a separate document per option.
+Use the [design proposal contract](../../artifacts/references/types/design-proposal.md) for the full record. Use the [option-set rules](#minimum) above, not a separate document per option.
 
 ## Anti-patterns
 
@@ -109,4 +109,4 @@ Use the [design proposal contract](../../artifact-system/references/contracts/de
 
 ## Small changes
 
-For a reversible, low-impact change, skip the formal option set. State the change, the reason it is sufficient, and any alternative that was considered and rejected. The [design proposal contract](../../artifact-system/references/contracts/design-proposal.md) still applies when the choice is consequential.
+For a reversible, low-impact change, skip the formal option set. State the change, the reason it is sufficient, and any alternative that was considered and rejected. The [design proposal contract](../../artifacts/references/types/design-proposal.md) still applies when the choice is consequential.

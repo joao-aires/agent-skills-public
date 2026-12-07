@@ -1,6 +1,6 @@
 # Competitive Analysis
 
-A working record for one competitive question. Adapt or omit sections; this is not an artifact contract. Method: [competitive dynamics](../references/competitive-dynamics.md) and [market entry](../references/market-entry.md). Craft: [craft-competitive-analysis](../../craft-competitive-analysis/SKILL.md).
+A working record for one competitive question. Adapt or omit sections; this is not an artifact contract. Method: [competitive dynamics](../references/competitive-dynamics.md) and [market entry](../references/market-entry.md). Craft: [competitive analysis guide](../../run-market-scan/references/competitive-analysis-guide.md).
 
 ## Scope
 

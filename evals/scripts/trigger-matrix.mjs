@@ -41,6 +41,12 @@ function list(value) {
     .filter(Boolean);
 }
 
+const MIN_DISTRACTORS = 3;
+
+export function inventoryBundles(matrix) {
+  return list(matrix?.inventory?.bundles);
+}
+
 export function loadSkills() {
   const skills = new Map();
   const plugins = path.join(REPO_ROOT, 'plugins');
@@ -163,7 +169,7 @@ export function validateMatrix(matrix, skills = loadSkills()) {
       seenExpertise.add(name);
       const skill = skills.get(name);
       if (!skill) errors.push(`${where}: unknown expertise skill ${name}`);
-      else if (skill.kind && !['method', 'workflow', 'guide', 'system'].includes(skill.kind)) {
+      else if (skill.kind && !['method', 'workflow', 'system'].includes(skill.kind)) {
         errors.push(`${where}: ${name} is kind ${skill.kind}, not supporting expertise`);
       }
     }
@@ -198,26 +204,55 @@ export function validateMatrix(matrix, skills = loadSkills()) {
     if (!phaseCounts[phase]) errors.push(`matrix does not cover phase ${phase}`);
   }
 
+  // One fixed inventory for every prompt. It must contain every bundle the
+  // matrix refers to, or an expected skill is absent and an anti skill passes
+  // vacuously; and it must contain distractor domains that no prompt expects.
+  const inventory = inventoryBundles(matrix);
+  const known = new Set([...skills.values()].map((skill) => skill.bundle));
+  if (!inventory.length) errors.push('inventory.bundles is required: one fixed set installed for every prompt');
+  const seenBundles = new Set();
+  for (const bundle of inventory) {
+    if (seenBundles.has(bundle)) errors.push(`inventory: duplicate bundle ${bundle}`);
+    seenBundles.add(bundle);
+    if (!known.has(bundle)) errors.push(`inventory: unknown bundle ${bundle}`);
+  }
+  const expected = new Set();
+  const referenced = new Set();
+  for (const entry of entries) {
+    for (const name of [entry?.expect?.activity, ...list(entry?.expect?.expertise), ...list(entry?.expect?.propose)]) {
+      const bundle = skills.get(name)?.bundle;
+      if (bundle) expected.add(bundle);
+    }
+    for (const name of [entry?.expect?.activity, ...list(entry?.expect?.expertise), ...list(entry?.expect?.propose), ...list(entry?.anti)]) {
+      const bundle = skills.get(name)?.bundle;
+      if (bundle) referenced.add(bundle);
+    }
+  }
+  for (const bundle of [...referenced].sort()) {
+    if (!seenBundles.has(bundle)) errors.push(`inventory: missing bundle ${bundle}, which the matrix refers to`);
+  }
+  const distractors = inventory.filter((bundle) => !expected.has(bundle));
+  if (inventory.length && distractors.length < MIN_DISTRACTORS) {
+    errors.push(`inventory needs at least ${MIN_DISTRACTORS} distractor bundles that no prompt expects, got ${distractors.length}`);
+  }
+
   return {
     errors,
     warnings,
     entries,
-    stats: { count: entries.length, phaseCounts, activityCounts },
+    stats: { count: entries.length, phaseCounts, activityCounts, inventory, distractors },
   };
 }
 
-export function toPromptfooTests(matrix, skills = loadSkills()) {
+export function toPromptfooTests(matrix) {
   const entries = Array.isArray(matrix) ? matrix : matrix?.prompts || [];
+  // The same inventory for every prompt: what is installed must not depend on
+  // the expected answer.
+  const bundles = inventoryBundles(matrix).join(',');
   return entries.map((entry) => {
     const expertise = list(entry.expect?.expertise);
     const propose = list(entry.expect?.propose);
     const anti = list(entry.anti);
-    const bundles = new Set(['sdlc']);
-    for (const name of [entry.expect?.activity, ...expertise, ...propose]) {
-      const skill = skills.get(name);
-      if (skill) bundles.add(skill.bundle);
-    }
-    const orderedBundles = ['sdlc', ...[...bundles].filter((bundle) => bundle !== 'sdlc').sort()];
     return {
       description: entry.id,
       vars: {
@@ -228,7 +263,7 @@ export function toPromptfooTests(matrix, skills = loadSkills()) {
         expectExpertise: expertise.join(','),
         expectPropose: propose.join(','),
         anti: anti.join(','),
-        bundles: orderedBundles.join(','),
+        bundles,
         timeout_sec: 240,
       },
       metadata: { gate: 'manual', stage: entry.phase, kind: 'trigger' },
@@ -295,6 +330,7 @@ if (invoked === fileURLToPath(import.meta.url)) {
   } else {
     const phases = PHASES.map((phase) => `${phase} ${stats.phaseCounts[phase]}`).join(', ');
     console.log(`trigger matrix ok: ${stats.count} prompts; ${phases}`);
+    console.log(`inventory: ${stats.inventory.length} bundles, ${stats.distractors.length} with no expected skill`);
   }
 }
 
@@ -305,5 +341,5 @@ export default function triggerTests() {
   if (errors.length) {
     throw new Error(`trigger matrix invalid:\n${errors.map((error) => `  - ${error}`).join('\n')}`);
   }
-  return toPromptfooTests(matrix, skills);
+  return toPromptfooTests(matrix);
 }

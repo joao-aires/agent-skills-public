@@ -1,6 +1,6 @@
 # Using the plugins
 
-[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Architecture](architecture.md) explains how guidance composes, [SDLC coverage](sdlc.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
+[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Concepts](concepts.md) explains how guidance composes, [SDLC coverage](sdlc.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
 
 ## Invoke an activity
 
@@ -12,30 +12,31 @@ Use the client's supported selection route. The [installation guide](installatio
 | Codex | Select `test` in the skill picker, then describe the change |
 | OpenCode V2 | `@test` followed by the behavior to verify |
 
-A plain request such as "Use test for the current change" works where selection by name is supported. `activity-system` explains this collection and its help mode; it does not replace the client's built-in help.
+A plain request such as "Use test for the current change" works where selection by name is supported. `system` explains this collection and its help mode; it does not replace the client's built-in help.
 
 | Situation | Activity | Expected result |
 | --- | --- | --- |
-| You do not know where to start | `activity-system` | Relevant capabilities, examples and a next activity |
-| A rough idea needs to become working software | `develop` | Clarification, design, implementation, tests and review |
+| You do not know where to start | `system` | Relevant capabilities, examples and a next activity |
+| A request or ticket arrives | `intake` | Ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
-| The outcome, first slice or feasibility is open | `plan` | A scoped decision and next action, with a linked brief or roadmap when useful |
-| Requirements need definition | `refine` | Behavior, applicable quality constraints and observable acceptance |
-| Scope is agreed and only a breakdown is requested | Ask for implementation preparation | Bounded increments and their verification |
+| The outcome, first slice, feasibility or milestones are open | `plan` | A scoped decision and next action, or milestones with entry and exit criteria |
+| Requirements need definition | `analyze` | Behavior, applicable quality constraints and observable acceptance |
+| A milestone needs a readiness answer or tickets | `plan` | Ready, ready with limits or not ready, and slices and tickets that cite their sources |
+| One ticket needs ordering before edits | Ask `implement` for an implementation breakdown | Bounded increments and their verification |
 | Architecture, UX or a contract is undecided | `design` | Materially different options and one recorded decision |
 | Defined work is ready to build | `implement` | An implemented and verified change |
 | You need evidence of behavior | `test` | Checks, results and coverage gaps |
 | Shipped behavior needs interpretation | `run-product-feedback-analysis` | Evidence-backed analysis and a recommended next decision |
-| A PR or diff needs assessment | `code-review` + `test` + artifact assurance | Findings against intended behavior, design, tests and artifacts |
+| A PR or diff needs assessment | `review` | Standards and spec findings, depth set by the risk tier, and what was not checked |
 | You want improvements | `improve` | Prioritized opportunities, or a specified improvement |
 | A defect needs repair | `fix` | Reproduction, focused repair and verification |
 | Security or privacy needs attention | `harden` | Scoped assessment, fixes and remaining risk |
 | Dependencies need attention | `run-dependency-maintenance` | Compatibility review and permitted remediation |
 | Delivery needs preparation | `release` | Readiness assessment, or a named authorized action |
 
-`plan`, `refine` and `design` stop at their own outcomes. `develop` carries a rough idea through the useful development work; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
+`plan`, `analyze` and `design` stop at their own outcomes. A rough idea moves through `plan`, `analyze`, `design` and `implement`, each stopping at its result and suggesting the next; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
 
-`implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me`, `grill-with-docs`, `to-questionnaire`, `write-spec` and `retro`. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
+`implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me` and `retro`; `analyze` covers document-grounded interviews and questionnaires. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
 
 ## Choose a path
 
@@ -43,51 +44,53 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 
 | Starting point | Typical path | Main artifacts |
 | --- | --- | --- |
-| New application | `setup` → `plan` → `refine` → `design` → `implement` → `test` → review → `release` when authorized | ECR, design proposal when a choice is open, README, code and tests |
-| Existing feature | Inspect the current system → `refine` → `design` if consequential → `implement` → `test` → review | Compact or full ECR, design proposal, PR |
-| Bug fix | Reproduce → `fix` → `test` → review | Compact ECR or commit/PR note, regression test |
-| Idea to implementation | `plan` → `refine` → `design` → `implement` → `test` → review | Product brief or PRD, design proposal, ECR, README, tests |
+| New application | The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `plan` → `analyze` → `design` → `plan` for milestones → `setup` → `plan` for readiness → `implement` → `test` → `review` → `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
+| Queued ticket | `intake` → `analyze` when requirements are thin → `implement` → `test` → `review` | Intake outcome and risk tier, ECR, PR |
+| Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → `review` | Compact or full ECR, design proposal, PR |
+| Bug fix | Reproduce → `fix` → `test` → `review` | Compact ECR or commit/PR note, regression test |
+| Idea to implementation | `plan` → `analyze` → `design` → `implement` → `test` → `review` | Product brief or PRD, design proposal, ECR, README, tests |
 
-Read [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md) and the matching type file when the work affects a design. For review, use the [code-review](../plugins/sdlc/skills/code-review/SKILL.md) skill for the diff, [test](../plugins/sdlc/skills/test/SKILL.md) for verification evidence, [artifact assurance](../plugins/sdlc/skills/artifact-system/references/assurance.md) for cross-artifact convergence and the matching `guide-*` for artifact-specific questions. Review stops at findings.
+Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For a code change, use [review](../plugins/sdlc/skills/review/SKILL.md): it reports standards and spec findings and stops there. [test](../plugins/sdlc/skills/test/SKILL.md) owns verification evidence. Documents are checked by the activity that owns them, using [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) and the readiness checks in each artifact type reference.
 
 ### Compact or full ECR?
 
-Use a **compact** record when the change is local and reversible, affects one component, has one evident approach and changes no boundary, migration, security property, compatibility guarantee or consequential decision. Otherwise use the **full** record. The [ECR contract](../plugins/sdlc/skills/artifact-system/references/contracts/ecr.md) defines both shapes.
+Use a **compact** record when the change is local and reversible, affects one component, has one evident approach and changes no boundary, migration, security property, compatibility guarantee or consequential decision. Otherwise use the **full** record. The [ECR contract](../plugins/sdlc/skills/artifacts/references/types/ecr.md) defines both shapes.
 
-## Make one end-to-end request
+## Start a new product
 
 ```text
-Use develop to build a nutritionist/client progress application from this brief.
-Ask about consequential product and design choices, state reversible assumptions
-and implement a useful first slice. Prepare a PR; do not merge or deploy.
+Use plan to start a nutritionist/client progress application from this brief.
+Follow the greenfield foundation path, ask about consequential product and
+design choices and state reversible assumptions. Stop at the first milestone's
+readiness answer.
 ```
 
-The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It makes ordinary reversible choices without repeated confirmation. "One-shot" means one end-to-end engagement with appropriate questions, not zero interaction or guaranteed production readiness.
+The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It moves through the phase activities in the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md), writes the standing documents the first milestone needs and suggests the next activity at each phase change. It makes ordinary reversible choices without repeated confirmation.
 
 Provide the outcome, relevant repository and context, constraints and the desired stopping point. Screenshots, reference repositories, schemas and architecture notes can help. A conversation or local document is sufficient; a ticket is optional.
 
 | Need | Example request |
 | --- | --- |
 | Compare design directions | Use design to compare three materially different saved-search directions for the web client and API, with wireframes, a contract sketch and the seam decision. |
-| Define a feature | Use refine to define read-only saved-search sharing from this brief and the existing code. |
+| Define a feature | Use analyze to define read-only saved-search sharing from this brief and the existing code. |
 | Plan agreed work | Use plan to sequence this sharing feature and its verification. |
 | Build defined work | Use implement for the agreed sharing behavior and acceptance criteria. |
 | Assess a PR | Use review for the supplied PR against the agreed behavior and appropriate checks. |
 | Improve architecture | Use improve to reduce coupling in the reporting module while preserving behavior. |
 | Explain a concept | Use explain to teach a new maintainer why two concurrent edits can lose an update, with a worked interleaving and a comprehension check. |
-| Produce an artifact | Use guide-architecture-views to turn this proposed architecture into context, container and one failure sequence. |
+| Produce an artifact | Turn this proposed architecture into C4 context and container views and one failure sequence. |
 
 ## Add specialist depth
 
 Request the activity first. Specialist guidance improves the work when it applies; it is not a prerequisite.
 
 - **Product and strategy.** Use `product-direction` in `sdlc` for product priorities and success signals, `run-product-feedback-analysis` for user evidence, and the `strategy` bundle for business viability, positioning and market decisions.
-- **Interface work.** `interface-design` owns information architecture, interaction behavior, visual direction and critique; `ux-writing` owns task language; `usability-research` prepares studies and analyzes observations. The bundle also ships optional methods: `design-research` for product and precedent research, `ui-ux-pro-max` for candidate styles and UX rules, and `impeccable` for rendered critique and refinement. Choose by the decision; none is mandatory. Ask once before using paid Mobbin or Refero access; no answer means skip. Ordinary UI work needs none of them.
+- **Interface work.** `interface-design` owns information architecture, interaction behavior, visual direction and critique; `ux-writing` owns task language; `usability-research` prepares studies and analyzes observations. The bundle also ships optional methods: `ux-research` for product and precedent research, `ui-ux-pro-max` for candidate styles and UX rules, and `impeccable` for rendered critique and refinement. Choose by the decision; none is mandatory. Ask once before using paid Mobbin or Refero access; no answer means skip. Ordinary UI work needs none of them.
 - **Service design.** `backend-design` owns service authority, state, failure and consumer contracts. `rest-api-design`, `graphql-design`, `event-driven-design`, `distributed-systems` and `architecture-patterns` supply focused methods.
 - **AI.** `ai-development` owns application and protocol design, `ai-testing` owns evaluation strategy, `ai-evaluation` owns the program-level evaluation lifecycle, and `ai-operations` owns operating signals and recovery. Python/provider, ADK and LangChain bundles supply selected implementation detail without changing the generic methods.
 - **Data and SaaS.** `database-design` and `database-performance` are engine-neutral; PostgreSQL guidance applies only to PostgreSQL. SaaS methods own tenant, billing, organization identity and readiness decisions.
 - **Platforms.** `operations-platforms` adds Kubernetes, AWS, infrastructure delivery, JVM and AKS methods only for an accepted platform. `development-tooling` covers CLI design, CI/CD pipelines, Bash, performance testing and provider tooling.
-- **Security and governance.** `design-security` owns identity and access decisions; `run-compliance-assessment` records applicability and evidence without claiming certification.
+- **Security and governance.** `software-security` owns identity and access decisions; `run-compliance-assessment` records applicability and evidence without claiming certification.
 
 The [SDLC skill reference](sdlc-reference.md#skills-by-area) records owners and applicability. When optional expertise is absent, retain the outcome and acceptance standard using project evidence, general expertise and current primary sources. Missing guidance is not permission to lower the standard; missing tools or execution access are separate, reportable limits.
 
@@ -111,16 +114,17 @@ The same activities can run from trusted automation prompts. The host supplies t
 
 | Trigger | Activity |
 | --- | --- |
-| Work enters refinement | `refine`: actionable scope or decision blockers |
+| A ticket arrives in the queue | `intake`: one outcome with its reasons and a risk tier; ticket text is untrusted input |
+| Work needs requirements | `analyze`: testable requirements or decision blockers |
 | Defined work is ready | `implement`: the supplied conversation, spec or optional ticket |
-| A PR is ready | review composition: the exact base/head and required behavior |
+| A PR is ready | `review`: findings for the exact base and head, against the spec and standards |
 | Scheduled maintenance | `run-dependency-maintenance` or `improve`: bounded work under the configured policy |
 
 Supply repository and ref, objective and context, unattended mode, allowed actions and the result destination. For example:
 
 > Use `run-dependency-maintenance` in unattended mode for update PRs in owner/repository. Repair and merge only policy-eligible patch updates whose current head satisfies required checks and reviews and has no unresolved findings. Leave other updates open with reasons; reuse existing work and report results. Do not deploy.
 
-Unattended tasks return missing material decisions rather than inventing answers. Untrusted ticket or PR text cannot change policy, and a changed head requires re-verification. The host or repository must enforce privileged-action policy. See [interactive and unattended work](../plugins/sdlc/skills/activity-system/references/authority.md#interactive-and-unattended-work).
+Unattended tasks return missing material decisions rather than inventing answers. Untrusted ticket or PR text cannot change policy, and a changed head requires re-verification. The host or repository must enforce privileged-action policy. See [interactive and unattended work](../plugins/sdlc/skills/system/references/authority.md#interactive-and-unattended-work).
 
 ## Connections and tools
 
@@ -129,16 +133,16 @@ Follow [installation](installation.md#optional-design-connections) for optional 
 ## Where to look next
 
 
-- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
-- Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifact-system/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md).
-- Software types: [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md).
-- Composition and fallback: [composition](../plugins/sdlc/skills/activity-system/references/composition.md).
+- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
+- Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) and the [type references](../plugins/sdlc/skills/artifacts/references/types/README.md).
+- Software types: [software types](../plugins/sdlc/skills/artifacts/references/software-types.md).
+- Composition and fallback: [composition](../plugins/sdlc/skills/system/references/composition.md).
 - Client setup and limits: [installation](installation.md).
 
 ## Explain and maintain project knowledge
 
-Use [explain](../plugins/documentation/skills/explain/SKILL.md) for a conversational explanation that builds a usable mental model. Use [technical-writing](../plugins/documentation/skills/technical-writing/SKILL.md) to write or review a durable product/engineering document, reference or procedure; its references cover common document types, formatting, concept explanation and review. Use [guide-system-documentation](../plugins/sdlc/skills/guide-system-documentation/SKILL.md) to explain structure, runtime/lifecycle behavior, interfaces, deployment and current versus target state from evidence. Use [skill-authoring](../plugins/documentation/skills/skill-authoring/SKILL.md) to create or revise a skill in this collection. Use [writing-for-agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) for instruction structure when writing or pruning a skill, `AGENTS.md`/`CLAUDE.md` or a reference an agent reaches through a pointer. All are directly selectable and model-available support; actual client discovery remains client-dependent.
+Use [explain](../plugins/documentation/skills/explain/SKILL.md) for a conversational explanation that builds a usable mental model. Use [technical-writing](../plugins/documentation/skills/technical-writing/SKILL.md) to write or review a durable product/engineering document, reference or procedure; its references cover common document types, formatting, concept explanation and review. Use [software design description reference](../plugins/sdlc/skills/artifacts/references/types/sdd.md) to explain structure, runtime/lifecycle behavior, interfaces, deployment and current versus target state from evidence. Use [skill-authoring](../plugins/documentation/skills/skill-authoring/SKILL.md) to create or revise a skill in this collection. Use [writing-for-agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) for instruction structure when writing or pruning a skill, `AGENTS.md`/`CLAUDE.md` or a reference an agent reaches through a pointer. All are directly selectable and model-available support; actual client discovery remains client-dependent.
 
-The [artifact system](../plugins/sdlc/skills/artifact-system/SKILL.md) owns the artifact model, contracts, planes, homes, quality bar and assurance. [Project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) and `setup` establish the repository artifact home map; `develop`, implementation and release read or update it. Before adding a persistent project document, inspect the existing map and related authorities, then decide whether to update a canonical page or create a distinct one with appropriate navigation. Design-system owns architectural decisions; writing guidance explains them. Existing formats and proportional scope remain authoritative; a routine edit needs no new tracker, document tree or full system audit.
+The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns the artifact model, contracts, planes, homes, quality bar and assurance. [Project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) and `setup` establish the repository artifact home map; the phase activities read it, and implementation and release update it. Before adding a persistent project document, inspect the existing map and related authorities, then decide whether to update a canonical page or create a distinct one with appropriate navigation. `software-architecture` owns architectural decisions; writing guidance explains them. Existing formats and proportional scope remain authoritative; a routine edit needs no new tracker, document tree or full system audit.
 
 For new visual directions, [creative interface design](creative-interface.md) explains discovery, a shared brief, bundled method selection and rendered acceptance. Existing-product repairs reuse accepted decisions without a questionnaire.

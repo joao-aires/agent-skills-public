@@ -1,7 +1,10 @@
 ---
 name: run-postmortem
 description: >-
-  Facilitate and follow up an incident postmortem: reconstruct evidence, analyse causes and response, derive testable learning actions, and verify that the controls actually work.
+  Activity that runs an incident postmortem and stops at supported learning actions with
+  owners and verification criteria: evidence reconstructed, causes and response analysed, and
+  controls checked on the real target. Applies after an incident is mitigated, when someone
+  asks what went wrong or how to prevent it, or postmortem actions need follow-up.
 metadata:
   kind: activity
   scope: generic
@@ -14,11 +17,9 @@ metadata:
 
 Run one learning loop for facilitation and follow-up, and stop at supported actions with owners and verification criteria.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Reconstruct what happened from evidence, explain the conditions that allowed impact, derive specific actions, and verify them on the real target. The review can establish recovery while leaving part of the cause unknown.
+Read [system](../system/SKILL.md) for scope and stopping point. Reconstruct what happened from evidence, explain the conditions that allowed impact, derive specific actions, and verify them on the real target. The review can establish recovery while leaving part of the cause unknown.
 
-For writing the artifact this activity produces, read [guide-postmortem](../guide-postmortem/SKILL.md) for structure, conventions and review.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+For writing the artifact this activity produces, read [postmortem reference](../artifacts/references/types/postmortem.md) for structure, conventions and review.
 
 ## Choose the mode
 
@@ -34,8 +35,15 @@ When the affected stack, architecture or domain has installed expertise or guida
 - Define actions with a causal rationale, owner, target and observable completion criterion.
 - Verify the control on the deployed or intended target: regression/fault test, alert delivery, restore exercise, runbook execution or observed invariant.
 - Distinguish proposed, accepted, implementing, locally validated, deployed, outcome-verified, deferred and superseded states.
-- Use the [postmortem contract](../artifact-system/references/contracts/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
+- Use the [postmortem contract](../artifacts/references/types/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
 
 ## Completion evidence
 
 Deliver the postmortem, evidence ledger, unanswered questions, action register, owner states and verification results. Link the source incident and preserve original action age when work moves between tickets. A written or merged action is not proof that the failure mode is controlled.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For the platform behavior behind the timeline and contributing factors, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

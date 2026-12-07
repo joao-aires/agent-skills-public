@@ -1,11 +1,10 @@
 ---
 name: browser-extension-delivery
 description: >-
-  Expertise and methods for Chrome MV3 delivery. Prepare or review Chrome MV3 release packages
-  and Chrome Web Store readiness. Use for production ZIP contents, listing/privacy evidence,
-  update compatibility and authorized upload/submission/publication; preserve existing CI and
-  release policy. It informs the activity that composes it; that activity owns the decision
-  and stopping point.
+  Method for Chrome MV3 delivery: release packages and Chrome Web Store readiness, covering
+  ZIP contents, listing and privacy evidence, update compatibility and authorized upload,
+  submission or publication. Applies when an extension is packaged, submitted or updated in
+  the store, or the discussion turns to store review or listing requirements.
 user-invocable: false
 metadata:
   kind: method
@@ -19,7 +18,7 @@ metadata:
 
 # Deliver the reviewed extension artifact
 
-Establish the requested stopping point: readiness assessment, local packaging, upload, review submission or publication. Preparation does not imply authorization for the later actions. Reuse the project's CI, versioning and release authority. Use available general delivery, privacy/security and product expertise for shared decisions; without it, retain artifact traceability, compatible updates, truthful disclosure and controlled promotion using project evidence and current primary sources.
+Establish the requested stopping point: readiness assessment, local packaging, upload, review submission or publication. Preparation does not imply authorization for the later actions. Reuse the project's CI, versioning and release authority. Use the connections under [Composition](#composition) for shared delivery, privacy, security and product decisions; without them, retain artifact traceability, compatible updates, truthful disclosure and controlled promotion using project evidence and current primary sources.
 
 ## Establish the release candidate
 
@@ -52,3 +51,11 @@ For review-only work, return findings with concrete artifact/source locations, i
 Existing trusted automation can authorize specific stages through its established policy; this skill does not add a new approval ceremony to already-authorized actions. It also does not create that authority from a Git tag or a passing test. Recovery planning must account for store/browser update constraints and compatible data; a newer corrective version may be required instead of an immediate rollback.
 
 The [source notes](../../references/sources.md) record the upstream review and the primary publishing contracts.
+
+## Composition
+
+- **Business and product.** For listing content, disclosures and release scope that are product decisions, use installed product management expertise when it is available.
+- **Operations platform.** For CI, versioning, artifact identity and controlled promotion, use installed release and delivery pipeline expertise when it is available.
+- **Security and privacy.** For privacy disclosures and data-use declarations, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

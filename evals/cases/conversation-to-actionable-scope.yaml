@@ -1,7 +1,7 @@
 description: conversation-to-actionable-scope
 metadata:
   gate: pr
-  stage: refine
+  stage: analyze
   kind: artifact
 vars:
   id: conversation-to-actionable-scope

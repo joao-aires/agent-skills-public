@@ -1,6 +1,11 @@
 ---
 name: set-strategy
-description: Commit to one integrated strategy from competing options. Frame the decision, compare at least three materially different choices, state the cascade, exclusions, economics, falsifiers and opportunity cost, and produce an accepted or explicitly proposed strategy brief.
+description: >-
+  Strategy activity that commits to one integrated strategy: it compares at least three
+  materially different options and produces an accepted or explicitly proposed strategy brief
+  with choices, exclusions, economics, falsifiers and opportunity cost. Applies when the
+  discussion turns to what the company should become, where to play and how to win, a choice
+  between directions, or a pivot.
 user-invocable: true
 metadata:
   kind: activity
@@ -14,9 +19,7 @@ metadata:
 
 Resolve analysis into one coherent set of choices that a competent operator can execute and a skeptic can challenge, and stop at the accepted strategy brief.
 
-Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [choice cascade and strategy brief](../business-strategy/references/choice-cascade-and-strategy-brief.md), compare options with [strategy option set](../business-strategy/references/strategy-option-set.md), stress the result with [strategy stress testing](../business-strategy/references/strategy-stress-testing.md), and use [frameworks](../business-strategy/references/frameworks.md) only when a named lens is requested. Write the [strategy brief](../business-strategy/assets/strategy-brief.md) with [craft-strategy-brief](../craft-strategy-brief/SKILL.md).
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [choice cascade and strategy brief](../business-strategy/references/choice-cascade-and-strategy-brief.md), compare options with [strategy option set](../business-strategy/references/strategy-option-set.md), stress the result with [strategy stress testing](../business-strategy/references/strategy-stress-testing.md), and use [frameworks](../business-strategy/references/frameworks.md) only when a named lens is requested. Write the [strategy brief](../business-strategy/assets/strategy-brief.md) with the [strategy brief guide](../business-strategy/references/strategy-brief-guide.md).
 
 ## Own the request
 
@@ -46,4 +49,11 @@ Frame the decision: what must be chosen, by whom, by when, over what horizon and
 
 ## Stop and hand off
 
-Stop at the accepted or explicitly proposed strategy. Do not produce a product roadmap, PRD, operating plan or engineering change record. Hand strategic initiatives and OKRs to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), commercial execution to [plan-go-to-market](../plan-go-to-market/SKILL.md), business-model and pricing logic to [design-business-model](../design-business-model/SKILL.md), and financial-model detail to [model-finances](../model-finances/SKILL.md), and open evidence to [test-assumptions](../test-assumptions/SKILL.md).
+Stop at the accepted or explicitly proposed strategy. Do not produce a product roadmap, PRD, operating plan or engineering change record. Hand strategic initiatives and OKRs to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), commercial execution to [plan-go-to-market](../plan-go-to-market/SKILL.md), business-model and pricing logic to [design-business-model](../design-business-model/SKILL.md), financial-model detail to [model-finances](../model-finances/SKILL.md), and open evidence to [validate-idea](../validate-idea/SKILL.md) in experiment mode.
+
+## Composition
+
+- **Business and product.** For product evidence that bears on the choice, and for turning an accepted strategy into product direction, use installed product management expertise when it is available.
+- **Communication.** For presenting the brief to a specific audience, use installed documentation and presentation expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

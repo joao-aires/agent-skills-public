@@ -1,12 +1,11 @@
 ---
 name: frontend-conventions
 description: >-
-  Expertise and methods for React/Next.js frontend implementation. Build, extend or review
-  React/Next.js interfaces using the selected component system, compatible styling conventions
-  and supplied visual references. Use for dashboards, customer applications, storefronts,
-  content sites, navigation, styling, forms and frontend architecture; preserve accepted
-  project choices during ordinary feature work. It informs the activity that composes it; that
-  activity owns the decision and stopping point.
+  Method for React/Next.js frontend implementation: interfaces built with the selected
+  component system, compatible styling and supplied visual references, covering navigation,
+  forms, styling and frontend architecture. Applies when a React or Next.js interface is
+  built, extended or reviewed, such as a dashboard, customer application, storefront or
+  content site.
 metadata:
   kind: method
   domain: frontend
@@ -21,9 +20,9 @@ user-invocable: false
 
 ## Establish the direction
 
-Read the request, `AGENTS.md`, existing components and accepted design decisions. Establish the component system and light/dark/system appearance policy using accepted project decisions and available integrated interface-design expertise before dependent implementation; technical conventions also inform feasibility early.
+Read the request, `AGENTS.md`, existing components and accepted design decisions. Establish the component system and light/dark/system appearance policy using accepted project decisions and the interface design connection under [Composition](#composition) before dependent implementation; technical conventions also inform feasibility early.
 
-Preserve the user's choice of plain Tailwind, Tailwind with shadcn/ui, HeroUI or another compatible system. Installed guidance is not a reason to switch libraries. The shadcn-specific conventions below apply when that system is selected; for another library, retain the design/verification outcomes and use its version-matched primary contracts and available implementation expertise.
+Preserve the user's choice of plain Tailwind, Tailwind with shadcn/ui, HeroUI or another compatible system. Available guidance is not a reason to switch libraries. The shadcn-specific conventions below apply when that system is selected; for another library, retain the design/verification outcomes and use its version-matched primary contracts and available implementation expertise.
 
 | Context | Applicable starting guidance |
 | --- | --- |
@@ -31,13 +30,13 @@ Preserve the user's choice of plain Tailwind, Tailwind with shadcn/ui, HeroUI or
 | Tauri React/Vite DOM interface | Apply the visual/interaction process and compatible Tailwind/shadcn conventions; web SSR defaults are inapplicable. |
 | Browser extension DOM interface | Preserve its bundler and extension entrypoints; apply compatible components/tokens. Server rendering/actions require a real server and do not run in extension pages/workers. |
 | React Native | Use native components, not DOM primitives. |
-| Desktop or iOS/Android | Also use native-platform implementation and driver expertise. |
+| Desktop or iOS/Android | Also use native-platform implementation and driver expertise (see [Composition](#composition)). |
 
 Preserve an established React/Vite or other frontend unless migration is requested. Use the project's package manager, locked versions and primitives; keep Tailwind v3/v4 and Radix/Base UI APIs compatible.
 
 When Tailwind v4 is selected for a new Next.js project, use `@tailwindcss/postcss`, `@import "tailwindcss"` and CSS-first semantic tokens via `@theme`/`@theme inline`. When using shadcn/ui, follow its selected preset rather than creating a competing token system. For another system, use its own supported theme mechanism and avoid mixing incompatible Tailwind/component major versions.
 
-Use available general interface design expertise for product-specific direction, IA, visual hierarchy, interaction contracts and critique. This skill owns compatible React/Next.js primitives, component/theme mappings, lifecycle and implementation feasibility. Surface relevant technical constraints *while the design is being formed*—for example, existing navigation architecture, component semantics, client/server boundaries or portal/theme behavior—without dictating a generic starter layout. A design may challenge an implementation default when the user task justifies it; compare cost and compatibility rather than silently weakening the intended UX. Record meaningful stack deviations in the existing project note.
+Use the interface design connection for product-specific direction, IA, visual hierarchy, interaction contracts and critique. This skill owns compatible React/Next.js primitives, component/theme mappings, lifecycle and implementation feasibility. Surface relevant technical constraints *while the design is being formed*—for example, existing navigation architecture, component semantics, client/server boundaries or portal/theme behavior—without dictating a generic starter layout. A design may challenge an implementation default when the user task justifies it; compare cost and compatibility rather than silently weakening the intended UX. Record meaningful stack deviations in the existing project note.
 
 ## Design behavior and account for every affected surface
 
@@ -122,6 +121,14 @@ These defaults cover routine work without reference browsing. For unfamiliar com
 
 The bundled Tailwind guide targets **v4**. Treat a requested v3-to-v4 upgrade as a focused migration: check browser compatibility, dependencies, configuration and rendered behavior. Do not migrate an unrelated existing application silently. Consult [sources and exceptions](references/sources-and-exceptions.md) for version migrations or decisions these defaults do not resolve.
 
-For API changes, verify actual client behavior against supported provider contracts, including errors, optional fields and pagination. Generated types do not prove semantic compatibility. Keep old open browser sessions in the supported-consumer set during rollout and route planned breaks through backend/delivery guidance.
+For API changes, verify actual client behavior against supported provider contracts, including errors, optional fields and pagination. Generated types do not prove semantic compatibility. Keep old open browser sessions in the supported-consumer set during rollout and route planned breaks through the backend and release connections under [Composition](#composition).
 
-For meaningful visual critique or refinement, use applicable interface design/evaluation expertise. Prioritize findings against the product-derived visual direction and implement accepted changes with this stack's compatible primitives. Use interface-language expertise for material task language. Use usability research expertise for a requested study or real unresolved user question, rather than requiring research for routine frontend work.
+For meaningful visual critique or refinement, use the interface design connection. Prioritize findings against the product-derived visual direction and implement accepted changes with this stack's compatible primitives. Use the UX writing and usability research connections for material task language and for a requested study or real unresolved user question, rather than requiring research for routine frontend work.
+
+## Composition
+
+- **Stack.** For desktop and iOS or Android clients, use installed native-platform implementation and driver expertise when it is available.
+- **Discipline.** For product-specific direction, IA, visual hierarchy, interaction contracts, critique, task language, usability studies and backend contract changes, use installed interface design, UX writing, usability research and backend design expertise when it is available.
+- **Operations platform.** For rollout of planned breaks and hosting changes, use installed release expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

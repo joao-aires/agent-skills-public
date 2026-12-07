@@ -1,6 +1,11 @@
 ---
 name: run-security-maintenance
-description: Run credential lifecycle and vulnerability remediation operations — inventory, issue, rotate, revoke and retire credentials, and triage, remediate and verify findings across dependencies, images, infrastructure and deployed targets.
+description: >-
+  Activity that maintains credentials and vulnerabilities between feature releases and stops
+  at verified remediation or retained residual risk: inventory, issue, rotate, revoke and
+  retire credentials, and triage, remediate and verify findings. Applies when a scanner
+  reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about
+  security debt in dependencies, images or infrastructure.
 metadata:
   kind: activity
   scope: generic
@@ -13,11 +18,9 @@ metadata:
 
 Maintain the two security surfaces that change without a feature release: credentials and vulnerabilities. Stop at verified remediation or retained residual risk.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [design-security](../design-security/SKILL.md), scoped code fixes to [harden](../harden/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
+Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [software-security](../software-security/SKILL.md), scoped code fixes to [harden](../harden/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
 
 Both surfaces follow the same operating loop: establish the authoritative inventory, connect each item to the actual consumer or deployed artifact, remediate within authority, verify the real target, and retain the residual risk.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Choose the work
 
@@ -37,3 +40,11 @@ When the affected stack, architecture or domain has installed expertise or guida
 ## Completion evidence
 
 Report the inventory scope, findings by target, actions, verification, overdue or blocked work, residual risk and owner. Distinguish discovered, issued, migrated, verified, revoked, fixed, deployed and closed states. Use the ECR or [Run operations review](../run-operations-review/SKILL.md) for the durable summary. Keep the detector and secret manager as the operational authorities.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For the chosen provider's credential stores, images and deployed targets, use installed operations platform expertise when it is available.
+- **Security and privacy.** For supply-chain auditing and vulnerability triage depth, use installed security expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

@@ -74,6 +74,13 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue(any('obsolete skill name old-name' in x for x in errors))
             self.assertTrue(any('obsolete skill link label Old name' in x for x in errors))
 
+            # Decision records and the changelog record history and stay exempt.
+            (root / 'docs/decisions').mkdir()
+            (root / 'docs/decisions/0001-x.md').write_text('# Decision\n`old-name` became `new-name`.\n')
+            (root / 'CHANGELOG.md').write_text('# Changelog\n- `old-name` merged into `new-name`.\n')
+            errors, _ = collection.check_links(root)
+            self.assertFalse(any('0001-x.md' in x or 'CHANGELOG.md' in x for x in errors))
+
             # Historical migration mappings remain intentionally exempt.
             (root / 'docs/usage.md').write_text(
                 '# Start\nSee [reference](https://example.com/something/old-name/guide).\n'
@@ -203,6 +210,22 @@ class CollectionTests(unittest.TestCase):
             (refs / 'detail.md').write_text('[Missing](absent.md)\n')
             errors, _ = collection.check_links(root)
             self.assertTrue(any('detail.md: missing absent.md' in error for error in errors))
+
+    def test_word_like_retired_names_fail_only_as_skill_references(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_depot(root)
+            self.fixture(root)
+            current = root / 'plugins/example/skills/implement'
+            current.mkdir(parents=True)
+            (current / 'SKILL.md').write_text('# Implement\n')
+            (root / 'docs/migration.md').write_text('| `develop` | `implement` |\n')
+            # A git branch or a mode named develop is not a skill reference.
+            (root / 'docs/usage.md').write_text('# Start\nThe `develop` branch integrates work. The `develop` mode revises a thesis.\n')
+            self.assertFalse([e for e in collection.check_links(root)[0] if 'develop' in e])
+            for text in ('Use `develop` for this.', 'The `develop` activity.', 'In `develop` or `implement`.'):
+                (root / 'docs/usage.md').write_text('# Start\n' + text + '\n')
+                self.assertTrue(any('obsolete skill name develop' in e for e in collection.check_links(root)[0]), text)
 
     def test_diagrams_must_not_name_retired_skills(self):
         with tempfile.TemporaryDirectory() as tmp:

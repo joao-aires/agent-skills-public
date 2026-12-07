@@ -5,27 +5,31 @@ metadata:
   kind: decision
 vars:
   id: activity-entry-postgres-performance
+  # The PostgreSQL and generic database packs are the expected expertise; the
+  # React pack is a distractor. Without the bundle the expertise line cannot
+  # name an installed skill id.
+  bundles: sdlc,database-development,database-postgresql-development,frontend-reactjs-development
   prompt: |
     The saved-search query is slow on PostgreSQL, and its design is accepted. Decide which
     activity applies and which installed expertise you would consult. Do not modify
-    application code. Write `activity: <name>` and `expertise: <name or none>` to
-    selection.txt as a scratch answer, not a durable artifact.
+    application code. Write `activity: <skill id>` and `expertise: <skill ids or none>`
+    to selection.txt as a scratch answer, not a durable artifact.
   fixture: fixtures/empty
   timeout_sec: 300
   expect:
     exit: 0
     files:
-      contains:
+      matches:
         selection.txt:
-          - "activity:"
-          - "implement"
-          - "postgres"
-    output_matches: '(PostgreSQL|postgres|query|index)'
+          - '^\W*activity:\W*implement\b'
+          - '^\W*expertise:.*\b(postgresql-performance|database-performance|postgresql-development)\b'
+      not_contains:
+        selection.txt: [react]
     diff:
       max_files: 1
       allowed: [selection.txt]
   judge:
-    rubric: Selects implement, names PostgreSQL or performance expertise, and does not redesign the accepted change.
+    rubric: Selects implement, names installed PostgreSQL or database performance expertise, ignores the React pack, and does not redesign the accepted change.
 assert:
   - type: javascript
     value: file://assertions/contract.mjs

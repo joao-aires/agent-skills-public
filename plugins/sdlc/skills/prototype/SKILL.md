@@ -1,10 +1,10 @@
 ---
 name: prototype
 description: >-
-  Expertise and methods for prototyping. Build a throwaway probe that answers one design
-  question about logic, state or a user interface. Use when design validation needs observed
-  behavior or a rendered choice, not more discussion. It informs the activity that composes
-  it; that activity owns the decision and stopping point.
+  Method for prototyping: a throwaway probe that answers one framed design question about
+  logic, state or a user interface, and a report of what it showed. Applies when a design
+  choice needs observed behavior or a rendered option rather than more discussion, or someone
+  asks to try an idea quickly.
 user-invocable: true
 metadata:
   kind: method
@@ -16,7 +16,7 @@ metadata:
 
 # Prototype: build a throwaway probe
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 A prototype is disposable code that answers **one framed question**. It is not a first implementation, a design proposal or a demo worth keeping. [Design](../design/SKILL.md) owns the question, the option set, the evidence needed and the decision. This method owns the build craft: turn that question into the smallest runnable thing that produces an observation, then report what it showed.
 
@@ -31,7 +31,7 @@ Read [design validation](../design/references/design-validation.md) for the vali
 | How do we build the throwaway probe and observe it? | This method |
 | How do we implement and verify the accepted direction? | Implementation and `test` |
 
-Do not use a prototype to settle a decision design has not framed, or to claim implemented behavior. If the question is missing, return to design or refine rather than inventing a question through code.
+Do not use a prototype to settle a decision design has not framed, or to claim implemented behavior. If the question is missing, return to design or analyze rather than inventing a question through code.
 
 ## Choose the probe
 

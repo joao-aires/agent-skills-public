@@ -156,7 +156,7 @@ def write_html(rows, destination):
     <div class="arrow">→</div>
     <div><strong>Output</strong>Artifacts and handoffs</div>
     <div class="arrow">←</div>
-    <div><strong>Guidance</strong>Methods, guides and contracts</div>
+    <div><strong>Guidance</strong>Methods and artifact references</div>
   </div>
   <p>Packs are install boundaries. Domain, phase, software type, home and evidence are filters, not extra layers.</p>
   <p class="summary">{summary(rows)}<br>Packs: {pack_summary(rows)}<br>Kinds: {kind_summary(rows)}</p>
@@ -210,10 +210,6 @@ for (const node of Object.values(nodes)) node.addEventListener('change', apply);
 def write_markdown(rows, destination):
     packs = '\n'.join(f"| `{name}` | {count} |" for name, count in counts(rows, 'pack').items())
     kinds = '\n'.join(f"| `{name}` | {count} |" for name, count in counts(rows, 'kind').items())
-    guides = '\n'.join(
-        f"| [{row['name']}](../{row['path']}) | {row['domain']} | {row['description']} |"
-        for row in rows if row['kind'] == 'guide'
-    )
     activities = '\n'.join(
         f"| [{row['name']}](../{row['path']}) | {row['plugin']} | {row['phase']} | {row['description']} |"
         for row in sorted(rows, key=lambda r: (r['plugin'], r['name'])) if row['kind'] == 'activity'
@@ -228,8 +224,8 @@ Generated from `SKILL.md` metadata and `agent-depot.json` labels. Open [skills-m
 flowchart LR
   P[Packs / install boundaries] --> S[Skills]
   S --> W[Activities]
-  S --> G[Methods and guides]
-  S --> C[Contracts]
+  S --> G[Methods]
+  S --> C[Artifact references]
   W --> A[Artifacts]
   G --> A
   C --> A
@@ -242,7 +238,7 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 - **Activity** — what work is requested and where it stops.
 - **Artifact** — what durable output exists, with authority, home, maturity, relations and evidence.
-- **Method** — how to deepen or produce the work; `kind: guide` skills own artifact craft.
+- **Method** — how to deepen or produce the work. Artifact craft lives in the type references of `artifacts`.
 - **Dimensions** — phase, role, software type, home and evidence filter the two core models.
 
 ## Counts
@@ -259,17 +255,15 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 ## Activities
 
-Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [activity catalog](../plugins/sdlc/skills/activity-system/references/catalog.md) adds curated stopping points and outputs for that bundle; this table is the complete list.
+Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) adds curated stopping points and outputs for that bundle; this table is the complete list.
 
 | Activity | Plugin | Phase | Use when |
 | --- | --- | --- | --- |
 {activities}
 
-## Artifact guides
+## Artifact types
 
-| Guide | Domain | Use for |
-| --- | --- | --- |
-{guides}
+Artifact types are not skills. Each has one reference in `artifacts`; the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists them.
 
 ## Full inventory
 

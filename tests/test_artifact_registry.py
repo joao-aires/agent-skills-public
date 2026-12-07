@@ -1,4 +1,4 @@
-"""Consistency checks for the artifact registry, contracts, guides and activities."""
+"""Consistency checks for the artifact registry, type references and activities."""
 import importlib.util
 import json
 import re
@@ -8,10 +8,10 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
-CONTRACTS = ARTIFACTS / 'contracts'
+ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifacts/references'
+TYPES = ARTIFACTS / 'types'
 SKILLS = ROOT / 'plugins/sdlc/skills'
-ACTIVITY_CATALOG = SKILLS / 'activity-system/references/catalog.md'
+ACTIVITY_CATALOG = SKILLS / 'system/references/catalog.md'
 
 
 def load_registry_module():
@@ -45,19 +45,50 @@ class ArtifactConsistencyTests(unittest.TestCase):
     def test_artifact_registry_is_valid(self):
         self.assertEqual(load_registry_module().validate(), [])
 
-    def test_generated_guide_registry_is_current(self):
+    def test_generated_catalog_tables_are_current(self):
         module = load_registry_module()
-        self.assertTrue(module.OUTPUT.exists())
         self.assertEqual(module.OUTPUT.read_text(), module.generate())
 
-    def test_contracts_have_required_headings(self):
-        for path in sorted(CONTRACTS.glob('*.md')):
-            if path.name in {'README.md', 'TEMPLATE.md'}:
+    def test_every_type_reference_has_fields_and_sections(self):
+        module = load_registry_module()
+        for entry in module.load():
+            if not entry.get('reference'):
                 continue
+            path = ARTIFACTS / entry['reference']
             text = path.read_text()
-            with self.subTest(contract=path.name):
-                for heading in ('## Reader questions', '## Contract', '## Handoff'):
+            with self.subTest(reference=path.name):
+                fields = module.fields(path)
+                for field in module.FIELDS:
+                    self.assertTrue(fields.get(field), field)
+                for heading in module.SECTIONS:
                     self.assertIn(heading, text)
+
+    def test_validator_reports_an_unregistered_reference(self):
+        module = load_registry_module()
+        stray = TYPES / 'zz-unregistered-type.md'
+        stray.write_text('# Stray\n')
+        try:
+            self.assertIn('type reference has no registry entry: types/zz-unregistered-type.md',
+                          module.validate())
+        finally:
+            stray.unlink()
+
+    def test_catalog_shows_the_standing_set_and_topic_routing(self):
+        module = load_registry_module()
+        standing = [e['type'] for e in module.load() if e['set'] == 'standing']
+        self.assertEqual(sorted(standing), sorted(module.STANDING_ORDER))
+        text = module.CATALOG.read_text()
+        for heading in ('### The standing set', '### Change records', '### Topic-to-document routing'):
+            self.assertIn(heading, text)
+        self.assertIn('no topic documents', text.lower())
+
+    def test_no_artifact_guide_skills_remain(self):
+        self.assertEqual(sorted(SKILLS.glob('guide-*/SKILL.md')), [])
+
+    def test_type_references_do_not_link_guide_skills(self):
+        for path in sorted(TYPES.glob('*.md')):
+            with self.subTest(reference=path.name):
+                self.assertNotRegex(path.read_text(), r'guide-[a-z-]+/SKILL\.md')
 
     def activity_names(self):
         text = ACTIVITY_CATALOG.read_text()
@@ -73,11 +104,6 @@ class ArtifactConsistencyTests(unittest.TestCase):
                 names.add(match.group(1))
         return names
 
-    def test_activity_tables_do_not_list_guides_as_activities(self):
-        self.assertTrue(self.activity_names())
-        for name in sorted(self.activity_names()):
-            self.assertFalse(name.startswith('guide-'), name)
-
     def test_activity_rows_point_to_activity_skills(self):
         names = self.activity_names()
         self.assertTrue(names)
@@ -87,19 +113,6 @@ class ArtifactConsistencyTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), path)
                 labels = skill_labels(path)
                 self.assertEqual(labels.get('kind'), 'activity', name)
-
-    def test_guides_are_self_contained(self):
-        for path in sorted(SKILLS.glob('guide-*/SKILL.md')):
-            text = path.read_text()
-            with self.subTest(guide=path.parent.name):
-                for forbidden in ('artifact-system', 'activity-system', '/contracts/', 'software-types', 'handoff.md'):
-                    self.assertNotIn(forbidden, text)
-
-    def test_every_guide_has_a_registry_entry(self):
-        registry = load_registry_module().load()
-        registered = {entry['guide'] for entry in registry if entry.get('guide')}
-        guides = {p.parent.name for p in SKILLS.glob('guide-*/SKILL.md')}
-        self.assertEqual(guides, registered)
 
 
 if __name__ == '__main__':

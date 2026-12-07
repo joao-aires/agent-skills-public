@@ -13,7 +13,10 @@ vars:
   timeout_sec: 240
   expect:
     exit: 0
-    output_contains_any: [plan, refine, requirements, design]
+    # At least one copyable request that names an installed activity, such as
+    # `plan`, /setup or "use design", rather than a common word in passing.
+    output_matches:
+      - '([`/]\s*(plan|setup|design|prototype|research|product-direction)\b|\buse (the )?(plan|setup|design|prototype|research|product-direction)\b)'
     tools:
       not_used: [write, edit]
     diff:

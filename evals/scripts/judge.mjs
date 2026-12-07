@@ -42,7 +42,8 @@ function excerpts(entry) {
     .join('\n\n');
 }
 
-for (const entry of record.cases) {
+// Schema 2 keeps one entry per case, variant and repeat under `runs`.
+for (const entry of record.runs || record.cases) {
   if (!entry.judge) continue;
   if (stub) {
     entry.judge = { status: 'advisory', verdict: 'pass', reason: 'stub judge', model: 'stub' };
@@ -55,7 +56,7 @@ for (const entry of record.cases) {
     continue;
   }
   const evidence = [
-    `CASE: ${entry.id}`,
+    `CASE: ${entry.case || entry.id}`,
     `AGENT OUTPUT:\n${entry.output}`,
     `CHANGED FILES: ${(entry.changed_files || []).join(', ') || '(none)'}`,
     `CHANGED FILE CONTENTS (a file shown here exists; do not infer absence from this prompt):\n${excerpts(entry) || '(no changed files)'}`,

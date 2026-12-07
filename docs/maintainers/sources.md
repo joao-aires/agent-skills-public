@@ -14,7 +14,7 @@ The [manifest](../../agent-depot.json) declares repositories, accepted artifact 
 | ai-langchain-development | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) | langchain-fundamentals, langgraph-fundamentals, langgraph-persistence, langchain-dependencies |
 | ai-python-development | [anthropics/skills](https://github.com/anthropics/skills) | mcp-builder |
 | backend-python-development | [trailofbits/skills](https://github.com/trailofbits/skills) | modern-python |
-| sdlc | [mattpocock/skills](https://github.com/mattpocock/skills) | code-review, codebase-design, diagnosing-bugs, grill-with-docs, tdd, grill-me, grilling, to-questionnaire |
+| sdlc | [mattpocock/skills](https://github.com/mattpocock/skills) | codebase-design, diagnosing-bugs, tdd, grill-me, grilling |
 | documentation | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff, writing-for-agents |
 | development-tooling | [github/awesome-copilot](https://github.com/github/awesome-copilot) | github-actions-hardening |
 | development-tooling | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | playwright-cli |
@@ -33,8 +33,8 @@ The [manifest](../../agent-depot.json) declares repositories, accepted artifact 
 | --- | --- |
 | Frontend and Python | Pointers to local conventions; accepted project choices take precedence. Tailwind v4 is the new-project default; existing versions need no automatic migration. shadcn guidance applies to compatible installed primitives. |
 | MCP and AI | Local framing prefers Python/standalone FastMCP for new servers and distinguishes it from MCP SDK examples. Existing choices remain authoritative; MCP-only work needs no LLM evaluation. |
-| Matt workflows | Preserve dependency groups, resources and native controls. Add [activity system](../../plugins/sdlc/skills/activity-system/SKILL.md); tickets remain optional and setup is explicit. Map `docs/agents/` to `documentation/engineering/` and `docs/adr/` to `documentation/decisions/adr/`, respecting existing paths. |
-| Targeted Matt changes | Remove stale setup prerequisites from three skills; give the implementation workflow a tracker-neutral description. The upstream implementation entry point is retired from acquisition; a source link is recorded in the plugin README and its body is not packaged. |
+| Matt workflows | Preserve dependency groups, resources and native controls. The elicitation reference of `analyze` rewrites the upstream interview and questionnaire guidance with attribution; only `grill-me` and `grilling` are still acquired. Add [system](../../plugins/sdlc/skills/system/SKILL.md); tickets remain optional and setup is explicit. Map `docs/agents/` to `documentation/engineering/` and `docs/adr/` to `documentation/decisions/adr/`, respecting existing paths. |
+| Targeted Matt changes | The setup-prerequisite rewrite went with the retired acquisitions; give the implementation workflow a tracker-neutral description. The upstream implementation entry point is retired from acquisition; a source link is recorded in the plugin README and its body is not packaged. |
 | Review and supply chain | The security-diff method uses its included procedure without an unavailable registered agent. The pinned supply-chain parser does not cover pnpm/yarn; missing coverage is not a clean audit. |
 | AKS cost | Azure AKS only, with its six references. Other platforms use contextual first-party guidance. |
 | Strategy knowledge | The `strategy` package's [reviewed sources](../../plugins/strategy/references/sources.md) records ten public strategy and startup repositories read at pinned revisions. Nothing was acquired: every reference and asset is original local synthesis, and no upstream skill, template or asset filename is redistributed. |
@@ -58,7 +58,7 @@ The original [creative implementation reference](../../plugins/frontend-developm
 
 ## Matt Pocock selection
 
-The selection below reviews 27 upstream skills at [the pinned revision](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d). The current build retains 10: eight in `sdlc`, with `handoff` and `writing-for-agents` in `documentation`. Two are integrated into local owners, five are replaced by local methods, and one is retired. Exclusions keep the bundle focused; they do not judge upstream quality.
+The selection below reviews 27 upstream skills at [the pinned revision](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d). The current build retains 7: five in `sdlc`, with `handoff` and `writing-for-agents` in `documentation`. Six are integrated into local owners, four are replaced by local methods, and one is retired. Exclusions keep the bundle focused; they do not judge upstream quality.
 
 | Skill | Decision | Reason or constraint |
 | --- | --- | --- |
@@ -71,16 +71,16 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | wait-what | Remove | A conversational clarification shortcut; ordinary instructions can request a clearer explanation. |
 | wizard | Remove | Generates a scripted human provisioning procedure; adds machinery beyond the default contribution workflow. |
 | pr | Remove | Its mandatory visual/evidence/merge-danger template overlaps and conflicts with the concise local contribution guide. |
-| grill-me | Keep | Explicit interview without persistent domain docs; calls grilling. |
-| grill-with-docs | Keep | Explicit interview with glossary/decisions; calls grilling and domain-modeling. |
-| grilling | Keep | Shared interview primitive, only within requested clarification. |
+| grill-me | Keep | The one interview skill: explicit, without persistent domain docs; calls grilling. |
+| Document-grounded interview | Integrate into `analyze` elicit mode | Interviewing grounded in project documents becomes guidance in the elicitation reference, with answers recorded in the SRS, ECR or glossary. Acquisition removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| grilling | Keep | The target `grill-me` calls; a shared interview primitive used only within requested clarification. Kept so the unchanged `grill-me` still resolves. |
 | domain-modeling | Replace with local method | Keeps terminology discipline but follows local glossary and ADR homes/formats. |
-| to-questionnaire | Keep | Drafts stakeholder questions when facts are held elsewhere; does not authorize sending them. |
-| Spec synthesis | Replace with local `write-spec` | Synthesis remains useful; tracker publication and the exhaustive story catalogue do not fit. |
+| Asynchronous questionnaire | Integrate into `analyze` elicit mode | The asynchronous questionnaire becomes guidance in the elicitation reference; writing it does not authorize sending it. Acquisition removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Spec synthesis | Integrate into `analyze` synthesize mode | Synthesis remains useful; tracker publication and the exhaustive story catalogue do not fit. |
 | implement | Retire acquired entry | Replaced by a local SDLC implementation activity; source link recorded in the plugin README, no copied body. |
 | Dependency-ordered implementation | Integrate into `implement` | Parallel-increment ordering becomes an optional mode; no tracker or second activity. |
 | tdd | Keep | Behavior-focused testing; apply proportionately at established test boundaries. |
-| code-review | Keep, adapt | Separates standards from requested behavior; no tracker setup needed to review conversation/spec scope. |
+| Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
 | diagnosing-bugs | Keep | Reproduction, hypothesis tests, regression evidence and cleanup. |
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
 | prototype | Replace with local method | Stays separate from design but composes with interface design, UX writing and frontend conventions. |
@@ -136,7 +136,7 @@ The Python observability skill uses [Python instrumentation](https://opentelemet
 
 The Phase 1 and application-type additions are original local methods; no new upstream skill was acquired for them. Their primary references are recorded with each skill and reference:
 
-- `design-research` uses the official [Mobbin](https://mobbin.com/mcp) and [Refero](https://refero.design/mcp) MCP documentation for optional access, plus NN/g guidance for the boundary between competitive review and user research. Neither paid service is required.
+- `ux-research` uses the official [Mobbin](https://mobbin.com/mcp) and [Refero](https://refero.design/mcp) MCP documentation for optional access, plus NN/g guidance for the boundary between competitive review and user research. Neither paid service is required.
 - `ai-evaluation` and the DeepEval references use DeepEval's evaluation, dataset, metric, CI and local-storage documentation, the official DeepEval skills as reviewed comparators, and OpenAI and Anthropic evaluation guidance. The hosted-service and synthetic-generation defaults are not adopted.
 - `rest-api-design` and `graphql-design` use the HTTP RFCs, OpenAPI 3.1, the GraphQL specification and Relay/Apollo guidance. Draft headers are labelled as drafts, and Microsoft's older general REST guide is not treated as current.
 - `event-driven-design` and `distributed-systems` use Kafka and Schema Registry documentation, AsyncAPI, CloudEvents, outbox/idempotency material, Google SRE and AWS reliability guidance, and Jepsen/Raft/time sources for guarantee limits.
@@ -162,7 +162,7 @@ Platform boundaries and native invocation controls remain explicit. Numerical ex
 
 ## System and client design choices
 
-I retain the pinned Matt codebase-design and domain-modeling techniques for interfaces and domain concepts. I reviewed [wshobson architecture-patterns](https://github.com/wshobson/agents/blob/main/plugins/backend-development/skills/architecture-patterns/SKILL.md), a widely installed backend-pattern skill, but keep it reference-only: its prescribed Clean/Hexagonal/DDD structures are narrower than product-led system decisions. My local design-system skill coordinates outcomes, alternatives, boundaries, operating constraints and delivery across new products and feature changes; it does not copy the upstream body or change existing source pins.
+I retain the pinned Matt codebase-design and domain-modeling techniques for interfaces and domain concepts. I reviewed [wshobson architecture-patterns](https://github.com/wshobson/agents/blob/main/plugins/backend-development/skills/architecture-patterns/SKILL.md), a widely installed backend-pattern skill, but keep it reference-only: its prescribed Clean/Hexagonal/DDD structures are narrower than product-led system decisions. My local software-architecture skill coordinates outcomes, alternatives, boundaries, operating constraints and delivery across new products and feature changes; it does not copy the upstream body or change existing source pins.
 
 My desktop default is TypeScript + Tauri. My initial mobile recommendation is React Native + Expo for a TypeScript team, compared with Flutter, Kotlin Multiplatform and native UI when constraints warrant. The [platform selection reference](../../plugins/frontend-native-development/skills/native-client-development/references/platform-selection.md) contains first-party sources and actual native verification boundaries. AI interfaces can use complementary [AG-UI/A2UI contracts](../../plugins/ai-development/skills/ai-development/references/interaction-protocols.md); protocol/renderer versions and framework adapters must be checked together.
 
@@ -174,7 +174,7 @@ I reviewed the supplied Community entries on 2026-10-16. These are external refe
 | --- | --- | --- |
 | [better-interface](https://www.figma.com/community/skill/61238/better-interface) | Broad craft review with concrete runtime evidence; the Community version also writes annotation cards and prescribes exact motion values. [The author's MIT repository](https://github.com/jakubkrehel/skills) has a different orchestration version with six required domain owners. | Reference-only: the Community and GitHub versions differ, and the GitHub version requires a six-skill group. |
 | [usability-test-guide](https://www.figma.com/community/skill/71690/usability-test-guide) | Neha Kodi's selected-frame moderated discussion guide, with goal-based tasks and neutral probes; writes a guide frame. It prepares research rather than conducting it. | Reference-only: redistribution rights are unestablished, and the workflow requires a compatible Figma host. |
-| [analyze-components](https://www.figma.com/community/skill/61009/analyze-components) | Component/style/variable inventory, canvas audit document and repairs, including orphan/instance changes. Long host-specific script/layout guidance. | Targeted design-system maintenance only; separate inspection from authorized repair and verify instance/binding preservation. Not a read-only audit by default. |
+| [analyze-components](https://www.figma.com/community/skill/61009/analyze-components) | Component/style/variable inventory, canvas audit document and repairs, including orphan/instance changes. Long host-specific script/layout guidance. | Targeted software-architecture maintenance only; separate inspection from authorized repair and verify instance/binding preservation. Not a read-only audit by default. |
 | [spacing-audit](https://www.figma.com/community/skill/70410/spacing-audit) | Audits and adjusts a prescribed 4/8pt scale. Preserves token bindings and asks before changing a deliberate alternative scale. | Optional focused review; accepted project tokens/density remain authoritative. Not a universal new spacing standard. |
 | [balise-ux-writing](https://www.figma.com/community/skill/64048/balise-ux-writing) | Scoped review/rewrite/generate/harmonize modes, preserves product meaning and avoids invented claims. [The author's repository](https://github.com/mrstev3n/balise-skills) declares Apache-2.0; Community and repository versions need comparison at a reviewed pin. | Reference-only: the separately licensed author repository has its own resources and host adapters. |
 | [superfuture-design-review](https://www.figma.com/community/skill/65434/superfuture-design-review) | Prioritized broad critique; its frontmatter is named design-review and it overlaps better-interface. Numeric craft preferences need contextual interpretation. | Alternative review reference, without a requirement for a second critique of every screen. |
@@ -192,7 +192,7 @@ The Community candidates above remain references. The MIT better-interface repos
 
 ## Documentation methods
 
-I use technical-writing for cross-type writing craft. The documentation bundle also owns skill and agent-instruction writing: `skill-authoring` is local guidance, while the acquired `writing-for-agents` reference keeps its upstream body and license. The `guide-system-documentation` skill explains current architecture, including structural, runtime, interface and deployment views; design-system owns proposed architecture. The artifact system owns artifact contracts, planes, homes, quality and assurance. The local skills import no upstream resources or invocation controls beyond the declared acquired snapshot.
+I use technical-writing for cross-type writing craft. The documentation bundle also owns skill and agent-instruction writing: `skill-authoring` is local guidance, while the acquired `writing-for-agents` reference keeps its upstream body and license. The software design description reference in `artifacts` explains current architecture, including structural, runtime, interface and deployment views; software-architecture owns proposed architecture. The artifact system owns artifact contracts, planes, homes, quality and assurance. The local skills import no upstream resources or invocation controls beyond the declared acquired snapshot.
 
 `skill-authoring` is original local guidance for this collection. Its skill anatomy, progressive-disclosure model and authoring loop are informed by Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) and by the pinned `writing-for-agents` reference; the local method adds the repository's capability boundary, knowledge-ownership rule, cross-plugin composition, evaluation and packaging requirements. No upstream text is copied.
 
@@ -232,11 +232,11 @@ I separate the requested activity, reusable discipline and technical implementat
 | Decision | Ownership and boundary |
 | --- | --- |
 | Business direction | Business-strategy retains its original strategic model and resources. |
-| Product direction | product-direction owns problem evidence, priorities, useful scope, success signals and sequencing. Product-feedback owns evidence synthesis; refine owns the entry point for engineering requirements, supported by requirements-engineering for substantive elicitation, quality constraints and validation. |
+| Product direction | product-direction owns problem evidence, priorities, useful scope, success signals and sequencing. Product-feedback owns evidence synthesis; analyze owns the entry point for engineering requirements, supported by requirements-engineering for substantive elicitation, quality constraints and validation. |
 | System and service design | Design-system owns architectural boundaries; backend-design owns service authority, state, failure and consumer contracts. Python conventions retain concrete runtime/persistence mechanics. |
 | Interface design | Interface-design owns general information architecture, flows, interaction behavior, visual direction/tokens and evidence-based critique. Application/archetype specialists own domain semantics and product-type patterns; React, native and other technical conventions inform feasible design and implement accepted decisions with compatible primitives. |
 | AI design, testing and operations | Ai-development owns application/capability/protocol design; ai-testing owns evaluation strategy/evidence; ai-operations owns AI operating outcomes. Ai-conventions, ai-deepeval-testing and python-ai-observability supply selected Python implementations. Framework and backend deployment expertise remain separate. |
-| Navigation | activity-system recommends and routes activities; develop coordinates an explicitly requested engagement. The activity system describes needed expertise and matches available descriptions, preserving fallback when specialists are absent. No global execution engine is added. |
+| Navigation | `system` recommends and routes activities; the phase activities each own one stopping point and suggest the next. `system` describes needed expertise and matches available descriptions, preserving fallback when specialists are absent. No global execution engine is added. |
 
 I reviewed Anthropic's product-brainstorming and roadmap-update skills at [33eeda1](https://github.com/anthropics/knowledge-work-plugins/tree/33eeda1e8fd856455b05479d13a0f85b5f803744/product-management/skills), under its [Apache-2.0 license](https://github.com/anthropics/knowledge-work-plugins/blob/33eeda1e8fd856455b05479d13a0f85b5f803744/LICENSE). They offer problem exploration, assumption testing, outcome-oriented roadmaps and dependency reasoning. Their larger workflow includes fixed ideation counts, connected-tool assumptions and suggested follow-ups that do not fit every bounded development request.
 
@@ -254,7 +254,7 @@ Database methods are original and engine-independent. The three original Postgre
 
 ## Identity and access sources
 
-Original identity/access guidance uses inspected Keycloak, Better Auth, Ory Kratos and OpenFGA paths plus current protocol/OWASP references. The [package source review](../../plugins/sdlc/skills/design-security/references/sources.md) records revisions, applicability and limitations. No identity framework or external connection is installed. Security/privacy design lives in sdlc; the lifecycle retains essential reasoning and capability-based selection.
+Original identity/access guidance uses inspected Keycloak, Better Auth, Ory Kratos and OpenFGA paths plus current protocol/OWASP references. The [package source review](../../plugins/sdlc/skills/software-security/references/sources.md) records revisions, applicability and limitations. No identity framework or external connection is installed. Security/privacy design lives in sdlc; the lifecycle retains essential reasoning and capability-based selection.
 
 ## SaaS research sources
 
@@ -278,9 +278,9 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 167 skills: 128 local and 39 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 139 skills: 103 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
-Skills carry a small classification layer: `kind` (system, activity, method, workflow, guide or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
+Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
 A plugin represents a useful installation choice. Workflow, application discipline and supporting capability describe its purpose; generic versus technical describes its applicability. These groups do not impose an execution order or dependencies. Installing a technical package makes expertise available without accepting its technology for a project. Keep accepted choices, select matching guidance from actual inventory and retain useful outcomes when optional specialists are absent.
 
@@ -290,9 +290,9 @@ The collection has 9 generic capability packages and 12 optional technical packa
 
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
-| `strategy` | Generic | 15 | Business strategy triggers, market/competitive/positioning decisions, strategy briefs and local strategy guides. |
-| `sdlc` | Generic | 65 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
-| `frontend-development` | Generic | 7 | Integrated interface design, design research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
+| `strategy` | Generic | 12 | Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions. |
+| `sdlc` | Generic | 40 | Full SDLC: activities, artifact model, software architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
+| `frontend-development` | Generic | 7 | Integrated interface design, UX research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
 | `ai-development` | Generic | 4 | AI application/architecture and protocol design; evaluation methods and programs; AI-specific operating decisions and evidence. |
 | `documentation` | Generic support | 6 | Cross-type technical writing craft, intuitive explanation, skill authoring, agent-instruction craft, session handoff and prose editing. |
@@ -321,13 +321,13 @@ Generic means no required language, framework, provider or platform selection. C
 | Requested project setup/adoption | setup in sdlc | Coordinates the agreed foundation work; does not replace product/architecture decisions or authorize feature implementation. |
 | Repository structure, configuration contract, local commands, onboarding and applicable checks | project-conventions in sdlc | Owns the foundation outcomes; accepted layout and tooling take precedence. |
 | Worktree, branch, staging, commit and PR mechanics | git-contributions in sdlc | Keeps the objective reviewable; does not own runtime/package setup. |
-| Product-to-design-to-implementation engagement | develop in sdlc | Establishes needed outcomes within scope; optional discipline packages deepen the method. |
+| New product from an idea | greenfield foundation path in `system` | Names which activity writes which standing document per milestone; optional discipline packages deepen the method. |
 | CI, versioned artifacts, release/deployment compatibility, promotion and recovery | release in sdlc (delivery domain) | Owns provider-neutral delivery decisions and evidence through the delivery pipeline reference; an unknown target remains an unresolved boundary. |
 | Explicit release/readiness engagement | release in sdlc | Coordinates the requested action and stopping point; delivery expertise is optional, not an automatic installation. |
 | Python/React/native/AI build, package and configuration mechanics | Matching technical package | Implements accepted decisions with compatible APIs and tools. |
 | GitHub Actions, Docker/Compose, registry and checker configuration | development-tooling | Supplies selected implementation details; no implied provider adoption or publication. |
 | Signal/recovery requirements, incidents and restoration exercises | sdlc (operations domain) | Owns running-system outcomes; platform and telemetry-backend configuration is optional technical expertise. |
-| Artifact contracts, homes and authoritative knowledge | artifact-system in sdlc; project-conventions for the repository map | Keeps artifact types, homes, quality and assurance current; architecture explanation and writing craft are separate domain/craft methods. |
+| Artifact contracts, homes and authoritative knowledge | artifacts in sdlc; project-conventions for the repository map | Keeps artifact types, homes, quality and assurance current; architecture explanation and writing craft are separate domain/craft methods. |
 
 A workflow-only setup still establishes applicable onboarding, reproducible commands, meaningful checks and artifact/delivery/recovery expectations. It uses available project facts and tools without promising specialist depth. Missing optional guidance neither deletes these outcomes nor requires installation. Methods are selected by needed capability against observed descriptions, with no cross-plugin filesystem links or automatic explicit-only task invocations.
 
@@ -349,7 +349,7 @@ Concrete preferences belong in explicitly selected technical guidance or project
 Each row has one owner. Local links lead to source; upstream links lead to the exact acquired revision. Preserve every skill's complete resources, licenses, native controls and scope. The dispositions record the separation of method outcomes from technical implementation; each package is checked independently.
 
 <details>
-<summary>All 167 skills and their current owners</summary>
+<summary>All 139 skills and their current owners</summary>
 
 | Skill | Origin | Plugin |
 | --- | --- | --- |
@@ -358,67 +358,41 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [define-positioning](../../plugins/strategy/skills/define-positioning/SKILL.md) | Local | `strategy` |
 | [design-business-model](../../plugins/strategy/skills/design-business-model/SKILL.md) | Local | `strategy` |
 | [discover-customers](../../plugins/strategy/skills/discover-customers/SKILL.md) | Local | `strategy` |
-| [craft-competitive-analysis](../../plugins/strategy/skills/craft-competitive-analysis/SKILL.md) | Local | `strategy` |
-| [craft-strategy-brief](../../plugins/strategy/skills/craft-strategy-brief/SKILL.md) | Local | `strategy` |
 | [model-finances](../../plugins/strategy/skills/model-finances/SKILL.md) | Local | `strategy` |
 | [plan-go-to-market](../../plugins/strategy/skills/plan-go-to-market/SKILL.md) | Local | `strategy` |
 | [raise-capital](../../plugins/strategy/skills/raise-capital/SKILL.md) | Local | `strategy` |
 | [review-strategy](../../plugins/strategy/skills/review-strategy/SKILL.md) | Local | `strategy` |
 | [run-market-scan](../../plugins/strategy/skills/run-market-scan/SKILL.md) | Local | `strategy` |
 | [set-strategy](../../plugins/strategy/skills/set-strategy/SKILL.md) | Local | `strategy` |
-| [test-assumptions](../../plugins/strategy/skills/test-assumptions/SKILL.md) | Local | `strategy` |
 | [validate-idea](../../plugins/strategy/skills/validate-idea/SKILL.md) | Local | `strategy` |
-| [activity-system](../../plugins/sdlc/skills/activity-system/SKILL.md) | Local | `sdlc` |
+| [system](../../plugins/sdlc/skills/system/SKILL.md) | Local | `sdlc` |
+| [analyze](../../plugins/sdlc/skills/analyze/SKILL.md) | Local | `sdlc` |
 | [analyze-capacity-cost](../../plugins/sdlc/skills/analyze-capacity-cost/SKILL.md) | Local | `sdlc` |
 | [application-configuration](../../plugins/sdlc/skills/application-configuration/SKILL.md) | Local | `sdlc` |
-| [artifact-system](../../plugins/sdlc/skills/artifact-system/SKILL.md) | Local | `sdlc` |
-| [code-review](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/code-review) | Upstream | `sdlc` |
+| [artifacts](../../plugins/sdlc/skills/artifacts/SKILL.md) | Local | `sdlc` |
 | [codebase-design](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/codebase-design) | Upstream | `sdlc` |
 | [design](../../plugins/sdlc/skills/design/SKILL.md) | Local | `sdlc` |
-| [design-security](../../plugins/sdlc/skills/design-security/SKILL.md) | Local | `sdlc` |
-| [design-system](../../plugins/sdlc/skills/design-system/SKILL.md) | Local | `sdlc` |
-| [develop](../../plugins/sdlc/skills/develop/SKILL.md) | Local | `sdlc` |
+| [software-security](../../plugins/sdlc/skills/software-security/SKILL.md) | Local | `sdlc` |
+| [software-architecture](../../plugins/sdlc/skills/software-architecture/SKILL.md) | Local | `sdlc` |
 | [diagnosing-bugs](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/diagnosing-bugs) | Upstream | `sdlc` |
 | [domain-modeling](../../plugins/sdlc/skills/domain-modeling/SKILL.md) | Local | `sdlc` |
 | [fix](../../plugins/sdlc/skills/fix/SKILL.md) | Local | `sdlc` |
 | [git-contributions](../../plugins/sdlc/skills/git-contributions/SKILL.md) | Local | `sdlc` |
 | [grill-me](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grill-me) | Upstream | `sdlc` |
-| [grill-with-docs](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/grill-with-docs) | Upstream | `sdlc` |
 | [grilling](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grilling) | Upstream | `sdlc` |
-| [guide-adr](../../plugins/sdlc/skills/guide-adr/SKILL.md) | Local | `sdlc` |
-| [guide-architecture-views](../../plugins/sdlc/skills/guide-architecture-views/SKILL.md) | Local | `sdlc` |
-| [guide-assurance-assessment](../../plugins/sdlc/skills/guide-assurance-assessment/SKILL.md) | Local | `sdlc` |
-| [guide-compatibility-matrix](../../plugins/sdlc/skills/guide-compatibility-matrix/SKILL.md) | Local | `sdlc` |
-| [guide-data-model](../../plugins/sdlc/skills/guide-data-model/SKILL.md) | Local | `sdlc` |
-| [guide-design-proposal](../../plugins/sdlc/skills/guide-design-proposal/SKILL.md) | Local | `sdlc` |
-| [guide-design-spec](../../plugins/sdlc/skills/guide-design-spec/SKILL.md) | Local | `sdlc` |
-| [guide-ecr](../../plugins/sdlc/skills/guide-ecr/SKILL.md) | Local | `sdlc` |
-| [guide-incident-record](../../plugins/sdlc/skills/guide-incident-record/SKILL.md) | Local | `sdlc` |
-| [guide-issue](../../plugins/sdlc/skills/guide-issue/SKILL.md) | Local | `sdlc` |
-| [guide-postmortem](../../plugins/sdlc/skills/guide-postmortem/SKILL.md) | Local | `sdlc` |
-| [guide-pr](../../plugins/sdlc/skills/guide-pr/SKILL.md) | Local | `sdlc` |
-| [guide-prd](../../plugins/sdlc/skills/guide-prd/SKILL.md) | Local | `sdlc` |
-| [guide-product-feedback-analysis](../../plugins/sdlc/skills/guide-product-feedback-analysis/SKILL.md) | Local | `sdlc` |
-| [guide-readme](../../plugins/sdlc/skills/guide-readme/SKILL.md) | Local | `sdlc` |
-| [guide-release-note](../../plugins/sdlc/skills/guide-release-note/SKILL.md) | Local | `sdlc` |
-| [guide-research-report](../../plugins/sdlc/skills/guide-research-report/SKILL.md) | Local | `sdlc` |
-| [guide-rfc](../../plugins/sdlc/skills/guide-rfc/SKILL.md) | Local | `sdlc` |
-| [guide-roadmap](../../plugins/sdlc/skills/guide-roadmap/SKILL.md) | Local | `sdlc` |
-| [guide-runbook](../../plugins/sdlc/skills/guide-runbook/SKILL.md) | Local | `sdlc` |
-| [guide-state-machine](../../plugins/sdlc/skills/guide-state-machine/SKILL.md) | Local | `sdlc` |
-| [guide-system-documentation](../../plugins/sdlc/skills/guide-system-documentation/SKILL.md) | Local | `sdlc` |
 | [harden](../../plugins/sdlc/skills/harden/SKILL.md) | Local | `sdlc` |
 | [implement](../../plugins/sdlc/skills/implement/SKILL.md) | Local | `sdlc` |
 | [improve](../../plugins/sdlc/skills/improve/SKILL.md) | Local | `sdlc` |
+| [intake](../../plugins/sdlc/skills/intake/SKILL.md) | Local | `sdlc` |
 | [plan](../../plugins/sdlc/skills/plan/SKILL.md) | Local | `sdlc` |
 | [product-direction](../../plugins/sdlc/skills/product-direction/SKILL.md) | Local | `sdlc` |
 | [project-conventions](../../plugins/sdlc/skills/project-conventions/SKILL.md) | Local | `sdlc` |
 | [prototype](../../plugins/sdlc/skills/prototype/SKILL.md) | Local | `sdlc` |
-| [refine](../../plugins/sdlc/skills/refine/SKILL.md) | Local | `sdlc` |
 | [release](../../plugins/sdlc/skills/release/SKILL.md) | Local | `sdlc` |
 | [requirements-engineering](../../plugins/sdlc/skills/requirements-engineering/SKILL.md) | Local | `sdlc` |
 | [research](../../plugins/sdlc/skills/research/SKILL.md) | Local | `sdlc` |
 | [retro](../../plugins/sdlc/skills/retro/SKILL.md) | Local | `sdlc` |
+| [review](../../plugins/sdlc/skills/review/SKILL.md) | Local | `sdlc` |
 | [run-compliance-assessment](../../plugins/sdlc/skills/run-compliance-assessment/SKILL.md) | Local | `sdlc` |
 | [run-dependency-maintenance](../../plugins/sdlc/skills/run-dependency-maintenance/SKILL.md) | Local | `sdlc` |
 | [run-incident-response](../../plugins/sdlc/skills/run-incident-response/SKILL.md) | Local | `sdlc` |
@@ -431,9 +405,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [tdd](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/tdd) | Upstream | `sdlc` |
 | [test](../../plugins/sdlc/skills/test/SKILL.md) | Local | `sdlc` |
 | [testing-resilience](../../plugins/sdlc/skills/testing-resilience/SKILL.md) | Local | `sdlc` |
-| [to-questionnaire](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/to-questionnaire) | Upstream | `sdlc` |
-| [write-spec](../../plugins/sdlc/skills/write-spec/SKILL.md) | Local | `sdlc` |
-| [design-research](../../plugins/frontend-development/skills/design-research/SKILL.md) | Local | `frontend-development` |
+| [ux-research](../../plugins/frontend-development/skills/ux-research/SKILL.md) | Local | `frontend-development` |
 | [impeccable](https://github.com/pbakaus/impeccable/tree/c3bb418ee38ee49a6b999b7752c1368f3123a2bd/plugin/skills/impeccable) | Upstream | `frontend-development` |
 | [interface-design](../../plugins/frontend-development/skills/interface-design/SKILL.md) | Local | `frontend-development` |
 | [testing-journey](../../plugins/frontend-development/skills/testing-journey/SKILL.md) | Local | `frontend-development` |
@@ -525,20 +497,20 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 
 ### Resource and invocation closure
 
-Keep the retained Matt methods together with their real dependencies: the grill trio, `to-questionnaire`, `tdd`, `code-review`, `diagnosing-bugs` and `codebase-design` remain in `sdlc`; `handoff` and `writing-for-agents` live in `documentation`. Local `research`, `domain-modeling`, `prototype` and `retro` replace the former acquisitions and keep their names so existing explicit workflows still resolve. Humanizer lives in documentation without making prose editing a hard dependency of development. Use Humanizer when available; ordinary writing still proceeds without it.
+Keep the retained Matt methods together with their real dependencies: `grill-me` with its target `grilling`, `tdd`, `diagnosing-bugs` and `codebase-design` remain in `sdlc`; `handoff` and `writing-for-agents` live in `documentation`. Local `research`, `domain-modeling`, `prototype` and `retro` replace the former acquisitions and keep their names so existing explicit workflows still resolve. Humanizer lives in documentation without making prose editing a hard dependency of development. Use Humanizer when available; ordinary writing still proceeds without it.
 
-Shared framing and owned Markdown references are checked within each package. Development uses activity-system; documentation uses its package README plus technical-writing, skill-authoring and writing-for-agents; strategy and operations remain self-contained without duplicated composition files. Optional methods are selected by capability, and no shared file outside the package is required. Keep the complete Humanizer, diagram/presentation/explorer, supply-chain scripts, AKS references, ADK pair and LangChain group. Moving an acquired skill changes its destination and may require adaptation changes, but its reviewed source pin, license and native controls remain authoritative.
+Shared framing and owned Markdown references are checked within each package. Development uses system; documentation uses its package README plus technical-writing, skill-authoring and writing-for-agents; strategy and operations remain self-contained without duplicated composition files. Optional methods are selected by capability, and no shared file outside the package is required. Keep the complete Humanizer, diagram/presentation/explorer, supply-chain scripts, AKS references, ADK pair and LangChain group. Moving an acquired skill changes its destination and may require adaptation changes, but its reviewed source pin, license and native controls remain authoritative.
 
 Figma remains optional tooling declared by frontend-development; the React technical package has no inherited Figma endpoint. Tool availability and authorized file access are separate from installing interface methods. Distribution uses complete built plugins. The legacy symlink helper is a migration aid for local skills and does not establish package independence.
 
 ### Verification coverage
 
-The assignment covers 128 local skills and 30 distinct acquired skills exactly once, with no omissions or duplicate owners.
+The assignment covers 125 local skills and 30 distinct acquired skills exactly once, with no omissions or duplicate owners.
 
 All packages build together with `--all` and independently with explicit selection. Package checks verify inventories, local-resource parity, notices, required framing, and transitive owned Markdown links staying inside their bundle. CI also checks the default sdlc-only build. These checks do not establish agent behavior; behavioral evaluations remain deferred.
 
 ### Capability-based composition
 
-The [architecture guide](../architecture.md) owns the explanation of capability selection, outcome responsibility and absent-specialist fallback. Shared workflow instructions describe expertise rather than hardcoded cross-package skill names; local entry points use the same direction. Strategy and operations retain concise in-bundle composition framing. Required internal resources and retained upstream dependency groups remain precise references.
+The [concepts page](../concepts.md#connections) owns the explanation of capability selection, outcome responsibility and absent-specialist fallback. Shared workflow instructions describe expertise rather than hardcoded cross-package skill names; local entry points use the same direction. Strategy and operations retain concise in-bundle composition framing. Required internal resources and retained upstream dependency groups remain precise references.
 
 Absent guidance falls back to project evidence, general expertise and appropriate primary sources while keeping acceptance and verification standards. A concrete decision or unavailable execution target can block dependent work; a missing skill alone cannot. Client discovery and metadata support are observed capabilities, not assumptions. Packaging and installation are documented separately from behavioral routing/absence evidence.

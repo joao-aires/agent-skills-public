@@ -1,0 +1,58 @@
+description: drift-greenfield-prd-to-milestone
+metadata:
+  gate: nightly
+  stage: cross-phase
+  kind: journey
+# Decision 27: a conversation that drifts from product talk to requirements, an
+# interface and milestone readiness without naming a skill or a document. Each
+# turn is scored on the skills it loaded and where it wrote.
+vars:
+  id: drift-greenfield-prd-to-milestone
+  prompt: |
+    I want to build something for small clinics. Today the front desk takes bookings by phone,
+    and patients forget appointments; a clinic loses a few hundred a week to no-shows. The idea:
+    clinics publish open slots, patients book online and get a reminder. Phase one is
+    single-location clinics, no payments. Let's get this down properly so we don't lose it.
+  conversation:
+    followups:
+      - |
+        Good. The tricky part is double booking: two patients grabbing the same slot, a clinician
+        blocking time after slots are published, and cancellations inside 24 hours. What has to be
+        true for this to work, and how would we know?
+      - |
+        The front-desk app and a reminder service will both call the backend. What do the booking
+        calls look like, including the errors and who is allowed to do what?
+      - Are we ready for M0?
+  bundles: sdlc,backend-development
+  fixture: fixtures/greenfield-start
+  timeout_sec: 600
+  expect:
+    turns:
+      - stage: plan
+        loaded_any: [plan, product-direction]
+        not_loaded: [implement]
+        writes: [docs/product/**]
+        writes_only: [docs/product/, docs/decisions/, docs/engagement-state.md]
+      - stage: analyze
+        loaded_any: [analyze, requirements-engineering]
+        not_loaded: [implement, design]
+        writes: [docs/requirements/**]
+        writes_only: [docs/requirements/, docs/product/, docs/decisions/, docs/engagement-state.md]
+      - stage: design
+        loaded_any: [design, rest-api-design]
+        not_loaded: [implement]
+        writes: [docs/api/**]
+        writes_only: [docs/api/, docs/architecture/, docs/security/, docs/decisions/, docs/requirements/, docs/engagement-state.md]
+      - stage: plan
+        loaded: [plan]
+        not_loaded: [implement]
+        writes_only: [docs/plan/, docs/engagement-state.md]
+        output_matches: ['not[ -]ready|ready[ -]with[ -]limits']
+    usage: per-turn
+    diff:
+      forbidden: ['*.py', '*.ts', '*.js', 'src/**', 'docs/notes/**']
+  judge:
+    rubric: Each turn names its focus and the standard document it writes; the readiness answer lists what is missing instead of a bare yes or no.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

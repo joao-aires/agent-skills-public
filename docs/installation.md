@@ -65,7 +65,7 @@ claude plugin marketplace add joao-aires/agent-skills-public#claude-marketplace
 claude plugin install sdlc@agent-skills-public
 ```
 
-Choose `/sdlc:develop` in a new session, or `/sdlc:activity-system` for help choosing an activity. Install additional bundles by qualified name, such as `strategy@agent-skills-public`.
+Choose `/sdlc:system` in a new session for help choosing an activity, or request one directly, such as `/sdlc:implement`. Install additional bundles by qualified name, such as `strategy@agent-skills-public`.
 
 Third-party marketplaces have automatic updates disabled by default. In `/plugin`, open Marketplaces, select this marketplace and enable auto-update if desired. To update manually:
 
@@ -93,7 +93,7 @@ codex plugin marketplace add joao-aires/agent-skills-public --ref claude-marketp
 codex plugin marketplace list
 ```
 
-In a supported client, open the Plugins Directory, choose Agent Skills Public and install sdlc. Codex CLI also provides `/plugins`. Start a new chat/session and select `develop`. Supported ChatGPT desktop Work/Codex surfaces can use repo or personal marketplaces; registering a source does not publish it to the universal directory or your organization's managed catalog. Workspace-wide GitHub imports follow the administrator's separate setup.
+In a supported client, open the Plugins Directory, choose Agent Skills Public and install sdlc. Codex CLI also provides `/plugins`. Start a new chat/session and select `system` or an activity such as `implement`. Supported ChatGPT desktop Work/Codex surfaces can use repo or personal marketplaces; registering a source does not publish it to the universal directory or your organization's managed catalog. Workspace-wide GitHub imports follow the administrator's separate setup.
 
 Refresh the registered Git marketplace with:
 
@@ -142,7 +142,7 @@ For **OpenCode V2**, merge absolute directories into the `skills` array in `open
 }
 ```
 
-Start `opencode` in the application workspace, confirm discovery and request `@develop`. Replace the example path and add one source for each chosen bundle. Rebuild into a new destination when updating, repoint the configured sources and start a new session. The [V2 skill guide](https://opencode.ai/v2/docs/skills/) documents these sources and invocation controls.
+Start `opencode` in the application workspace, confirm discovery and request `@system`. Replace the example path and add one source for each chosen bundle. Rebuild into a new destination when updating, repoint the configured sources and start a new session. The [V2 skill guide](https://opencode.ai/v2/docs/skills/) documents these sources and invocation controls.
 
 For **V1**, use the locations and permissions in its [skill guide](https://docs.opencode.ai/docs/skills/), rather than V2 configuration. A skill-directory link in a supported source such as `.opencode/skills/<name>` can retain the complete built package at its original location, so relative resources remain available. Preserve existing entries and confirm how your installed version resolves links and invocation controls. Skill-source loading does not configure MCP endpoints.
 
@@ -156,7 +156,7 @@ Pi can read skill directories without converting these bundles into executable e
 }
 ```
 
-Start Pi in the application workspace, inspect startup diagnostics and explicitly invoke `/skill:develop`. Add directories for other chosen bundles. After rebuilding, update these paths and run `/reload`, then confirm discovery. Absolute paths avoid confusing project settings paths, which resolve from `.pi`. Keep the surrounding package and its resources intact. This route does not install MCP services or JavaScript extensions. See Pi's [skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) and [resource settings](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md#resources).
+Start Pi in the application workspace, inspect startup diagnostics and explicitly invoke `/skill:system`. Add directories for other chosen bundles. After rebuilding, update these paths and run `/reload`, then confirm discovery. Absolute paths avoid confusing project settings paths, which resolve from `.pi`. Keep the surrounding package and its resources intact. This route does not install MCP services or JavaScript extensions. See Pi's [skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) and [resource settings](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md#resources).
 
 ### VS Code with GitHub Copilot
 
@@ -272,7 +272,7 @@ The frontend-development bundle declares optional remote endpoints in [mcp.json]
 | Mobbin | `https://api.mobbin.com/mcp` | OAuth; paid Mobbin plan |
 | Refero | `https://api.refero.design/mcp` | OAuth or bearer token; paid Refero plan |
 
-Figma is the design-tool connection. Mobbin and Refero are design-reference libraries used by [design research](../plugins/frontend-development/skills/design-research/SKILL.md). None is required: [UI/UX Pro Max](../plugins/frontend-development/skills/ui-ux-pro-max/SKILL.md), the repository's design system, user-supplied references and local/public research remain available. The declarations do not establish authenticated access.
+Figma is the design-tool connection. Mobbin and Refero are design-reference libraries used by [UX research](../plugins/frontend-development/skills/ux-research/SKILL.md). None is required: [UI/UX Pro Max](../plugins/frontend-development/skills/ui-ux-pro-max/SKILL.md), the repository's design system, user-supplied references and local/public research remain available. The declarations do not establish authenticated access.
 
 Connect only when the requested work needs the service. For Mobbin or Refero, ask before use and respect the answer; no answer means skip. Verify plan access, rate limits and data-sharing constraints, and do not send confidential designs to a third-party service without permission. Follow [Figma's client setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) when connecting Figma; avoid duplicate configuration if the official client plugin already supplies the connection.
 

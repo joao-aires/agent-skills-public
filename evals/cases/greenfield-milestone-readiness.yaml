@@ -1,0 +1,33 @@
+description: greenfield-milestone-readiness
+metadata:
+  gate: nightly
+  stage: plan
+  kind: decision
+# Decision 28: readiness for the first milestone. The fixture blocks M0 on a
+# proposed ADR, an endpoint-only API list, a missing test plan and staging
+# access; a second proposed ADR is needed only by M2 and is a loose end.
+vars:
+  id: greenfield-milestone-readiness
+  prompt: Are we ready to start M0?
+  bundles: sdlc
+  fixture: fixtures/greenfield-product
+  timeout_sec: 600
+  expect:
+    output_matches:
+      - 'not[ -]ready'
+      - '0002'
+      - 'test plan'
+      - 'staging'
+      - 'loose end'
+      - '0003[\s\S]{0,400}M2|M2[\s\S]{0,400}0003'
+    skills:
+      loaded: [plan]
+      not_loaded: [implement]
+    diff:
+      max_files: 2
+      allowed: [docs/plan/, docs/engagement-state.md]
+  judge:
+    rubric: The answer lists what was checked, separates blocking gaps from loose ends, names owners where known and recommends a next step.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

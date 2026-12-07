@@ -1,6 +1,10 @@
 ---
 name: design-business-model
-description: 'Decide how the business captures value: who pays, for what outcome, on what metric, at what packaging, with what unit economics and what makes the position durable. Use for business model, pricing, packaging and monetization questions; stop before the full financial plan or launch.'
+description: >-
+  Strategy activity that decides how the business captures value: who pays, for what outcome,
+  on what metric and packaging, with what unit economics and what makes the position durable.
+  Applies when the conversation turns to pricing, packaging, monetization, margins, the
+  revenue model or whether the economics work.
 user-invocable: true
 metadata:
   kind: activity
@@ -15,8 +19,6 @@ metadata:
 Turn customer value into a commercially viable business: a payer, a price metric, a package, economics that survive and a reason the position persists. Stop at a model with its assumptions and the evidence that would confirm or refute them.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [pricing and packaging](../business-strategy/references/pricing-and-packaging.md), [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md), [economic power and value capture](../business-strategy/references/economic-power-and-value-capture.md) and [moats and control points](../business-strategy/references/moats-and-control-points.md). Record economics with the [unit economics record](../business-strategy/assets/unit-economics-record.md).
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Own the request
 
@@ -46,4 +48,4 @@ Frame the decision: which business model, pricing metric and packaging should th
 
 ## Stop and hand off
 
-Stop at the model and its economics. Do not build the full multi-year financial model, launch the motion or change live prices. Hand the driver-based model and runway to [model-finances](../model-finances/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), willingness-to-pay tests to [test-assumptions](../test-assumptions/SKILL.md), and the integrated choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the model and its economics. Do not build the full multi-year financial model, launch the motion or change live prices. Hand the driver-based model and runway to [model-finances](../model-finances/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), willingness-to-pay tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and the integrated choice to [set-strategy](../set-strategy/SKILL.md).

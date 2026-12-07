@@ -1,11 +1,10 @@
 ---
 name: saas-readiness
 description: >-
-  Expertise and methods for SaaS readiness. Assess a SaaS launch, customer rollout or
-  capability expansion against actual commitments and operating evidence. Use for a scoped
-  readiness verdict and prioritized gaps, without assuming every enterprise feature or
-  authorizing release. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for SaaS readiness: assessing a launch, customer rollout or capability expansion
+  against actual commitments and operating evidence, with a scoped verdict and prioritized
+  gaps. Applies when someone asks whether a SaaS product is ready for a customer, cohort or
+  enterprise deal.
 license: MIT
 metadata:
   kind: method
@@ -45,7 +44,7 @@ Select the areas the proposed commitment actually depends on. For each selected 
 
 These areas illustrate capability evidence; they are not a universal enterprise checklist. A personal pilot may need only the integration failure path and a deletion procedure, while an enterprise rollout may need SSO, per-tenant recovery and Type II evidence. Scale the request to the cohort and record what was not assessed.
 
-Assess provider dependencies, abuse/quotas, privacy/licensing obligations, artifact/configuration identity, migration/cutover and rollback/forward recovery where they affect the cohort. Seek matching specialists when available; use project evidence and primary sources otherwise. Do not create new customer promises merely because a reference project includes a feature.
+Assess provider dependencies, abuse/quotas, privacy/licensing obligations, artifact/configuration identity, migration/cutover and rollback/forward recovery where they affect the cohort. Use the connections under [Composition](#composition); use project evidence and primary sources otherwise. Do not create new customer promises merely because a reference project includes a feature.
 
 ## Make gaps actionable
 
@@ -66,3 +65,10 @@ Give one scoped verdict:
 - Not yet supported by evidence.
 
 State blockers and uncertainty; readiness is not certification or permission to deploy. Carry material learning into existing product/design/operating records without a new tracker or document ceremony. Execute fixes only within the requested scope.
+
+## Composition
+
+- **Operations platform.** For artifact and configuration identity, migration, cutover and rollback or forward recovery, use installed production readiness and release expertise when it is available.
+- **Security and privacy.** For abuse, quotas, privacy and licensing obligations, use installed security, privacy and compliance expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "manifestHash": "c27c1b037efb01a077f0f7c948f65cd5cd7e5648029d17c4da4baaad9b0abbb7",
+  "manifestHash": "67b43eebbb1daaf73586f0ce6055ef097c0b3a55023675fd4697b008c48b5ba0",
   "sources": {
     "vercel-labs-agent-skills": {
       "repository": "https://github.com/vercel-labs/agent-skills.git"
@@ -2034,68 +2034,6 @@
         "diagnostics": []
       }
     },
-    "development--code-review": {
-      "source": "mattpocock-skills",
-      "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-      "kind": "skill",
-      "path": "skills/engineering/code-review",
-      "destination": "plugins/sdlc/skills/code-review",
-      "resources": [
-        {
-          "path": "LICENSE",
-          "destination": "UPSTREAM-LICENSE.txt"
-        }
-      ],
-      "metadata": {
-        "packaging": {
-          "plugin": "sdlc",
-          "license": "MIT",
-          "license_path": "LICENSE",
-          "adaptations": [
-            "workflow-framing",
-            "documentation-paths",
-            "usage-labels",
-            "tracker-neutral",
-            "support-visibility"
-          ],
-          "labels": {
-            "scope": "generic",
-            "invocation": "agent",
-            "role": "support",
-            "kind": "method",
-            "origin": "upstream",
-            "pack": "sdlc",
-            "domain": "development",
-            "phase": "testing"
-          }
-        }
-      },
-      "files": {
-        "SKILL.md": {
-          "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50",
-          "mode": "100644"
-        },
-        "agents/openai.yaml": {
-          "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
-          "mode": "100644"
-        },
-        "UPSTREAM-LICENSE.txt": {
-          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-          "mode": "100644"
-        }
-      },
-      "digest": "71901a5164cad8a98d86e6738941247b7d6cc82126022db35b1d86114621170c",
-      "inspection": {
-        "format": "skill",
-        "validation": "valid",
-        "skills": [
-          "SKILL.md"
-        ],
-        "mcpServers": [],
-        "extensions": [],
-        "diagnostics": []
-      }
-    },
     "development--codebase-design": {
       "source": "mattpocock-skills",
       "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
@@ -2219,66 +2157,6 @@
         }
       },
       "digest": "eb23195022e40a4d9a24123a58ef9f391a975ce0b0301c1723b0dc033a02855b",
-      "inspection": {
-        "format": "skill",
-        "validation": "valid",
-        "skills": [
-          "SKILL.md"
-        ],
-        "mcpServers": [],
-        "extensions": [],
-        "diagnostics": []
-      }
-    },
-    "development--grill-with-docs": {
-      "source": "mattpocock-skills",
-      "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-      "kind": "skill",
-      "path": "skills/engineering/grill-with-docs",
-      "destination": "plugins/sdlc/skills/grill-with-docs",
-      "resources": [
-        {
-          "path": "LICENSE",
-          "destination": "UPSTREAM-LICENSE.txt"
-        }
-      ],
-      "metadata": {
-        "packaging": {
-          "plugin": "sdlc",
-          "license": "MIT",
-          "license_path": "LICENSE",
-          "adaptations": [
-            "workflow-framing",
-            "documentation-paths",
-            "usage-labels"
-          ],
-          "labels": {
-            "scope": "generic",
-            "invocation": "user",
-            "role": "task",
-            "kind": "workflow",
-            "origin": "upstream",
-            "pack": "sdlc",
-            "domain": "development",
-            "phase": "cross-phase"
-          }
-        }
-      },
-      "files": {
-        "SKILL.md": {
-          "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
-          "mode": "100644"
-        },
-        "agents/openai.yaml": {
-          "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
-          "mode": "100644"
-        },
-        "UPSTREAM-LICENSE.txt": {
-          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-          "mode": "100644"
-        }
-      },
-      "digest": "2f17c01c07f7454656e7e532cfb6f439ccaf5ddd552942a5831f4e0954d8bc2c",
       "inspection": {
         "format": "skill",
         "validation": "valid",
@@ -2528,66 +2406,6 @@
         }
       },
       "digest": "18809a4fa320c5ef0aedda496a8e834dc16359041bd00d3c5f05341d4015e6bc",
-      "inspection": {
-        "format": "skill",
-        "validation": "valid",
-        "skills": [
-          "SKILL.md"
-        ],
-        "mcpServers": [],
-        "extensions": [],
-        "diagnostics": []
-      }
-    },
-    "development--to-questionnaire": {
-      "source": "mattpocock-skills",
-      "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-      "kind": "skill",
-      "path": "skills/productivity/to-questionnaire",
-      "destination": "plugins/sdlc/skills/to-questionnaire",
-      "resources": [
-        {
-          "path": "LICENSE",
-          "destination": "UPSTREAM-LICENSE.txt"
-        }
-      ],
-      "metadata": {
-        "packaging": {
-          "plugin": "sdlc",
-          "license": "MIT",
-          "license_path": "LICENSE",
-          "adaptations": [
-            "workflow-framing",
-            "documentation-paths",
-            "usage-labels"
-          ],
-          "labels": {
-            "scope": "generic",
-            "invocation": "user",
-            "role": "task",
-            "kind": "workflow",
-            "origin": "upstream",
-            "pack": "sdlc",
-            "domain": "development",
-            "phase": "cross-phase"
-          }
-        }
-      },
-      "files": {
-        "SKILL.md": {
-          "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
-          "mode": "100644"
-        },
-        "agents/openai.yaml": {
-          "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2",
-          "mode": "100644"
-        },
-        "UPSTREAM-LICENSE.txt": {
-          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
-          "mode": "100644"
-        }
-      },
-      "digest": "d78629b23a6c0f0a07d0e521688932960c82d72d81f337629e4c9ee466f1f0ad",
       "inspection": {
         "format": "skill",
         "validation": "valid",

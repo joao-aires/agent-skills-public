@@ -1,128 +1,175 @@
 #!/usr/bin/env python3
-"""Validate the artifact/contract/guide registry and its files."""
+"""Validate the artifact type registry and generate the catalog's type tables.
+
+Each artifact type has one reference in the artifacts skill that holds its
+contract, writing guide and example. The registry maps types to references;
+the reference's field table supplies the question, standard, home and writer.
+"""
 import argparse
 import json
+import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
+ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifacts/references'
 REGISTRY = ARTIFACTS / 'artifact-registry.json'
-CONTRACTS = ARTIFACTS / 'contracts'
-GUIDES = ROOT / 'plugins/sdlc/skills'
-OUTPUT = ARTIFACTS / 'guide-registry.md'
+TYPES = ARTIFACTS / 'types'
+CATALOG = ARTIFACTS / 'catalog.md'
+OUTPUT = CATALOG
 
-NAMES = {
-    'product-brief': 'Product brief / PRD',
-    'roadmap': 'Roadmap',
-    'product-feedback-analysis': 'Product feedback analysis',
-    'ecr': 'ECR',
-    'research-report': 'Research report',
-    'rfc': 'RFC',
-    'design-proposal': 'Design proposal',
-    'design-specification': 'Design specification',
-    'issue': 'Issue',
-    'pull-request': 'Pull request',
-    'architecture-set': 'Architecture set',
-    'data-model': 'Data model',
-    'c4-view': 'C4 view',
-    'sequence-view': 'Sequence view',
-    'state-machine': 'State machine',
-    'compatibility-matrix': 'Compatibility matrix',
-    'decision-record': 'Decision record',
-    'assurance-assessment': 'Assurance assessment',
-    'runbook': 'Runbook',
-    'api-reference': 'API reference',
-    'work-product': 'Work product',
-    'release-note': 'Release note',
-    'deployment-record': 'Deployment record',
-    'incident-record': 'Incident record',
-    'postmortem': 'Postmortem',
-    'repository-readme': 'Repository README',
-    'guide': 'Guide',
-    'glossary': 'Glossary',
+SETS = {
+    'standing': 'Standing document',
+    'change': 'Change record',
+    'part': 'Part of',
+    'supporting': 'Supporting record',
+    'operations': 'Operations record',
+    'implementation': 'Implementation',
 }
+PLANES = ('intent', 'coordination', 'system-knowledge', 'implementation', 'delivery', 'entry')
+FIELDS = ('Set', 'Standard', 'Answers', 'Absorbs', 'Default home', 'Status', 'Written by')
+SECTIONS = ('## Reader questions', '## Contract', '## Readiness checks', '## Handoff', '## Example')
+NOT_TYPES = {'README.md', 'TEMPLATE.md'}
+BLOCKS = ('standing-set', 'all-types')
+# The standing set reads in the order a product is described (decision 21).
+STANDING_ORDER = ('prd', 'srs', 'sdd', 'api-spec', 'security-and-privacy', 'test-plan',
+                  'design-spec', 'adr', 'project-plan', 'repository-readme')
 
 
 def load():
     return json.loads(REGISTRY.read_text())['artifacts']
 
 
-def guide_kind(path):
-    parts = path.read_text().split('---', 2)
-    if len(parts) < 3:
-        return None
-    for line in parts[1].splitlines():
-        key, _, value = line.partition(':')
-        if key.strip() == 'kind':
-            return value.strip().strip('"\'')
-    return None
+def fields(path):
+    """Return the reference's field table as a dict."""
+    values = {}
+    for line in path.read_text().splitlines():
+        match = re.match(r'^\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|\s*$', line)
+        if match and match.group(1) in FIELDS and match.group(1) not in values:
+            values[match.group(1)] = match.group(2)
+    return values
 
 
 def validate():
     errors = []
     entries = load()
-    types = set()
-    contract_paths = set()
-    guide_names = set()
+    seen, owned = set(), set()
     for entry in entries:
         name = entry.get('type')
         if not name:
             errors.append('registry entry missing type')
             continue
-        if name in types:
+        if name in seen:
             errors.append(f'{name}: duplicate artifact type')
-        types.add(name)
-        contract = entry.get('contract')
-        if contract:
-            path = ARTIFACTS / contract
-            if not path.is_file():
-                errors.append(f'{name}: missing contract {contract}')
-            contract_paths.add(Path(contract).name)
-        guide = entry.get('guide')
-        if guide:
-            path = GUIDES / guide / 'SKILL.md'
-            if not path.is_file():
-                errors.append(f'{name}: missing guide {guide}')
-            elif guide_kind(path) != 'guide':
-                errors.append(f'{name}: {guide} is not declared kind: guide')
-            guide_names.add(guide)
-    known_contracts = {p.name for p in CONTRACTS.glob('*.md') if p.name not in {'README.md', 'TEMPLATE.md'}}
-    for missing in sorted(known_contracts - contract_paths):
-        errors.append(f'contract has no registry entry: {missing}')
-    known_guides = {p.parent.name for p in GUIDES.glob('*/SKILL.md') if guide_kind(p) == 'guide'}
-    for missing in sorted(known_guides - guide_names):
-        errors.append(f'guide has no registry entry: {missing}')
-    for extra in sorted(guide_names - known_guides):
-        errors.append(f'registry points to missing guide: {extra}')
+        seen.add(name)
+        for key in ('name', 'set', 'plane', 'holds'):
+            if not entry.get(key):
+                errors.append(f'{name}: missing {key}')
+        if entry.get('set') not in SETS:
+            errors.append(f'{name}: unknown set {entry.get("set")!r}')
+        if entry.get('plane') not in PLANES:
+            errors.append(f'{name}: unknown plane {entry.get("plane")!r}')
+        if entry.get('set') == 'standing' and name not in STANDING_ORDER:
+            errors.append(f'{name}: standing document missing from STANDING_ORDER')
+        reference = entry.get('reference')
+        if bool(reference) == bool(entry.get('guidance')):
+            errors.append(f'{name}: needs exactly one of reference or guidance')
+        if not reference:
+            if not entry.get('home'):
+                errors.append(f'{name}: a type without a reference needs a home')
+            continue
+        if reference != f'types/{name}.md':
+            errors.append(f'{name}: reference must be types/{name}.md, not {reference}')
+        path = ARTIFACTS / reference
+        owned.add(Path(reference).name)
+        if not path.is_file():
+            errors.append(f'{name}: missing reference {reference}')
+            continue
+        text = path.read_text()
+        values = fields(path)
+        for field in FIELDS:
+            if not values.get(field):
+                errors.append(f'{reference}: missing field {field}')
+        if values.get('Set') and entry.get('set') in SETS and not values['Set'].startswith(SETS[entry['set']]):
+            errors.append(f'{reference}: Set field {values["Set"]!r} does not match registry set {entry["set"]}')
+        for heading in SECTIONS:
+            if not re.search(r'^' + re.escape(heading) + r'\s*$', text, re.M):
+                errors.append(f'{reference}: missing heading {heading}')
+        for companion in entry.get('companions', []):
+            owned.add(Path(companion).name)
+            if not companion.startswith(f'types/{name}-'):
+                errors.append(f'{name}: companion {companion} must be named types/{name}-<topic>.md')
+            elif not (ARTIFACTS / companion).is_file():
+                errors.append(f'{name}: missing companion {companion}')
+            elif Path(companion).name not in text:
+                errors.append(f'{reference}: does not link its companion {companion}')
+    for path in sorted(TYPES.glob('*.md')):
+        if path.name not in NOT_TYPES and path.name not in owned:
+            errors.append(f'type reference has no registry entry: types/{path.name}')
     return errors
 
 
-def display(entry):
-    return NAMES.get(entry['type'], entry['type'].replace('-', ' ').title())
+def rebase(cell):
+    """Rewrite links in a reference's field cell so they resolve from the catalog."""
+    def fix(match):
+        target = match.group(2)
+        if re.match(r'^[a-z]+:', target) or target.startswith('#'):
+            return match.group(0)
+        return f'{match.group(1)}({os.path.normpath("types/" + target)})'
+    return re.sub(r'(\[[^]]+\])\(([^)\s]+)\)', fix, cell)
+
+
+def blocks():
+    entries = load()
+    standing = ['| Document | Answers | Holds | Default home | Written by | Standard |',
+                '| --- | --- | --- | --- | --- | --- |']
+    every = ['| Plane | Type | Set | Holds | Reference or guidance |',
+             '| --- | --- | --- | --- | --- |']
+    rank = {name: index for index, name in enumerate(STANDING_ORDER)}
+    for entry in sorted(entries, key=lambda e: rank.get(e['type'], len(rank))):
+        reference = entry.get('reference')
+        if entry['set'] == 'standing' and reference:
+            values = fields(ARTIFACTS / reference)
+            label = f'[{entry["name"]}]({reference})'
+            standing.append('| ' + ' | '.join([
+                label, rebase(values.get('Answers', '')), entry['holds'],
+                rebase(values.get('Default home', '')), rebase(values.get('Written by', '')),
+                rebase(values.get('Standard', '')),
+            ]) + ' |')
+    for entry in entries:
+        reference = entry.get('reference')
+        values = fields(ARTIFACTS / reference) if reference else {}
+        set_label = rebase(values['Set']) if values.get('Set') else entry.get('set_label', SETS[entry['set']])
+        every.append('| ' + ' | '.join([
+            entry['plane'], entry['name'], set_label, entry['holds'],
+            f'[{Path(reference).name}]({reference})' if reference else f'{entry["guidance"]}; home: {entry["home"]}',
+        ]) + ' |')
+    return {'standing-set': '\n'.join(standing), 'all-types': '\n'.join(every)}
 
 
 def generate():
-    rows = []
-    for entry in load():
-        contract = entry.get('contract')
-        contract_cell = f'[{Path(contract).name}]({contract})' if contract else entry.get('guidance', 'No Markdown contract')
-        guide = entry.get('guide')
-        guide_cell = f'[{guide}](../../{guide}/SKILL.md)' if guide else entry.get('guidance', 'No dedicated guide')
-        rows.append(f'| {display(entry)} | {contract_cell} | {guide_cell} |')
-    return (
-        '# Artifact guide registry\n\n'
-        'Generated from `artifact-registry.json` by `python scripts/artifact_registry.py --write`.\n'
-        'Do not edit by hand.\n\n'
-        '| Artifact | Contract | Guide |\n'
-        '| --- | --- | --- |\n'
-        + '\n'.join(rows) + '\n'
-    )
+    text = CATALOG.read_text()
+    found = 0
+    for name, body in blocks().items():
+        begin, end = f'<!-- BEGIN GENERATED: {name} -->', f'<!-- END GENERATED: {name} -->'
+        if (begin in text) != (end in text):
+            raise SystemExit(f'{CATALOG}: unbalanced generated block markers for {name}')
+        if begin not in text:
+            continue
+        found += 1
+        head, rest = text.split(begin, 1)
+        _, tail = rest.split(end, 1)
+        text = (f'{head}{begin}\n<!-- Generated by python scripts/artifact_registry.py --write; '
+                f'do not edit by hand. -->\n\n{body}\n\n{end}{tail}')
+    if not found:
+        raise SystemExit(f'{CATALOG}: no generated block markers')
+    return text
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--write', action='store_true', help='write the generated guide registry')
-    parser.add_argument('--check', action='store_true', help='fail if the generated registry is stale')
+    parser.add_argument('--write', action='store_true', help='rewrite the generated catalog tables')
+    parser.add_argument('--check', action='store_true', help='fail if the generated catalog tables are stale')
     args = parser.parse_args()
     errors = validate()
     if errors:
@@ -132,12 +179,12 @@ def main():
         OUTPUT.write_text(generate())
         print(f'Wrote {OUTPUT}')
     if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text() != generate():
+        if OUTPUT.read_text() != generate():
             raise SystemExit(f'{OUTPUT} is stale; run python scripts/artifact_registry.py --write')
-        print('Guide registry is current')
-    print(f'Artifact registry valid: {len(entries)} artifacts, '
-          f'{sum(1 for e in entries if e.get("contract"))} contracts, '
-          f'{sum(1 for e in entries if e.get("guide"))} guides')
+        print('Catalog type tables are current')
+    print(f'Artifact registry valid: {len(entries)} types, '
+          f'{sum(1 for e in entries if e.get("reference"))} references, '
+          f'{sum(1 for e in entries if e.get("set") == "standing")} standing documents')
 
 
 if __name__ == '__main__':

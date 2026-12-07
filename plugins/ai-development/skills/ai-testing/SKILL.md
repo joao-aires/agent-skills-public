@@ -1,11 +1,11 @@
 ---
 name: ai-testing
 description: >-
-  Expertise and methods for AI testing and evaluation: criteria, datasets, graders,
-  regression gates and evidence levels across components, retrieval, agent trajectories,
-  conversations and product journeys. Use when testing or design needs to decide what
-  to evaluate and what the evidence proves. Informs application verification; the
-  testing activity owns the claim and stopping point.
+  Method for AI testing: what to evaluate and what the evidence proves, with criteria,
+  datasets, graders, regression gates and evidence levels across components, retrieval, agent
+  trajectories, conversations and journeys. Applies when an AI feature needs tests, the
+  discussion turns to non-deterministic output, graders or eval cases, or someone asks how to
+  know a model change is safe.
 metadata:
   kind: method
   domain: ai
@@ -25,10 +25,8 @@ Start from the accepted user task, architecture and consequential failure modes.
 | --- | --- |
 | Choose levels, cases, measures and interpret evidence | This skill and [evaluation methods](references/evaluation-references.md) |
 | Run evaluation as a program across changes or a release | [Evaluation program mechanics](references/evaluation-program.md) |
-| Plan the decision, dataset governance, gates, production sampling and reporting | `ai-evaluation` when installed |
-| Implement selected Python/DeepEval checks | `ai-deepeval-testing` when installed and chosen |
-| Verify application behavior, contracts and persisted journeys | `test` when installed |
-| Understand traces and execution signals | `design-system` observability guidance when available; project telemetry tooling |
+| Plan the decision, dataset governance, gates, production sampling and reporting | [AI evaluation](../ai-evaluation/SKILL.md) |
+| Implement selected checks in an evaluation framework, verify application behavior, or read traces | The connections under [Composition](#composition); project telemetry tooling |
 
 `ai-testing` owns the evaluation method: what to evaluate and what the evidence can establish. `ai-evaluation` supplies the program-level mechanics that this method composes with a selected implementation; the testing activity owns the claim and stopping point. An implementation skill owns its runner and API; this method does not require one.
 
@@ -102,3 +100,11 @@ Report execution failures, skips, missing access and incomplete cases explicitly
 Inspect failures against the agreed criteria and make scoped changes, then rerun affected checks without tuning only to development examples. Turn useful observed failures into privacy-preserving regression cases. Operational telemetry can explain execution and identify candidate cases; scoring usefulness remains a separate activity even when the same platform supports both.
 
 Return the evaluation approach, versioned cases/measures, actual results and unresolved limits at the requested scope. Update the existing verification/decision record as behavior or accepted criteria change. Quality evidence supports a release decision; it does not independently grant permission to deploy or make external changes.
+
+## Composition
+
+- **Stack.** For implementing selected checks in the chosen evaluation framework, use installed stack expertise when it is available.
+- **Discipline.** For application behavior, contracts and persisted journeys, use installed verification expertise when it is available.
+- **Operations platform.** For traces and execution signals, use installed observability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

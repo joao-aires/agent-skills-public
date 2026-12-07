@@ -1,0 +1,44 @@
+{
+  "id": "WO-T2-impl",
+  "source": "tracker:PROJ-142",
+  "thread": {"item": "T2 export panel", "phase": "implementation"},
+  "activity": "implement",
+  "objective": "An authorized user exports the filtered result as CSV; an unauthorized request returns 403 and writes no audit row.",
+  "scope": {
+    "in": ["CSV export of the filtered result", "permission check on export"],
+    "out": ["export size limits", "other formats"],
+    "protected": ["existing audit rows for successful exports"]
+  },
+  "inputs": {
+    "requirements": ["REQ-12", "REQ-13"],
+    "design_sections": ["docs/design/sdd.md#8-exports"],
+    "screens": ["design-spec.md#export-panel"],
+    "ecr": "docs/ecr/0042-export-panel.md",
+    "artifacts": [{"ref": "docs/design/export-panel.md", "revision": "4f2a1c"}],
+    "standards": ["npm run typecheck", "npm run lint", "npm test -- exports"]
+  },
+  "read": ["accepted design for the export panel", "export contract", "T1 seam decision in the ECR"],
+  "acceptance": [
+    "export returns CSV for an authorized user",
+    "unauthorized export returns 403",
+    "no audit row on denial",
+    "typecheck and lint pass"
+  ],
+  "risk_tier": "R3",
+  "workspace": {
+    "repository": "app",
+    "base_revision": "a1b2c3d",
+    "branch": "feat/export-panel",
+    "worktree": "wt/export-panel",
+    "write_paths": ["exports/", "tests/exports/"],
+    "leave_paths": ["router/", "audit/"]
+  },
+  "authority": ["local-change", "commit", "push"],
+  "stopping_point": "pushed with green checks and settled review comments",
+  "bounds": {
+    "attempt_limit": 2,
+    "decision_request_when": ["REQ-13 conflicts with the audit contract"]
+  },
+  "untrusted_inputs": [{"ref": "tracker:PROJ-142", "kind": "ticket"}],
+  "return": {"deliver_to": "docs/ecr/0042-export-panel.md#work", "expect": ["pull request link"]}
+}

@@ -4,14 +4,16 @@ Three checks, all decidable from the files:
 
 - routers: explicit-only, user-invocable, targets exist, targets are model-invoked,
   and no router points at another router;
-- composition: backticked capability names and skill links under `## Composition`
-  resolve, and names stay inside their package;
+- composition: `## Composition` holds only typed cross-plugin connections in the
+  fixed wording and ends with the fallback; a skill relying on installed expertise
+  has the section; no local skill names or links another plugin's skill or plugin;
 - handoff coverage: every lifecycle phase has a row in the phase handoff matrix,
   and every label in that matrix resolves to a work state or a declared wildcard.
 
 `skill_graph.py` reuses the parsers here so the validator and the generated graph
 cannot disagree about what a declaration means.
 """
+import json
 import re
 from pathlib import Path
 
@@ -27,6 +29,26 @@ QUOTED = re.compile(r'"([A-Za-z0-9][A-Za-z0-9-]*)"')
 BACKTICK_NAME = re.compile(r"`([a-z][a-z0-9]*(?:-[a-z0-9]+)*)`")
 SKILL_LINK = re.compile(r"\]\(([^)\s]+)")
 
+# The six cross-plugin connection types and their fixed wording (docs/concepts.md#connections).
+CONNECTION_TYPES = (
+    "Stack", "Discipline", "Business and product", "Communication",
+    "Operations platform", "Security and privacy",
+)
+_TYPES = "|".join(re.escape(kind) for kind in CONNECTION_TYPES)
+CONNECTION_LINE = re.compile(r"^- \*\*(" + _TYPES + r")\.\*\* ")
+CONNECTION_WORDING = re.compile(
+    r"^- \*\*(?:" + _TYPES + r")\.\*\* For .+, use installed .+ when (?:it is|they are) available\.$"
+)
+FALLBACK = re.compile(
+    r"Without installed expertise, use project evidence and primary sources, "
+    r"and keep the (?:calling )?activity's outcome, acceptance and stopping point\."
+)
+# Sentences that rely on outside expertise; a skill using them needs `## Composition`.
+OUTSIDE_EXPERTISE = re.compile(
+    r"installed [A-Za-z ,/()-]{0,80}?(?:expertise|guidance|specialist)|affected stack",
+    re.IGNORECASE,
+)
+
 WORK_ORDER = [
     "planning", "requirements", "design", "implementation",
     "testing", "deployment", "maintenance", "incident", "postmortem",
@@ -36,6 +58,7 @@ WORK_KIND = {name: ("phase" if index < 7 else "boundary") for index, name in enu
 # Matrix label -> work state. Compound cells are split on "/".
 WORK_LABELS = {
     "planning": "planning",
+    "intake": "planning",
     "project planning": "planning",
     "requirements": "requirements",
     "requirements analysis": "requirements",
@@ -188,36 +211,145 @@ def validate_routers(root, skills):
     return failures
 
 
-def validate_compositions(root, skills):
-    """Names and links under `## Composition` must resolve inside the package."""
+def managed_skills(root):
+    """Return the folder names of acquired upstream skills; their files are never edited."""
+    path = root / "agent-depot.json"
+    if not path.exists():
+        return set()
+    artifacts = json.loads(path.read_text()).get("artifacts", {})
+    return {
+        Path(artifact["destination"]).name
+        for artifact in artifacts.values()
+        if "/skills/" in (artifact.get("destination") or "")
+    }
+
+
+def composition_connections(body):
+    """Return the connection types declared under `## Composition`, in order."""
+    found = []
+    for line in composition_section(body).splitlines():
+        match = CONNECTION_LINE.match(line.strip())
+        if match and match.group(1) not in found:
+            found.append(match.group(1))
+    return found
+
+
+def body_outside_composition(body):
+    section = composition_section(body)
+    return body.replace(section, "") if section else body
+
+
+def relies_on_outside_expertise(body):
+    """Detect a connecting sentence; code, quoted examples and the fallback are not reliance."""
+    text = re.sub(r"```.*?```", "", body, flags=re.S)
+    text = re.sub(r"`[^`\n]*`", "", text)
+    text = re.sub(r"\"[^\"\n]*\"", "", text)
+    text = text.replace("Without installed expertise", "")
+    return bool(OUTSIDE_EXPERTISE.search(text))
+
+
+def validate_compositions(root, skills, managed=None):
+    """`## Composition` holds only typed cross-plugin connections and ends with the fallback.
+
+    A skill that relies on outside expertise elsewhere in its body must have the section.
+    """
+    managed = managed_skills(root) if managed is None else managed
     failures = []
     for name in sorted(skills):
+        if name in managed:
+            continue
         skill = skills[name]
         path = skill["path"].relative_to(root)
-        for target in composition_names(skill["body"]):
-            # A lone lowercase word is a tool or a command; capability ids are kebab-case.
-            if "-" not in target and target not in skills:
-                continue
-            if target not in skills:
-                failures.append(f"{path}: composition names unknown capability {target}")
-            elif skills[target]["package"] != skill["package"]:
-                failures.append(
-                    f"{path}: composition names cross-package capability {target}; "
-                    "describe the capability area instead"
-                )
         section = composition_section(skill["body"])
-        for target, _ in skill_links(section, skill["path"].parent, set(skills)):
-            if skills[target]["package"] != skill["package"]:
+        if not section.strip():
+            if relies_on_outside_expertise(skill["body"]):
                 failures.append(
-                    f"{path}: composition links cross-package capability {target}; "
-                    "describe the capability area instead"
+                    f"{path}: relies on installed expertise without a ## Composition section"
                 )
+            continue
+        lines = [line.strip() for line in section.splitlines() if line.strip()]
+        if not FALLBACK.fullmatch(lines[-1]):
+            failures.append(f"{path}: ## Composition must end with the standard fallback sentence")
+            lines = lines + [""]
+        if len(lines) < 2:
+            failures.append(f"{path}: ## Composition declares no connection")
+        for line in lines[:-1]:
+            match = CONNECTION_LINE.match(line)
+            if not match:
+                failures.append(
+                    f"{path}: ## Composition line is not a typed connection: {line[:60]!r}"
+                )
+            elif not CONNECTION_WORDING.match(line):
+                failures.append(
+                    f"{path}: {match.group(1)} connection must read "
+                    "'For <need>, use installed <capability> expertise when it is available.'"
+                )
+        for target in BACKTICK_NAME.findall(section):
+            if target in skills and target != name:
+                failures.append(
+                    f"{path}: composition names skill {target}; "
+                    "describe the capability, or link a same-plugin skill at its point of use"
+                )
+        for target, _ in skill_links(section, skill["path"].parent, set(skills)):
+            failures.append(
+                f"{path}: composition links skill {target}; "
+                "describe the capability, or link a same-plugin skill at its point of use"
+            )
+    return failures
+
+
+def skill_documents(skill):
+    """The authored Markdown of a skill: SKILL.md and its references."""
+    folder = skill["path"].parent
+    return [skill["path"]] + sorted(
+        path for path in folder.rglob("*.md") if path.name != "SKILL.md"
+    )
+
+
+def validate_cross_package_names(root, skills, managed=None):
+    """A local skill never names or links a skill or plugin of another package."""
+    managed = managed_skills(root) if managed is None else managed
+    plugins = {path.name for path in (root / "plugins").glob("*") if path.is_dir()}
+    plugins_root = (root / "plugins").resolve()
+    failures = []
+    for name in sorted(skills):
+        if name in managed:
+            continue
+        skill = skills[name]
+        package = skill["package"]
+        for document in skill_documents(skill):
+            relative = document.relative_to(root)
+            for number, line in enumerate(document.read_text().splitlines(), 1):
+                for target in BACKTICK_NAME.findall(line):
+                    if "-" not in target:
+                        continue
+                    if target in skills and skills[target]["package"] != package:
+                        failures.append(
+                            f"{relative}:{number}: names {target} from plugin "
+                            f"{skills[target]['package']}; describe the capability instead"
+                        )
+                    elif target in plugins and target != package and target not in skills:
+                        failures.append(
+                            f"{relative}:{number}: names plugin {target}; describe the capability instead"
+                        )
+                for match in SKILL_LINK.finditer(line):
+                    link = match.group(1).split("#")[0].strip("<>")
+                    if not link or link.startswith(("http", "mailto", "file:")):
+                        continue
+                    target = (document.parent / link).resolve()
+                    if not target.is_relative_to(plugins_root):
+                        continue
+                    other = target.relative_to(plugins_root).parts[0]
+                    if other != package:
+                        failures.append(
+                            f"{relative}:{number}: links into plugin {other}; describe the capability instead"
+                        )
     return failures
 
 
 def handoff_rows(root):
     """Return (from, to, line) for each row of the phase handoff matrix."""
-    path = root / "plugins/sdlc/skills/artifact-system/references/handoff.md"
+    path = root / "plugins/sdlc/skills/system/references/handoff.md"
     if not path.exists():
         return []
     rows = []
@@ -236,7 +368,7 @@ def handoff_rows(root):
 
 
 def validate_handoff_coverage(root):
-    package = root / "plugins/sdlc/skills/artifact-system"
+    package = root / "plugins/sdlc/skills/system"
     if not package.exists():
         # A synthetic package fixture has no lifecycle; the real collection does.
         return []
@@ -271,5 +403,6 @@ def validate_relationships(root):
     return (
         validate_routers(root, skills)
         + validate_compositions(root, skills)
+        + validate_cross_package_names(root, skills)
         + validate_handoff_coverage(root)
     )

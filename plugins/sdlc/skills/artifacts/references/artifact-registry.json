@@ -1,0 +1,281 @@
+{
+  "artifacts": [
+    {
+      "type": "prd",
+      "name": "Product requirements document (PRD)",
+      "set": "standing",
+      "plane": "intent",
+      "holds": "User problem, audience, value, outcomes, scope, non-goals and product risks",
+      "reference": "types/prd.md"
+    },
+    {
+      "type": "srs",
+      "name": "Software requirements specification (SRS)",
+      "set": "standing",
+      "plane": "intent",
+      "holds": "Testable functional and non-functional requirements with stable IDs, quality targets and acceptance",
+      "reference": "types/srs.md"
+    },
+    {
+      "type": "roadmap",
+      "name": "Roadmap",
+      "set": "supporting",
+      "plane": "intent",
+      "holds": "Outcomes and sequencing across changes, owners, and proposed versus committed work",
+      "reference": "types/roadmap.md"
+    },
+    {
+      "type": "product-feedback-analysis",
+      "name": "Product feedback analysis",
+      "set": "supporting",
+      "plane": "intent",
+      "holds": "Decision question, scoped user evidence, findings, competing explanations and the next decision",
+      "reference": "types/product-feedback-analysis.md"
+    },
+    {
+      "type": "ecr",
+      "name": "Engineering change record (ECR)",
+      "set": "change",
+      "plane": "coordination",
+      "holds": "One change: scope, requirement deltas, target design, plan, verification and history",
+      "reference": "types/ecr.md"
+    },
+    {
+      "type": "research-report",
+      "name": "Research report",
+      "set": "supporting",
+      "plane": "coordination",
+      "holds": "Question, recommendation, primary sources, observed evidence, limits and open decisions",
+      "reference": "types/research-report.md"
+    },
+    {
+      "type": "rfc",
+      "name": "RFC",
+      "set": "supporting",
+      "plane": "coordination",
+      "holds": "A proposal with its own audience: current state, target views, alternatives and trade-offs",
+      "reference": "types/rfc.md"
+    },
+    {
+      "type": "design-proposal",
+      "name": "Design proposal",
+      "set": "supporting",
+      "plane": "coordination",
+      "holds": "Question, affected software types, materially different options, seam, trade-offs and decision",
+      "reference": "types/design-proposal.md"
+    },
+    {
+      "type": "design-spec",
+      "name": "UX/UI design specification",
+      "set": "standing",
+      "plane": "coordination",
+      "holds": "Flows, screens, states, content, components, accessibility, responsive behavior and acceptance",
+      "reference": "types/design-spec.md"
+    },
+    {
+      "type": "issue",
+      "name": "Issue",
+      "set": "change",
+      "plane": "coordination",
+      "holds": "Work intent, ownership, acceptance, dependencies and evidence link",
+      "reference": "types/issue.md"
+    },
+    {
+      "type": "pr",
+      "name": "Pull request",
+      "set": "change",
+      "plane": "coordination",
+      "holds": "The actual diff, why and what changed, design variation, validation and risk",
+      "reference": "types/pr.md"
+    },
+    {
+      "type": "test-plan",
+      "name": "Test plan",
+      "set": "standing",
+      "plane": "coordination",
+      "holds": "Test levels, mapping to SRS IDs, evaluation sets and metrics, environments, CI gates and entry and exit criteria per milestone",
+      "reference": "types/test-plan.md"
+    },
+    {
+      "type": "project-plan",
+      "name": "Project plan",
+      "set": "standing",
+      "plane": "coordination",
+      "holds": "Milestones with entry and exit criteria, work breakdown, dependencies and tickets pointing at SRS IDs, SDD sections and screens",
+      "reference": "types/project-plan.md"
+    },
+    {
+      "type": "sdd",
+      "name": "Software design description (SDD)",
+      "set": "standing",
+      "plane": "system-knowledge",
+      "holds": "Context, constraints, building blocks, runtime, deployment, cross-cutting concepts, quality and risks",
+      "reference": "types/sdd.md",
+      "companions": [
+        "types/sdd-current-state-mapping.md"
+      ]
+    },
+    {
+      "type": "api-spec",
+      "name": "API specification",
+      "set": "standing",
+      "plane": "system-knowledge",
+      "holds": "Operations with semantics, auth, errors, versioning and compatibility, plus the machine-readable contract",
+      "reference": "types/api-spec.md"
+    },
+    {
+      "type": "security-and-privacy",
+      "name": "Security and privacy design",
+      "set": "standing",
+      "plane": "system-knowledge",
+      "holds": "Data inventory, trust boundaries, identity and permissions, threat analysis, privacy, secrets, logging and resulting requirements",
+      "reference": "types/security-and-privacy.md"
+    },
+    {
+      "type": "data-model",
+      "name": "Data model",
+      "set": "part",
+      "plane": "system-knowledge",
+      "holds": "Entities, relationships, ownership, identity, lifecycle, invariants, retention and evolution of durable data",
+      "reference": "types/data-model.md"
+    },
+    {
+      "type": "c4-view",
+      "name": "C4 view",
+      "set": "part",
+      "plane": "system-knowledge",
+      "holds": "Boundary, actors, elements, responsibilities and dependencies at one level",
+      "reference": "types/c4-view.md"
+    },
+    {
+      "type": "sequence-view",
+      "name": "Sequence view",
+      "set": "part",
+      "plane": "system-knowledge",
+      "holds": "Participants, ordering, sync and async work, failure and recovery for one scenario",
+      "reference": "types/sequence-view.md"
+    },
+    {
+      "type": "state-machine",
+      "name": "State machine",
+      "set": "part",
+      "plane": "system-knowledge",
+      "holds": "States, transitions, guards, invariants and denied paths for an entity or workflow",
+      "reference": "types/state-machine.md"
+    },
+    {
+      "type": "compatibility-matrix",
+      "name": "Compatibility matrix",
+      "set": "supporting",
+      "plane": "system-knowledge",
+      "holds": "Supported versions, platforms, runtimes and consumer combinations with evidence",
+      "reference": "types/compatibility-matrix.md"
+    },
+    {
+      "type": "adr",
+      "name": "Architecture decision record (ADR)",
+      "set": "standing",
+      "plane": "system-knowledge",
+      "holds": "One consequential decision: context, options, decision, consequences and status",
+      "reference": "types/adr.md"
+    },
+    {
+      "type": "assurance-assessment",
+      "name": "Assurance assessment",
+      "set": "supporting",
+      "plane": "system-knowledge",
+      "holds": "Applicability, scope, controls, evidence, gaps and disposition",
+      "reference": "types/assurance-assessment.md"
+    },
+    {
+      "type": "runbook",
+      "name": "Runbook",
+      "set": "operations",
+      "plane": "system-knowledge",
+      "holds": "Trigger, impact, diagnosis, mitigation, verification and escalation for a known condition",
+      "reference": "types/runbook.md",
+      "companions": [
+        "types/runbook-procedures.md"
+      ]
+    },
+    {
+      "type": "slo",
+      "name": "SLO and signal contract",
+      "set": "supporting",
+      "plane": "system-knowledge",
+      "holds": "Monitored targets, signals and owners with evidence",
+      "guidance": "Reliability and observability expertise; quality targets come from the SRS",
+      "home": "monitoring system or operations home, linked from SDD chapter 10"
+    },
+    {
+      "type": "work-product",
+      "name": "Work product",
+      "set": "implementation",
+      "plane": "implementation",
+      "holds": "Code, tests, migrations and configuration with their evidence",
+      "reference": "types/work-product.md"
+    },
+    {
+      "type": "release-note",
+      "name": "Release note",
+      "set": "change",
+      "plane": "delivery",
+      "holds": "What shipped, to which target, with migration, verification and recovery",
+      "reference": "types/release-note.md"
+    },
+    {
+      "type": "deployment-record",
+      "name": "Deployment record",
+      "set": "operations",
+      "plane": "delivery",
+      "holds": "Actual target state, rollout and observed behavior",
+      "guidance": "delivery method",
+      "home": "delivery/operations home"
+    },
+    {
+      "type": "incident-record",
+      "name": "Incident record",
+      "set": "operations",
+      "plane": "delivery",
+      "holds": "Impact, severity, response, mitigation, recovery and follow-up",
+      "reference": "types/incident-record.md"
+    },
+    {
+      "type": "postmortem",
+      "name": "Postmortem",
+      "set": "operations",
+      "plane": "delivery",
+      "holds": "Timeline, contributing conditions, actions and their verification",
+      "reference": "types/postmortem.md"
+    },
+    {
+      "type": "repository-readme",
+      "name": "Repository README and developer guide",
+      "set": "standing",
+      "plane": "entry",
+      "holds": "Purpose, quickstart, documentation map, status and limits; with CONTRIBUTING, build, test and contribution workflow",
+      "reference": "types/repository-readme.md",
+      "companions": [
+        "types/repository-readme-open-source.md"
+      ]
+    },
+    {
+      "type": "guide",
+      "name": "Guide or tutorial",
+      "set": "supporting",
+      "plane": "entry",
+      "holds": "A bounded task or learning path with verification and recovery",
+      "reference": "types/guide.md"
+    },
+    {
+      "type": "glossary",
+      "name": "Glossary",
+      "set": "part",
+      "plane": "entry",
+      "holds": "Shared domain and system terms",
+      "guidance": "Chapter 12 of the software design description, or the docs index",
+      "home": "SDD glossary chapter, docs/glossary.md or docs site",
+      "set_label": "Part of the software design description (chapter 12)"
+    }
+  ]
+}

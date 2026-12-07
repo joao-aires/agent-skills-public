@@ -1,8 +1,11 @@
 ---
 name: run-operations-review
-description: Plan and run recurring operational reviews of capacity, artifact retention,
-  backup activity, dependency queues, expiring access, scheduled environments, and
-  runbook ownership.
+description: >-
+  Activity that runs a recurring operations review and stops at accountable findings or
+  bounded remedies, covering capacity, artifact retention, backups, dependency queues,
+  expiring access, scheduled environments and runbook ownership. Applies when a periodic
+  review is due, the discussion turns to operational drift, expiry or cleanup, or someone asks
+  what needs attention in production.
 metadata:
   kind: activity
   domain: operations
@@ -16,11 +19,9 @@ metadata:
 
 Review the operating conditions that drift between feature changes, and stop at accountable findings or bounded remedies.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Cover capacity, retention, expiry, ownership and procedures. For each check, establish which decision its result can trigger and the evidence needed to make that decision. A check with no useful response creates recurring reporting work without improving the system.
+Read [system](../system/SKILL.md) for scope and stopping point. Cover capacity, retention, expiry, ownership and procedures. For each check, establish which decision its result can trigger and the evidence needed to make that decision. A check with no useful response creates recurring reporting work without improving the system.
 
 Compare the current observation with the previous finding and local policy. Preserve unresolved age, exceptions and ownership so a repeated run follows work through rather than rediscovering it as new. Keep the review finite and return accountable findings. Deeper remediation can be a separate scoped action.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Modes and general purpose
 
@@ -47,10 +48,10 @@ Use [references/review-register.md](references/review-register.md) to record the
 | --- | --- | --- |
 | Registries/artifact stores | Quota, growth, largest consumers, retention behavior, unexpected repos/tags | Scoped cleanup below |
 | Databases/cache/storage | Free capacity, growth rate, utilization, quota/mount pressure, projected exhaustion | `analyze-capacity-cost`, `run-incident-response` |
-| Backups | Job success, newest point, coverage, retention, restore-test age | `guide-runbook` and continuity/disaster-recovery design |
+| Backups | Job success, newest point, coverage, retention, restore-test age | [Runbook reference](../artifacts/references/types/runbook.md) and continuity/disaster-recovery design |
 | Dependencies/security | Update queues, failed checks, overdue/unshipped findings | `run-security-maintenance` |
 | Credentials/access | Expiry lead time, accountable owners, duplicate records, stale grants | `run-security-maintenance`, local access policy |
-| Observability | Collection health, repeated errors, noise and silent gaps | `design-system` observability guidance; recurring hygiene through this review |
+| Observability | Collection health, repeated errors, noise and silent gaps | `software-architecture` observability guidance; recurring hygiene through this review |
 | Scheduled environments | Sleep/wake behavior, timezone, consumers/jobs, backups, controller conflicts, alerts | `analyze-capacity-cost`; JVM specialist only for Java |
 | Documentation/ownership | Runbook correctness, links, known problems, service/owner changes | Update local guidance or map gaps |
 
@@ -75,3 +76,10 @@ Record measured value, timestamp/window, policy comparison, result, action, owne
 Report completed checks, unknowns, material exceptions, changes made, and next review. A housekeeping review is complete when its findings are accountable. Deeper remediation can remain explicitly tracked.
 
 For retired features/services, coordinate consumer migration, remaining jobs/data, access revocation and resource/documentation cleanup with change-verification expertise. Age or naming alone is not evidence that a live dependency can be removed. Routine supported-version reviews can identify upgrade work separately from vulnerability deadlines.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For provider capacity, retention, cost and supported-version mechanics, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

@@ -3,6 +3,15 @@ name: Evals / nightly
 # Manual or scheduled only. No model runs on pull requests.
 on:
   workflow_dispatch:
+    inputs:
+      repeats:
+        description: Runs per case and variant
+        default: '3'
+      variant:
+        description: conditor, baseline (no Conditor skills) or both
+        type: choice
+        options: [conditor, baseline, both]
+        default: conditor
   schedule:
     - cron: '0 4 * * *'
 permissions:
@@ -14,49 +23,80 @@ jobs:
   eval:
     name: Deterministic nightly suite
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 300
     steps:
+      # A fork or a fresh clone has no model secret. Skip with a notice instead
+      # of failing every night; the job stays green and says why nothing ran.
+      - name: Check for the model credentials
+        id: secret
+        env:
+          OPENCODE_DATA_ARCHIVE: ${{ secrets.OPENCODE_DATA_ARCHIVE }}
+        run: |
+          if [ -z "$OPENCODE_DATA_ARCHIVE" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping the nightly evals: the OPENCODE_DATA_ARCHIVE secret is not set. A fresh XDG_DATA_HOME fails provider.no-route."
+            echo "Nightly evals skipped: \`OPENCODE_DATA_ARCHIVE\` is not set. See evals/README.md#provider-constraints." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check out repository
+        if: steps.secret.outputs.available == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.secret.outputs.available == 'true'
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: evals/package-lock.json
       - name: Set up Python
+        if: steps.secret.outputs.available == 'true'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Install validation dependencies
+        if: steps.secret.outputs.available == 'true'
         run: python -m pip install -r requirements-validation.txt
       - name: Install the pinned OpenCode CLI
+        if: steps.secret.outputs.available == 'true'
         run: npm install -g @opencode/cli@2.3.0
       - name: Install the pinned eval harness
+        if: steps.secret.outputs.available == 'true'
         run: npm ci --prefix evals --no-audit --no-fund
       - name: Record the OpenCode version
+        if: steps.secret.outputs.available == 'true'
         run: opencode --version
-      - name: Build the bundle under test
-        run: python scripts/build_plugins.py --plugin sdlc --destination "$RUNNER_TEMP/bundle"
+      # Build every bundle a nightly case declares in vars.bundles, so a case
+      # never runs without the pack it asserts on.
+      - name: Build the bundles under test
+        if: steps.secret.outputs.available == 'true'
+        run: |
+          args=()
+          for plugin in $(node evals/scripts/bundles.mjs --gate nightly); do
+            args+=(--plugin "$plugin")
+          done
+          echo "Building: ${args[*]}"
+          python scripts/build_plugins.py "${args[@]}" --destination "$RUNNER_TEMP/bundle"
       - name: Seed the provider data home
+        if: steps.secret.outputs.available == 'true'
         env:
           OPENCODE_DATA_ARCHIVE: ${{ secrets.OPENCODE_DATA_ARCHIVE }}
         run: |
-          if [ -z "$OPENCODE_DATA_ARCHIVE" ]; then
-            echo "::error::OPENCODE_DATA_ARCHIVE is required. A fresh XDG_DATA_HOME fails provider.no-route."
-            exit 1
-          fi
           mkdir -p "$RUNNER_TEMP/opencode-data"
           printf '%s' "$OPENCODE_DATA_ARCHIVE" | base64 -d | tar -xz -C "$RUNNER_TEMP/opencode-data"
       - name: Run the nightly suite
+        if: steps.secret.outputs.available == 'true'
         env:
           OPENCODE_MODEL: ${{ secrets.OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash' }}
           OPENCODE_DATA_HOME: ${{ runner.temp }}/opencode-data
           EVAL_SKILLS_DIR: ${{ runner.temp }}/bundle
           EVAL_BUILD: ${{ github.sha }}
           EVAL_CONCURRENCY: '2'
+          # Scheduled runs use the defaults: three repeats of the Conditor variant.
+          EVAL_REPEATS: ${{ inputs.repeats || '3' }}
+          EVAL_VARIANTS: ${{ inputs.variant || 'conditor' }}
         run: npm --prefix evals run eval:nightly
       - name: Upload eval records and traces
-        if: always()
+        if: always() && steps.secret.outputs.available == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: eval-nightly

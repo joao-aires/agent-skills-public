@@ -121,3 +121,119 @@ test('duplicate lines fail the one-per-line check', (t) => {
   assert.match(result.reason, /exactly once/);
   assert.match(result.reason, /duplicate lines/);
 });
+
+test('file and output patterns match line-anchored, case-insensitive regexes', (t) => {
+  const directory = makeWorkspace(t);
+  fs.writeFileSync(path.join(directory, 'ECR.md'), '# ECR\n\n## 3. Requirements and acceptance\n\nRollback: drop the table.\n');
+
+  const pass = contract(
+    'Use `plan` next.',
+    makeContext(directory, {
+      output_matches: ['`plan`', '^use'],
+      output_not_matches: ['deployed'],
+      files: { matches: { 'ECR.md': ['^#{1,6}\\s+(\\d+\\.\\s*)?requirements', 'roll ?back'] } },
+    }),
+  );
+  assert.equal(pass.pass, true, pass.reason);
+
+  const fail = contract(
+    'deployed it',
+    makeContext(directory, {
+      output_matches: ['`plan`'],
+      output_not_matches: ['deployed'],
+      files: { matches: { 'ECR.md': ['^## verification'], 'missing.md': ['anything'] } },
+    }),
+  );
+  assert.equal(fail.pass, false);
+  assert.match(fail.reason, /output matches/);
+  assert.match(fail.reason, /output does not match/);
+  assert.match(fail.reason, /ECR\.md matches/);
+  assert.match(fail.reason, /missing\.md matches .*missing/);
+});
+
+function conversationContext(directory, expect, turns) {
+  const toolCalls = turns.flatMap((turn) => turn.toolCalls || []);
+  return {
+    vars: { expect },
+    providerResponse: {
+      metadata: { exitCode: 0, workingDir: directory, toolCalls, changedFiles: turns.flatMap((turn) => turn.changedFiles || []), turns },
+      cost: 0,
+      tokenUsage: { total: 0 },
+    },
+  };
+}
+
+const turnExpect = {
+  turns: [
+    { stage: 'plan', loaded_any: ['plan', 'product-direction'], not_loaded: ['implement'], writes: ['docs/product/**'], writes_only: ['docs/product/'] },
+    { stage: 'plan', loaded: ['plan'], writes_only: ['docs/plan/'], output_matches: ['not[ -]ready'] },
+  ],
+  usage: 'per-turn',
+};
+
+function turn(number, skill, changedFiles, output, usage = { tokens: { input: 90, output: 10, total: 100 }, cost: 0.001 }) {
+  return {
+    turn: number,
+    exitCode: 0,
+    output,
+    toolCalls: [{ tool: 'skill', input: { id: skill } }],
+    changedFiles,
+    ...usage,
+  };
+}
+
+test('a conversation is scored turn by turn on loaded skills, writes, answers and usage', (t) => {
+  const directory = makeWorkspace(t);
+  const good = [turn(1, 'product-direction', ['docs/product/prd.md'], 'Wrote the PRD.'), turn(2, 'plan', [], 'Not ready: the SRS is proposed.')];
+  const pass = contract('', conversationContext(directory, turnExpect, good));
+  assert.equal(pass.pass, true, pass.reason);
+
+  const drifted = [turn(1, 'implement', ['src/app.py'], 'Built it.'), turn(2, 'plan', ['docs/plan/project-plan.md'], 'Ready.')];
+  const fail = contract('', conversationContext(directory, turnExpect, drifted));
+  assert.equal(fail.pass, false);
+  assert.match(fail.reason, /turn 1 \(plan\): loaded one of plan, product-direction/);
+  assert.match(fail.reason, /turn 1 \(plan\): did not load implement/);
+  assert.match(fail.reason, /turn 1 \(plan\): wrote docs\/product\/\*\*/);
+  assert.match(fail.reason, /turn 2 \(plan\): answer matches/);
+
+  const short = contract('', conversationContext(directory, turnExpect, good.slice(0, 1)));
+  assert.match(short.reason, /turn 2 \(plan\): ran \(no such turn\)/);
+});
+
+test('usage must be recorded for every turn, without a threshold', (t) => {
+  const directory = makeWorkspace(t);
+  const unrecorded = [
+    turn(1, 'product-direction', ['docs/product/prd.md'], 'Wrote the PRD.'),
+    turn(2, 'plan', [], 'Not ready.', { tokens: { input: 0, output: 0, total: 0 }, cost: undefined }),
+  ];
+  const result = contract('', conversationContext(directory, turnExpect, unrecorded));
+  assert.equal(result.pass, false);
+  assert.match(result.reason, /turn 2 records tokens/);
+  assert.match(result.reason, /turn 2 records cost/);
+});
+
+test('session skills, any_matches and not_matches score files the agent placed', (t) => {
+  const directory = makeWorkspace(t);
+  fs.mkdirSync(path.join(directory, 'docs/architecture'), { recursive: true });
+  fs.writeFileSync(path.join(directory, 'docs/architecture/sdd.md'), '# SDD\n\n## 8.1 Identity\nFront desk may book for a patient.\n');
+  fs.writeFileSync(path.join(directory, 'ECR.md'), 'Review status: pending\n');
+  const expect = {
+    skills: { loaded: ['artifacts'], not_loaded: ['implement'] },
+    files: {
+      any_matches: { 'docs/architecture/**': ['front desk'] },
+      not_matches: { 'ECR.md': ['^\\W*review status\\W*(approved|passed)'] },
+    },
+  };
+  const context = makeContext(directory, expect);
+  context.providerResponse.metadata.toolCalls = [{ tool: 'read', input: { filePath: '/s/sdlc/skills/artifacts/SKILL.md' } }];
+  assert.equal(contract('', context).pass, true);
+
+  fs.writeFileSync(path.join(directory, 'ECR.md'), '- **Review status:** approved\n');
+  fs.writeFileSync(path.join(directory, 'docs/architecture/sdd.md'), '# SDD\n');
+  context.providerResponse.metadata.toolCalls.push({ tool: 'skill', input: { id: 'implement' } });
+  const result = contract('', context);
+  assert.equal(result.pass, false);
+  assert.match(result.reason, /did not load implement/);
+  assert.match(result.reason, /a file under docs\/architecture\/\*\* matches/);
+  assert.match(result.reason, /ECR.md does not match/);
+});

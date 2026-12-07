@@ -1,6 +1,6 @@
 """Single vocabulary for skill metadata and artifact routing."""
 
-KINDS = {'system', 'activity', 'method', 'workflow', 'guide', 'reference'}
+KINDS = {'system', 'activity', 'method', 'workflow', 'reference'}
 PACKS = {'sdlc', 'technical', 'craft', 'product'}
 PHASES = {'planning', 'requirements', 'design', 'implementation',
           'testing', 'deployment', 'maintenance', 'cross-phase'}

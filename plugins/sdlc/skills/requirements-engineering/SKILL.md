@@ -1,11 +1,11 @@
 ---
 name: requirements-engineering
 description: >-
-  Expertise and methods for requirements engineering. Elicit, analyze, validate and maintain
-  verifiable functional and quality requirements for features, refactors, new systems and
-  architecture changes. Use as supporting expertise during refine when stakeholder needs,
-  behavior, cross-system constraints or acceptance are materially uncertain. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for requirements engineering: eliciting, analyzing, validating and maintaining
+  verifiable functional and quality requirements with stable IDs and observable acceptance,
+  for features, refactors, new systems and architecture changes. Applies when stakeholder
+  needs conflict, behavior or failure cases are unclear, a quality target needs a number and a
+  way to observe it, or acceptance cannot yet tell success from failure.
 user-invocable: false
 metadata:
   kind: method
@@ -17,13 +17,13 @@ metadata:
 
 # Engineer requirements from evidence to acceptance
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
-This skill owns the **analysis method**. The artifact shape is the ECR requirements section: read [ECR contract §3](../artifact-system/references/contracts/ecr.md#3-requirements-and-acceptance) for the template and [ECR guide](../guide-ecr/SKILL.md) for examples and review. Use [guide-prd](../guide-prd/SKILL.md) only when product intent needs its own document. Do not maintain a second requirements template here.
+This skill owns the **analysis method**. The artifact shape is the [SRS](../artifacts/references/types/srs.md) when the product has one, otherwise the ECR requirements section: read [ECR contract §3](../artifacts/references/types/ecr.md#3-requirements-and-acceptance) for the template and [ECR guide](../artifacts/references/types/ecr.md) for examples and review. Use [PRD reference](../artifacts/references/types/prd.md) only when product intent needs its own document. Do not maintain a second requirements template here.
 
-Support the user-facing [refine](../refine/SKILL.md) activity. This skill owns the **quality of requirements analysis**, not product prioritization, solution architecture, implementation planning or a separate mandatory approval process. For a narrow, already-defined correction, use only the applicable checks rather than generating a specification.
+Support the user-facing [analyze](../analyze/SKILL.md) activity. This skill owns the **quality of requirements analysis**, not product prioritization, solution architecture, implementation planning or a separate mandatory approval process. For a narrow, already-defined correction, use only the applicable checks rather than generating a specification.
 
-Requirements and design may run as parallel threads when a design question informs acceptance. Keep the open requirement explicit, mark the design as provisional and use [engagement state](../activity-system/references/engagement-state.md); do not let a provisional design become an accepted requirement.
+Requirements and design may run as parallel threads when a design question informs acceptance. Keep the open requirement explicit, mark the design as provisional and use [engagement state](../system/references/engagement-state.md); do not let a provisional design become an accepted requirement.
 
 ## Establish purpose, authorities and what is already known
 
@@ -83,7 +83,7 @@ Maintain a **lightweight relationship** from goals to affected requirements, dec
 
 ## Deliver the smallest useful requirements contract
 
-Return enough for `refine` to hand off:
+Return enough for `analyze` to hand off:
 
 - Affected areas and the dimensions that apply, with exclusions a reader would otherwise question.
 - Explicit functional and relevant quality/operating requirements with stable IDs, conditions and negative cases.
@@ -91,7 +91,7 @@ Return enough for `refine` to hand off:
 - Acceptance observations and their requirement IDs, verification gaps and protected existing behavior.
 - Evidence, material assumptions, conflicts, open decisions and the next dependency (design, investigation or implementation).
 
-Distinguish **accepted**, **proposed** and **unknown** requirements. Declare readiness for design or implementation separately: a feature may have clear user behavior and still need an architectural choice before implementation. A short inline issue or conversation can be sufficient for a small change; a longer-lived cross-team contract belongs in an existing authoritative document. Write the requirements set in the ECR requirements section using the contract's full form when areas, dimensions or surface obligations are material and its compact form for a small local change, with [artifact-system](../artifact-system/SKILL.md) and authorized [coordination storage](../artifact-system/references/storage/coordination.md). A separate PRD, traceability ledger, ADR or test matrix remains conditional; the standard ECR requirements outcome is not.
+Distinguish **accepted**, **proposed** and **unknown** requirements. Declare readiness for design or implementation separately: a feature may have clear user behavior and still need an architectural choice before implementation. A short inline issue or conversation can be sufficient for a small change; a longer-lived cross-team contract belongs in an existing authoritative document. Write the requirements set in the ECR requirements section using the contract's full form when areas, dimensions or surface obligations are material and its compact form for a small local change, with [artifacts](../artifacts/SKILL.md) and authorized [coordination storage](../artifacts/references/storage/coordination.md). A separate PRD, traceability ledger, ADR or test matrix remains conditional; the standard ECR requirements outcome is not.
 
 ### Worked example: data export
 

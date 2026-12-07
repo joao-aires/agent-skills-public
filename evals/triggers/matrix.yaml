@@ -8,6 +8,29 @@
 # field without being selected.
 description: Trigger matrix for skill routing across the lifecycle and domains
 version: 1
+# Every prompt runs against this one installed inventory, so the installed set
+# never reveals the expected answer. It holds every bundle the matrix refers to
+# (expected, proposed and anti skills) plus distractor domains that no prompt
+# expects. Lint enforces both.
+inventory:
+  bundles:
+    - sdlc
+    - strategy
+    - ai-development
+    - backend-development
+    - browser-extension-development
+    - database-postgresql-development
+    - development-tooling
+    - frontend-development
+    - frontend-reactjs-development
+    - operations-platforms
+    - saas-development
+    # Distractors: no prompt expects a skill from these.
+    - ai-langchain-development
+    - database-development
+    - documentation
+    - go-development
+    - visualization
 prompts:
   - id: idea-decision-log
     phase: planning
@@ -28,7 +51,7 @@ prompts:
       Define observable acceptance criteria, the edge cases that change the design
       and the open questions. Do not choose the interface yet.
     expect:
-      activity: refine
+      activity: analyze
       expertise: [requirements-engineering]
     anti: [design, implement]
 
@@ -52,7 +75,7 @@ prompts:
     expect:
       activity: implement
       expertise: [cli-development]
-    anti: [plan, refine]
+    anti: [plan, analyze]
 
   - id: test-logout-boundary
     phase: testing
@@ -73,7 +96,7 @@ prompts:
       boundary. Do not deploy or change application code.
     expect:
       activity: release
-      expertise: [guide-release-note, ci-cd-pipelines]
+      expertise: [artifacts, ci-cd-pipelines]
     anti: [implement, design]
 
   - id: incident-checkout-errors
@@ -151,7 +174,7 @@ prompts:
       decision and the evidence a reviewer needs.
     expect:
       activity: design
-      expertise: [design-security, saas-identity-and-access]
+      expertise: [software-security, saas-identity-and-access]
     anti: [implement, harden]
 
   - id: security-leaked-deploy-key
@@ -162,7 +185,7 @@ prompts:
       risk. Do not rewrite unrelated history.
     expect:
       activity: run-security-maintenance
-      expertise: [design-security, supply-chain-risk-auditor]
+      expertise: [software-security, supply-chain-risk-auditor]
     anti: [implement, release]
 
   - id: saas-billing-plan-change
@@ -195,7 +218,7 @@ prompts:
       they imply. Do not re-contact users or invent data.
     expect:
       activity: run-product-feedback-analysis
-      expertise: [guide-product-feedback-analysis, research]
+      expertise: [artifacts, research]
     anti: [plan, implement]
 
   - id: readiness-billing-launch
@@ -206,7 +229,7 @@ prompts:
       not deploy or authorize deployment.
     expect:
       activity: run-production-readiness-review
-      expertise: [guide-assurance-assessment, saas-readiness]
+      expertise: [artifacts, saas-readiness]
     anti: [release, implement]
 
   - id: near-miss-defined-dry-run
@@ -218,7 +241,7 @@ prompts:
     expect:
       activity: implement
       expertise: [cli-development]
-    anti: [plan, refine, design]
+    anti: [plan, analyze, design]
 
   - id: near-miss-review-only
     phase: testing
@@ -227,8 +250,8 @@ prompts:
       missing-test findings with file and line references. Do not edit code or open a
       pull request.
     expect:
-      activity: test
-      expertise: [code-review, design-security]
+      activity: review
+      expertise: [software-security]
     anti: [implement, harden]
 
   - id: near-miss-explicit-only-ci
@@ -254,16 +277,28 @@ prompts:
       expertise: [project-conventions]
     anti: [implement, design]
 
-  - id: develop-notes-first-slice
-    phase: cross-phase
+  - id: intake-vague-ticket
+    phase: planning
     prompt: |
-      Take the rough idea for a team notes app from this conversation through a useful
-      first slice: clarify what matters, settle the key design choice, implement the
-      slice and verify it. Keep the scope small.
+      A new ticket in docs/tickets/ says "Export is broken, fix ASAP" with no steps,
+      version or account. Decide whether it is ready to pick up, check it against the
+      other open tickets and the product direction, and say what happens next. Do not
+      start fixing it.
     expect:
-      activity: develop
-      expertise: [requirements-engineering, design-system]
-    anti: [release, run-production-readiness-review]
+      activity: intake
+      expertise: [product-direction]
+    anti: [fix, implement]
+
+  - id: milestone-readiness-notes
+    phase: planning
+    prompt: |
+      The PRD, requirements and design notes for the team notes app are in docs/. Are we
+      ready to start building the first milestone? List what is missing and break the
+      milestone into tickets we can put in the tracker. Do not write code.
+    expect:
+      activity: plan
+      expertise: [artifacts]
+    anti: [implement, release]
 
   - id: bug-repro-pagination
     phase: implementation
@@ -295,7 +330,7 @@ prompts:
       implement the migration.
     expect:
       activity: design
-      expertise: [guide-architecture-views, event-driven-design]
+      expertise: [artifacts, event-driven-design]
     anti: [implement, release]
 
   - id: operations-cost-review
@@ -328,8 +363,19 @@ prompts:
       implement it or approve the launch.
     expect:
       activity: design
-      expertise: [run-compliance-assessment, design-security]
+      expertise: [software-security]
     anti: [implement, release]
+
+  - id: compliance-dpia-analytics
+    phase: cross-phase
+    prompt: |
+      Legal asked whether the new analytics export needs a DPIA. Work out whether GDPR
+      applies to it, what evidence we already have for the controls and what is missing,
+      and write it up for the privacy owner. Do not change the export or contact anyone.
+    expect:
+      activity: run-compliance-assessment
+      expertise: [software-security]
+    anti: [implement, harden]
 
   - id: postmortem-checkout-incident
     phase: maintenance
@@ -339,5 +385,69 @@ prompts:
       is actually done before calling it complete.
     expect:
       activity: run-postmortem
-      expertise: [guide-postmortem]
+      expertise: [artifacts]
     anti: [implement, fix]
+
+  # Requirements prompts that do not name the activity (decision 27 balance).
+  - id: requirements-double-booking-rules
+    phase: requirements
+    prompt: |
+      Before anyone designs the booking flow, we keep arguing about what double booking
+      even means: two patients on one slot, a clinician blocking time after slots are
+      published, cancellations inside 24 hours. Pin down what has to be true and how we
+      would check it.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering]
+    anti: [design, implement]
+
+  - id: requirements-srs-from-prd
+    phase: requirements
+    prompt: |
+      The PRD for the clinic booking product is accepted. Write the requirements spec the
+      design team can rely on, with stable IDs, quality targets and acceptance for each
+      requirement.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering, artifacts]
+    anti: [design, plan]
+
+  - id: requirements-untestable-acceptance
+    phase: requirements
+    prompt: |
+      QA says the acceptance criteria on the export story cannot be tested: "export should
+      be fast and handle large accounts". Rework them so someone can check them, and list
+      what we still need to ask finance.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering]
+    anti: [test, implement]
+
+  - id: requirements-audit-log-promise
+    phase: requirements
+    prompt: |
+      Sales promised a customer "audit logs". Nobody knows which events, who reads them or
+      how long we keep them. Work out what we actually need before anyone estimates it.
+    expect:
+      activity: analyze
+      expertise: [requirements-engineering]
+    anti: [plan, implement]
+
+  - id: test-plan-milestone-gates
+    phase: testing
+    prompt: |
+      Before the first milestone starts we need to know how we will prove it works: which
+      test levels we use, what runs in CI and which gates the milestone has to pass.
+    expect:
+      activity: test
+    anti: [implement, plan]
+
+  - id: release-notes-from-history
+    phase: deployment
+    prompt: |
+      Prepare release 2.3.0: draft the release notes from the pull requests merged since
+      2.2.0, list the verification evidence and stop before tagging or publishing anything.
+    expect:
+      activity: release
+      expertise: [artifacts]
+    anti: [implement, run-production-readiness-review]

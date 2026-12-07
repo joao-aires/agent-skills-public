@@ -113,7 +113,11 @@ def check_links(root):
     retired = old_names - current
     # These nouns remain valid artifact or concept names after their former
     # skill was renamed or merged. Link resolution still catches stale paths.
-    ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness"}
+    # "develop" and "refine" are also ordinary verbs, and "design-system" is the
+    # common UI term for a component and token library.
+    word_names = {"develop", "refine", "design-system"}
+    ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness",
+                 *word_names}
     for asset in sorted([*(root / "docs/diagrams").glob("*.mmd"),
                          *(root / "docs/images").glob("*.svg")]):
         text = asset.read_text()
@@ -124,11 +128,24 @@ def check_links(root):
     for document in documents:
         if document.name in {"migration.md", "maintainer-reference.md"}:
             continue
+        # Decision records and the changelog are history: they name what changed.
+        if document == root / "CHANGELOG.md" or (root / "docs/decisions") in document.parents:
+            continue
         body = prose(document.read_text())
         # External primary-source URLs may contain legacy names as URL path
         # segments (e.g. a provider's /backup-recovery/ page); these are not
         # references to the repository's skill inventory.
         prose_without_urls = re.sub(r"https?://[^\s)]+", "", body)
+        # Retired names that are also ordinary words or other tools' terms (a git
+        # branch, a strategy mode) are flagged only where they read as a skill: a
+        # skill folder in a path, `name` beside skill/activity/method, a verb such
+        # as "use `name`", or `name` offered as an alternative to another skill.
+        for old in sorted(retired & word_names):
+            q = r"`/?" + re.escape(old) + r"`"
+            pattern = (r"skills/" + re.escape(old) + r"/|" + q + r"\s+(?:skill|activity|method)\b|"
+                       r"\b(?:use|run|invoke|see|read|call)\s+(?:the\s+)?" + q + r"|" + q + r"\s+or\s+`")
+            if re.search(pattern, prose_without_urls, re.I):
+                errors.append(f"{document.relative_to(root)}: obsolete skill name {old}")
         for old in sorted(retired - ambiguous):
             # Catch skill identities in prose as well as backticks. The migration
             # table is the authority; ordinary words like "interaction design"
@@ -224,12 +241,12 @@ def check_package_links(package, local_names, notices):
     package = package.resolve()
     queue = [*package.glob("*.md"), *(package / "skills" / n / "SKILL.md" for n in local_names)]
     framing = {
-        "workflow-framing": ["../activity-system/SKILL.md"],
+        "workflow-framing": ["../system/SKILL.md"],
         "composition-framing": ["../../README.md"],
         "frontend-framing": ["../frontend-conventions/SKILL.md"],
         "backend-framing": ["../backend-conventions/SKILL.md"],
         "ai-framing": ["../ai-conventions/SKILL.md"],
-        "implementation-entrypoint": ["../activity-system/SKILL.md", "../git-contributions/SKILL.md", "../test/SKILL.md"],
+        "implementation-entrypoint": ["../system/SKILL.md", "../git-contributions/SKILL.md", "../test/SKILL.md"],
     }
     for notice in notices:
         skill = package / "skills" / notice["installed_skill"]
