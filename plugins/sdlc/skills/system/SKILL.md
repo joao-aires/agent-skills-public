@@ -1,6 +1,6 @@
 ---
 name: system
-description: Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.
+description: Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), run review, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.
 user-invocable: true
 metadata:
   kind: system
@@ -30,6 +30,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Decide whether to hand bounded work to another context | [Delegation](references/delegation.md) |
 | Start a delegate, review it per task and close it | [Dispatch](references/dispatch.md) |
 | Write or read a work order, return record, evidence block, decision request, outcome or risk tier | [Factory ports](references/ports/README.md) |
+| Learn from an agent run that went wrong or stopped early, or decide what to watch when managing agents | [Run review](references/run-review.md) |
 | Order implementation work and its checks | [Implementation preparation](references/implementation-preparation.md) |
 | Report review findings | [Review findings](references/review-findings.md) |
 | Select supporting methods and handle absent expertise | [Composition](references/composition.md) |
