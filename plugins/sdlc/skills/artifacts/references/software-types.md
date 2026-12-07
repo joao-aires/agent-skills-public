@@ -40,6 +40,19 @@ Record the durable component inventory in the software design description, `docs
 
 `setup` and `project-conventions` establish or verify this inventory. `design` reads it before asking the user to classify the work again.
 
+## Required design sections by type
+
+The software type decides which sections of the [software design description](types/sdd.md) and which other standing documents a component needs. Every component needs SDD chapters 1, 3, 5 and 9 at a depth that fits its size; the rows add what the type requires on top. A section that does not apply gets one line with the reason.
+
+| Type | SDD sections required | Other standing documents |
+| --- | --- | --- |
+| Frontend | Building blocks for screens and state; runtime views for the critical journeys; cross-cutting concepts for client state, offline behavior and error handling | [UX/UI design specification](types/design-spec.md); the [API specification](types/api-spec.md) it consumes; accessibility and performance targets in the [SRS](types/srs.md) |
+| Backend | The [data model](types/data-model.md) (domain model and ownership); identity and permissions (the permission model) in cross-cutting concepts; the integrations section; [state machines](types/state-machine.md) for long-lived workflows; the deployment view | [API specification](types/api-spec.md) for every interface it exposes; [security and privacy design](types/security-and-privacy.md) when it holds personal or sensitive data |
+| AI | The AI design section in cross-cutting concepts: prompts and their versions, context and retrieval, tools and their authority, model and provider choice with fallback, evaluation, cost and latency budget, failure behavior; runtime views for a tool call and a failure path | Evaluation sets, graders and metrics in the [test plan](types/test-plan.md); data sent to models, retention and tool authority in the [security and privacy design](types/security-and-privacy.md) |
+| Library/CLI | The public interface and its versioning policy in building blocks; distribution and supported platforms as the deployment view | The command or package surface in the [API specification](types/api-spec.md); a [compatibility matrix](types/compatibility-matrix.md) |
+
+The type files below say what a design record must show for one change. This table says what the standing design description must hold for the product.
+
 ## Type versus constraint
 
 A **constraint** is an extra requirement from a platform, domain or product. It does not create a new type and does not get its own artifact contract.

@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "e8756d3b",
+  "digest": "ca0f99fe",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -2336,7 +2336,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": false,
-   "description": "Shared artifact model for Conditor, with one reference per artifact type holding its contract, writing guide and example. Covers the standing documents (product requirements document or PRD, software requirements specification or SRS, software design description or SDD with its C4, sequence, state-machine and data-model views, API specification such as OpenAPI, AsyncAPI, GraphQL SDL or an MCP schema, security and privacy design with its threat analysis, test plan, UX/UI design specification, architecture decision records or ADRs, project plan, and the developer guide: README and CONTRIBUTING), the change records (engineering change record or ECR, issue, pull request, release note), supporting records (roadmap, product feedback analysis, research report, RFC, design proposal, compatibility matrix, assurance assessment, guide) and operations records (runbook, incident record, postmortem). Also owns homes and storage, the quality bar, assurance, the catalog, diagram lifecycle and software types. Use it to choose, write, place or check any of these documents, or when a discussion produces a topic that needs a home in one of them.",
+   "description": "Shared artifact model: one reference per artifact type with its contract, writing guide and example. Standing documents: PRD, software requirements specification (SRS), software design description (SDD, arc42) with C4, sequence, state-machine and data-model views, API specification (OpenAPI, AsyncAPI, GraphQL SDL, MCP schema), security and privacy design with threat analysis, test plan, UX/UI design spec, ADRs, project plan, and the developer guide (README and CONTRIBUTING). Change records: ECR, issue, pull request, release note. Also roadmap, product feedback analysis, research report, RFC, design proposal, compatibility matrix, assurance assessment, guide, runbook, incident record and postmortem. Owns homes, storage, the quality bar, assurance, the catalog, diagram lifecycle and software types. Use it to choose, write, place or check any of these documents, or when a discussion produces a topic that needs a home in one.",
    "path": "plugins/sdlc/skills/artifacts/SKILL.md",
    "group": "sdlc system",
    "constraints": {
@@ -4583,7 +4583,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-    "line": 108
+    "line": 105
    },
    "note": "linked capability"
   },
@@ -6023,7 +6023,7 @@
    "from": "artifacts",
    "to": "system",
    "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-   "line": 35
+   "line": 32
   },
   {
    "from": "design",

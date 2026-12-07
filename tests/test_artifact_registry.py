@@ -73,6 +73,15 @@ class ArtifactConsistencyTests(unittest.TestCase):
         finally:
             stray.unlink()
 
+    def test_catalog_shows_the_standing_set_and_topic_routing(self):
+        module = load_registry_module()
+        standing = [e['type'] for e in module.load() if e['set'] == 'standing']
+        self.assertEqual(sorted(standing), sorted(module.STANDING_ORDER))
+        text = module.CATALOG.read_text()
+        for heading in ('### The standing set', '### Change records', '### Topic-to-document routing'):
+            self.assertIn(heading, text)
+        self.assertIn('no topic documents', text.lower())
+
     def test_no_artifact_guide_skills_remain(self):
         self.assertEqual(sorted(SKILLS.glob('guide-*/SKILL.md')), [])
 

@@ -24,6 +24,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - The activity system skill is renamed `system`. It now also owns the phase handoff matrix, and its reading path lists the delegation, implementation preparation and review findings references. See [migration](docs/migration.md#local-skill-naming).
 - The artifact system skill is renamed `artifacts`. See [migration](docs/migration.md#local-skill-naming).
 - The artifact guide skills are folded into `artifacts`. Each artifact type now has one reference holding its contract, writing guide, readiness checks and example, with a field table naming the standard it follows, the question it answers, what it absorbs, its default home, its status and the activity that writes it. The architecture set is renamed the software design description and follows the arc42 chapters. The catalog's type table is generated from the registry, and `kind: guide` is retired. See [migration](docs/migration.md#artifact-guides-become-type-references).
+- The artifact catalog separates standing documents from change records, gives a one-page view of the standing set (generated from the type references), routes topics to the document that owns them and states that there are no topic documents. Software types now say which design description sections and standing documents each component type requires.
 
 ## Versioning
 

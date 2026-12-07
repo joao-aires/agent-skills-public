@@ -31,6 +31,9 @@ FIELDS = ('Set', 'Standard', 'Answers', 'Absorbs', 'Default home', 'Status', 'Wr
 SECTIONS = ('## Reader questions', '## Contract', '## Readiness checks', '## Handoff', '## Example')
 NOT_TYPES = {'README.md', 'TEMPLATE.md'}
 BLOCKS = ('standing-set', 'all-types')
+# The standing set reads in the order a product is described (decision 21).
+STANDING_ORDER = ('prd', 'srs', 'sdd', 'api-spec', 'security-and-privacy', 'test-plan',
+                  'design-spec', 'adr', 'project-plan', 'repository-readme')
 
 
 def load():
@@ -66,6 +69,8 @@ def validate():
             errors.append(f'{name}: unknown set {entry.get("set")!r}')
         if entry.get('plane') not in PLANES:
             errors.append(f'{name}: unknown plane {entry.get("plane")!r}')
+        if entry.get('set') == 'standing' and name not in STANDING_ORDER:
+            errors.append(f'{name}: standing document missing from STANDING_ORDER')
         reference = entry.get('reference')
         if bool(reference) == bool(entry.get('guidance')):
             errors.append(f'{name}: needs exactly one of reference or guidance')
@@ -120,16 +125,20 @@ def blocks():
                 '| --- | --- | --- | --- | --- | --- |']
     every = ['| Plane | Type | Set | Holds | Reference or guidance |',
              '| --- | --- | --- | --- | --- |']
-    for entry in entries:
+    rank = {name: index for index, name in enumerate(STANDING_ORDER)}
+    for entry in sorted(entries, key=lambda e: rank.get(e['type'], len(rank))):
         reference = entry.get('reference')
-        values = fields(ARTIFACTS / reference) if reference else {}
-        label = f'[{entry["name"]}]({reference})' if reference else entry['name']
         if entry['set'] == 'standing' and reference:
+            values = fields(ARTIFACTS / reference)
+            label = f'[{entry["name"]}]({reference})'
             standing.append('| ' + ' | '.join([
                 label, rebase(values.get('Answers', '')), entry['holds'],
                 rebase(values.get('Default home', '')), rebase(values.get('Written by', '')),
                 rebase(values.get('Standard', '')),
             ]) + ' |')
+    for entry in entries:
+        reference = entry.get('reference')
+        values = fields(ARTIFACTS / reference) if reference else {}
         set_label = rebase(values['Set']) if values.get('Set') else entry.get('set_label', SETS[entry['set']])
         every.append('| ' + ' | '.join([
             entry['plane'], entry['name'], set_label, entry['holds'],
