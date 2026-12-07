@@ -134,7 +134,15 @@ class CollectionTests(unittest.TestCase):
             built = root / "built"
             shutil.copytree(root / "plugins", built)
             (built / "example/UPSTREAM-NOTICES.json").write_text('[]')
+            claude = built / "example/.claude-plugin/plugin.json"
+            claude.parent.mkdir()
+            claude.write_text('{}')
             self.assertFalse(collection.check_built(root, built)[0])
+            claude.write_text('{"name": "example"}')
+            self.assertTrue(any("differs" in e for e in collection.check_built(root, built)[0]))
+            claude.unlink()
+            self.assertTrue(any("missing .claude-plugin" in e for e in collection.check_built(root, built)[0]))
+            claude.write_text('{}')
             (built / "example/skills/local/resource.txt").unlink()
             (built / "example/skills/old-name").mkdir()
             errors, _ = collection.check_built(root, built)
@@ -154,6 +162,8 @@ class CollectionTests(unittest.TestCase):
             built = root / 'built'
             shutil.copytree(root / 'plugins/workflow', built / 'workflow')
             (built / 'workflow/UPSTREAM-NOTICES.json').write_text('[]')
+            (built / 'workflow/.claude-plugin').mkdir()
+            (built / 'workflow/.claude-plugin/plugin.json').write_text('{}')
             self.assertFalse(collection.check_built(root, built, ['workflow'])[0])
             self.assertTrue(collection.check_built(root, built)[0])
             shutil.copytree(root / 'plugins/technical', built / 'technical')
