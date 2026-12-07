@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "0170f597",
+  "digest": "f450301c",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -3112,7 +3112,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.",
+   "description": "Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.",
    "path": "plugins/sdlc/skills/system/SKILL.md",
    "group": "sdlc system",
    "constraints": {
@@ -4569,7 +4569,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/SKILL.md",
-    "line": 95
+    "line": 96
    },
    "note": "linked capability"
   },
@@ -6407,13 +6407,13 @@
    "from": "system",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/system/SKILL.md",
-   "line": 40
+   "line": 41
   },
   {
    "from": "system",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/system/SKILL.md",
-   "line": 66
+   "line": 67
   },
   {
    "from": "test",

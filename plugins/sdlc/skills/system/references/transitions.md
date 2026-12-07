@@ -78,6 +78,8 @@ Do not let an aside silently change the phase. If it changes a design premise, s
 
 ## Stopping points
 
+Each activity states its stopping point in its own words. A return reports it with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`.
+
 - **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected.
 - **Plan** stops at the requested planning result: a decision to proceed, investigate or defer, milestones, a readiness answer or a breakdown into tickets.
 - **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.

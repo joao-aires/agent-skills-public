@@ -92,6 +92,8 @@ The phase boundary is what makes the handoff testable: if the next delegate can 
 
 A repair loop stays inside its phase. A new phase, or a decision reopened by later evidence, starts a new delegate for the affected phase.
 
+Record each delegated work order as a [claim record](ports/README.md#claim-record) in this section, and update it on dispatch and on return.
+
 Use a single session end-to-end when the work is small or the client has no separate contexts; record that the phases shared context. [Delegation](delegation.md) owns the envelope, independence and degradation.
 
 ## Reopen protocol

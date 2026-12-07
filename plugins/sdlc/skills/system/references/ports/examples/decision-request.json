@@ -1,0 +1,14 @@
+{
+  "question": "Should a denied export be recorded in the security log instead of the audit log?",
+  "thread": "T2 export panel · implementation",
+  "context": "REQ-13 forbids an audit row on denial, but the audit contract says every export attempt is logged.",
+  "evidence": ["docs/srs.md#REQ-13", "docs/design/sdd.md#audit-contract"],
+  "options": [
+    {"option": "Log denials to the security log only", "tradeoffs": "Meets REQ-13; the audit contract needs a one-line amendment."},
+    {"option": "Log denials to the audit log with a denied flag", "tradeoffs": "Keeps the contract; REQ-13 must change and reports must filter the flag."}
+  ],
+  "recommendation": {"option": "Log denials to the security log only", "reason": "Smaller change, and the security log already records permission failures."},
+  "blocks": "The denial path of the export handler",
+  "continues": "The authorized export path and its tests",
+  "owner": "product owner for exports"
+}

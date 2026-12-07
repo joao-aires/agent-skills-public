@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "risk-tier.schema.json",
+  "title": "Risk assessment",
+  "description": "The risk tier assigned to one ticket or work order, with the factors that set it. Intake assigns it; later stages read it to decide how much review and evidence they need. A host may raise a tier but should not lower one without a recorded reason.",
+  "type": "object",
+  "required": ["tier", "factors", "rationale"],
+  "properties": {
+    "tier": {"$ref": "#/$defs/tier"},
+    "factors": {
+      "type": "array",
+      "description": "What the change touches. Any of persistent-data, money, security, privacy, production-access or irreversible sets the tier to R3.",
+      "items": {"$ref": "#/$defs/factor"},
+      "uniqueItems": true
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One or two sentences on why this tier, naming the surface and the rollback path."
+    },
+    "assessed_by": {
+      "type": "string",
+      "description": "Who or what assigned the tier: a person, an intake run or a host rule."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["factors"],
+        "properties": {"factors": {"contains": {"enum": ["persistent-data", "money", "security", "privacy", "production-access", "irreversible"]}}}
+      },
+      "then": {"properties": {"tier": {"const": "R3"}}}
+    }
+  ],
+  "patternProperties": {"^x-": {}},
+  "unevaluatedProperties": false,
+  "$defs": {
+    "tier": {
+      "title": "Tier",
+      "description": "How consequential the change is. The tier sets the minimum review and evidence; project policy may ask for more.",
+      "oneOf": [
+        {
+          "const": "R0",
+          "title": "Trivial and reversible",
+          "description": "No behavior change, or a change that cannot affect users: wording, comments, formatting, an internal note.",
+          "x-review": "Automated checks; independent review may be sampled",
+          "x-evidence": "Checks pass at the head revision",
+          "x-merge": "May merge under the host's eligibility policy"
+        },
+        {
+          "const": "R1",
+          "title": "Contained",
+          "description": "A behavior change inside one component, with no stored data, money, security or privacy effect, and a simple rollback.",
+          "x-review": "One independent review of the diff",
+          "x-evidence": "Tests for the changed behavior; checks green at the head revision",
+          "x-merge": "May merge under the host's eligibility policy after the review"
+        },
+        {
+          "const": "R2",
+          "title": "Significant",
+          "description": "Crosses a component boundary, changes a public contract or a user-visible flow, or needs a reversible migration.",
+          "x-review": "Independent review plus a person's approval of the exact commit",
+          "x-evidence": "Acceptance verified by someone other than the author, including failure paths; rollback stated",
+          "x-merge": "A person approves the pinned commit"
+        },
+        {
+          "const": "R3",
+          "title": "Consequential",
+          "description": "Touches stored data, money, security, privacy or production access, or cannot be undone.",
+          "x-review": "Independent review, the security or privacy method where it applies, and approval by the named owner of the exact commit",
+          "x-evidence": "Independent verification including denial and failure paths; migration dry run or recovery path tested; observation after release",
+          "x-merge": "The named owner approves the pinned commit; no automatic merge"
+        }
+      ]
+    },
+    "factor": {
+      "title": "Factor",
+      "description": "A property of the change that raises its tier.",
+      "oneOf": [
+        {"const": "none", "description": "No behavior change"},
+        {"const": "contained-behavior", "description": "Behavior changes inside one component"},
+        {"const": "user-visible", "description": "Changes what a user sees or does"},
+        {"const": "cross-component", "description": "Changes a seam between components"},
+        {"const": "public-contract", "description": "Changes an API, schema, event or file format others rely on"},
+        {"const": "persistent-data", "description": "Changes stored data or its schema in a way that could lose or corrupt it"},
+        {"const": "money", "description": "Affects billing, payments or cost commitments"},
+        {"const": "security", "description": "Affects identity, permissions, secrets or a trust boundary"},
+        {"const": "privacy", "description": "Affects personal data collection, use, retention or exposure"},
+        {"const": "production-access", "description": "Needs credentials or actions against a production system"},
+        {"const": "irreversible", "description": "Cannot be rolled back, such as a destructive migration or an external send"}
+      ]
+    }
+  }
+}

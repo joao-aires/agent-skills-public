@@ -41,6 +41,7 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Grader contract self-test | `npm --prefix evals test` |
 | Deterministic eval gate (needs OpenCode and a model) | `npm --prefix evals run eval:ci` |
 | Artifact/contract/guide registry | `python scripts/artifact_registry.py --check` |
+| Factory port schemas, examples and field tables | `python scripts/ports.py --check` |
 | Skill graph freshness | `python scripts/skill_graph.py --check` |
 | Skill classification inventory | `python scripts/skill_map.py --inventory` |
 | Packaging and validation regressions | `python -m unittest discover -s tests -v` |

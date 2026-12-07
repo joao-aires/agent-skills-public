@@ -13,7 +13,7 @@ Every finding answers four questions. A finding that omits one is not ready to r
 | **Fix** | What is the smallest correct change? | The change that addresses the cause without widening scope. Name alternatives only when the choice is consequential. |
 | **If we skip it** | What happens if this ships unchanged? | The consequence, its likelihood or trigger, and who owns the decision to accept it. |
 
-Keep severity and location as the finding's envelope. [Implement](../../implement/SKILL.md#review-before-pushing) asks for severity, location, impact and fix; this contract explains what "impact" and "fix" must contain. Follow the repository's existing severity labels rather than inventing another scale.
+The [finding](ports/README.md#finding) record in the evidence block port defines the fields, and `not_checked` in the [evidence block](ports/README.md#evidence-block) carries the limits below. This reference explains what each part must contain. Keep severity and location as the finding's envelope. [Implement](../../implement/SKILL.md#review-before-pushing) asks for severity, location, impact and fix; this contract explains what "impact" and "fix" must contain. Follow the repository's existing severity labels rather than inventing another scale.
 
 ## Close with what was not checked
 

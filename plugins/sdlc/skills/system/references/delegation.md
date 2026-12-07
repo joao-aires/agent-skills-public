@@ -21,18 +21,9 @@ Do not delegate an acceptance, a scope change, the authorization for a merge or 
 
 ## The envelope
 
-Send pointers and permissions, not a transcription. The delegate reads the sources itself.
+Send pointers and permissions, not a transcription. The delegate reads the sources itself. The envelope is a [work order](ports/README.md#work-order): thread and phase, objective, inputs at a named revision, acceptance, risk tier, workspace and write scope, authority, stopping point and the return expected. The schema owns the full field list.
 
-| Field | Content |
-| --- | --- |
-| Thread | The work item and its current phase, not the delegate's identity |
-| Outcome | What is true when the work is done, in observable terms |
-| Inputs | Accepted artifacts, their paths and the revision checked |
-| Acceptance | The checks that will judge the result |
-| Workspace | Worktree or branch, write scope, and the files or decisions not to touch |
-| Return | The artifact, commit or PR, plus evidence, deviations and open questions |
-
-An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope. [Handoff](handoff.md#delegation-envelope) owns the record side of the same fields.
+An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope. [Handoff](handoff.md#delegation-envelope) explains why thread and revision are the fields most often lost.
 
 Execution mechanics — the dispatch prompt, per-task review and return record — are in [dispatch](dispatch.md).
 
@@ -59,9 +50,9 @@ Keep that state append-only and small, in the change record or the pull-request 
 
 ## What comes back
 
-A result, not a narrative: the output, the evidence at a named revision, deviations from the envelope, open questions and the next decision the work exposes. Keep it short enough to act on without reading the whole transcript.
+A result, not a narrative: a [return record](ports/README.md#return-record) with the output, the [evidence](ports/README.md#evidence-block) at a named revision, the stage outcome, deviations from the envelope and open questions. Keep it short enough to act on without reading the whole transcript.
 
-When the delegate is blocked by a decision, it returns a **decision request**: the question, the options with their trade-offs, a recommendation and what is blocked. It stops there. It does not choose, and it does not implement the option it prefers.
+When the delegate is blocked by a decision, it returns a [decision request](ports/README.md#decision-request) and stops there. It does not choose, and it does not implement the option it prefers.
 
 ## Independence
 

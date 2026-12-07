@@ -34,6 +34,7 @@ python scripts/validate_plugins.py
 python scripts/check_collection.py
 npm --prefix evals run lint
 python scripts/artifact_registry.py --check
+python scripts/ports.py --check
 python scripts/skill_map.py --inventory
 # Regenerate a Mermaid diagram (requires Node/npx and a local Chrome):
 # PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
