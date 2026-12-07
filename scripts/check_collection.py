@@ -304,6 +304,9 @@ def check_built(root, built, selected=None):
                     errors.append(f"{plugin}: changed/missing plugin manifest")
             elif not copy.exists() or copy.read_bytes() != path.read_bytes():
                 errors.append(f"{plugin}: changed/missing local resource {path.relative_to(source)}")
+        for nested in target.rglob(".claude-plugin"):
+            if nested.parent != target:
+                errors.append(f"{plugin}: nested plugin manifest directory {nested.relative_to(target)}")
         claude = target / ".claude-plugin" / "plugin.json"
         root_manifest = target / "plugin.json"
         if not claude.is_file() or not root_manifest.is_file():
