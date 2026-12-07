@@ -211,6 +211,22 @@ class CollectionTests(unittest.TestCase):
             errors, _ = collection.check_links(root)
             self.assertTrue(any('detail.md: missing absent.md' in error for error in errors))
 
+    def test_word_like_retired_names_fail_only_as_skill_references(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_depot(root)
+            self.fixture(root)
+            current = root / 'plugins/example/skills/implement'
+            current.mkdir(parents=True)
+            (current / 'SKILL.md').write_text('# Implement\n')
+            (root / 'docs/migration.md').write_text('| `develop` | `implement` |\n')
+            # A git branch or a mode named develop is not a skill reference.
+            (root / 'docs/usage.md').write_text('# Start\nThe `develop` branch integrates work. The `develop` mode revises a thesis.\n')
+            self.assertFalse([e for e in collection.check_links(root)[0] if 'develop' in e])
+            for text in ('Use `develop` for this.', 'The `develop` activity.', 'In `develop` or `implement`.'):
+                (root / 'docs/usage.md').write_text('# Start\n' + text + '\n')
+                self.assertTrue(any('obsolete skill name develop' in e for e in collection.check_links(root)[0]), text)
+
     def test_diagrams_must_not_name_retired_skills(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

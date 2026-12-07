@@ -115,8 +115,9 @@ def check_links(root):
     # skill was renamed or merged. Link resolution still catches stale paths.
     # "develop" and "refine" are also ordinary verbs, and "design-system" is the
     # common UI term for a component and token library.
+    word_names = {"develop", "refine", "design-system"}
     ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness",
-                 "develop", "refine", "design-system"}
+                 *word_names}
     for asset in sorted([*(root / "docs/diagrams").glob("*.mmd"),
                          *(root / "docs/images").glob("*.svg")]):
         text = asset.read_text()
@@ -135,6 +136,16 @@ def check_links(root):
         # segments (e.g. a provider's /backup-recovery/ page); these are not
         # references to the repository's skill inventory.
         prose_without_urls = re.sub(r"https?://[^\s)]+", "", body)
+        # Retired names that are also ordinary words or other tools' terms (a git
+        # branch, a strategy mode) are flagged only where they read as a skill: a
+        # skill folder in a path, `name` beside skill/activity/method, a verb such
+        # as "use `name`", or `name` offered as an alternative to another skill.
+        for old in sorted(retired & word_names):
+            q = r"`/?" + re.escape(old) + r"`"
+            pattern = (r"skills/" + re.escape(old) + r"/|" + q + r"\s+(?:skill|activity|method)\b|"
+                       r"\b(?:use|run|invoke|see|read|call)\s+(?:the\s+)?" + q + r"|" + q + r"\s+or\s+`")
+            if re.search(pattern, prose_without_urls, re.I):
+                errors.append(f"{document.relative_to(root)}: obsolete skill name {old}")
         for old in sorted(retired - ambiguous):
             # Catch skill identities in prose as well as backticks. The migration
             # table is the authority; ordinary words like "interaction design"
