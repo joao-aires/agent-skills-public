@@ -8,6 +8,29 @@
 # field without being selected.
 description: Trigger matrix for skill routing across the lifecycle and domains
 version: 1
+# Every prompt runs against this one installed inventory, so the installed set
+# never reveals the expected answer. It holds every bundle the matrix refers to
+# (expected, proposed and anti skills) plus distractor domains that no prompt
+# expects. Lint enforces both.
+inventory:
+  bundles:
+    - sdlc
+    - strategy
+    - ai-development
+    - backend-development
+    - browser-extension-development
+    - database-postgresql-development
+    - development-tooling
+    - frontend-development
+    - frontend-reactjs-development
+    - operations-platforms
+    - saas-development
+    # Distractors: no prompt expects a skill from these.
+    - ai-langchain-development
+    - database-development
+    - documentation
+    - go-development
+    - visualization
 prompts:
   - id: idea-decision-log
     phase: planning

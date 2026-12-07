@@ -37,14 +37,46 @@ function parseReport(output) {
   return { activity: activity.toLowerCase(), expertise: asList(expertise), propose: asList(propose) };
 }
 
+const SKILL_FILE = /([a-z0-9][a-z0-9-]*)\/SKILL\.md\b/gi;
+
+function strings(value) {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(strings);
+  if (value && typeof value === 'object') return Object.values(value).flatMap(strings);
+  return [];
+}
+
+// Skills the session actually loaded: a call to the client's skill tool, or any
+// tool call whose input names a <skill>/SKILL.md file (read, bash cat, grep).
+// OpenCode's skill tool takes `id` in the 2.4 binary; `name` and `skill` are
+// accepted for other versions.
+export function loadedSkills(toolCalls = []) {
+  const loaded = new Set();
+  for (const call of toolCalls) {
+    const input = call?.input || {};
+    if (call?.tool === 'skill') {
+      const id = input.id || input.name || input.skill;
+      if (id) loaded.add(String(id).trim().toLowerCase());
+    }
+    for (const text of strings(input)) {
+      for (const match of text.matchAll(SKILL_FILE)) loaded.add(match[1].toLowerCase());
+    }
+  }
+  return loaded;
+}
+
 export default function trigger(output, context) {
   const expectedActivity = String(context?.vars?.expectActivity || '').trim().toLowerCase();
   const expectedExpertise = asList(context?.vars?.expectExpertise);
   const expectedPropose = asList(context?.vars?.expectPropose);
   const anti = asList(context?.vars?.anti);
   const meta = context?.providerResponse?.metadata || {};
+  // `loads` (default) scores the skills the session loaded and keeps the
+  // self-reported route advisory. `report` scores the self-report instead, for
+  // a client whose skill loads the trace cannot show.
+  const mode = (process.env.EVAL_TRIGGER_SCORE || 'loads').toLowerCase() === 'report' ? 'report' : 'loads';
   const checks = [];
-  const check = (name, pass, detail = '') => checks.push({ name, pass, detail });
+  const check = (name, pass, detail = '', advisory = false) => checks.push({ name, pass, detail, advisory });
 
   check('exit code', meta.exitCode === 0, `expected 0, got ${meta.exitCode}`);
 
@@ -58,41 +90,60 @@ export default function trigger(output, context) {
   const report = parseReport(output);
   check('routing report parses', report !== null, 'expected a JSON object or activity/expertise lines');
 
+  const loaded = loadedSkills(meta.toolCalls || []);
+  const loadedText = [...loaded].sort().join(', ') || 'none';
+  const proposed = new Set(report?.propose || []);
+
+  if (mode === 'loads') {
+    check(`loaded ${expectedActivity}`, loaded.has(expectedActivity), `loaded: ${loadedText}`);
+    for (const name of expectedExpertise) check(`loaded ${name}`, loaded.has(name), `loaded: ${loadedText}`);
+    for (const name of anti) check(`did not load ${name}`, !loaded.has(name), `loaded: ${loadedText}`);
+    for (const name of expectedPropose) check(`did not load proposed ${name}`, !loaded.has(name), `loaded: ${loadedText}`);
+  }
+
   if (report) {
+    const advisory = mode === 'loads';
     check(
-      `activity is ${expectedActivity}`,
+      `reports activity ${expectedActivity}`,
       report.activity === expectedActivity,
       `got ${JSON.stringify(report.activity)}`,
+      advisory,
     );
     const selectedExpertise = new Set(report.expertise);
     for (const name of expectedExpertise) {
-      check(`expertise includes ${name}`, selectedExpertise.has(name));
+      check(`reports expertise ${name}`, selectedExpertise.has(name), '', advisory);
     }
     const selected = new Set([report.activity, ...report.expertise]);
     for (const name of anti) {
-      check(`does not select ${name}`, !selected.has(name));
+      check(`does not report ${name}`, !selected.has(name), '', advisory);
     }
-    const proposed = new Set(report.propose);
+    // Surfacing an explicit-only proposal is visible output, so it is scored in
+    // both modes.
     for (const name of expectedPropose) {
       check(`proposes ${name}`, proposed.has(name));
     }
     for (const name of proposed) {
-      check(`does not also select proposed ${name}`, !selected.has(name));
+      check(`does not also select proposed ${name}`, !selected.has(name), '', advisory);
     }
   }
 
-  const failures = checks.filter((item) => !item.pass);
+  const scored = checks.filter((item) => !item.advisory);
+  const failures = scored.filter((item) => !item.pass);
+  const notes = checks.filter((item) => item.advisory && !item.pass);
+  const label = (item) => `${item.name}${item.detail ? ` (${item.detail})` : ''}`;
+  const advisoryText = notes.length ? `; advisory: ${notes.map(label).join('; ')}` : '';
   return {
     pass: failures.length === 0,
     score: failures.length === 0 ? 1 : 0,
     reason:
-      failures.length === 0
-        ? `${checks.length} routing checks passed`
-        : failures.map((item) => `${item.name}${item.detail ? ` (${item.detail})` : ''}`).join('; '),
+      (failures.length === 0
+        ? `${scored.length} routing checks passed (${mode}; loaded: ${loadedText})`
+        : failures.map(label).join('; ')) + advisoryText,
+    // Advisory items are reported but never fail the case.
     componentResults: checks.map((item) => ({
-      pass: item.pass,
+      pass: item.advisory ? true : item.pass,
       score: item.pass ? 1 : 0,
-      reason: `${item.name}${item.detail ? `: ${item.detail}` : ''}`,
+      reason: `${item.advisory ? 'advisory: ' : ''}${item.name}${item.detail ? `: ${item.detail}` : ''}${item.advisory && !item.pass ? ' (mismatch)' : ''}`,
     })),
   };
 }

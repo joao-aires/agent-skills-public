@@ -42,8 +42,12 @@ rather than start it.
 The lane is manual and outside the case cap and the PR gate. `promptfooconfig.triggers.yaml` uses the
 existing OpenCode provider and the same model. `scripts/trigger-matrix.mjs` is both the lint and the
 promptfoo test source: it checks unique ids, known skill ids, activity kinds, lifecycle phases, anti
-entries, explicit-only proposals and phase coverage, then emits tests tagged `gate: manual`. It also selects the bundles needed
-for each expected activity and expertise, so a domain skill is visible without loading every package.
+entries, explicit-only proposals and phase coverage, then emits tests tagged `gate: manual`.
+
+Every prompt runs against one fixed inventory, `inventory.bundles` in the matrix, so the installed set
+never reveals the expected answer. Lint requires the inventory to contain every bundle the matrix refers
+to (expected, proposed and anti skills) and at least three distractor bundles that no prompt expects.
+`node scripts/bundles.mjs --triggers` prints the set to build.
 
 Run the structural check without a model:
 
@@ -59,12 +63,21 @@ A model run is optional and never required for lint. When OpenCode and a model a
 npx promptfoo eval -c evals/promptfooconfig.triggers.yaml --filter-metadata gate=manual --no-cache --no-write --no-share
 ```
 
-The prompt asks for a routing report only, and the assertion fails if the workspace changed, the report
-selects an anti skill, or it omits a required explicit-only proposal. It does not prove that the agent
-would choose the same route while doing the work,
-that a description is unambiguous to every model, or that the selected expertise is applied well. Treat a
-run as one model's routing observation at a recorded revision, not as a calibrated score. Use it to find
-description collisions and near-miss failures; keep behavioral evidence in the deterministic cases.
+The prompt asks the agent to load the skills it would use and then report its route as JSON, without
+changing files. The assertion scores what the session loaded, read from the trace's tool calls: a call to
+the skill tool (OpenCode 2.4 takes `id`; `name` is also accepted) or any tool input naming a
+`<skill>/SKILL.md` file. It fails if the workspace changed, the expected activity or expertise was not
+loaded, an anti skill or an unrequested explicit-only skill was loaded, or the report omits a required
+proposal. The self-reported route is advisory: mismatches appear in the reason but do not fail the case.
+Set `EVAL_TRIGGER_SCORE=report` to score the self-report instead, for a client whose trace does not show
+skill loads.
+
+The tool-call shape was read from the OpenCode 2.4 binary's skill tool schema; no model run has yet
+confirmed it in a recorded trace, and CI pins OpenCode 2.3. Check the first recorded run's `loaded:` list
+before trusting a score. A load is still not proof that the agent would choose the same route while doing
+the work, that a description is unambiguous to every model, or that the loaded expertise is applied well.
+Treat a run as one model's routing observation at a recorded revision, not as a calibrated score. Use it
+to find description collisions and near-miss failures; keep behavioral evidence in the deterministic cases.
 
 ## One complete case
 
