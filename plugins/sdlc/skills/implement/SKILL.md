@@ -14,7 +14,7 @@ metadata:
 
 Implement the agreed slice in verified increments and stop at a pushed, green change with every review comment settled.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](../develop/references/implementation-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 

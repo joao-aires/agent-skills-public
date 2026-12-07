@@ -174,7 +174,7 @@ The map records, for each artifact type:
 - the update trigger;
 - the access boundary.
 
-The map is project-specific. The resolution method is generic and lives in the artifact system. `setup` establishes or verifies the map; `project-conventions` maintains the repository placement method; `develop`, implementation and release read or update it. If the map is missing, treat that as a project-foundation gap rather than choosing an arbitrary `docs/` path.
+The map is project-specific. The resolution method is generic and lives in the artifact system. `setup` establishes or verifies the map; `project-conventions` maintains the repository placement method; the phase activities read or update it. If the map is missing, treat that as a project-foundation gap rather than choosing an arbitrary `docs/` path.
 
 ## The artifact graph
 
@@ -323,7 +323,6 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `plan` | A scoped decision to proceed, investigate or defer |
 | `analyze` | Testable requirements and observable acceptance in the SRS or ECR, by elicitation or synthesis |
 | `design` | Options and an accepted, limited or blocked design decision before code |
-| `develop` | A composite engagement from rough idea to a verified slice |
 | `implement` | An implemented and verified change through the contribution flow |
 | `review` | Standards and spec findings for a code change, depth set by the risk tier |
 | `test` | Checks, observations, results and coverage gaps |
@@ -369,7 +368,6 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 
 ### Intentional hybrids
 
-- `develop` is a composite engagement activity: it can carry refine, design, implement and verify in one request when implementation is authorized. It is still one activity with one stopping point.
 - `run-compliance-assessment` is an assurance assessment named `run-*`. The name records the operation; its `kind` is `method` because it attaches evidence to the activity that owns the decision.
 
 ## Composability and reusability rules

@@ -8,7 +8,7 @@
 <text x="44" y="96" font-size="23" fill="#52667a" font-weight="400" text-anchor="start" >Green labels show example direct requests; the steps describe outcomes.</text>
 <rect x="44" y="145" width="1512" height="108" rx="12" fill="white" stroke="#c5d2df"/>
 <text x="66" y="183" font-size="24" fill="#172c41" font-weight="700" text-anchor="start" >A new product</text>
-<g data-skill="true" data-use="direct"><rect x="58" y="194.0" width="280" height="34" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="66" y="220" font-size="20" fill="#176044" font-weight="400" text-anchor="start" >develop</text></g>
+<g data-skill="true" data-use="direct"><rect x="58" y="194.0" width="280" height="34" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="66" y="220" font-size="20" fill="#176044" font-weight="400" text-anchor="start" >plan</text></g>
 <rect x="380" y="170" width="267" height="60" rx="9" fill="#eaf1f8" stroke="#eaf1f8"/>
 <text x="513.5" y="207" font-size="20" fill="#315f91" font-weight="550" text-anchor="middle" >Shape product direction</text>
 <path d="M649 200 H662" stroke="#315f91" stroke-width="2" marker-end="url(#arrow)"/>
@@ -22,7 +22,7 @@
 <text x="1377.5" y="207" font-size="20" fill="#315f91" font-weight="550" text-anchor="middle" >Deliver &amp; learn</text>
 <rect x="44" y="269" width="1512" height="108" rx="12" fill="white" stroke="#c5d2df"/>
 <text x="66" y="307" font-size="24" fill="#172c41" font-weight="700" text-anchor="start" >An existing feature</text>
-<g data-skill="true" data-use="direct"><rect x="58" y="318.0" width="280" height="34" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="66" y="344" font-size="20" fill="#176044" font-weight="400" text-anchor="start" >develop / implement</text></g>
+<g data-skill="true" data-use="direct"><rect x="58" y="318.0" width="280" height="34" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="66" y="344" font-size="20" fill="#176044" font-weight="400" text-anchor="start" >analyze / implement</text></g>
 <rect x="380" y="294" width="267" height="60" rx="9" fill="#eaf1f8" stroke="#eaf1f8"/>
 <text x="513.5" y="331" font-size="20" fill="#315f91" font-weight="550" text-anchor="middle" >Inspect accepted context</text>
 <path d="M649 324 H662" stroke="#315f91" stroke-width="2" marker-end="url(#arrow)"/>

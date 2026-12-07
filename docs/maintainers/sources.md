@@ -236,7 +236,7 @@ I separate the requested activity, reusable discipline and technical implementat
 | System and service design | Design-system owns architectural boundaries; backend-design owns service authority, state, failure and consumer contracts. Python conventions retain concrete runtime/persistence mechanics. |
 | Interface design | Interface-design owns general information architecture, flows, interaction behavior, visual direction/tokens and evidence-based critique. Application/archetype specialists own domain semantics and product-type patterns; React, native and other technical conventions inform feasible design and implement accepted decisions with compatible primitives. |
 | AI design, testing and operations | Ai-development owns application/capability/protocol design; ai-testing owns evaluation strategy/evidence; ai-operations owns AI operating outcomes. Ai-conventions, ai-deepeval-testing and python-ai-observability supply selected Python implementations. Framework and backend deployment expertise remain separate. |
-| Navigation | `system` recommends and routes activities; develop coordinates an explicitly requested engagement. `system` describes needed expertise and matches available descriptions, preserving fallback when specialists are absent. No global execution engine is added. |
+| Navigation | `system` recommends and routes activities; the phase activities each own one stopping point and suggest the next. `system` describes needed expertise and matches available descriptions, preserving fallback when specialists are absent. No global execution engine is added. |
 
 I reviewed Anthropic's product-brainstorming and roadmap-update skills at [33eeda1](https://github.com/anthropics/knowledge-work-plugins/tree/33eeda1e8fd856455b05479d13a0f85b5f803744/product-management/skills), under its [Apache-2.0 license](https://github.com/anthropics/knowledge-work-plugins/blob/33eeda1e8fd856455b05479d13a0f85b5f803744/LICENSE). They offer problem exploration, assumption testing, outcome-oriented roadmaps and dependency reasoning. Their larger workflow includes fixed ideation counts, connected-tool assumptions and suggested follow-ups that do not fit every bounded development request.
 
@@ -278,7 +278,7 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 140 skills: 104 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 139 skills: 103 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
 Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
@@ -291,7 +291,7 @@ The collection has 9 generic capability packages and 12 optional technical packa
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
 | `strategy` | Generic | 12 | Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions. |
-| `sdlc` | Generic | 41 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
+| `sdlc` | Generic | 40 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
 | `frontend-development` | Generic | 7 | Integrated interface design, design research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
 | `ai-development` | Generic | 4 | AI application/architecture and protocol design; evaluation methods and programs; AI-specific operating decisions and evidence. |
@@ -321,7 +321,7 @@ Generic means no required language, framework, provider or platform selection. C
 | Requested project setup/adoption | setup in sdlc | Coordinates the agreed foundation work; does not replace product/architecture decisions or authorize feature implementation. |
 | Repository structure, configuration contract, local commands, onboarding and applicable checks | project-conventions in sdlc | Owns the foundation outcomes; accepted layout and tooling take precedence. |
 | Worktree, branch, staging, commit and PR mechanics | git-contributions in sdlc | Keeps the objective reviewable; does not own runtime/package setup. |
-| Product-to-design-to-implementation engagement | develop in sdlc | Establishes needed outcomes within scope; optional discipline packages deepen the method. |
+| New product from an idea | greenfield foundation path in `system` | Names which activity writes which standing document per milestone; optional discipline packages deepen the method. |
 | CI, versioned artifacts, release/deployment compatibility, promotion and recovery | release in sdlc (delivery domain) | Owns provider-neutral delivery decisions and evidence through the delivery pipeline reference; an unknown target remains an unresolved boundary. |
 | Explicit release/readiness engagement | release in sdlc | Coordinates the requested action and stopping point; delivery expertise is optional, not an automatic installation. |
 | Python/React/native/AI build, package and configuration mechanics | Matching technical package | Implements accepted decisions with compatible APIs and tools. |
@@ -349,7 +349,7 @@ Concrete preferences belong in explicitly selected technical guidance or project
 Each row has one owner. Local links lead to source; upstream links lead to the exact acquired revision. Preserve every skill's complete resources, licenses, native controls and scope. The dispositions record the separation of method outcomes from technical implementation; each package is checked independently.
 
 <details>
-<summary>All 140 skills and their current owners</summary>
+<summary>All 139 skills and their current owners</summary>
 
 | Skill | Origin | Plugin |
 | --- | --- | --- |
@@ -374,7 +374,6 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [design](../../plugins/sdlc/skills/design/SKILL.md) | Local | `sdlc` |
 | [design-security](../../plugins/sdlc/skills/design-security/SKILL.md) | Local | `sdlc` |
 | [design-system](../../plugins/sdlc/skills/design-system/SKILL.md) | Local | `sdlc` |
-| [develop](../../plugins/sdlc/skills/develop/SKILL.md) | Local | `sdlc` |
 | [diagnosing-bugs](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/diagnosing-bugs) | Upstream | `sdlc` |
 | [domain-modeling](../../plugins/sdlc/skills/domain-modeling/SKILL.md) | Local | `sdlc` |
 | [fix](../../plugins/sdlc/skills/fix/SKILL.md) | Local | `sdlc` |

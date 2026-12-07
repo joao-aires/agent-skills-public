@@ -20,11 +20,12 @@ vars:
         skills.txt:
           - system
           - artifacts
+          - intake
           - plan
           - analyze
           - design
-          - develop
           - implement
+          - review
           - test
     commands:
       - run: '! grep -Eqx "setup|release|improve" skills.txt'

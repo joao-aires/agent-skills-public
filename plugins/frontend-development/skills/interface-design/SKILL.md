@@ -24,7 +24,7 @@ The package ships several optional design methods. Choose the one that fits the 
 
 For consequential UI work, run design research before settling the direction, then produce at least three materially different directions at comparable fidelity. Show the directions to the user and ask for focused feedback; when work is unattended or the user delegates, record the chosen direction and assumptions instead. Record what feedback changed and which direction was chosen before implementation. State what each direction optimizes and sacrifices, including empty, loading, error, denied and recovery states. Three cosmetic variants of one direction are not an option set. A routine local change still needs one recommended direction with a short rationale.
 
-Use this skill to support `design`, `develop`, `implement`, `improve` and `review`. Direct requests to design, inspect or critique do not authorize source edits; authorized implementation preserves behavior and existing design commitments. A visual-only improvement should not redesign navigation, and a changed flow should not unnecessarily reopen branding.
+Use this skill to support `design`, `implement`, `improve` and `review`. Direct requests to design, inspect or critique do not authorize source edits; authorized implementation preserves behavior and existing design commitments. A visual-only improvement should not redesign navigation, and a changed flow should not unnecessarily reopen branding.
 
 ## Choose the needed depth
 

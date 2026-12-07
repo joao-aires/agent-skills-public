@@ -48,7 +48,7 @@ Apply these checks to every artifact that crosses a handoff boundary. They are p
 | Review → merge readiness | PR *actual diff*, ECR accepted intent, claims about tests/diagrams/release and latest-head evidence agree; findings are explicit. Approval/merge remains with repository policy and authorized human/host. |
 | Release → operations | Real artifact, environment, verification, rollout/recovery and observed target state are separated. A merge or passing CI cannot be labeled production verified. |
 
-The agent may proceed through multiple boundaries within `develop` without invoking phase tasks or asking for signoff on every step. If a contradiction can be fixed within **already accepted** constraints, correct the owning artifact and recheck dependents. If it changes product scope, authorization, consequential architecture or other protected decisions, preserve the evidence and ask the owner; unrelated independent work may continue. A narrow bug fix still checks acceptance and actual regression evidence, but does not invent target diagrams or a task graph.
+When one request carries work across several phase activities, the agent may cross those boundaries without asking for signoff on every step. If a contradiction can be fixed within **already accepted** constraints, correct the owning artifact and recheck dependents. If it changes product scope, authorization, consequential architecture or other protected decisions, preserve the evidence and ask the owner; unrelated independent work may continue. A narrow bug fix still checks acceptance and actual regression evidence, but does not invent target diagrams or a task graph.
 
 ## Explicit readiness dispositions
 

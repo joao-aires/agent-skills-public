@@ -34,7 +34,7 @@ Entry-point labels identify directly requested activities. Specialist labels ide
 | Architecture, user experience or a contract | `design`, with `design-system`, `interface-design` or `backend-design` expertise when applicable |
 | Dependency-ordered implementation | Request an implementation breakdown |
 | Build an already-defined change | `implement` |
-| A rough idea through implementation, tests and review | `develop` |
+| A request or ticket that may enter delivery | `intake` |
 | Behavior checks and change assessment | `test` and the review composition; review also applies earlier |
 | Delivery readiness or a named authorized deployment | `release` |
 | A live incident or restoration | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), with recovery expertise as applicable |
@@ -51,7 +51,7 @@ The same capabilities serve full applications and bounded changes. Reuse accepte
 | --- | --- |
 | Company product request | Product direction sets priority → `analyze` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, review and `release` as authorized |
 | Refactor or rearchitecture | Inspect current behavior and maintenance pain → `analyze` the preserved contracts, migration constraints and outcome → `design` alternatives and migration boundary → authorized implementation in compatible increments with rollback and checks |
-| Agent-assisted feature or new app | Select `develop` for an authorized end-to-end slice, or `plan`, `analyze`, `design` or `implement` for a bounded artifact or stopping point |
+| Agent-assisted feature or new app | Move through `plan`, `analyze`, `design` and `implement`, each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) |
 | Known bug or narrow change | Use `fix` to reproduce, repair and verify. No planning ceremony or new specification |
 | Incident, recovery or operational drift | Start with the matching operations activity and causal evidence. Turn confirmed learning into a requirement, design change or improvement only when warranted |
 | Exploration, security review or architecture question | Request research, `harden`, `review` or specialist expertise; stop at the requested analysis rather than beginning implementation |

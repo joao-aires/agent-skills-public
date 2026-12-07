@@ -64,12 +64,12 @@ The script builds the selected bundles, prints the exact client command or confi
 Open an application repository and start a new session so the client discovers the installed skills. Then request an activity by name and state the outcome and stopping point:
 
 ```text
-Use develop to add read-only sharing to saved searches. Preserve the existing
+Use implement to add read-only sharing to saved searches. Preserve the existing
 architecture, UI and private defaults. Ask about consequential decisions,
 state reversible assumptions and prepare a PR without merging.
 ```
 
-In Claude Code the explicit form is `/sdlc:develop`; in Codex, select `develop` in the skill picker. A plain request such as "Use develop to..." works where the client supports selection by name.
+In Claude Code the explicit form is `/sdlc:implement`; in Codex, select `implement` in the skill picker. A plain request such as "Use implement to..." works where the client supports selection by name.
 
 Expect the agent to inspect the repository, ask only about choices that materially change the result, make reversible assumptions explicit, implement a working slice and report checks and gaps. It stops where you asked it to; merge, deployment and external writes need separate authority.
 

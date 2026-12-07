@@ -36,6 +36,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Start a new product from an idea | [Greenfield foundation path](references/greenfield.md) |
 | Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
 | Decide how much solution to add | [Minimal change](references/minimal-change.md) |
+| Record a deliberate shortcut and when to revisit it | [Deferral ledger](references/deferral-ledger.md) |
 | Understand an artifact type, home or contract | [artifacts](../artifacts/SKILL.md) |
 | Persist a coordination artifact | [Coordination storage](../artifacts/references/storage/coordination.md) |
 

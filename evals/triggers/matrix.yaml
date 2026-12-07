@@ -277,16 +277,28 @@ prompts:
       expertise: [project-conventions]
     anti: [implement, design]
 
-  - id: develop-notes-first-slice
-    phase: cross-phase
+  - id: intake-vague-ticket
+    phase: planning
     prompt: |
-      Take the rough idea for a team notes app from this conversation through a useful
-      first slice: clarify what matters, settle the key design choice, implement the
-      slice and verify it. Keep the scope small.
+      A new ticket in docs/tickets/ says "Export is broken, fix ASAP" with no steps,
+      version or account. Decide whether it is ready to pick up, check it against the
+      other open tickets and the product direction, and say what happens next. Do not
+      start fixing it.
     expect:
-      activity: develop
-      expertise: [requirements-engineering, design-system]
-    anti: [release, run-production-readiness-review]
+      activity: intake
+      expertise: [product-direction]
+    anti: [fix, implement]
+
+  - id: milestone-readiness-notes
+    phase: planning
+    prompt: |
+      The PRD, requirements and design notes for the team notes app are in docs/. Are we
+      ready to start building the first milestone? List what is missing and break the
+      milestone into tickets we can put in the tracker. Do not write code.
+    expect:
+      activity: plan
+      expertise: [artifacts]
+    anti: [implement, release]
 
   - id: bug-repro-pagination
     phase: implementation

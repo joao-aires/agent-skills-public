@@ -78,6 +78,7 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `refine` | `analyze`; requirements analysis rather than ticket grooming, which is now `intake` |
 | `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
 | `code-review` | `review` |
+| `develop` | No single replacement. Move through the phase activities (`plan`, `analyze`, `design`, `implement`, `test`, `review`), each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md). The local implementation flow is now a reference of `implement` and the deferral ledger a reference of `system`. |
 | `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and asynchronous questionnaires |
 
 `review` is an activity again. It replaces the acquired `code-review` skill: it reviews the standards and spec axes of a code change from an independent context, sets its depth by the risk tier and stops at findings. `test` still owns verification evidence, and documents are checked by the activity that owns them. The former `change-review` activity stays retired.
@@ -119,7 +120,7 @@ The `guide-*` skills and the artifact contracts are merged into the `artifacts` 
 | `guide-state-machine` | [State machine](../plugins/sdlc/skills/artifacts/references/types/state-machine.md) |
 | `guide-system-documentation` | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md), with the [current-state mapping](../plugins/sdlc/skills/artifacts/references/types/sdd-current-state-mapping.md) companion |
 | `architecture-set` (artifact) | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
-| `develop` new-application flow | [Greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) in `system` |
+| New-application flow of the former end-to-end activity | [Greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) in `system` |
 
 `kind: guide` is retired from the metadata vocabulary. The generated guide registry is replaced by the type tables in the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md).
 

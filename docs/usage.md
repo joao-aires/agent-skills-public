@@ -17,7 +17,7 @@ A plain request such as "Use test for the current change" works where selection 
 | Situation | Activity | Expected result |
 | --- | --- | --- |
 | You do not know where to start | `system` | Relevant capabilities, examples and a next activity |
-| A rough idea needs to become working software | `develop` | Clarification, design, implementation, tests and review |
+| A request or ticket arrives | `intake` | Ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
 | The outcome, first slice or feasibility is open | `plan` | A scoped decision and next action, with a linked brief or roadmap when useful |
 | Requirements need definition | `analyze` | Behavior, applicable quality constraints and observable acceptance |
@@ -33,7 +33,7 @@ A plain request such as "Use test for the current change" works where selection 
 | Dependencies need attention | `run-dependency-maintenance` | Compatibility review and permitted remediation |
 | Delivery needs preparation | `release` | Readiness assessment, or a named authorized action |
 
-`plan`, `analyze` and `design` stop at their own outcomes. `develop` carries a rough idea through the useful development work; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
+`plan`, `analyze` and `design` stop at their own outcomes. A rough idea moves through `plan`, `analyze`, `design` and `implement`, each stopping at its result and suggesting the next; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
 
 `implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me` and `retro`; `analyze` covers document-grounded interviews and questionnaires. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
 
@@ -54,15 +54,16 @@ Read [software types](../plugins/sdlc/skills/artifacts/references/software-types
 
 Use a **compact** record when the change is local and reversible, affects one component, has one evident approach and changes no boundary, migration, security property, compatibility guarantee or consequential decision. Otherwise use the **full** record. The [ECR contract](../plugins/sdlc/skills/artifacts/references/types/ecr.md) defines both shapes.
 
-## Make one end-to-end request
+## Start a new product
 
 ```text
-Use develop to build a nutritionist/client progress application from this brief.
-Ask about consequential product and design choices, state reversible assumptions
-and implement a useful first slice. Prepare a PR; do not merge or deploy.
+Use plan to start a nutritionist/client progress application from this brief.
+Follow the greenfield foundation path, ask about consequential product and
+design choices and state reversible assumptions. Stop at the first milestone's
+readiness answer.
 ```
 
-The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It makes ordinary reversible choices without repeated confirmation. "One-shot" means one end-to-end engagement with appropriate questions, not zero interaction or guaranteed production readiness.
+The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It moves through the phase activities in the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md), writes the standing documents the first milestone needs and suggests the next activity at each phase change. It makes ordinary reversible choices without repeated confirmation.
 
 Provide the outcome, relevant repository and context, constraints and the desired stopping point. Screenshots, reference repositories, schemas and architecture notes can help. A conversation or local document is sufficient; a ticket is optional.
 

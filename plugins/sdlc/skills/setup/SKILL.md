@@ -49,4 +49,4 @@ Connect the foundations into a usable development path. A contributor should be 
 
 Ask about consequential product/platform choices, then record the accepted choices and working commands in existing instructions/docs. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
-Setup does not establish that an application feature is complete. Use develop when the request is to build the application end to end.
+Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md).

@@ -36,6 +36,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - `design` names its modes in the skill and records a design that a conversation already settled through its Decide mode.
 - `grill-with-docs` and `to-questionnaire` are no longer acquired. `grill-me` is the interview skill; interviews grounded in project documents and asynchronous questionnaires are guidance in `analyze`'s elicit mode. See [migration](docs/migration.md#local-skill-naming).
 - `review` is an authored activity in `sdlc` and replaces the acquired `code-review`. It keeps the standards and spec axes and the smell baseline, stops at findings, requires a context that did not write the change and sets its depth by the risk tier. The `code-review` acquisition and its tracker rewrite are removed. See [migration](docs/migration.md#local-skill-naming).
+- `develop` is removed. The phase activities each keep one stopping point and suggest the next; a new product follows the greenfield foundation path in `system`. The local implementation flow moves to `implement` and the deferral ledger to `system`. See [migration](docs/migration.md#local-skill-naming).
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
 ## Versioning

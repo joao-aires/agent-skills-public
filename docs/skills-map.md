@@ -27,19 +27,19 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 ## Counts
 
-140 skills · 21 plugins · 4 packs · 20 domains
+139 skills · 21 plugins · 4 packs · 20 domains
 
 | Pack | Skills |
 | --- | ---: |
 | `technical` | 76 |
-| `sdlc` | 41 |
+| `sdlc` | 40 |
 | `product` | 12 |
 | `craft` | 11 |
 
 | Kind | Skills |
 | --- | ---: |
 | `method` | 99 |
-| `activity` | 33 |
+| `activity` | 32 |
 | `workflow` | 6 |
 | `system` | 2 |
 
@@ -51,7 +51,6 @@ Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [act
 | --- | --- | --- | --- |
 | [analyze](../plugins/sdlc/skills/analyze/SKILL.md) | sdlc | requirements | Activity that turns a request, brief, ticket or conversation into testable requirements with stable IDs and observable acceptance, written to the software requirements specification or the ECR requirements section. Elicit mode draws out uncertain needs, including interviews grounded in project documents and asynchronous questionnaires; synthesize mode turns a conversation or decision that already happened into requirements. Applies when the discussion turns to what a feature must do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, when a ready ticket still has loose requirements, or when someone asks to write up what was agreed as a spec. |
 | [design](../plugins/sdlc/skills/design/SKILL.md) | sdlc | design | Activity that settles a consequential solution before implementation and stops at a recorded design decision: the question, affected components, materially different options, linked artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen direction. It covers UI interactions, backend contracts, AI behavior and architecture, and records a design that a conversation already settled. Applies when the discussion turns to how something should work, boundaries, components or data ownership, comparing directions, reviewing a proposal, or an exploratory conversation reaching a technical decision. |
-| [develop](../plugins/sdlc/skills/develop/SKILL.md) | sdlc | cross-phase | Take a rough business idea, feature, refactor or improvement through clarification, design, implementation, testing and review in one requested engagement. Use when the user asks to build a feature, including after a discussion of its requirements or design. Reuse agreed decisions and fill only gaps needed to implement safely. |
 | [fix](../plugins/sdlc/skills/fix/SKILL.md) | sdlc | cross-phase | Investigate and repair reported incorrect software behavior when the user asks for a fix. Compare observed behavior with intent, reproduce the defect, apply a focused repair, verify it and hand off the evidence. Use for local or authorized engineering repair after an incident. |
 | [harden](../plugins/sdlc/skills/harden/SKILL.md) | sdlc | cross-phase | Assess and address security/privacy weaknesses in the supplied feature, diff or repository. Use for a scoped hardening task with evidence-backed fixes and verification, preserving accepted architecture and task authority. |
 | [implement](../plugins/sdlc/skills/implement/SKILL.md) | sdlc | implementation | Implement an agreed change in small verified increments. Use when the work is ready to build, whether the client provides slash commands and a Git flow or only local files and tests. |
