@@ -97,7 +97,11 @@ export default class OpenCodeProvider {
     fs.cpSync(fixture, workspace, { recursive: true });
     fs.mkdirSync(path.join(configHome, 'opencode'), { recursive: true });
 
-    const sources = skillSources(vars.bundles);
+    // The baseline variant runs the same case with no Conditor skills, for a
+    // with/without comparison. The repeat index only labels the record.
+    const variant = process.env.EVAL_VARIANT === 'baseline' ? 'baseline' : 'conditor';
+    const repeat = Number(process.env.EVAL_REPEAT || 1);
+    const sources = variant === 'baseline' ? [] : skillSources(vars.bundles);
     // A missing bundle would let a case pass without the skills it asserts on.
     // Fail before the model runs; build every bundle the case declares.
     const missing = sources.filter((source) => !fs.existsSync(source));
@@ -105,7 +109,7 @@ export default class OpenCodeProvider {
       fs.rmSync(runRoot, { recursive: true, force: true });
       return {
         error: `bundle skills not found: ${missing.join(', ')}. Build them with scripts/build_plugins.py (see evals/scripts/bundles.mjs).`,
-        metadata: { caseId: id, exitCode: null, skills: sources, changedFiles: [], toolCalls: [] },
+        metadata: { caseId: id, variant, repeat, exitCode: null, skills: sources, changedFiles: [], toolCalls: [] },
       };
     }
     fs.writeFileSync(
@@ -212,6 +216,8 @@ export default class OpenCodeProvider {
     const durationMs = Date.now() - started;
     const metadata = {
       caseId: id,
+      variant,
+      repeat,
       exitCode: result.status,
       signal: result.signal,
       timedOut: result.signal === 'SIGTERM' && result.status === null,

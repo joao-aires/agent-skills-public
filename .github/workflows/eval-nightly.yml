@@ -3,6 +3,15 @@ name: Evals / nightly
 # Manual or scheduled only. No model runs on pull requests.
 on:
   workflow_dispatch:
+    inputs:
+      repeats:
+        description: Runs per case and variant
+        default: '3'
+      variant:
+        description: conditor, baseline (no Conditor skills) or both
+        type: choice
+        options: [conditor, baseline, both]
+        default: conditor
   schedule:
     - cron: '0 4 * * *'
 permissions:
@@ -14,7 +23,7 @@ jobs:
   eval:
     name: Deterministic nightly suite
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 300
     steps:
       # A fork or a fresh clone has no model secret. Skip with a notice instead
       # of failing every night; the job stays green and says why nothing ran.
@@ -82,6 +91,9 @@ jobs:
           EVAL_SKILLS_DIR: ${{ runner.temp }}/bundle
           EVAL_BUILD: ${{ github.sha }}
           EVAL_CONCURRENCY: '2'
+          # Scheduled runs use the defaults: three repeats of the Conditor variant.
+          EVAL_REPEATS: ${{ inputs.repeats || '3' }}
+          EVAL_VARIANTS: ${{ inputs.variant || 'conditor' }}
         run: npm --prefix evals run eval:nightly
       - name: Upload eval records and traces
         if: always() && steps.secret.outputs.available == 'true'

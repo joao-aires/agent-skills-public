@@ -23,7 +23,25 @@ The previous 225-case catalogue is preserved by the annotated tag
 | `npm --prefix evals run judge -- .runs/<run>` | recorded run | judge model | Advisory grade; always exits 0 |
 
 CI runs only lint, config validation and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
-manual or scheduled, uses the model secret, and uploads `.runs/` for 7 days.
+manual or scheduled, builds every bundle its cases declare (`node scripts/bundles.mjs --gate nightly`),
+uses the model secret, and uploads `.runs/` for 7 days. Without the secret it skips with a notice.
+
+### Baseline and repeats
+
+Every model run takes two options, after `--` when run through npm:
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `--repeats N` | `EVAL_REPEATS` or 3 | Runs each case N times; each run is recorded separately |
+| `--variant conditor\|baseline\|both` | `EVAL_VARIANTS` or `conditor` | `baseline` runs the same case and fixture with no Conditor skills configured |
+
+```sh
+npm --prefix evals run eval:case -- compact-ecr-local-fix --variant both --repeats 3
+```
+
+The baseline answers "what does the same model do without Conditor?". It never gates: only the
+`conditor` runs set the exit code. A baseline session still sees skills installed globally for the user
+(see [limits](#recorded-evidence-and-limits)).
 
 ## Trigger matrix (manual lane)
 
@@ -162,9 +180,14 @@ current-versus-proposed architecture. They exist because a PR-sized fixture cann
 
 ## Records and retention
 
-`.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw.json` and `traces/`. The record
-is the comparable unit; raw promptfoo output is kept for debugging. CI retains `.runs/` for 7 days.
-Commit a record only when a decision depends on it.
+`.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw/<variant>-r<repeat>.json` and
+`traces/<variant>/r<repeat>/`. The record (schema 2) keeps one entry per case, variant and repeat, with
+revision, model, provider, verdict, tokens, cost and duration, plus per-case tallies across repeats. CI
+retains `.runs/` for 7 days.
+
+Commit a record only when a decision depends on it: `npm run record:keep -- .runs/<run-dir>` copies the
+record and summary to `records/<date>-<revision>[-<gate>]/`. [Run records](records/README.md) describes
+the location, every field and how to produce one. No record has been committed for the current harness.
 
 `records/legacy/` keeps three earlier records: `browser-extension/`,
 `engineering-artifact-workspace/assessment.md` and `independent-scenarios/assessment.md`. They predate
@@ -183,7 +206,7 @@ the maintained source; a recorded pass belongs to its recorded revision.
 | --- | --- |
 | No installed-client run | Skill discovery is exercised through configured sources, not a marketplace install |
 | Copy, not a sandbox | A shell-capable agent can read or write outside the copied workspace |
-| Config isolated, data home shared | Globally installed skills and credentials are visible to the session |
+| Config isolated, data home shared | Globally installed skills and credentials are visible to the session, including the baseline variant |
 | No Docker isolation | Local tools, network and user config are part of the run |
 | Judge uncalibrated | Advisory text is useful for review, not a measurement |
 | One model | Results do not transfer to another model or client |
