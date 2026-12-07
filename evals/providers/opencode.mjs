@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { splitBundles } from '../scripts/bundles.mjs';
 
 const EVALS_ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const REPO_ROOT = path.resolve(EVALS_ROOT, '..');
@@ -17,12 +18,11 @@ function skillsRoot() {
   return path.join(REPO_ROOT, 'plugins');
 }
 
+// promptfoo expands an array var into a test grid, so a case that needs more
+// than one bundle passes a comma-separated string instead.
 function skillSources(bundles) {
   const root = skillsRoot();
-  // promptfoo expands an array var into a test grid, so a case that needs more
-  // than one bundle passes a comma-separated string instead.
-  const names = Array.isArray(bundles) ? bundles : String(bundles || 'sdlc').split(',');
-  return names.map((bundle) => bundle.trim()).filter(Boolean).map((bundle) => path.join(root, bundle, 'skills'));
+  return splitBundles(bundles).map((bundle) => path.join(root, bundle, 'skills'));
 }
 
 function version() {
@@ -98,6 +98,16 @@ export default class OpenCodeProvider {
     fs.mkdirSync(path.join(configHome, 'opencode'), { recursive: true });
 
     const sources = skillSources(vars.bundles);
+    // A missing bundle would let a case pass without the skills it asserts on.
+    // Fail before the model runs; build every bundle the case declares.
+    const missing = sources.filter((source) => !fs.existsSync(source));
+    if (missing.length) {
+      fs.rmSync(runRoot, { recursive: true, force: true });
+      return {
+        error: `bundle skills not found: ${missing.join(', ')}. Build them with scripts/build_plugins.py (see evals/scripts/bundles.mjs).`,
+        metadata: { caseId: id, exitCode: null, skills: sources, changedFiles: [], toolCalls: [] },
+      };
+    }
     fs.writeFileSync(
       path.join(configHome, 'opencode', 'opencode.json'),
       JSON.stringify(
