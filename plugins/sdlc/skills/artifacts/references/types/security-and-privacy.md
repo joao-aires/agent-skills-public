@@ -10,9 +10,9 @@ The security and privacy design records what data and capabilities the product p
 | Absorbs | Threat model, data classification, trust boundaries, permission model, privacy design, secrets handling, security logging and detection |
 | Default home | Application repository `docs/security/`; restricted detail may live in a restricted home, with a pointer from this document |
 | Status | `proposed`, then `accepted`; each threat response is `planned`, `implemented`, `verified` or `accepted risk` |
-| Written by | `design` with `design-security`; `harden` and `run-security-maintenance` keep it current |
+| Written by | `design` with `software-security`; `harden` and `run-security-maintenance` keep it current |
 
-Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). [`design-security`](../../../design-security/SKILL.md) owns how to perform the analysis; this reference owns what the document must contain.
+Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). [`software-security`](../../../software-security/SKILL.md) owns how to perform the analysis; this reference owns what the document must contain.
 
 ## Reader questions
 

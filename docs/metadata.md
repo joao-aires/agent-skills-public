@@ -32,7 +32,7 @@ Acquired skills receive the full label set from `agent-depot.json` at build time
 | --- | --- | --- |
 | `system` | A shared model or router other skills compose: vocabulary, catalogs, stopping points and authority | `artifacts`, `system` |
 | `activity` | A requested engagement with an intent, output, stopping point and transitions | `design`, `implement`, `release`, `test` |
-| `method` | Reusable expertise that deepens work without starting another activity: judgment, tradeoffs and evidence | `design-system`, `requirements-engineering`, `tdd` |
+| `method` | Reusable expertise that deepens work without starting another activity: judgment, tradeoffs and evidence | `software-architecture`, `requirements-engineering`, `tdd` |
 | `workflow` | An ordered sequence inside or around an activity, usually requested explicitly | `git-contributions`, `grill-me`, `retro` |
 | `reference` | Stable lookup detail loaded for one branch or a deeper question; reserved for material that is looked up rather than applied, and no current skill is classified this way | — |
 

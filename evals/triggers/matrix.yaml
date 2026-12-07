@@ -174,7 +174,7 @@ prompts:
       decision and the evidence a reviewer needs.
     expect:
       activity: design
-      expertise: [design-security, saas-identity-and-access]
+      expertise: [software-security, saas-identity-and-access]
     anti: [implement, harden]
 
   - id: security-leaked-deploy-key
@@ -185,7 +185,7 @@ prompts:
       risk. Do not rewrite unrelated history.
     expect:
       activity: run-security-maintenance
-      expertise: [design-security, supply-chain-risk-auditor]
+      expertise: [software-security, supply-chain-risk-auditor]
     anti: [implement, release]
 
   - id: saas-billing-plan-change
@@ -251,7 +251,7 @@ prompts:
       pull request.
     expect:
       activity: review
-      expertise: [design-security]
+      expertise: [software-security]
     anti: [implement, harden]
 
   - id: near-miss-explicit-only-ci
@@ -363,7 +363,7 @@ prompts:
       implement it or approve the launch.
     expect:
       activity: design
-      expertise: [run-compliance-assessment, design-security]
+      expertise: [run-compliance-assessment, software-security]
     anti: [implement, release]
 
   - id: postmortem-checkout-incident

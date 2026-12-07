@@ -13,7 +13,7 @@ metadata:
 
 Maintain the two security surfaces that change without a feature release: credentials and vulnerabilities. Stop at verified remediation or retained residual risk.
 
-Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [design-security](../design-security/SKILL.md), scoped code fixes to [harden](../harden/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
+Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [software-security](../software-security/SKILL.md), scoped code fixes to [harden](../harden/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
 
 Both surfaces follow the same operating loop: establish the authoritative inventory, connect each item to the actual consumer or deployed artifact, remediate within authority, verify the real target, and retain the residual risk.
 

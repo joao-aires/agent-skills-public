@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "58969758",
+  "digest": "4ad77efa",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -164,12 +164,12 @@
   {
    "id": "frontend-development",
    "nodes": [
-    "design-research",
     "impeccable",
     "interface-design",
     "testing-journey",
     "ui-ux-pro-max",
     "usability-research",
+    "ux-research",
     "ux-writing"
    ]
   },
@@ -285,8 +285,6 @@
     "analyze-capacity-cost",
     "application-configuration",
     "codebase-design",
-    "design-security",
-    "design-system",
     "diagnosing-bugs",
     "domain-modeling",
     "product-direction",
@@ -295,6 +293,8 @@
     "requirements-engineering",
     "research",
     "run-compliance-assessment",
+    "software-architecture",
+    "software-security",
     "tdd",
     "testing-resilience"
    ]
@@ -1674,29 +1674,6 @@
    "out_degree": 0
   },
   {
-   "id": "design-research",
-   "label": "design-research",
-   "abstraction": "capability",
-   "kind": "method",
-   "plugin": "frontend-development",
-   "phase": "design",
-   "pack": "technical",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Expertise and methods for design research. Research shipped products, flows and visual directions before settling an interface decision. Use for competitive and reference research, design benchmarks and pattern evidence; choose sources, separate observation from inference, respect access and privacy limits, and feed material into a comparable option set. Works without paid reference services. It informs the activity that composes it; that activity owns the decision and stopping point.",
-   "path": "plugins/frontend-development/skills/design-research/SKILL.md",
-   "group": "frontend-development",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 0,
-   "in_degree": 0,
-   "out_degree": 0
-  },
-  {
    "id": "impeccable",
    "label": "impeccable",
    "abstraction": "capability",
@@ -1803,6 +1780,29 @@
    "user_invocable": true,
    "description": "Expertise and methods for usability research. Plan task-based usability studies and analyze supplied observations for a specific interface or flow. Use for research questions, participant tasks, neutral discussion guides or evidence synthesis; distinguish proposed studies, heuristic review and actual participant findings. It informs the activity that composes it; that activity owns the decision and stopping point.",
    "path": "plugins/frontend-development/skills/usability-research/SKILL.md",
+   "group": "frontend-development",
+   "constraints": {
+    "invocation": "model-invoked"
+   },
+   "degree": 0,
+   "in_degree": 0,
+   "out_degree": 0
+  },
+  {
+   "id": "ux-research",
+   "label": "ux-research",
+   "abstraction": "capability",
+   "kind": "method",
+   "plugin": "frontend-development",
+   "phase": "design",
+   "pack": "technical",
+   "role": "support",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": false,
+   "user_invocable": false,
+   "description": "Method for UX research on interface precedent: researching shipped products, flows and visual directions, separating observation from inference within access and privacy limits, and feeding a comparable option set. Works without paid reference services. Applies when the discussion turns to how comparable products handle a task, competitive or reference research, design benchmarks, or evidence for an interface pattern before a direction is chosen.",
+   "path": "plugins/frontend-development/skills/ux-research/SKILL.md",
    "group": "frontend-development",
    "constraints": {
     "invocation": "model-invoked"
@@ -2307,7 +2307,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Expertise and methods for capacity and cost analysis. Analyze measured capacity and cost \u2014 demand and saturation, sizing, unit economics, FinOps allocation, forecasting, optimization evidence and verification. Use for a measured review of an existing or proposed system; capacity and cost plans, targets and accepted tradeoffs belong to design-system and the requirements record. It informs the activity that composes it; that activity owns the decision and stopping point.",
+   "description": "Expertise and methods for capacity and cost analysis. Analyze measured capacity and cost \u2014 demand and saturation, sizing, unit economics, FinOps allocation, forecasting, optimization evidence and verification. Use for a measured review of an existing or proposed system; capacity and cost plans, targets and accepted tradeoffs belong to software-architecture and the requirements record. It informs the activity that composes it; that activity owns the decision and stopping point.",
    "path": "plugins/sdlc/skills/analyze-capacity-cost/SKILL.md",
    "group": "sdlc method",
    "constraints": {
@@ -2408,52 +2408,6 @@
    "degree": 11,
    "in_degree": 0,
    "out_degree": 11
-  },
-  {
-   "id": "design-security",
-   "label": "design-security",
-   "abstraction": "capability",
-   "kind": "method",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Expertise and methods for security design. Design security into a feature or system boundary \u2014 trust boundaries, data flow, authority placement, privacy, delegation and abuse resistance, including authentication, sessions, federation, machine identity and tenant/resource access. Use when a change introduces identities, user data, external inputs, integrations or new authority; not for scoped remediation, credential operations or compliance assessment. It informs the activity that composes it; that activity owns the decision and stopping point.",
-   "path": "plugins/sdlc/skills/design-security/SKILL.md",
-   "group": "sdlc method",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 3,
-   "in_degree": 3,
-   "out_degree": 0
-  },
-  {
-   "id": "design-system",
-   "label": "design-system",
-   "abstraction": "capability",
-   "kind": "method",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": false,
-   "description": "Expertise and methods for system design. Design a system's architecture and tactical system design from product outcomes, existing system evidence and operating constraints. Use after product refinement for a new system, or before planning a feature that changes service, data, client or integration boundaries. Choose strategic structure for hard-to-reverse decisions and a concrete blueprint for runtime shape; this is not a UI component library. It informs the activity that composes it; that activity owns the decision and stopping point.",
-   "path": "plugins/sdlc/skills/design-system/SKILL.md",
-   "group": "sdlc method",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 2,
-   "in_degree": 2,
-   "out_degree": 0
   },
   {
    "id": "diagnosing-bugs",
@@ -3098,6 +3052,52 @@
    "degree": 4,
    "in_degree": 0,
    "out_degree": 4
+  },
+  {
+   "id": "software-architecture",
+   "label": "software-architecture",
+   "abstraction": "capability",
+   "kind": "method",
+   "plugin": "sdlc",
+   "phase": "design",
+   "pack": "sdlc",
+   "role": "support",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": false,
+   "user_invocable": false,
+   "description": "Method for software architecture: strategic structure and tactical system design derived from product outcomes, existing system evidence and operating constraints. It covers boundaries, components, data ownership, runtime shape, quality attributes, reliability and observability, and the decisions that are expensive to reverse; it is not a UI component library. Applies when the discussion turns to boundaries, components, services or data ownership, monolith or services, integrations, scaling or failure behavior, or a new system needs its first structure.",
+   "path": "plugins/sdlc/skills/software-architecture/SKILL.md",
+   "group": "sdlc method",
+   "constraints": {
+    "invocation": "model-invoked"
+   },
+   "degree": 2,
+   "in_degree": 2,
+   "out_degree": 0
+  },
+  {
+   "id": "software-security",
+   "label": "software-security",
+   "abstraction": "capability",
+   "kind": "method",
+   "plugin": "sdlc",
+   "phase": "cross-phase",
+   "pack": "sdlc",
+   "role": "support",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": false,
+   "user_invocable": false,
+   "description": "Method for software security and privacy design: trust boundaries, data flows, authority placement, identity, sessions, federation, machine identity, tenant and resource access, threat analysis and abuse resistance, recorded in the security and privacy design. Applies when a change introduces identities, personal or sensitive data, external inputs, integrations or new authority, or the discussion turns to who may do what, threats, permissions or privacy.",
+   "path": "plugins/sdlc/skills/software-security/SKILL.md",
+   "group": "sdlc method",
+   "constraints": {
+    "invocation": "model-invoked"
+   },
+   "degree": 3,
+   "in_degree": 3,
+   "out_degree": 0
   },
   {
    "id": "system",
@@ -4392,9 +4392,9 @@
    "note": "named capability"
   },
   {
-   "id": "compose:section:application-configuration->design-security",
+   "id": "compose:section:application-configuration->software-security",
    "source": "application-configuration",
-   "target": "design-security",
+   "target": "software-security",
    "relation": "compose",
    "mechanism": "section",
    "confidence": "declared",
@@ -4672,9 +4672,9 @@
    }
   },
   {
-   "id": "compose:catalog:design->design-system",
+   "id": "compose:catalog:design->software-architecture",
    "source": "design",
-   "target": "design-system",
+   "target": "software-architecture",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -4792,9 +4792,9 @@
    }
   },
   {
-   "id": "compose:catalog:harden->design-security",
+   "id": "compose:catalog:harden->software-security",
    "source": "harden",
-   "target": "design-security",
+   "target": "software-security",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -4840,9 +4840,9 @@
    }
   },
   {
-   "id": "compose:catalog:run-incident-response->design-system",
+   "id": "compose:catalog:run-incident-response->software-architecture",
    "source": "run-incident-response",
-   "target": "design-system",
+   "target": "software-architecture",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -4876,9 +4876,9 @@
    }
   },
   {
-   "id": "compose:catalog:run-security-maintenance->design-security",
+   "id": "compose:catalog:run-security-maintenance->software-security",
    "source": "run-security-maintenance",
-   "target": "design-security",
+   "target": "software-security",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -5726,30 +5726,6 @@
    "line": 29
   },
   {
-   "from": "design-research",
-   "to": "interface-design",
-   "file": "plugins/frontend-development/skills/design-research/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "design-research",
-   "to": "usability-research",
-   "file": "plugins/frontend-development/skills/design-research/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "design-research",
-   "to": "ui-ux-pro-max",
-   "file": "plugins/frontend-development/skills/design-research/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "design-research",
-   "to": "interface-design",
-   "file": "plugins/frontend-development/skills/design-research/SKILL.md",
-   "line": 109
-  },
-  {
    "from": "interface-design",
    "to": "ui-ux-pro-max",
    "file": "plugins/frontend-development/skills/interface-design/SKILL.md",
@@ -5763,13 +5739,13 @@
   },
   {
    "from": "interface-design",
-   "to": "design-research",
+   "to": "ux-research",
    "file": "plugins/frontend-development/skills/interface-design/SKILL.md",
    "line": 23
   },
   {
    "from": "interface-design",
-   "to": "design-research",
+   "to": "ux-research",
    "file": "plugins/frontend-development/skills/interface-design/SKILL.md",
    "line": 43
   },
@@ -5781,7 +5757,7 @@
   },
   {
    "from": "interface-design",
-   "to": "design-research",
+   "to": "ux-research",
    "file": "plugins/frontend-development/skills/interface-design/SKILL.md",
    "line": 47
   },
@@ -5796,6 +5772,30 @@
    "to": "interface-design",
    "file": "plugins/frontend-development/skills/usability-research/SKILL.md",
    "line": 20
+  },
+  {
+   "from": "ux-research",
+   "to": "interface-design",
+   "file": "plugins/frontend-development/skills/ux-research/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "ux-research",
+   "to": "usability-research",
+   "file": "plugins/frontend-development/skills/ux-research/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "ux-research",
+   "to": "ui-ux-pro-max",
+   "file": "plugins/frontend-development/skills/ux-research/SKILL.md",
+   "line": 22
+  },
+  {
+   "from": "ux-research",
+   "to": "interface-design",
+   "file": "plugins/frontend-development/skills/ux-research/SKILL.md",
+   "line": 108
   },
   {
    "from": "ux-writing",
@@ -5823,7 +5823,7 @@
   },
   {
    "from": "analyze-capacity-cost",
-   "to": "design-system",
+   "to": "software-architecture",
    "file": "plugins/sdlc/skills/analyze-capacity-cost/SKILL.md",
    "line": 25
   },
@@ -5850,42 +5850,6 @@
    "to": "artifacts",
    "file": "plugins/sdlc/skills/design/SKILL.md",
    "line": 26
-  },
-  {
-   "from": "design-security",
-   "to": "system",
-   "file": "plugins/sdlc/skills/design-security/SKILL.md",
-   "line": 22
-  },
-  {
-   "from": "design-security",
-   "to": "harden",
-   "file": "plugins/sdlc/skills/design-security/SKILL.md",
-   "line": 26
-  },
-  {
-   "from": "design-security",
-   "to": "run-security-maintenance",
-   "file": "plugins/sdlc/skills/design-security/SKILL.md",
-   "line": 26
-  },
-  {
-   "from": "design-security",
-   "to": "run-compliance-assessment",
-   "file": "plugins/sdlc/skills/design-security/SKILL.md",
-   "line": 26
-  },
-  {
-   "from": "design-security",
-   "to": "run-incident-response",
-   "file": "plugins/sdlc/skills/design-security/SKILL.md",
-   "line": 67
-  },
-  {
-   "from": "design-system",
-   "to": "system",
-   "file": "plugins/sdlc/skills/design-system/SKILL.md",
-   "line": 23
   },
   {
    "from": "domain-modeling",
@@ -6207,7 +6171,7 @@
   },
   {
    "from": "run-compliance-assessment",
-   "to": "design-security",
+   "to": "software-security",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
    "line": 26
   },
@@ -6366,6 +6330,42 @@
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/setup/SKILL.md",
    "line": 21
+  },
+  {
+   "from": "software-architecture",
+   "to": "system",
+   "file": "plugins/sdlc/skills/software-architecture/SKILL.md",
+   "line": 24
+  },
+  {
+   "from": "software-security",
+   "to": "system",
+   "file": "plugins/sdlc/skills/software-security/SKILL.md",
+   "line": 20
+  },
+  {
+   "from": "software-security",
+   "to": "harden",
+   "file": "plugins/sdlc/skills/software-security/SKILL.md",
+   "line": 24
+  },
+  {
+   "from": "software-security",
+   "to": "run-security-maintenance",
+   "file": "plugins/sdlc/skills/software-security/SKILL.md",
+   "line": 24
+  },
+  {
+   "from": "software-security",
+   "to": "run-compliance-assessment",
+   "file": "plugins/sdlc/skills/software-security/SKILL.md",
+   "line": 24
+  },
+  {
+   "from": "software-security",
+   "to": "run-incident-response",
+   "file": "plugins/sdlc/skills/software-security/SKILL.md",
+   "line": 65
   },
   {
    "from": "system",

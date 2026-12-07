@@ -108,9 +108,9 @@
 <text x="491.1" y="343" text-anchor="middle" font-size="12.3" font-weight="600" fill="#15233b">Respond &amp; restore</text>
 <g data-skill="true" data-use="direct"><rect x="394.1" y="347" width="194" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="491.1" y="362" text-anchor="middle" font-size="12.2" font-weight="500" fill="#176044">run-incident-response</text></g>
 </g>
-<g aria-label="Reliability &amp; signals: design-system">
+<g aria-label="Reliability &amp; signals: software-architecture">
 <text x="491.1" y="382" text-anchor="middle" font-size="12.3" font-weight="600" fill="#15233b">Reliability &amp; signals</text>
-<g data-skill="true" data-use="direct"><rect x="394.1" y="386" width="194" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="491.1" y="401" text-anchor="middle" font-size="12.2" font-weight="500" fill="#176044">design-system</text></g>
+<g data-skill="true" data-use="direct"><rect x="394.1" y="386" width="194" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="491.1" y="401" text-anchor="middle" font-size="12.2" font-weight="500" fill="#176044">software-architecture</text></g>
 </g>
 <g aria-label="Learn &amp; prevent: run-postmortem">
 <text x="491.1" y="421" text-anchor="middle" font-size="12.3" font-weight="600" fill="#15233b">Learn &amp; prevent</text>
@@ -181,7 +181,7 @@
 <text x="1180.0" y="1344" text-anchor="middle" font-size="17" font-weight="700" fill="#15233b">Architecture &amp; quality methods</text>
 <text x="1180.0" y="1367" text-anchor="middle" font-size="14" font-weight="400" fill="#354966">Bring system choices and test</text>
 <text x="1180.0" y="1386" text-anchor="middle" font-size="14" font-weight="400" fill="#354966">evidence into relevant work.</text>
-<g data-skill="true" data-use="support"><rect x="970.0" y="1401.0" width="420.0" height="22" rx="5" fill="#fff7f5" stroke="#b96565" stroke-dasharray="3 2"/><text x="1180.0" y="1416.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#903e3e">design-system · testing-journey</text></g>
+<g data-skill="true" data-use="support"><rect x="970.0" y="1401.0" width="420.0" height="22" rx="5" fill="#fff7f5" stroke="#b96565" stroke-dasharray="3 2"/><text x="1180.0" y="1416.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#903e3e">software-architecture · testing-journey</text></g>
 </g>
 <text x="40" y="1463" text-anchor="start" font-size="21" font-weight="700" fill="#15233b">Technical &amp; domain expertise for the accepted stack</text>
 <text x="40" y="1486" text-anchor="start" font-size="14" font-weight="400" fill="#526580">Inform feasibility and requirements; apply through design, implementation, testing, delivery and maintenance.</text>

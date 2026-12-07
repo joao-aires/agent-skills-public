@@ -1,20 +1,18 @@
 ---
-name: design-security
+name: software-security
 description: >-
-  Expertise and methods for security design. Design security into a feature or system boundary
-  — trust boundaries, data flow, authority placement, privacy, delegation and abuse
-  resistance, including authentication, sessions, federation, machine identity and
-  tenant/resource access. Use when a change introduces identities, user data, external inputs,
-  integrations or new authority; not for scoped remediation, credential operations or
-  compliance assessment. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for software security and privacy design: trust boundaries, data flows, authority
+  placement, identity, sessions, federation, machine identity, tenant and resource access,
+  threat analysis and abuse resistance, recorded in the security and privacy design. Applies
+  when a change introduces identities, personal or sensitive data, external inputs, integrations
+  or new authority, or the discussion turns to who may do what, threats, permissions or privacy.
 metadata:
   kind: method
   domain: security
   phase: cross-phase
   scope: generic
   invocation: both
-user-invocable: true
+user-invocable: false
 ---
 
 # Design security into the boundary
@@ -23,7 +21,7 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 
 Security design decides where trust changes, who may do what, which data may move and what happens under abuse. It is not a checklist applied after the architecture is settled. Read the feature, architecture, accepted data flows and prior decisions. Name the valuable data or action, the actors, each entrypoint, and the boundary this change creates or moves.
 
-[Security in design](../design-system/references/security.md) owns the design constraints and routes security questions. This method owns the in-depth design. Scoped remediation belongs to [harden](../harden/SKILL.md), credential lifecycle and vulnerability operations to [run-security-maintenance](../run-security-maintenance/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md). Compliance is not a security outcome, and a provider attestation describes the provider.
+[Security in design](../software-architecture/references/security.md) owns the design constraints and routes security questions. This method owns the in-depth design. Scoped remediation belongs to [harden](../harden/SKILL.md), credential lifecycle and vulnerability operations to [run-security-maintenance](../run-security-maintenance/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md). Compliance is not a security outcome, and a provider attestation describes the provider.
 
 ## Trace what crosses the boundary
 

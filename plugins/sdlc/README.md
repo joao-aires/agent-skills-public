@@ -270,9 +270,9 @@ The storage mechanics for coordination artifacts now live inside `artifacts` und
 
 `project-conventions` owns repository foundations, including the artifact home map. `setup` establishes or verifies the map and records a portable pointer. This is how the phases become aware of placement: setup creates the map, implementation reads it, release updates the mapped records.
 
-### Software design description and `design-system`
+### Software design description and `software-architecture`
 
-The [software design description](skills/artifacts/references/types/sdd.md) reference and its [current-state mapping](skills/artifacts/references/types/sdd-current-state-mapping.md) companion cover discovering, documenting and reviewing the **current** system: entry points, runtime relations, data journeys, deployment topology and the architecture document set. It records each component's [software type](skills/artifacts/references/software-types.md) and constraints in the inventory. `design-system` owns **proposed** design at two depths: strategic architecture design and tactical system design. It uses the [option set](skills/design/references/option-set.md) and records the decision in the [design proposal](skills/artifacts/references/types/design-proposal.md). The artifact system owns the software design description's contract, status, evidence and home. The [data model](skills/artifacts/references/types/data-model.md) reference owns the data-model artifact — entities, ownership, identity, invariants, retention and evolution. The `database-design` method owns logical and physical data design, migration mechanics and engine behavior; this artifact records the accepted model.
+The [software design description](skills/artifacts/references/types/sdd.md) reference and its [current-state mapping](skills/artifacts/references/types/sdd-current-state-mapping.md) companion cover discovering, documenting and reviewing the **current** system: entry points, runtime relations, data journeys, deployment topology and the architecture document set. It records each component's [software type](skills/artifacts/references/software-types.md) and constraints in the inventory. `software-architecture` owns **proposed** design at two depths: strategic architecture design and tactical system design. It uses the [option set](skills/design/references/option-set.md) and records the decision in the [design proposal](skills/artifacts/references/types/design-proposal.md). The artifact system owns the software design description's contract, status, evidence and home. The [data model](skills/artifacts/references/types/data-model.md) reference owns the data-model artifact — entities, ownership, identity, invariants, retention and evolution. The `database-design` method owns logical and physical data design, migration mechanics and engine behavior; this artifact records the accepted model.
 
 ### `test`
 
@@ -284,15 +284,15 @@ The [software design description](skills/artifacts/references/types/sdd.md) refe
 
 ### Delivery and operations
 
-`release` owns the delivery activity; the `ci-cd-pipelines` method owns provider-neutral CI/CD stage, artifact-promotion, gate and recovery design, with `tooling-conventions` for the selected provider implementation. `run-production-readiness-review` owns the scoped question of whether a service is ready to be depended on, using assurance evidence without authorizing a release. `application-configuration` owns configuration precedence, typed validation, secret separation and reload behavior. Operations activities cover incident response, security maintenance, operations reviews and postmortems. Observability design, capacity/cost planning and recovery design live in `design-system`; runbooks follow the [runbook reference](skills/artifacts/references/types/runbook.md). `design-system` owns quality-attribute design tactics, including reliability and disaster recovery, through its [quality-attribute references](skills/design-system/references/quality-attributes.md); the observability and monitoring reference owns the signal contract.
+`release` owns the delivery activity; the `ci-cd-pipelines` method owns provider-neutral CI/CD stage, artifact-promotion, gate and recovery design, with `tooling-conventions` for the selected provider implementation. `run-production-readiness-review` owns the scoped question of whether a service is ready to be depended on, using assurance evidence without authorizing a release. `application-configuration` owns configuration precedence, typed validation, secret separation and reload behavior. Operations activities cover incident response, security maintenance, operations reviews and postmortems. Observability design, capacity/cost planning and recovery design live in `software-architecture`; runbooks follow the [runbook reference](skills/artifacts/references/types/runbook.md). `software-architecture` owns quality-attribute design tactics, including reliability and disaster recovery, through its [quality-attribute references](skills/software-architecture/references/quality-attributes.md); the observability and monitoring reference owns the signal contract.
 
 ### Security and governance
 
-`design-security` and `run-compliance-assessment` are assurance **methods**. They attach to the activity that owns the decision and evidence; they do not form a separate phase. Security decisions live in ADR/ECR and verification evidence. Compliance readiness uses the [assurance assessment](skills/artifacts/references/types/assurance-assessment.md) contract.
+`software-security` and `run-compliance-assessment` are assurance **methods**. They attach to the activity that owns the decision and evidence; they do not form a separate phase. Security decisions live in ADR/ECR and verification evidence. Compliance readiness uses the [assurance assessment](skills/artifacts/references/types/assurance-assessment.md) contract.
 
 ### Domain methods
 
-Requirements engineering, design-system, security, operations, database, frontend, backend and AI skills own their subject methods. The artifact contracts link to them by capability; the `system` skill composes them without duplicating their content.
+Requirements engineering, software-architecture, security, operations, database, frontend, backend and AI skills own their subject methods. The artifact contracts link to them by capability; the `system` skill composes them without duplicating their content.
 
 ### Writing craft
 
@@ -349,10 +349,10 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 
 | Method | Owns |
 | --- | --- |
-| `design-system` | Strategic architecture and tactical system design, including quality attributes |
+| `software-architecture` | Strategic architecture and tactical system design, including quality attributes |
 | `product-direction` | The product problem, priority, first useful slice and success signal within accepted strategy |
 | `requirements-engineering` | Elicitation, measurable constraints, conflict validation and acceptance links |
-| `design-security` | Trust boundaries, authority placement and security/privacy decisions |
+| `software-security` | Trust boundaries, authority placement and security/privacy decisions |
 | `testing-resilience` | Failure, recovery and degradation verification |
 | `domain-modeling` | Domain language, boundaries and model decisions |
 | `project-conventions` | Repository foundations and placement conventions |

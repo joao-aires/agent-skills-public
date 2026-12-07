@@ -165,9 +165,9 @@ Use installed guidance by capability; absence changes the depth, not the outcome
 | Accepted configuration and secret policy in requirements | `requirements-engineering` and the ECR |
 | Release boundary, target authorization and served-state verification | `release` |
 | Repository layout, local setup, examples and configuration checks | `project-conventions` |
-| Security-sensitive choices, trust boundaries and data exposure | `design-security` |
+| Security-sensitive choices, trust boundaries and data exposure | `software-security` |
 | Credential inventory, rotation, revocation and scanning operations | `run-security-maintenance` |
-| Identity, sessions, tokens and tenant authority | `design-security` |
+| Identity, sessions, tokens and tenant authority | `software-security` |
 | Paid entitlement and plan authority (separate from a feature flag) | Installed billing and entitlement guidance |
 | Environment separation, artifact identity and gate design | Installed delivery-pipeline and gate design guidance |
 | Selected provider's configuration and secret-store mechanics | The selected provider's tooling guidance |

@@ -67,7 +67,7 @@ A PRD, ADR, runbook and architecture view need different structure, tone and lev
 
 ## Architecture explanation
 
-Current-state architecture explanation lives with the [software design description](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/artifacts/references/types/sdd.md) reference in the `sdlc` plugin. Proposed architecture lives with `design-system`. The `artifacts` skill owns the design description contract, status, evidence, home and maintenance triggers.
+Current-state architecture explanation lives with the [software design description](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/artifacts/references/types/sdd.md) reference in the `sdlc` plugin. Proposed architecture lives with `software-architecture`. The `artifacts` skill owns the design description contract, status, evidence, home and maintenance triggers.
 
 This plugin does not own an architecture document set, a documentation portfolio or repository placement.
 

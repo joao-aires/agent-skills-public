@@ -77,7 +77,7 @@ Sensitive data often leaves through a path the feature description did not menti
 - model context, prompts, tool results and agent memory;
 - non-production environments populated from production data.
 
-Check redaction at capture and access at query time. Keep telemetry access aligned with the privacy decision, using [observability and monitoring](../../design-system/references/observability-and-monitoring.md) for collection mechanics.
+Check redaction at capture and access at query time. Keep telemetry access aligned with the privacy decision, using [observability and monitoring](../../software-architecture/references/observability-and-monitoring.md) for collection mechanics.
 
 ## Evidence questions
 

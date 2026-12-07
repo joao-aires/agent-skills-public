@@ -2,7 +2,7 @@
 
 This reference routes security and privacy work from architecture to the method that owns it. It deliberately does not restate threat modeling, authorization design, privacy analysis or remediation; those methods have their own scope, evidence and failure modes. Read the one that matches the question instead of applying a generic security checklist to the design.
 
-## What design-system owns
+## What software-architecture owns
 
 Architecture decides, and the security methods then assess in depth:
 
@@ -20,15 +20,15 @@ A design that names these without deciding them has not addressed security; it h
 
 | Question | Method |
 | --- | --- |
-| Abuse cases, trust boundaries, data flow, retention and provider exposure for a feature | [Design security](../../design-security/SKILL.md) |
-| Authentication, sessions, federation, passkeys, machine identity, tenant and resource authorization | [Design security](../../design-security/SKILL.md) |
+| Abuse cases, trust boundaries, data flow, retention and provider exposure for a feature | [Software security](../../software-security/SKILL.md) |
+| Authentication, sessions, federation, passkeys, machine identity, tenant and resource authorization | [Software security](../../software-security/SKILL.md) |
 | Applicable legal or contractual obligation, control mapping, assurance evidence | [Run compliance assessment](../../run-compliance-assessment/SKILL.md) |
 | Dependency and supply-chain risk, lockfile coverage, update remediation | [Dependencies](../../run-dependency-maintenance/SKILL.md) and installed supply-chain auditing expertise |
 | Credential inventory, rotation, vulnerability triage and deployed remediation | [Run security maintenance](../../run-security-maintenance/SKILL.md) |
 | Security-focused review of an actual diff | [Security diff review](../../harden/references/security-diff-review.md) |
 | Telemetry redaction and collection access | [Observability and monitoring](observability-and-monitoring.md) with the privacy method |
 
-Compliance is not a synonym for security, and neither is established by the other. `run-compliance-assessment` establishes applicability and control evidence; `design-security` establishes the engineering protections. A provider's certification describes the provider, not our service.
+Compliance is not a synonym for security, and neither is established by the other. `run-compliance-assessment` establishes applicability and control evidence; `software-security` establishes the engineering protections. A provider's certification describes the provider, not our service.
 
 ## Questions to settle before handoff
 

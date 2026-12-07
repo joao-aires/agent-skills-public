@@ -44,10 +44,10 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `design-interactions`, `interaction-design` | `interface-design` |
 | `interface-craft`, `interface-quality`, `visual-design` | `interface-design` |
 | `write-scannable-documentation`, `write-project-documentation` | `technical-writing` |
-| `document-software-architecture`, `architecture-documentation`, `system-mapping` | The software design description reference in `artifacts` for current-state architecture documentation and artifact creation; `design-system` for proposed architecture; the artifact system owns the architecture-set contract |
+| `document-software-architecture`, `architecture-documentation`, `system-mapping` | The software design description reference in `artifacts` for current-state architecture documentation and artifact creation; `software-architecture` for proposed architecture; the artifact system owns the architecture-set contract |
 | `documentation-writing` | `technical-writing` |
 | `engineering-workspace` | `artifacts` storage references (`coordination`, `filesystem`, `providers`) |
-| `reliability-design` | `design-system` reliability reference |
+| `reliability-design` | `software-architecture` reliability reference |
 | `delivery-pipelines` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 | `plan-application-capacity`, `optimize-application-cost` | `analyze-capacity-cost` |
 | `credential-lifecycle`, `vulnerability-management` | `run-security-maintenance` |
@@ -56,8 +56,8 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `operational-housekeeping` | `run-operations-review` |
 | `runbook-engineering` | The runbook reference in `artifacts` |
 | `runbook-authoring` | The runbook reference in `artifacts` |
-| `observability-operations` | `design-system` observability guidance |
-| `protect-and-restore-data` | The runbook reference in `artifacts` plus `design-system` continuity design |
+| `observability-operations` | `software-architecture` observability guidance |
+| `protect-and-restore-data` | The runbook reference in `artifacts` plus `software-architecture` continuity design |
 | `deliver-reliable-changes` | `test` (verification and completion evidence) |
 | Upstream `implement` | Local `implement` activity; upstream source link in the plugin README, no copied body |
 | `workflow-help` | `system` (help mode) |
@@ -68,16 +68,19 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `test-application-resilience` | `testing-resilience` |
 | `build-evaluated-ai` | `ai-development` |
 | `build-delivery-pipelines` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
-| `design-secure-features` | `design-security` |
+| `design-secure-features` | `software-security` |
 | `contribute-code` | `git-contributions` |
 | `architecture-diagraming` | `architecture-diagramming` |
 | `artifact-system` | `artifacts` |
 | `activity-system` | `system`; the phase handoff matrix moved into `system` from the artifact system |
-| Standalone `backup-recovery` | The runbook reference in `artifacts` plus `design-system` continuity design |
+| Standalone `backup-recovery` | The runbook reference in `artifacts` plus `software-architecture` continuity design |
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 | `refine` | `analyze`; requirements analysis rather than ticket grooming, which is now `intake` |
 | `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
 | `code-review` | `review` |
+| `design-system` | `software-architecture` |
+| `design-security` | `software-security` |
+| `design-research` (frontend-development) | `ux-research` |
 | `develop` | No single replacement. Move through the phase activities (`plan`, `analyze`, `design`, `implement`, `test`, `review`), each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md). The local implementation flow is now a reference of `implement` and the deferral ledger a reference of `system`. |
 | `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and asynchronous questionnaires |
 
@@ -87,7 +90,7 @@ The artifact-system rename reflects a broader model, not just a new name. The sk
 
 Activity routing moved into the `activity-system` skill, now named `system`. `WORKFLOW.md`, `TASKS.md`, `workflow-help` and the per-plugin `COMPOSITION.md` files are retired. Use `system` for activity selection, stopping points, composition and authority; use `test` for verification and completion evidence; use the repository artifact home map for placement.
 
-The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation moved into the software design description reference in `artifacts` for current-state explanation, artifact creation and review, with `design-system` retaining proposed architecture and the artifact system owning the architecture-set contract.
+The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation moved into the software design description reference in `artifacts` for current-state explanation, artifact creation and review, with `software-architecture` retaining proposed architecture and the artifact system owning the architecture-set contract.
 
 The separately acquired Anthropic `frontend-design` entry point is also retired from frontend-development. It is replaced by `interface-design` for applicable design work, with [visual craft](../plugins/frontend-development/skills/interface-design/references/visual-craft.md) loaded conditionally when an open creative direction warrants it. This is a migration of the packaged capability, not a rename of the upstream project's original skill.
 
@@ -159,7 +162,7 @@ It repairs managed unchanged-name links, including broken links to old `skills/`
 
 ## Security ownership
 
-Security and privacy design belongs to `sdlc`'s [design-security](../plugins/sdlc/skills/design-security/SKILL.md); recurring security work belongs to [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md). Retain optional identity/access and specialist depth by capability. Replace the previous installation rather than overlaying files so a former security skill is removed; otherwise two copies may be discovered. No identity provider, account or live credential configuration is migrated.
+Security and privacy design belongs to `sdlc`'s [software-security](../plugins/sdlc/skills/software-security/SKILL.md); recurring security work belongs to [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md). Retain optional identity/access and specialist depth by capability. Replace the previous installation rather than overlaying files so a former security skill is removed; otherwise two copies may be discovered. No identity provider, account or live credential configuration is migrated.
 
 ## Committed upstream snapshots
 
@@ -196,11 +199,11 @@ Structural renames:
 
 | Former | Current |
 | --- | --- |
-| `system-design` | [design-system](../plugins/sdlc/skills/design-system/SKILL.md) |
+| `system-design` | [software-architecture](../plugins/sdlc/skills/software-architecture/SKILL.md) |
 | `system-documentation` + `guide-architecture-set` | [Software design description reference](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
 | `guide-c4-view` + `guide-sequence-view` | [C4 view](../plugins/sdlc/skills/artifacts/references/types/c4-view.md) and [sequence view](../plugins/sdlc/skills/artifacts/references/types/sequence-view.md) references |
 | `runbook` | [Runbook reference](../plugins/sdlc/skills/artifacts/references/types/runbook.md) |
-| `security-and-privacy-design` + `security-auth-development` | [design-security](../plugins/sdlc/skills/design-security/SKILL.md) |
+| `security-and-privacy-design` + `security-auth-development` | [software-security](../plugins/sdlc/skills/software-security/SKILL.md) |
 | `security-maintenance` | [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md) |
 | `compliance-readiness` | [run-compliance-assessment](../plugins/sdlc/skills/run-compliance-assessment/SKILL.md) |
 | `capacity-and-cost` | [analyze-capacity-cost](../plugins/sdlc/skills/analyze-capacity-cost/SKILL.md) |
@@ -215,7 +218,7 @@ Structural renames:
 | `resilience-testing` | [testing-resilience](../plugins/sdlc/skills/testing-resilience/SKILL.md) |
 | `journey-testing` | [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md) in `frontend-development` |
 
-`data-recovery` and `observability` are retired. Recovery design lives in `design-system/references/reliability-disaster-recovery.md`, recovery procedures in the runbook reference in `artifacts`, and readiness evidence in `run-production-readiness-review`. Observability design lives in `design-system/references/observability-and-monitoring.md`; incident response owns response and operations review owns recurring hygiene.
+`data-recovery` and `observability` are retired. Recovery design lives in `software-architecture/references/reliability-disaster-recovery.md`, recovery procedures in the runbook reference in `artifacts`, and readiness evidence in `run-production-readiness-review`. Observability design lives in `software-architecture/references/observability-and-monitoring.md`; incident response owns response and operations review owns recurring hygiene.
 
 Rebuild bundles rather than overlaying an old installation.
 

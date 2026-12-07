@@ -100,7 +100,7 @@ When another activity needs a procedure, that activity owns its outcome and this
 | [Design](../../../design/SKILL.md) | The operating, rollback and recovery procedure the proposed design implies; it stays `draft` until implemented. |
 | [Release](../../../release/SKILL.md) | The updated deployment, rollback or recovery procedure, with the changed path exercised before readiness is claimed. |
 | [Run incident response](../../../run-incident-response/SKILL.md) | After stabilization, the procedure actually used and the branch that failed under pressure. |
-| Recovery design | The restore, cutover and return-to-normal procedure with independent recovery evidence; continuity design stays in [reliability and disaster recovery](../../../design-system/references/reliability-disaster-recovery.md). |
+| Recovery design | The restore, cutover and return-to-normal procedure with independent recovery evidence; continuity design stays in [reliability and disaster recovery](../../../software-architecture/references/reliability-disaster-recovery.md). |
 | [Run operations review](../../../run-operations-review/SKILL.md) | An audit of ownership, staleness, exercise coverage and retired procedures. |
 
 Keep the runbook current as the system changes:

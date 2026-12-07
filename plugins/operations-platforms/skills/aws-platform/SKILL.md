@@ -121,7 +121,7 @@ Do not acquire action-heavy AWS skills raw, do not reproduce every service, and 
 | Capacity, scaling and unit-cost tradeoffs | `analyze-capacity-cost` |
 | Backup, restore and data-recovery design | continuity and disaster-recovery design, runbook artifact guidance |
 | IAM/network threat modeling and credential lifecycle | security design and maintenance capabilities |
-| Provider-neutral observability and SLO design | `design-system` observability guidance |
+| Provider-neutral observability and SLO design | `software-architecture` observability guidance |
 
 ## Report evidence
 

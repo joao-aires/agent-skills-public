@@ -23,7 +23,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Apply the [assur
 
 For writing the artifact this method produces, read [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for structure, conventions and review.
 
-[Design security](../design-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This skill owns applicability, control and evidence mapping, and the assessment disposition.
+[Software security](../software-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This skill owns applicability, control and evidence mapping, and the assessment disposition.
 
 ## Establish applicability and scope
 

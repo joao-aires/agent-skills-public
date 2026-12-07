@@ -31,14 +31,14 @@ Entry-point labels identify directly requested activities. Specialist labels ide
 | Business direction | `business-strategy` |
 | Product direction, priority or first slice | [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) |
 | Engineering requirements and acceptance | [analyze](../plugins/sdlc/skills/analyze/SKILL.md), supported by [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) when substantive |
-| Architecture, user experience or a contract | `design`, with `design-system`, `interface-design` or `backend-design` expertise when applicable |
+| Architecture, user experience or a contract | `design`, with `software-architecture`, `interface-design` or `backend-design` expertise when applicable |
 | Dependency-ordered implementation | Request an implementation breakdown |
 | Build an already-defined change | `implement` |
 | A request or ticket that may enter delivery | `intake` |
 | Behavior checks and change assessment | `test` and the review composition; review also applies earlier |
 | Delivery readiness or a named authorized deployment | `release` |
 | A live incident or restoration | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), with recovery expertise as applicable |
-| Proactive improvement or upkeep | `improve`, `run-dependency-maintenance`, `run-operations-review`, `run-security-maintenance`, with [observability and monitoring](../plugins/sdlc/skills/design-system/references/observability-and-monitoring.md) as supporting detail |
+| Proactive improvement or upkeep | `improve`, `run-dependency-maintenance`, `run-operations-review`, `run-security-maintenance`, with [observability and monitoring](../plugins/sdlc/skills/software-architecture/references/observability-and-monitoring.md) as supporting detail |
 | Project foundations or activity selection | `setup`, `system` |
 
 ## Starting situations
@@ -95,7 +95,7 @@ Start with [release](../plugins/sdlc/skills/release/SKILL.md). [CI/CD pipeline d
 Maintenance has four complementary responsibilities: **respond and restore**, **reliability and signals**, **learn and prevent**, and **maintain and evolve**. They are not substeps of `improve`.
 
 - Respond to incidents with [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), recovery methods and [runbook reference](../plugins/sdlc/skills/artifacts/references/types/runbook.md), then learn through [run-postmortem](../plugins/sdlc/skills/run-postmortem/SKILL.md).
-- Manage [reliability](../plugins/sdlc/skills/design-system/references/reliability.md), [observability](../plugins/sdlc/skills/design-system/references/observability-and-monitoring.md), capacity, cost, vulnerabilities and credentials through the matching activities.
+- Manage [reliability](../plugins/sdlc/skills/software-architecture/references/reliability.md), [observability](../plugins/sdlc/skills/software-architecture/references/observability-and-monitoring.md), capacity, cost, vulnerabilities and credentials through the matching activities.
 - Use `improve` and `run-dependency-maintenance` for evolution and upkeep.
 - Feed operating evidence back into requirements, design and testing.
 
@@ -128,4 +128,4 @@ Two leads in a phase means the decision is genuinely shared, not that both sign 
 
 The skills describe ways of working across the lifecycle. Installing them does not establish application correctness, production readiness or compliance. Tooling, credentials, devices and platform-specific procedures must exist in the target environment. Package and discovery checks are recorded separately from application evidence in the [eval suite and evidence limits](../evals/README.md#recorded-evidence-and-limits).
 
-Artifact types, planes, homes and handoffs are owned by the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill. The practical guide is [Engineering artifacts and workspaces](artifact-workflow.md). Method and diagram detail lives with the owning skills, including [test](../plugins/sdlc/skills/test/SKILL.md), [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md), [performance](../plugins/development-tooling/skills/performance-testing/SKILL.md), [resilience](../plugins/sdlc/skills/testing-resilience/SKILL.md) and [observability](../plugins/sdlc/skills/design-system/references/observability-and-monitoring.md).
+Artifact types, planes, homes and handoffs are owned by the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill. The practical guide is [Engineering artifacts and workspaces](artifact-workflow.md). Method and diagram detail lives with the owning skills, including [test](../plugins/sdlc/skills/test/SKILL.md), [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md), [performance](../plugins/development-tooling/skills/performance-testing/SKILL.md), [resilience](../plugins/sdlc/skills/testing-resilience/SKILL.md) and [observability](../plugins/sdlc/skills/software-architecture/references/observability-and-monitoring.md).

@@ -113,9 +113,10 @@ def check_links(root):
     retired = old_names - current
     # These nouns remain valid artifact or concept names after their former
     # skill was renamed or merged. Link resolution still catches stale paths.
-    # "develop" and "refine" are also ordinary verbs used throughout prose.
+    # "develop" and "refine" are also ordinary verbs, and "design-system" is the
+    # common UI term for a component and token library.
     ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness",
-                 "develop", "refine"}
+                 "develop", "refine", "design-system"}
     for asset in sorted([*(root / "docs/diagrams").glob("*.mmd"),
                          *(root / "docs/images").glob("*.svg")]):
         text = asset.read_text()

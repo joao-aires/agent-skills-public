@@ -1,12 +1,13 @@
 ---
-name: design-system
+name: software-architecture
 description: >-
-  Expertise and methods for system design. Design a system's architecture and tactical system
-  design from product outcomes, existing system evidence and operating constraints. Use after
-  product refinement for a new system, or before planning a feature that changes service,
-  data, client or integration boundaries. Choose strategic structure for hard-to-reverse
-  decisions and a concrete blueprint for runtime shape; this is not a UI component library. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for software architecture: strategic structure and tactical system design derived from
+  product outcomes, existing system evidence and operating constraints. It covers boundaries,
+  components, data ownership, runtime shape, quality attributes, reliability and observability,
+  and the decisions that are expensive to reverse; it is not a UI component library. Applies
+  when the discussion turns to boundaries, components, services or data ownership, monolith or
+  services, integrations, scaling or failure behavior, or a new system needs its first
+  structure.
 user-invocable: false
 metadata:
   kind: method

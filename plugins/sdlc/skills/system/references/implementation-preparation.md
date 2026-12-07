@@ -5,7 +5,7 @@ Use the accepted scope and existing breakdown. For a small change, identify the 
 ## Establish the planning basis
 
 - Agree on the outcome and completion evidence. Refine material gaps before assuming scope.
-- Inspect affected architecture and contracts. Use [design-system](../../design-system/SKILL.md) after product refinement or when the feature changes consequential architecture, before dependent planning or implementation.
+- Inspect affected architecture and contracts. Use [software-architecture](../../software-architecture/SKILL.md) after product refinement or when the feature changes consequential architecture, before dependent planning or implementation.
 - Read [project conventions](../../project-conventions/SKILL.md) for existing constraints and [verification guidance](../../test/SKILL.md) for acceptance and evidence.
 - Load optional stack/domain guidance selected through [composition](composition.md) only when relevant and available. Use service-contract design expertise for changed service behavior.
 

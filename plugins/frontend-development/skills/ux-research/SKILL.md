@@ -1,13 +1,12 @@
 ---
-name: design-research
+name: ux-research
 description: >-
-  Expertise and methods for design research. Research shipped products, flows and visual
-  directions before settling an interface decision. Use for competitive and reference
-  research, design benchmarks and pattern evidence; choose sources, separate observation from
-  inference, respect access and privacy limits, and feed material into a comparable option
-  set. Works without paid reference services. It informs the activity that composes it; that
-  activity owns the decision and stopping point.
-user-invocable: true
+  Method for UX research on interface precedent: researching shipped products, flows and visual
+  directions, separating observation from inference within access and privacy limits, and
+  feeding a comparable option set. Works without paid reference services. Applies when the
+  discussion turns to how comparable products handle a task, competitive or reference research,
+  design benchmarks, or evidence for an interface pattern before a direction is chosen.
+user-invocable: false
 metadata:
   kind: method
   domain: frontend
@@ -18,7 +17,7 @@ metadata:
 
 # Research interface precedent before choosing
 
-Design research reduces uncertainty about what users already know, how comparable products sequence a task, which content and states a surface must carry, and which visual direction fits the brand. It supplies evidence for a decision; it does not make the decision, replace user research or authorize copying.
+UX research reduces uncertainty about what users already know, how comparable products sequence a task, which content and states a surface must carry, and which visual direction fits the brand. It supplies evidence for a decision; it does not make the decision, replace user research or authorize copying.
 
 This method supports [interface design](../interface-design/SKILL.md). Interface design owns the brief, direction and implementation; [usability research](../usability-research/SKILL.md) owns participant studies. [UI/UX Pro Max](../ui-ux-pro-max/SKILL.md) is one optional candidate source for styles, palettes, typography and UX rules. Use it when it fits the question, not as a mandatory baseline or a substitute for evidence.
 

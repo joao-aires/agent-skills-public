@@ -69,7 +69,7 @@ Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skil
 | --- | --- |
 | Engagement, stopping point and requested execution | Activity entry point and system |
 | Product priorities, useful scope and success signal | product-direction; business-strategy owns business direction |
-| Architecture and service behavior | design-system, backend-design, architecture-patterns |
+| Architecture and service behavior | software-architecture, backend-design, architecture-patterns |
 | Visual direction, interaction behavior and critique | interface-design |
 | AI application, capability and protocol design | ai-development |
 | AI testing strategy and evaluation program | ai-testing, ai-evaluation |

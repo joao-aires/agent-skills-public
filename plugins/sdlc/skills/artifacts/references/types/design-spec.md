@@ -104,7 +104,7 @@ Use draft, proposed, accepted and superseded. A proposed screen is not an accept
 - no empty, loading, error, denied or permission states;
 - missing focus, keyboard, contrast or assistive-technology behavior;
 - no responsive or adaptive rules;
-- no component or token mapping, or a parallel design-system fork;
+- no component or token mapping, or a parallel software-architecture fork;
 - placeholder copy that hides hierarchy, length or validation problems;
 - interaction left to "the developer will decide";
 - no prototype or demonstration of the intended behavior;

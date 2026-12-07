@@ -101,7 +101,7 @@ Examples:
 | --- | --- | --- |
 | `design` | Activity | Owns the decision, authority, option set and stopping point; delegates domain methods. |
 | `release` | Activity | Owns target, authorization, verification and recovery; pipeline design is separate. |
-| `architecture-patterns` | Method | Owns forces, pattern candidates and costs; the architecture decision stays with `design-system`. |
+| `architecture-patterns` | Method | Owns forces, pattern candidates and costs; the architecture decision stays with `software-architecture`. |
 | `ai-evaluation` | Method | Supplies evaluation program mechanics; the testing activity owns the claim and stopping point. |
 | `artifacts` | System | Holds one reference per artifact type, so the activity that writes a document reads one file. |
 | `cli-development` | Method | Owns the command surface; shell implementation and packaging mechanics are separate. |

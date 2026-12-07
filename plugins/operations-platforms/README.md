@@ -58,7 +58,7 @@ Design, diagnosis, delivery and cost are distinct modes. A rendered manifest is 
 
 ## Boundaries
 
-- **Generic operations.** Release authorization, incident command, postmortems, operations reviews, capacity tradeoffs, observability design and security maintenance belong to `sdlc` security methods (`design-security`, `run-security-maintenance`). These methods provide platform evidence to those owners.
+- **Generic operations.** Release authorization, incident command, postmortems, operations reviews, capacity tradeoffs, observability design and security maintenance belong to `sdlc` security methods (`software-security`, `run-security-maintenance`). These methods provide platform evidence to those owners.
 - **Service catalogue.** `aws-platform` names the services a workload decision touches; it does not reproduce AWS documentation, current quotas, regional availability or prices. Verify those at use time.
 - **Local decision authority.** The acquired AKS skill is Microsoft-authored guidance at a pinned commit. It does not replace the local method, the current AKS documentation or the actual cluster and subscription. The six `azure-aks-*.md` step guides are packaged beside `SKILL.md`. The sibling AKS skills the router defers to (`aks-gpu-inference`, `aks-troubleshooting`, `aks-cluster-setup`) are not packaged; use only steps supported by the packaged guides and current Azure documentation.
 - **Application behavior.** Application configuration, service behavior and data contracts belong to their own methods. Infrastructure delivery does not absorb them.

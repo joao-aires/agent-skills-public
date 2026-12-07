@@ -272,7 +272,7 @@ The frontend-development bundle declares optional remote endpoints in [mcp.json]
 | Mobbin | `https://api.mobbin.com/mcp` | OAuth; paid Mobbin plan |
 | Refero | `https://api.refero.design/mcp` | OAuth or bearer token; paid Refero plan |
 
-Figma is the design-tool connection. Mobbin and Refero are design-reference libraries used by [design research](../plugins/frontend-development/skills/design-research/SKILL.md). None is required: [UI/UX Pro Max](../plugins/frontend-development/skills/ui-ux-pro-max/SKILL.md), the repository's design system, user-supplied references and local/public research remain available. The declarations do not establish authenticated access.
+Figma is the design-tool connection. Mobbin and Refero are design-reference libraries used by [UX research](../plugins/frontend-development/skills/ux-research/SKILL.md). None is required: [UI/UX Pro Max](../plugins/frontend-development/skills/ui-ux-pro-max/SKILL.md), the repository's design system, user-supplied references and local/public research remain available. The declarations do not establish authenticated access.
 
 Connect only when the requested work needs the service. For Mobbin or Refero, ask before use and respect the answer; no answer means skip. Verify plan access, rate limits and data-sharing constraints, and do not send confidential designs to a third-party service without permission. Follow [Figma's client setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) when connecting Figma; avoid duplicate configuration if the official client plugin already supplies the connection.
 

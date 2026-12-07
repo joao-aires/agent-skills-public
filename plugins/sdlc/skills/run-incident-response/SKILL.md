@@ -39,7 +39,7 @@ This activity is for active impact. A readiness exercise, procedure rehearsal or
 | Is this service ready to depend on? | [run-production-readiness-review](../run-production-readiness-review/SKILL.md) |
 | Author, exercise or audit a procedure or runbook | [runbook reference](../artifacts/references/types/runbook.md) |
 | Controlled failure experiment or game day | [testing-resilience](../testing-resilience/SKILL.md) |
-| Recovery design, RTO/RPO, failover and failback | [design-system continuity and DR](../design-system/references/reliability-disaster-recovery.md) |
+| Recovery design, RTO/RPO, failover and failback | [software-architecture continuity and DR](../software-architecture/references/reliability-disaster-recovery.md) |
 | Durable source repair | [fix](../fix/SKILL.md), [harden](../harden/SKILL.md) or [improve](../improve/SKILL.md) |
 | Learning and action follow-up | [run-postmortem](../run-postmortem/SKILL.md) |
 | Recurring operational drift | [run-operations-review](../run-operations-review/SKILL.md) |
