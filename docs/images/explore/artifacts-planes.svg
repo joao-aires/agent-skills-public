@@ -51,7 +51,7 @@
 <text x="54" y="334" class="tx" font-size="13.5" font-weight="700" text-anchor="start">System knowledge</text>
 <text x="54" y="351" class="mu" font-size="10.5" font-weight="400" text-anchor="start">what is true now</text>
 <rect x="240" y="322" width="127" height="26" rx="6" class="sys" stroke-width="1.4"/>
-<text x="303.52" y="339" class="tx" font-size="11.5" font-weight="600" text-anchor="middle">architecture set</text>
+<text x="303.52" y="339" class="tx" font-size="11.5" font-weight="600" text-anchor="middle">design description</text>
 <rect x="375.04" y="322" width="159" height="26" rx="6" class="sys" stroke-width="1.4"/>
 <text x="454.66" y="339" class="tx" font-size="11.5" font-weight="600" text-anchor="middle">C4 and sequence views</text>
 <rect x="542.28" y="322" width="88" height="26" rx="6" class="sys" stroke-width="1.4"/>

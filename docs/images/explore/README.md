@@ -1,6 +1,6 @@
 # Exploratory diagrams
 
-These diagrams are **alternatives under exploration** for the documentation restructure in [decision 0001](../../decisions/0001-conditor-restructure.md). They show the target model described in [concepts](../../concepts.md), not the current skill names. The diagrams in `docs/images/` stay canonical, and no other page links here yet. Any diagram adopted later will be regenerated from metadata where possible.
+These diagrams are **alternatives under exploration** for the documentation in [decision 0001](../../decisions/0001-conditor-restructure.md). They show the model described in [concepts](../../concepts.md), using the current skill names. The diagrams in `docs/images/` stay canonical, and only the decision record links here. Any diagram adopted later will be regenerated from metadata where possible.
 
 Each file is a self-contained SVG that follows the reader's light or dark theme. They share one visual language:
 - One colour per skill kind: system slate, activity blue, method green, workflow amber, upstream violet.
@@ -30,4 +30,5 @@ Each file is a self-contained SVG that follows the reader's light or dark theme.
   - Which activity typically produces each artifact.
   - The ownership marks in the factory diagrams.
 - Text renders at about 11px at GitHub's content width.
-- The generator that produced these files is not part of the repository. A later stage replaces hand-tuned output with diagrams generated from metadata.
+- The generator that produced these files is not part of the repository, so a rename needs a manual edit. Labels were last checked against the skill and artifact names at the restructure; the artifacts diagram now names the software design description.
+- Diagrams generated from metadata are not built yet.
