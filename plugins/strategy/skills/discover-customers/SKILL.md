@@ -1,6 +1,11 @@
 ---
 name: discover-customers
-description: Establish how a target customer behaves today, what the status quo costs and where a new choice would fit. Use for interviews, workflow reconstruction, ICP and jobs-to-be-done work before demand or pricing claims; do not invent personas or treat interest as demand.
+description: >-
+  Strategy activity that establishes how a target customer behaves today, what the status quo
+  costs and where a new choice would fit, and returns the ICP, jobs, status quo and evidence
+  limits. Applies when the conversation turns to who has the problem, what they do now,
+  interviews, workflows or jobs to be done, or when demand and pricing claims rest on an
+  unverified customer.
 user-invocable: true
 metadata:
   kind: activity
@@ -15,8 +20,6 @@ metadata:
 Replace the team's model of the customer with observed reality: the trigger, the current workflow, its cost, who pays and what would have to change. Stop at an evidence-backed customer model and its sample limits.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [customer discovery](../business-strategy/references/customer-discovery.md) and [customer behavior and culture](../business-strategy/references/customer-behavior-and-culture.md). Use the [interview guide](../business-strategy/assets/interview-guide.md) to keep sessions comparable.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Own the request
 
@@ -47,3 +50,9 @@ Do not invent personas, quotes, segments, percentages or willingness-to-pay clai
 ## Stop and hand off
 
 Stop when the customer reality is sharp enough to change a segment, offer or decision. Hand positioning to [define-positioning](../define-positioning/SKILL.md), demand tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and pricing or model questions to [design-business-model](../design-business-model/SKILL.md). Return changed assumptions to validate-idea triage or to [set-strategy](../set-strategy/SKILL.md).
+
+## Composition
+
+- **Discipline.** For interview, observation and synthesis methods, use installed user research expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

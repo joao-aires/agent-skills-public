@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "3396e086",
+  "digest": "d9b1982e",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -3276,7 +3276,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Turn an accepted strategy into a bounded operating period: observable outcomes, strategic initiatives, OKRs, capacity, dependencies, cadence and decision rights. Use after the strategy is accepted; stop before the product roadmap, PRD, feature sequencing or delivery commitments.",
+   "description": "Strategy activity that turns an accepted strategy into a bounded operating period: observable outcomes, strategic initiatives, OKRs, capacity, dependencies, cadence and decision rights. Applies when an accepted strategy needs objectives, initiative priorities, OKRs or a plan for the next period.",
    "path": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3322,7 +3322,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Decide who the offer is for, what it is compared with, why the customer should switch and why the claim is credible. Use for positioning, category, value proposition and differentiation work; return a defensible argument with proof gaps and exclusions, not marketing copy.",
+   "description": "Strategy activity that decides who the offer is for, what it is compared with, why the customer should switch and why the claim is credible, and returns a positioning argument with proof gaps and exclusions. Applies when the discussion turns to category, differentiation, value proposition, the comparison set or why customers would choose the offer.",
    "path": "plugins/strategy/skills/define-positioning/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3345,7 +3345,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Decide how the business captures value: who pays, for what outcome, on what metric, at what packaging, with what unit economics and what makes the position durable. Use for business model, pricing, packaging and monetization questions; stop before the full financial plan or launch.",
+   "description": "Strategy activity that decides how the business captures value: who pays, for what outcome, on what metric and packaging, with what unit economics and what makes the position durable. Applies when the conversation turns to pricing, packaging, monetization, margins, the revenue model or whether the economics work.",
    "path": "plugins/strategy/skills/design-business-model/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3368,7 +3368,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Establish how a target customer behaves today, what the status quo costs and where a new choice would fit. Use for interviews, workflow reconstruction, ICP and jobs-to-be-done work before demand or pricing claims; do not invent personas or treat interest as demand.",
+   "description": "Strategy activity that establishes how a target customer behaves today, what the status quo costs and where a new choice would fit, and returns the ICP, jobs, status quo and evidence limits. Applies when the conversation turns to who has the problem, what they do now, interviews, workflows or jobs to be done, or when demand and pricing claims rest on an unverified customer.",
    "path": "plugins/strategy/skills/discover-customers/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3391,7 +3391,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Build a driver-based financial model for a strategy or business model: revenue drivers, cost structure, unit economics, runway and conservative/base/upside plus strategic-downside scenarios. Use for planning, sensitivity and what-must-be-true questions; not for valuation opinions or fundraising process.",
+   "description": "Strategy activity that builds a driver-based financial model: revenue drivers, cost structure, unit economics, runway, and conservative, base, upside and strategic-downside scenarios. Applies when the discussion turns to projections, burn, runway, sensitivities or what must be true for the numbers to work.",
    "path": "plugins/strategy/skills/model-finances/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3414,7 +3414,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Design a repeatable route to the chosen customer: motion, channels, launch sequence, growth loop, funnel metrics and a bounded first plan. Use for launch planning, channel choice and motion changes; stop before product scope or delivery commitments.",
+   "description": "Strategy activity that designs a repeatable route to the chosen customer: motion, channels, launch sequence, growth loop, funnel metrics and a bounded first plan. Applies when the conversation turns to launch, channels, a sales-led or self-serve motion, acquisition, or how buyers will find and adopt the offer.",
    "path": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3437,7 +3437,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Prepare a fundraise around a specific milestone: readiness, round size from the cash model, instrument trade-offs, investor pipeline, data room and runway. Use when deciding whether and how much to raise; do not give legal or tax advice or contact investors without authorization.",
+   "description": "Strategy activity that prepares a fundraise around a specific milestone: readiness, round size from the cash model, instrument trade-offs, investor pipeline, data room and runway. Applies when the conversation turns to raising money, round size, investors, dilution or whether to fund growth externally.",
    "path": "plugins/strategy/skills/raise-capital/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3460,7 +3460,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Re-test an existing strategy against new evidence and decide continue, narrow, park, pivot or kill. Use for scheduled strategy reviews, fired tripwires and red-team challenges; produce a recorded verdict, not a status meeting.",
+   "description": "Strategy activity that re-tests an existing strategy against new evidence and records a continue, narrow, park, pivot or kill verdict. Applies at a scheduled strategy review, when a tripwire fires, when results diverge from the plan, or when someone asks whether the strategy still holds or wants it challenged.",
    "path": "plugins/strategy/skills/review-strategy/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3483,7 +3483,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Scan a market, segment, competitor set or trend to a decision-relevant depth. Use for entry questions, landscape reviews and competitor profiles; return the strategic implication and gaps, not a feature matrix or a data dump.",
+   "description": "Strategy activity that scans a market, segment, competitor set or trend to the depth a decision needs, and returns the strategic implication, decision-relevant competitor profiles and evidence gaps. Applies when the conversation turns to market size, entry, competitors, substitutes, alternatives or what is changing in a market.",
    "path": "plugins/strategy/skills/run-market-scan/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -3506,7 +3506,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Commit to one integrated strategy from competing options. Frame the decision, compare at least three materially different choices, state the cascade, exclusions, economics, falsifiers and opportunity cost, and produce an accepted or explicitly proposed strategy brief.",
+   "description": "Strategy activity that commits to one integrated strategy: it compares at least three materially different options and produces an accepted or explicitly proposed strategy brief with choices, exclusions, economics, falsifiers and opportunity cost. Applies when the discussion turns to what the company should become, where to play and how to win, a choice between directions, or a pivot.",
    "path": "plugins/strategy/skills/set-strategy/SKILL.md",
    "group": "strategy",
    "constraints": {
@@ -6563,31 +6563,31 @@
    "from": "build-strategic-roadmap",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "build-strategic-roadmap",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
-   "line": 23
+   "line": 25
   },
   {
    "from": "build-strategic-roadmap",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "build-strategic-roadmap",
    "to": "plan-go-to-market",
    "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "build-strategic-roadmap",
    "to": "review-strategy",
    "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "business-strategy",
@@ -6659,277 +6659,277 @@
    "from": "define-positioning",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
-   "line": 17
+   "line": 22
   },
   {
    "from": "define-positioning",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "define-positioning",
    "to": "plan-go-to-market",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "define-positioning",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "define-positioning",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "design-business-model",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "design-business-model",
    "to": "model-finances",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "design-business-model",
    "to": "plan-go-to-market",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "design-business-model",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "design-business-model",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "discover-customers",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
-   "line": 17
+   "line": 22
   },
   {
    "from": "discover-customers",
    "to": "define-positioning",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "discover-customers",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "discover-customers",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "discover-customers",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/discover-customers/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "model-finances",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/model-finances/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "model-finances",
    "to": "raise-capital",
    "file": "plugins/strategy/skills/model-finances/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "model-finances",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/model-finances/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "model-finances",
    "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/model-finances/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "plan-go-to-market",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "plan-go-to-market",
    "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "plan-go-to-market",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "plan-go-to-market",
    "to": "model-finances",
    "file": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "raise-capital",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/raise-capital/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "raise-capital",
    "to": "model-finances",
    "file": "plugins/strategy/skills/raise-capital/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "raise-capital",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/raise-capital/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "raise-capital",
    "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/raise-capital/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "review-strategy",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "review-strategy",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 37
+   "line": 39
   },
   {
    "from": "review-strategy",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "review-strategy",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "review-strategy",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "review-strategy",
    "to": "model-finances",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "review-strategy",
    "to": "plan-go-to-market",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "review-strategy",
    "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/review-strategy/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "run-market-scan",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
-   "line": 17
+   "line": 21
   },
   {
    "from": "run-market-scan",
    "to": "define-positioning",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "run-market-scan",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "run-market-scan",
    "to": "set-strategy",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "run-market-scan",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
-   "line": 49
+   "line": 51
   },
   {
    "from": "set-strategy",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 17
+   "line": 22
   },
   {
    "from": "set-strategy",
    "to": "build-strategic-roadmap",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "set-strategy",
    "to": "plan-go-to-market",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "set-strategy",
    "to": "design-business-model",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "set-strategy",
    "to": "model-finances",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "set-strategy",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 49
+   "line": 52
   },
   {
    "from": "validate-idea",

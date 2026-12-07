@@ -76,3 +76,10 @@ Read [experiments and PMF](../business-strategy/references/experiments-and-pmf.m
 Stop at the premise verdict or at the evidence-based decision for the tested assumptions. Do not rewrite the whole strategy from one test or scale acquisition before retention is understood. A pivot changes the strategy: propose it and hand it to [set-strategy](../set-strategy/SKILL.md).
 
 Hand customer evidence gaps to [discover-customers](../discover-customers/SKILL.md), market questions to [run-market-scan](../run-market-scan/SKILL.md), a scheduled verdict to [review-strategy](../review-strategy/SKILL.md) and the next period's commitments to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+
+## Composition
+
+- **Business and product.** For existing product analytics and feedback evidence, use installed product management and feedback analysis expertise when it is available.
+- **Stack.** For adding tracking or shipping a pilot in the product, use installed expertise for the affected technology when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

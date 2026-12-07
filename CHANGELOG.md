@@ -29,6 +29,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Strategy: `craft-competitive-analysis` is now a reference of `run-market-scan`, and `craft-strategy-brief` a reference of `business-strategy`. See [migration](docs/migration.md#strategy-consolidation).
 - Strategy: `test-assumptions` merges into `validate-idea`, which now has a triage mode and an experiment mode.
 - Strategy: `business-strategy` is the plugin's shared reasoning model. The agent no longer selects it on its own; the strategy activities read it and carry the routing. It reaches product and research expertise by capability through a `## Composition` section instead of naming `sdlc` skills.
+- Strategy activity descriptions now say what each produces and name the conversational signals that mean it applies, without exclusion lists. Activities that rely on outside expertise state it in a `## Composition` section with the standard fallback.
 
 ## Versioning
 

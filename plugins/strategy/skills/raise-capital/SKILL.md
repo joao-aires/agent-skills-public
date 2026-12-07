@@ -1,6 +1,10 @@
 ---
 name: raise-capital
-description: 'Prepare a fundraise around a specific milestone: readiness, round size from the cash model, instrument trade-offs, investor pipeline, data room and runway. Use when deciding whether and how much to raise; do not give legal or tax advice or contact investors without authorization.'
+description: >-
+  Strategy activity that prepares a fundraise around a specific milestone: readiness, round
+  size from the cash model, instrument trade-offs, investor pipeline, data room and runway.
+  Applies when the conversation turns to raising money, round size, investors, dilution or
+  whether to fund growth externally.
 user-invocable: true
 metadata:
   kind: activity
@@ -15,8 +19,6 @@ metadata:
 Decide whether to raise, how much, for which proof and on what terms the company can live with. Stop at a capital decision with its milestone, evidence and terms. Capital is a strategic constraint, not a scoreboard.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [capital and finance](../business-strategy/references/capital-and-finance.md). Connect the round to [financial scenario modeling](../business-strategy/references/financial-scenario-modeling.md), [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md) and, where valuation matters, [valuation framework](../business-strategy/references/valuation-framework.md). Record it with the [capital plan](../business-strategy/assets/capital-plan.md).
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Own the request
 
@@ -47,3 +49,9 @@ Frame the decision: whether to raise now, how much, from whom, for which milesto
 ## Stop and hand off
 
 Stop at the capital plan and readiness decision. Do not provide legal, tax or securities advice, promise a valuation, or contact investors without explicit authorization. Hand the underlying model to [model-finances](../model-finances/SKILL.md), a strategy change to [set-strategy](../set-strategy/SKILL.md), and capital-driven scope choices to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+
+## Composition
+
+- **Communication.** For the pitch narrative, investor deck and data room documents, use installed documentation and presentation expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

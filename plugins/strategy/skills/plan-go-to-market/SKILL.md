@@ -1,6 +1,10 @@
 ---
 name: plan-go-to-market
-description: 'Design a repeatable route to the chosen customer: motion, channels, launch sequence, growth loop, funnel metrics and a bounded first plan. Use for launch planning, channel choice and motion changes; stop before product scope or delivery commitments.'
+description: >-
+  Strategy activity that designs a repeatable route to the chosen customer: motion, channels,
+  launch sequence, growth loop, funnel metrics and a bounded first plan. Applies when the
+  conversation turns to launch, channels, a sales-led or self-serve motion, acquisition, or
+  how buyers will find and adopt the offer.
 user-invocable: true
 metadata:
   kind: activity
@@ -15,8 +19,6 @@ metadata:
 Make the chosen customer reachable, convincible and serviceable at a cost the business can sustain. Stop at a plan with its motion, channels, readiness gates and review signals.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [go-to-market](../business-strategy/references/go-to-market.md), use [market entry](../business-strategy/references/market-entry.md) for beachhead sequencing and [pricing and packaging](../business-strategy/references/pricing-and-packaging.md) for the commercial offer, and record the plan with the [GTM plan](../business-strategy/assets/gtm-plan.md).
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
 ## Own the request
 
@@ -47,3 +49,9 @@ Frame the decision: which motion and channels should reach this buyer now, what 
 ## Stop and hand off
 
 Stop at the commercial plan. Do not commit product scope, feature dates or a delivery roadmap, and do not treat a launch date as a strategy milestone. Hand capacity and strategic initiatives to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), channel or launch hypotheses to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and model consistency to [model-finances](../model-finances/SKILL.md).
+
+## Composition
+
+- **Business and product.** For what the chosen motion asks of the product, such as onboarding, trials or in-product conversion, use installed product management expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.
