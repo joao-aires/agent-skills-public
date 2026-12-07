@@ -1,9 +1,12 @@
 ---
 name: release
-description: Prepare, review or verify an application release or deployment, whether
-  merge-triggered continuous deployment or an explicitly authorized target action.
-  Use for release readiness, post-rollout verification or an authorized target action;
-  bare invocation prepares and reports rather than deploying.
+description: >-
+  Activity that prepares, reviews or verifies an application release or deployment, whether
+  merge-triggered continuous deployment or an explicitly authorized target action, and stops at
+  the readiness assessment or the observed deployment outcome. It drafts the release note from
+  history. Applies when someone asks to prepare or cut a release, write release notes, check
+  readiness to deploy, verify a rollout or roll back; a bare request prepares and reports
+  rather than deploying.
 user-invocable: true
 disable-model-invocation: true
 metadata:
@@ -18,7 +21,9 @@ metadata:
 
 Prepare or perform an authorized release and stop at the requested readiness assessment or observed deployment outcome.
 
-Read [system](../system/SKILL.md) for scope and stopping point. For writing the artifact this activity produces, read [release note reference](../artifacts/references/types/release-note.md) for structure, conventions and review.
+Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [release note reference](../artifacts/references/types/release-note.md); to draft it from commits, pull requests and change records, read [release notes from history](references/release-notes-from-history.md).
+
+When release takes over, say so: name the release and target as the focus, the record you will write (the release note and the ECR's delivery section) and the stopping point you will stop at.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -61,7 +66,7 @@ Keep a usable rollback or roll-forward route: the previous artifact and configur
 
 ## Report
 
-Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration.
+Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration. After a release, suggest the operating activity that follows: `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
 
 ## Composition
 

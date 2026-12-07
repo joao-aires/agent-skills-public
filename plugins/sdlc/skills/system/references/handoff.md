@@ -34,6 +34,7 @@ The envelope is not a new artifact type. Record it in the change record or the p
 | --- | --- | --- | --- |
 | Intake | Requirements / Implementation | Outcome `ready`, classification, shaped ticket, risk tier, sources cited, open questions | Issue or tracker ticket, PRD, SRS IDs |
 | Planning | Requirements | Outcome, first useful slice, feasibility, constraints, next decision | PRD/roadmap, ECR overview, research report, product feedback analysis |
+| Project planning | Implementation | Milestone readiness answer, ticket in the work-order shape with SRS IDs, design sections, screens, acceptance, dependencies and risk tier | Project plan, issue or tracker ticket |
 | Requirements | Design | Actors and permissions, behavior, observable acceptance, constraints, open decisions | ECR requirements/acceptance, PRD, issue, research report, product feedback analysis |
 | Design | Implementation preparation | Decision, affected components and types, alternatives, linked design artifacts, seam, validation, start/blocked | Design proposal, design specification, data model, C4/sequence/state views, RFC/ADR |
 | Implementation preparation | Implementation | Ordered increments, dependencies, verification per slice, migration and rollback | ECR implementation strategy, implementation-preparation reference, issue |

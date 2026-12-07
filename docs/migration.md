@@ -172,7 +172,7 @@ Continue loading complete built bundles, since raw acquired skills do not yet co
 
 ## Implementation preparation
 
-Ask for an implementation breakdown when work should stop before edits. Implementation and end-to-end development use the same [preparation method](../plugins/sdlc/skills/system/references/implementation-preparation.md) when they need to order tasks and checks. Update saved prompts that used the former `plan` for implementation breakdowns. The current [plan](../plugins/sdlc/skills/plan/SKILL.md) starts earlier and establishes what to pursue, its scope and feasibility.
+`plan` breaks a milestone into slices and tickets in the work-order shape and records them in the project plan. Preparation inside one ticket stays with `implement`, through the [preparation method](../plugins/sdlc/skills/system/references/implementation-preparation.md). Update saved prompts that asked `plan` to order the tasks inside a single change: ask `implement` for an implementation breakdown and say where it should stop.
 
 ## Upstream SDLC review
 

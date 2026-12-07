@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "d0457ad2",
+  "digest": "921ad66b",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,20 +31,20 @@
   "capabilities": 139,
   "records": 33,
   "work": 9,
-  "edges": 115,
+  "edges": 116,
   "by_relation": {
    "compose": 55,
    "route": 1,
-   "produces": 48,
+   "produces": 49,
    "handoff": 11
   },
   "by_mechanism": {
    "section": 26,
    "alias": 1,
-   "catalog": 77,
+   "catalog": 78,
    "matrix": 11
   },
-  "mentions": 195,
+  "mentions": 193,
   "isolated_capabilities": 90,
   "linked_capabilities": 49
  },
@@ -2652,15 +2652,15 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Decide whether and what to pursue for a feature, structural change, product area or new application. Use when discussion turns to what to ship first, what is in scope, whether it is feasible, or how to sequence and coordinate multiple changes.",
+   "description": "Activity for delivery planning. It decides whether and what to pursue, defines milestones with entry and exit criteria in the project plan, answers whether a milestone is ready to start (ready, ready with limits or not ready, with what is missing and a recommendation), and breaks a milestone into slices and tickets that cite SRS IDs, design sections and screens. Applies when the discussion turns to what to ship first, scope, feasibility, sequencing, milestones, \"are we ready to build this?\", breaking work into tickets, the backlog, estimates or a status update.",
    "path": "plugins/sdlc/skills/plan/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 6,
+   "degree": 7,
    "in_degree": 1,
-   "out_degree": 5
+   "out_degree": 6
   },
   {
    "id": "product-direction",
@@ -2744,7 +2744,7 @@
    "origin": "local",
    "explicit": true,
    "user_invocable": true,
-   "description": "Prepare, review or verify an application release or deployment, whether merge-triggered continuous deployment or an explicitly authorized target action. Use for release readiness, post-rollout verification or an authorized target action; bare invocation prepares and reports rather than deploying.",
+   "description": "Activity that prepares, reviews or verifies an application release or deployment, whether merge-triggered continuous deployment or an explicitly authorized target action, and stops at the readiness assessment or the observed deployment outcome. It drafts the release note from history. Applies when someone asks to prepare or cut a release, write release notes, check readiness to deploy, verify a rollout or roll back; a bare request prepares and reports rather than deploying.",
    "path": "plugins/sdlc/skills/release/SKILL.md",
    "group": "sdlc activity",
    "constraints": {
@@ -3775,8 +3775,8 @@
    "set": "standing",
    "home": null,
    "constraints": {},
-   "degree": 0,
-   "in_degree": 0,
+   "degree": 1,
+   "in_degree": 1,
    "out_degree": 0,
    "path": "types/project-plan.md"
   },
@@ -4478,7 +4478,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/release/SKILL.md",
-    "line": 68
+    "line": 73
    },
    "note": "linked capability"
   },
@@ -5011,6 +5011,18 @@
    "id": "produces:catalog:plan->prd",
    "source": "plan",
    "target": "prd",
+   "relation": "produces",
+   "mechanism": "catalog",
+   "confidence": "derived",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 13
+   }
+  },
+  {
+   "id": "produces:catalog:plan->project-plan",
+   "source": "plan",
+   "target": "project-plan",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -5564,7 +5576,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 37
+    "line": 38
    }
   },
   {
@@ -5576,7 +5588,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 38
+    "line": 39
    }
   },
   {
@@ -5588,7 +5600,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 40
+    "line": 41
    }
   },
   {
@@ -5600,7 +5612,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 42
+    "line": 43
    }
   },
   {
@@ -5612,7 +5624,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 43
+    "line": 44
    }
   },
   {
@@ -5624,7 +5636,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 44
+    "line": 45
    }
   },
   {
@@ -5636,7 +5648,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 45
+    "line": 46
    }
   },
   {
@@ -5648,7 +5660,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 46
+    "line": 47
    }
   },
   {
@@ -5660,7 +5672,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 46
+    "line": 47
    }
   }
  ],
@@ -6011,19 +6023,7 @@
    "from": "plan",
    "to": "system",
    "file": "plugins/sdlc/skills/plan/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "plan",
-   "to": "artifacts",
-   "file": "plugins/sdlc/skills/plan/SKILL.md",
-   "line": 39
-  },
-  {
-   "from": "plan",
-   "to": "analyze",
-   "file": "plugins/sdlc/skills/plan/SKILL.md",
-   "line": 41
+   "line": 24
   },
   {
    "from": "project-conventions",
@@ -6083,7 +6083,7 @@
    "from": "release",
    "to": "system",
    "file": "plugins/sdlc/skills/release/SKILL.md",
-   "line": 21
+   "line": 24
   },
   {
    "from": "requirements-engineering",
