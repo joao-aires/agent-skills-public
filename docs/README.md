@@ -10,6 +10,7 @@ Conditor is the product-development methodology for coding agents. These pages d
 | See a realistic request become an artifact | [Worked examples](../examples/README.md) |
 | Understand what the eval suite measures and does not | [Evidence](evidence.md) |
 | Understand how activities, methods and technical guidance compose | [Architecture](architecture.md) |
+| Run Conditor inside a software factory or with queued agent work | [Factory use](factory.md) |
 | See the target model and the accepted restructure | [Concepts (target)](concepts.md) · [Decision 0001](decisions/0001-conditor-restructure.md) |
 | Locate capabilities across the lifecycle and its phases | [SDLC coverage](sdlc.md) |
 | Look up skills by area, applicability or origin | [SDLC skill reference](sdlc-reference.md) |

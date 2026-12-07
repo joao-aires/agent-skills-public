@@ -19,9 +19,9 @@ Start from the records, not from memory: the [work order](ports/README.md#work-o
 
 1. **State the gap.** What the work order asked for, and what the run returned. Use the work order's objective, acceptance and stopping point as the reference.
 2. **Find the first divergence.** Read the log for the first step where the run went wrong: a missed input, a wrong assumption, an ignored instruction, a missing permission. Later problems often follow from it.
-3. **Name the cause** with the table below. Pick one primary cause; note others only when they would need their own change.
+3. **Name the cause** with the table below. Pick one primary cause. Note others only when they would need their own change.
 4. **Make the smallest change** that would have prevented the divergence.
-5. **Check the change.** Re-run the same work order, or add an eval case that reproduces the failure and passes after the change. A change that was not re-run is a hypothesis; say so.
+5. **Check the change.** Re-run the same work order, or add an eval case that reproduces the failure and passes after the change. A change that was not re-run is a hypothesis, and the record says so.
 
 | Cause | Signal | Change |
 | --- | --- | --- |

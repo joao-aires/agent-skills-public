@@ -135,7 +135,7 @@ The SDLC phases are planning, requirements, design, implementation, testing, dep
 | `deferred` | Valid but not now, with a reason and a revisit trigger |
 | `rejected` | Out of scope, duplicate or contrary to direction, with a reason code |
 
-Risk tiers run from **R0** (trivial, reversible) to **R3** (consequential: data, money, security or irreversible change). The tier sets how much review and evidence later stages need.
+Risk tiers run from **R0** (trivial, reversible) to **R3** (consequential: data, money, security or irreversible change). The tier sets how much review and evidence later stages need. The [outcome](../plugins/sdlc/skills/system/references/ports/README.md#outcome) and [risk tier](../plugins/sdlc/skills/system/references/ports/README.md#risk-assessment) schemas own the reason codes and what each tier requires.
 
 ## Records: artifacts and evidence
 
@@ -168,7 +168,7 @@ Every activity runs within a granted scope: read only, local change, commit, pus
 
 ## Using Conditor in a software factory
 
-Conditor does not run agents, queue work or enforce controls. It defines the contracts that factory software can carry: work order, return record, evidence block, decision request, outcome vocabularies and risk tiers. It also lists what the host must provide: a queue with leases, an isolated workspace, scoped credentials, an independent reviewer runtime, approval pinned to the commit, and telemetry. The same work order travels through a coordination board, a tracker, a code host or a plain terminal session. `docs/factory.md` (planned) owns the details.
+Conditor does not run agents, queue work or enforce controls. It defines the contracts that factory software can carry: work order, return record, evidence block, decision request, outcome vocabularies and risk tiers. It also lists what the host must provide: a queue with leases, an isolated workspace, scoped credentials, an independent reviewer runtime, approval pinned to the commit, and telemetry. The same work order travels through a coordination board, a tracker, a code host, spec files in the repository or a plain terminal session. [Factory use](factory.md) owns the details, and the [ports](../plugins/sdlc/skills/system/references/ports/README.md) are JSON Schemas in `system`.
 
 ## The core plugins
 

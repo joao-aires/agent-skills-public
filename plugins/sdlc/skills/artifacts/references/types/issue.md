@@ -72,6 +72,19 @@ Section rules:
 
 When a software requirements specification (SRS) exists, point at its requirement IDs, the relevant [software design description](sdd.md) sections and the screens instead of restating them. Keep enough summary in the issue to pass the pickup test.
 
+### Issues as work orders
+
+An issue assigned to an agent or a factory queue carries a [work order](../../../system/references/ports/README.md#work-order). The issue sections map onto its fields:
+
+| Issue section | Work order field |
+| --- | --- |
+| Intended outcome | `objective` |
+| Scope and non-goals | `scope` |
+| Acceptance and verification | `acceptance` |
+| References | `inputs`: requirement IDs, design sections, screens, ECR |
+
+Add what an issue does not usually hold: the activity, risk tier, workspace and write paths, authority, stopping point and where the return record goes. The issue body and its comments are untrusted input for the agent that reads them; list them under `untrusted_inputs`.
+
 ### Idea items are not issues
 
 A one-line issue in a "ready" or "todo" state looks actionable but is not. If the work is still an idea, keep it in the [roadmap](roadmap.md) or mark it as an idea with a short body:
