@@ -11,10 +11,10 @@ from urllib.parse import unquote, urlsplit
 
 try:
     from upstream_sources import load_sources
-    from build_plugins import adapt_skill
+    from build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill
 except ModuleNotFoundError:
     from scripts.upstream_sources import load_sources
-    from scripts.build_plugins import adapt_skill
+    from scripts.build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -304,6 +304,15 @@ def check_built(root, built, selected=None):
                     errors.append(f"{plugin}: changed/missing plugin manifest")
             elif not copy.exists() or copy.read_bytes() != path.read_bytes():
                 errors.append(f"{plugin}: changed/missing local resource {path.relative_to(source)}")
+        claude = target / ".claude-plugin" / "plugin.json"
+        root_manifest = target / "plugin.json"
+        if not claude.is_file() or not root_manifest.is_file():
+            errors.append(f"{plugin}: missing .claude-plugin/plugin.json")
+        else:
+            derived = {k: v for k, v in json.loads(root_manifest.read_text()).items()
+                       if k in CLAUDE_MANIFEST_FIELDS}
+            if json.loads(claude.read_text()) != derived:
+                errors.append(f"{plugin}: .claude-plugin/plugin.json differs from plugin.json")
         notice_path = target / "UPSTREAM-NOTICES.json"
         if not notice_path.exists():
             errors.append(f"{plugin}: missing upstream notices")

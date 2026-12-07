@@ -17,6 +17,19 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PLUGINS = ('sdlc',)
+# Fields Claude's plugin manifest defines; other clients keep reading the root plugin.json.
+CLAUDE_MANIFEST_FIELDS = ('name', 'version', 'description', 'author', 'homepage', 'repository',
+                          'license', 'keywords')
+
+
+def claude_manifest(manifest):
+    """Return the manifest Claude reads from .claude-plugin/plugin.json.
+
+    claude.ai accepts a plugin only with its manifest there; Claude Code falls back to
+    the marketplace entry without it. Collection-specific fields such as `extensions`
+    are left out because Claude does not define them.
+    """
+    return {key: manifest[key] for key in CLAUDE_MANIFEST_FIELDS if key in manifest}
 
 
 def select_plugins(root, requested=None, all_plugins=False):
@@ -155,6 +168,12 @@ def build(root, selected, destination):
                 manifest = json.loads((package / 'plugin.json').read_text())
                 manifest['license'] = 'LicenseRef-Mixed'
                 (package / 'plugin.json').write_text(json.dumps(manifest, indent=2) + '\n')
+            if (package / '.claude-plugin').exists():
+                raise ValueError('Package reserves the generated .claude-plugin directory: ' + name)
+            (package / '.claude-plugin').mkdir()
+            manifest = json.loads((package / 'plugin.json').read_text())
+            (package / '.claude-plugin/plugin.json').write_text(
+                json.dumps(claude_manifest(manifest), indent=2, ensure_ascii=False) + '\n')
         import jsonschema
         for package in output.iterdir():
             jsonschema.validate(json.loads((package / "plugin.json").read_text()),
