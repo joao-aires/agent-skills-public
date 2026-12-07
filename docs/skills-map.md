@@ -27,19 +27,19 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 ## Counts
 
-142 skills · 21 plugins · 4 packs · 20 domains
+143 skills · 21 plugins · 4 packs · 20 domains
 
 | Pack | Skills |
 | --- | ---: |
 | `technical` | 76 |
-| `sdlc` | 43 |
+| `sdlc` | 44 |
 | `product` | 12 |
 | `craft` | 11 |
 
 | Kind | Skills |
 | --- | ---: |
 | `method` | 100 |
-| `activity` | 31 |
+| `activity` | 32 |
 | `workflow` | 9 |
 | `system` | 2 |
 
@@ -55,6 +55,7 @@ Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [act
 | [harden](../plugins/sdlc/skills/harden/SKILL.md) | sdlc | cross-phase | Assess and address security/privacy weaknesses in the supplied feature, diff or repository. Use for a scoped hardening task with evidence-backed fixes and verification, preserving accepted architecture and task authority. |
 | [implement](../plugins/sdlc/skills/implement/SKILL.md) | sdlc | implementation | Implement an agreed change in small verified increments. Use when the work is ready to build, whether the client provides slash commands and a Git flow or only local files and tests. |
 | [improve](../plugins/sdlc/skills/improve/SKILL.md) | sdlc | cross-phase | Assess codebase improvement opportunities or implement a specified improvement objective. Use for architecture, performance, reliability, testability, UX consistency or developer-experience work; bare invocation discovers prioritized evidence-backed opportunities. |
+| [intake](../plugins/sdlc/skills/intake/SKILL.md) | sdlc | planning | Activity that decides what happens to an incoming request or ticket before delivery starts. It classifies the request, removes duplicates, checks fit with product direction, applies the Definition of Ready, shapes the ticket's requirements and assigns a risk tier (R0 to R3), and ends at ready, needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies when a new ticket, issue, bug report or feature request arrives, someone asks whether a ticket is ready to pick up or what to do with it, a backlog needs triage, or a queue hands over work. |
 | [plan](../plugins/sdlc/skills/plan/SKILL.md) | sdlc | planning | Decide whether and what to pursue for a feature, structural change, product area or new application. Use when discussion turns to what to ship first, what is in scope, whether it is feasible, or how to sequence and coordinate multiple changes. |
 | [refine](../plugins/sdlc/skills/refine/SKILL.md) | sdlc | requirements | Refine a rough idea, brief, conversation or optional tracker item into repository-aware actionable work. Use to establish scope, acceptance criteria, affected UX/API/data boundaries and material questions before implementation, including when a conversation moves from ideation to defining an actionable feature without authorizing code. |
 | [release](../plugins/sdlc/skills/release/SKILL.md) | sdlc | deployment | Prepare, review or verify an application release or deployment, whether merge-triggered continuous deployment or an explicitly authorized target action. Use for release readiness, post-rollout verification or an authorized target action; bare invocation prepares and reports rather than deploying. |

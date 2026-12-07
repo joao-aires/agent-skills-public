@@ -36,6 +36,7 @@ WORK_KIND = {name: ("phase" if index < 7 else "boundary") for index, name in enu
 # Matrix label -> work state. Compound cells are split on "/".
 WORK_LABELS = {
     "planning": "planning",
+    "intake": "planning",
     "project planning": "planning",
     "requirements": "requirements",
     "requirements analysis": "requirements",

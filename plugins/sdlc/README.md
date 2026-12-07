@@ -318,6 +318,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 
 | Activity | Owns |
 | --- | --- |
+| `intake` | The outcome for one incoming request or ticket: ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | `setup` | Project foundations, commands and the artifact home map |
 | `plan` | A scoped decision to proceed, investigate or defer |
 | `refine` | Actionable requirements and observable acceptance |
