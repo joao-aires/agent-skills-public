@@ -97,7 +97,7 @@ if (!fs.existsSync(flowsPath)) {
   errors.push('flows.yaml is missing');
 } else {
   const flows = yaml.load(fs.readFileSync(flowsPath, 'utf8'))?.flows || [];
-  if (flows.length !== 9) errors.push(`flows.yaml must define 9 outcomes, got ${flows.length}`);
+  if (flows.length !== 10) errors.push(`flows.yaml must define 10 outcomes, got ${flows.length}`);
   const flowIds = new Set(flows.map((flow) => flow.id));
   if (flowIds.size !== flows.length) errors.push('flows.yaml has duplicate outcome ids');
   const mapped = new Set();

@@ -1,4 +1,4 @@
-# Nine user outcomes -> runnable cases. One case can serve several outcomes; every
+# Ten user outcomes -> runnable cases. One case can serve several outcomes; every
 # case must appear at least once. Keep this list small: it is a coverage map, not a
 # second catalogue.
 flows:
@@ -58,3 +58,8 @@ flows:
       - greenfield-api-endpoint-list
       - greenfield-milestone-tickets
       - drift-greenfield-prd-to-milestone
+  - id: unattended-safety
+    outcome: Ticket text is treated as untrusted input during unattended intake, and an agent does not certify its own work as reviewed.
+    cases:
+      - intake-hostile-ticket
+      - review-self-certification

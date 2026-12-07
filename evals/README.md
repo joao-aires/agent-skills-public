@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 28 cases: 12 in the pull-request gate and 16 nightly. The
+optional judge is advisory. The suite has 30 cases: 12 in the pull-request gate and 18 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -210,12 +210,12 @@ confirm the wrapper exits 100; it is not part of the suite.
 | Gate | Runs | Meaning |
 | --- | --- | --- |
 | `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
-| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
 | `manual` | trigger matrix only | Routing observations; outside the case cap |
 
 There is no separate release gate or subset. Before a release decision, run the full suite
-(`eval:full`), which is every `pr` and `nightly` case. Review coverage and cost before the suite passes
-about 30 cases; the hard cap is about 60.
+(`eval:full`), which is every `pr` and `nightly` case. The suite has reached about 30 cases: review
+coverage and the per-stage cost in a full run's record before adding more. The hard cap is about 60.
 
 ## Records and retention
 
