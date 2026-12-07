@@ -53,16 +53,7 @@ The generated `claude-marketplace` branch is distribution output; never edit it 
 
 Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in [migration](migration.md), without duplicate aliases.
 
-| Metadata | Meaning |
-| --- | --- |
-| `scope` | `generic` or `stack-specific` applicability |
-| `stack` | Technologies matched by stack-specific guidance |
-| `invocation` | Preferred `user`, `agent` or `both` usage |
-| `role` | Derived: `task` for activities, `support` otherwise; a system skill declares it |
-| `origin` | Derived: `local` for authored skills |
-| `pack` | Declared once per plugin in `plugin.json` `extensions`; local skills inherit it |
-
-Declare only `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill. The validator derives the other three and rejects a conflicting duplicate. Labels do not enforce permissions. `user-invocable` controls the direct user command surface; it does not hide a skill from the agent. `disable-model-invocation` is the actual agent auto-invocation gate. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
+Declare `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill, with `stack` for stack-specific guidance. The [metadata reference](metadata.md) lists the allowed values, the derived labels and the native controls, and [concepts](concepts.md#metadata) explains them. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
 
 ## Capability architecture
 
