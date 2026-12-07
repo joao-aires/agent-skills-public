@@ -1,25 +1,8 @@
----
-name: craft-competitive-analysis
-description: >-
-  Expertise and methods for competitive analysis. Craft and review competitive analysis:
-  choose the competitor set, profile each rival, project trajectory, assess bundle and
-  platform risk and model likely responses. Use inside a market scan, positioning or strategy
-  engagement; competitive analysis is a mode within strategy, not a separate skill. It informs
-  the activity that composes it; that activity owns the decision and stopping point.
-user-invocable: true
-metadata:
-  kind: method
-  domain: product
-  phase: cross-phase
-  scope: generic
-  invocation: both
----
-
 # Competitive analysis guide
 
 Competitive analysis answers one question: what could prevent this strategy from winning, now and after competitors react? A feature matrix is evidence, not the analysis.
 
-Use the [competitive analysis](../business-strategy/assets/competitive-analysis.md) record as a starting shape. The method lives in [competitive dynamics](../business-strategy/references/competitive-dynamics.md), with [market entry](../business-strategy/references/market-entry.md) for competitor profiles and [market system mapping](../business-strategy/references/market-system-mapping.md) for capability and profit-pool structure. Run it inside [run-market-scan](../run-market-scan/SKILL.md), [define-positioning](../define-positioning/SKILL.md) or [set-strategy](../set-strategy/SKILL.md); it does not start a separate engagement.
+Use the [competitive analysis](../../business-strategy/assets/competitive-analysis.md) record as a starting shape. The method lives in [competitive dynamics](../../business-strategy/references/competitive-dynamics.md), with [market entry](../../business-strategy/references/market-entry.md) for competitor profiles and [market system mapping](../../business-strategy/references/market-system-mapping.md) for capability and profit-pool structure. It shapes the competitor section of a market scan, positioning or strategy decision and does not start a separate engagement.
 
 ## Choose the set from the decision
 

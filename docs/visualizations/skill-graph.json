@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "8eb3eb5b",
+  "digest": "45d3eae9",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -28,7 +28,7 @@
   ]
  },
  "counts": {
-  "capabilities": 145,
+  "capabilities": 143,
   "records": 33,
   "work": 9,
   "edges": 117,
@@ -44,8 +44,8 @@
    "catalog": 74,
    "matrix": 10
   },
-  "mentions": 215,
-  "isolated_capabilities": 95,
+  "mentions": 207,
+  "isolated_capabilities": 93,
   "linked_capabilities": 50
  },
  "groups": [
@@ -323,8 +323,6 @@
    "nodes": [
     "build-strategic-roadmap",
     "business-strategy",
-    "craft-competitive-analysis",
-    "craft-strategy-brief",
     "define-positioning",
     "design-business-model",
     "discover-customers",
@@ -3304,52 +3302,6 @@
    "user_invocable": true,
    "description": "Expertise and methods for business strategy. Develop, evaluate, compare, and continuously update business and product strategy from first principles. Use for startup ideas, business plans, market entry, wedge/beachhead selection, positioning, competitive analysis, economic power and value capture, market structure, customer behavior and culture, future-market scenarios, TAM/SAM/SOM, pricing, go-to-market, monetization, open-source commercialization, unit economics, moats, strategic control points, revenue scenarios, valuation, named strategy frameworks, or when the user wants to determine what a product or company should become. Treat the user's initial concept as a hypothesis, not the strategy. It informs the activity that composes it; that activity owns the decision and stopping point.",
    "path": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "group": "strategy",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 0,
-   "in_degree": 0,
-   "out_degree": 0
-  },
-  {
-   "id": "craft-competitive-analysis",
-   "label": "craft-competitive-analysis",
-   "abstraction": "capability",
-   "kind": "method",
-   "plugin": "strategy",
-   "phase": "cross-phase",
-   "pack": "product",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Expertise and methods for competitive analysis. Craft and review competitive analysis: choose the competitor set, profile each rival, project trajectory, assess bundle and platform risk and model likely responses. Use inside a market scan, positioning or strategy engagement; competitive analysis is a mode within strategy, not a separate skill. It informs the activity that composes it; that activity owns the decision and stopping point.",
-   "path": "plugins/strategy/skills/craft-competitive-analysis/SKILL.md",
-   "group": "strategy",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 0,
-   "in_degree": 0,
-   "out_degree": 0
-  },
-  {
-   "id": "craft-strategy-brief",
-   "label": "craft-strategy-brief",
-   "abstraction": "capability",
-   "kind": "method",
-   "plugin": "strategy",
-   "phase": "planning",
-   "pack": "product",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Expertise and methods for strategy brief. Craft and review a strategy brief: the current thesis, integrated choices, alternatives, assumptions, economics, durability, tripwires and decision history. Use when writing, revising or critiquing a strategy brief or when a proposed strategy must become a durable record. It informs the activity that composes it; that activity owns the decision and stopping point.",
-   "path": "plugins/strategy/skills/craft-strategy-brief/SKILL.md",
    "group": "strategy",
    "constraints": {
     "invocation": "model-invoked"
@@ -6734,44 +6686,8 @@
    "line": 55
   },
   {
-   "from": "business-strategy",
-   "to": "craft-strategy-brief",
-   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 133
-  },
-  {
-   "from": "business-strategy",
-   "to": "craft-competitive-analysis",
-   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
-   "line": 133
-  },
-  {
-   "from": "craft-competitive-analysis",
-   "to": "run-market-scan",
-   "file": "plugins/strategy/skills/craft-competitive-analysis/SKILL.md",
-   "line": 22
-  },
-  {
-   "from": "craft-competitive-analysis",
-   "to": "define-positioning",
-   "file": "plugins/strategy/skills/craft-competitive-analysis/SKILL.md",
-   "line": 22
-  },
-  {
-   "from": "craft-competitive-analysis",
-   "to": "set-strategy",
-   "file": "plugins/strategy/skills/craft-competitive-analysis/SKILL.md",
-   "line": 22
-  },
-  {
    "from": "define-positioning",
    "to": "business-strategy",
-   "file": "plugins/strategy/skills/define-positioning/SKILL.md",
-   "line": 17
-  },
-  {
-   "from": "define-positioning",
-   "to": "craft-competitive-analysis",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
    "line": 17
   },
@@ -6993,12 +6909,6 @@
   },
   {
    "from": "run-market-scan",
-   "to": "craft-competitive-analysis",
-   "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
-   "line": 17
-  },
-  {
-   "from": "run-market-scan",
    "to": "define-positioning",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
    "line": 49
@@ -7024,12 +6934,6 @@
   {
    "from": "set-strategy",
    "to": "business-strategy",
-   "file": "plugins/strategy/skills/set-strategy/SKILL.md",
-   "line": 17
-  },
-  {
-   "from": "set-strategy",
-   "to": "craft-strategy-brief",
    "file": "plugins/strategy/skills/set-strategy/SKILL.md",
    "line": 17
   },

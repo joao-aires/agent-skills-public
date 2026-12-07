@@ -1,27 +1,10 @@
----
-name: craft-strategy-brief
-description: >-
-  Expertise and methods for strategy brief. Craft and review a strategy brief: the current
-  thesis, integrated choices, alternatives, assumptions, economics, durability, tripwires and
-  decision history. Use when writing, revising or critiquing a strategy brief or when a
-  proposed strategy must become a durable record. It informs the activity that composes it;
-  that activity owns the decision and stopping point.
-user-invocable: true
-metadata:
-  kind: method
-  domain: product
-  phase: planning
-  scope: generic
-  invocation: both
----
-
 # Strategy brief guide
 
 A strategy brief is the durable statement of what the business has chosen and why. It should be readable in one sitting, specific enough to guide product and commercial decisions, and honest about what would change it.
 
-Start from the [strategy brief](../business-strategy/assets/strategy-brief.md) template. The method lives in [choice cascade and strategy brief](../business-strategy/references/choice-cascade-and-strategy-brief.md); this guide owns the craft of the record itself.
+Start from the [strategy brief](../assets/strategy-brief.md) template. The method lives in [choice cascade and strategy brief](choice-cascade-and-strategy-brief.md); this guide owns the craft of the record itself.
 
-This is a local strategy record, not an artifact type in the SDLC artifact system. If the project keeps its strategy in an existing brief, decision log or strategy state, adapt there rather than creating a parallel authority.
+This is a local strategy record, not a standing document or change record of the delivery lifecycle. If the project keeps its strategy in an existing brief, decision log or strategy state, adapt there rather than creating a parallel authority.
 
 ## Reader and job
 

@@ -14,7 +14,7 @@ metadata:
 
 Make the choice obvious relative to the alternatives the customer already understands: for whom, against what, with what magnitude of difference and at what switching cost. Stop at a recorded positioning choice product, pricing and sales can use.
 
-Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [positioning and category](../business-strategy/references/positioning-and-category.md) and [value proposition](../business-strategy/references/value-proposition.md). Use [competitive dynamics](../business-strategy/references/competitive-dynamics.md) and [craft-competitive-analysis](../craft-competitive-analysis/SKILL.md) for the comparison set.
+Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [positioning and category](../business-strategy/references/positioning-and-category.md) and [value proposition](../business-strategy/references/value-proposition.md). Use [competitive dynamics](../business-strategy/references/competitive-dynamics.md) and the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md) for the comparison set.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 

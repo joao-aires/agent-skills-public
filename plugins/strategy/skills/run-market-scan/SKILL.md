@@ -14,7 +14,7 @@ metadata:
 
 Establish the market reality a decision depends on: who buys, what they spend, who competes, what is changing and where a real opening exists. Stop at the depth the decision needs and record what remains uncertain.
 
-Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Load [market entry](../business-strategy/references/market-entry.md) for beachheads and competitor profiles, [market system mapping](../business-strategy/references/market-system-mapping.md) for actors and profit pools, [competitive dynamics](../business-strategy/references/competitive-dynamics.md) for the three levels of competition, and [research protocol](../business-strategy/references/research-protocol.md) for evidence discipline. Use [craft-competitive-analysis](../craft-competitive-analysis/SKILL.md) to shape the competitor section.
+Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Load [market entry](../business-strategy/references/market-entry.md) for beachheads and competitor profiles, [market system mapping](../business-strategy/references/market-system-mapping.md) for actors and profit pools, [competitive dynamics](../business-strategy/references/competitive-dynamics.md) for the three levels of competition, and [research protocol](../business-strategy/references/research-protocol.md) for evidence discipline. When the decision needs a competitor section, shape it with the [competitive analysis guide](references/competitive-analysis-guide.md).
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 

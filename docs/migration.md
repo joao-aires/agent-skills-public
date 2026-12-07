@@ -131,6 +131,15 @@ The generic ai-development package contains ai-development, ai-testing and ai-op
 
 For other moved resources, locate the owning skill in the [catalogue](maintainers/sources.md#plugin-ownership) and update private links to its current package. Selected quality-tool, local-environment, workflow/registry, telemetry-backend and browser-driver references belong to development-tooling; generic methods no longer contain those implementation instructions.
 
+## Strategy consolidation
+
+The `strategy` plugin keeps its activities and folds its supporting skills into references. Update saved prompts and links; no alias is shipped, so rebuild and replace the complete package.
+
+| Former | Use instead |
+| --- | --- |
+| `craft-competitive-analysis` | The [competitive analysis guide](../plugins/strategy/skills/run-market-scan/references/competitive-analysis-guide.md), a reference of `run-market-scan` |
+| `craft-strategy-brief` | The [strategy brief guide](../plugins/strategy/skills/business-strategy/references/strategy-brief-guide.md), a reference of `business-strategy` |
+
 ## Legacy links
 
 The legacy helper supports local symlink installations from this checkout:

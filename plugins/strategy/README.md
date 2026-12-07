@@ -47,8 +47,6 @@ Start from the user's question, not from the reference tree.
 | Skill | Type | Owns | Result | Not for |
 | --- | --- | --- | --- | --- |
 | [business-strategy](skills/business-strategy/SKILL.md) | method | Strategy logic: six questions, modes, evidence discipline, references | Strategy analysis and recommendation | The execution plan or product scope |
-| [craft-strategy-brief](skills/craft-strategy-brief/SKILL.md) | method | Craft and review of the strategy brief | A defensible brief | PRD, roadmap or pitch deck |
-| [craft-competitive-analysis](skills/craft-competitive-analysis/SKILL.md) | method | Competitor set, profile, trajectory, bundle risk, response craft | A decision-relevant competitive argument | A category directory or feature matrix |
 | Trigger activities | activity | One requested decision each, with its inputs, output and handoff | The named stopping point | Strategy logic they link to instead of restating |
 | `product-direction` (sdlc) | method | Product problems, slices, success measures within an accepted strategy | The product decision | Business direction, pricing or market choice |
 
@@ -59,7 +57,7 @@ Start from the user's question, not from the reference tree.
 | Strategy logic and reference routing | [business-strategy](skills/business-strategy/SKILL.md) |
 | Entry-point routing | The twelve activity skills under `skills/`, plus the entry-point table above |
 | Strategy records and templates | `business-strategy/assets/` |
-| Brief and competitive craft | The two `guide-*` skills |
+| Brief and competitive craft | The [strategy brief guide](skills/business-strategy/references/strategy-brief-guide.md) and the [competitive analysis guide](skills/run-market-scan/references/competitive-analysis-guide.md) |
 | Source and licence record | [references/sources.md](references/sources.md) |
 
 ## Artifacts
@@ -68,8 +66,8 @@ These are local working records, not contracts in the SDLC artifact system. Adap
 
 | Record | Template | Guide | Home |
 | --- | --- | --- | --- |
-| Strategy brief | [strategy-brief.md](skills/business-strategy/assets/strategy-brief.md) | [craft-strategy-brief](skills/craft-strategy-brief/SKILL.md) | Project strategy records |
-| Competitive analysis | [competitive-analysis.md](skills/business-strategy/assets/competitive-analysis.md) | [craft-competitive-analysis](skills/craft-competitive-analysis/SKILL.md) | Alongside the market scan or strategy brief |
+| Strategy brief | [strategy-brief.md](skills/business-strategy/assets/strategy-brief.md) | [strategy brief guide](skills/business-strategy/references/strategy-brief-guide.md) | Project strategy records |
+| Competitive analysis | [competitive-analysis.md](skills/business-strategy/assets/competitive-analysis.md) | [competitive analysis guide](skills/run-market-scan/references/competitive-analysis-guide.md) | Alongside the market scan or strategy brief |
 | Validation plan and bet record | [validation-plan.md](skills/business-strategy/assets/validation-plan.md), [bet-record.md](skills/business-strategy/assets/bet-record.md) | [test-assumptions](skills/test-assumptions/SKILL.md) | Strategy state or decision log |
 | GTM plan | [gtm-plan.md](skills/business-strategy/assets/gtm-plan.md) | [plan-go-to-market](skills/plan-go-to-market/SKILL.md) | Commercial planning record |
 | Operating plan | [operating-plan.md](skills/business-strategy/assets/operating-plan.md) | [build-strategic-roadmap](skills/build-strategic-roadmap/SKILL.md) | Operating record for the period |

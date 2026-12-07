@@ -130,7 +130,7 @@ The names `strategy-state.md` and `decision-log.md` below denote those roles. If
 
 ## Durable Outputs
 
-A strategy engagement may leave durable records such as the **strategy brief** — the current choices, economics, exclusions, assumptions and falsifiers — and the **market and competitive analysis** that supports it. Keep them consistent with the persistent state. Use `assets/strategy-brief.md` as a starting structure when no accepted brief exists. A bounded question can stay in the conversation. For the craft and review of the brief, use [craft-strategy-brief](../craft-strategy-brief/SKILL.md). For competitive analysis, use [craft-competitive-analysis](../craft-competitive-analysis/SKILL.md). When a market or competitive analysis needs a durable, reviewable record, use the SDLC `research-report` contract rather than inventing a second artifact type. Until an artifact contract exists, keep the brief in `strategy-state.md`.
+A strategy engagement may leave durable records such as the **strategy brief** — the current choices, economics, exclusions, assumptions and falsifiers — and the **market and competitive analysis** that supports it. Keep them consistent with the persistent state. Use `assets/strategy-brief.md` as a starting structure when no accepted brief exists. A bounded question can stay in the conversation. When writing or reviewing the brief, read the [strategy brief guide](references/strategy-brief-guide.md). When shaping a competitive analysis, read the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md). When a market or competitive analysis needs a durable, reviewable record, use the SDLC `research-report` contract rather than inventing a second artifact type. Until an artifact contract exists, keep the brief in `strategy-state.md`.
 
 Product requirements, product roadmaps and engineering change records belong to the development lifecycle (SDLC). Strategy-level outcome and economic measures belong to the operating plan. Product success measures within an accepted strategy belong to `product-direction` in `sdlc`. This skill supplies the direction those artifacts must remain consistent with. It does not produce a second copy of them.
 
@@ -463,6 +463,7 @@ Load references selectively.
 
 - `references/experiments-and-pmf.md` — assumption-to-test ladder, precommitted bars, evidence grades and retention interpretation
 - `references/choice-cascade-and-strategy-brief.md` — Playing to Win and Rumelt structures, exclusions, falsifiers and the strategy brief
+- `references/strategy-brief-guide.md` — craft and review of the strategy brief: reader, required content, density, review questions and common failures
 - `references/operating-plan.md` — outcome OKRs, initiative portfolio, capacity, cadence, decision rights and product handoff
 - `references/strategy-review-and-pivot.md` — review cadence, tripwires, steelman and attack, continue/narrow/park/kill
 - `references/capital-and-finance.md` — fundraising readiness, round sizing, instruments, investor process and model sanity
