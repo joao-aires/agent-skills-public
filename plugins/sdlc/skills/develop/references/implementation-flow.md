@@ -1,6 +1,6 @@
 # Implementation flow when client commands are unavailable
 
-Use this flow when the `implement` activity's client-specific assumptions (slash commands, typechecker, code-review command or a Git commit) are unavailable. It preserves the activity's outcome: an implemented, checked change within the requested scope.
+Use this flow when the `implement` activity's client-specific assumptions (slash commands, typechecker, review command or a Git commit) are unavailable. It preserves the activity's outcome: an implemented, checked change within the requested scope.
 
 ## Order
 

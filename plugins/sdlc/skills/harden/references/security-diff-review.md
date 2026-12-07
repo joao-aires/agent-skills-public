@@ -1,6 +1,6 @@
 # Security diff review
 
-Use this reference when a review covers a diff, commit or pull request that can affect access, data, state, value, credentials, external trust or the configuration that governs them. It supplies the security-specific questions for a change; use [code review](../../code-review/SKILL.md) for general standards and [verification](../../test/SKILL.md) for evidence expectations. A documentation-only, formatting-only or otherwise inert change is ordinary review, not a security diff.
+Use this reference when a review covers a diff, commit or pull request that can affect access, data, state, value, credentials, external trust or the configuration that governs them. It supplies the security-specific questions for a change; use [review](../../review/SKILL.md) for the standards and spec axes and [verification](../../test/SKILL.md) for evidence expectations. A documentation-only, formatting-only or otherwise inert change is ordinary review, not a security diff.
 
 ## Establish the baseline
 

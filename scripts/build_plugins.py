@@ -34,7 +34,7 @@ def adapt_skill(target, source):
     adaptations = source.get('adaptations', [])
     if not adaptations:
         return
-    if set(adaptations) - {'workflow-framing', 'composition-framing', 'instruction-authoring-framing', 'documentation-paths', 'string-metadata', 'inline-adversarial-review', 'frontend-framing', 'backend-framing', 'ai-framing', 'usage-labels', 'tracker-neutral', 'support-visibility', 'implementation-entrypoint'}:
+    if set(adaptations) - {'workflow-framing', 'composition-framing', 'instruction-authoring-framing', 'documentation-paths', 'string-metadata', 'inline-adversarial-review', 'frontend-framing', 'backend-framing', 'ai-framing', 'usage-labels', 'support-visibility', 'implementation-entrypoint'}:
         raise ValueError('Unknown upstream adaptation')
     for document in target.rglob('*.md'):
         text = document.read_text()
@@ -55,32 +55,14 @@ def adapt_skill(target, source):
                     metadata['description'] = 'Implement agreed work from a conversation, local spec or optional tracker, with repository conventions, design readiness, verification and contribution flow.'
                     parts[2] = '\n\nRead [system](../system/SKILL.md) for scope, stopping points, unattended blockers, design readiness and artifact homes. Use the agreed request without requiring tickets; commit to the objective\'s feature branch, preserving unrelated work. Significant UI interactions and backend behavior contracts must be established before implementation. Read [Git contributions](../git-contributions/SKILL.md) for the objective worktree and [verification](../test/SKILL.md) for scenario-led verification after meaningful increments: run affected checks/journeys, inspect telemetry/state, repair and recheck without weakening acceptance.\n' + parts[2]
                 text = '---\n' + yaml.safe_dump(metadata, sort_keys=False, allow_unicode=True) + '---' + parts[2]
-            if 'usage-labels' in adaptations or 'tracker-neutral' in adaptations:
+            if 'usage-labels' in adaptations:
                 import yaml
                 parts = text.split('---', 2)
                 metadata = yaml.safe_load(parts[1])
-                if 'usage-labels' in adaptations:
-                    labels = source['labels']
-                    if labels.get('scope') not in SCOPES or labels.get('invocation') not in INVOCATIONS or labels.get('kind') not in KINDS or labels.get('origin') not in ORIGINS or labels.get('pack') not in PACKS or labels.get('phase') not in PHASES or labels.get('domain') not in DOMAINS or labels.get('role') not in ROLES or any(not isinstance(value, str) for value in labels.values()):
-                        raise ValueError('Invalid usage labels')
-                    metadata.setdefault('metadata', {}).update(labels)
-                if 'tracker-neutral' in adaptations:
-                    replacements = {
-                        'The issue tracker should have been provided to you. If `documentation/engineering/issue-tracker.md` is missing, tell the user to run `/setup-matt-pocock-skills`.': 'Use the agreed request, a local spec or an existing configured tracker as scope. No tracker setup is required.',
-                        'The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.': 'Use the agreed request, a local spec or an existing configured tracker as scope. No tracker setup is required.',
-                        'The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.': 'Use the agreed request and project documentation convention. Publish to a tracker only when explicitly requested.',
-                    }
-                    body = parts[2]
-                    count = 0
-                    for old, new in replacements.items():
-                        if old in body:
-                            body = body.replace(old, new)
-                            count += 1
-                    if count != 1:
-                        raise ValueError('Unexpected tracker prerequisite')
-                    if metadata['name'] == 'implement-spec':
-                        metadata['description'] = 'Implement an agreed spec as dependency-ordered work on an integration branch.'
-                    parts[2] = body
+                labels = source['labels']
+                if labels.get('scope') not in SCOPES or labels.get('invocation') not in INVOCATIONS or labels.get('kind') not in KINDS or labels.get('origin') not in ORIGINS or labels.get('pack') not in PACKS or labels.get('phase') not in PHASES or labels.get('domain') not in DOMAINS or labels.get('role') not in ROLES or any(not isinstance(value, str) for value in labels.values()):
+                    raise ValueError('Invalid usage labels')
+                metadata.setdefault('metadata', {}).update(labels)
                 text = '---\n' + yaml.safe_dump(metadata, sort_keys=False, allow_unicode=True) + '---' + parts[2]
             if 'string-metadata' in adaptations:
                 import yaml

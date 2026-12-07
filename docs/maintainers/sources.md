@@ -14,7 +14,7 @@ The [manifest](../../agent-depot.json) declares repositories, accepted artifact 
 | ai-langchain-development | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) | langchain-fundamentals, langgraph-fundamentals, langgraph-persistence, langchain-dependencies |
 | ai-python-development | [anthropics/skills](https://github.com/anthropics/skills) | mcp-builder |
 | backend-python-development | [trailofbits/skills](https://github.com/trailofbits/skills) | modern-python |
-| sdlc | [mattpocock/skills](https://github.com/mattpocock/skills) | code-review, codebase-design, diagnosing-bugs, tdd, grill-me, grilling |
+| sdlc | [mattpocock/skills](https://github.com/mattpocock/skills) | codebase-design, diagnosing-bugs, tdd, grill-me, grilling |
 | documentation | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff, writing-for-agents |
 | development-tooling | [github/awesome-copilot](https://github.com/github/awesome-copilot) | github-actions-hardening |
 | development-tooling | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | playwright-cli |
@@ -34,7 +34,7 @@ The [manifest](../../agent-depot.json) declares repositories, accepted artifact 
 | Frontend and Python | Pointers to local conventions; accepted project choices take precedence. Tailwind v4 is the new-project default; existing versions need no automatic migration. shadcn guidance applies to compatible installed primitives. |
 | MCP and AI | Local framing prefers Python/standalone FastMCP for new servers and distinguishes it from MCP SDK examples. Existing choices remain authoritative; MCP-only work needs no LLM evaluation. |
 | Matt workflows | Preserve dependency groups, resources and native controls. The elicitation reference of `analyze` rewrites the upstream interview and questionnaire guidance with attribution; only `grill-me` and `grilling` are still acquired. Add [system](../../plugins/sdlc/skills/system/SKILL.md); tickets remain optional and setup is explicit. Map `docs/agents/` to `documentation/engineering/` and `docs/adr/` to `documentation/decisions/adr/`, respecting existing paths. |
-| Targeted Matt changes | Remove stale setup prerequisites from three skills; give the implementation workflow a tracker-neutral description. The upstream implementation entry point is retired from acquisition; a source link is recorded in the plugin README and its body is not packaged. |
+| Targeted Matt changes | The setup-prerequisite rewrite went with the retired acquisitions; give the implementation workflow a tracker-neutral description. The upstream implementation entry point is retired from acquisition; a source link is recorded in the plugin README and its body is not packaged. |
 | Review and supply chain | The security-diff method uses its included procedure without an unavailable registered agent. The pinned supply-chain parser does not cover pnpm/yarn; missing coverage is not a clean audit. |
 | AKS cost | Azure AKS only, with its six references. Other platforms use contextual first-party guidance. |
 | Strategy knowledge | The `strategy` package's [reviewed sources](../../plugins/strategy/references/sources.md) records ten public strategy and startup repositories read at pinned revisions. Nothing was acquired: every reference and asset is original local synthesis, and no upstream skill, template or asset filename is redistributed. |
@@ -58,7 +58,7 @@ The original [creative implementation reference](../../plugins/frontend-developm
 
 ## Matt Pocock selection
 
-The selection below reviews 27 upstream skills at [the pinned revision](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d). The current build retains 8: six in `sdlc`, with `handoff` and `writing-for-agents` in `documentation`. Five are integrated into local owners, four are replaced by local methods, and one is retired. Exclusions keep the bundle focused; they do not judge upstream quality.
+The selection below reviews 27 upstream skills at [the pinned revision](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d). The current build retains 7: five in `sdlc`, with `handoff` and `writing-for-agents` in `documentation`. Six are integrated into local owners, four are replaced by local methods, and one is retired. Exclusions keep the bundle focused; they do not judge upstream quality.
 
 | Skill | Decision | Reason or constraint |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | implement | Retire acquired entry | Replaced by a local SDLC implementation activity; source link recorded in the plugin README, no copied body. |
 | Dependency-ordered implementation | Integrate into `implement` | Parallel-increment ordering becomes an optional mode; no tracker or second activity. |
 | tdd | Keep | Behavior-focused testing; apply proportionately at established test boundaries. |
-| code-review | Keep, adapt | Separates standards from requested behavior; no tracker setup needed to review conversation/spec scope. |
+| Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
 | diagnosing-bugs | Keep | Reproduction, hypothesis tests, regression evidence and cleanup. |
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
 | prototype | Replace with local method | Stays separate from design but composes with interface design, UX writing and frontend conventions. |
@@ -278,7 +278,7 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 140 skills: 103 local and 37 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 140 skills: 104 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
 Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
@@ -370,7 +370,6 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [analyze-capacity-cost](../../plugins/sdlc/skills/analyze-capacity-cost/SKILL.md) | Local | `sdlc` |
 | [application-configuration](../../plugins/sdlc/skills/application-configuration/SKILL.md) | Local | `sdlc` |
 | [artifacts](../../plugins/sdlc/skills/artifacts/SKILL.md) | Local | `sdlc` |
-| [code-review](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/code-review) | Upstream | `sdlc` |
 | [codebase-design](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/codebase-design) | Upstream | `sdlc` |
 | [design](../../plugins/sdlc/skills/design/SKILL.md) | Local | `sdlc` |
 | [design-security](../../plugins/sdlc/skills/design-security/SKILL.md) | Local | `sdlc` |
@@ -394,6 +393,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [requirements-engineering](../../plugins/sdlc/skills/requirements-engineering/SKILL.md) | Local | `sdlc` |
 | [research](../../plugins/sdlc/skills/research/SKILL.md) | Local | `sdlc` |
 | [retro](../../plugins/sdlc/skills/retro/SKILL.md) | Local | `sdlc` |
+| [review](../../plugins/sdlc/skills/review/SKILL.md) | Local | `sdlc` |
 | [run-compliance-assessment](../../plugins/sdlc/skills/run-compliance-assessment/SKILL.md) | Local | `sdlc` |
 | [run-dependency-maintenance](../../plugins/sdlc/skills/run-dependency-maintenance/SKILL.md) | Local | `sdlc` |
 | [run-incident-response](../../plugins/sdlc/skills/run-incident-response/SKILL.md) | Local | `sdlc` |
@@ -498,7 +498,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 
 ### Resource and invocation closure
 
-Keep the retained Matt methods together with their real dependencies: `grill-me` with its target `grilling`, `tdd`, `code-review`, `diagnosing-bugs` and `codebase-design` remain in `sdlc`; `handoff` and `writing-for-agents` live in `documentation`. Local `research`, `domain-modeling`, `prototype` and `retro` replace the former acquisitions and keep their names so existing explicit workflows still resolve. Humanizer lives in documentation without making prose editing a hard dependency of development. Use Humanizer when available; ordinary writing still proceeds without it.
+Keep the retained Matt methods together with their real dependencies: `grill-me` with its target `grilling`, `tdd`, `diagnosing-bugs` and `codebase-design` remain in `sdlc`; `handoff` and `writing-for-agents` live in `documentation`. Local `research`, `domain-modeling`, `prototype` and `retro` replace the former acquisitions and keep their names so existing explicit workflows still resolve. Humanizer lives in documentation without making prose editing a hard dependency of development. Use Humanizer when available; ordinary writing still proceeds without it.
 
 Shared framing and owned Markdown references are checked within each package. Development uses system; documentation uses its package README plus technical-writing, skill-authoring and writing-for-agents; strategy and operations remain self-contained without duplicated composition files. Optional methods are selected by capability, and no shared file outside the package is required. Keep the complete Humanizer, diagram/presentation/explorer, supply-chain scripts, AKS references, ADK pair and LangChain group. Moving an acquired skill changes its destination and may require adaptation changes, but its reviewed source pin, license and native controls remain authoritative.
 

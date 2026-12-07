@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "818444d9",
+  "digest": "51b4ca80",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,22 +31,22 @@
   "capabilities": 140,
   "records": 33,
   "work": 9,
-  "edges": 118,
+  "edges": 121,
   "by_relation": {
-   "compose": 57,
+   "compose": 58,
    "route": 1,
-   "produces": 49,
+   "produces": 51,
    "handoff": 11
   },
   "by_mechanism": {
    "section": 30,
    "alias": 1,
-   "catalog": 76,
+   "catalog": 79,
    "matrix": 11
   },
-  "mentions": 195,
-  "isolated_capabilities": 91,
-  "linked_capabilities": 49
+  "mentions": 199,
+  "isolated_capabilities": 90,
+  "linked_capabilities": 50
  },
  "groups": [
   {
@@ -268,6 +268,7 @@
     "intake",
     "plan",
     "release",
+    "review",
     "run-dependency-maintenance",
     "run-incident-response",
     "run-operations-review",
@@ -284,7 +285,6 @@
    "nodes": [
     "analyze-capacity-cost",
     "application-configuration",
-    "code-review",
     "codebase-design",
     "design-security",
     "design-system",
@@ -2365,29 +2365,6 @@
    "out_degree": 1
   },
   {
-   "id": "code-review",
-   "label": "code-review",
-   "abstraction": "capability",
-   "kind": "method",
-   "plugin": "sdlc",
-   "phase": "testing",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "upstream",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
-   "path": "plugins/sdlc/skills/code-review/SKILL.md",
-   "group": "sdlc method",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 0,
-   "in_degree": 0,
-   "out_degree": 0
-  },
-  {
    "id": "codebase-design",
    "label": "codebase-design",
    "abstraction": "capability",
@@ -2917,6 +2894,29 @@
    "out_degree": 0
   },
   {
+   "id": "review",
+   "label": "review",
+   "abstraction": "capability",
+   "kind": "activity",
+   "plugin": "sdlc",
+   "phase": "testing",
+   "pack": "sdlc",
+   "role": "task",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": false,
+   "user_invocable": true,
+   "description": "Activity that reviews a code change and stops at findings. It pins the diff, finds the spec and the project's standards, reviews the standards axis and the spec axis separately from a context that did not write the change, and reports each finding with what the code does, the problem, the smallest fix and the consequence of skipping it, plus what was not checked. The risk tier sets the depth. Applies when someone asks to review a branch, pull request, diff or work in progress, asks whether a change does what was asked or is ready to merge, or an implementation reaches its review step.",
+   "path": "plugins/sdlc/skills/review/SKILL.md",
+   "group": "sdlc activity",
+   "constraints": {
+    "invocation": "model-invoked"
+   },
+   "degree": 3,
+   "in_degree": 0,
+   "out_degree": 3
+  },
+  {
    "id": "run-compliance-assessment",
    "label": "run-compliance-assessment",
    "abstraction": "capability",
@@ -3188,8 +3188,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 9,
-   "in_degree": 5,
+   "degree": 10,
+   "in_degree": 6,
    "out_degree": 4
   },
   {
@@ -3663,8 +3663,8 @@
    "set": "change",
    "home": null,
    "constraints": {},
-   "degree": 15,
-   "in_degree": 15,
+   "degree": 16,
+   "in_degree": 16,
    "out_degree": 0,
    "path": "types/ecr.md"
   },
@@ -3765,8 +3765,8 @@
    "set": "change",
    "home": null,
    "constraints": {},
-   "degree": 3,
-   "in_degree": 3,
+   "degree": 4,
+   "in_degree": 4,
    "out_degree": 0,
    "path": "types/pr.md"
   },
@@ -4784,6 +4784,18 @@
    }
   },
   {
+   "id": "compose:catalog:review->test",
+   "source": "review",
+   "target": "test",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 18
+   }
+  },
+  {
    "id": "compose:catalog:test->testing-resilience",
    "source": "test",
    "target": "testing-resilience",
@@ -4792,7 +4804,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 18
+    "line": 19
    }
   },
   {
@@ -4804,7 +4816,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 19
+    "line": 20
    }
   },
   {
@@ -4816,7 +4828,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 21
+    "line": 22
    }
   },
   {
@@ -4828,7 +4840,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 21
+    "line": 22
    }
   },
   {
@@ -4840,7 +4852,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 22
+    "line": 23
    }
   },
   {
@@ -4852,7 +4864,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 22
+    "line": 23
    }
   },
   {
@@ -4864,7 +4876,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
+    "line": 24
    }
   },
   {
@@ -4876,7 +4888,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
+    "line": 25
    }
   },
   {
@@ -4888,7 +4900,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
+    "line": 25
    }
   },
   {
@@ -4900,7 +4912,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
+    "line": 25
    }
   },
   {
@@ -5228,6 +5240,30 @@
    }
   },
   {
+   "id": "produces:catalog:review->ecr",
+   "source": "review",
+   "target": "ecr",
+   "relation": "produces",
+   "mechanism": "catalog",
+   "confidence": "derived",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 18
+   }
+  },
+  {
+   "id": "produces:catalog:review->pr",
+   "source": "review",
+   "target": "pr",
+   "relation": "produces",
+   "mechanism": "catalog",
+   "confidence": "derived",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 18
+   }
+  },
+  {
    "id": "produces:catalog:test->ecr",
    "source": "test",
    "target": "ecr",
@@ -5236,7 +5272,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 18
+    "line": 19
    }
   },
   {
@@ -5248,7 +5284,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 19
+    "line": 20
    }
   },
   {
@@ -5260,7 +5296,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 19
+    "line": 20
    }
   },
   {
@@ -5272,7 +5308,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 19
+    "line": 20
    }
   },
   {
@@ -5284,7 +5320,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 20
+    "line": 21
    }
   },
   {
@@ -5296,7 +5332,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 20
+    "line": 21
    }
   },
   {
@@ -5308,7 +5344,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 21
+    "line": 22
    }
   },
   {
@@ -5320,7 +5356,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 21
+    "line": 22
    }
   },
   {
@@ -5332,7 +5368,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 21
+    "line": 22
    }
   },
   {
@@ -5344,7 +5380,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 21
+    "line": 22
    }
   },
   {
@@ -5356,7 +5392,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 22
+    "line": 23
    }
   },
   {
@@ -5368,7 +5404,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 22
+    "line": 23
    }
   },
   {
@@ -5380,7 +5416,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
+    "line": 24
    }
   },
   {
@@ -5392,7 +5428,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
+    "line": 24
    }
   },
   {
@@ -5404,7 +5440,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
+    "line": 25
    }
   },
   {
@@ -5416,7 +5452,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 25
+    "line": 26
    }
   },
   {
@@ -5664,7 +5700,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 41
+    "line": 42
    }
   },
   {
@@ -5676,7 +5712,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 42
+    "line": 43
    }
   },
   {
@@ -5688,7 +5724,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 43
+    "line": 44
    }
   },
   {
@@ -5700,7 +5736,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 44
+    "line": 45
    }
   },
   {
@@ -5712,7 +5748,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 45
+    "line": 46
    }
   },
   {
@@ -5724,7 +5760,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 45
+    "line": 46
    }
   }
  ],
@@ -5983,6 +6019,12 @@
   },
   {
    "from": "develop",
+   "to": "review",
+   "file": "plugins/sdlc/skills/develop/SKILL.md",
+   "line": 44
+  },
+  {
+   "from": "develop",
    "to": "plan",
    "file": "plugins/sdlc/skills/develop/SKILL.md",
    "line": 55
@@ -6085,7 +6127,13 @@
   },
   {
    "from": "implement",
-   "to": "code-review",
+   "to": "review",
+   "file": "plugins/sdlc/skills/implement/SKILL.md",
+   "line": 17
+  },
+  {
+   "from": "implement",
+   "to": "review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
    "line": 51
   },
@@ -6280,6 +6328,18 @@
    "to": "project-conventions",
    "file": "plugins/sdlc/skills/retro/SKILL.md",
    "line": 72
+  },
+  {
+   "from": "review",
+   "to": "system",
+   "file": "plugins/sdlc/skills/review/SKILL.md",
+   "line": 24
+  },
+  {
+   "from": "review",
+   "to": "intake",
+   "file": "plugins/sdlc/skills/review/SKILL.md",
+   "line": 37
   },
   {
    "from": "run-compliance-assessment",

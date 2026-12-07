@@ -14,7 +14,7 @@ metadata:
 
 Implement the agreed slice in verified increments and stop at a pushed, green change with every review comment settled.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](../develop/references/implementation-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run the review composition (`code-review`, artifact assurance, guides/quality bar) before pushing.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](../develop/references/implementation-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -38,7 +38,7 @@ When the authorized work contains independent slices, read [parallel increments]
 
 ## Use the client when it exists
 
-When the client supports `/tdd`, a typechecker, `/code-review`, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
+When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
 
 ## Own the change through green
 
@@ -48,13 +48,13 @@ Testing is a separate phase and delegate with its own context. Local checks are 
 
 ## Review before pushing
 
-Read the actual changed behavior from caller to result and compare it with the accepted requirements and the preserved behavior. Use [code-review](../code-review/SKILL.md) for the standards/spec axes, [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for cross-artifact convergence.
+Read the actual changed behavior from caller to result and compare it with the accepted requirements and the preserved behavior. Use [review](../review/SKILL.md) for the standards and spec axes, [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for cross-artifact convergence.
 
 The review must come from a context that did not write the change: one dispatched from outside this context, or one started here when the client allows a nested context. Hand it the diff range, the accepted design and requirement IDs, the repository standards, the checks already run and the stopping point. Freshness is what makes the review independent: your own reading of the diff, or a second pass in this context, is not independent assurance — say which one happened. When the client limits nesting, let one review context run both axes itself instead of splitting them further.
 
 The reviewer reports findings with severity, location, impact and fix. It does not rewrite the change. You decide validity and make the fixes. A finding is an argument, not authority over an accepted decision.
 
-If `code-review` is unavailable, review inline against the same axes and record the adaptation.
+If no independent context is available, review inline against the same axes, label it a self-review and record the adaptation.
 
 ## Record and commit
 

@@ -325,6 +325,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `design` | Options and an accepted, limited or blocked design decision before code |
 | `develop` | A composite engagement from rough idea to a verified slice |
 | `implement` | An implemented and verified change through the contribution flow |
+| `review` | Standards and spec findings for a code change, depth set by the risk tier |
 | `test` | Checks, observations, results and coverage gaps |
 | `release` | A prepared readiness assessment or an authorized delivery |
 | `run-production-readiness-review` | A scoped readiness verdict or precise gaps |
@@ -364,7 +365,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 
 ### Acquired methods
 
-`code-review`, `codebase-design`, `diagnosing-bugs` and `tdd` arrive through Agent Depot with their upstream bodies and native controls. `grill-me` and `grilling` are acquired workflows, listed above; they keep their upstream workflow shape and are not local activities. `writing-for-agents` moved to `documentation`, which owns writing craft.
+`codebase-design`, `diagnosing-bugs` and `tdd` arrive through Agent Depot with their upstream bodies and native controls. `grill-me` and `grilling` are acquired workflows, listed above; they keep their upstream workflow shape and are not local activities. `writing-for-agents` moved to `documentation`, which owns writing craft.
 
 ### Intentional hybrids
 

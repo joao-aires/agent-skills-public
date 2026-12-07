@@ -54,7 +54,7 @@ The same capabilities serve full applications and bounded changes. Reuse accepte
 | Agent-assisted feature or new app | Select `develop` for an authorized end-to-end slice, or `plan`, `analyze`, `design` or `implement` for a bounded artifact or stopping point |
 | Known bug or narrow change | Use `fix` to reproduce, repair and verify. No planning ceremony or new specification |
 | Incident, recovery or operational drift | Start with the matching operations activity and causal evidence. Turn confirmed learning into a requirement, design change or improvement only when warranted |
-| Exploration, security review or architecture question | Request research, `harden`, `code-review` or specialist expertise; stop at the requested analysis rather than beginning implementation |
+| Exploration, security review or architecture question | Request research, `harden`, `review` or specialist expertise; stop at the requested analysis rather than beginning implementation |
 
 Direct strategy, design, documentation and specialist requests can end at their own useful results. People and trusted automation can request the same activities. The host supplies triggers, tools, credentials, limits and action scope. Implementation and testing iterate, and a passing test does not establish a deployment or recovery.
 

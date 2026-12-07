@@ -32,8 +32,8 @@ If a missing check could hide a release-blocking problem, say so explicitly and 
 
 | Concern | Owner | How findings arrive |
 | --- | --- | --- |
-| Code-diff standards | [code-review](../../code-review/SKILL.md) | Standards findings, each in the four-part shape |
-| Code-diff spec | [code-review](../../code-review/SKILL.md) | Spec findings, each in the four-part shape |
+| Code-diff standards | [review](../../review/SKILL.md) | Standards findings, each in the four-part shape |
+| Code-diff spec | [review](../../review/SKILL.md) | Spec findings, each in the four-part shape |
 | Verification evidence and gaps | [test](../../test/SKILL.md) | Missing or weak evidence, stated as a gap and its consequence |
 | Cross-artifact convergence | [Artifact assurance](../../artifacts/references/assurance.md) | Contradictions, stale claims and missing handoffs |
 | Shared artifact properties | [Quality bar](../../artifacts/references/quality-bar.md) | Broken links, unsupported claims and incomplete records |
@@ -41,7 +41,7 @@ If a missing check could hide a release-blocking problem, say so explicitly and 
 
 Keep the axes separate. Do not merge or rerank findings across them: the separation is what stops a standards preference from suppressing a spec defect. Run both axes in one review context by default; split them only when the client supports parallel contexts and the diff is large enough to justify it. Say which happened.
 
-The [review composition](catalog.md#review-a-change) owns the stopping point: findings only. Posting comments, editing source, merging and deploying need their own authority. A finding is an argument, not authority over an accepted decision; the implementer decides validity and makes the fix.
+The [review](../../review/SKILL.md) activity owns the stopping point for a code review: findings only. Posting comments, editing source, merging and deploying need their own authority. A finding is an argument, not authority over an accepted decision; the implementer decides validity and makes the fix.
 
 ## Template
 

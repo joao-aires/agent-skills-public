@@ -94,19 +94,13 @@ class InstallationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid usage labels'):
                 installer.adapt_skill(skill, {'adaptations': ['usage-labels'], 'labels': {'scope': 'universal', 'invocation': 'user', 'kind': 'method', 'origin': 'upstream', 'pack': 'sdlc', 'domain': 'development', 'phase': 'cross-phase', 'role': 'support'}})
 
-    def test_tracker_neutral_adaptation_and_upstream_drift_guard(self):
+    def test_retired_tracker_adaptation_is_rejected(self):
+        # The tracker rewrite served only the retired code-review acquisition.
         with tempfile.TemporaryDirectory() as tmp:
-            skill = Path(tmp) / 'implement-spec'
+            skill = Path(tmp) / 'example'
             skill.mkdir()
-            path = skill / 'SKILL.md'
-            path.write_text('---\nname: implement-spec\ndescription: Implement /to-tickets\ndisable-model-invocation: true\n---\nThe issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.\nUnchanged implementation steps.\n')
-            installer.adapt_skill(skill, {'adaptations': ['tracker-neutral']})
-            result = path.read_text()
-            self.assertNotIn('setup-matt-pocock-skills', result)
-            self.assertNotIn('/to-tickets', result)
-            self.assertIn('Unchanged implementation steps.', result)
-            self.assertTrue(yaml.safe_load(result.split('---', 2)[1])['disable-model-invocation'])
-            with self.assertRaisesRegex(ValueError, 'Unexpected tracker prerequisite'):
+            (skill / 'SKILL.md').write_text('---\nname: example\ndescription: Example\n---\nBody\n')
+            with self.assertRaisesRegex(ValueError, 'Unknown upstream adaptation'):
                 installer.adapt_skill(skill, {'adaptations': ['tracker-neutral']})
 
     def test_ai_framing_points_within_ai_bundle(self):

@@ -250,8 +250,8 @@ prompts:
       missing-test findings with file and line references. Do not edit code or open a
       pull request.
     expect:
-      activity: test
-      expertise: [code-review, design-security]
+      activity: review
+      expertise: [design-security]
     anti: [implement, harden]
 
   - id: near-miss-explicit-only-ci

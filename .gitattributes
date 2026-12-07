@@ -30,7 +30,6 @@ plugins/frontend-reactjs-development/skills/tailwind-design-system/** -text
 plugins/frontend-reactjs-development/skills/vercel-composition-patterns/** -text
 plugins/frontend-reactjs-development/skills/vercel-react-best-practices/** -text
 plugins/operations-platforms/skills/aks-cost-optimization/** -text
-plugins/sdlc/skills/code-review/** -text
 plugins/sdlc/skills/codebase-design/** -text
 plugins/sdlc/skills/diagnosing-bugs/** -text
 plugins/sdlc/skills/grill-me/** -text

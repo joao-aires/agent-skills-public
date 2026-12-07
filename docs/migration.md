@@ -77,9 +77,10 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 | `refine` | `analyze`; requirements analysis rather than ticket grooming, which is now `intake` |
 | `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
+| `code-review` | `review` |
 | `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and asynchronous questionnaires |
 
-The local `review` and `change-review` activities are retired as separate skills. Review is now a composition: `code-review` for the code-diff axes, `test` for verification evidence, artifact assurance for convergence, and the artifact type references and quality bar for artifact checks. Because "review" is an ordinary word used throughout the documentation, it is intentionally not listed as a retired skill identity in the table above.
+`review` is an activity again. It replaces the acquired `code-review` skill: it reviews the standards and spec axes of a code change from an independent context, sets its depth by the risk tier and stops at findings. `test` still owns verification evidence, and documents are checked by the activity that owns them. The former `change-review` activity stays retired.
 
 The artifact-system rename reflects a broader model, not just a new name. The skill now covers artifact types across intent, coordination, system knowledge, implementation, delivery and entry planes. `documentation-conventions` is retired: its generic placement method moved into the artifact system's artifact-homes reference, and its project-specific map is now a repository artifact established by `setup` and `project-conventions`. The skill is now named `artifacts`. Update saved prompts to use `artifacts` and the repository artifact home map.
 

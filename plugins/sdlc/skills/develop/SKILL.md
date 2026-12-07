@@ -41,7 +41,7 @@ When client-specific implementation commands, a typechecker or a Git commit are 
 
 When optional guidance assumes commands, Git or tools that are unavailable, follow [composition](../system/references/composition.md) and record the adaptation. Do not treat an upstream default as authority over the accepted project.
 
-Use [test](../test/SKILL.md) and the review composition (`code-review`, artifact assurance, guides/quality bar) as part of the engagement when implementation is authorized. Their authority still stops at local verification and assessment.
+Use [test](../test/SKILL.md) and [review](../review/SKILL.md) as part of the engagement when implementation is authorized. Their authority still stops at local verification and assessment.
 
 ## Establish a useful slice
 

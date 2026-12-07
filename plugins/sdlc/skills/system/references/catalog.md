@@ -15,6 +15,7 @@ The complete derived list of activities across every plugin is in the repository
 | [design](../../design/SKILL.md) | Consequential UX, contract, AI or architecture choices need options and a decision | Options, linked artifacts and an accepted, limited or blocked design decision before code | Design accepted, limited or blocked; no implementation | Design proposal (ECR §4, RFC or linked record), target views, ADR when independent | [design-system](../../design-system/SKILL.md), [option set](../../design/references/option-set.md), [design validation](../../design/references/design-validation.md), interface/backend/AI/security expertise |
 | [develop](../../develop/SKILL.md) | Rough idea to implementation in one engagement | Useful verified slice, with questions and assumptions | Requested development outcome | ECR across performed phases, work products, verification, issue/PR views | Refine, design, implementation preparation, test, review composition |
 | [implement](../../implement/SKILL.md) | Defined work is ready; explicit implementation requested | Implemented and verified change through the contribution flow | Completed local change and checks | Work products, tests, ECR implementation/verification, PR when authorized | [git-contributions](../../git-contributions/SKILL.md), [test](../../test/SKILL.md), technical/design expertise |
+| [review](../../review/SKILL.md) | A branch, pull request or diff needs review, or implementation reaches its review step | Standards and spec findings in the four-part shape, with what was not checked | Findings; no source edits, posting or merge | Review findings in the PR or conversation, ECR verification link | [smell baseline](../../review/references/smell-baseline.md), [security diff review](../../harden/references/security-diff-review.md), [test](../../test/SKILL.md) |
 | [test](../../test/SKILL.md) | Evidence for a change or journey is needed; verification and completion evidence | Checks, observations, results and gaps | Claimed behavior verified or precise blocker | ECR verification, test evidence, coverage gaps | installed testing-journey expertise, [testing-resilience](../../testing-resilience/SKILL.md), [property-based testing](../../test/references/property-based.md), stack test guidance |
 | [release](../../release/SKILL.md) | Readiness or a named authorized delivery action | Prepared assessment or verified execution | Named release/deployment boundary | Release note, ECR verification, runbook/SLO updates, deployment evidence | `ci-cd-pipelines`, [test](../../test/SKILL.md), operations expertise |
 | [run-production-readiness-review](../../run-production-readiness-review/SKILL.md) | A service, launch or material change needs a scoped readiness verdict | Evidence-backed readiness verdict or gaps | Ready, ready with limits, or not yet ready | Assurance assessment, ECR/readiness evidence | [release](../../release/SKILL.md) for authorization, [test](../../test/SKILL.md), operations and design-system expertise |
@@ -26,20 +27,19 @@ The complete derived list of activities across every plugin is in the repository
 
 ## Review a change
 
-Review is a composition, not a separate activity. Use the owner for each concern:
+[review](../../review/SKILL.md) is the activity for a code change. It reviews the standards and spec axes from an independent context, sets its depth by the risk tier and stops at findings. Review is not testing, and it does not check documents. Other concerns have their own owners:
 
 | Concern | Owner |
 | --- | --- |
-| Code-diff standards and spec | [code-review](../../code-review/SKILL.md) |
+| Code-diff standards and spec | [review](../../review/SKILL.md) |
 | Verification evidence and gaps | [test](../../test/SKILL.md) |
+| Requirements documents | [analyze](../../analyze/SKILL.md) |
+| Design records | [design](../../design/SKILL.md) |
 | Cross-artifact consistency and convergence | [artifact assurance](../../artifacts/references/assurance.md) |
 | Artifact-specific review questions | The readiness checks in the artifact's [type reference](../../artifacts/references/types/README.md) |
 | Shared artifact properties | [quality bar](../../artifacts/references/quality-bar.md) |
-| In-review stopping point | `develop` or `implement` |
 
-Run the axes in one review context by default. Split them only when the client supports parallel contexts and the diff is large enough to justify it; say when it was split. Stop at findings. Posting comments, editing source, merging and deploying require their own authority. Do not create a separate review skill for this composition.
-
-Report each finding with [review findings](review-findings.md): what the code or artifact does, what goes wrong, the smallest fix, and what happens if we skip it. Close with what was not checked. That contract composes with these axes; it does not replace them or add another severity scale.
+Posting comments, editing source, merging and deploying require their own authority. Report each finding with [review findings](review-findings.md).
 
 ## Design modes
 

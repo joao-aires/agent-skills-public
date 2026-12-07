@@ -26,7 +26,7 @@ A plain request such as "Use test for the current change" works where selection 
 | Defined work is ready to build | `implement` | An implemented and verified change |
 | You need evidence of behavior | `test` | Checks, results and coverage gaps |
 | Shipped behavior needs interpretation | `run-product-feedback-analysis` | Evidence-backed analysis and a recommended next decision |
-| A PR or diff needs assessment | `code-review` + `test` + artifact assurance | Findings against intended behavior, design, tests and artifacts |
+| A PR or diff needs assessment | `review` | Standards and spec findings, depth set by the risk tier, and what was not checked |
 | You want improvements | `improve` | Prioritized opportunities, or a specified improvement |
 | A defect needs repair | `fix` | Reproduction, focused repair and verification |
 | Security or privacy needs attention | `harden` | Scoped assessment, fixes and remaining risk |
@@ -43,12 +43,12 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 
 | Starting point | Typical path | Main artifacts |
 | --- | --- | --- |
-| New application | `setup` → `plan` → `analyze` → `design` → `implement` → `test` → review → `release` when authorized | ECR, design proposal when a choice is open, README, code and tests |
-| Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → review | Compact or full ECR, design proposal, PR |
-| Bug fix | Reproduce → `fix` → `test` → review | Compact ECR or commit/PR note, regression test |
-| Idea to implementation | `plan` → `analyze` → `design` → `implement` → `test` → review | Product brief or PRD, design proposal, ECR, README, tests |
+| New application | `setup` → `plan` → `analyze` → `design` → `implement` → `test` → `review` → `release` when authorized | ECR, design proposal when a choice is open, README, code and tests |
+| Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → `review` | Compact or full ECR, design proposal, PR |
+| Bug fix | Reproduce → `fix` → `test` → `review` | Compact ECR or commit/PR note, regression test |
+| Idea to implementation | `plan` → `analyze` → `design` → `implement` → `test` → `review` | Product brief or PRD, design proposal, ECR, README, tests |
 
-Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For review, use the [code-review](../plugins/sdlc/skills/code-review/SKILL.md) skill for the diff, [test](../plugins/sdlc/skills/test/SKILL.md) for verification evidence, [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) for cross-artifact convergence and the matching `guide-*` for artifact-specific questions. Review stops at findings.
+Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For a code change, use [review](../plugins/sdlc/skills/review/SKILL.md): it reports standards and spec findings and stops there. [test](../plugins/sdlc/skills/test/SKILL.md) owns verification evidence. Documents are checked by the activity that owns them, using [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) and the readiness checks in each artifact type reference.
 
 ### Compact or full ECR?
 

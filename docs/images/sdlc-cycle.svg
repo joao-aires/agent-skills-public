@@ -174,7 +174,7 @@
 <text x="720.0" y="1344" text-anchor="middle" font-size="17" font-weight="700" fill="#15233b">Review &amp; protection</text>
 <text x="720.0" y="1367" text-anchor="middle" font-size="14" font-weight="400" fill="#354966">Assess changes and consequential</text>
 <text x="720.0" y="1386" text-anchor="middle" font-size="14" font-weight="400" fill="#354966">usage, security and privacy constraints.</text>
-<g data-skill="true" data-use="direct"><rect x="510.0" y="1401.0" width="420.0" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="720.0" y="1416.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#176044">code-review · harden</text></g>
+<g data-skill="true" data-use="direct"><rect x="510.0" y="1401.0" width="420.0" height="22" rx="5" fill="#e7f3ef" stroke="#a4c9b4"/><text x="720.0" y="1416.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#176044">review · harden</text></g>
 </g>
 <g data-card="true">
 <rect x="960" y="1320" width="440" height="110" rx="12" fill="white" stroke="#c5d2df"/>

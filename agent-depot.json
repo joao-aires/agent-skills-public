@@ -811,43 +811,6 @@
         }
       }
     },
-    "development--code-review": {
-      "source": "mattpocock-skills",
-      "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-      "kind": "skill",
-      "path": "skills/engineering/code-review",
-      "destination": "plugins/sdlc/skills/code-review",
-      "resources": [
-        {
-          "path": "LICENSE",
-          "destination": "UPSTREAM-LICENSE.txt"
-        }
-      ],
-      "metadata": {
-        "packaging": {
-          "plugin": "sdlc",
-          "license": "MIT",
-          "license_path": "LICENSE",
-          "adaptations": [
-            "workflow-framing",
-            "documentation-paths",
-            "usage-labels",
-            "tracker-neutral",
-            "support-visibility"
-          ],
-          "labels": {
-            "scope": "generic",
-            "invocation": "agent",
-            "role": "support",
-            "kind": "method",
-            "origin": "upstream",
-            "pack": "sdlc",
-            "domain": "development",
-            "phase": "testing"
-          }
-        }
-      }
-    },
     "development--codebase-design": {
       "source": "mattpocock-skills",
       "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",

@@ -85,7 +85,7 @@ Do not let an aside silently change the phase. If it changes a design premise, s
 - **Implementation preparation** stops at the breakdown when that is the request.
 - **Implement**, **fix** and **harden** include the authorized code, checks and commits within their flow; they do not silently merge, deploy or publish.
 - **Test** stops at the verification result and evidence gaps.
-- **Review** is a composition: use `code-review` for the diff, `test` for evidence, artifact assurance for convergence and the guides/quality bar for artifact checks. It stops at findings; source edits, posting and merge require their own authority.
+- **Review** is an activity for code changes: `review` reports standards and spec findings, `test` supplies evidence, and documents are checked by the activity that owns them. It stops at findings; source edits, posting and merge require their own authority.
 - **Release** stops at readiness or the named authorized delivery action.
 - **Develop** can carry multiple activities in one engagement when implementation is authorized; it still reports the actual outcome and unfinished parts.
 

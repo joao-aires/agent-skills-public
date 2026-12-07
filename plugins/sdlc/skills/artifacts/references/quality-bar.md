@@ -114,7 +114,7 @@ The review layers have different jobs. Do not duplicate the same checklist acros
 | Guide | Artifact-specific structure, examples, common failures and review questions | Shared quality properties or change-level code review |
 | Quality bar | Shared properties: self-contained context, evidence, navigation, render fidelity, one authority | Artifact-specific sections or code standards |
 | Artifact assurance | Cross-artifact consistency, dependency checks, convergence and readiness | Artifact-specific craft or code-diff review |
-| `code-review` | Code-diff standards and spec axes | Design/artifact convergence or release readiness |
+| `review` | Code-diff standards and spec axes, stopping at findings | Design/artifact convergence or release readiness |
 | Review composition (`develop`/`implement`) | The in-review step: code findings, test evidence, PR accuracy and remaining risk | Rewriting source, posting, merging or deploying without authority |
 
 Use the guide for “is this artifact good?” Use assurance for “do these artifacts agree?” Use the review composition for “is this change ready for the next step?”
