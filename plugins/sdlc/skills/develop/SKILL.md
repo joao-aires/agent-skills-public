@@ -22,7 +22,7 @@ When the affected stack, architecture or domain has installed expertise or guida
 
 ## When starting a new application
 
-Read [new-application flow](references/new-application-flow.md). Reuse sufficient accepted evidence and establish missing outcomes before work that depends on them:
+Follow the [greenfield foundation path](../system/references/greenfield.md); it names which activity writes which standing document. Reuse sufficient accepted evidence and establish missing outcomes before work that depends on them:
 
 1. Purpose and business context.
 2. Product outcome and useful slice.

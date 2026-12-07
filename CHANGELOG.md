@@ -14,6 +14,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Contribution, security, issue and pull request guidance, and a per-bundle release process.
 - Dispatch protocol for delegated work: one implementing delegate per thread per phase, per-task and integrated review, a return envelope and host-limited degradation.
 - Five standing document types in `artifacts`: software requirements specification (ISO/IEC/IEEE 29148), API specification (prose plus OpenAPI, AsyncAPI, GraphQL SDL or an MCP schema), security and privacy design with its threat analysis, test plan (ISO/IEC/IEEE 29119-3) and project plan. The repository README reference gains a README and CONTRIBUTING pair, the developer guide, that may be written before code exists.
+- Greenfield foundation path in `system`: which activity writes which standing document for a new product, standing documents starting proposed and written per milestone, ECRs starting at the first buildable slice, and the entry criteria for the first milestone. It replaces the new-application flow of `develop`.
 
 ### Changed
 

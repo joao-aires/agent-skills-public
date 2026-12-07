@@ -29,7 +29,7 @@ Let the requested outcome, existing decisions and actual repository determine th
 
 ## New and existing projects
 
-- For a new application, `develop` owns the end-to-end outcomes in [new-application flow](../../develop/references/new-application-flow.md); `setup` covers technical foundations.
+- For a new application, follow the [greenfield foundation path](greenfield.md); `setup` covers technical foundations.
 - For an existing project, preserve the established layout, stack, identity, UI and operating constraints. Identify the affected boundary and update only that part.
 - A named stack or starter kit does not supply missing product or design decisions.
 - Keep docs discoverable: setup establishes the artifact home map; implementation reads it and updates it when a type, home or owner changes.

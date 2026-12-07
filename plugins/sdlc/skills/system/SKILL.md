@@ -1,6 +1,6 @@
 ---
 name: system
-description: Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, implementation preparation, minimal change and project fit. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, or ask for help on what to do next.
+description: Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.
 user-invocable: true
 metadata:
   kind: system
@@ -33,6 +33,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Report review findings | [Review findings](references/review-findings.md) |
 | Select supporting methods and handle absent expertise | [Composition](references/composition.md) |
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
+| Start a new product from an idea | [Greenfield foundation path](references/greenfield.md) |
 | Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
 | Decide how much solution to add | [Minimal change](references/minimal-change.md) |
 | Understand an artifact type, home or contract | [artifacts](../artifacts/SKILL.md) |

@@ -115,6 +115,7 @@ The `guide-*` skills and the artifact contracts are merged into the `artifacts` 
 | `guide-state-machine` | [State machine](../plugins/sdlc/skills/artifacts/references/types/state-machine.md) |
 | `guide-system-documentation` | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md), with the [current-state mapping](../plugins/sdlc/skills/artifacts/references/types/sdd-current-state-mapping.md) companion |
 | `architecture-set` (artifact) | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
+| `develop` new-application flow | [Greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) in `system` |
 
 `kind: guide` is retired from the metadata vocabulary. The generated guide registry is replaced by the type tables in the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md).
 
