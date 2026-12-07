@@ -1,12 +1,10 @@
 ---
 name: project-conventions
 description: >-
-  Expertise and methods for project conventions. Establish or maintain an application
-  repository's structure, stack constraints, repository instruction files for coding agents,
-  local setup and delivery conventions. Use when starting, organizing or reviewing a project,
-  or when repository guidance, commands or agent instructions need to be created, audited or
-  updated; keep ordinary feature work within existing conventions. It informs the activity
-  that composes it; that activity owns the decision and stopping point.
+  Method for project conventions: an application repository's structure, stack constraints,
+  agent instruction files, local setup, quality checks and delivery conventions. Applies when
+  a project is started, organized or adopted, repository guidance, commands or agent
+  instructions need creating or auditing, or the same correction keeps recurring.
 metadata:
   kind: method
   domain: development

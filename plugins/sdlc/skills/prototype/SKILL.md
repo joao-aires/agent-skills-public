@@ -1,10 +1,10 @@
 ---
 name: prototype
 description: >-
-  Expertise and methods for prototyping. Build a throwaway probe that answers one design
-  question about logic, state or a user interface. Use when design validation needs observed
-  behavior or a rendered choice, not more discussion. It informs the activity that composes
-  it; that activity owns the decision and stopping point.
+  Method for prototyping: a throwaway probe that answers one framed design question about
+  logic, state or a user interface, and a report of what it showed. Applies when a design
+  choice needs observed behavior or a rendered option rather than more discussion, or someone
+  asks to try an idea quickly.
 user-invocable: true
 metadata:
   kind: method

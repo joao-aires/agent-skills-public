@@ -1,10 +1,10 @@
 ---
 name: domain-modeling
 description: >-
-  Expertise and methods for domain modeling. Sharpen a project's domain language while
-  designing. Use when terms are overloaded or inconsistent, boundaries are unclear, or a
-  resolved term or consequential choice needs a glossary entry or decision record. It informs
-  the activity that composes it; that activity owns the decision and stopping point.
+  Method for domain modeling: sharpening a project's domain language and boundaries while
+  designing, and recording resolved terms in a glossary or decision record. Applies when terms
+  are overloaded or inconsistent, people use different words for the same thing, boundaries
+  between concepts are unclear, or a naming choice has consequences.
 user-invocable: true
 metadata:
   kind: method

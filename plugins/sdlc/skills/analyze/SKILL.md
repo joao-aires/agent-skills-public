@@ -3,12 +3,10 @@ name: analyze
 description: >-
   Activity that turns a request, brief, ticket or conversation into testable requirements with
   stable IDs and observable acceptance, written to the software requirements specification or
-  the ECR requirements section. Elicit mode draws out uncertain needs, including interviews
-  grounded in project documents and asynchronous questionnaires; synthesize mode turns a
-  conversation or decision that already happened into requirements. Applies when the
+  the ECR requirements section. Elicit mode draws out uncertain needs through interviews or
+  questionnaires; synthesize mode writes up what was already agreed. Applies when the
   discussion turns to what a feature must do, who may do what, edge cases, failure behavior,
-  acceptance criteria or quality targets, when a ready ticket still has loose requirements, or
-  when someone asks to write up what was agreed as a spec.
+  acceptance criteria or quality targets, or a ready ticket still has loose requirements.
 user-invocable: true
 metadata:
   kind: activity

@@ -1,10 +1,10 @@
 ---
 name: browser-extension-testing
 description: >-
-  Expertise and methods for Chrome MV3 testing. Plan and execute Chrome MV3 unit, component
-  and real-extension tests. Use for worker restart, popup/panel lifecycle, site permissions,
-  messaging and production-package verification with a compatible browser driver. It informs
-  the activity that composes it; that activity owns the decision and stopping point.
+  Method for Chrome MV3 testing: unit, component and real-extension tests for worker restart,
+  popup and panel lifecycle, site permissions, messaging and production-package verification
+  with a compatible browser driver. Applies when an extension change needs tests, or a failure
+  appears only in the loaded extension.
 user-invocable: false
 metadata:
   kind: method

@@ -1,6 +1,11 @@
 ---
 name: run-security-maintenance
-description: Run credential lifecycle and vulnerability remediation operations — inventory, issue, rotate, revoke and retire credentials, and triage, remediate and verify findings across dependencies, images, infrastructure and deployed targets.
+description: >-
+  Activity that maintains credentials and vulnerabilities between feature releases and stops
+  at verified remediation or retained residual risk: inventory, issue, rotate, revoke and
+  retire credentials, and triage, remediate and verify findings. Applies when a scanner
+  reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about
+  security debt in dependencies, images or infrastructure.
 metadata:
   kind: activity
   scope: generic

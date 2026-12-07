@@ -1,11 +1,10 @@
 ---
 name: run-dependency-maintenance
 description: >-
-  Run dependency and runtime maintenance: review updates, compatibility, release
-  notes and dependent code paths, and handle dependency-update pull requests with CI
-  evidence. Use for explicit or configured maintenance jobs; auto-merge only under an
-  established eligible-update policy. Not for vulnerability triage or general
-  supply-chain audit.
+  Activity that updates supported dependencies and runtimes within authority and stops at a
+  verified change or a reported blocker, including dependency-update pull requests with CI
+  evidence. Applies when updates are pending, a dependency or runtime reaches end of support,
+  a scheduled maintenance job runs, or someone asks to bump versions.
 user-invocable: true
 disable-model-invocation: true
 metadata:

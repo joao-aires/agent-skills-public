@@ -1,10 +1,10 @@
 ---
 name: browser-extension-security
 description: >-
-  Expertise and methods for Chrome MV3 security. Design, implement or review Chrome MV3
-  permissions and extension trust boundaries. Use for manifest grants, content-script
-  messaging, privileged fetch/injection, extension storage and browser-to-backend identity. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for Chrome MV3 security: permissions and extension trust boundaries, covering
+  manifest grants, content-script messaging, privileged fetch and injection, extension storage
+  and browser-to-backend identity. Applies when an extension requests permissions, handles
+  page data or credentials, or talks to a backend.
 user-invocable: false
 metadata:
   kind: method

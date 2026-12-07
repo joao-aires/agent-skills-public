@@ -1,11 +1,10 @@
 ---
 name: saas-readiness
 description: >-
-  Expertise and methods for SaaS readiness. Assess a SaaS launch, customer rollout or
-  capability expansion against actual commitments and operating evidence. Use for a scoped
-  readiness verdict and prioritized gaps, without assuming every enterprise feature or
-  authorizing release. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for SaaS readiness: assessing a launch, customer rollout or capability expansion
+  against actual commitments and operating evidence, with a scoped verdict and prioritized
+  gaps. Applies when someone asks whether a SaaS product is ready for a customer, cohort or
+  enterprise deal.
 license: MIT
 metadata:
   kind: method

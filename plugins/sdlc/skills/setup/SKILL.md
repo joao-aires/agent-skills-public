@@ -1,9 +1,11 @@
 ---
 name: setup
-description: Establish a new application or adopt an existing repository, discover
-  working commands and accepted constraints, and prepare a useful first slice. Use
-  for explicit project setup or adoption; preserve an existing project layout and
-  tooling.
+description: >-
+  Activity that establishes or repairs a project's technical foundations and stops at the
+  requested foundation change with its evidence: working commands, accepted constraints,
+  repository layout, the artifact home map and a useful first slice. Applies when a new
+  repository is started, an existing one is adopted, commands do not work from a clean
+  checkout, or foundations need repair.
 user-invocable: true
 disable-model-invocation: true
 metadata:

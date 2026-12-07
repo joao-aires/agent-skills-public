@@ -1,12 +1,11 @@
 ---
 name: infra-delivery
 description: >-
-  Expertise and methods for infrastructure delivery. Define and deliver infrastructure and
-  platform configuration as reconciled desired state across Kubernetes and cloud targets. Use
-  for infrastructure-as-code choice, repository structure, environment promotion, policy and
-  rendered-state validation, Argo CD/Flux GitOps reconciliation, drift, pruning and recovery.
-  It informs the activity that composes it; that activity owns the decision and stopping
-  point.
+  Method for infrastructure delivery: infrastructure and platform configuration as reconciled
+  desired state across Kubernetes and cloud targets, covering infrastructure-as-code choice,
+  repository structure, promotion, policy and rendered-state validation, Argo CD or Flux
+  GitOps, drift and recovery. Applies when infrastructure is defined in code, environments are
+  promoted or live state drifts.
 metadata:
   kind: method
   domain: platform

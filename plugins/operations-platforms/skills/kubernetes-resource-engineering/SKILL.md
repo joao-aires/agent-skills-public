@@ -1,11 +1,10 @@
 ---
 name: kubernetes-resource-engineering
 description: >-
-  Expertise and methods for Kubernetes (K8s): application and infrastructure resources,
-  Helm charts, Kustomize overlays, probes, resource budgets, networking, rollout,
-  controller ownership and rendered validation. Use when design, implementation or
-  operations needs Kubernetes-specific judgment. Informs provisioning and live
-  diagnosis; the platform owner and the incident response activity keep those decisions.
+  Method for Kubernetes (K8s) resources: application and infrastructure manifests, Helm
+  charts, Kustomize overlays, probes, resource budgets, networking, rollout, controller
+  ownership and rendered validation. Applies when design, implementation or operations
+  involves Kubernetes objects, or a chart or manifest is written or reviewed.
 metadata:
   kind: method
   domain: platform

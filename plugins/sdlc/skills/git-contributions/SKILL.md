@@ -1,9 +1,10 @@
 ---
 name: git-contributions
-description: Develop a feature in an isolated Git worktree, make Conventional Commits
-  and publish a concise pull request to the correct repository. Apply by default when
-  starting feature work, continuing a feature branch, committing changes or preparing
-  a PR; respect plan-only requests and existing contribution conventions.
+description: >-
+  Workflow for Git contributions: an isolated worktree per feature, Conventional Commits and a
+  concise pull request to the correct repository, following existing contribution conventions
+  and plan-only requests. Applies when feature work starts or continues on a branch, changes
+  are committed or a pull request is prepared.
 metadata:
   kind: workflow
   domain: development

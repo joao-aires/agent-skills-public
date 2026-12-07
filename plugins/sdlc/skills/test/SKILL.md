@@ -1,6 +1,11 @@
 ---
 name: test
-description: Select, add, run and review checks; establish completion evidence for a change, journey, component or application. Use as part of implementation or the in-review step, or for an explicit verification request, within the authorized target scope.
+description: >-
+  Activity that connects a requested outcome to observable acceptance, selects and runs checks
+  that can observe it, and stops at a verification result stating what was established and the
+  remaining gaps. Applies when a change needs tests or completion evidence, someone asks
+  whether something works or is covered, checks fail or flake, or an implementation reaches
+  verification.
 user-invocable: true
 metadata:
   kind: activity

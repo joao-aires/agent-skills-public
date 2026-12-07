@@ -1,11 +1,10 @@
 ---
 name: ux-writing
 description: >-
-  Expertise and methods for UX writing. Review, write or harmonize interface labels,
-  instructions, validation, errors, empty states and confirmations in their task context. Use
-  directly for UI copy or during relevant design and implementation; preserve product
-  behavior, established voice, localization and consequential meaning. It informs the activity
-  that composes it; that activity owns the decision and stopping point.
+  Method for UX writing: interface labels, instructions, validation, errors, empty states and
+  confirmations in their task context, keeping behavior, voice, localization and meaning.
+  Applies when UI copy is written or reviewed, a design or implementation adds user-facing
+  text, or messages confuse users.
 user-invocable: true
 metadata:
   kind: method

@@ -1,10 +1,11 @@
 ---
 name: skill-authoring
 description: >-
-  Expertise and methods for skill authoring. Create, revise or review a skill in this
-  collection. Use when adding a capability, deciding between a new skill and an expansion,
-  writing or shortening SKILL.md, choosing references/scripts/assets, defining triggers,
-  composing optional plugins, or evaluating whether a skill changes agent behavior. It informs the activity that composes it; that activity owns the decision and stopping point. For a product document, use technical writing; for a one-off prompt, no skill is needed.
+  Method for skill authoring: creating, revising or reviewing a skill in this collection,
+  covering whether a new skill is warranted, SKILL.md, references and scripts, descriptions,
+  optional composition and whether the skill changes agent behavior. Applies when a capability
+  is added to the collection, a skill is too long or misfires, or someone asks how to write a
+  skill.
 user-invocable: true
 metadata:
   kind: method

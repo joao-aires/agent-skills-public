@@ -1,11 +1,10 @@
 ---
 name: database-performance
 description: >-
-  Expertise and methods for database performance. Investigate database workload performance
-  and compare improvements while preserving correctness and operating budgets. Use for
-  latency, throughput, contention, connection or resource bottlenecks before choosing
-  engine-specific tuning. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for database performance: workload latency, throughput, contention, connections and
+  resources, and comparing improvements while preserving correctness and operating budgets.
+  Applies when queries are slow, the database is saturated, or someone asks whether an index,
+  cache or schema change would help.
 license: MIT
 metadata:
   kind: method

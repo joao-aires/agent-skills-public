@@ -1,10 +1,10 @@
 ---
 name: database-design
 description: >-
-  Expertise and methods for database design. Design or evolve stored data, constraints,
-  transactions and migration behavior independently of a database engine. Use for persistence
-  choices, schema changes, consistency boundaries and data lifecycle decisions. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for database design: stored data, constraints, transactions, consistency boundaries,
+  migrations and data lifecycle, independent of engine. Applies when a change adds or alters
+  stored data, the discussion turns to schema, persistence choice or data ownership, or a
+  migration must stay safe for running code.
 license: MIT
 metadata:
   kind: method

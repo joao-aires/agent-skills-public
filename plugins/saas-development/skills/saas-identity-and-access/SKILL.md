@@ -1,12 +1,11 @@
 ---
 name: saas-identity-and-access
 description: >-
-  Expertise and methods for SaaS identity and access. Design or assess SaaS organization
-  authority beyond basic authentication, including membership, roles, invitations, ownership
-  transfer, SSO/SCIM, machine identity, support access, tenant isolation and revocation. Use
-  when hosted-product access crosses organizations, enterprise customers or operational staff.
-  It informs the activity that composes it; that activity owns the decision and stopping
-  point.
+  Method for SaaS identity and access: organization authority beyond basic authentication,
+  covering membership, roles, invitations, ownership transfer, SSO and SCIM, machine identity,
+  support access, tenant isolation and revocation. Applies when access crosses organizations,
+  enterprise customers or operational staff, or the discussion turns to roles, SSO or tenant
+  isolation.
 license: MIT
 metadata:
   kind: method

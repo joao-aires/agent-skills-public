@@ -1,10 +1,10 @@
 ---
 name: run-product-feedback-analysis
-description: Analyze existing user feedback and product usage evidence to evaluate outcomes,
-  identify friction and unmet needs, and inform the next product decision. Use when
-  reviewing a shipped feature, investigating adoption or usability, or prioritizing
-  from available evidence; do not start surveys, contact users or install analytics
-  without a request.
+description: >-
+  Activity that turns existing user feedback and usage evidence into a product feedback
+  analysis for a named decision, and stops at recorded findings and their limits. Applies when
+  a shipped feature is reviewed, the discussion turns to adoption, friction, churn or unmet
+  needs, or priorities should come from available evidence.
 metadata:
   kind: activity
   domain: development

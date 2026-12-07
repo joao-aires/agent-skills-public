@@ -1,6 +1,11 @@
 ---
 name: fix
-description: Investigate and repair reported incorrect software behavior when the user asks for a fix. Compare observed behavior with intent, reproduce the defect, apply a focused repair, verify it and hand off the evidence. Use for local or authorized engineering repair after an incident.
+description: >-
+  Activity that repairs reported incorrect behavior and stops at a verified source change with
+  its evidence: the intended behavior established, the defect reproduced, a focused repair and
+  the original failure path checked. Applies when someone reports a bug, an error or a
+  regression, behavior differs from what was intended, or an incident needs a durable code
+  repair.
 user-invocable: true
 metadata:
   kind: activity

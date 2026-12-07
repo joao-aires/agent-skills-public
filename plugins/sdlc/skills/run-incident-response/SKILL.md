@@ -1,9 +1,11 @@
 ---
 name: run-incident-response
-description: Coordinate and investigate active service incidents using impact-led
-  triage, reversible stabilization, causal evidence, escalation, communication and
-  independent recovery verification. Use for live or authorized unattended response,
-  not readiness exercises, recurring review or durable repair.
+description: >-
+  Activity that coordinates an active service incident and stops at a supported mitigation or
+  an explicit handoff: impact-led triage, reversible stabilization, causal evidence,
+  escalation, communication and recovery verification. Applies when a service is down or
+  degraded, users report failures in production, alerts fire, or someone asks for help with an
+  outage.
 metadata:
   kind: activity
   domain: operations

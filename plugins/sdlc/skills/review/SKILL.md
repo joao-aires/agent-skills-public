@@ -1,13 +1,12 @@
 ---
 name: review
 description: >-
-  Activity that reviews a code change and stops at findings. It pins the diff, finds the spec
-  and the project's standards, reviews the standards axis and the spec axis separately from a
-  context that did not write the change, and reports each finding with what the code does, the
-  problem, the smallest fix and the consequence of skipping it, plus what was not checked. The
-  risk tier sets the depth. Applies when someone asks to review a branch, pull request, diff or
-  work in progress, asks whether a change does what was asked or is ready to merge, or an
-  implementation reaches its review step.
+  Activity that reviews a code change from a context that did not write it and stops at
+  findings. It reviews the standards and spec axes separately and reports each finding with
+  what the code does, the problem, the smallest fix and the cost of skipping it, plus what was
+  not checked; the risk tier sets the depth. Applies when someone asks to review a branch,
+  pull request or diff, asks whether a change is ready to merge, or an implementation reaches
+  its review step.
 user-invocable: true
 metadata:
   kind: activity

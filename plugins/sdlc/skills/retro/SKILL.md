@@ -1,8 +1,10 @@
 ---
 name: retro
-description: Review a session for durable improvements to instructions, checks, navigation
-  and tool economy. Use when asked what should change so future runs need less correction.
-  Stops at candidates; applying them is separately authorized.
+description: >-
+  Workflow for a session retrospective: finds the few changes to instructions, checks,
+  navigation and tool use that would make the next session need less correction, and stops at
+  candidates. Applies when someone asks what should change after a run, or a session needed
+  repeated correction.
 user-invocable: true
 disable-model-invocation: true
 metadata:

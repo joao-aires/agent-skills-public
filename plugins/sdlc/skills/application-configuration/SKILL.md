@@ -1,13 +1,11 @@
 ---
 name: application-configuration
 description: >-
-  Expertise and methods for application configuration. Own the application configuration
-  contract: how an application loads, validates and changes configuration and secrets across
-  local, CI and production targets. Use for source precedence, typed settings, environment
-  parity, runtime reload, multi-tenant defaults, feature-flag boundaries and
-  secret-consumption failure behavior. Credential custody and target delivery remain with
-  their owners. It informs the activity that composes it; that activity owns the decision and
-  stopping point.
+  Method for application configuration: how an application loads, validates and changes
+  configuration and secrets across local, CI and production, covering source precedence, typed
+  settings, environment parity, reload, multi-tenant defaults, feature-flag boundaries and
+  secret-consumption failures. Applies when settings, environment variables, secrets or
+  feature flags are added, or behave differently between environments.
 metadata:
   kind: method
   domain: development

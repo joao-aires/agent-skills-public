@@ -1,12 +1,10 @@
 ---
 name: backend-conventions
 description: >-
-  Expertise and methods for Python/FastAPI backend implementation. Build, extend or review
-  Python/FastAPI systems with SQLAlchemy, Alembic, contextual persistence, auth, API
-  contracts, jobs and optional AI/FastMCP. Use for backend architecture, endpoints,
-  migrations, transactions, integrations and verification; accept reference systems and
-  preserve established project constraints. It informs the activity that composes it; that
-  activity owns the decision and stopping point.
+  Method for Python/FastAPI backend implementation: SQLAlchemy, Alembic, persistence, auth,
+  API contracts, jobs and optional AI or FastMCP, within established project constraints.
+  Applies when a Python/FastAPI service is built, extended or reviewed, or the work touches
+  its endpoints, migrations, transactions, integrations or verification.
 metadata:
   kind: method
   domain: backend

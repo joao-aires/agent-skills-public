@@ -1,10 +1,11 @@
 ---
 name: run-production-readiness-review
-description: Run a scoped production-readiness review of whether a service, launch
-  or material capability change is ready to be depended on. Assess reliability and
-  SLOs, observability and alerts, security and authority, capacity and failure behavior,
-  recovery and rollback, runbooks, on-call and support, and open limits. Do not authorize
-  a release or certify the service.
+description: >-
+  Activity that assesses whether named consumers can depend on a service for a launch, change
+  or resumption, and stops at a readiness decision with evidence and gaps across reliability
+  and SLOs, observability, security, capacity, recovery, runbooks and on-call. Applies when a
+  launch or cutover approaches, someone asks whether a service is production ready, or a new
+  dependency on a service is planned.
 metadata:
   kind: activity
   domain: operations

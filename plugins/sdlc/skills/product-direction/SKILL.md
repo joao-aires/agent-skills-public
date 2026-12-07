@@ -1,11 +1,10 @@
 ---
 name: product-direction
 description: >-
-  Expertise and methods for product direction. Set product direction from user problems,
-  evidence and constraints. Use for discovery, prioritization, useful first slices, success
-  measures and product sequencing before development or when new evidence changes priorities;
-  reuse accepted decisions for defined changes. It informs the activity that composes it; that
-  activity owns the decision and stopping point.
+  Method for product direction: user problems, evidence and constraints turned into
+  priorities, useful first slices, success measures and sequencing. Applies when the
+  discussion turns to what users need, what to build first or why, how success will be
+  measured, or new evidence changes priorities.
 user-invocable: true
 metadata:
   kind: method

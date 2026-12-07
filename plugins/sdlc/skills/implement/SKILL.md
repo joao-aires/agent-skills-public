@@ -3,11 +3,9 @@ name: implement
 description: >-
   Activity that implements one agreed change or ticket in small verified increments and stops
   at a pushed change with green checks and every review comment settled. It prepares the work
-  inside the ticket, runs checks as it goes, gets an independent review before pushing, watches
-  the pipeline and resolves review comments. Applies when work is ready to build, a ticket is
-  picked up, the discussion turns from what to build to building it, or someone asks to make
-  the change, whether the client offers slash commands and a Git flow or only local files and
-  tests.
+  inside the ticket, gets an independent review before pushing, watches the pipeline and
+  resolves review comments. Applies when work is ready to build, a ticket is picked up, the
+  discussion turns from what to build to building it, or someone asks to make the change.
 user-invocable: true
 metadata:
   kind: activity

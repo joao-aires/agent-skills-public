@@ -1,11 +1,10 @@
 ---
 name: infra-jvm-optimization
 description: >-
-  Expertise and methods for JVM resource optimization. Measure and improve
-  application/infrastructure resource efficiency, JVM memory and GC, startup/shutdown,
-  autoscaling, scheduling and resilience during setup, feature changes or recurring
-  optimization reviews. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for JVM resource optimization: resource efficiency, JVM memory and garbage
+  collection, startup and shutdown, autoscaling, scheduling and resilience, measured before
+  and after. Applies when a JVM service is set up, changes its resource profile, runs out of
+  memory, scales poorly or is due for an optimization review.
 metadata:
   kind: method
   domain: platform

@@ -1,8 +1,10 @@
 ---
 name: harden
-description: Assess and address security/privacy weaknesses in the supplied feature,
-  diff or repository. Use for a scoped hardening task with evidence-backed fixes and
-  verification, preserving accepted architecture and task authority.
+description: >-
+  Activity that removes or bounds a concrete security or privacy weakness in a feature, diff
+  or repository, and stops at verified remediation or a reported gap. Applies when someone
+  asks to secure or harden something, a change handles credentials, personal data or untrusted
+  input, or a security concern is raised about existing code.
 user-invocable: true
 disable-model-invocation: true
 metadata:

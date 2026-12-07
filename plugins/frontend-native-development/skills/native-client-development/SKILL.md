@@ -1,11 +1,10 @@
 ---
 name: native-client-development
 description: >-
-  Expertise and methods for native client development. Build and verify TypeScript Tauri
-  desktop clients and iOS/Android clients connected to application backends. Use for native
-  shell integration, accepted mobile frameworks, platform lifecycle, secure client storage,
-  packaging and native testing; preserve established client frameworks. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for native client development: TypeScript Tauri desktop clients and iOS or Android
+  clients connected to application backends, covering shell integration, platform lifecycle,
+  secure storage, packaging and native testing. Applies when a desktop or mobile client is
+  built or changed, or the discussion turns to native packaging or platform behavior.
 user-invocable: false
 metadata:
   kind: method

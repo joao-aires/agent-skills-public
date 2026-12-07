@@ -1,8 +1,11 @@
 ---
 name: run-operations-review
-description: Plan and run recurring operational reviews of capacity, artifact retention,
-  backup activity, dependency queues, expiring access, scheduled environments, and
-  runbook ownership.
+description: >-
+  Activity that runs a recurring operations review and stops at accountable findings or
+  bounded remedies, covering capacity, artifact retention, backups, dependency queues,
+  expiring access, scheduled environments and runbook ownership. Applies when a periodic
+  review is due, the discussion turns to operational drift, expiry or cleanup, or someone asks
+  what needs attention in production.
 metadata:
   kind: activity
   domain: operations

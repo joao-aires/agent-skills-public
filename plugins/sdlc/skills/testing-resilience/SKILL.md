@@ -1,12 +1,11 @@
 ---
 name: testing-resilience
 description: >-
-  Expertise and methods for resilience testing. Design, implement, run or review controlled
-  failure tests for application journeys, dependency outages, delays, worker loss and resource
-  exhaustion. Use to verify bounded failure handling and recovery in an authorized isolated or
-  non-production target; choose proportionate fixtures or experiments without requiring a
-  chaos platform. It informs the activity that composes it; that activity owns the decision
-  and stopping point.
+  Method for resilience testing: controlled failure tests for dependency outages, delays,
+  worker loss and resource exhaustion, and verification of bounded failure handling and
+  recovery in an authorized target. Applies when the discussion turns to what happens if a
+  dependency fails, a timeout or retry policy needs evidence, or recovery behavior has never
+  been exercised.
 metadata:
   kind: method
   domain: development

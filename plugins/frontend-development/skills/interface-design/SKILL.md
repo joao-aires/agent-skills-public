@@ -1,12 +1,10 @@
 ---
 name: interface-design
 description: >-
-  Expertise and methods for interface design. Design, inspect and improve complete user
-  interfaces across navigation, visual hierarchy, behavior, shared composition and
-  accessibility. Use for new UI, cross-screen changes, visual refinements, design reviews and
-  design-to-implementation handoffs; preserve accepted product direction and authorized scope.
-  It informs the activity that composes it; that activity owns the decision and stopping
-  point.
+  Method for interface design: complete user interfaces across navigation, visual hierarchy,
+  behavior, shared composition and accessibility, within accepted product direction. Applies
+  when new UI is designed, a change crosses screens, a visual refinement or design review is
+  asked for, or a design is handed to implementation.
 user-invocable: true
 metadata:
   kind: method

@@ -1,7 +1,10 @@
 ---
 name: run-postmortem
 description: >-
-  Facilitate and follow up an incident postmortem: reconstruct evidence, analyse causes and response, derive testable learning actions, and verify that the controls actually work.
+  Activity that runs an incident postmortem and stops at supported learning actions with
+  owners and verification criteria: evidence reconstructed, causes and response analysed, and
+  controls checked on the real target. Applies after an incident is mitigated, when someone
+  asks what went wrong or how to prevent it, or postmortem actions need follow-up.
 metadata:
   kind: activity
   scope: generic

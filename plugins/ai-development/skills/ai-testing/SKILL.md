@@ -1,11 +1,11 @@
 ---
 name: ai-testing
 description: >-
-  Expertise and methods for AI testing and evaluation: criteria, datasets, graders,
-  regression gates and evidence levels across components, retrieval, agent trajectories,
-  conversations and product journeys. Use when testing or design needs to decide what
-  to evaluate and what the evidence proves. Informs application verification; the
-  testing activity owns the claim and stopping point.
+  Method for AI testing: what to evaluate and what the evidence proves, with criteria,
+  datasets, graders, regression gates and evidence levels across components, retrieval, agent
+  trajectories, conversations and journeys. Applies when an AI feature needs tests, the
+  discussion turns to non-deterministic output, graders or eval cases, or someone asks how to
+  know a model change is safe.
 metadata:
   kind: method
   domain: ai

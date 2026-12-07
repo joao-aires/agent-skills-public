@@ -1,11 +1,10 @@
 ---
 name: postgresql-development
 description: >-
-  Expertise and methods for PostgreSQL (Postgres): schemas, transactions, indexes,
-  migrations, access policies, performance and diagnostics. Use when design,
-  implementation, testing or operations needs PostgreSQL-specific judgment. Informs
-  database selection and data modeling; the design activity owns the choice and the
-  data model.
+  Method for PostgreSQL (Postgres): schemas, transactions, indexes, migrations, access
+  policies, performance and diagnostics. Applies when design, implementation, testing or
+  operations involves PostgreSQL, or the discussion turns to Postgres features, row-level
+  security or migration behavior.
 license: MIT
 metadata:
   kind: method

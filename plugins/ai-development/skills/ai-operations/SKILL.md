@@ -1,11 +1,10 @@
 ---
 name: ai-operations
 description: >-
-  Expertise and methods for AI operations. Define and improve AI operating behavior across
-  task observability, quality monitoring, latency/cost, provider limits, drift, rollout and
-  recovery. Use for AI production readiness, operational diagnosis or learning from live
-  behavior independently of a language, telemetry SDK or monitoring backend. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for AI operations: task observability, quality monitoring, latency and cost, provider
+  limits, drift, rollout and recovery of AI features in production, independent of language or
+  monitoring backend. Applies when an AI feature approaches production, live AI behavior
+  degrades or costs rise, or the discussion turns to monitoring, drift or provider limits.
 metadata:
   kind: method
   domain: ai

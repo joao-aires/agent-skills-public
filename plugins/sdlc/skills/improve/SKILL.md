@@ -1,9 +1,11 @@
 ---
 name: improve
-description: Assess codebase improvement opportunities or implement a specified improvement
-  objective. Use for architecture, performance, reliability, testability, UX consistency
-  or developer-experience work; bare invocation discovers prioritized evidence-backed
-  opportunities.
+description: >-
+  Activity that assesses codebase improvement opportunities or carries out a named
+  improvement, and stops at evidence-backed proposals or the requested verified change.
+  Applies when the discussion turns to architecture, performance, reliability, testability, UX
+  consistency or developer experience, code feels hard to change, or someone asks what to
+  improve next.
 user-invocable: true
 disable-model-invocation: true
 metadata:

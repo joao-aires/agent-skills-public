@@ -1,11 +1,10 @@
 ---
 name: ai-deepeval-testing
 description: >-
-  Expertise and methods for DeepEval evaluation suites. Implement Python AI evaluation suites
-  with DeepEval for model, retrieval, agent trajectory, conversation and end-to-end quality.
-  Use when DeepEval is selected or being evaluated; preserve existing evaluation tools and do
-  not introduce model calls, hosted reporting or synthetic generation without scope. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for DeepEval evaluation suites: Python evaluations of model, retrieval, agent
+  trajectory, conversation and end-to-end quality, within the agreed scope for model calls and
+  reporting. Applies when DeepEval is selected or being considered, or a Python AI evaluation
+  needs metrics, test cases or CI wiring.
 user-invocable: false
 metadata:
   kind: method

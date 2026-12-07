@@ -1,12 +1,11 @@
 ---
 name: rest-api-design
 description: >-
-  Expertise and methods for REST API design. Design a REST/HTTP API contract covering
-  resources, method and status semantics, representations, errors, collections, idempotency,
-  conditional requests, versioning, caching, authorization boundaries, rate limits and
-  OpenAPI. Use before implementing or changing an HTTP interface; not for service behavior
-  design or framework setup. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for REST API design: the HTTP contract, covering resources, method and status
+  semantics, representations, errors, collections, idempotency, conditional requests,
+  versioning, caching, authorization boundaries, rate limits and OpenAPI. Applies before an
+  HTTP interface is implemented or changed, or when the discussion turns to endpoints,
+  payloads, status codes or API versioning.
 user-invocable: true
 metadata:
   kind: method

@@ -1,13 +1,12 @@
 ---
 name: plan
 description: >-
-  Activity for delivery planning. It decides whether and what to pursue, defines milestones
-  with entry and exit criteria in the project plan, answers whether a milestone is ready to
-  start (ready, ready with limits or not ready, with what is missing and a recommendation), and
-  breaks a milestone into slices and tickets that cite SRS IDs, design sections and screens.
-  Applies when the discussion turns to what to ship first, scope, feasibility, sequencing,
-  milestones, "are we ready to build this?", breaking work into tickets, the backlog,
-  estimates or a status update.
+  Activity that plans delivery and stops at a recorded decision, milestone or breakdown:
+  whether and what to pursue, milestones with entry and exit criteria in the project plan,
+  whether a milestone is ready to start, and slices and tickets that cite SRS IDs, design
+  sections and screens. Applies when the discussion turns to what to ship first, scope,
+  sequencing, milestones, "are we ready to build this?", breaking work into tickets, the
+  backlog, estimates or a status update.
 user-invocable: true
 metadata:
   kind: activity

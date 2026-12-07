@@ -1,11 +1,11 @@
 ---
 name: ai-development
 description: >-
-  Expertise and methods for AI development. Design, build and operate AI-enabled applications
-  and agent integrations independently of a provider. Use for model/tool workflows, context
-  and retrieval, skills, harnesses, MCP, agent interaction or generated UI, and their
-  evaluation and delivery; apply technical guidance only to the accepted stack. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for provider-independent AI application development: model and tool workflows,
+  context and retrieval, skills, harnesses, MCP, agent interaction and generated UI, with
+  their evaluation and delivery. Applies when a feature calls a model or an agent, the
+  discussion turns to prompts, tools, retrieval or agent behavior, or an AI integration needs
+  a design or review.
 metadata:
   kind: method
   domain: ai

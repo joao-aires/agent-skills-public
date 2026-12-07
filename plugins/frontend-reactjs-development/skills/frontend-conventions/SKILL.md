@@ -1,12 +1,11 @@
 ---
 name: frontend-conventions
 description: >-
-  Expertise and methods for React/Next.js frontend implementation. Build, extend or review
-  React/Next.js interfaces using the selected component system, compatible styling conventions
-  and supplied visual references. Use for dashboards, customer applications, storefronts,
-  content sites, navigation, styling, forms and frontend architecture; preserve accepted
-  project choices during ordinary feature work. It informs the activity that composes it; that
-  activity owns the decision and stopping point.
+  Method for React/Next.js frontend implementation: interfaces built with the selected
+  component system, compatible styling and supplied visual references, covering navigation,
+  forms, styling and frontend architecture. Applies when a React or Next.js interface is
+  built, extended or reviewed, such as a dashboard, customer application, storefront or
+  content site.
 metadata:
   kind: method
   domain: frontend

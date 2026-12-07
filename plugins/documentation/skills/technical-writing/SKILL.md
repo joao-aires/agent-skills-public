@@ -1,11 +1,10 @@
 ---
 name: technical-writing
 description: >-
-  Expertise and methods for technical writing. Cross-type technical writing craft for product
-  and engineering documents, including PRDs, requirements, architecture, decisions, guides and
-  runbooks. Use when reader fit, explanation, structure, examples or presentation need work;
-  artifact contracts, status and homes remain with the artifact system. It informs the
-  activity that composes it; that activity owns the decision and stopping point.
+  Method for technical writing: reader fit, explanation, structure, examples and presentation
+  across product and engineering documents such as PRDs, requirements, architecture,
+  decisions, guides and runbooks. Applies when a document is drafted or revised, its reader or
+  purpose is unclear, or someone asks to make documentation clearer or shorter.
 metadata:
   kind: method
   domain: documentation

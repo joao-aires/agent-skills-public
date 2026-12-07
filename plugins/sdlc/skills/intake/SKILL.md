@@ -2,12 +2,11 @@
 name: intake
 description: >-
   Activity that decides what happens to an incoming request or ticket before delivery starts.
-  It classifies the request, removes duplicates, checks fit with product direction, applies the
-  Definition of Ready, shapes the ticket's requirements and assigns a risk tier (R0 to R3), and
-  ends at ready, needs-clarification, escalate-to-product, deferred or rejected with a reason
-  code. Applies when a new ticket, issue, bug report or feature request arrives, someone asks
-  whether a ticket is ready to pick up or what to do with it, a backlog needs triage, or a queue
-  hands over work.
+  It classifies it, removes duplicates, checks product fit, applies the Definition of Ready,
+  shapes its requirements and assigns a risk tier (R0 to R3), and ends at ready,
+  needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies
+  when a ticket, issue, bug report or feature request arrives, someone asks whether a ticket
+  is ready, or a backlog needs triage.
 user-invocable: true
 metadata:
   kind: activity

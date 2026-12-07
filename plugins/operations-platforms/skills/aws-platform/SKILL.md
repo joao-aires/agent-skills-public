@@ -1,12 +1,10 @@
 ---
 name: aws-platform
 description: >-
-  Expertise and methods for AWS platform design. Design, implement or review AWS workloads
-  across identity, network, compute, data, messaging, observability, cost, continuity and edge
-  security. Use for IAM, VPC, ECS/EKS/Lambda, RDS/Aurora, S3, SQS/SNS, CloudWatch, budgets,
-  Backup, Route 53, WAF and Secrets Manager decisions; verify service detail against current
-  AWS docs. It informs the activity that composes it; that activity owns the decision and
-  stopping point.
+  Method for AWS platform design: workloads across identity, network, compute, data,
+  messaging, observability, cost, continuity and edge security, checked against current AWS
+  documentation. Applies when the work involves IAM, VPC, ECS, EKS, Lambda, RDS, S3, SQS, SNS,
+  CloudWatch, Route 53, WAF, Secrets Manager or another AWS service decision.
 metadata:
   kind: method
   domain: platform
