@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SCHEMA } from './record.mjs';
 
 const EVALS_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
@@ -29,8 +30,8 @@ if (invoked === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   const record = JSON.parse(fs.readFileSync(recordPath, 'utf8'));
-  if (record.schema !== 2) {
-    console.error(`record schema ${record.schema} is not 2; rerun scripts/record.mjs on the run directory`);
+  if (record.schema !== SCHEMA) {
+    console.error(`record schema ${record.schema} is not ${SCHEMA}; rerun scripts/record.mjs on the run directory`);
     process.exit(1);
   }
   if (record.run?.dirty) console.warn('warning: the run used uncommitted changes; the revision does not reproduce it');
