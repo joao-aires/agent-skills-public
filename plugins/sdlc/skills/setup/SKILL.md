@@ -45,6 +45,8 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../a
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 
+When work spans sessions before or across changes, such as a new product defining its standing documents, also record in `AGENTS.md` where the project's [engagement state](../system/references/engagement-state.md) lives (by default `docs/engagement-state.md`) and that a new session reads it, with the artifact home map, before starting. Create the file only when there is state to record.
+
 Connect the foundations into a usable development path. A contributor should be able to obtain the required configuration, install dependencies, start the application and run its checks using the documented commands. Where persistence is part of the slice, include how the local data store is prepared and how schema changes are applied. Use sample configuration that explains required values without containing secrets.
 
 Ask about consequential product/platform choices, then record the accepted choices and working commands in existing instructions/docs. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.

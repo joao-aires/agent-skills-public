@@ -134,7 +134,7 @@ The SDLC phases are planning, requirements, design, implementation, testing, dep
 
 - **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
 - **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
-- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work the ECR holds it, so a new session can start from where the work stands.
+- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work on one change the ECR holds it. For project-level work, such as a new product's standing documents, `setup` records in the project's `AGENTS.md` where the engagement state file lives, so a new session starts from where the work stands.
 - **Milestones belong to `plan`.** A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
 
 ### The intake gate

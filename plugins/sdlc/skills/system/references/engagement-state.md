@@ -19,7 +19,7 @@ Do not use it for a one-shot question or a small fix. A single-line note is enou
 
 ## State block
 
-Keep it in the conversation or at the top of the ECR. For long work, the ECR is the durable home.
+Keep it in the conversation or at the top of the ECR. For long work on one change, the ECR is the durable home. For project-level work that no single ECR owns, such as a new product writing its standing documents milestone by milestone, keep it in the file the repository's `AGENTS.md` names (by default `docs/engagement-state.md`). A new session reads that file first, resumes from its focus and keeps it current at each transition.
 
 ```markdown
 ## Engagement state

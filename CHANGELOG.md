@@ -24,6 +24,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Eval cases for a greenfield drift from product talk to milestone readiness, standard documents instead of topic documents, an API listed only by endpoint, milestone tickets, hostile ticket text at intake and self-certified review.
 
 ### Changed
+- `setup` records in a project's `AGENTS.md` where the engagement state file lives for project-level work, so a new session resumes from it.
 
 - Root README and documentation map now present the collection as Conditor, the product-development methodology for coding agents. It was briefly named Staff; see [migration](docs/migration.md#collection-name).
 - Root README now leads with the outcome, audience, bundle groups, quickstart, evidence limits and documentation map.
