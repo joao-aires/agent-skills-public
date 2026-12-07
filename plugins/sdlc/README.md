@@ -172,7 +172,7 @@ The [activity catalog](skills/system/references/catalog.md) owns default results
 ## Reading paths
 
 1. **A ticket arrives:** `intake` decides the outcome and risk tier → `analyze` writes testable requirements → `design` when a consequential choice is open → `implement` → `review` and `test` → `release` when authorized.
-2. **A new product:** `setup` and the [greenfield foundation path](skills/system/references/greenfield.md) → `plan` defines milestones → `analyze` and `design` write the standing documents for the first milestone → `plan` answers "are we ready?" and breaks the milestone into tickets.
+2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md): `plan` sets the purpose in the PRD → `analyze` and `design` write the proposed SRS, SDD and ADRs the first milestone needs → `plan` defines the milestone and its tickets → `setup` lays the foundations → `plan` answers "are we ready?".
 3. **A design decision:** read [software types](skills/artifacts/references/software-types.md) → compare options with the [option set](skills/design/references/option-set.md) → record the [design proposal](skills/artifacts/references/types/design-proposal.md) → validate and hand off through [design review](skills/design/references/design-review.md).
 4. **A repository document:** read the project's artifact home map → choose the type in the [artifact catalog](skills/artifacts/references/catalog.md) → follow its [type reference](skills/artifacts/references/types/README.md) → apply the [quality bar](skills/artifacts/references/quality-bar.md).
 5. **A defect or incident:** `fix` reproduces, repairs and verifies; `run-incident-response` stabilizes a live service, and `run-postmortem` records what was learned.

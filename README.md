@@ -28,7 +28,7 @@ The `sdlc` bundle covers the full lifecycle. Add other bundles only for the capa
 | Delivery and stack expertise | [operations-platforms](plugins/operations-platforms/), [development-tooling](plugins/development-tooling/), [typescript-development](plugins/typescript-development/), [go-development](plugins/go-development/) | Platforms, CI/CD, diagnostics and language guidance |
 | Communication and explanation | [documentation](plugins/documentation/), [visualization](plugins/visualization/) | Writing craft, agent-instruction craft, diagrams and interactive explanation |
 
-The collection has 21 plugins: 9 generic and 12 technical. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
+The collection has 21 plugins with 139 skills: 9 generic plugins and 12 technical ones. `sdlc` alone has 40 skills, and `strategy` has 12. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
 
 ## Quickstart
 
@@ -75,6 +75,18 @@ Expect the agent to inspect the repository, ask only about choices that material
 
 If you do not know which activity fits, use `/sdlc:system` or ask `system` for help.
 
+### Where to start
+
+Most work enters at one of these activities and moves on when its stopping point is reached:
+
+1. **`intake`** decides whether a request or ticket is ready, needs clarification, needs a product decision, is deferred or is rejected, and assigns a risk tier.
+2. **`analyze`** turns a ready request into testable requirements. **`design`** settles consequential choices with options and a recorded decision, before any code.
+3. **`plan`** defines milestones, answers "are we ready for this milestone?" and breaks it into tickets.
+4. **`implement`** builds one ticket to a pushed change with green checks. **`test`** gathers evidence, and **`review`** reports findings on the diff.
+5. **`release`** prepares a readiness assessment or carries out an authorized delivery.
+
+A defect goes straight to `fix`, and a live incident to `run-incident-response`. A new product follows the greenfield foundation path through the same activities: `plan` sets the purpose, `analyze` and `design` write the standing documents the first milestone needs, `setup` lays the foundations and `plan` answers whether the milestone is ready. [Usage](docs/usage.md) covers more paths.
+
 ## How it works
 
 ![An activity produces an artifact, which carries evidence; evidence can reopen the decision](docs/images/activity-artifact-evidence.svg)
@@ -103,6 +115,7 @@ Start with the [documentation map](docs/README.md) for the full set by reader ne
 | [Usage](docs/usage.md) | Which activity should I request, and what should I expect? |
 | [Worked examples](examples/README.md) | What do an idea, a design and an incident look like as artifacts? |
 | [Concepts](docs/concepts.md) | How do activities, artifacts, evidence and plugins fit together? |
+| [Factory use](docs/factory.md) | How do I run Conditor with queued agent work? |
 | [SDLC coverage](docs/sdlc.md) | Where does each capability fit in the lifecycle? |
 | [Engineering artifacts](docs/artifact-workflow.md) | How do I record a change, choose a home and hand off work? |
 | [Evidence](docs/evidence.md) | What does the eval suite measure, and what are its limits? |
