@@ -62,7 +62,7 @@ Plan the next milestone in detail and later ones as outcomes. For a new product,
 
 Answer "are we ready for this milestone?" by checking each entry criterion against the actual documents, decisions and access, using each artifact reference's readiness checks for the per-document part. Return:
 
-- **Answer:** ready, ready with limits, or not ready. "Ready with limits" names each limit and who accepted it.
+- **Answer:** ready, ready with limits, or not ready, as the [readiness values](../system/references/ports/README.md#milestone-readiness) define them. "Ready with limits" names each limit and who accepted it.
 - **Missing:** each criterion not met, with the document, decision or access it needs and its owner.
 - **Loose ends:** proposed ADRs, open DEC- items and assumptions that do not block the start but must close before a later point; say which point.
 - **Recommendation:** what to do next, such as start with the limits, close a named decision first, or write only the sections the milestone needs.
@@ -71,7 +71,7 @@ List what you checked. A "yes" without the checks is not an answer. Record the a
 
 ## Break a milestone down
 
-Break the milestone into vertical slices, each crossing the layers it needs so it can be built, tested and shown on its own. Break each slice into tickets one person or agent can finish and verify. Write each ticket in the work-order shape the project plan and [issue](../artifacts/references/types/issue.md) references describe: goal, sources (SRS IDs, design description sections, screens), acceptance, dependencies and risk tier. A ticket that cannot cite its sources is not ready; return the gap instead of inventing the source.
+Break the milestone into vertical slices, each crossing the layers it needs so it can be built, tested and shown on its own. Break each slice into tickets one person or agent can finish and verify. Write each ticket in the [work-order](../system/references/ports/README.md#work-order) shape the project plan and [issue](../artifacts/references/types/issue.md) references describe: goal, sources (SRS IDs, design description sections, screens), acceptance, dependencies and risk tier. A ticket that cannot cite its sources is not ready; return the gap instead of inventing the source.
 
 Order tickets by dependency, with uncertain or constraining work early. Record the breakdown in the project plan's work breakdown section, with a tracker link for each filed ticket or the reason it is not yet filed. Filing tickets in a tracker needs authority. Preparation inside one ticket belongs to `implement`, through [implementation preparation](../system/references/implementation-preparation.md).
 

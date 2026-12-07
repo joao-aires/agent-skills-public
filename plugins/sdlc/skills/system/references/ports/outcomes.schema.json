@@ -4,71 +4,154 @@
   "title": "Outcome",
   "description": "The two outcome vocabularies. An intake result says whether a ticket may enter delivery. A stage result says where an activity stopped. Every activity's stopping-point words map onto the stage outcomes: accepted or verified is done, limited or ready with limits is done-with-limits, blocked is blocked.",
   "oneOf": [
-    {"$ref": "#/$defs/intake-result"},
-    {"$ref": "#/$defs/stage-result"}
+    {
+      "$ref": "#/$defs/intake-result"
+    },
+    {
+      "$ref": "#/$defs/stage-result"
+    }
   ],
   "$defs": {
     "intake-outcome": {
       "title": "Intake outcome",
       "description": "Where intake leaves a request or ticket.",
       "oneOf": [
-        {"const": "ready", "description": "Enough is known to analyze or build; a risk tier is assigned"},
-        {"const": "needs-clarification", "description": "Specific questions go back to the requester"},
-        {"const": "escalate-to-product", "description": "The request needs a product or strategy decision first"},
-        {"const": "deferred", "description": "Valid but not now, with a reason and a revisit trigger"},
-        {"const": "rejected", "description": "Will not be done, with a reason code"}
+        {
+          "const": "ready",
+          "description": "Enough is known to analyze or build; a risk tier is assigned"
+        },
+        {
+          "const": "needs-clarification",
+          "description": "Specific questions go back to the requester"
+        },
+        {
+          "const": "escalate-to-product",
+          "description": "The request needs a product or strategy decision first"
+        },
+        {
+          "const": "deferred",
+          "description": "Valid but not now, with a reason and a revisit trigger"
+        },
+        {
+          "const": "rejected",
+          "description": "Will not be done, with a reason code"
+        }
       ]
     },
     "clarification-reason": {
       "title": "Reason codes: needs-clarification",
       "oneOf": [
-        {"const": "unclear-outcome", "description": "The intended result cannot be stated in observable terms"},
-        {"const": "missing-acceptance", "description": "No check would show the work is done"},
-        {"const": "missing-reproduction", "description": "A reported defect cannot be reproduced from the ticket"},
-        {"const": "missing-source", "description": "The requirement, design section or screen it depends on is missing or not accepted"}
+        {
+          "const": "unclear-outcome",
+          "description": "The intended result cannot be stated in observable terms"
+        },
+        {
+          "const": "missing-acceptance",
+          "description": "No check would show the work is done"
+        },
+        {
+          "const": "missing-reproduction",
+          "description": "A reported defect cannot be reproduced from the ticket"
+        },
+        {
+          "const": "missing-source",
+          "description": "The requirement, design section or screen it depends on is missing or not accepted"
+        }
       ]
     },
     "escalation-reason": {
       "title": "Reason codes: escalate-to-product",
       "oneOf": [
-        {"const": "needs-product-decision", "description": "Priority, audience or scope must be chosen by product management"},
-        {"const": "conflicts-with-accepted-decision", "description": "Doing it would reverse an accepted product or architecture decision"}
+        {
+          "const": "needs-product-decision",
+          "description": "Priority, audience or scope must be chosen by product management"
+        },
+        {
+          "const": "conflicts-with-accepted-decision",
+          "description": "Doing it would reverse an accepted product or architecture decision"
+        }
       ]
     },
     "deferral-reason": {
       "title": "Reason codes: deferred",
       "oneOf": [
-        {"const": "lower-priority", "description": "Valid, but other work comes first"},
-        {"const": "waiting-on-dependency", "description": "Another ticket, decision or external change must land first"},
-        {"const": "later-milestone", "description": "Belongs to a milestone that has not started"}
+        {
+          "const": "lower-priority",
+          "description": "Valid, but other work comes first"
+        },
+        {
+          "const": "waiting-on-dependency",
+          "description": "Another ticket, decision or external change must land first"
+        },
+        {
+          "const": "later-milestone",
+          "description": "Belongs to a milestone that has not started"
+        }
       ]
     },
     "rejection-reason": {
       "title": "Reason codes: rejected",
       "oneOf": [
-        {"const": "duplicate", "description": "Another ticket already covers it; name it in duplicate_of"},
-        {"const": "out-of-scope", "description": "Outside the product's stated scope"},
-        {"const": "contrary-to-direction", "description": "Conflicts with product direction and is not worth escalating"},
-        {"const": "works-as-intended", "description": "The reported behavior is the accepted behavior"},
-        {"const": "unsafe-request", "description": "Asks for a change that would breach policy, security or a person's rights"}
+        {
+          "const": "duplicate",
+          "description": "Another ticket already covers it; name it in duplicate_of"
+        },
+        {
+          "const": "out-of-scope",
+          "description": "Outside the product's stated scope"
+        },
+        {
+          "const": "contrary-to-direction",
+          "description": "Conflicts with product direction and is not worth escalating"
+        },
+        {
+          "const": "works-as-intended",
+          "description": "The reported behavior is the accepted behavior"
+        },
+        {
+          "const": "unsafe-request",
+          "description": "Asks for a change that would breach policy, security or a person's rights"
+        },
+        {
+          "const": "not-actionable",
+          "description": "No outcome or evidence can be established after asking"
+        },
+        {
+          "const": "obsolete",
+          "description": "The need no longer exists or was already met"
+        }
       ]
     },
     "intake-result": {
       "title": "Intake result",
       "description": "What intake returns for one request or ticket.",
       "type": "object",
-      "required": ["outcome", "reason"],
+      "required": [
+        "outcome",
+        "reason"
+      ],
       "properties": {
-        "ticket": {"type": "string", "description": "Link or ID of the request or ticket"},
-        "outcome": {"$ref": "#/$defs/intake-outcome"},
+        "ticket": {
+          "type": "string",
+          "description": "Link or ID of the request or ticket"
+        },
+        "outcome": {
+          "$ref": "#/$defs/intake-outcome"
+        },
         "reason_code": {
           "type": "string",
           "description": "Required for every outcome except ready; must belong to the outcome's code list"
         },
-        "reason": {"type": "string", "minLength": 1, "description": "One or two sentences a requester can act on"},
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One or two sentences a requester can act on"
+        },
         "questions": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "minItems": 1,
           "description": "Required for needs-clarification: each question answerable by the requester"
         },
@@ -76,11 +159,19 @@
           "$ref": "decision-request.schema.json",
           "description": "Required for escalate-to-product: the decision product management must make"
         },
-        "revisit_trigger": {"type": "string", "description": "Required for deferred: the event or date that reopens it"},
-        "duplicate_of": {"type": "string", "description": "Required for the duplicate reason: the ticket that already covers it"},
+        "revisit_trigger": {
+          "type": "string",
+          "description": "Required for deferred: the event or date that reopens it"
+        },
+        "duplicate_of": {
+          "type": "string",
+          "description": "Required for the duplicate reason: the ticket that already covers it"
+        },
         "unmet": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "description": "Definition of Ready criteria that are not met"
         },
         "risk": {
@@ -89,54 +180,225 @@
         }
       },
       "allOf": [
-        {"if": {"properties": {"outcome": {"const": "ready"}}}, "then": {"required": ["risk"]}},
-        {"if": {"properties": {"outcome": {"const": "needs-clarification"}}},
-         "then": {"required": ["reason_code", "questions"], "properties": {"reason_code": {"$ref": "#/$defs/clarification-reason"}}}},
-        {"if": {"properties": {"outcome": {"const": "escalate-to-product"}}},
-         "then": {"required": ["reason_code", "decision_needed"], "properties": {"reason_code": {"$ref": "#/$defs/escalation-reason"}}}},
-        {"if": {"properties": {"outcome": {"const": "deferred"}}},
-         "then": {"required": ["reason_code", "revisit_trigger"], "properties": {"reason_code": {"$ref": "#/$defs/deferral-reason"}}}},
-        {"if": {"properties": {"outcome": {"const": "rejected"}}},
-         "then": {"required": ["reason_code"], "properties": {"reason_code": {"$ref": "#/$defs/rejection-reason"}}}},
-        {"if": {"required": ["reason_code"], "properties": {"reason_code": {"const": "duplicate"}}}, "then": {"required": ["duplicate_of"]}}
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "ready"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "risk"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "needs-clarification"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_code",
+              "questions"
+            ],
+            "properties": {
+              "reason_code": {
+                "$ref": "#/$defs/clarification-reason"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "escalate-to-product"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_code",
+              "decision_needed"
+            ],
+            "properties": {
+              "reason_code": {
+                "$ref": "#/$defs/escalation-reason"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "deferred"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_code",
+              "revisit_trigger"
+            ],
+            "properties": {
+              "reason_code": {
+                "$ref": "#/$defs/deferral-reason"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "$ref": "#/$defs/rejection-reason"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "duplicate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "duplicate_of"
+            ]
+          }
+        }
       ],
-      "patternProperties": {"^x-": {}},
+      "patternProperties": {
+        "^x-": {}
+      },
       "unevaluatedProperties": false
     },
     "stage-outcome": {
       "title": "Stage outcome",
       "description": "Where an activity stopped, relative to the stopping point it was given.",
       "oneOf": [
-        {"const": "done", "description": "Reached the stopping point; the evidence supports the claim without material gaps"},
-        {"const": "done-with-limits", "description": "Reached the stopping point with named limits: checks not run, coverage gaps or accepted deviations"},
-        {"const": "blocked", "description": "Stopped before the stopping point on a decision, access, dependency or repeated failure"},
-        {"const": "no-change", "description": "Investigation showed no change is needed, with the evidence for that"}
+        {
+          "const": "done",
+          "description": "Reached the stopping point; the evidence supports the claim without material gaps"
+        },
+        {
+          "const": "done-with-limits",
+          "description": "Reached the stopping point with named limits: checks not run, coverage gaps or accepted deviations"
+        },
+        {
+          "const": "blocked",
+          "description": "Stopped before the stopping point on a decision, access, dependency or repeated failure"
+        },
+        {
+          "const": "no-change",
+          "description": "Investigation showed no change is needed, with the evidence for that"
+        }
       ]
     },
     "stage-result": {
       "title": "Stage result",
       "description": "The outcome part of a return record.",
       "type": "object",
-      "required": ["outcome", "stopping_point"],
+      "required": [
+        "outcome",
+        "stopping_point"
+      ],
       "properties": {
-        "outcome": {"$ref": "#/$defs/stage-outcome"},
-        "stopping_point": {"type": "string", "minLength": 1, "description": "The stopping point reached, in the activity's words, such as \"pushed with green checks\" or \"design accepted\""},
+        "outcome": {
+          "$ref": "#/$defs/stage-outcome"
+        },
+        "stopping_point": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The stopping point reached, in the activity's words, such as \"pushed with green checks\" or \"design accepted\""
+        },
         "limits": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "minItems": 1,
           "description": "Required for done-with-limits: each limit and its consequence"
         },
         "blockers": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "minItems": 1,
           "description": "Required for blocked: what stopped the work and who can remove it"
         }
       },
       "allOf": [
-        {"if": {"properties": {"outcome": {"const": "done-with-limits"}}}, "then": {"required": ["limits"]}},
-        {"if": {"properties": {"outcome": {"const": "blocked"}}}, "then": {"required": ["blockers"]}}
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "done-with-limits"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "limits"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "blocked"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "blockers"
+            ]
+          }
+        }
+      ]
+    },
+    "milestone-readiness": {
+      "title": "Milestone readiness",
+      "description": "The answer plan gives when it checks a milestone's entry criteria. It maps onto the stage outcomes: ready is done, ready-with-limits is done-with-limits, not-ready is blocked.",
+      "oneOf": [
+        {
+          "const": "ready",
+          "description": "Every entry criterion is met"
+        },
+        {
+          "const": "ready-with-limits",
+          "description": "Work can start; each unmet criterion is named with who accepted it"
+        },
+        {
+          "const": "not-ready",
+          "description": "A missing document, open decision or access blocks the start"
+        }
       ]
     }
   }

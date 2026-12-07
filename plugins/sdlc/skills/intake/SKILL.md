@@ -51,18 +51,7 @@ Ask the requester only what you cannot find in the repository, the tracker or th
 | `deferred` | Valid but not now | The reason and a revisit trigger, such as a milestone, date or event |
 | `rejected` | Not to be done | A reason code and a one-line explanation |
 
-Reason codes for `rejected`:
-
-| Code | Use when |
-| --- | --- |
-| `duplicate` | Another item covers the same need; link it |
-| `out-of-scope` | The product does not cover this need |
-| `contrary-to-direction` | It conflicts with an accepted product decision; link the decision |
-| `works-as-intended` | The reported behavior matches accepted requirements; cite them |
-| `not-actionable` | No outcome or evidence can be established after asking |
-| `obsolete` | The need no longer exists or was already met |
-
-`plan` uses the same outcome vocabulary when it checks a milestone's entry criteria.
+Every outcome except `ready` carries a reason code. The codes and the fields each outcome requires are defined in the [outcome port](../system/references/ports/README.md#outcome); a factory reads the same vocabulary. `plan` answers milestone readiness with the matching [readiness values](../system/references/ports/README.md#milestone-readiness).
 
 ## Risk tiers
 
@@ -73,7 +62,7 @@ Reason codes for `rejected`:
 | R2 | Crosses a boundary or touches shared contracts | API change, migration, a new integration, permissions on one resource | Full requirements and design trace, an independent review with the spec axis, test plan coverage |
 | R3 | Consequential: data, money, security or an irreversible change | Payment flow, personal data, authentication, data deletion, production infrastructure | Everything for R2, a security and privacy review, and human approval pinned to the commit before merge |
 
-The tier sets how much review and evidence later stages need; it is not a priority. Reassess it when analysis or design changes what the request touches.
+The [risk-tier port](../system/references/ports/README.md#risk-assessment) is the source of truth for these tiers and the factors that force R3. The tier sets how much review and evidence later stages need; it is not a priority. Reassess it when analysis or design changes what the request touches.
 
 ## Stopping point
 

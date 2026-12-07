@@ -295,6 +295,8 @@ Where intake leaves a request or ticket.
 | `contrary-to-direction` | Conflicts with product direction and is not worth escalating |
 | `works-as-intended` | The reported behavior is the accepted behavior |
 | `unsafe-request` | Asks for a change that would breach policy, security or a person's rights |
+| `not-actionable` | No outcome or evidence can be established after asking |
+| `obsolete` | The need no longer exists or was already met |
 
 #### Intake result
 
@@ -334,6 +336,16 @@ The outcome part of a return record.
 | `stopping_point` | yes | text | The stopping point reached, in the activity's words, such as "pushed with green checks" or "design accepted" |
 | `limits` |  | list of text (1+) | Required for done-with-limits: each limit and its consequence |
 | `blockers` |  | list of text (1+) | Required for blocked: what stopped the work and who can remove it |
+
+#### Milestone readiness
+
+The answer plan gives when it checks a milestone's entry criteria. It maps onto the stage outcomes: ready is done, ready-with-limits is done-with-limits, not-ready is blocked.
+
+| Value | Meaning |
+| --- | --- |
+| `ready` | Every entry criterion is met |
+| `ready-with-limits` | Work can start; each unmet criterion is named with who accepted it |
+| `not-ready` | A missing document, open decision or access blocks the start |
 
 ### Risk assessment
 
