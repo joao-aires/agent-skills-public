@@ -56,7 +56,7 @@ A craft skill can tell you that a decision needs its alternatives and reversal c
 Its boundaries:
 
 - **Against research:** explanation works from established material. It does not investigate an open question, rank sources or manufacture a mechanism to fill a gap. When the facts are missing, it says so and hands the inquiry to research.
-- **Against system documentation:** explanation can make a mapped architecture flow understandable. It does not trace the current system, establish component ownership or claim that a view is complete. That evidence belongs to system documentation.
+- **Against the software design description:** explanation can make a mapped architecture flow understandable. It does not trace the current system, establish component ownership or claim that a view is complete. That evidence belongs to the software design description.
 - **Against technical writing:** explanation is scoped to the act of making a concept click, often in conversation. Technical writing shapes a complete artifact for its reader, including document type, structure, precision, navigation and presentation. When the explanation must persist and be reviewed, hand it to technical writing and the artifact's contract.
 
 ## Technical writing is craft, not a contract system

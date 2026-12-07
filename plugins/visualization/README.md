@@ -2,7 +2,7 @@
 
 The `visualization` plugin turns an explanation into a self-contained artifact: a static architecture diagram, a single-file presentation or an explorable system-flow model. It owns the artifact's narrative, rendering and inspection, not the truth of the architecture it depicts.
 
-Evidence about the current system stays with system documentation and the project's records. A diagram can be accurate only to the evidence supplied; a valid file cannot establish that a proposed system exists.
+Evidence about the current system stays with the software design description and the project's records. A diagram can be accurate only to the evidence supplied; a valid file cannot establish that a proposed system exists.
 
 ## Purpose
 

@@ -81,7 +81,7 @@ Design may run in parallel with requirements or implementation. A greenfield des
 
 ### 4. Implementation
 
-Break agreed work into bounded increments and choose verification for each. Use [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) when dependencies, migration, recovery or coordination warrant an explicit breakdown. Otherwise keep the breakdown in the ECR or the existing plan. Start with `implement` when the work is already defined and explicitly selected, or `develop` for the broader engagement. Use [git-contributions](../plugins/sdlc/skills/git-contributions/SKILL.md) for the objective worktree and matching frontend, backend, AI, database, native or platform expertise. Carry tests and affected documentation with the change.
+Break agreed work into bounded increments and choose verification for each. Use [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) when dependencies, migration, recovery or coordination warrant an explicit breakdown. Otherwise keep the breakdown in the ECR or the existing plan. Start with `implement` when the work is a defined ticket. For a milestone that still needs tickets, ask `plan` to break it down first. Use [git-contributions](../plugins/sdlc/skills/git-contributions/SKILL.md) for the objective worktree and matching frontend, backend, AI, database, native or platform expertise. Carry tests and affected documentation with the change.
 
 ### 5. Testing
 

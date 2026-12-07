@@ -2,7 +2,7 @@
 
 The `strategy` plugin turns an ambiguous business or product idea into explicit, testable choices: who the customer is, where to play, how to win, how value is captured, why the advantage lasts and what would change the strategy.
 
-It owns business strategy as a discipline. It does not own product requirements, product roadmaps, engineering change records, release plans or delivery. It follows the collection's kinds, metadata and connection rules, described in the repository's concepts page.
+It owns business strategy as a discipline. It does not own product requirements, product roadmaps, engineering change records, release plans or delivery. It follows the collection's kinds, metadata and connection rules, described on the [concepts page](https://github.com/joao-aires/agent-skills-public/blob/main/docs/concepts.md).
 
 ## Structure
 
