@@ -47,7 +47,7 @@ Use [references/review-register.md](references/review-register.md) to record the
 | --- | --- | --- |
 | Registries/artifact stores | Quota, growth, largest consumers, retention behavior, unexpected repos/tags | Scoped cleanup below |
 | Databases/cache/storage | Free capacity, growth rate, utilization, quota/mount pressure, projected exhaustion | `analyze-capacity-cost`, `run-incident-response` |
-| Backups | Job success, newest point, coverage, retention, restore-test age | `guide-runbook` and continuity/disaster-recovery design |
+| Backups | Job success, newest point, coverage, retention, restore-test age | [Runbook reference](../artifacts/references/types/runbook.md) and continuity/disaster-recovery design |
 | Dependencies/security | Update queues, failed checks, overdue/unshipped findings | `run-security-maintenance` |
 | Credentials/access | Expiry lead time, accountable owners, duplicate records, stale grants | `run-security-maintenance`, local access policy |
 | Observability | Collection health, repeated errors, noise and silent gaps | `design-system` observability guidance; recurring hygiene through this review |

@@ -27,7 +27,7 @@ A normal web application is not a "full-stack" type. It is a `frontend` componen
 | Change | The ECR/issue; may touch several components |
 | Design record | The design section of the ECR, an RFC, or a linked design proposal |
 
-Record the durable component inventory in the architecture set, `docs/architecture/`, or project instructions:
+Record the durable component inventory in the software design description, `docs/architecture/`, or project instructions:
 
 ```markdown
 | Component | Type | Platform / constraints |
@@ -94,4 +94,4 @@ That is valid. A design record may be entirely proposed and may state that no im
 - Not a new artifact type. It changes the typical artifacts and evidence of existing artifacts.
 - Not a reason to create one contract per software type.
 
-Read the type file for the components the change actually touches. Use the [design proposal contract](contracts/design-proposal.md) for the design record and the [artifact catalog](catalog.md) for other artifact types.
+Read the type file for the components the change actually touches. Use the [design proposal contract](types/design-proposal.md) for the design record and the [artifact catalog](catalog.md) for other artifact types.

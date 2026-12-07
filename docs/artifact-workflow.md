@@ -9,26 +9,22 @@ Use the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill for the s
 | Understand the artifact model, planes and relations | [Artifact model](../plugins/sdlc/skills/artifacts/references/model.md) |
 | Choose the type, plane and contract | [Artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) |
 | Decide what evidence a frontend, backend, AI or library/CLI design needs | [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) |
-| Compare design directions and record the choice | [Option set](../plugins/sdlc/skills/design/references/option-set.md), [design proposal](../plugins/sdlc/skills/artifacts/references/contracts/design-proposal.md), [design validation](../plugins/sdlc/skills/design/references/design-validation.md) |
-| Produce or review an artifact | [Artifact guide registry](../plugins/sdlc/skills/artifacts/references/guide-registry.md) |
+| Compare design directions and record the choice | [Option set](../plugins/sdlc/skills/design/references/option-set.md), [design proposal](../plugins/sdlc/skills/artifacts/references/types/design-proposal.md), [design validation](../plugins/sdlc/skills/design/references/design-validation.md) |
+| Produce or review an artifact | Its [type reference](../plugins/sdlc/skills/artifacts/references/types/README.md) |
 | Resolve where an artifact lives, or establish the repository map | [Artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) and [project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) |
 | Choose an activity and its stopping point | [System](../plugins/sdlc/skills/system/SKILL.md) |
-| Record an engineering change and check its evidence | [ECR contract](../plugins/sdlc/skills/artifacts/references/contracts/ecr.md) and [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) |
+| Record an engineering change and check its evidence | [ECR contract](../plugins/sdlc/skills/artifacts/references/types/ecr.md) and [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) |
 | Know what the next phase needs | [Handoff](../plugins/sdlc/skills/system/references/handoff.md) |
 | Persist a coordination record | [Coordination storage](../plugins/sdlc/skills/artifacts/references/storage/coordination.md) |
-| Hand work to an implementer or reviewer | [Issue contract](../plugins/sdlc/skills/artifacts/references/contracts/issue.md) and [PR contract](../plugins/sdlc/skills/artifacts/references/contracts/pr.md) |
-| Document the current system or a durable data model | [System documentation guide](../plugins/sdlc/skills/guide-system-documentation/SKILL.md), [data model guide](../plugins/sdlc/skills/guide-data-model/SKILL.md) |
-| Write a runbook, README, guide or release note | [Runbook](../plugins/sdlc/skills/artifacts/references/contracts/runbook.md), [repository README](../plugins/sdlc/skills/artifacts/references/contracts/repository-readme.md), [guide](../plugins/sdlc/skills/artifacts/references/contracts/guide.md), [release note](../plugins/sdlc/skills/artifacts/references/contracts/release-note.md) |
+| Hand work to an implementer or reviewer | [Issue contract](../plugins/sdlc/skills/artifacts/references/types/issue.md) and [PR contract](../plugins/sdlc/skills/artifacts/references/types/pr.md) |
+| Document the current system or a durable data model | [System documentation guide](../plugins/sdlc/skills/artifacts/references/types/sdd.md), [data model guide](../plugins/sdlc/skills/artifacts/references/types/data-model.md) |
+| Write a runbook, README, guide or release note | [Runbook](../plugins/sdlc/skills/artifacts/references/types/runbook.md), [repository README](../plugins/sdlc/skills/artifacts/references/types/repository-readme.md), [guide](../plugins/sdlc/skills/artifacts/references/types/guide.md), [release note](../plugins/sdlc/skills/artifacts/references/types/release-note.md) |
 | Check sufficiency, links and rendered output | [Artifact quality bar](../plugins/sdlc/skills/artifacts/references/quality-bar.md) |
 | Explain structure and interactions with accurate views | [Diagram lifecycle](../plugins/sdlc/skills/artifacts/references/diagram-lifecycle.md) |
 
-## Artifacts, contracts and guides
+## Artifact types and their references
 
-Artifact types pair with a contract and, where the craft is distinct, a guide. The contract owns lifecycle, authority, maturity, evidence and handoff. The guide owns structure, conventions and review.
-
-![Artifact types map to contracts and guides](images/sdlc-guide-map.svg)
-
-The map reads left to right: each artifact type has a contract, and where the craft is distinct a guide. API reference, work product, deployment record, guide and glossary have no dedicated guide for the reasons recorded in the registry.
+Each artifact type has one reference that holds its contract, its writing guide, readiness checks and an example. The contract part owns lifecycle, authority, maturity, evidence and handoff. The guide part owns structure, conventions and review. The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists every type and its reference; types without a reference, such as the deployment record, name the guidance that applies.
 
 The artifact graph shows relationships across intent, coordination, system knowledge, implementation, delivery and entry. Intent informs the ECR. The ECR links the design proposal and implementation. The design proposal links the design specification and architecture views. Code and tests produce review and release evidence. Release and operations produce runbook, incident and postmortem knowledge. Learning reopens the ECR. The ECR is one node, not the center.
 

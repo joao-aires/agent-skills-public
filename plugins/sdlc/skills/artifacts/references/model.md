@@ -18,7 +18,7 @@ The model separates:
 | Field | Question | Example |
 | --- | --- | --- |
 | Identity | What stable name or key identifies it? | `ECR-42`, `docs/architecture/containers.md`, `src/queue.mjs` |
-| Type | What kind of artifact is it? | ECR, PRD, ADR, issue, PR, architecture set, runbook, code module, test suite |
+| Type | What kind of artifact is it? | ECR, PRD, ADR, issue, PR, software design description, runbook, code module, test suite |
 | Plane | What is its primary role? | Intent, coordination, system knowledge, implementation, delivery, entry |
 | Authority | Is it the source of truth for its concern? | Canonical current architecture vs a proposed target view |
 | Home | Where does it live? | Engineering workspace, app repo, tracker, git provider, operations repo |
@@ -38,7 +38,7 @@ A plane describes the artifact's primary role. It does not describe where the ar
 | --- | --- | --- | --- |
 | Intent | Why and what to pursue | PRD, roadmap, product decision record, product feedback analysis | Product, leadership |
 | Coordination | Track a change, its decisions and evidence | ECR, research report, RFC, issue, PR | Change participants, reviewers |
-| System knowledge | Explain the implemented system | Architecture set, data model, contracts, API reference, ADRs, runbooks, SLOs | Contributors, operators |
+| System knowledge | Explain the implemented system | Software design description, data model, contracts, API reference, ADRs, runbooks, SLOs | Contributors, operators |
 | Implementation | Build and verify the system | Code, tests, migrations, configuration | Engineers, reviewers |
 | Delivery and operations | Release and operate | Release notes, changelog, deployment records, incidents, postmortems | Operators, maintainers |
 | Entry and knowledge | Help someone start or learn | README, guides, tutorials, glossary, contributor guide | New users, contributors |
@@ -59,7 +59,7 @@ Do not force an artifact into one plane when its relations cross planes. The gra
 
 An artifact contract is one per artifact **type**. The kind of software being described is a separate property of the **component**, not of the artifact or the skill. Four software types are supported: [frontend](software-types/frontend.md), [backend](software-types/backend.md), [ai](software-types/ai.md) and [library/CLI](software-types/library-cli.md). A project normally has several; a change declares which it touches.
 
-Software type selects the typical artifacts and evidence; it does not create a parallel contract. A design specification, C4 view, sequence view or state machine is an artifact with its own contract or guide, linked from the design proposal or architecture set. Platform and domain variations such as a browser extension, a REST API, a multi-tenant SaaS backend or a LangChain stack are **constraints** recorded as notes, not additional types.
+Software type selects the typical artifacts and evidence; it does not create a parallel contract. A design specification, C4 view, sequence view or state machine is an artifact with its own contract or guide, linked from the design proposal or software design description. Platform and domain variations such as a browser extension, a REST API, a multi-tenant SaaS backend or a LangChain stack are **constraints** recorded as notes, not additional types.
 
 Read [software types](software-types.md) for selection, the type-versus-constraint distinction and the anti-rigidity rules. Do not add a software-type field to skill metadata; skills are reusable across types.
 
@@ -107,7 +107,7 @@ The contract states the outcome; the craft skill teaches how to achieve it. This
 
 1. Identify the artifact type and its primary plane using the [catalog](catalog.md).
 2. Resolve its home using [artifact homes](homes.md).
-3. Read its [contract](contracts/README.md).
+3. Read its [contract](types/README.md).
 4. Apply the [quality bar](quality-bar.md).
 5. Apply [assurance](assurance.md) at a handoff or convergence boundary.
 6. Use the domain method for the subject and writing-craft expertise for the prose.

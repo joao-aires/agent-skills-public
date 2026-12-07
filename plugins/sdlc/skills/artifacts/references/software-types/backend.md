@@ -19,12 +19,12 @@ Software that serves other software: APIs, services, workers, cron jobs, queue c
 
 Use the guide for the view that answers the question:
 
-- [C4 view](../../../guide-architecture-views/SKILL.md) for boundaries and responsibilities;
-- [sequence view](../../../guide-architecture-views/SKILL.md) for ordering, retry and failure;
-- [state machine](../../../guide-state-machine/SKILL.md) for long-running or multi-step work;
-- [compatibility matrix](../../../guide-compatibility-matrix/SKILL.md) for consumers, versions and platforms.
+- [C4 view](../types/c4-view.md) for boundaries and responsibilities;
+- [sequence view](../types/c4-view.md) for ordering, retry and failure;
+- [state machine](../types/state-machine.md) for long-running or multi-step work;
+- [compatibility matrix](../types/compatibility-matrix.md) for consumers, versions and platforms.
 
-Typical artifacts also include an API or event contract sketch, OpenAPI/protobuf/schema, data ownership or entity relationship view, and deployment or topology view. Use the [data-model contract](../contracts/data-model.md) for a durable data model and the [architecture-set contract](../contracts/architecture-set.md) for durable proposed or current C4/sequence views.
+Typical artifacts also include an API or event contract sketch, OpenAPI/protobuf/schema, data ownership or entity relationship view, and deployment or topology view. Use the [data-model contract](../types/data-model.md) for a durable data model and the [software design description contract](../types/sdd.md) for durable proposed or current C4/sequence views.
 
 ## Seam decisions
 
@@ -62,7 +62,7 @@ These are constraints, not separate software types.
 
 ## Optional specialists
 
-`backend-design`, `backend-python-development`, `database-*`, `design-security`, `design-system` observability and recovery design, `guide-runbook` and `operations-platforms` as applicable. If absent, retain the contract, ownership, failure and evidence reasoning.
+`backend-design`, `backend-python-development`, `database-*`, `design-security`, `design-system` observability and recovery design, the [runbook reference](../types/runbook.md) and `operations-platforms` as applicable. If absent, retain the contract, ownership, failure and evidence reasoning.
 
 ## Not required
 

@@ -3,7 +3,7 @@
 
 Every node is one of the three node abstractions (capability, work, record);
 constraints are node attributes. Every edge is one of the three moves (route,
-compose, hand off) or a record link (produces, guided by). In-body links are
+compose, hand off) or a record link (produces). In-body links are
 emitted separately as `mentions`: evidence, not structure, never counted.
 """
 import argparse
@@ -36,7 +36,7 @@ CATALOG = "plugins/sdlc/skills/system/references/catalog.md"
 HANDOFF = "plugins/sdlc/skills/system/references/handoff.md"
 REGISTRY = "plugins/sdlc/skills/artifacts/references/artifact-registry.json"
 
-RELATIONS = {"route", "compose", "handoff", "produces", "guided-by"}
+RELATIONS = {"route", "compose", "handoff", "produces"}
 
 def source_digest():
     """A stable fingerprint of the inputs, so the page does not claim a commit it was not built from."""
@@ -113,14 +113,14 @@ def section_range(text, heading):
 def artifact_map():
     rules = [
         ("product-feedback-analysis", "product-feedback-analysis"), ("research report", "research-report"),
-        ("design proposal", "design-proposal"), ("design spec", "design-specification"), ("data model", "data-model"),
-        ("compatibility matrix", "compatibility-matrix"), ("architecture set", "architecture-set"),
+        ("design proposal", "design-proposal"), ("design spec", "design-spec"), ("data model", "data-model"),
+        ("compatibility matrix", "compatibility-matrix"), ("software design description", "sdd"), ("sdd", "sdd"),
         ("state machine", "state-machine"), ("sequence", "sequence-view"), ("c4", "c4-view"), ("roadmap", "roadmap"),
-        ("prd", "product-brief"), ("product brief", "product-brief"), ("decision record", "decision-record"),
-        ("adr", "decision-record"), ("rfc", "rfc"), ("ecr", "ecr"), ("assurance", "assurance-assessment"),
+        ("prd", "prd"), ("product brief", "prd"), ("decision record", "adr"),
+        ("adr", "adr"), ("rfc", "rfc"), ("ecr", "ecr"), ("assurance", "assurance-assessment"),
         ("release note", "release-note"), ("deployment record", "deployment-record"), ("runbook", "runbook"),
-        ("incident record", "incident-record"), ("postmortem", "postmortem"), ("pull request", "pull-request"),
-        ("pr ", "pull-request"), ("issue", "issue"), ("work product", "work-product"), ("readme", "repository-readme"),
+        ("incident record", "incident-record"), ("postmortem", "postmortem"), ("pull request", "pr"),
+        ("pr ", "pr"), ("issue", "issue"), ("work product", "work-product"), ("readme", "repository-readme"),
     ]
 
     def map_text(text):
@@ -218,18 +218,13 @@ def build():
         for record in sorted(map_text(cells[4] if len(cells) > 4 else "")):
             add(activity, record, "produces", "catalog", CATALOG, number, "derived")
     for activity, produced in {
-        "design": ["design-specification", "data-model", "c4-view", "sequence-view", "state-machine", "compatibility-matrix"],
+        "design": ["design-spec", "data-model", "c4-view", "sequence-view", "state-machine", "compatibility-matrix"],
         "research": ["research-report"],
         "release": ["deployment-record"],
     }.items():
         for record in produced:
             add(activity, record, "produces", "catalog", CATALOG, 0, "derived",
                 "curated from the catalog target-view prose")
-
-    # Guided by: record -> the capability that guides writing it.
-    for record, item in records.items():
-        if item.get("guide") and item["guide"] in skill_ids:
-            add(record, item["guide"], "guided-by", "registry", REGISTRY, 0, "declared")
 
     # Hand off: work -> work, from the phase handoff matrix.
     for source_label, target_label, number in handoff_rows(ROOT):
@@ -282,11 +277,11 @@ def build():
         nodes.append({
             "id": record, "label": record, "abstraction": "record", "kind": "artifact",
             "plugin": "records", "plane": plane.get(item.get("plane"), "entry"), "group": "records",
-            "contract": item.get("contract"), "home": item.get("home"), "guide": item.get("guide"),
+            "reference": item.get("reference"), "set": item.get("set"), "home": item.get("home"),
             "constraints": {},
             "degree": in_degree[record] + out_degree[record],
             "in_degree": in_degree[record], "out_degree": out_degree[record],
-            "path": item.get("contract") or REGISTRY,
+            "path": item.get("reference") or REGISTRY,
         })
 
     for index, name in enumerate(WORK_ORDER, 1):
@@ -310,7 +305,7 @@ def build():
         "model": {
             "abstractions": ["capability", "work", "record", "constraint"],
             "moves": ["route", "compose", "handoff"],
-            "record_links": ["produces", "guided-by"],
+            "record_links": ["produces"],
             "note": "Mentions are evidence, not edges. Constraints are node attributes.",
         },
         "generated": {
@@ -417,7 +412,6 @@ HTML = """<!doctype html>
     <button class="chip" data-relation="compose" aria-pressed="true"><i style="border-color:var(--compose)"></i>Compose</button>
     <button class="chip" data-relation="handoff" aria-pressed="true"><i style="border-color:var(--handoff)"></i>Hand off</button>
     <button class="chip" data-relation="produces" aria-pressed="true"><i style="border-color:var(--produces)"></i>Produces</button>
-    <button class="chip" data-relation="guided-by" aria-pressed="true"><i style="border-color:var(--guided);border-top-style:dotted"></i>Guided by</button>
     <button class="chip" data-layer="work" aria-pressed="false"><i style="border-color:var(--handoff)"></i>Work states</button>
     <button class="chip" id="mentions" aria-pressed="false"><i style="border-color:var(--mention)"></i>Mentions</button>
     <input id="search" type="search" placeholder="Search capabilities and records">
@@ -438,7 +432,6 @@ HTML = """<!doctype html>
       <span><i style="border-color:var(--compose);border-top-style:dashed"></i>compose · catalog</span>
       <span><i style="border-color:var(--handoff)"></i>hand off</span>
       <span><i style="border-color:var(--produces)"></i>produces</span>
-      <span><i style="border-color:var(--guided);border-top-style:dotted"></i>guided by</span>
     </div>
     <div class="hud"><button id="fit">⌂</button><button id="zoomout">−</button><button id="zoomin">+</button></div>
   </div>
@@ -455,7 +448,7 @@ const panel=document.getElementById('panel');
 const ctx=canvas.getContext('2d');
 const edges=DATA.edges.map(e=>({...e}));
 const rawMentions=DATA.mentions.map(m=>({...m}));
-const state={relation:{route:true,compose:true,handoff:true,produces:true,'guided-by':true},
+const state={relation:{route:true,compose:true,handoff:true,produces:true},
   layer:{capability:true,record:true,work:false},mentions:false,
   focus:null,hover:null,search:'',plugin:'',kind:'',labels:false,showOrphans:false,physics:true,
   moved:false,dragStart:null,panMoved:false,suppressClick:false,pointers:new Map(),pinch:null,
@@ -466,7 +459,7 @@ const COLOR={kind:{activity:'#7d9bff',method:'#4fd1c5',guide:'#e0b15c',workflow:
   work:'#b794f6'};
 const EDGE={route:['#f4a261',1.7,'none'],'compose:section':['#7d9bff',1.5,'none'],
   'compose:catalog':['#7d9bff',1.1,[5,4]],handoff:['#b794f6',1.6,'none'],
-  produces:['#e0b15c',0.9,'none'],'guided-by':['#63c68a',0.9,[1,4]]};
+  produces:['#e0b15c',0.9,'none']};
 const edgeKey=e=>e.relation==='compose'?'compose:'+e.mechanism:e.relation;
 const colorOf=n=>n.abstraction==='work'?COLOR.work:n.abstraction==='record'?(COLOR.plane[n.plane]||'#8b93a0'):(COLOR.kind[n.kind]||'#6b7480');
 
@@ -608,7 +601,7 @@ function draw(){
     ctx.globalAlpha=1;
   }
 
-  const rank={route:6,handoff:5,'compose:section':4,'compose:catalog':3,produces:2,'guided-by':1};
+  const rank={route:6,handoff:5,'compose:section':4,'compose:catalog':3,produces:2};
   const best=new Map();
   edges.forEach(e=>{
     if(!visibleEdge(e))return;
@@ -799,7 +792,7 @@ sel.options[0].textContent=`All plugins · ${capabilities.length}`;
 sel.onchange=()=>{state.plugin=sel.value;state.focus=null;fit();renderPanel();draw();};
 const kindSel=document.getElementById('kind');
 kindSel.options[0].textContent=`All kinds · ${capabilities.length}`;
-['activity','workflow','method','guide','system'].forEach(k=>{
+['activity','workflow','method','system'].forEach(k=>{
   const count=capabilities.filter(n=>n.kind===k).length;
   if(!count)return;
   const o=document.createElement('option');o.value=k;o.textContent=`${k} · ${count}`;kindSel.appendChild(o);
@@ -834,9 +827,9 @@ function renderPanel(){
     const isolatedNote=scopedOrphans?` (${filters?'shown because a filter is active':'hidden until you show orphans'})`:'';
     panel.innerHTML=`<h2>Reading the graph</h2><h3>${heading}</h3>
       <p><b>${filters||'All plugins'}</b>: ${scoped.length} capabilities, ${scoped.length-scopedOrphans} with a declared relationship, ${scopedOrphans} isolated${isolatedNote}, ${scopedMentions} mentions among them.</p>
-      <p>${DATA.counts.edges} edges — ${c.route||0} route, ${c.compose||0} compose, ${c.handoff||0} hand off, ${c.produces||0} produces, ${c['guided-by']||0} guided by. Plus ${DATA.counts.mentions} mentions, not counted.</p>
+      <p>${DATA.counts.edges} edges — ${c.route||0} route, ${c.compose||0} compose, ${c.handoff||0} hand off, ${c.produces||0} produces. Plus ${DATA.counts.mentions} mentions, not counted.</p>
       <p><b>Route</b> is explicit entry: a user-invoked alias calling a model-invoked skill. Description-based selection has no edge.</p>
-      <p><b>Compose</b> is optional expertise; a solid line is declared in the skill, a dashed line comes from the catalog index. <b>Hand off</b> moves work between phases. <b>Produces</b> and <b>guided by</b> are record links, not moves.</p>
+      <p><b>Compose</b> is optional expertise; a solid line is declared in the skill, a dashed line comes from the catalog index. <b>Hand off</b> moves work between phases. <b>Produces</b> is a record link, not a move.</p>
       <p><b>Work states</b> are off by default: showing phases makes the graph look like a pipeline, which it is not. Turn them on to see the handoff chain.</p>
       <p><b>Mentions</b> are body links — evidence, not structure. They never change node size.</p>
       <p>${DATA.counts.isolated_capabilities} capabilities have no declared relationship and are hidden; use <b>Show orphans</b>. Hover to isolate, click to inspect, background click to reset.</p>`;
@@ -852,7 +845,7 @@ function renderPanel(){
   if(n.explicit)tags.push('<span class="tag" style="border-color:#b45309;color:#e0b15c">explicit only</span>');
   if(n.abstraction==='capability'&&n.degree===0)tags.push('<span class="tag">no declared relationship</span>');
   const detail=n.abstraction==='record'
-    ?`<dt>Contract</dt><dd>${n.contract||'—'}</dd><dt>Home</dt><dd>${n.home||'—'}</dd><dt>Guide</dt><dd>${n.guide||'—'}</dd>`
+    ?`<dt>Reference</dt><dd>${n.reference||'—'}</dd><dt>Set</dt><dd>${n.set||'—'}</dd><dt>Home</dt><dd>${n.home||'—'}</dd>`
     :n.abstraction==='work'
       ?`<dt>Order</dt><dd>${n.order}</dd>`
       :`<dt>Phase</dt><dd>${n.phase}</dd><dt>Pack</dt><dd>${n.pack||'—'}</dd><dt>Invocation</dt><dd>${(n.constraints||{}).invocation||'—'}</dd>`;

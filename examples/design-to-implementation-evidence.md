@@ -106,4 +106,4 @@ Not checked: client-side accessibility review of the new control in a real brows
 - [test](../plugins/sdlc/skills/test/SKILL.md) for the evidence.
 - [minimal change](../plugins/sdlc/skills/system/references/minimal-change.md) for reuse and the smallest correct addition.
 - [git-contributions](../plugins/sdlc/skills/git-contributions/SKILL.md) for the worktree, commit and pull request.
-- [ECR guide](../plugins/sdlc/skills/guide-ecr/SKILL.md) for the verification record.
+- [ECR guide](../plugins/sdlc/skills/artifacts/references/types/ecr.md) for the verification record.

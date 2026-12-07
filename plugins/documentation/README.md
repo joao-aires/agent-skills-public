@@ -32,7 +32,7 @@ The plugin is useful when the question is "how should this be explained or writt
 | How do I create or revise a skill? | [Skill authoring](skills/skill-authoring/SKILL.md) |
 | How do I write instructions an agent must follow? | [Writing for agents](skills/writing-for-agents/SKILL.md) |
 | How do I hand this session to another agent? | [Handoff](skills/handoff/SKILL.md) |
-| How do I explain the current system architecture? | [System mapping](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/guide-system-documentation/SKILL.md) |
+| How do I explain the current system architecture? | [Software design description](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/artifacts/references/types/sdd.md) |
 
 The artifact contract supplies the audience, purpose, required sections and status. The domain method supplies the subject explanation. This plugin supplies the craft.
 
@@ -67,10 +67,10 @@ A PRD, ADR, runbook and architecture view need different structure, tone and lev
 
 ## Architecture explanation
 
-Current-state architecture explanation lives with [system mapping](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/guide-system-documentation/SKILL.md) in the development plugin. Proposed architecture lives with `design-system`. The artifact system owns the architecture-set contract, status, evidence, home and maintenance triggers.
+Current-state architecture explanation lives with the [software design description](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/sdlc/skills/artifacts/references/types/sdd.md) reference in the `sdlc` plugin. Proposed architecture lives with `design-system`. The `artifacts` skill owns the design description contract, status, evidence, home and maintenance triggers.
 
 This plugin does not own an architecture document set, a documentation portfolio or repository placement.
 
 ## Migration
 
-`writing-for-agents` moved here from `sdlc`; the documentation bundle now owns agent-facing instruction craft alongside prose and document craft. The former architecture and writing skills are retired names. Use `guide-system-documentation` for current-state architecture documentation and `technical-writing` for writing craft. `explain` is a separate local skill for reader-specific explanation; it does not replace `technical-writing` or `guide-system-documentation`. The former package composition file is retired; composition guidance lives in the `system` skill. See the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
+`writing-for-agents` moved here from `sdlc`; the documentation bundle now owns agent-facing instruction craft alongside prose and document craft. The former architecture and writing skills are retired names. Use the software design description reference in `sdlc` for current-state architecture documentation and `technical-writing` for writing craft. `explain` is a separate local skill for reader-specific explanation; it does not replace `technical-writing` or the design description. The former package composition file is retired; composition guidance lives in the `system` skill. See the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).

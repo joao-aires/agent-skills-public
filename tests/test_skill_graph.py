@@ -77,7 +77,7 @@ class GraphModelTests(unittest.TestCase):
     def test_record_links_are_present(self):
         counts = DOCUMENT["counts"]["by_relation"]
         self.assertGreater(counts.get("produces", 0), 0)
-        self.assertGreater(counts.get("guided-by", 0), 0)
+        self.assertNotIn("guided-by", counts)
 
     def test_build_is_deterministic(self):
         self.assertEqual(skill_graph.comparable(DOCUMENT), skill_graph.comparable(skill_graph.build()))

@@ -16,7 +16,7 @@ Describe demand in units the design can act on, and label each input as measured
 - **Population skew.** A large tenant, a bulk export or a scheduled job can dominate a shared resource even when the average is comfortable.
 - **Growth and uncertainty.** The range that matters for the decision, not one projected number.
 
-Targets arrive from accepted requirements and the [ECR](../../artifacts/references/contracts/ecr.md); use [requirements engineering](../../requirements-engineering/SKILL.md) when they are missing. Do not derive an acceptable latency or availability target from the design.
+Targets arrive from accepted requirements and the [ECR](../../artifacts/references/types/ecr.md); use [requirements engineering](../../requirements-engineering/SKILL.md) when they are missing. Do not derive an acceptable latency or availability target from the design.
 
 ## Headroom and saturation
 

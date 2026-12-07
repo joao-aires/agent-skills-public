@@ -16,8 +16,8 @@ Use this reference to resolve the home before creating, moving or linking an art
 | RFC | Engineering workspace | Application repository `docs/decisions/` or `docs/rfcs/` when the proposal is durable project knowledge |
 | Issue | Configured tracker | Application repository issue file only when explicitly agreed |
 | PR | Git provider | — |
-| Architecture set | Application repository `docs/architecture/` | Dedicated architecture repository for a multi-repo system |
-| Data model | Application repository `docs/architecture/data-model.md` | Database workspace or package-local docs when the model belongs to one database or package; link it from the architecture set |
+| Software design description | Application repository `docs/architecture/` | Dedicated architecture repository for a multi-repo system |
+| Data model | Application repository `docs/architecture/data-model.md` | Database workspace or package-local docs when the model belongs to one database or package; link it from the software design description |
 | ADR / PDR | Application repository `docs/decisions/` | Engineering workspace while the decision is still proposed |
 | API reference | Generated from the contract source, linked from `docs/reference/` | Dedicated reference site |
 | Runbook | Operations repository `ops/<application>/runbooks/` | Application repository `docs/operations/` |
@@ -53,7 +53,7 @@ The repository should contain a small map that answers: where does each artifact
 | --- | --- | --- | --- | --- |
 | Product brief / PRD | `docs/product/` | Canonical product intent | Product lead | Outcome, scope or priority changes |
 | Product feedback analysis | `docs/product/feedback/` | Canonical product evidence for a decision | Product lead | New evidence changes scope, findings or the next decision |
-| Architecture set | `docs/architecture/` | Canonical implemented architecture | Architect | Boundary, interface or deployment changes |
+| Software design description | `docs/architecture/` | Canonical implemented architecture | Architect | Boundary, interface or deployment changes |
 | Data model | `docs/architecture/data-model.md` | Canonical logical data model | Data owner / architect | Entity, ownership, invariant, retention or evolution changes |
 | ADRs | `docs/decisions/` | Canonical decision history | Architect / tech lead | A consequential decision is accepted or superseded |
 | API reference | Generated from `openapi/`, linked from `docs/reference/` | Canonical contract | Backend lead | Contract changes |
@@ -79,7 +79,7 @@ Start with the types the project actually uses. Do not create an empty folder ch
 | Change | Check and update |
 | --- | --- |
 | User-visible behavior or scope | PRD, acceptance criteria, affected UX or journey |
-| System boundary, dependency or interface | Architecture set, contracts, consequential ADR |
+| System boundary, dependency or interface | Software design description, contracts, consequential ADR |
 | Persistence or ownership | Data model, generated schema or API contract, migration and recovery notes |
 | Configuration or deployment | Setup commands, environment variables, runbook |
 | Verification boundary | Journey coverage, known gaps, test evidence |

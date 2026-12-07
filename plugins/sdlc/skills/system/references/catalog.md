@@ -9,7 +9,7 @@ The complete derived list of activities across every plugin is in the repository
 | Activity | Use when | Default result | Stopping point | Artifacts | Supporting methods |
 | --- | --- | --- | --- | --- | --- |
 | [setup](../../setup/SKILL.md) | New project foundations or existing-project adoption | Working context, commands, foundations and artifact home map | Before feature implementation | README, project instructions, artifact home map, ECR workspace pointer | [project-conventions](../../project-conventions/SKILL.md), [artifacts](../../artifacts/SKILL.md), delivery expertise |
-| [plan](../../plan/SKILL.md) | Outcome, first slice, feasibility or sequencing is open | Scoped decision to proceed, investigate or defer | Planning decision and in-scope handoff | ECR overview/problem, PRD or roadmap link, issue when coordination warrants | [product-direction](../../product-direction/SKILL.md), feasibility, [guide-system-documentation](../../guide-system-documentation/SKILL.md) |
+| [plan](../../plan/SKILL.md) | Outcome, first slice, feasibility or sequencing is open | Scoped decision to proceed, investigate or defer | Planning decision and in-scope handoff | ECR overview/problem, PRD or roadmap link, issue when coordination warrants | [product-direction](../../product-direction/SKILL.md), feasibility, [software design description reference](../../artifacts/references/types/sdd.md) |
 | [refine](../../refine/SKILL.md) | Rough idea, brief or optional ticket needs definition | Actionable requirements and observable acceptance, or decision blockers | Requirements ready for design or implementation | ECR requirements, acceptance, open decisions | [requirements-engineering](../../requirements-engineering/SKILL.md), [write-spec](../../write-spec/SKILL.md), product/security/operations expertise |
 | [design](../../design/SKILL.md) | Consequential UX, contract, AI or architecture choices need options and a decision | Options, linked artifacts and an accepted, limited or blocked design decision before code | Design accepted, limited or blocked; no implementation | Design proposal (ECR §4, RFC or linked record), target views, ADR when independent | [design-system](../../design-system/SKILL.md), [option set](../../design/references/option-set.md), [design validation](../../design/references/design-validation.md), interface/backend/AI/security expertise |
 | [develop](../../develop/SKILL.md) | Rough idea to implementation in one engagement | Useful verified slice, with questions and assumptions | Requested development outcome | ECR across performed phases, work products, verification, issue/PR views | Refine, design, implementation preparation, test, review composition |
@@ -20,7 +20,7 @@ The complete derived list of activities across every plugin is in the repository
 | [fix](../../fix/SKILL.md) | A defect needs repair | Diagnosed, verified repair and handoff | Repaired behavior and evidence; no unrelated cleanup | Work products, regression tests, ECR/issue/PR evidence | [diagnosing-bugs](../../diagnosing-bugs/SKILL.md), [tdd](../../tdd/SKILL.md), design expertise |
 | [improve](../../improve/SKILL.md) | Opportunity discovery or a specific improvement | Prioritized findings or focused implementation for an explicit objective | Findings or requested improvement | Findings, ECR/work item, work products and checks when implemented | [architecture scan](../../improve/references/architecture-scan.md), [codebase-design](../../codebase-design/SKILL.md), [domain-modeling](../../domain-modeling/SKILL.md) |
 | [harden](../../harden/SKILL.md) | Scoped security/privacy improvement | Evidenced fixes and residual risks | Scoped hardening and evidence | ECR/security record, work products, verification | [design-security](../../design-security/SKILL.md), threat review |
-| [run-product-feedback-analysis](../../run-product-feedback-analysis/SKILL.md) | Shipped product behavior or user evidence needs interpretation | Evidence-backed feedback analysis and decision implications | Findings, limits and open questions | [product-feedback-analysis](../../artifacts/references/contracts/product-feedback-analysis.md) | [plan](../../plan/SKILL.md), [product-direction](../../product-direction/SKILL.md), [research](../../research/SKILL.md) |
+| [run-product-feedback-analysis](../../run-product-feedback-analysis/SKILL.md) | Shipped product behavior or user evidence needs interpretation | Evidence-backed feedback analysis and decision implications | Findings, limits and open questions | [product-feedback-analysis](../../artifacts/references/types/product-feedback-analysis.md) | [plan](../../plan/SKILL.md), [product-direction](../../product-direction/SKILL.md), [research](../../research/SKILL.md) |
 | [run-dependency-maintenance](../../run-dependency-maintenance/SKILL.md) | Dependency or runtime updates and update PRs need review | Per-item compatibility evidence and disposition | Update accepted or precise blocker | Dependency record, work products, checks, PR | Delivery, stack expertise; security findings route to their owners |
 
 ## Review a change
@@ -32,7 +32,7 @@ Review is a composition, not a separate activity. Use the owner for each concern
 | Code-diff standards and spec | [code-review](../../code-review/SKILL.md) |
 | Verification evidence and gaps | [test](../../test/SKILL.md) |
 | Cross-artifact consistency and convergence | [artifact assurance](../../artifacts/references/assurance.md) |
-| Artifact-specific review questions | The matching `guide-*` |
+| Artifact-specific review questions | The readiness checks in the artifact's [type reference](../../artifacts/references/types/README.md) |
 | Shared artifact properties | [quality bar](../../artifacts/references/quality-bar.md) |
 | In-review stopping point | `develop` or `implement` |
 
@@ -55,20 +55,18 @@ Design is one activity with several modes. They are not separate activities or p
 
 Use the modes proportionately. A small local change may need only a short decision and review. Read [engagement state](engagement-state.md) when design threads run in parallel with requirements or implementation.
 
-## Artifact guides
+## Artifact references
 
-Artifact guides are support methods, not activities. Each artifact type has a contract and, where the craft is distinct, a guide. The one-to-one pairing and the full list are in the [guide registry](../../artifacts/references/guide-registry.md).
-
-A guide can be used inside an activity or requested directly. It owns how to write the artifact well; the contract owns the artifact's lifecycle, authority, maturity, evidence and handoff.
+Artifact writing guidance is not an activity. Each artifact type has one reference in [artifacts](../../artifacts/SKILL.md) that holds its contract, writing guide, readiness checks and example. The [artifact catalog](../../artifacts/references/catalog.md) lists them. The activity that writes a document reads its reference; the reference names that activity.
 
 ## Operate and learn
 
 | Activity | Use when | Default result | Stopping point | Artifacts | Supporting methods |
 | --- | --- | --- | --- | --- | --- |
-| [run-incident-response](../../run-incident-response/SKILL.md) | Live service impact, degradation or suspected incident | Stabilized service with evidence and handover | Recovered or precise blocker | Incident record, ECR/repair link, follow-ups | [design-system](../../design-system/SKILL.md), [run-security-maintenance](../../run-security-maintenance/SKILL.md), [guide-runbook](../../guide-runbook/SKILL.md), [fix](../../fix/SKILL.md) |
+| [run-incident-response](../../run-incident-response/SKILL.md) | Live service impact, degradation or suspected incident | Stabilized service with evidence and handover | Recovered or precise blocker | Incident record, ECR/repair link, follow-ups | [design-system](../../design-system/SKILL.md), [run-security-maintenance](../../run-security-maintenance/SKILL.md), [runbook reference](../../artifacts/references/types/runbook.md), [fix](../../fix/SKILL.md) |
 | [run-security-maintenance](../../run-security-maintenance/SKILL.md) | Credential lifecycle or vulnerability remediation | Verified rotation/revocation or patched targets | Every affected consumer/target verified or dispositioned | Operational system of record, ECR summary | [design-security](../../design-security/SKILL.md), [run-incident-response](../../run-incident-response/SKILL.md) |
-| [run-operations-review](../../run-operations-review/SKILL.md) | Recurring operational review | Prioritized findings and bounded actions | Review closed with owners | Operations review, ECR/issue links | [analyze-capacity-cost](../../analyze-capacity-cost/SKILL.md), recovery evidence, security maintenance, [guide-runbook](../../guide-runbook/SKILL.md) |
-| [run-postmortem](../../run-postmortem/SKILL.md) | Incident learning and action follow-up | Reviewed postmortem with verified actions | Actions verified or explicitly dispositioned | [Postmortem contract](../../artifacts/references/contracts/postmortem.md), action tracker | [run-incident-response](../../run-incident-response/SKILL.md), [improve](../../improve/SKILL.md) |
+| [run-operations-review](../../run-operations-review/SKILL.md) | Recurring operational review | Prioritized findings and bounded actions | Review closed with owners | Operations review, ECR/issue links | [analyze-capacity-cost](../../analyze-capacity-cost/SKILL.md), recovery evidence, security maintenance, [runbook reference](../../artifacts/references/types/runbook.md) |
+| [run-postmortem](../../run-postmortem/SKILL.md) | Incident learning and action follow-up | Reviewed postmortem with verified actions | Actions verified or explicitly dispositioned | [Postmortem contract](../../artifacts/references/types/postmortem.md), action tracker | [run-incident-response](../../run-incident-response/SKILL.md), [improve](../../improve/SKILL.md) |
 
 ## Assure
 
@@ -77,7 +75,7 @@ Security and governance are **methods**, not phases. They attach to the activity
 | Method | Use when | Output |
 | --- | --- | --- |
 | [design-security](../../design-security/SKILL.md) | Trust boundaries, data flow, privacy, authority placement, authentication, authorization, sessions, federation or machine identity | Security/privacy decisions in ADR/ECR, verification evidence and residual risk |
-| [run-compliance-assessment](../../run-compliance-assessment/SKILL.md) | GDPR, CCPA/CPRA, SOC 2 or another scoped compliance assessment | [Assurance assessment](../../artifacts/references/contracts/assurance-assessment.md) |
+| [run-compliance-assessment](../../run-compliance-assessment/SKILL.md) | GDPR, CCPA/CPRA, SOC 2 or another scoped compliance assessment | [Assurance assessment](../../artifacts/references/types/assurance-assessment.md) |
 | [harden](../../harden/SKILL.md) | Scoped security/privacy weakness or remediation | Evidenced fixes and residual risks |
 
 ## Explicit workflows

@@ -2,7 +2,7 @@
 
 Requirements decide which quality attributes matter and what target is acceptable. Design decides how the system will meet those targets, which responsibility it takes on, what it delegates, which tradeoff it accepts and what evidence would show the choice works. Keep those jobs separate: inventing a target in design hides a product decision, and restating a design in requirements hides a technical one.
 
-Use this reference to find the dimensions a change actually touches and to plan the design response. It is a dimension model, not a requirements template: it defines no target, tolerance, owner profile or artifact set. Targets arrive as accepted requirements, or remain explicit unknowns, from [requirements engineering](../../requirements-engineering/SKILL.md) and the [ECR requirements section](../../artifacts/references/contracts/ecr.md).
+Use this reference to find the dimensions a change actually touches and to plan the design response. It is a dimension model, not a requirements template: it defines no target, tolerance, owner profile or artifact set. Targets arrive as accepted requirements, or remain explicit unknowns, from [requirements engineering](../../requirements-engineering/SKILL.md) and the [ECR requirements section](../../artifacts/references/types/ecr.md).
 
 ## Select dimensions from the change
 

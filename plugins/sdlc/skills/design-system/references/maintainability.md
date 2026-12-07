@@ -30,7 +30,7 @@ Testability is a design output, not a test-team input.
 
 - Decide how the change is deployed, configured, rolled back and, where relevant, feature-flagged. State the blast radius of a bad release and the time to reverse it.
 - Name the signals that distinguish the important failure modes: the operation, its population, the dependency or stage that failed and the work left unfinished. Signal contracts and instrumentation belong to [observability and monitoring](observability-and-monitoring.md).
-- Define the runbook need at design time: what an operator must check, which authority they need and what must not be done under pressure. Use the [runbook guide](../../guide-runbook/SKILL.md) for the procedure.
+- Define the runbook need at design time: what an operator must check, which authority they need and what must not be done under pressure. Use the [runbook guide](../../artifacts/references/types/runbook.md) for the procedure.
 - Avoid designs that require undocumented manual repair for normal operation. Manual steps are acceptable when bounded, named and owned; they are not a substitute for recovery behavior.
 - Bound on-call load: an alert that fires without an action, or a failure that pages the wrong team, is an operability defect.
 
@@ -50,7 +50,7 @@ A dependency that cannot be upgraded without a coordinated outage is a design ri
 
 ## Onboarding and legibility
 
-A design should let a new contributor find where a behavior lives and why. Name the entry point, the authoritative record and the boundary that would otherwise require archaeology. Keep current-system documentation aligned through the [system documentation guide](../../guide-system-documentation/SKILL.md) rather than duplicating architecture in this design.
+A design should let a new contributor find where a behavior lives and why. Name the entry point, the authoritative record and the boundary that would otherwise require archaeology. Keep current-system documentation aligned through the [system documentation guide](../../artifacts/references/types/sdd.md) rather than duplicating architecture in this design.
 
 Legibility is not a request for more documents. It is the ability to answer "where does this happen, what may I change, and how would I know I broke it?" from the design and the code.
 

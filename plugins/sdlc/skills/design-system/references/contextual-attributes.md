@@ -12,7 +12,7 @@ Compatibility asks what must keep working while the system changes: old clients,
 - Decide the versioning and deprecation boundary: what runs concurrently, for how long, and how a consumer learns of a change.
 - Cover data and wire format together. A new field that old readers ignore is not the same as a changed meaning that old readers misread.
 - Decide the cutover and rollback for migrations, and which mixed-version states must work during rollout.
-- State the compatibility claim and how it will be checked. Use the [compatibility matrix guide](../../guide-compatibility-matrix/SKILL.md) when a matrix is the fitting evidence.
+- State the compatibility claim and how it will be checked. Use the [compatibility matrix guide](../../artifacts/references/types/compatibility-matrix.md) when a matrix is the fitting evidence.
 
 Compatibility obligations follow from the [design](../../design/SKILL.md) seam decision and [software types](../../artifacts/references/software-types.md); this reference only keeps the dimension visible.
 

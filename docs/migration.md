@@ -44,7 +44,7 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `design-interactions`, `interaction-design` | `interface-design` |
 | `interface-craft`, `interface-quality`, `visual-design` | `interface-design` |
 | `write-scannable-documentation`, `write-project-documentation` | `technical-writing` |
-| `document-software-architecture`, `architecture-documentation`, `system-mapping` | `guide-system-documentation` for current-state architecture documentation and artifact creation; `design-system` for proposed architecture; the artifact system owns the architecture-set contract |
+| `document-software-architecture`, `architecture-documentation`, `system-mapping` | The software design description reference in `artifacts` for current-state architecture documentation and artifact creation; `design-system` for proposed architecture; the artifact system owns the architecture-set contract |
 | `documentation-writing` | `technical-writing` |
 | `engineering-workspace` | `artifacts` storage references (`coordination`, `filesystem`, `providers`) |
 | `reliability-design` | `design-system` reliability reference |
@@ -54,10 +54,10 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `postmortem-facilitation`, `postmortem-followup` | `run-postmortem` |
 | `compliance-design`, `gdpr-readiness`, `soc2-readiness` | `run-compliance-assessment` |
 | `operational-housekeeping` | `run-operations-review` |
-| `runbook-engineering` | `guide-runbook` |
-| `runbook-authoring` | `guide-runbook` |
+| `runbook-engineering` | The runbook reference in `artifacts` |
+| `runbook-authoring` | The runbook reference in `artifacts` |
 | `observability-operations` | `design-system` observability guidance |
-| `protect-and-restore-data` | `guide-runbook` plus `design-system` continuity design |
+| `protect-and-restore-data` | The runbook reference in `artifacts` plus `design-system` continuity design |
 | `deliver-reliable-changes` | `test` (verification and completion evidence) |
 | Upstream `implement` | Local `implement` activity; upstream source link in the plugin README, no copied body |
 | `workflow-help` | `system` (help mode) |
@@ -73,18 +73,50 @@ Update saved references to renamed local skills. Upstream names remain unchanged
 | `architecture-diagraming` | `architecture-diagramming` |
 | `artifact-system` | `artifacts` |
 | `activity-system` | `system`; the phase handoff matrix moved into `system` from the artifact system |
-| Standalone `backup-recovery` | `guide-runbook` plus `design-system` continuity design |
+| Standalone `backup-recovery` | The runbook reference in `artifacts` plus `design-system` continuity design |
 | Standalone `cicd-release-management` | `ci-cd-pipelines` for pipeline design; `release` for the authorized action |
 
-The local `review` and `change-review` activities are retired as separate skills. Review is now a composition: `code-review` for the code-diff axes, `test` for verification evidence, artifact assurance for convergence, and the guides and quality bar for artifact checks. Because "review" is an ordinary word used throughout the documentation, it is intentionally not listed as a retired skill identity in the table above.
+The local `review` and `change-review` activities are retired as separate skills. Review is now a composition: `code-review` for the code-diff axes, `test` for verification evidence, artifact assurance for convergence, and the artifact type references and quality bar for artifact checks. Because "review" is an ordinary word used throughout the documentation, it is intentionally not listed as a retired skill identity in the table above.
 
 The artifact-system rename reflects a broader model, not just a new name. The skill now covers artifact types across intent, coordination, system knowledge, implementation, delivery and entry planes. `documentation-conventions` is retired: its generic placement method moved into the artifact system's artifact-homes reference, and its project-specific map is now a repository artifact established by `setup` and `project-conventions`. The skill is now named `artifacts`. Update saved prompts to use `artifacts` and the repository artifact home map.
 
 Activity routing moved into the `activity-system` skill, now named `system`. `WORKFLOW.md`, `TASKS.md`, `workflow-help` and the per-plugin `COMPOSITION.md` files are retired. Use `system` for activity selection, stopping points, composition and authority; use `test` for verification and completion evidence; use the repository artifact home map for placement.
 
-The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation moved into `guide-system-documentation` for current-state explanation, artifact creation and review, with `design-system` retaining proposed architecture and the artifact system owning the architecture-set contract.
+The documentation plugin now carries cross-type technical writing and prose editing only. Architecture documentation moved into the software design description reference in `artifacts` for current-state explanation, artifact creation and review, with `design-system` retaining proposed architecture and the artifact system owning the architecture-set contract.
 
 The separately acquired Anthropic `frontend-design` entry point is also retired from frontend-development. It is replaced by `interface-design` for applicable design work, with [visual craft](../plugins/frontend-development/skills/interface-design/references/visual-craft.md) loaded conditionally when an open creative direction warrants it. This is a migration of the packaged capability, not a rename of the upstream project's original skill.
+
+## Artifact guides become type references
+
+The `guide-*` skills and the artifact contracts are merged into the `artifacts` skill. Each artifact type now has one reference that holds its contract, its writing guide, readiness checks and an example. Ask for the document by name, for example "write the ADR" or "draft the runbook"; the activity that writes it reads the reference. The architecture set is now the **software design description** (SDD), structured by the arc42 chapters, with the C4, sequence, state-machine and data-model views as its parts.
+
+| Previous name | Current reference in `artifacts` |
+| --- | --- |
+| `guide-adr` | [Decision record](../plugins/sdlc/skills/artifacts/references/types/adr.md) |
+| `guide-architecture-views` | [C4 view](../plugins/sdlc/skills/artifacts/references/types/c4-view.md) and [sequence view](../plugins/sdlc/skills/artifacts/references/types/sequence-view.md) |
+| `guide-assurance-assessment` | [Assurance assessment](../plugins/sdlc/skills/artifacts/references/types/assurance-assessment.md) |
+| `guide-compatibility-matrix` | [Compatibility matrix](../plugins/sdlc/skills/artifacts/references/types/compatibility-matrix.md) |
+| `guide-data-model` | [Data model](../plugins/sdlc/skills/artifacts/references/types/data-model.md) |
+| `guide-design-proposal` | [Design proposal](../plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
+| `guide-design-spec` | [UX/UI design specification](../plugins/sdlc/skills/artifacts/references/types/design-spec.md) |
+| `guide-ecr` | [ECR](../plugins/sdlc/skills/artifacts/references/types/ecr.md) |
+| `guide-incident-record` | [Incident record](../plugins/sdlc/skills/artifacts/references/types/incident-record.md) |
+| `guide-issue` | [Issue](../plugins/sdlc/skills/artifacts/references/types/issue.md) |
+| `guide-postmortem` | [Postmortem](../plugins/sdlc/skills/artifacts/references/types/postmortem.md) |
+| `guide-pr` | [Pull request](../plugins/sdlc/skills/artifacts/references/types/pr.md) |
+| `guide-prd` | [PRD](../plugins/sdlc/skills/artifacts/references/types/prd.md) |
+| `guide-product-feedback-analysis` | [Product feedback analysis](../plugins/sdlc/skills/artifacts/references/types/product-feedback-analysis.md) |
+| `guide-readme` | [Repository README](../plugins/sdlc/skills/artifacts/references/types/repository-readme.md), with the [open-source patterns](../plugins/sdlc/skills/artifacts/references/types/repository-readme-open-source.md) companion |
+| `guide-release-note` | [Release note](../plugins/sdlc/skills/artifacts/references/types/release-note.md) |
+| `guide-research-report` | [Research report](../plugins/sdlc/skills/artifacts/references/types/research-report.md) |
+| `guide-rfc` | [RFC](../plugins/sdlc/skills/artifacts/references/types/rfc.md) |
+| `guide-roadmap` | [Roadmap](../plugins/sdlc/skills/artifacts/references/types/roadmap.md) |
+| `guide-runbook` | [Runbook](../plugins/sdlc/skills/artifacts/references/types/runbook.md), with the [procedures](../plugins/sdlc/skills/artifacts/references/types/runbook-procedures.md) companion |
+| `guide-state-machine` | [State machine](../plugins/sdlc/skills/artifacts/references/types/state-machine.md) |
+| `guide-system-documentation` | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md), with the [current-state mapping](../plugins/sdlc/skills/artifacts/references/types/sdd-current-state-mapping.md) companion |
+| `architecture-set` (artifact) | [Software design description](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
+
+`kind: guide` is retired from the metadata vocabulary. The generated guide registry is replaced by the type tables in the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md).
 
 ## AI implementation names and resource paths
 
@@ -149,9 +181,9 @@ Structural renames:
 | Former | Current |
 | --- | --- |
 | `system-design` | [design-system](../plugins/sdlc/skills/design-system/SKILL.md) |
-| `system-documentation` + `guide-architecture-set` | [guide-system-documentation](../plugins/sdlc/skills/guide-system-documentation/SKILL.md) |
-| `guide-c4-view` + `guide-sequence-view` | [guide-architecture-views](../plugins/sdlc/skills/guide-architecture-views/SKILL.md) |
-| `runbook` | [guide-runbook](../plugins/sdlc/skills/guide-runbook/SKILL.md) |
+| `system-documentation` + `guide-architecture-set` | [Software design description reference](../plugins/sdlc/skills/artifacts/references/types/sdd.md) |
+| `guide-c4-view` + `guide-sequence-view` | [C4 view](../plugins/sdlc/skills/artifacts/references/types/c4-view.md) and [sequence view](../plugins/sdlc/skills/artifacts/references/types/sequence-view.md) references |
+| `runbook` | [Runbook reference](../plugins/sdlc/skills/artifacts/references/types/runbook.md) |
 | `security-and-privacy-design` + `security-auth-development` | [design-security](../plugins/sdlc/skills/design-security/SKILL.md) |
 | `security-maintenance` | [run-security-maintenance](../plugins/sdlc/skills/run-security-maintenance/SKILL.md) |
 | `compliance-readiness` | [run-compliance-assessment](../plugins/sdlc/skills/run-compliance-assessment/SKILL.md) |
@@ -167,7 +199,7 @@ Structural renames:
 | `resilience-testing` | [testing-resilience](../plugins/sdlc/skills/testing-resilience/SKILL.md) |
 | `journey-testing` | [testing-journey](../plugins/frontend-development/skills/testing-journey/SKILL.md) in `frontend-development` |
 
-`data-recovery` and `observability` are retired. Recovery design lives in `design-system/references/reliability-disaster-recovery.md`, recovery procedures in `guide-runbook`, and readiness evidence in `run-production-readiness-review`. Observability design lives in `design-system/references/observability-and-monitoring.md`; incident response owns response and operations review owns recurring hygiene.
+`data-recovery` and `observability` are retired. Recovery design lives in `design-system/references/reliability-disaster-recovery.md`, recovery procedures in the runbook reference in `artifacts`, and readiness evidence in `run-production-readiness-review`. Observability design lives in `design-system/references/observability-and-monitoring.md`; incident response owns response and operations review owns recurring hygiene.
 
 Rebuild bundles rather than overlaying an old installation.
 

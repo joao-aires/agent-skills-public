@@ -25,7 +25,7 @@ Domain modeling is the active discipline of deciding what the project's words me
 | Need | Read |
 | --- | --- |
 | Where glossary entries and decisions live | [artifacts](../artifacts/SKILL.md), [artifact homes](../artifacts/references/homes.md) |
-| What a decision record must contain | [Decision record contract](../artifacts/references/contracts/adr.md), [guide-adr](../guide-adr/SKILL.md) |
+| What a decision record must contain | [Decision record contract](../artifacts/references/types/adr.md), [decision record reference](../artifacts/references/types/adr.md) |
 | Sharper prompts, edge cases and recording triggers | [Terminology notes](references/terminology.md) |
 | Where the method is used | [refine](../refine/SKILL.md), [design](../design/SKILL.md) |
 
@@ -70,7 +70,7 @@ Capture the resolution when the term is settled enough to reuse. Do not batch te
 
 ## Record a decision only when it earns one
 
-Use the existing [decision record contract](../artifacts/references/contracts/adr.md) and [ADR guide](../guide-adr/SKILL.md) when a resolved choice must outlive the work. Offer an ADR or PDR only when all three are true:
+Use the existing [decision record contract](../artifacts/references/types/adr.md) and [ADR guide](../artifacts/references/types/adr.md) when a resolved choice must outlive the work. Offer an ADR or PDR only when all three are true:
 
 1. the choice is hard to reverse;
 2. a future reader would be surprised without the context;

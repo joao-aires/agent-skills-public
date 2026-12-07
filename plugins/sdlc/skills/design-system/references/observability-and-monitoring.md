@@ -25,7 +25,7 @@ A green infrastructure signal is not a green outcome. A correctly rejected inval
 
 ## SLIs and measurement points
 
-An SLI describes what matters independent of a tool; its implementation says how it is observed. Requirements and the [ECR](../../artifacts/references/contracts/ecr.md) own targets and acceptable error budgets. Read [journey to SLO](journey-to-slo.md) for derivation, arithmetic and worked examples.
+An SLI describes what matters independent of a tool; its implementation says how it is observed. Requirements and the [ECR](../../artifacts/references/types/ecr.md) own targets and acceptable error budgets. Read [journey to SLO](journey-to-slo.md) for derivation, arithmetic and worked examples.
 
 For each indicator, decide:
 
@@ -100,7 +100,7 @@ Separate locally instrumented, exported and backend-verified states. A dashboard
 ## Boundaries and handoff
 
 - **SLO targets and error budgets** come from requirements and [reliability](reliability.md); this reference does not invent a target.
-- **Incident response and runbooks** own detection, escalation, mitigation and recovery procedure; use [run-incident-response](../../run-incident-response/SKILL.md) and [runbook guide](../../guide-runbook/SKILL.md).
+- **Incident response and runbooks** own detection, escalation, mitigation and recovery procedure; use [run-incident-response](../../run-incident-response/SKILL.md) and [runbook guide](../../artifacts/references/types/runbook.md).
 - **Recurring telemetry hygiene** — missing fields, drift, redaction regressions, pipeline cost — belongs to [recurring operations review](../../run-operations-review/SKILL.md).
 - **Instrumentation and pipeline implementation** belong to the implementing activity for the accepted stack.
 

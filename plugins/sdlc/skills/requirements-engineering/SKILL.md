@@ -19,7 +19,7 @@ metadata:
 
 Read [system](../system/SKILL.md) for scope and stopping point.
 
-This skill owns the **analysis method**. The artifact shape is the ECR requirements section: read [ECR contract §3](../artifacts/references/contracts/ecr.md#3-requirements-and-acceptance) for the template and [ECR guide](../guide-ecr/SKILL.md) for examples and review. Use [guide-prd](../guide-prd/SKILL.md) only when product intent needs its own document. Do not maintain a second requirements template here.
+This skill owns the **analysis method**. The artifact shape is the ECR requirements section: read [ECR contract §3](../artifacts/references/types/ecr.md#3-requirements-and-acceptance) for the template and [ECR guide](../artifacts/references/types/ecr.md) for examples and review. Use [PRD reference](../artifacts/references/types/prd.md) only when product intent needs its own document. Do not maintain a second requirements template here.
 
 Support the user-facing [refine](../refine/SKILL.md) activity. This skill owns the **quality of requirements analysis**, not product prioritization, solution architecture, implementation planning or a separate mandatory approval process. For a narrow, already-defined correction, use only the applicable checks rather than generating a specification.
 

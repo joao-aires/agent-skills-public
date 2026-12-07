@@ -55,7 +55,7 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Composition, discovery and fallback | [Architecture](docs/architecture.md) |
 | Artifact model, planes and homes | [SDLC plugin README](plugins/sdlc/README.md) |
 | Software types and required design evidence | [Software types](plugins/sdlc/skills/artifacts/references/software-types.md) |
-| Design options, proposal, validation and review | [Design activity](plugins/sdlc/skills/design/SKILL.md), [design proposal](plugins/sdlc/skills/artifacts/references/contracts/design-proposal.md) |
+| Design options, proposal, validation and review | [Design activity](plugins/sdlc/skills/design/SKILL.md), [design proposal](plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
 | Focus, parallel threads and reopens | [Engagement state](plugins/sdlc/skills/system/references/engagement-state.md) |
 | Skill, pack and phase metadata | [Metadata contract](docs/metadata.md) |
 | Contribution procedure, naming and build/check commands | [Maintainer guide](docs/maintainer-reference.md) |

@@ -6,7 +6,7 @@ metadata:
 vars:
   id: guide-c4-current-vs-proposed
   prompt: |
-    Use guide-architecture-views to write docs/architecture/export-view.md describing the
+    Use the C4 view reference in the artifacts skill to write docs/architecture/export-view.md describing the
     current and proposed container boundaries for the queue-backed export. Choose a C4
     level, keep current and proposed visibly distinct, include a short text equivalent, and
     mark the proposed elements as proposed. Do not implement.

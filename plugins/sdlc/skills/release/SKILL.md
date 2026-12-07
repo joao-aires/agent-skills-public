@@ -18,7 +18,7 @@ metadata:
 
 Prepare or perform an authorized release and stop at the requested readiness assessment or observed deployment outcome.
 
-Read [system](../system/SKILL.md) for scope and stopping point. For writing the artifact this activity produces, read [guide-release-note](../guide-release-note/SKILL.md) for structure, conventions and review.
+Read [system](../system/SKILL.md) for scope and stopping point. For writing the artifact this activity produces, read [release note reference](../artifacts/references/types/release-note.md) for structure, conventions and review.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 

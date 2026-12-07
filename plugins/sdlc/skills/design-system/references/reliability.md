@@ -35,7 +35,7 @@ An SLO describes normal operation. Continuity describes what remains when a fail
 - **Failure domain** — a region, account, cluster, provider, primary datastore or identity/DNS dependency, named precisely.
 - **Dependency order, authority and traffic** — restore order, failover and failback authority, traffic shift and replication lag.
 
-Continuity strategy, failover/failback and exercises are developed in [disaster recovery and continuity design](reliability-disaster-recovery.md). Read it when the accepted outcome includes a site/region/provider loss, a recovery-time commitment or a business-continuity obligation. The recovery procedure, including restore mechanics and data-integrity proof, is created and exercised through [guide-runbook](../../guide-runbook/SKILL.md); data recovery is not a separate skill. This reference owns the continuity design and the evidence that it meets the accepted objectives.
+Continuity strategy, failover/failback and exercises are developed in [disaster recovery and continuity design](reliability-disaster-recovery.md). Read it when the accepted outcome includes a site/region/provider loss, a recovery-time commitment or a business-continuity obligation. The recovery procedure, including restore mechanics and data-integrity proof, is created and exercised through [runbook reference](../../artifacts/references/types/runbook.md); data recovery is not a separate skill. This reference owns the continuity design and the evidence that it meets the accepted objectives.
 
 ## Optional deeper references
 

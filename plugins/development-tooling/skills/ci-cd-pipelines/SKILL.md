@@ -31,7 +31,7 @@ It does not own the release decision or a host's implementation. The `release` a
 | Selected provider workflow mechanics, adapters and execution features | `tooling-conventions` |
 | GitHub Actions trust boundaries, injection and token scope | `github-actions-hardening` |
 | Release authority, target verification and reporting states | `release` activity |
-| Artifact destinations, provenance and release-note contracts | `artifacts`, `guide-release-note` |
+| Artifact destinations, provenance and release-note contracts | Artifact and release-note guidance from available artifact expertise |
 
 Read only the reference that matches the open decision.
 

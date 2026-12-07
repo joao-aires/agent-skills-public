@@ -20,7 +20,7 @@ Establish or repair the technical foundations a project needs, and stop at the r
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Seek available delivery expertise for CI, artifact and recovery decisions. Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
 
-For writing the artifact this activity produces, read [guide-readme](../guide-readme/SKILL.md) for structure, conventions and review.
+For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
 Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the outcomes in [new-application flow](../develop/references/new-application-flow.md) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
 
@@ -41,7 +41,7 @@ During setup or adoption, use [engineering workspace](../artifacts/references/st
 
 ## Establish the repository artifact home map
 
-Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`, covering the artifact types the project actually uses: README, guides, product brief, architecture set, ADRs, API reference, runbooks, release notes, code and tests.
+Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`, covering the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 

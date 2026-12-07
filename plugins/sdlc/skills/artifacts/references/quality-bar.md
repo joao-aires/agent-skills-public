@@ -1,6 +1,6 @@
 # Artifact quality bar
 
-Apply this bar to every engineering artifact: ECR, issue, pull request, research report, product feedback analysis, RFC, ADR, product brief or roadmap. It defines the minimum for a reader who was not in the conversation. It is not a section template; the artifact's [contract](contracts/README.md) defines its sections and status vocabulary.
+Apply this bar to every engineering artifact: ECR, issue, pull request, research report, product feedback analysis, RFC, ADR, product brief or roadmap. It defines the minimum for a reader who was not in the conversation. It is not a section template; the artifact's [contract](types/README.md) defines its sections and status vocabulary.
 
 A compact artifact can pass. A long artifact can fail. The test is whether the reader can decide and act, not whether every heading exists. Length is not the measure; answers are.
 
@@ -124,7 +124,7 @@ Use the guide for “is this artifact good?” Use assurance for “do these art
 - Artifact fields, planes and relations: [artifact model](model.md).
 - Artifact type selection and default homes: [artifact catalog](catalog.md).
 - Home resolution and the repository map: [artifact homes](homes.md).
-- Artifact sections, status vocabulary and examples: the artifact's [contract](contracts/README.md).
+- Artifact sections, status vocabulary and examples: the artifact's [contract](types/README.md).
 - Cross-artifact readiness and convergence: [artifact assurance](assurance.md).
 - Prose, explanation and document order: use available reader-oriented writing expertise.
 - Current architecture and ADR coverage: use available architecture documentation expertise.

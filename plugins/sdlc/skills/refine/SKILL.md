@@ -16,9 +16,9 @@ metadata:
 
 Refine a request into agreed behavior, constraints and observable acceptance, and stop at requirements ready for design or implementation.
 
-Read [system](../system/SKILL.md) for scope and stopping point. For the ECR requirements section this activity produces, read the [ECR contract](../artifacts/references/contracts/ecr.md) and apply [requirements-engineering](../requirements-engineering/SKILL.md). When the request also produces an issue, read [guide-issue](../guide-issue/SKILL.md). When an accepted conversation or decision should become a written specification rather than requirements alone, use [write-spec](../write-spec/SKILL.md).
+Read [system](../system/SKILL.md) for scope and stopping point. For the ECR requirements section this activity produces, read the [ECR contract](../artifacts/references/types/ecr.md) and apply [requirements-engineering](../requirements-engineering/SKILL.md). When the request also produces an issue, read [issue reference](../artifacts/references/types/issue.md). When an accepted conversation or decision should become a written specification rather than requirements alone, use [write-spec](../write-spec/SKILL.md).
 
-When a current [product feedback analysis](../artifacts/references/contracts/product-feedback-analysis.md) exists, use it as evidence for requirements: link its findings, limits and open questions instead of re-deriving or copying the analysis.
+When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence for requirements: link its findings, limits and open questions instead of re-deriving or copying the analysis.
 
 Record the agreed behavior, constraints and observable acceptance. When the next contributor needs a ticket, use the issue guidance in the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [engineering workspace](../artifacts/references/storage/coordination.md) for persistence. Resolve the artifact home with [artifact homes](../artifacts/references/homes.md) before writing. Read [project-conventions](../project-conventions/SKILL.md) for affected project constraints. For new systems, substantial features, refactors, migrations, rearchitecture or work with materially uncertain actors, quality constraints or acceptance, read and apply [requirements-engineering](../requirements-engineering/SKILL.md) as supporting expertise. For a small well-defined fix, use only the applicable requirements checks without requiring a fuller analysis. Load other optional stack/domain guidance selected through the development workflow only when relevant and available.
 
@@ -45,7 +45,7 @@ Use [minimal change](../system/references/minimal-change.md) to prefer existing 
 
 Keep unresolved design choices visible. Requirements can be ready for design while still needing an architecture decision. They are not ready for implementation if that decision changes the behavior being promised.
 
-Write the requirements set in the ECR using its template. Use the full form when the change spans areas, dimensions or a surface obligation. Use the compact form for a small local change. Give each requirement a stable ID and connect it to an acceptance check. The [ECR contract](../artifacts/references/contracts/ecr.md#3-requirements-and-acceptance) and [guide](../guide-ecr/SKILL.md) own the shape. This activity produces the content.
+Write the requirements set in the ECR using its template. Use the full form when the change spans areas, dimensions or a surface obligation. Use the compact form for a small local change. Give each requirement a stable ID and connect it to an acceptance check. The [ECR contract](../artifacts/references/types/ecr.md#3-requirements-and-acceptance) and [guide](../artifacts/references/types/ecr.md) own the shape. This activity produces the content.
 
 For a consequential failure, establish:
 

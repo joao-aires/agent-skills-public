@@ -16,7 +16,7 @@ metadata:
 
 Take a rough idea, feature, refactor or improvement through clarification, design, implementation, testing and review, and stop at the requested outcome with its verified, reviewed change. Reuse accepted decisions and fill only the gaps needed to implement safely.
 
-Read [system](../system/SKILL.md) for scope and stopping point. For the ECR this activity keeps current, read [guide-ecr](../guide-ecr/SKILL.md). Read [guide-prd](../guide-prd/SKILL.md) and [guide-issue](../guide-issue/SKILL.md) when those artifacts are produced.
+Read [system](../system/SKILL.md) for scope and stopping point. For the ECR this activity keeps current, read [ECR reference](../artifacts/references/types/ecr.md). Read [PRD reference](../artifacts/references/types/prd.md) and [issue reference](../artifacts/references/types/issue.md) when those artifacts are produced.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -47,7 +47,7 @@ Use [test](../test/SKILL.md) and the review composition (`code-review`, artifact
 
 Treat the rough idea as an outcome to shape, not an instruction to build every imagined feature. Inspect the repository and supplied references first.
 
-For existing behavior, use [system documentation guide](../guide-system-documentation/SKILL.md#trace-a-feature-before-changing-it) to follow the relevant path and a comparable implementation. Establish how users enter the feature, where decisions and state changes happen, and which tests observe the result.
+For existing behavior, use [system documentation guide](../artifacts/references/types/sdd.md#trace-a-feature-before-changing-it) to follow the relevant path and a comparable implementation. Establish how users enter the feature, where decisions and state changes happen, and which tests observe the result.
 
 Use that evidence to answer technical questions and expose material unknowns before designing the extension. Keep the trace narrow enough for the slice. A new application needs its constraints and intended journey, not an invented existing architecture.
 

@@ -28,7 +28,7 @@ Exact conventions belong to their authorities: [clig.dev](https://clig.dev/) for
 - Review a surface or a change: [contract checklist](references/cli-contract-checklist.md).
 - Decide streams, JSON, errors and status: [output and exit codes](references/output-and-exit-codes.md).
 - Choose channels, updates, platform claims or deprecation: [packaging and compatibility](references/packaging-and-compatibility.md).
-- Adjacent: `library-cli` for required evidence, `bash-engineering` for shell implementation, `test` when installed for the verification method, `guide-compatibility-matrix` for tested combinations.
+- Adjacent: `library-cli` for required evidence, `bash-engineering` for shell implementation, `test` when installed for the verification method, compatibility-matrix artifact guidance for tested combinations.
 
 ## Frame the surface
 

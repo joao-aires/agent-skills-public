@@ -24,7 +24,7 @@ Check the graph, not only the ECR:
 
 ## Inspect the reader's result
 
-Read the current outcome, evidence and next action in the actual artifact. For an issue, use the [issue contract](contracts/issue.md) and check that someone can identify scope, work and observable acceptance before opening the ECR. For research, check that the reader can find the recommendation, comparison and open decision without reading the raw probe. Inspect native headings, lists and links after provider normalization. When an important view is part of the handoff, verify what readers can open using the [diagram lifecycle](diagram-lifecycle.md). Report a presentation or access limitation separately from verified persistence and implementation.
+Read the current outcome, evidence and next action in the actual artifact. For an issue, use the [issue contract](types/issue.md) and check that someone can identify scope, work and observable acceptance before opening the ECR. For research, check that the reader can find the recommendation, comparison and open decision without reading the raw probe. Inspect native headings, lists and links after provider normalization. When an important view is part of the handoff, verify what readers can open using the [diagram lifecycle](diagram-lifecycle.md). Report a presentation or access limitation separately from verified persistence and implementation.
 
 ## Reader handoff and navigation
 

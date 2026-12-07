@@ -13,14 +13,13 @@
    "handoff"
   ],
   "record_links": [
-   "produces",
-   "guided-by"
+   "produces"
   ],
   "note": "Mentions are evidence, not edges. Constraints are node attributes."
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "10cec3d8",
+  "digest": "ae43f798",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -29,27 +28,25 @@
   ]
  },
  "counts": {
-  "capabilities": 167,
+  "capabilities": 145,
   "records": 28,
   "work": 9,
-  "edges": 144,
+  "edges": 117,
   "by_relation": {
-   "compose": 60,
+   "compose": 56,
    "route": 3,
    "produces": 48,
-   "guided-by": 23,
    "handoff": 10
   },
   "by_mechanism": {
-   "section": 31,
+   "section": 30,
    "alias": 3,
-   "catalog": 77,
-   "registry": 23,
+   "catalog": 74,
    "matrix": 10
   },
-  "mentions": 262,
+  "mentions": 215,
   "isolated_capabilities": 95,
-  "linked_capabilities": 72
+  "linked_capabilities": 50
  },
  "groups": [
   {
@@ -212,23 +209,23 @@
   {
    "id": "records",
    "nodes": [
-    "product-brief",
+    "prd",
     "roadmap",
     "product-feedback-analysis",
     "ecr",
     "research-report",
     "rfc",
     "design-proposal",
-    "design-specification",
+    "design-spec",
     "issue",
-    "pull-request",
-    "architecture-set",
+    "pr",
+    "sdd",
     "data-model",
     "c4-view",
     "sequence-view",
     "state-machine",
     "compatibility-matrix",
-    "decision-record",
+    "adr",
     "assurance-assessment",
     "runbook",
     "api-reference",
@@ -274,33 +271,6 @@
     "run-security-maintenance",
     "setup",
     "test"
-   ]
-  },
-  {
-   "id": "sdlc guide",
-   "nodes": [
-    "guide-adr",
-    "guide-architecture-views",
-    "guide-assurance-assessment",
-    "guide-compatibility-matrix",
-    "guide-data-model",
-    "guide-design-proposal",
-    "guide-design-spec",
-    "guide-ecr",
-    "guide-incident-record",
-    "guide-issue",
-    "guide-postmortem",
-    "guide-pr",
-    "guide-prd",
-    "guide-product-feedback-analysis",
-    "guide-readme",
-    "guide-release-note",
-    "guide-research-report",
-    "guide-rfc",
-    "guide-roadmap",
-    "guide-runbook",
-    "guide-state-machine",
-    "guide-system-documentation"
    ]
   },
   {
@@ -2361,7 +2331,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": false,
-   "description": "Maintain engineering artifacts across intent, change, system knowledge, implementation, delivery and entry planes. Use to choose an artifact type, resolve its home, apply its contract and quality bar, and check cross-artifact consistency.",
+   "description": "Shared artifact model for Conditor, with one reference per artifact type holding its contract, writing guide and example. Covers the standing documents (product requirements document or PRD, software design description or SDD with its C4, sequence, state-machine and data-model views, UX/UI design specification, architecture decision record or ADR, repository README), the change records (engineering change record or ECR, issue, pull request, release note), supporting records (roadmap, product feedback analysis, research report, RFC, design proposal, compatibility matrix, assurance assessment, guide) and operations records (runbook, incident record, postmortem). Also owns homes and storage, the quality bar, assurance, the catalog, diagram lifecycle and software types. Use it to choose, write, place or check any of these documents.",
    "path": "plugins/sdlc/skills/artifacts/SKILL.md",
    "group": "sdlc system",
    "constraints": {
@@ -2671,512 +2641,6 @@
    "out_degree": 0
   },
   {
-   "id": "guide-adr",
-   "label": "guide-adr",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing an architecture or product decision record. Covers context, options, decision, consequences, status and supersession.",
-   "path": "plugins/sdlc/skills/guide-adr/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-architecture-views",
-   "label": "guide-architecture-views",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to producing and reviewing C4 and sequence views. Use for system boundaries, actors, responsibilities, directed dependencies, current versus proposed state, request ordering, synchronous versus asynchronous work, failure, retry, recovery and text equivalents.",
-   "path": "plugins/sdlc/skills/guide-architecture-views/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 2,
-   "in_degree": 2,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-assurance-assessment",
-   "label": "guide-assurance-assessment",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a scoped assurance assessment. Covers applicability, service boundary, controls, evidence, gaps, disposition and ownership.",
-   "path": "plugins/sdlc/skills/guide-assurance-assessment/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-compatibility-matrix",
-   "label": "guide-compatibility-matrix",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to producing and reviewing a compatibility matrix. Use for public surfaces, versions, platforms, runtimes, deprecation, migration and consumer evidence across libraries, CLIs and APIs.",
-   "path": "plugins/sdlc/skills/guide-compatibility-matrix/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-data-model",
-   "label": "guide-data-model",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to documenting a logical data model. Covers entities and relationships, ownership, identity and keys, lifecycle, invariants, consistency, retention, access and tenancy, compatibility, evidence and open decisions.",
-   "path": "plugins/sdlc/skills/guide-data-model/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-design-proposal",
-   "label": "guide-design-proposal",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a design proposal. Covers the decision, constraints, affected components, materially different options, linked artifacts, tradeoffs, seam and recommendation.",
-   "path": "plugins/sdlc/skills/guide-design-proposal/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-design-spec",
-   "label": "guide-design-spec",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to producing a design specification that implementation can build and verify from. Covers flows, wireframes, mockups, prototypes, states, content, components, responsiveness, accessibility, motion, assets, handoff and design QA.",
-   "path": "plugins/sdlc/skills/guide-design-spec/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-ecr",
-   "label": "guide-ecr",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing an Engineering Change Record. Covers overview, problem, requirements, solution design, implementation, verification and decisions across a change.",
-   "path": "plugins/sdlc/skills/guide-ecr/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-incident-record",
-   "label": "guide-incident-record",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "maintenance",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing an incident record. Covers impact, severity, ownership, timeline, mitigation, recovery verification, current state and follow-up.",
-   "path": "plugins/sdlc/skills/guide-incident-record/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-issue",
-   "label": "guide-issue",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "implementation",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing an actionable issue. Covers context, intended outcome, scope, acceptance, constraints, verification, dependencies and ownership.",
-   "path": "plugins/sdlc/skills/guide-issue/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-postmortem",
-   "label": "guide-postmortem",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "maintenance",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a blameless postmortem. Covers timeline, contributing conditions, what worked, actions, owners, verification and open questions.",
-   "path": "plugins/sdlc/skills/guide-postmortem/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-pr",
-   "label": "guide-pr",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "testing",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a pull request description. Covers why, what changed, design impact, validation, risk, release and reviewer links.",
-   "path": "plugins/sdlc/skills/guide-pr/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-prd",
-   "label": "guide-prd",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "planning",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a product brief or PRD. Covers problem, audience, outcome, scope, success signal, constraints, evidence and open decisions.",
-   "path": "plugins/sdlc/skills/guide-prd/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-product-feedback-analysis",
-   "label": "guide-product-feedback-analysis",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a product feedback analysis. Covers the decision question, scope, evidence limits, said versus did, findings, competing explanations, implications and open gaps.",
-   "path": "plugins/sdlc/skills/guide-product-feedback-analysis/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-readme",
-   "label": "guide-readme",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a repository README. Covers purpose, audience, quickstart, what it does, open-source adoption, honest claims, docs map, development, support, status and limits.",
-   "path": "plugins/sdlc/skills/guide-readme/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-release-note",
-   "label": "guide-release-note",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "deployment",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a release note or changelog. Covers what shipped, target, changes, migration, compatibility, verification and rollback.",
-   "path": "plugins/sdlc/skills/guide-release-note/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-research-report",
-   "label": "guide-research-report",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a decision-oriented research report. Covers question, recommendation, evidence, alternatives, limits and open decision.",
-   "path": "plugins/sdlc/skills/guide-research-report/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-rfc",
-   "label": "guide-rfc",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing a request for comments or technical proposal. Covers problem, current state, affected components, proposal, alternatives, impact and open decision.",
-   "path": "plugins/sdlc/skills/guide-rfc/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-roadmap",
-   "label": "guide-roadmap",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "planning",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to writing and reviewing a strategic or product roadmap. Covers outcomes and evidence, Now/Next/Later horizons, confidence, dependencies, capacity, sequencing, explicit deferrals, status, review cadence and common failures.",
-   "path": "plugins/sdlc/skills/guide-roadmap/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-runbook",
-   "label": "guide-runbook",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "maintenance",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to authoring, exercising and auditing operational runbooks. Covers triggers, prerequisites, diagnosis, mitigation, verification, escalation, recovery, artifact craft and exercise evidence; invoke from design, release, incident response, recovery and operations review as well as runbook maintenance.",
-   "path": "plugins/sdlc/skills/guide-runbook/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 4,
-   "in_degree": 4,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-state-machine",
-   "label": "guide-state-machine",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "design",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to producing and reviewing state machines. Use for states, triggers, guards, terminal states, denied transitions, invariants and concurrent or retried behavior.",
-   "path": "plugins/sdlc/skills/guide-state-machine/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 1,
-   "in_degree": 1,
-   "out_degree": 0
-  },
-  {
-   "id": "guide-system-documentation",
-   "label": "guide-system-documentation",
-   "abstraction": "capability",
-   "kind": "guide",
-   "plugin": "sdlc",
-   "phase": "cross-phase",
-   "pack": "sdlc",
-   "role": "support",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": false,
-   "user_invocable": true,
-   "description": "Guide to discovering, tracing, creating and reviewing the current-system architecture set. Covers evidence, boundaries, responsibilities, runtime behavior, interfaces, deployment, current versus proposed state and document quality.",
-   "path": "plugins/sdlc/skills/guide-system-documentation/SKILL.md",
-   "group": "sdlc guide",
-   "constraints": {
-    "invocation": "model-invoked"
-   },
-   "degree": 2,
-   "in_degree": 2,
-   "out_degree": 0
-  },
-  {
    "id": "harden",
    "label": "harden",
    "abstraction": "capability",
@@ -3264,9 +2728,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 7,
+   "degree": 6,
    "in_degree": 1,
-   "out_degree": 6
+   "out_degree": 5
   },
   {
    "id": "product-direction",
@@ -3517,9 +2981,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 9,
+   "degree": 8,
    "in_degree": 3,
-   "out_degree": 6
+   "out_degree": 5
   },
   {
    "id": "run-operations-review",
@@ -3540,9 +3004,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 4,
+   "degree": 3,
    "in_degree": 0,
-   "out_degree": 4
+   "out_degree": 3
   },
   {
    "id": "run-postmortem",
@@ -3609,9 +3073,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 9,
+   "degree": 8,
    "in_degree": 0,
-   "out_degree": 9
+   "out_degree": 8
   },
   {
    "id": "run-security-maintenance",
@@ -4235,21 +3699,21 @@
    "out_degree": 0
   },
   {
-   "id": "product-brief",
-   "label": "product-brief",
+   "id": "prd",
+   "label": "prd",
    "abstraction": "record",
    "kind": "artifact",
    "plugin": "records",
    "plane": "intent",
    "group": "records",
-   "contract": "contracts/prd.md",
-   "home": "product/project workspace",
-   "guide": "guide-prd",
+   "reference": "types/prd.md",
+   "set": "standing",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/prd.md"
+   "out_degree": 0,
+   "path": "types/prd.md"
   },
   {
    "id": "roadmap",
@@ -4259,14 +3723,14 @@
    "plugin": "records",
    "plane": "intent",
    "group": "records",
-   "contract": "contracts/roadmap.md",
-   "home": "product/project workspace",
-   "guide": "guide-roadmap",
+   "reference": "types/roadmap.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/roadmap.md"
+   "out_degree": 0,
+   "path": "types/roadmap.md"
   },
   {
    "id": "product-feedback-analysis",
@@ -4276,14 +3740,14 @@
    "plugin": "records",
    "plane": "intent",
    "group": "records",
-   "contract": "contracts/product-feedback-analysis.md",
-   "home": "engineering workspace or application docs/product/feedback",
-   "guide": "guide-product-feedback-analysis",
+   "reference": "types/product-feedback-analysis.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/product-feedback-analysis.md"
+   "out_degree": 0,
+   "path": "types/product-feedback-analysis.md"
   },
   {
    "id": "ecr",
@@ -4293,14 +3757,14 @@
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/ecr.md",
-   "home": "engineering workspace",
-   "guide": "guide-ecr",
+   "reference": "types/ecr.md",
+   "set": "change",
+   "home": null,
    "constraints": {},
-   "degree": 16,
+   "degree": 15,
    "in_degree": 15,
-   "out_degree": 1,
-   "path": "contracts/ecr.md"
+   "out_degree": 0,
+   "path": "types/ecr.md"
   },
   {
    "id": "research-report",
@@ -4310,14 +3774,14 @@
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/research-report.md",
-   "home": "engineering workspace",
-   "guide": "guide-research-report",
+   "reference": "types/research-report.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/research-report.md"
+   "out_degree": 0,
+   "path": "types/research-report.md"
   },
   {
    "id": "rfc",
@@ -4327,14 +3791,14 @@
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/rfc.md",
-   "home": "engineering workspace or docs/rfcs",
-   "guide": "guide-rfc",
+   "reference": "types/rfc.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/rfc.md"
+   "out_degree": 0,
+   "path": "types/rfc.md"
   },
   {
    "id": "design-proposal",
@@ -4344,31 +3808,31 @@
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/design-proposal.md",
-   "home": "ECR section, RFC or linked design record",
-   "guide": "guide-design-proposal",
+   "reference": "types/design-proposal.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/design-proposal.md"
+   "out_degree": 0,
+   "path": "types/design-proposal.md"
   },
   {
-   "id": "design-specification",
-   "label": "design-specification",
+   "id": "design-spec",
+   "label": "design-spec",
    "abstraction": "record",
    "kind": "artifact",
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/design-spec.md",
-   "home": "design workspace or application design docs",
-   "guide": "guide-design-spec",
+   "reference": "types/design-spec.md",
+   "set": "standing",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/design-spec.md"
+   "out_degree": 0,
+   "path": "types/design-spec.md"
   },
   {
    "id": "issue",
@@ -4378,48 +3842,48 @@
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/issue.md",
-   "home": "configured tracker",
-   "guide": "guide-issue",
+   "reference": "types/issue.md",
+   "set": "change",
+   "home": null,
    "constraints": {},
-   "degree": 5,
+   "degree": 4,
    "in_degree": 4,
-   "out_degree": 1,
-   "path": "contracts/issue.md"
+   "out_degree": 0,
+   "path": "types/issue.md"
   },
   {
-   "id": "pull-request",
-   "label": "pull-request",
+   "id": "pr",
+   "label": "pr",
    "abstraction": "record",
    "kind": "artifact",
    "plugin": "records",
    "plane": "coordination",
    "group": "records",
-   "contract": "contracts/pr.md",
-   "home": "git provider",
-   "guide": "guide-pr",
+   "reference": "types/pr.md",
+   "set": "change",
+   "home": null,
    "constraints": {},
-   "degree": 4,
+   "degree": 3,
    "in_degree": 3,
-   "out_degree": 1,
-   "path": "contracts/pr.md"
+   "out_degree": 0,
+   "path": "types/pr.md"
   },
   {
-   "id": "architecture-set",
-   "label": "architecture-set",
+   "id": "sdd",
+   "label": "sdd",
    "abstraction": "record",
    "kind": "artifact",
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/architecture-set.md",
-   "home": "application docs/architecture",
-   "guide": "guide-system-documentation",
+   "reference": "types/sdd.md",
+   "set": "standing",
+   "home": null,
    "constraints": {},
-   "degree": 1,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 1,
-   "path": "contracts/architecture-set.md"
+   "out_degree": 0,
+   "path": "types/sdd.md"
   },
   {
    "id": "data-model",
@@ -4429,14 +3893,14 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/data-model.md",
-   "home": "application docs/architecture or database workspace",
-   "guide": "guide-data-model",
+   "reference": "types/data-model.md",
+   "set": "part",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/data-model.md"
+   "out_degree": 0,
+   "path": "types/data-model.md"
   },
   {
    "id": "c4-view",
@@ -4446,14 +3910,14 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/c4-view.md",
-   "home": "architecture set or proposed design record",
-   "guide": "guide-architecture-views",
+   "reference": "types/c4-view.md",
+   "set": "part",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/c4-view.md"
+   "out_degree": 0,
+   "path": "types/c4-view.md"
   },
   {
    "id": "sequence-view",
@@ -4463,14 +3927,14 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/sequence-view.md",
-   "home": "architecture set or proposed design record",
-   "guide": "guide-architecture-views",
+   "reference": "types/sequence-view.md",
+   "set": "part",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/sequence-view.md"
+   "out_degree": 0,
+   "path": "types/sequence-view.md"
   },
   {
    "id": "state-machine",
@@ -4480,14 +3944,14 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/state-machine.md",
-   "home": "design record or architecture set",
-   "guide": "guide-state-machine",
+   "reference": "types/state-machine.md",
+   "set": "part",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/state-machine.md"
+   "out_degree": 0,
+   "path": "types/state-machine.md"
   },
   {
    "id": "compatibility-matrix",
@@ -4497,31 +3961,31 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/compatibility-matrix.md",
-   "home": "repository docs or release notes",
-   "guide": "guide-compatibility-matrix",
+   "reference": "types/compatibility-matrix.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/compatibility-matrix.md"
+   "out_degree": 0,
+   "path": "types/compatibility-matrix.md"
   },
   {
-   "id": "decision-record",
-   "label": "decision-record",
+   "id": "adr",
+   "label": "adr",
    "abstraction": "record",
    "kind": "artifact",
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/adr.md",
-   "home": "docs/decisions",
-   "guide": "guide-adr",
+   "reference": "types/adr.md",
+   "set": "standing",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/adr.md"
+   "out_degree": 0,
+   "path": "types/adr.md"
   },
   {
    "id": "assurance-assessment",
@@ -4531,14 +3995,14 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/assurance-assessment.md",
-   "home": "engineering or compliance workspace",
-   "guide": "guide-assurance-assessment",
+   "reference": "types/assurance-assessment.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/assurance-assessment.md"
+   "out_degree": 0,
+   "path": "types/assurance-assessment.md"
   },
   {
    "id": "runbook",
@@ -4548,14 +4012,14 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": "contracts/runbook.md",
-   "home": "operations repository or docs/operations",
-   "guide": "guide-runbook",
+   "reference": "types/runbook.md",
+   "set": "operations",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/runbook.md"
+   "out_degree": 0,
+   "path": "types/runbook.md"
   },
   {
    "id": "api-reference",
@@ -4565,9 +4029,9 @@
    "plugin": "records",
    "plane": "system",
    "group": "records",
-   "contract": null,
+   "reference": null,
+   "set": "supporting",
    "home": "generated contract plus docs index",
-   "guide": null,
    "constraints": {},
    "degree": 0,
    "in_degree": 0,
@@ -4582,14 +4046,14 @@
    "plugin": "records",
    "plane": "impl",
    "group": "records",
-   "contract": "contracts/work-product.md",
-   "home": "application repository",
-   "guide": null,
+   "reference": "types/work-product.md",
+   "set": "implementation",
+   "home": null,
    "constraints": {},
    "degree": 6,
    "in_degree": 6,
    "out_degree": 0,
-   "path": "contracts/work-product.md"
+   "path": "types/work-product.md"
   },
   {
    "id": "release-note",
@@ -4599,14 +4063,14 @@
    "plugin": "records",
    "plane": "delivery",
    "group": "records",
-   "contract": "contracts/release-note.md",
-   "home": "git provider release or CHANGELOG",
-   "guide": "guide-release-note",
+   "reference": "types/release-note.md",
+   "set": "change",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/release-note.md"
+   "out_degree": 0,
+   "path": "types/release-note.md"
   },
   {
    "id": "deployment-record",
@@ -4616,9 +4080,9 @@
    "plugin": "records",
    "plane": "delivery",
    "group": "records",
-   "contract": null,
+   "reference": null,
+   "set": "operations",
    "home": "delivery/operations home",
-   "guide": null,
    "constraints": {},
    "degree": 1,
    "in_degree": 1,
@@ -4633,14 +4097,14 @@
    "plugin": "records",
    "plane": "delivery",
    "group": "records",
-   "contract": "contracts/incident-record.md",
-   "home": "incident tool or operations workspace",
-   "guide": "guide-incident-record",
+   "reference": "types/incident-record.md",
+   "set": "operations",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/incident-record.md"
+   "out_degree": 0,
+   "path": "types/incident-record.md"
   },
   {
    "id": "postmortem",
@@ -4650,14 +4114,14 @@
    "plugin": "records",
    "plane": "delivery",
    "group": "records",
-   "contract": "contracts/postmortem.md",
-   "home": "operations/documentation home",
-   "guide": "guide-postmortem",
+   "reference": "types/postmortem.md",
+   "set": "operations",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/postmortem.md"
+   "out_degree": 0,
+   "path": "types/postmortem.md"
   },
   {
    "id": "repository-readme",
@@ -4667,14 +4131,14 @@
    "plugin": "records",
    "plane": "entry",
    "group": "records",
-   "contract": "contracts/repository-readme.md",
-   "home": "repository root",
-   "guide": "guide-readme",
+   "reference": "types/repository-readme.md",
+   "set": "standing",
+   "home": null,
    "constraints": {},
-   "degree": 2,
+   "degree": 1,
    "in_degree": 1,
-   "out_degree": 1,
-   "path": "contracts/repository-readme.md"
+   "out_degree": 0,
+   "path": "types/repository-readme.md"
   },
   {
    "id": "guide",
@@ -4684,14 +4148,14 @@
    "plugin": "records",
    "plane": "entry",
    "group": "records",
-   "contract": "contracts/guide.md",
-   "home": "docs/guides or docs site",
-   "guide": null,
+   "reference": "types/guide.md",
+   "set": "supporting",
+   "home": null,
    "constraints": {},
    "degree": 0,
    "in_degree": 0,
    "out_degree": 0,
-   "path": "contracts/guide.md"
+   "path": "types/guide.md"
   },
   {
    "id": "glossary",
@@ -4701,9 +4165,9 @@
    "plugin": "records",
    "plane": "entry",
    "group": "records",
-   "contract": null,
-   "home": "docs/glossary or docs site",
-   "guide": null,
+   "reference": null,
+   "set": "part",
+   "home": "SDD glossary chapter, docs/glossary.md or docs site",
    "constraints": {},
    "degree": 0,
    "in_degree": 0,
@@ -5029,7 +4493,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-    "line": 105
+    "line": 104
    },
    "note": "linked capability"
   },
@@ -5160,19 +4624,6 @@
    "provenance": {
     "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
     "line": 97
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->guide-runbook",
-   "source": "run-production-readiness-review",
-   "target": "guide-runbook",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 99
    },
    "note": "linked capability"
   },
@@ -5308,18 +4759,6 @@
    "id": "compose:catalog:plan->product-direction",
    "source": "plan",
    "target": "product-direction",
-   "relation": "compose",
-   "mechanism": "catalog",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 12
-   }
-  },
-  {
-   "id": "compose:catalog:plan->guide-system-documentation",
-   "source": "plan",
-   "target": "guide-system-documentation",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -5517,7 +4956,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -5529,19 +4968,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
-   }
-  },
-  {
-   "id": "compose:catalog:run-incident-response->guide-runbook",
-   "source": "run-incident-response",
-   "target": "guide-runbook",
-   "relation": "compose",
-   "mechanism": "catalog",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -5553,7 +4980,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -5565,7 +4992,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 69
+    "line": 67
    }
   },
   {
@@ -5577,7 +5004,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 69
+    "line": 67
    }
   },
   {
@@ -5589,19 +5016,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 70
-   }
-  },
-  {
-   "id": "compose:catalog:run-operations-review->guide-runbook",
-   "source": "run-operations-review",
-   "target": "guide-runbook",
-   "relation": "compose",
-   "mechanism": "catalog",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 70
+    "line": 68
    }
   },
   {
@@ -5613,7 +5028,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 71
+    "line": 69
    }
   },
   {
@@ -5625,7 +5040,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 71
+    "line": 69
    }
   },
   {
@@ -5677,9 +5092,9 @@
    }
   },
   {
-   "id": "produces:catalog:plan->product-brief",
+   "id": "produces:catalog:plan->prd",
    "source": "plan",
-   "target": "product-brief",
+   "target": "prd",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -5713,9 +5128,9 @@
    }
   },
   {
-   "id": "produces:catalog:design->decision-record",
+   "id": "produces:catalog:design->adr",
    "source": "design",
-   "target": "decision-record",
+   "target": "adr",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -5785,9 +5200,9 @@
    }
   },
   {
-   "id": "produces:catalog:develop->pull-request",
+   "id": "produces:catalog:develop->pr",
    "source": "develop",
-   "target": "pull-request",
+   "target": "pr",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -5821,9 +5236,9 @@
    }
   },
   {
-   "id": "produces:catalog:implement->pull-request",
+   "id": "produces:catalog:implement->pr",
    "source": "implement",
-   "target": "pull-request",
+   "target": "pr",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -5941,9 +5356,9 @@
    }
   },
   {
-   "id": "produces:catalog:fix->pull-request",
+   "id": "produces:catalog:fix->pr",
    "source": "fix",
-   "target": "pull-request",
+   "target": "pr",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -6045,7 +5460,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -6057,7 +5472,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -6069,7 +5484,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 69
+    "line": 67
    }
   },
   {
@@ -6081,7 +5496,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 70
+    "line": 68
    }
   },
   {
@@ -6093,7 +5508,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 70
+    "line": 68
    }
   },
   {
@@ -6105,13 +5520,13 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 71
+    "line": 69
    }
   },
   {
-   "id": "produces:catalog:design->design-specification",
+   "id": "produces:catalog:design->design-spec",
    "source": "design",
-   "target": "design-specification",
+   "target": "design-spec",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -6211,282 +5626,6 @@
     "line": 0
    },
    "note": "curated from the catalog target-view prose"
-  },
-  {
-   "id": "guided-by:registry:product-brief->guide-prd",
-   "source": "product-brief",
-   "target": "guide-prd",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:roadmap->guide-roadmap",
-   "source": "roadmap",
-   "target": "guide-roadmap",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:product-feedback-analysis->guide-product-feedback-analysis",
-   "source": "product-feedback-analysis",
-   "target": "guide-product-feedback-analysis",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:ecr->guide-ecr",
-   "source": "ecr",
-   "target": "guide-ecr",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:research-report->guide-research-report",
-   "source": "research-report",
-   "target": "guide-research-report",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:rfc->guide-rfc",
-   "source": "rfc",
-   "target": "guide-rfc",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:design-proposal->guide-design-proposal",
-   "source": "design-proposal",
-   "target": "guide-design-proposal",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:design-specification->guide-design-spec",
-   "source": "design-specification",
-   "target": "guide-design-spec",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:issue->guide-issue",
-   "source": "issue",
-   "target": "guide-issue",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:pull-request->guide-pr",
-   "source": "pull-request",
-   "target": "guide-pr",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:architecture-set->guide-system-documentation",
-   "source": "architecture-set",
-   "target": "guide-system-documentation",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:data-model->guide-data-model",
-   "source": "data-model",
-   "target": "guide-data-model",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:c4-view->guide-architecture-views",
-   "source": "c4-view",
-   "target": "guide-architecture-views",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:sequence-view->guide-architecture-views",
-   "source": "sequence-view",
-   "target": "guide-architecture-views",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:state-machine->guide-state-machine",
-   "source": "state-machine",
-   "target": "guide-state-machine",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:compatibility-matrix->guide-compatibility-matrix",
-   "source": "compatibility-matrix",
-   "target": "guide-compatibility-matrix",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:decision-record->guide-adr",
-   "source": "decision-record",
-   "target": "guide-adr",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:assurance-assessment->guide-assurance-assessment",
-   "source": "assurance-assessment",
-   "target": "guide-assurance-assessment",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:runbook->guide-runbook",
-   "source": "runbook",
-   "target": "guide-runbook",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:release-note->guide-release-note",
-   "source": "release-note",
-   "target": "guide-release-note",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:incident-record->guide-incident-record",
-   "source": "incident-record",
-   "target": "guide-incident-record",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:postmortem->guide-postmortem",
-   "source": "postmortem",
-   "target": "guide-postmortem",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
-  },
-  {
-   "id": "guided-by:registry:repository-readme->guide-readme",
-   "source": "repository-readme",
-   "target": "guide-readme",
-   "relation": "guided-by",
-   "mechanism": "registry",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
-    "line": 0
-   }
   },
   {
    "id": "handoff:matrix:work:planning->work:requirements",
@@ -6794,7 +5933,7 @@
    "from": "artifacts",
    "to": "system",
    "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-   "line": 18
+   "line": 31
   },
   {
    "from": "design",
@@ -6807,90 +5946,6 @@
    "to": "artifacts",
    "file": "plugins/sdlc/skills/design/SKILL.md",
    "line": 22
-  },
-  {
-   "from": "design",
-   "to": "guide-design-spec",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 31
-  },
-  {
-   "from": "design",
-   "to": "guide-data-model",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 31
-  },
-  {
-   "from": "design",
-   "to": "guide-architecture-views",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 31
-  },
-  {
-   "from": "design",
-   "to": "guide-architecture-views",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 31
-  },
-  {
-   "from": "design",
-   "to": "guide-state-machine",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 31
-  },
-  {
-   "from": "design",
-   "to": "guide-compatibility-matrix",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 31
-  },
-  {
-   "from": "design",
-   "to": "guide-runbook",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 36
-  },
-  {
-   "from": "design",
-   "to": "guide-design-spec",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 66
-  },
-  {
-   "from": "design",
-   "to": "guide-data-model",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 67
-  },
-  {
-   "from": "design",
-   "to": "guide-architecture-views",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 67
-  },
-  {
-   "from": "design",
-   "to": "guide-architecture-views",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 67
-  },
-  {
-   "from": "design",
-   "to": "guide-state-machine",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 67
-  },
-  {
-   "from": "design",
-   "to": "guide-compatibility-matrix",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 69
-  },
-  {
-   "from": "design",
-   "to": "guide-data-model",
-   "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 91
   },
   {
    "from": "design-security",
@@ -6929,58 +5984,10 @@
    "line": 23
   },
   {
-   "from": "design-system",
-   "to": "guide-design-proposal",
-   "file": "plugins/sdlc/skills/design-system/SKILL.md",
-   "line": 37
-  },
-  {
-   "from": "design-system",
-   "to": "guide-architecture-views",
-   "file": "plugins/sdlc/skills/design-system/SKILL.md",
-   "line": 37
-  },
-  {
-   "from": "design-system",
-   "to": "guide-state-machine",
-   "file": "plugins/sdlc/skills/design-system/SKILL.md",
-   "line": 37
-  },
-  {
-   "from": "design-system",
-   "to": "guide-system-documentation",
-   "file": "plugins/sdlc/skills/design-system/SKILL.md",
-   "line": 81
-  },
-  {
    "from": "develop",
    "to": "system",
    "file": "plugins/sdlc/skills/develop/SKILL.md",
    "line": 19
-  },
-  {
-   "from": "develop",
-   "to": "guide-ecr",
-   "file": "plugins/sdlc/skills/develop/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "develop",
-   "to": "guide-prd",
-   "file": "plugins/sdlc/skills/develop/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "develop",
-   "to": "guide-issue",
-   "file": "plugins/sdlc/skills/develop/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "develop",
-   "to": "guide-system-documentation",
-   "file": "plugins/sdlc/skills/develop/SKILL.md",
-   "line": 50
   },
   {
    "from": "develop",
@@ -7008,12 +6015,6 @@
   },
   {
    "from": "domain-modeling",
-   "to": "guide-adr",
-   "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
-   "line": 28
-  },
-  {
-   "from": "domain-modeling",
    "to": "refine",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 30
@@ -7023,12 +6024,6 @@
    "to": "design",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 30
-  },
-  {
-   "from": "domain-modeling",
-   "to": "guide-adr",
-   "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
-   "line": 73
   },
   {
    "from": "domain-modeling",
@@ -7074,45 +6069,9 @@
   },
   {
    "from": "git-contributions",
-   "to": "guide-pr",
-   "file": "plugins/sdlc/skills/git-contributions/SKILL.md",
-   "line": 20
-  },
-  {
-   "from": "git-contributions",
    "to": "project-conventions",
    "file": "plugins/sdlc/skills/git-contributions/SKILL.md",
    "line": 34
-  },
-  {
-   "from": "guide-runbook",
-   "to": "design",
-   "file": "plugins/sdlc/skills/guide-runbook/SKILL.md",
-   "line": 94
-  },
-  {
-   "from": "guide-runbook",
-   "to": "release",
-   "file": "plugins/sdlc/skills/guide-runbook/SKILL.md",
-   "line": 95
-  },
-  {
-   "from": "guide-runbook",
-   "to": "run-incident-response",
-   "file": "plugins/sdlc/skills/guide-runbook/SKILL.md",
-   "line": 96
-  },
-  {
-   "from": "guide-runbook",
-   "to": "run-operations-review",
-   "file": "plugins/sdlc/skills/guide-runbook/SKILL.md",
-   "line": 98
-  },
-  {
-   "from": "guide-system-documentation",
-   "to": "guide-architecture-views",
-   "file": "plugins/sdlc/skills/guide-system-documentation/SKILL.md",
-   "line": 17
   },
   {
    "from": "harden",
@@ -7164,12 +6123,6 @@
   },
   {
    "from": "plan",
-   "to": "guide-ecr",
-   "file": "plugins/sdlc/skills/plan/SKILL.md",
-   "line": 21
-  },
-  {
-   "from": "plan",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/plan/SKILL.md",
    "line": 39
@@ -7185,12 +6138,6 @@
    "to": "system",
    "file": "plugins/sdlc/skills/project-conventions/SKILL.md",
    "line": 21
-  },
-  {
-   "from": "project-conventions",
-   "to": "guide-readme",
-   "file": "plugins/sdlc/skills/project-conventions/SKILL.md",
-   "line": 23
   },
   {
    "from": "project-conventions",
@@ -7248,12 +6195,6 @@
   },
   {
    "from": "refine",
-   "to": "guide-issue",
-   "file": "plugins/sdlc/skills/refine/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "refine",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/refine/SKILL.md",
    "line": 23
@@ -7271,20 +6212,8 @@
    "line": 35
   },
   {
-   "from": "refine",
-   "to": "guide-ecr",
-   "file": "plugins/sdlc/skills/refine/SKILL.md",
-   "line": 48
-  },
-  {
    "from": "release",
    "to": "system",
-   "file": "plugins/sdlc/skills/release/SKILL.md",
-   "line": 21
-  },
-  {
-   "from": "release",
-   "to": "guide-release-note",
    "file": "plugins/sdlc/skills/release/SKILL.md",
    "line": 21
   },
@@ -7293,18 +6222,6 @@
    "to": "system",
    "file": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
    "line": 20
-  },
-  {
-   "from": "requirements-engineering",
-   "to": "guide-ecr",
-   "file": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
-   "line": 22
-  },
-  {
-   "from": "requirements-engineering",
-   "to": "guide-prd",
-   "file": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
-   "line": 22
   },
   {
    "from": "requirements-engineering",
@@ -7332,21 +6249,9 @@
   },
   {
    "from": "research",
-   "to": "guide-research-report",
-   "file": "plugins/sdlc/skills/research/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "research",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/research/SKILL.md",
    "line": 23
-  },
-  {
-   "from": "research",
-   "to": "guide-research-report",
-   "file": "plugins/sdlc/skills/research/SKILL.md",
-   "line": 30
   },
   {
    "from": "research",
@@ -7410,12 +6315,6 @@
   },
   {
    "from": "run-compliance-assessment",
-   "to": "guide-assurance-assessment",
-   "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 24
-  },
-  {
-   "from": "run-compliance-assessment",
    "to": "design-security",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
    "line": 26
@@ -7476,12 +6375,6 @@
   },
   {
    "from": "run-incident-response",
-   "to": "guide-incident-record",
-   "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 20
-  },
-  {
-   "from": "run-incident-response",
    "to": "run-production-readiness-review",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
    "line": 39
@@ -7529,28 +6422,10 @@
    "line": 17
   },
   {
-   "from": "run-postmortem",
-   "to": "guide-postmortem",
-   "file": "plugins/sdlc/skills/run-postmortem/SKILL.md",
-   "line": 19
-  },
-  {
    "from": "run-product-feedback-analysis",
    "to": "system",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
    "line": 21
-  },
-  {
-   "from": "run-product-feedback-analysis",
-   "to": "guide-product-feedback-analysis",
-   "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
-   "line": 21
-  },
-  {
-   "from": "run-product-feedback-analysis",
-   "to": "guide-product-feedback-analysis",
-   "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
-   "line": 65
   },
   {
    "from": "run-product-feedback-analysis",
@@ -7563,12 +6438,6 @@
    "to": "system",
    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
    "line": 21
-  },
-  {
-   "from": "run-production-readiness-review",
-   "to": "guide-assurance-assessment",
-   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-   "line": 89
   },
   {
    "from": "run-security-maintenance",
@@ -7605,12 +6474,6 @@
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/setup/SKILL.md",
    "line": 21
-  },
-  {
-   "from": "setup",
-   "to": "guide-readme",
-   "file": "plugins/sdlc/skills/setup/SKILL.md",
-   "line": 23
   },
   {
    "from": "system",
@@ -7657,12 +6520,6 @@
   {
    "from": "write-spec",
    "to": "refine",
-   "file": "plugins/sdlc/skills/write-spec/SKILL.md",
-   "line": 19
-  },
-  {
-   "from": "write-spec",
-   "to": "guide-ecr",
    "file": "plugins/sdlc/skills/write-spec/SKILL.md",
    "line": 19
   },

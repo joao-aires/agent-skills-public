@@ -192,7 +192,7 @@ The Community candidates above remain references. The MIT better-interface repos
 
 ## Documentation methods
 
-I use technical-writing for cross-type writing craft. The documentation bundle also owns skill and agent-instruction writing: `skill-authoring` is local guidance, while the acquired `writing-for-agents` reference keeps its upstream body and license. The `guide-system-documentation` skill explains current architecture, including structural, runtime, interface and deployment views; design-system owns proposed architecture. The artifact system owns artifact contracts, planes, homes, quality and assurance. The local skills import no upstream resources or invocation controls beyond the declared acquired snapshot.
+I use technical-writing for cross-type writing craft. The documentation bundle also owns skill and agent-instruction writing: `skill-authoring` is local guidance, while the acquired `writing-for-agents` reference keeps its upstream body and license. The software design description reference in `artifacts` explains current architecture, including structural, runtime, interface and deployment views; design-system owns proposed architecture. The artifact system owns artifact contracts, planes, homes, quality and assurance. The local skills import no upstream resources or invocation controls beyond the declared acquired snapshot.
 
 `skill-authoring` is original local guidance for this collection. Its skill anatomy, progressive-disclosure model and authoring loop are informed by Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) and by the pinned `writing-for-agents` reference; the local method adds the repository's capability boundary, knowledge-ownership rule, cross-plugin composition, evaluation and packaging requirements. No upstream text is copied.
 
@@ -278,9 +278,9 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 167 skills: 128 local and 39 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 145 skills: 106 local and 39 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
-Skills carry a small classification layer: `kind` (system, activity, method, workflow, guide or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
+Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
 A plugin represents a useful installation choice. Workflow, application discipline and supporting capability describe its purpose; generic versus technical describes its applicability. These groups do not impose an execution order or dependencies. Installing a technical package makes expertise available without accepting its technology for a project. Keep accepted choices, select matching guidance from actual inventory and retain useful outcomes when optional specialists are absent.
 
@@ -291,7 +291,7 @@ The collection has 9 generic capability packages and 12 optional technical packa
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
 | `strategy` | Generic | 15 | Business strategy triggers, market/competitive/positioning decisions, strategy briefs and local strategy guides. |
-| `sdlc` | Generic | 65 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
+| `sdlc` | Generic | 43 | Full SDLC: activities, artifact model, design-system architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
 | `frontend-development` | Generic | 7 | Integrated interface design, design research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
 | `ai-development` | Generic | 4 | AI application/architecture and protocol design; evaluation methods and programs; AI-specific operating decisions and evidence. |
@@ -349,7 +349,7 @@ Concrete preferences belong in explicitly selected technical guidance or project
 Each row has one owner. Local links lead to source; upstream links lead to the exact acquired revision. Preserve every skill's complete resources, licenses, native controls and scope. The dispositions record the separation of method outcomes from technical implementation; each package is checked independently.
 
 <details>
-<summary>All 167 skills and their current owners</summary>
+<summary>All 145 skills and their current owners</summary>
 
 | Skill | Origin | Plugin |
 | --- | --- | --- |
@@ -385,28 +385,6 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [grill-me](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grill-me) | Upstream | `sdlc` |
 | [grill-with-docs](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/grill-with-docs) | Upstream | `sdlc` |
 | [grilling](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grilling) | Upstream | `sdlc` |
-| [guide-adr](../../plugins/sdlc/skills/guide-adr/SKILL.md) | Local | `sdlc` |
-| [guide-architecture-views](../../plugins/sdlc/skills/guide-architecture-views/SKILL.md) | Local | `sdlc` |
-| [guide-assurance-assessment](../../plugins/sdlc/skills/guide-assurance-assessment/SKILL.md) | Local | `sdlc` |
-| [guide-compatibility-matrix](../../plugins/sdlc/skills/guide-compatibility-matrix/SKILL.md) | Local | `sdlc` |
-| [guide-data-model](../../plugins/sdlc/skills/guide-data-model/SKILL.md) | Local | `sdlc` |
-| [guide-design-proposal](../../plugins/sdlc/skills/guide-design-proposal/SKILL.md) | Local | `sdlc` |
-| [guide-design-spec](../../plugins/sdlc/skills/guide-design-spec/SKILL.md) | Local | `sdlc` |
-| [guide-ecr](../../plugins/sdlc/skills/guide-ecr/SKILL.md) | Local | `sdlc` |
-| [guide-incident-record](../../plugins/sdlc/skills/guide-incident-record/SKILL.md) | Local | `sdlc` |
-| [guide-issue](../../plugins/sdlc/skills/guide-issue/SKILL.md) | Local | `sdlc` |
-| [guide-postmortem](../../plugins/sdlc/skills/guide-postmortem/SKILL.md) | Local | `sdlc` |
-| [guide-pr](../../plugins/sdlc/skills/guide-pr/SKILL.md) | Local | `sdlc` |
-| [guide-prd](../../plugins/sdlc/skills/guide-prd/SKILL.md) | Local | `sdlc` |
-| [guide-product-feedback-analysis](../../plugins/sdlc/skills/guide-product-feedback-analysis/SKILL.md) | Local | `sdlc` |
-| [guide-readme](../../plugins/sdlc/skills/guide-readme/SKILL.md) | Local | `sdlc` |
-| [guide-release-note](../../plugins/sdlc/skills/guide-release-note/SKILL.md) | Local | `sdlc` |
-| [guide-research-report](../../plugins/sdlc/skills/guide-research-report/SKILL.md) | Local | `sdlc` |
-| [guide-rfc](../../plugins/sdlc/skills/guide-rfc/SKILL.md) | Local | `sdlc` |
-| [guide-roadmap](../../plugins/sdlc/skills/guide-roadmap/SKILL.md) | Local | `sdlc` |
-| [guide-runbook](../../plugins/sdlc/skills/guide-runbook/SKILL.md) | Local | `sdlc` |
-| [guide-state-machine](../../plugins/sdlc/skills/guide-state-machine/SKILL.md) | Local | `sdlc` |
-| [guide-system-documentation](../../plugins/sdlc/skills/guide-system-documentation/SKILL.md) | Local | `sdlc` |
 | [harden](../../plugins/sdlc/skills/harden/SKILL.md) | Local | `sdlc` |
 | [implement](../../plugins/sdlc/skills/implement/SKILL.md) | Local | `sdlc` |
 | [improve](../../plugins/sdlc/skills/improve/SKILL.md) | Local | `sdlc` |

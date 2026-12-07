@@ -19,9 +19,9 @@ metadata:
 
 A compliance assessment is a scoped assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It is assurance, named `run-` because it executes a bounded assessment; it does not certify the service, express an audit opinion or replace legal judgment.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Apply the [assurance assessment contract](../artifacts/references/contracts/assurance-assessment.md) for the durable result.
+Read [system](../system/SKILL.md) for scope and stopping point. Apply the [assurance assessment contract](../artifacts/references/types/assurance-assessment.md) for the durable result.
 
-For writing the artifact this method produces, read [guide-assurance-assessment](../guide-assurance-assessment/SKILL.md) for structure, conventions and review.
+For writing the artifact this method produces, read [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for structure, conventions and review.
 
 [Design security](../design-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This skill owns applicability, control and evidence mapping, and the assessment disposition.
 

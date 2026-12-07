@@ -74,7 +74,7 @@ Use [design](../plugins/sdlc/skills/design/SKILL.md) to settle a consequential c
 
 For a consequential choice, produce at least three materially different options using the [option set](../plugins/sdlc/skills/design/references/option-set.md), and represent each for its type. Use wireframes or prototypes for UI. Use contracts, sequences, C4 views or a data model for services. Use context and evaluation plans for AI. Use public-surface and compatibility views for libraries. When types meet, decide the seam once — contract, error and denial mapping, pagination, authority, retry and compatibility — instead of duplicating it.
 
-Record the decision in the [design proposal](../plugins/sdlc/skills/artifacts/references/contracts/design-proposal.md) as ECR §4, an RFC or a linked design record. Validate with [design validation](../plugins/sdlc/skills/design/references/design-validation.md) when uncertainty is material, and hand off through [design review](../plugins/sdlc/skills/design/references/design-review.md).
+Record the decision in the [design proposal](../plugins/sdlc/skills/artifacts/references/types/design-proposal.md) as ECR §4, an RFC or a linked design record. Validate with [design validation](../plugins/sdlc/skills/design/references/design-validation.md) when uncertainty is material, and hand off through [design review](../plugins/sdlc/skills/design/references/design-review.md).
 
 Design may run in parallel with requirements or implementation. A greenfield design can be entirely proposed with no implementation. Label assumed technology as assumed. A trivial local fix does not need a comprehensive design document.
 
@@ -94,7 +94,7 @@ Start with [release](../plugins/sdlc/skills/release/SKILL.md). [CI/CD pipeline d
 
 Maintenance has four complementary responsibilities: **respond and restore**, **reliability and signals**, **learn and prevent**, and **maintain and evolve**. They are not substeps of `improve`.
 
-- Respond to incidents with [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), recovery methods and [guide-runbook](../plugins/sdlc/skills/guide-runbook/SKILL.md), then learn through [run-postmortem](../plugins/sdlc/skills/run-postmortem/SKILL.md).
+- Respond to incidents with [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), recovery methods and [runbook reference](../plugins/sdlc/skills/artifacts/references/types/runbook.md), then learn through [run-postmortem](../plugins/sdlc/skills/run-postmortem/SKILL.md).
 - Manage [reliability](../plugins/sdlc/skills/design-system/references/reliability.md), [observability](../plugins/sdlc/skills/design-system/references/observability-and-monitoring.md), capacity, cost, vulnerabilities and credentials through the matching activities.
 - Use `improve` and `run-dependency-maintenance` for evolution and upkeep.
 - Feed operating evidence back into requirements, design and testing.
@@ -106,7 +106,7 @@ Maintenance has four complementary responsibilities: **respond and restore**, **
 - **Feedback.** [run-product-feedback-analysis](../plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md) evaluates existing user evidence and records a product-feedback analysis for product direction. Incident learning covers reliability and can also expose missing requirements or design protections.
 - **Consequential findings.** Follow the [shared decision policy](../plugins/sdlc/skills/system/references/authority.md#consequential-findings) and continue independent authorized work. Do not invent acceptance or account permissions.
 
-[Technical writing](../plugins/documentation/skills/technical-writing/SKILL.md) supplies cross-type writing craft and reader review. [Writing for agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) supplies instruction structure for skills and agent-facing documents. [Guide to system documentation](../plugins/sdlc/skills/guide-system-documentation/SKILL.md) explains structural/runtime/interface/deployment views with source evidence. The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns artifact contracts, homes, quality and assurance. Design-system owns design choices.
+[Technical writing](../plugins/documentation/skills/technical-writing/SKILL.md) supplies cross-type writing craft and reader review. [Writing for agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) supplies instruction structure for skills and agent-facing documents. [Guide to system documentation](../plugins/sdlc/skills/artifacts/references/types/sdd.md) explains structural/runtime/interface/deployment views with source evidence. The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns artifact contracts, homes, quality and assurance. Design-system owns design choices.
 
 ## Roles across the phases
 

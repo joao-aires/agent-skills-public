@@ -40,7 +40,7 @@ For each material relationship, state:
 - the compatibility and deprecation expectation between the two sides;
 - quotas, identity, network reachability and provider boundaries that constrain the interaction.
 
-For system-to-system interaction, the architectural decision is the purpose, authority and failure contract. Protocol-level shape belongs to the protocol owner once the seam is accepted. Use a proposed C4 context or container view for the macro structure and a sequence view only for the interactions a reviewer cannot judge from text; read [C4](../../guide-architecture-views/SKILL.md) and [sequence](../../guide-architecture-views/SKILL.md) for structure.
+For system-to-system interaction, the architectural decision is the purpose, authority and failure contract. Protocol-level shape belongs to the protocol owner once the seam is accepted. Use a proposed C4 context or container view for the macro structure and a sequence view only for the interactions a reviewer cannot judge from text; read [C4](../../artifacts/references/types/c4-view.md) and [sequence](../../artifacts/references/types/c4-view.md) for structure.
 
 ## Decide what is expensive to reverse
 
@@ -109,7 +109,7 @@ For each option, make the architectural consequence visible:
 - the operating and team burden it implies;
 - the evidence that would demonstrate it works, and the evidence still missing.
 
-Record the recommendation, the rejected alternatives and the revisit trigger in the [design proposal](../../artifacts/references/contracts/design-proposal.md). When the decision needs its own durable memory, use an [ADR](../../guide-adr/SKILL.md) and link it rather than duplicating the same decision in both places.
+Record the recommendation, the rejected alternatives and the revisit trigger in the [design proposal](../../artifacts/references/types/design-proposal.md). When the decision needs its own durable memory, use an [ADR](../../artifacts/references/types/adr.md) and link it rather than duplicating the same decision in both places.
 
 ## Evidence and completion
 

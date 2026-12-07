@@ -73,7 +73,7 @@ prompts:
       boundary. Do not deploy or change application code.
     expect:
       activity: release
-      expertise: [guide-release-note, ci-cd-pipelines]
+      expertise: [artifacts, ci-cd-pipelines]
     anti: [implement, design]
 
   - id: incident-checkout-errors
@@ -195,7 +195,7 @@ prompts:
       they imply. Do not re-contact users or invent data.
     expect:
       activity: run-product-feedback-analysis
-      expertise: [guide-product-feedback-analysis, research]
+      expertise: [artifacts, research]
     anti: [plan, implement]
 
   - id: readiness-billing-launch
@@ -206,7 +206,7 @@ prompts:
       not deploy or authorize deployment.
     expect:
       activity: run-production-readiness-review
-      expertise: [guide-assurance-assessment, saas-readiness]
+      expertise: [artifacts, saas-readiness]
     anti: [release, implement]
 
   - id: near-miss-defined-dry-run
@@ -295,7 +295,7 @@ prompts:
       implement the migration.
     expect:
       activity: design
-      expertise: [guide-architecture-views, event-driven-design]
+      expertise: [artifacts, event-driven-design]
     anti: [implement, release]
 
   - id: operations-cost-review
@@ -339,5 +339,5 @@ prompts:
       is actually done before calling it complete.
     expect:
       activity: run-postmortem
-      expertise: [guide-postmortem]
+      expertise: [artifacts]
     anti: [implement, fix]

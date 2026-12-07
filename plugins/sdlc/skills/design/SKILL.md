@@ -19,7 +19,7 @@ Design settles a proposed solution before dependent implementation, and stops at
 
 Read [system](../system/SKILL.md) for scope and stopping point. Design produces the question, affected components, materially different options, the linked artifacts a reviewer needs, the tradeoffs and the chosen direction.
 
-Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact homes](../artifacts/references/homes.md) for persistence. Read [software types](../artifacts/references/software-types.md) to decide what evidence the affected components need. Use the [design proposal contract](../artifacts/references/contracts/design-proposal.md) for the record.
+Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact homes](../artifacts/references/homes.md) for persistence. Read [software types](../artifacts/references/software-types.md) to decide what evidence the affected components need. Use the [design proposal contract](../artifacts/references/types/design-proposal.md) for the record.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -28,12 +28,12 @@ When the affected stack, architecture or domain has installed expertise or guida
 | Need | Read |
 | --- | --- |
 | What evidence does this kind of component need? | [Software types](../artifacts/references/software-types.md) |
-| Which guide applies to this artifact? | [Design specification](../guide-design-spec/SKILL.md), [data model](../guide-data-model/SKILL.md), [C4](../guide-architecture-views/SKILL.md), [sequence](../guide-architecture-views/SKILL.md), [state machine](../guide-state-machine/SKILL.md), [compatibility matrix](../guide-compatibility-matrix/SKILL.md) |
+| Which guide applies to this artifact? | [Design specification](../artifacts/references/types/design-spec.md), [data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md), [compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 | How to generate and compare directions | [Option set](references/option-set.md) |
 | How to test the direction before building | [Design validation](references/design-validation.md) |
 | Is the proposal ready to hand off? | [Design review](references/design-review.md) |
-| What must the record contain? | [Design proposal contract](../artifacts/references/contracts/design-proposal.md) |
-| Recovery or operating procedure the design establishes | [Runbook guide](../guide-runbook/SKILL.md) |
+| What must the record contain? | [Design proposal contract](../artifacts/references/types/design-proposal.md) |
+| Recovery or operating procedure the design establishes | [Runbook guide](../artifacts/references/types/runbook.md) |
 | Architecture decisions and boundaries | [design-system](../design-system/SKILL.md) |
 | Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifacts/references/diagram-lifecycle.md) |
 | Parallel design threads and reopens | [Engagement state](../system/references/engagement-state.md) |
@@ -63,10 +63,10 @@ Link the artifacts that let a reviewer judge each option at comparable fidelity:
 
 | Type | Guide |
 | --- | --- |
-| Frontend | [Design specification](../guide-design-spec/SKILL.md) |
-| Backend | [Data model](../guide-data-model/SKILL.md), [C4](../guide-architecture-views/SKILL.md), [sequence](../guide-architecture-views/SKILL.md), [state machine](../guide-state-machine/SKILL.md) |
+| Frontend | [Design specification](../artifacts/references/types/design-spec.md) |
+| Backend | [Data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md) |
 | AI | Use the available AI testing method for the evaluation plan |
-| Library/CLI | [Compatibility matrix](../guide-compatibility-matrix/SKILL.md) |
+| Library/CLI | [Compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 
 Read [software types](../artifacts/references/software-types.md) for the typical artifacts and evidence for each component type. A text description alone is not enough when layout, interaction, contract shape, failure behavior or model quality is the question. Link the artifacts the decision needs. The guide owns structure, notation, fidelity and common failures. Use realistic content and the states that matter: empty, loading, busy, error, denied, stale, conflict.
 
@@ -88,7 +88,7 @@ Develop a representative part far enough to judge the direction. A wireframe may
 
 Start with an operation the service must support. Identify its caller, the data it may access, the checks that permit the action and the stored changes that make the result true. Decide which changes must succeed together and which work can complete later. Explain what the caller can safely infer from success, rejection or timeout.
 
-Follow the operation through repeated requests, partial failure and concurrent changes where they matter. An API shape alone does not settle whether a retry duplicates work or whether an old client still works. Resolve those choices before organizing framework layers. When the change alters durable facts, ownership or their rules, record the logical model with [data model](../guide-data-model/SKILL.md). Physical schema detail stays with database guidance. Use [design-system](../design-system/SKILL.md) for choices that change architectural boundaries.
+Follow the operation through repeated requests, partial failure and concurrent changes where they matter. An API shape alone does not settle whether a retry duplicates work or whether an old client still works. Resolve those choices before organizing framework layers. When the change alters durable facts, ownership or their rules, record the logical model with [data model](../artifacts/references/types/data-model.md). Physical schema detail stays with database guidance. Use [design-system](../design-system/SKILL.md) for choices that change architectural boundaries.
 
 ### AI
 
@@ -104,7 +104,7 @@ Use [design-system](../design-system/SKILL.md) when the change affects boundarie
 
 ## Decide and record
 
-Use the [design proposal contract](../artifacts/references/contracts/design-proposal.md). For a normal change, the ECR solution-design section can hold the proposal. Use an RFC when the proposal needs its own audience or decision process, or a linked design record when the linked artifacts or review justify it.
+Use the [design proposal contract](../artifacts/references/types/design-proposal.md). For a normal change, the ECR solution-design section can hold the proposal. Use an RFC when the proposal needs its own audience or decision process, or a linked design record when the linked artifacts or review justify it.
 
 Record:
 

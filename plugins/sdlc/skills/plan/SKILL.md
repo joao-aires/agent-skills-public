@@ -18,9 +18,9 @@ Decide whether and what to pursue, and stop at the planning decision, its scope 
 
 Read [system](../system/SKILL.md) for scope and stopping point. Use this method for an open decision about pursuing or shaping work. When the outcome and scope are settled and the request is to break delivery into tasks and checks, use [implementation preparation](../system/references/implementation-preparation.md) and stop at the requested breakdown.
 
-For writing the artifact this activity produces, read [guide-ecr](../guide-ecr/SKILL.md) for structure, conventions and review.
+For writing the artifact this activity produces, read [ECR reference](../artifacts/references/types/ecr.md) for structure, conventions and review.
 
-When a current [product feedback analysis](../artifacts/references/contracts/product-feedback-analysis.md) exists, use it as evidence for the planning decision and requirements: link the analysis and the revision used, summarize only the problem, limits, competing explanations and open questions the decision or ECR needs, and do not re-derive the analysis or create a second evidence narrative. Route findings that change product direction to the product owner.
+When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence for the planning decision and requirements: link the analysis and the revision used, summarize only the problem, limits, competing explanations and open questions the decision or ECR needs, and do not re-derive the analysis or create a second evidence narrative. Route findings that change product direction to the product owner.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 

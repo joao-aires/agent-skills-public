@@ -2,7 +2,7 @@
 
 Continuity is the part of reliability that keeps a critical journey available through the loss of a site, region, provider, cluster or dataset. It is a business property, not a backup feature: the plan starts from what users must still be able to do, how much interruption is acceptable and how much recent work may be lost.
 
-An SLO describes normal operation; RTO/RPO bound an interruption. Do not express an RTO as an availability target, and do not treat a successful backup job as recovery evidence. This reference owns the continuity design and the evidence that it works: critical journeys, recovery objectives, dependency order, strategy, failover/failback and exercises. The recovery procedure — backup and restore mechanics, data-integrity proof and the steps an operator follows — is created and exercised through [guide-runbook](../../guide-runbook/SKILL.md); data recovery is not a separate skill.
+An SLO describes normal operation; RTO/RPO bound an interruption. Do not express an RTO as an availability target, and do not treat a successful backup job as recovery evidence. This reference owns the continuity design and the evidence that it works: critical journeys, recovery objectives, dependency order, strategy, failover/failback and exercises. The recovery procedure — backup and restore mechanics, data-integrity proof and the steps an operator follows — is created and exercised through [runbook reference](../../artifacts/references/types/runbook.md); data recovery is not a separate skill.
 
 ## Start from critical journeys
 
@@ -110,7 +110,7 @@ Replication and high availability do not replace backups. Backups must survive t
 - Replicate or escrow keys where data will be restored; a backup that cannot be decrypted is not a recovery point.
 - Rebuild derived state from its source rather than restoring it as truth.
 - Check residency and contractual constraints on every recovery copy and region.
-- Data-integrity proof, restore verification and point-in-time recovery mechanics are execution steps of the recovery procedure; create and exercise them through [guide-runbook](../../guide-runbook/SKILL.md).
+- Data-integrity proof, restore verification and point-in-time recovery mechanics are execution steps of the recovery procedure; create and exercise them through [runbook reference](../../artifacts/references/types/runbook.md).
 
 ## Exercise the plan
 
@@ -143,4 +143,4 @@ Return:
 - replication mode, measured lag and data-protection boundary;
 - exercise plan, last measured result and gaps with owners.
 
-Track **designed**, **exercised** and **verified** separately. Create and exercise the recovery procedure through [guide-runbook](../../guide-runbook/SKILL.md), including restore mechanics and data-integrity proof. A design document is not a tested recovery capability, and a provider's disaster-recovery feature does not set our RTO.
+Track **designed**, **exercised** and **verified** separately. Create and exercise the recovery procedure through [runbook reference](../../artifacts/references/types/runbook.md), including restore mechanics and data-integrity proof. A design document is not a tested recovery capability, and a provider's disaster-recovery feature does not set our RTO.

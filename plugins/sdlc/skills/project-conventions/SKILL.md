@@ -20,7 +20,7 @@ user-invocable: false
 
 Read [system](../system/SKILL.md) for scope and stopping point.
 
-For writing the artifact this activity produces, read [guide-readme](../guide-readme/SKILL.md) for structure, conventions and review.
+For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
 For change-specific ECRs and target design, use [coordination storage](../artifacts/references/storage/coordination.md) to discover an authorized external-to-code engineering folder or document provider and [artifacts](../artifacts/SKILL.md) for contract/content. During **any interactive ECR-producing activity**, if neither an authority nor an explicit inline-only preference exists, ask one storage question with filesystem, existing connected provider and inline-only choices; don't automatically choose a remote service or create arbitrary sibling paths. Once selected and authorized, record a portable discovery pointer in existing project contributor instructions, not a machine-local absolute directory. The app repo retains canonical implemented-state docs. Neither installing the skill nor discovering a repository grants filesystem/provider write access.
 
@@ -67,7 +67,7 @@ Use the relevant backend/frontend/AI skills and installed upstream expertise; do
 Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable artifacts live. The map is project-specific; the resolution method is generic.
 
 - Read `AGENTS.md`, the docs index and the existing layout before proposing a home.
-- List the artifact types the project actually uses: README, guides, product brief, architecture set, ADRs, API reference, runbooks, release notes, code and tests.
+- List the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
 - For each, record the authoritative home, owner, update trigger and access boundary.
 - Put a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`.
 - Start with what exists. Do not create empty folders or a theoretical portfolio.

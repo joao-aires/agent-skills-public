@@ -16,7 +16,7 @@ Run one learning loop for facilitation and follow-up, and stop at supported acti
 
 Read [system](../system/SKILL.md) for scope and stopping point. Reconstruct what happened from evidence, explain the conditions that allowed impact, derive specific actions, and verify them on the real target. The review can establish recovery while leaving part of the cause unknown.
 
-For writing the artifact this activity produces, read [guide-postmortem](../guide-postmortem/SKILL.md) for structure, conventions and review.
+For writing the artifact this activity produces, read [postmortem reference](../artifacts/references/types/postmortem.md) for structure, conventions and review.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -34,7 +34,7 @@ When the affected stack, architecture or domain has installed expertise or guida
 - Define actions with a causal rationale, owner, target and observable completion criterion.
 - Verify the control on the deployed or intended target: regression/fault test, alert delivery, restore exercise, runbook execution or observed invariant.
 - Distinguish proposed, accepted, implementing, locally validated, deployed, outcome-verified, deferred and superseded states.
-- Use the [postmortem contract](../artifacts/references/contracts/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
+- Use the [postmortem contract](../artifacts/references/types/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
 
 ## Completion evidence
 

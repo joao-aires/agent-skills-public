@@ -163,7 +163,7 @@ export function validateMatrix(matrix, skills = loadSkills()) {
       seenExpertise.add(name);
       const skill = skills.get(name);
       if (!skill) errors.push(`${where}: unknown expertise skill ${name}`);
-      else if (skill.kind && !['method', 'workflow', 'guide', 'system'].includes(skill.kind)) {
+      else if (skill.kind && !['method', 'workflow', 'system'].includes(skill.kind)) {
         errors.push(`${where}: ${name} is kind ${skill.kind}, not supporting expertise`);
       }
     }

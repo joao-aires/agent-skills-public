@@ -1,205 +1,241 @@
 {
   "artifacts": [
     {
-      "type": "product-brief",
-      "contract": "contracts/prd.md",
-      "guide": "guide-prd",
+      "type": "prd",
+      "name": "Product requirements document (PRD)",
+      "set": "standing",
       "plane": "intent",
-      "home": "product/project workspace"
+      "holds": "User problem, audience, value, outcomes, scope, non-goals and product risks",
+      "reference": "types/prd.md"
     },
     {
       "type": "roadmap",
-      "contract": "contracts/roadmap.md",
-      "guide": "guide-roadmap",
+      "name": "Roadmap",
+      "set": "supporting",
       "plane": "intent",
-      "home": "product/project workspace"
+      "holds": "Outcomes and sequencing across changes, owners, and proposed versus committed work",
+      "reference": "types/roadmap.md"
     },
     {
       "type": "product-feedback-analysis",
-      "contract": "contracts/product-feedback-analysis.md",
-      "guide": "guide-product-feedback-analysis",
+      "name": "Product feedback analysis",
+      "set": "supporting",
       "plane": "intent",
-      "home": "engineering workspace or application docs/product/feedback"
+      "holds": "Decision question, scoped user evidence, findings, competing explanations and the next decision",
+      "reference": "types/product-feedback-analysis.md"
     },
     {
       "type": "ecr",
-      "contract": "contracts/ecr.md",
-      "guide": "guide-ecr",
+      "name": "Engineering change record (ECR)",
+      "set": "change",
       "plane": "coordination",
-      "home": "engineering workspace"
+      "holds": "One change: scope, requirement deltas, target design, plan, verification and history",
+      "reference": "types/ecr.md"
     },
     {
       "type": "research-report",
-      "contract": "contracts/research-report.md",
-      "guide": "guide-research-report",
+      "name": "Research report",
+      "set": "supporting",
       "plane": "coordination",
-      "home": "engineering workspace"
+      "holds": "Question, recommendation, primary sources, observed evidence, limits and open decisions",
+      "reference": "types/research-report.md"
     },
     {
       "type": "rfc",
-      "contract": "contracts/rfc.md",
-      "guide": "guide-rfc",
+      "name": "RFC",
+      "set": "supporting",
       "plane": "coordination",
-      "home": "engineering workspace or docs/rfcs"
+      "holds": "A proposal with its own audience: current state, target views, alternatives and trade-offs",
+      "reference": "types/rfc.md"
     },
     {
       "type": "design-proposal",
-      "contract": "contracts/design-proposal.md",
-      "guide": "guide-design-proposal",
+      "name": "Design proposal",
+      "set": "supporting",
       "plane": "coordination",
-      "home": "ECR section, RFC or linked design record"
+      "holds": "Question, affected software types, materially different options, seam, trade-offs and decision",
+      "reference": "types/design-proposal.md"
     },
     {
-      "type": "design-specification",
-      "contract": "contracts/design-spec.md",
-      "guide": "guide-design-spec",
+      "type": "design-spec",
+      "name": "UX/UI design specification",
+      "set": "standing",
       "plane": "coordination",
-      "home": "design workspace or application design docs"
+      "holds": "Flows, screens, states, content, components, accessibility, responsive behavior and acceptance",
+      "reference": "types/design-spec.md"
     },
     {
       "type": "issue",
-      "contract": "contracts/issue.md",
-      "guide": "guide-issue",
+      "name": "Issue",
+      "set": "change",
       "plane": "coordination",
-      "home": "configured tracker"
+      "holds": "Work intent, ownership, acceptance, dependencies and evidence link",
+      "reference": "types/issue.md"
     },
     {
-      "type": "pull-request",
-      "contract": "contracts/pr.md",
-      "guide": "guide-pr",
+      "type": "pr",
+      "name": "Pull request",
+      "set": "change",
       "plane": "coordination",
-      "home": "git provider"
+      "holds": "The actual diff, why and what changed, design variation, validation and risk",
+      "reference": "types/pr.md"
     },
     {
-      "type": "architecture-set",
-      "contract": "contracts/architecture-set.md",
-      "guide": "guide-system-documentation",
+      "type": "sdd",
+      "name": "Software design description (SDD)",
+      "set": "standing",
       "plane": "system-knowledge",
-      "home": "application docs/architecture"
+      "holds": "Context, constraints, building blocks, runtime, deployment, cross-cutting concepts, quality and risks",
+      "reference": "types/sdd.md",
+      "companions": [
+        "types/sdd-current-state-mapping.md"
+      ]
     },
     {
       "type": "data-model",
-      "contract": "contracts/data-model.md",
-      "guide": "guide-data-model",
+      "name": "Data model",
+      "set": "part",
       "plane": "system-knowledge",
-      "home": "application docs/architecture or database workspace"
+      "holds": "Entities, relationships, ownership, identity, lifecycle, invariants, retention and evolution of durable data",
+      "reference": "types/data-model.md"
     },
     {
       "type": "c4-view",
-      "contract": "contracts/c4-view.md",
-      "guide": "guide-architecture-views",
+      "name": "C4 view",
+      "set": "part",
       "plane": "system-knowledge",
-      "home": "architecture set or proposed design record"
+      "holds": "Boundary, actors, elements, responsibilities and dependencies at one level",
+      "reference": "types/c4-view.md"
     },
     {
       "type": "sequence-view",
-      "contract": "contracts/sequence-view.md",
-      "guide": "guide-architecture-views",
+      "name": "Sequence view",
+      "set": "part",
       "plane": "system-knowledge",
-      "home": "architecture set or proposed design record"
+      "holds": "Participants, ordering, sync and async work, failure and recovery for one scenario",
+      "reference": "types/sequence-view.md"
     },
     {
       "type": "state-machine",
-      "contract": "contracts/state-machine.md",
-      "guide": "guide-state-machine",
+      "name": "State machine",
+      "set": "part",
       "plane": "system-knowledge",
-      "home": "design record or architecture set"
+      "holds": "States, transitions, guards, invariants and denied paths for an entity or workflow",
+      "reference": "types/state-machine.md"
     },
     {
       "type": "compatibility-matrix",
-      "contract": "contracts/compatibility-matrix.md",
-      "guide": "guide-compatibility-matrix",
+      "name": "Compatibility matrix",
+      "set": "supporting",
       "plane": "system-knowledge",
-      "home": "repository docs or release notes"
+      "holds": "Supported versions, platforms, runtimes and consumer combinations with evidence",
+      "reference": "types/compatibility-matrix.md"
     },
     {
-      "type": "decision-record",
-      "contract": "contracts/adr.md",
-      "guide": "guide-adr",
+      "type": "adr",
+      "name": "Architecture decision record (ADR)",
+      "set": "standing",
       "plane": "system-knowledge",
-      "home": "docs/decisions"
+      "holds": "One consequential decision: context, options, decision, consequences and status",
+      "reference": "types/adr.md"
     },
     {
       "type": "assurance-assessment",
-      "contract": "contracts/assurance-assessment.md",
-      "guide": "guide-assurance-assessment",
+      "name": "Assurance assessment",
+      "set": "supporting",
       "plane": "system-knowledge",
-      "home": "engineering or compliance workspace"
+      "holds": "Applicability, scope, controls, evidence, gaps and disposition",
+      "reference": "types/assurance-assessment.md"
     },
     {
       "type": "runbook",
-      "contract": "contracts/runbook.md",
-      "guide": "guide-runbook",
+      "name": "Runbook",
+      "set": "operations",
       "plane": "system-knowledge",
-      "home": "operations repository or docs/operations"
+      "holds": "Trigger, impact, diagnosis, mitigation, verification and escalation for a known condition",
+      "reference": "types/runbook.md",
+      "companions": [
+        "types/runbook-procedures.md"
+      ]
     },
     {
       "type": "api-reference",
-      "contract": null,
-      "guide": null,
+      "name": "API reference and SLO",
+      "set": "supporting",
       "plane": "system-knowledge",
-      "home": "generated contract plus docs index",
-      "guidance": "API/reliability expertise"
+      "holds": "Generated contract or monitored target with owner and evidence",
+      "guidance": "API/reliability expertise",
+      "home": "generated contract plus docs index"
     },
     {
       "type": "work-product",
-      "contract": "contracts/work-product.md",
-      "guide": null,
+      "name": "Work product",
+      "set": "implementation",
       "plane": "implementation",
-      "home": "application repository",
-      "guidance": "language, framework and test guidance"
+      "holds": "Code, tests, migrations and configuration with their evidence",
+      "reference": "types/work-product.md"
     },
     {
       "type": "release-note",
-      "contract": "contracts/release-note.md",
-      "guide": "guide-release-note",
+      "name": "Release note",
+      "set": "change",
       "plane": "delivery",
-      "home": "git provider release or CHANGELOG"
+      "holds": "What shipped, to which target, with migration, verification and recovery",
+      "reference": "types/release-note.md"
     },
     {
       "type": "deployment-record",
-      "contract": null,
-      "guide": null,
+      "name": "Deployment record",
+      "set": "operations",
       "plane": "delivery",
-      "home": "delivery/operations home",
-      "guidance": "delivery method"
+      "holds": "Actual target state, rollout and observed behavior",
+      "guidance": "delivery method",
+      "home": "delivery/operations home"
     },
     {
       "type": "incident-record",
-      "contract": "contracts/incident-record.md",
-      "guide": "guide-incident-record",
+      "name": "Incident record",
+      "set": "operations",
       "plane": "delivery",
-      "home": "incident tool or operations workspace"
+      "holds": "Impact, severity, response, mitigation, recovery and follow-up",
+      "reference": "types/incident-record.md"
     },
     {
       "type": "postmortem",
-      "contract": "contracts/postmortem.md",
-      "guide": "guide-postmortem",
+      "name": "Postmortem",
+      "set": "operations",
       "plane": "delivery",
-      "home": "operations/documentation home"
+      "holds": "Timeline, contributing conditions, actions and their verification",
+      "reference": "types/postmortem.md"
     },
     {
       "type": "repository-readme",
-      "contract": "contracts/repository-readme.md",
-      "guide": "guide-readme",
+      "name": "Repository README",
+      "set": "standing",
       "plane": "entry",
-      "home": "repository root"
+      "holds": "Purpose, quickstart, documentation map, status and limits",
+      "reference": "types/repository-readme.md",
+      "companions": [
+        "types/repository-readme-open-source.md"
+      ]
     },
     {
       "type": "guide",
-      "contract": "contracts/guide.md",
-      "guide": null,
+      "name": "Guide or tutorial",
+      "set": "supporting",
       "plane": "entry",
-      "home": "docs/guides or docs site",
-      "guidance": "technical writing"
+      "holds": "A bounded task or learning path with verification and recovery",
+      "reference": "types/guide.md"
     },
     {
       "type": "glossary",
-      "contract": null,
-      "guide": null,
+      "name": "Glossary",
+      "set": "part",
       "plane": "entry",
-      "home": "docs/glossary or docs site",
-      "guidance": "docs index and technical writing"
+      "holds": "Shared domain and system terms",
+      "guidance": "Chapter 12 of the software design description, or the docs index",
+      "home": "SDD glossary chapter, docs/glossary.md or docs site",
+      "set_label": "Part of the software design description (chapter 12)"
     }
   ]
 }

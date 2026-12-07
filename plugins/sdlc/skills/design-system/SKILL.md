@@ -34,7 +34,7 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 | Cost drivers, unit economics, attribution and exit cost | [Cost planning](references/cost-planning.md) |
 | Signals, SLIs, measurement points and telemetry pipeline boundaries | [Observability and monitoring](references/observability-and-monitoring.md) |
 
-For writing the artifact this activity produces, read [guide-design-proposal](../guide-design-proposal/SKILL.md), [guide-architecture-views](../guide-architecture-views/SKILL.md), [guide-state-machine](../guide-state-machine/SKILL.md) for structure, conventions and review.
+For writing the artifact this activity produces, read [design proposal reference](../artifacts/references/types/design-proposal.md), [C4 view reference](../artifacts/references/types/c4-view.md), [state machine reference](../artifacts/references/types/state-machine.md) for structure, conventions and review.
 
 ## Choose the depth
 
@@ -78,13 +78,13 @@ Requirements own the targets. Design owns the tactics, tradeoffs, delegation and
 
 Use this phase after business/product refinement and before dependent implementation planning. Revisit it when a new feature changes boundaries, persistence, identity, integrations, deployment or important quality attributes. For a small change, a brief assessment of the affected contract can be sufficient. Preserve accepted architecture in existing projects.
 
-Read the product context and repository evidence. Use the [system documentation guide](../guide-system-documentation/SKILL.md) for the current system and seek available security/privacy expertise for authority and data flows. Distinguish the current architecture, proposed changes and unresolved assumptions. Ask about missing product/authority decisions; investigate technical facts and make reversible choices within scope.
+Read the product context and repository evidence. Use the [system documentation guide](../artifacts/references/types/sdd.md) for the current system and seek available security/privacy expertise for authority and data flows. Distinguish the current architecture, proposed changes and unresolved assumptions. Ask about missing product/authority decisions; investigate technical facts and make reversible choices within scope.
 
 ### Compare plausible options
 
 Compare options that differ in a consequential responsibility, such as where state is owned, when work completes, or who operates a dependency. Explain how each option serves the journey under normal operation and under the failures that matter. Include the cost of deployment, diagnosis and recovery, not only implementation convenience.
 
-For a consequential choice, use the [option set](../design/references/option-set.md): at least three materially different options from different lenses, with a linked artifact appropriate to the affected [software type](../artifacts/references/software-types.md). Record the recommendation and the rejected alternatives in the [design proposal](../artifacts/references/contracts/design-proposal.md).
+For a consequential choice, use the [option set](../design/references/option-set.md): at least three materially different options from different lenses, with a linked artifact appropriate to the affected [software type](../artifacts/references/software-types.md). Record the recommendation and the rejected alternatives in the [design proposal](../artifacts/references/types/design-proposal.md).
 
 Recommend the simplest option that satisfies the accepted constraints. A service split should clarify independent ownership or operation; a queue should have a reason for deferring work and a policy for unfinished work; a cache should have an acceptable freshness and failure behavior. Describe what the chosen option makes easier, what it makes harder, and what evidence would cause the decision to be revisited. A named pattern or popular framework does not establish suitability.
 

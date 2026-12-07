@@ -20,14 +20,14 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 
 Existing user evidence that drives a product decision belongs to [run-product-feedback-analysis](../run-product-feedback-analysis/SKILL.md) and its analysis artifact; use a research report for any other bounded inquiry and link the analysis rather than restating it.
 
-Research reduces the uncertainty that blocks a decision. The result is a defensible answer: what the evidence establishes, what it does not, and what the decision owner should do next. The [research report contract](../artifacts/references/contracts/research-report.md) owns the record when one is warranted; [guide-research-report](../guide-research-report/SKILL.md) owns its craft. Use [artifacts](../artifacts/SKILL.md) to choose the record and [artifact homes](../artifacts/references/homes.md) to place it.
+Research reduces the uncertainty that blocks a decision. The result is a defensible answer: what the evidence establishes, what it does not, and what the decision owner should do next. The [research report contract](../artifacts/references/types/research-report.md) owns the record when one is warranted; [research report reference](../artifacts/references/types/research-report.md) owns its craft. Use [artifacts](../artifacts/SKILL.md) to choose the record and [artifact homes](../artifacts/references/homes.md) to place it.
 
 ## Reading path
 
 | Need | Read |
 | --- | --- |
-| What must the report contain? | [Research report contract](../artifacts/references/contracts/research-report.md) |
-| How should it be written and reviewed? | [guide-research-report](../guide-research-report/SKILL.md) |
+| What must the report contain? | [Research report contract](../artifacts/references/types/research-report.md) |
+| How should it be written and reviewed? | [research report reference](../artifacts/references/types/research-report.md) |
 | Source hierarchy, claim table and stopping test | [Investigation notes](references/investigation.md) |
 | Where does the record live? | [Artifact homes](../artifacts/references/homes.md) |
 | What happens to the findings? | [plan](../plan/SKILL.md), [refine](../refine/SKILL.md), [design](../design/SKILL.md) |

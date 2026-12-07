@@ -17,7 +17,7 @@ metadata:
 
 Reduce current user harm and preserve enough evidence to make the next decision, and stop at a supported mitigation or an explicit handoff.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use the [incident record contract](../artifacts/references/contracts/incident-record.md) for the durable record. For writing the artifact this activity produces, read [guide-incident-record](../guide-incident-record/SKILL.md) for structure, conventions and review.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [incident record contract](../artifacts/references/types/incident-record.md) for the durable record. For writing the artifact this activity produces, read [incident record reference](../artifacts/references/types/incident-record.md) for structure, conventions and review.
 
 Establish what is failing now, who is affected, and which parts still work. Compare that impact with available signals so an old alert or a broken telemetry path does not define the incident by itself.
 
@@ -37,7 +37,7 @@ This activity is for active impact. A readiness exercise, procedure rehearsal or
 | Request | Owner |
 | --- | --- |
 | Is this service ready to depend on? | [run-production-readiness-review](../run-production-readiness-review/SKILL.md) |
-| Author, exercise or audit a procedure or runbook | [guide-runbook](../guide-runbook/SKILL.md) |
+| Author, exercise or audit a procedure or runbook | [runbook reference](../artifacts/references/types/runbook.md) |
 | Controlled failure experiment or game day | [testing-resilience](../testing-resilience/SKILL.md) |
 | Recovery design, RTO/RPO, failover and failback | [design-system continuity and DR](../design-system/references/reliability-disaster-recovery.md) |
 | Durable source repair | [fix](../fix/SKILL.md), [harden](../harden/SKILL.md) or [improve](../improve/SKILL.md) |

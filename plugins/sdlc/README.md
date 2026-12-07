@@ -20,7 +20,7 @@ The rest of the plugin is composed from a small set of concepts. Two are core mo
 | **Artifact** | What durable output is produced? | Core model — `artifacts` |
 | **Activity** | What work is requested, and where does it stop? | Core model — `system` |
 | **Method** | What reusable expertise deepens the work? | Supporting capability — TDD, code review, requirements engineering |
-| **Guide** | How should this one artifact be shaped? | Supporting capability — the `guide-*` artifact guides and their review questions |
+| **Type reference** | How should this one artifact be shaped? | Reference files in `artifacts`: one per type, holding its contract, writing guide, readiness checks and example |
 | **Workflow** | What ordered sequence carries the work out? | Composition pattern — e.g. the contribution workflow |
 | **Role** | Who participates? | Dimension — product, implementer, reviewer, operator |
 | **Phase** | Where in the SDLC lifecycle? | Dimension — planning, requirements, design, implementation, testing, deployment, maintenance |
@@ -28,7 +28,7 @@ The rest of the plugin is composed from a small set of concepts. Two are core mo
 | **Home** | Where does the artifact live? | Dimension — engineering workspace, repo, tracker, provider, operations repo |
 | **Evidence** | What supports the claim? | Quality and assurance — quality bar, artifact assurance |
 
-Artifact and activity are the core. Method, guide, workflow, role, phase, home and evidence are not competing top-level systems; they are layers or dimensions applied to those two models.
+Artifact and activity are the core. Method, type reference, workflow, role, phase, home and evidence are not competing top-level systems; they are layers or dimensions applied to those two models.
 
 ### Workflow is a composition, not a third core model
 
@@ -40,7 +40,7 @@ A workflow is an **ordered execution path inside or around an activity**. It is 
 
 `git-contributions` is the clearest workflow-shaped method in the current plugin. It sequences contribution mechanics and produces or updates artifacts, but it does not own the PR artifact. The PR contract owns the reviewer-facing content; the workflow owns the mechanics.
 
-The same distinction applies elsewhere: `release` is an activity, while readiness → promotion → verification → observation is a workflow; `guide-system-documentation` is an artifact guide with a discovery method, while trace → evidence → view is its internal sequence.
+The same distinction applies elsewhere: `release` is an activity, while readiness → promotion → verification → observation is a workflow; the software design description reference carries a discovery companion, while trace → evidence → view is its internal sequence.
 
 If the same ordered sequence is reused across several activities, it can become a formal reference under `system/references/workflows/`. Until then, “workflow” remains a useful label for a method’s internal sequence, not a separate system.
 
@@ -48,7 +48,7 @@ If the same ordered sequence is reused across several activities, it can become 
 
 Skills carry a small classification layer:
 
-- `kind`: `system`, `activity`, `method`, `workflow`, `guide` or `reference`.
+- `kind`: `system`, `activity`, `method`, `workflow` or `reference`.
 - `pack`: `sdlc`, `technical`, `craft` or `product`.
 - `domain`: the owning lifecycle/capability area, such as development, delivery, operations, security, governance, frontend, backend, database, AI, documentation or visualization.
 - `phase`: `planning`, `requirements`, `design`, `implementation`, `testing`, `deployment`, `maintenance` or `cross-phase`.
@@ -93,7 +93,7 @@ An engineering artifact is a durable, addressable unit of engineering intent, kn
 | Field | Question |
 | --- | --- |
 | Identity | What stable name or key identifies it? |
-| Type | ECR, PRD, ADR, issue, PR, architecture set, runbook, code module, test suite, release note, README or guide? |
+| Type | ECR, PRD, ADR, issue, PR, software design description, runbook, code module, test suite, release note, README or guide? |
 | Plane | What is its primary role: intent, coordination, system knowledge, implementation, delivery or entry? |
 | Authority | Is it the source of truth for its concern? |
 | Home | Engineering workspace, application repository, tracker, git provider or operations repository? |
@@ -137,7 +137,7 @@ A plane describes the artifact's primary role. It is **not** a storage bucket.
 | --- | --- | --- | --- |
 | Intent | Why and what to pursue | PRD, roadmap, product feedback analysis, product decision record | Product, leadership |
 | Coordination | Track a change, its decisions and evidence | ECR, research report, RFC, issue, PR | Change participants, reviewers |
-| System knowledge | Explain the implemented system | Architecture set, data model, contracts, API reference, ADRs, runbooks, SLOs | Contributors, operators |
+| System knowledge | Explain the implemented system | Software design description, data model, contracts, API reference, ADRs, runbooks, SLOs | Contributors, operators |
 | Implementation | Build and verify the system | Code, tests, migrations, configuration | Engineers, reviewers |
 | Delivery and operations | Release and operate | Release notes, changelog, deployment records, incidents, postmortems | Operators, maintainers |
 | Entry and knowledge | Help someone start or learn | README, guides, tutorials, glossary, contributor guide | New users, contributors |
@@ -204,7 +204,7 @@ PRD ──informs──▶ ECR ──proposes──▶ RFC
                    ├──implements───▶ code / tests / migration
                    ├──verifies─────▶ CI / runtime evidence
                    ├──projects─────▶ PR
-                   ├──documents────▶ architecture set / runbook
+                   ├──documents────▶ design description / runbook
                    └──releases─────▶ release note
 ```
 
@@ -236,7 +236,7 @@ The shared artifact model. It owns:
 - cross-artifact assurance;
 - the artifact contracts, including the design proposal.
 
-Start at [artifacts](skills/artifacts/SKILL.md). Use the [catalog](skills/artifacts/references/catalog.md) to choose a type, the [homes](skills/artifacts/references/homes.md) reference to resolve a location, the relevant [contract](skills/artifacts/references/contracts/README.md) for content, and the [quality bar](skills/artifacts/references/quality-bar.md) before handoff.
+Start at [artifacts](skills/artifacts/SKILL.md). Use the [catalog](skills/artifacts/references/catalog.md) to choose a type, the [homes](skills/artifacts/references/homes.md) reference to resolve a location, the relevant [contract](skills/artifacts/references/types/README.md) for content, and the [quality bar](skills/artifacts/references/quality-bar.md) before handoff.
 
 ### `system`
 
@@ -256,17 +256,11 @@ Start at [system](skills/system/SKILL.md). Use the [catalog](skills/system/refer
 
 `design` is the design activity. It frames the decision and affected software types, generates three or more materially different options for consequential choices, requires type-appropriate linked artifacts, decides the seam when several types meet, validates the direction when uncertainty is material and hands off without implementing.
 
-Use the [design activity](skills/design/SKILL.md), the [option set](skills/design/references/option-set.md), [design validation](skills/design/references/design-validation.md), [design review](skills/design/references/design-review.md), [software types](skills/artifacts/references/software-types.md) and the [design proposal contract](skills/artifacts/references/contracts/design-proposal.md).
+Use the [design activity](skills/design/SKILL.md), the [option set](skills/design/references/option-set.md), [design validation](skills/design/references/design-validation.md), [design review](skills/design/references/design-review.md), [software types](skills/artifacts/references/software-types.md) and the [design proposal contract](skills/artifacts/references/types/design-proposal.md).
 
-### Artifact guides
+### Artifact type references
 
-Every artifact type has a contract and, where the craft is distinct, a guide. The contract owns lifecycle, authority, maturity, evidence and handoff; the guide owns structure, conventions, examples, common failures and review. The full one-to-one pairing is the [guide registry](skills/artifacts/references/guide-registry.md).
-
-- **Document guides:** `guide-prd`, `guide-roadmap`, `guide-product-feedback-analysis`, `guide-rfc`, `guide-adr`, `guide-ecr`, `guide-design-proposal`, `guide-system-documentation`, `guide-issue`, `guide-pr`, `guide-research-report`, `guide-release-note`, `guide-readme`.
-- **Operational guides:** `guide-runbook`, `guide-incident-record`, `guide-postmortem`, `guide-assurance-assessment`.
-- **Artifact/view guides:** `guide-design-spec`, `guide-data-model`, `guide-architecture-views`, `guide-state-machine`, `guide-compatibility-matrix`.
-
-Each guide can be used inside an activity or requested directly. The guides are self-contained artifact-writing guides; they do not link into the artifact system.
+Every artifact type has one reference in `artifacts` that holds its contract, writing guide, readiness checks and example. The contract parts own lifecycle, authority, maturity, evidence and handoff; the guide parts own structure, conventions, common failures and review. The [catalog](skills/artifacts/references/catalog.md) lists every type with its reference. The former `guide-*` skills are retired; see the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
 
 ### Coordination storage
 
@@ -276,9 +270,9 @@ The storage mechanics for coordination artifacts now live inside `artifacts` und
 
 `project-conventions` owns repository foundations, including the artifact home map. `setup` establishes or verifies the map and records a portable pointer. This is how the phases become aware of placement: setup creates the map, implementation reads it, release updates the mapped records.
 
-### `guide-system-documentation` and `design-system`
+### Software design description and `design-system`
 
-`guide-system-documentation` discovers, documents and reviews the **current** system: entry points, runtime relations, data journeys, deployment topology and the architecture document set. It records each component's [software type](skills/artifacts/references/software-types.md) and constraints in the inventory. `design-system` owns **proposed** design at two depths: strategic architecture design and tactical system design. It uses the [option set](skills/design/references/option-set.md) and records the decision in the [design proposal](skills/artifacts/references/contracts/design-proposal.md). The artifact system owns the architecture-set contract, status, evidence and home. `guide-data-model` owns the data-model artifact — entities, ownership, identity, invariants, retention and evolution. The `database-design` method owns logical and physical data design, migration mechanics and engine behavior; this artifact records the accepted model.
+The [software design description](skills/artifacts/references/types/sdd.md) reference and its [current-state mapping](skills/artifacts/references/types/sdd-current-state-mapping.md) companion cover discovering, documenting and reviewing the **current** system: entry points, runtime relations, data journeys, deployment topology and the architecture document set. It records each component's [software type](skills/artifacts/references/software-types.md) and constraints in the inventory. `design-system` owns **proposed** design at two depths: strategic architecture design and tactical system design. It uses the [option set](skills/design/references/option-set.md) and records the decision in the [design proposal](skills/artifacts/references/types/design-proposal.md). The artifact system owns the software design description's contract, status, evidence and home. The [data model](skills/artifacts/references/types/data-model.md) reference owns the data-model artifact — entities, ownership, identity, invariants, retention and evolution. The `database-design` method owns logical and physical data design, migration mechanics and engine behavior; this artifact records the accepted model.
 
 ### `test`
 
@@ -286,19 +280,19 @@ The storage mechanics for coordination artifacts now live inside `artifacts` und
 
 ### Contribution workflow
 
-`git-contributions` is a workflow-shaped support method. It owns the ordered mechanics: establish the objective worktree, verify and commit, push, and create or update the pull request. It does not own the PR artifact’s content; the [PR contract](skills/artifacts/references/contracts/pr.md) owns the reviewer-facing why, what, design impact, validation at the current head, risk, links and visibility. The workflow produces the artifact; the contract defines it.
+`git-contributions` is a workflow-shaped support method. It owns the ordered mechanics: establish the objective worktree, verify and commit, push, and create or update the pull request. It does not own the PR artifact’s content; the [PR contract](skills/artifacts/references/types/pr.md) owns the reviewer-facing why, what, design impact, validation at the current head, risk, links and visibility. The workflow produces the artifact; the contract defines it.
 
 ### Delivery and operations
 
-`release` owns the delivery activity; the `ci-cd-pipelines` method owns provider-neutral CI/CD stage, artifact-promotion, gate and recovery design, with `tooling-conventions` for the selected provider implementation. `run-production-readiness-review` owns the scoped question of whether a service is ready to be depended on, using assurance evidence without authorizing a release. `application-configuration` owns configuration precedence, typed validation, secret separation and reload behavior. Operations activities cover incident response, security maintenance, operations reviews and postmortems. Observability design, capacity/cost planning and recovery design live in `design-system`; runbooks are created and exercised through `guide-runbook`. `design-system` owns quality-attribute design tactics, including reliability and disaster recovery, through its [quality-attribute references](skills/design-system/references/quality-attributes.md); the observability and monitoring reference owns the signal contract.
+`release` owns the delivery activity; the `ci-cd-pipelines` method owns provider-neutral CI/CD stage, artifact-promotion, gate and recovery design, with `tooling-conventions` for the selected provider implementation. `run-production-readiness-review` owns the scoped question of whether a service is ready to be depended on, using assurance evidence without authorizing a release. `application-configuration` owns configuration precedence, typed validation, secret separation and reload behavior. Operations activities cover incident response, security maintenance, operations reviews and postmortems. Observability design, capacity/cost planning and recovery design live in `design-system`; runbooks follow the [runbook reference](skills/artifacts/references/types/runbook.md). `design-system` owns quality-attribute design tactics, including reliability and disaster recovery, through its [quality-attribute references](skills/design-system/references/quality-attributes.md); the observability and monitoring reference owns the signal contract.
 
 ### Security and governance
 
-`design-security` and `run-compliance-assessment` are assurance **methods**. They attach to the activity that owns the decision and evidence; they do not form a separate phase. Security decisions live in ADR/ECR and verification evidence. Compliance readiness uses the [assurance assessment](skills/artifacts/references/contracts/assurance-assessment.md) contract.
+`design-security` and `run-compliance-assessment` are assurance **methods**. They attach to the activity that owns the decision and evidence; they do not form a separate phase. Security decisions live in ADR/ECR and verification evidence. Compliance readiness uses the [assurance assessment](skills/artifacts/references/types/assurance-assessment.md) contract.
 
 ### Domain methods
 
-Requirements engineering, design-system, guide-system-documentation, security, operations, database, frontend, backend and AI skills own their subject methods. The artifact contracts link to them by capability; the `system` skill composes them without duplicating their content.
+Requirements engineering, design-system, security, operations, database, frontend, backend and AI skills own their subject methods. The artifact contracts link to them by capability; the `system` skill composes them without duplicating their content.
 
 ### Writing craft
 
@@ -310,7 +304,7 @@ Technical writing and agent-instruction craft live in the documentation plugin. 
 
 ## Responsibility map
 
-The conceptual model explains the layers; this map locates them in `sdlc`. It is a map, not a second catalog: choose work from the [activity catalog](skills/system/references/catalog.md) and pair artifacts with guides through the [guide registry](skills/artifacts/references/guide-registry.md).
+The conceptual model explains the layers; this map locates them in `sdlc`. It is a map, not a second catalog: choose work from the [activity catalog](skills/system/references/catalog.md) and choose artifact types from the [artifact catalog](skills/artifacts/references/catalog.md).
 
 | Layer | Owns |
 | --- | --- |
@@ -318,7 +312,6 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | Activities | Requested engagements with a result, stopping point and transitions — see below |
 | Workflows | Ordered sequences requested explicitly — `git-contributions`, `write-spec`, `retro`; acquired `grill-me`, `grill-with-docs`, `grilling`, `to-questionnaire` |
 | Methods | Subject expertise that deepens work without starting an activity — see below |
-| Guides | Artifact craft and review for one artifact type — the `guide-*` class |
 | Acquired methods | Upstream expertise packaged with native controls preserved |
 
 ### Activities
@@ -369,17 +362,12 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `analyze-capacity-cost` | Capacity and cost evidence for operational decisions |
 | `run-compliance-assessment` | Scoped compliance evidence, gaps and disposition |
 
-### Guides
-
-The `guide-*` skills are `kind: guide`. They own structure, conventions, examples, common failures, review and the artifact's reader handoff for their artifact type; the matching [contract](skills/artifacts/references/contracts/README.md) owns lifecycle, authority, maturity, evidence and the phase handoff. Use the [guide registry](skills/artifacts/references/guide-registry.md) rather than this map to select one.
-
 ### Acquired methods
 
 `code-review`, `codebase-design`, `diagnosing-bugs` and `tdd` arrive through Agent Depot with their upstream bodies and native controls. `grill-me`, `grill-with-docs`, `grilling` and `to-questionnaire` are acquired workflows, listed above; they keep their upstream workflow shape and are not local activities. `writing-for-agents` moved to `documentation`, which owns writing craft.
 
 ### Intentional hybrids
 
-- `guide-system-documentation` and `guide-runbook` are guides that also own creation, exercise and review practice for their artifact class. Their `kind` stays `guide`; the work they support remains an activity or method elsewhere.
 - `develop` is a composite engagement activity: it can carry refine, design, implement and verify in one request when implementation is authorized. It is still one activity with one stopping point.
 - `run-compliance-assessment` is an assurance assessment named `run-*`. The name records the operation; its `kind` is `method` because it attaches evidence to the activity that owns the decision.
 
@@ -401,7 +389,7 @@ The `guide-*` skills are `kind: guide`. They own structure, conventions, example
 1. Choose the activity in [system](skills/system/SKILL.md).
 2. Use the [artifact catalog](skills/artifacts/references/catalog.md) to select the ECR and any linked types.
 3. Resolve the ECR home with [artifact homes](skills/artifacts/references/homes.md) and [coordination storage](skills/artifacts/references/storage/coordination.md).
-4. Read the [ECR contract](skills/artifacts/references/contracts/ecr.md).
+4. Read the [ECR contract](skills/artifacts/references/types/ecr.md).
 5. Apply the [quality bar](skills/artifacts/references/quality-bar.md) and [assurance](skills/artifacts/references/assurance.md).
 
 ### For a design decision
@@ -409,14 +397,14 @@ The `guide-*` skills are `kind: guide`. They own structure, conventions, example
 1. Read [software types](skills/artifacts/references/software-types.md) and state the affected components and types, or mark them assumed.
 2. Use the [option set](skills/design/references/option-set.md) for a consequential choice: three or more materially different directions.
 3. Represent each option for its type and decide the seam when several types meet.
-4. Record the result in the [design proposal contract](skills/artifacts/references/contracts/design-proposal.md), as ECR §4, an RFC or a linked design record.
+4. Record the result in the [design proposal contract](skills/artifacts/references/types/design-proposal.md), as ECR §4, an RFC or a linked design record.
 5. Validate with [design validation](skills/design/references/design-validation.md) when uncertainty is material, and hand off through [design review](skills/design/references/design-review.md).
 
 ### For a repository document
 
 1. Read the repository artifact home map.
-2. Choose the type: architecture set, ADR, runbook, README, guide, release note or API reference.
-3. Read its [contract](skills/artifacts/references/contracts/README.md).
+2. Choose the type: software design description, ADR, runbook, README, guide, release note or API reference.
+3. Read its [type reference](skills/artifacts/references/types/README.md).
 4. Use the domain method for the subject and [technical writing](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/documentation/skills/technical-writing/SKILL.md) for craft.
 5. Apply the quality bar and update the map if the type, home or owner changed.
 
@@ -436,7 +424,7 @@ A compact artifact can pass; a long artifact can fail. The test is whether the r
 
 ## Migration
 
-Use `system` for routing, `test` for verification and the repository artifact home map for placement. `guide-system-documentation` explains and records the current system. `writing-for-agents` moved to the documentation bundle; rebuild and reinstall documentation so the skill is discovered from its new owner. For old names and removal notes, see the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
+Use `system` for routing, `test` for verification and the repository artifact home map for placement. The software design description reference explains and records the current system. `writing-for-agents` moved to the documentation bundle; rebuild and reinstall documentation so the skill is discovered from its new owner. For old names and removal notes, see the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
 
 ## MCP connections
 
@@ -465,7 +453,7 @@ Linear also exposes a read-only endpoint at `https://mcp.linear.app/mcp/readonly
 | Type selection and contracts | [artifact catalog](skills/artifacts/references/catalog.md) |
 | Software types and required evidence | [software types](skills/artifacts/references/software-types.md) |
 | Design options, validation and review | [design activity](skills/design/SKILL.md), [option set](skills/design/references/option-set.md), [design validation](skills/design/references/design-validation.md), [design review](skills/design/references/design-review.md) |
-| Design proposal content | [design proposal contract](skills/artifacts/references/contracts/design-proposal.md) |
+| Design proposal content | [design proposal contract](skills/artifacts/references/types/design-proposal.md) |
 | What the next phase needs | [handoff](skills/system/references/handoff.md) |
 | Home resolution and repository map | [artifact homes](skills/artifacts/references/homes.md) |
 | Readiness, consistency and convergence | [artifact assurance](skills/artifacts/references/assurance.md) |

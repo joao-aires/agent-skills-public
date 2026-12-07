@@ -36,6 +36,6 @@ Conditor is the product-development methodology for coding agents. These pages d
 - **Maintaining an artifact:** its contract, its guide and the handoff reference.
 - **Preparing a release:** changelog, release process, then installation and the evaluation limits.
 
-The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifacts/references/guide-registry.md) own artifact types and contract/guide pairing. This page owns only the map of repository documentation.
+The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) and the [type references](../plugins/sdlc/skills/artifacts/references/types/README.md) own artifact types, their contracts and their writing guidance. This page owns only the map of repository documentation.
 
 Status statements describe the repository at the current revision. Evaluation records keep their dates and tested revisions; see [recorded evidence and limits](../evals/README.md#recorded-evidence-and-limits).

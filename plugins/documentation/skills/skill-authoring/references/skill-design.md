@@ -103,7 +103,7 @@ Examples:
 | `release` | Activity | Owns target, authorization, verification and recovery; pipeline design is separate. |
 | `architecture-patterns` | Method | Owns forces, pattern candidates and costs; the architecture decision stays with `design-system`. |
 | `ai-evaluation` | Method | Supplies evaluation program mechanics; the testing activity owns the claim and stopping point. |
-| `guide-ecr` | Guide | Owns the artifact shape; the contract owns required content. |
+| `artifacts` | System | Holds one reference per artifact type, so the activity that writes a document reads one file. |
 | `cli-development` | Method | Owns the command surface; shell implementation and packaging mechanics are separate. |
 
 Use these as shape examples, not templates to copy.
