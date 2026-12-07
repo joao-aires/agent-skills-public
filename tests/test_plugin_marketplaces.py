@@ -67,6 +67,32 @@ class PluginMarketplaceTests(unittest.TestCase):
                 marketplace.write_marketplaces(Path(tmp), 'test', 'Owner')
             self.assertEqual(list(Path(tmp).rglob('marketplace.json')), [])
 
+    def test_repository_catalog_points_at_built_bundles_on_the_distribution_branch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, version in (('strategy', '1.2.0'), ('sdlc', '2.0.0')):
+                (root / 'plugins' / name).mkdir(parents=True)
+                (root / 'plugins' / name / 'plugin.json').write_text(json.dumps(
+                    {'name': name, 'version': version, 'description': f'{name} bundle'}))
+
+            data = marketplace.repository_catalog(root, 'agent-skills-public', 'Owner')
+
+            self.assertEqual(data['owner'], {'name': 'Owner'})
+            self.assertEqual([p['name'] for p in data['plugins']], ['sdlc', 'strategy'])
+            self.assertEqual(data['plugins'][0], {
+                'name': 'sdlc',
+                'source': {'source': 'git-subdir', 'url': marketplace.REPOSITORY_URL,
+                           'path': 'sdlc', 'ref': 'claude-marketplace'},
+                'description': 'sdlc bundle',
+                'version': '2.0.0',
+            })
+
+    def test_committed_repository_catalog_is_current(self):
+        root = Path(__file__).resolve().parents[1]
+        expected = marketplace.render(marketplace.repository_catalog(root, 'agent-skills-public', 'João Aires'))
+        self.assertEqual((root / marketplace.CATALOG).read_text(), expected,
+                         'Regenerate with: python scripts/build_plugin_marketplaces.py --repository .')
+
 
 if __name__ == '__main__':
     unittest.main()
