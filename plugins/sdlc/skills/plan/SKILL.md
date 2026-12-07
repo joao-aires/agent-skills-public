@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use this method 
 
 For writing the artifact this activity produces, read [guide-ecr](../guide-ecr/SKILL.md) for structure, conventions and review.
 
-When a current [product feedback analysis](../artifact-system/references/contracts/product-feedback-analysis.md) exists, use it as evidence for the planning decision and requirements: link the analysis and the revision used, summarize only the problem, limits, competing explanations and open questions the decision or ECR needs, and do not re-derive the analysis or create a second evidence narrative. Route findings that change product direction to the product owner.
+When a current [product feedback analysis](../artifacts/references/contracts/product-feedback-analysis.md) exists, use it as evidence for the planning decision and requirements: link the analysis and the revision used, summarize only the problem, limits, competing explanations and open questions the decision or ECR needs, and do not re-derive the analysis or create a second evidence narrative. Route findings that change product direction to the product owner.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -36,6 +36,6 @@ Recommend proceeding, investigating or deferring. State the evidence behind the 
 
 ## Record the handoff
 
-Use [artifact-system](../artifact-system/SKILL.md) for artifact selection and content/presentation review, and [coordination storage](../artifact-system/references/storage/coordination.md) for discovery and authorized persistence. Resolve the artifact home with [artifact homes](../artifact-system/references/homes.md) before writing. If the repository map is missing or ambiguous, say so rather than choosing an arbitrary path. For a coherent change being carried forward, record the outcome, scope, feasibility and next decision in its ECR or link the existing authority. Keep exploratory ideas together in their existing home until there is a change to carry forward.
+Use [artifacts](../artifacts/SKILL.md) for artifact selection and content/presentation review, and [coordination storage](../artifacts/references/storage/coordination.md) for discovery and authorized persistence. Resolve the artifact home with [artifact homes](../artifacts/references/homes.md) before writing. If the repository map is missing or ambiguous, say so rather than choosing an arbitrary path. For a coherent change being carried forward, record the outcome, scope, feasibility and next decision in its ECR or link the existing authority. Keep exploratory ideas together in their existing home until there is a change to carry forward.
 
 A brief or PRD can serve independent product review. A roadmap can coordinate several changes. A ticket can hand off a concrete feasibility investigation or defined change once its work and acceptance are clear. Use [refine](../refine/SKILL.md) when the intended behavior or acceptance needs definition. A planning request stops at the planning decision and any in-scope handoff.

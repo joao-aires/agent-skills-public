@@ -48,7 +48,7 @@ Rules:
 - a type is recorded only when it changes the evidence;
 - a decision in one thread that changes another reopens the affected thread explicitly.
 
-Read [software types](../../artifact-system/references/software-types.md) for the type evidence and [engagement state](engagement-state.md) for the state block.
+Read [software types](../../artifacts/references/software-types.md) for the type evidence and [engagement state](engagement-state.md) for the state block.
 
 ## Re-entry and reopens
 
@@ -100,7 +100,7 @@ At each handoff, the next activity should be able to identify:
 - the decisions still open and their owners;
 - the next activity and stopping point.
 
-Use the [artifact system](../../artifact-system/SKILL.md) for the artifact contract and [artifact assurance](../../artifact-system/references/assurance.md) for consistency and convergence. Use [implementation preparation](implementation-preparation.md) when implementation needs a dependency-ordered breakdown.
+Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract and [artifact assurance](../../artifacts/references/assurance.md) for consistency and convergence. Use [implementation preparation](implementation-preparation.md) when implementation needs a dependency-ordered breakdown.
 
 ## Proportionality
 

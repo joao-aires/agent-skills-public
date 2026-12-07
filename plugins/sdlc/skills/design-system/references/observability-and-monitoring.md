@@ -25,7 +25,7 @@ A green infrastructure signal is not a green outcome. A correctly rejected inval
 
 ## SLIs and measurement points
 
-An SLI describes what matters independent of a tool; its implementation says how it is observed. Requirements and the [ECR](../../artifact-system/references/contracts/ecr.md) own targets and acceptable error budgets. Read [journey to SLO](journey-to-slo.md) for derivation, arithmetic and worked examples.
+An SLI describes what matters independent of a tool; its implementation says how it is observed. Requirements and the [ECR](../../artifacts/references/contracts/ecr.md) own targets and acceptable error budgets. Read [journey to SLO](journey-to-slo.md) for derivation, arithmetic and worked examples.
 
 For each indicator, decide:
 

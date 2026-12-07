@@ -21,6 +21,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Installation guide adds a compatibility matrix, uninstall guidance and the local helper.
 - The three new references are packaged in the `sdlc` bundle.
 - The activity system skill is renamed `system`. It now also owns the phase handoff matrix, and its reading path lists the delegation, implementation preparation and review findings references. See [migration](docs/migration.md#local-skill-naming).
+- The artifact system skill is renamed `artifacts`. See [migration](docs/migration.md#local-skill-naming).
 
 ## Versioning
 

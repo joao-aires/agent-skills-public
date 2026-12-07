@@ -20,11 +20,11 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "e00b23da",
+  "digest": "10cec3d8",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
-   "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+   "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
    "plugins/sdlc/skills/system/references/handoff.md"
   ]
  },
@@ -327,7 +327,7 @@
   {
    "id": "sdlc system",
    "nodes": [
-    "artifact-system",
+    "artifacts",
     "system"
    ]
   },
@@ -2349,8 +2349,8 @@
    "out_degree": 6
   },
   {
-   "id": "artifact-system",
-   "label": "artifact-system",
+   "id": "artifacts",
+   "label": "artifacts",
    "abstraction": "capability",
    "kind": "system",
    "plugin": "sdlc",
@@ -2362,7 +2362,7 @@
    "explicit": false,
    "user_invocable": false,
    "description": "Maintain engineering artifacts across intent, change, system knowledge, implementation, delivery and entry planes. Use to choose an artifact type, resolve its home, apply its contract and quality bar, and check cross-artifact consistency.",
-   "path": "plugins/sdlc/skills/artifact-system/SKILL.md",
+   "path": "plugins/sdlc/skills/artifacts/SKILL.md",
    "group": "sdlc system",
    "constraints": {
     "invocation": "model-invoked"
@@ -4572,7 +4572,7 @@
    "degree": 0,
    "in_degree": 0,
    "out_degree": 0,
-   "path": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json"
+   "path": "plugins/sdlc/skills/artifacts/references/artifact-registry.json"
   },
   {
    "id": "work-product",
@@ -4623,7 +4623,7 @@
    "degree": 1,
    "in_degree": 1,
    "out_degree": 0,
-   "path": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json"
+   "path": "plugins/sdlc/skills/artifacts/references/artifact-registry.json"
   },
   {
    "id": "incident-record",
@@ -4708,7 +4708,7 @@
    "degree": 0,
    "in_degree": 0,
    "out_degree": 0,
-   "path": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json"
+   "path": "plugins/sdlc/skills/artifacts/references/artifact-registry.json"
   },
   {
    "id": "work:planning",
@@ -5021,22 +5021,22 @@
    "note": "named capability"
   },
   {
-   "id": "compose:section:artifact-system->project-conventions",
-   "source": "artifact-system",
+   "id": "compose:section:artifacts->project-conventions",
+   "source": "artifacts",
    "target": "project-conventions",
    "relation": "compose",
    "mechanism": "section",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/SKILL.md",
+    "file": "plugins/sdlc/skills/artifacts/SKILL.md",
     "line": 105
    },
    "note": "linked capability"
   },
   {
-   "id": "compose:section:develop->artifact-system",
+   "id": "compose:section:develop->artifacts",
    "source": "develop",
-   "target": "artifact-system",
+   "target": "artifacts",
    "relation": "compose",
    "mechanism": "section",
    "confidence": "declared",
@@ -5086,9 +5086,9 @@
    "note": "linked capability"
   },
   {
-   "id": "compose:section:git-contributions->artifact-system",
+   "id": "compose:section:git-contributions->artifacts",
    "source": "git-contributions",
-   "target": "artifact-system",
+   "target": "artifacts",
    "relation": "compose",
    "mechanism": "section",
    "confidence": "declared",
@@ -5138,9 +5138,9 @@
    "note": "router skill"
   },
   {
-   "id": "compose:section:release->artifact-system",
+   "id": "compose:section:release->artifacts",
    "source": "release",
-   "target": "artifact-system",
+   "target": "artifacts",
    "relation": "compose",
    "mechanism": "section",
    "confidence": "declared",
@@ -5255,9 +5255,9 @@
    "note": "linked capability"
   },
   {
-   "id": "compose:section:test->artifact-system",
+   "id": "compose:section:test->artifacts",
    "source": "test",
-   "target": "artifact-system",
+   "target": "artifacts",
    "relation": "compose",
    "mechanism": "section",
    "confidence": "declared",
@@ -5293,9 +5293,9 @@
    }
   },
   {
-   "id": "compose:catalog:setup->artifact-system",
+   "id": "compose:catalog:setup->artifacts",
    "source": "setup",
-   "target": "artifact-system",
+   "target": "artifacts",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -6220,7 +6220,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6232,7 +6232,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6244,7 +6244,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6256,7 +6256,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6268,7 +6268,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6280,7 +6280,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6292,7 +6292,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6304,7 +6304,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6316,7 +6316,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6328,7 +6328,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6340,7 +6340,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6352,7 +6352,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6364,7 +6364,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6376,7 +6376,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6388,7 +6388,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6400,7 +6400,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6412,7 +6412,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6424,7 +6424,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6436,7 +6436,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6448,7 +6448,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6460,7 +6460,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6472,7 +6472,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6484,7 +6484,7 @@
    "mechanism": "registry",
    "confidence": "declared",
    "provenance": {
-    "file": "plugins/sdlc/skills/artifact-system/references/artifact-registry.json",
+    "file": "plugins/sdlc/skills/artifacts/references/artifact-registry.json",
     "line": 0
    }
   },
@@ -6791,9 +6791,9 @@
    "line": 67
   },
   {
-   "from": "artifact-system",
+   "from": "artifacts",
    "to": "system",
-   "file": "plugins/sdlc/skills/artifact-system/SKILL.md",
+   "file": "plugins/sdlc/skills/artifacts/SKILL.md",
    "line": 18
   },
   {
@@ -6804,7 +6804,7 @@
   },
   {
    "from": "design",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/design/SKILL.md",
    "line": 22
   },
@@ -6996,13 +6996,13 @@
   },
   {
    "from": "domain-modeling",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 21
   },
   {
    "from": "domain-modeling",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/domain-modeling/SKILL.md",
    "line": 27
   },
@@ -7062,7 +7062,7 @@
   },
   {
    "from": "fix",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
    "line": 24
   },
@@ -7170,7 +7170,7 @@
   },
   {
    "from": "plan",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/plan/SKILL.md",
    "line": 39
   },
@@ -7194,7 +7194,7 @@
   },
   {
    "from": "project-conventions",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/project-conventions/SKILL.md",
    "line": 25
   },
@@ -7212,13 +7212,13 @@
   },
   {
    "from": "project-conventions",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/project-conventions/SKILL.md",
    "line": 58
   },
   {
    "from": "project-conventions",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/project-conventions/SKILL.md",
    "line": 67
   },
@@ -7254,7 +7254,7 @@
   },
   {
    "from": "refine",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/refine/SKILL.md",
    "line": 23
   },
@@ -7314,7 +7314,7 @@
   },
   {
    "from": "requirements-engineering",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/requirements-engineering/SKILL.md",
    "line": 94
   },
@@ -7338,7 +7338,7 @@
   },
   {
    "from": "research",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/research/SKILL.md",
    "line": 23
   },
@@ -7614,19 +7614,19 @@
   },
   {
    "from": "system",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/system/SKILL.md",
    "line": 18
   },
   {
    "from": "system",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/system/SKILL.md",
    "line": 38
   },
   {
    "from": "system",
-   "to": "artifact-system",
+   "to": "artifacts",
    "file": "plugins/sdlc/skills/system/SKILL.md",
    "line": 64
   },

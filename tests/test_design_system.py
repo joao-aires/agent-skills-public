@@ -7,7 +7,7 @@ import yaml
 from scripts.skill_metadata import local_skill_labels
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
+ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifacts/references'
 DESIGN = ROOT / 'plugins/sdlc/skills/design'
 ACTIVITY = ROOT / 'plugins/sdlc/skills/system'
 

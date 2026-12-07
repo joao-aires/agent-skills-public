@@ -2,7 +2,7 @@
 
 The collection separates three things that are easy to confuse: the work someone requests, the expertise that improves it and the technology chosen to implement it. A plugin is an installation and update boundary. It does not define an execution order, and no plugin requires another.
 
-Design is typed by **component**: frontend, backend, AI or library/CLI. [Software types](../plugins/sdlc/skills/artifact-system/references/software-types.md) defines the evidence a design needs for each. A software type is not a skill label, a project-wide category or a reason to split a plugin. Work may keep several threads open at once. [Engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, parallel threads and reopens.
+Design is typed by **component**: frontend, backend, AI or library/CLI. [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) defines the evidence a design needs for each. A software type is not a skill label, a project-wide category or a reason to split a plugin. Work may keep several threads open at once. [Engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, parallel threads and reopens.
 
 The repository builds 21 independently selectable plugins: 9 generic capability packages and 12 technical packages, containing 167 skills. `sdlc` is the default build and bundles no technical skills. Each plugin declares its pack once in `plugin.json`. Its skills inherit that pack. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill. Distribution uses complete built plugins.
 
@@ -36,7 +36,7 @@ Four abstractions, and a separate set of three moves.
 | --- | --- | --- |
 | Capability | A skill, activity, method, guide, workflow or system; a plugin is an install boundary | `SKILL.md` and its metadata |
 | Work | A phase, thread, outcome or stopping point | The activity, the ECR and [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) |
-| Record | An artifact, decision or evidence | The [artifact system](../plugins/sdlc/skills/artifact-system/SKILL.md) |
+| Record | An artifact, decision or evidence | The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill |
 | Constraint | Authority, scope or exclusion | Metadata and prose in the owning skill |
 
 A capability reaches another by one of three moves:

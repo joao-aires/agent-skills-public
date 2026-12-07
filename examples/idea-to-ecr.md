@@ -77,4 +77,4 @@ The next activity is `design`, not implementation. The open audit question may c
 
 - [plan](../plugins/sdlc/skills/plan/SKILL.md) for the scope decision.
 - [refine](../plugins/sdlc/skills/refine/SKILL.md) for requirements and acceptance.
-- [ECR guide](../plugins/sdlc/skills/guide-ecr/SKILL.md) and the [ECR contract](../plugins/sdlc/skills/artifact-system/references/contracts/ecr.md) for the record.
+- [ECR guide](../plugins/sdlc/skills/guide-ecr/SKILL.md) and the [ECR contract](../plugins/sdlc/skills/artifacts/references/contracts/ecr.md) for the record.

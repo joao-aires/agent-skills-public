@@ -41,7 +41,7 @@ Record the smallest artifact that carries the resolution.
 | --- | --- |
 | A term with one agreed meaning is reused across requirements, design, code or support | One glossary entry in the project's existing glossary home, with the boundary and an example |
 | A rule, transition, permission or quality obligation follows from the term | The ECR, design record or requirements; link the term rather than turning the glossary into a specification |
-| An accepted choice is hard to reverse, surprising without context and the result of a real trade-off | An ADR or PDR using the local [decision record contract](../../artifact-system/references/contracts/adr.md) and [ADR guide](../../guide-adr/SKILL.md) |
+| An accepted choice is hard to reverse, surprising without context and the result of a real trade-off | An ADR or PDR using the local [decision record contract](../../artifacts/references/contracts/adr.md) and [ADR guide](../../guide-adr/SKILL.md) |
 | The choice is reversible, obvious or had no credible alternative | The design record, ECR or code comment; no separate decision record |
 | Code, documentation and the stated model disagree | Investigate and correct the authority that is wrong; do not record the contradiction as a new term |
 | No glossary home exists and creating one is not authorized | Report the proposed entry and suggested home; do not invent a file layout |

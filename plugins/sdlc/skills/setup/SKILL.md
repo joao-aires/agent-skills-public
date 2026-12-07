@@ -37,11 +37,11 @@ Use project-conventions to discover the repository, accepted stack, commands, id
 
 ## Select a durable engineering workspace (only if not already configured)
 
-During setup or adoption, use [engineering workspace](../artifact-system/references/storage/coordination.md) to establish or confirm the chosen home and its portable discovery pointer. Apply its storage choice and access rules, including an inline-only preference. Surface any unresolved storage choice while completing unrelated authorized foundations.
+During setup or adoption, use [engineering workspace](../artifacts/references/storage/coordination.md) to establish or confirm the chosen home and its portable discovery pointer. Apply its storage choice and access rules, including an inline-only preference. Surface any unresolved storage choice while completing unrelated authorized foundations.
 
 ## Establish the repository artifact home map
 
-Use the [artifact system](../artifact-system/SKILL.md) and its [artifact homes](../artifact-system/references/homes.md) to establish or verify where durable repository artifacts live. Record a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`, covering the artifact types the project actually uses: README, guides, product brief, architecture set, ADRs, API reference, runbooks, release notes, code and tests.
+Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`, covering the artifact types the project actually uses: README, guides, product brief, architecture set, ADRs, API reference, runbooks, release notes, code and tests.
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 

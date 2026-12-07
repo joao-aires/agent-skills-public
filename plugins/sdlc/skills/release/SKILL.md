@@ -65,7 +65,7 @@ Report configured, prepared, released, deployed and target-verified states separ
 
 ## Composition
 
-Apply [artifact-system](../artifact-system/SKILL.md) to the ECR sections used or produced by this activity, and [coordination storage](../artifact-system/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. Resolve and update the mapped release note, changelog, runbook or SLO using [artifact homes](../artifact-system/references/homes.md) and the repository artifact home map. This does not require an issue or permit unrelated writes.
+Apply [artifacts](../artifacts/SKILL.md) to the ECR sections used or produced by this activity, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. Resolve and update the mapped release note, changelog, runbook or SLO using [artifact homes](../artifacts/references/homes.md) and the repository artifact home map. This does not require an issue or permit unrelated writes.
 
 When available and relevant, compose with:
 

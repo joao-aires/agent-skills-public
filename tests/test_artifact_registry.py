@@ -8,7 +8,7 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifact-system/references'
+ARTIFACTS = ROOT / 'plugins/sdlc/skills/artifacts/references'
 CONTRACTS = ARTIFACTS / 'contracts'
 SKILLS = ROOT / 'plugins/sdlc/skills'
 ACTIVITY_CATALOG = SKILLS / 'system/references/catalog.md'

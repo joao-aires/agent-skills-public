@@ -34,7 +34,7 @@ OUT_JSON = ROOT / "docs/visualizations/skill-graph.json"
 OUT_HTML = ROOT / "docs/visualizations/skill-graph.html"
 CATALOG = "plugins/sdlc/skills/system/references/catalog.md"
 HANDOFF = "plugins/sdlc/skills/system/references/handoff.md"
-REGISTRY = "plugins/sdlc/skills/artifact-system/references/artifact-registry.json"
+REGISTRY = "plugins/sdlc/skills/artifacts/references/artifact-registry.json"
 
 RELATIONS = {"route", "compose", "handoff", "produces", "guided-by"}
 

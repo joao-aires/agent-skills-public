@@ -59,4 +59,4 @@ Optional guidance is not authority over the accepted project. Apply these rules:
 - Keep reference atlases, pattern libraries and blueprints separate from execution tasks; do not copy their whole contents into a generic skill.
 - Respect native invocation controls and the requested stopping point. Help may name observed activities; it must not fire them.
 
-The [artifact system](../../artifact-system/SKILL.md) owns artifact contracts, homes and quality. This reference owns how supporting expertise composes around the activity.
+The [`artifacts`](../../artifacts/SKILL.md) skill owns artifact contracts, homes and quality. This reference owns how supporting expertise composes around the activity.

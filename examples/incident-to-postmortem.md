@@ -115,5 +115,5 @@ Not checked: behavior under multi-region failover, the exact number of affected 
 
 - [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md) for stabilization, authority and handoff.
 - [run-postmortem](../plugins/sdlc/skills/run-postmortem/SKILL.md) for the review and action follow-up.
-- [Incident record contract](../plugins/sdlc/skills/artifact-system/references/contracts/incident-record.md) and [postmortem contract](../plugins/sdlc/skills/artifact-system/references/contracts/postmortem.md) for the artifact shape.
+- [Incident record contract](../plugins/sdlc/skills/artifacts/references/contracts/incident-record.md) and [postmortem contract](../plugins/sdlc/skills/artifacts/references/contracts/postmortem.md) for the artifact shape.
 - [Postmortem guide](../plugins/sdlc/skills/guide-postmortem/SKILL.md) for review questions.

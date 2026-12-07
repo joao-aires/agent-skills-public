@@ -45,7 +45,7 @@ Use this reference to choose evidence for a stated readiness claim. The rows are
 
 ## Recording
 
-When a durable record is needed, map the result into the [assurance assessment contract](../../artifact-system/references/contracts/assurance-assessment.md):
+When a durable record is needed, map the result into the [assurance assessment contract](../../artifacts/references/contracts/assurance-assessment.md):
 
 | Contract section | Readiness content |
 | --- | --- |

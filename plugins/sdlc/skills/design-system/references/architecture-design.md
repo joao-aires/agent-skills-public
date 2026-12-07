@@ -109,7 +109,7 @@ For each option, make the architectural consequence visible:
 - the operating and team burden it implies;
 - the evidence that would demonstrate it works, and the evidence still missing.
 
-Record the recommendation, the rejected alternatives and the revisit trigger in the [design proposal](../../artifact-system/references/contracts/design-proposal.md). When the decision needs its own durable memory, use an [ADR](../../guide-adr/SKILL.md) and link it rather than duplicating the same decision in both places.
+Record the recommendation, the rejected alternatives and the revisit trigger in the [design proposal](../../artifacts/references/contracts/design-proposal.md). When the decision needs its own durable memory, use an [ADR](../../guide-adr/SKILL.md) and link it rather than duplicating the same decision in both places.
 
 ## Evidence and completion
 

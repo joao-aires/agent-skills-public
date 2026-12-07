@@ -16,7 +16,7 @@ user-invocable: true
 
 # Write a spec from what already exists
 
-Read [refine](../refine/SKILL.md) for the activity, [guide-ecr](../guide-ecr/SKILL.md) and the [ECR contract](../artifact-system/references/contracts/ecr.md) for the artifact shape. Apply [requirements-engineering](../requirements-engineering/SKILL.md) when behavior, quality constraints or acceptance need analysis rather than restatement.
+Read [refine](../refine/SKILL.md) for the activity, [guide-ecr](../guide-ecr/SKILL.md) and the [ECR contract](../artifacts/references/contracts/ecr.md) for the artifact shape. Apply [requirements-engineering](../requirements-engineering/SKILL.md) when behavior, quality constraints or acceptance need analysis rather than restatement.
 
 This is a support workflow inside `refine`. It turns a conversation, a decision or an existing brief into spec content. It is not a second requirements activity: `refine` still owns scope, readiness and the handoff, and this workflow does not authorize publication.
 

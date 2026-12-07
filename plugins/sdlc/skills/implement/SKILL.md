@@ -48,7 +48,7 @@ Testing is a separate phase and delegate with its own context. Local checks are 
 
 ## Review before pushing
 
-Read the actual changed behavior from caller to result and compare it with the accepted requirements and the preserved behavior. Use [code-review](../code-review/SKILL.md) for the standards/spec axes, [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifact-system/references/assurance.md) for cross-artifact convergence.
+Read the actual changed behavior from caller to result and compare it with the accepted requirements and the preserved behavior. Use [code-review](../code-review/SKILL.md) for the standards/spec axes, [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for cross-artifact convergence.
 
 The review must come from a context that did not write the change: one dispatched from outside this context, or one started here when the client allows a nested context. Hand it the diff range, the accepted design and requirement IDs, the repository standards, the checks already run and the stopping point. Freshness is what makes the review independent: your own reading of the diff, or a second pass in this context, is not independent assurance — say which one happened. When the client limits nesting, let one review context run both axes itself instead of splitting them further.
 
@@ -58,7 +58,7 @@ If `code-review` is unavailable, review inline against the same axes and record 
 
 ## Record and commit
 
-Record the implemented behavior, deviations, checks and remaining gaps in the change record. Link implemented behavior to the requirement IDs it satisfies where the record cites them, and name the affected ID instead of silently changing a promise. Use the [artifact quality bar](../artifact-system/references/quality-bar.md) for links. Commit only when the repository and authorization support it. In a non-versioned workspace, use the local revision form instead.
+Record the implemented behavior, deviations, checks and remaining gaps in the change record. Link implemented behavior to the requirement IDs it satisfies where the record cites them, and name the affected ID instead of silently changing a promise. Use the [artifact quality bar](../artifacts/references/quality-bar.md) for links. Commit only when the repository and authorization support it. In a non-versioned workspace, use the local revision form instead.
 
 Keep one small, append-only block in the change record or pull-request description: the revision, the slice statement, the commands run with their results, the environment and known-flaky checks, and each attempt against a failing check or review comment with its outcome. A resumed context reads that instead of your transcript, and it is what you return when the work stops.
 

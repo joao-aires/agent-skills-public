@@ -10,7 +10,7 @@ Use this flow when the `implement` activity's client-specific assumptions (slash
 4. Exercise the narrowest faithful seam as you go: a unit test, a command, a request or a rendered interaction.
 5. Run the full relevant check suite at the end. Record failed, skipped and unavailable checks.
 6. Review the actual diff or changed files against the accepted behavior and preserved behavior. Report findings with severity, location, impact and fix.
-7. Record the outcome and evidence in the change record. Use the [artifact quality bar](../../artifact-system/references/quality-bar.md) for links; use the non-versioned local revision form when no Git history exists.
+7. Record the outcome and evidence in the change record. Use the [artifact quality bar](../../artifacts/references/quality-bar.md) for links; use the non-versioned local revision form when no Git history exists.
 8. Stop at the requested implementation and checks. Do not merge, deploy or publish unless that action is separately authorized.
 
 ## Boundaries

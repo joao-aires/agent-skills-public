@@ -31,7 +31,7 @@ It does not own the release decision or a host's implementation. The `release` a
 | Selected provider workflow mechanics, adapters and execution features | `tooling-conventions` |
 | GitHub Actions trust boundaries, injection and token scope | `github-actions-hardening` |
 | Release authority, target verification and reporting states | `release` activity |
-| Artifact destinations, provenance and release-note contracts | `artifact-system`, `guide-release-note` |
+| Artifact destinations, provenance and release-note contracts | `artifacts`, `guide-release-note` |
 
 Read only the reference that matches the open decision.
 
@@ -57,7 +57,7 @@ Use [pipeline design](references/pipeline-design.md) for the stable checklists a
 
 ## Bound the implementation
 
-Provider syntax, reusable interfaces, shell steps, matrices, caches and concurrency mechanics belong to `tooling-conventions`. Security review of the selected host's trust boundaries belongs to `github-actions-hardening`. Artifact destinations and provenance expectations belong to `artifact-system`. Use stack and operations guidance by capability when it is installed and relevant; without it, retain the decision and evidence standard here using project commands and the actual target.
+Provider syntax, reusable interfaces, shell steps, matrices, caches and concurrency mechanics belong to `tooling-conventions`. Security review of the selected host's trust boundaries belongs to `github-actions-hardening`. Artifact destinations and provenance expectations belong to `artifacts`. Use stack and operations guidance by capability when it is installed and relevant; without it, retain the decision and evidence standard here using project commands and the actual target.
 
 An unconfigured target is not a reason to create success-only placeholder jobs. Record the unresolved destination or deployment decision instead of asserting readiness.
 

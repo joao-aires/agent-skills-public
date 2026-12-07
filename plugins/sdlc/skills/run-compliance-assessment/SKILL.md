@@ -19,7 +19,7 @@ metadata:
 
 A compliance assessment is a scoped assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It is assurance, named `run-` because it executes a bounded assessment; it does not certify the service, express an audit opinion or replace legal judgment.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Apply the [assurance assessment contract](../artifact-system/references/contracts/assurance-assessment.md) for the durable result.
+Read [system](../system/SKILL.md) for scope and stopping point. Apply the [assurance assessment contract](../artifacts/references/contracts/assurance-assessment.md) for the durable result.
 
 For writing the artifact this method produces, read [guide-assurance-assessment](../guide-assurance-assessment/SKILL.md) for structure, conventions and review.
 

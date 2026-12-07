@@ -30,7 +30,7 @@ Acquired skills receive the full label set from `agent-depot.json` at build time
 
 | Kind | Owns | Examples |
 | --- | --- | --- |
-| `system` | A shared model or router other skills compose: vocabulary, catalogs, stopping points and authority | `artifact-system`, `system` |
+| `system` | A shared model or router other skills compose: vocabulary, catalogs, stopping points and authority | `artifacts`, `system` |
 | `activity` | A requested engagement with an intent, output, stopping point and transitions | `design`, `implement`, `release`, `test` |
 | `method` | Reusable expertise that deepens work without starting another activity: judgment, tradeoffs and evidence | `design-system`, `requirements-engineering`, `tdd` |
 | `workflow` | An ordered sequence inside or around an activity, usually requested explicitly | `git-contributions`, `write-spec`, `retro` |
@@ -45,7 +45,7 @@ The distinctions that matter most:
 - **Guide versus reference.** A guide is prescriptive craft that tells the writer what good looks like. A reference is lookup material consulted for a detail.
 - **System versus everything else.** A system owns shared vocabulary and rules that other skills compose. It should not be selected as if it were a single engagement.
 
-The [artifact guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md) pairs each artifact guide with its contract. `kind: guide` does not change the skill's `role`, `invocation` or native client controls.
+The [artifact guide registry](../plugins/sdlc/skills/artifacts/references/guide-registry.md) pairs each artifact guide with its contract. `kind: guide` does not change the skill's `role`, `invocation` or native client controls.
 
 ### Invocation controls are not the same as our labels
 
@@ -72,7 +72,7 @@ A router skill is a user-invoked alias that names model-invoked skills and when 
 
 A capability that needs a different entry point is not automatically a router. Add one only when the alias removes a real memory or discovery burden.
 
-**Software type is not skill metadata.** A skill such as `design` is reusable across frontend, backend, AI and library/CLI work. The type belongs to the component and is recorded in the change, engagement thread or component inventory. Do not add a `software_type` field to `SKILL.md` or to acquired labels. Read [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md) for the four types and the type-versus-constraint rules.
+**Software type is not skill metadata.** A skill such as `design` is reusable across frontend, backend, AI and library/CLI work. The type belongs to the component and is recorded in the change, engagement thread or component inventory. Do not add a `software_type` field to `SKILL.md` or to acquired labels. Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) for the four types and the type-versus-constraint rules.
 
 ## Pack types
 
@@ -89,8 +89,8 @@ A plugin declares one pack in its manifest, and its local skills inherit it. A p
 
 | Concern | Owner |
 | --- | --- |
-| Artifact types, planes, homes, contracts, quality and assurance | `plugins/sdlc/skills/artifact-system/` |
-| Software types and required design evidence | `plugins/sdlc/skills/artifact-system/references/software-types.md` |
+| Artifact types, planes, homes, contracts, quality and assurance | `plugins/sdlc/skills/artifacts/` |
+| Software types and required design evidence | `plugins/sdlc/skills/artifacts/references/software-types.md` |
 | Activity selection, stopping points, transitions and authority | `plugins/sdlc/skills/system/` |
 | Engagement focus, threads and reopens | `plugins/sdlc/skills/system/references/engagement-state.md` |
 | Local skill classification | Each `SKILL.md` frontmatter; the pack is in `plugin.json` |

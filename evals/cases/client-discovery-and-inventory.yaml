@@ -19,7 +19,7 @@ vars:
       one_per_line:
         skills.txt:
           - system
-          - artifact-system
+          - artifacts
           - plan
           - refine
           - design

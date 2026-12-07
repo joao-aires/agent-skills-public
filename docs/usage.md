@@ -48,11 +48,11 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 | Bug fix | Reproduce → `fix` → `test` → review | Compact ECR or commit/PR note, regression test |
 | Idea to implementation | `plan` → `refine` → `design` → `implement` → `test` → review | Product brief or PRD, design proposal, ECR, README, tests |
 
-Read [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md) and the matching type file when the work affects a design. For review, use the [code-review](../plugins/sdlc/skills/code-review/SKILL.md) skill for the diff, [test](../plugins/sdlc/skills/test/SKILL.md) for verification evidence, [artifact assurance](../plugins/sdlc/skills/artifact-system/references/assurance.md) for cross-artifact convergence and the matching `guide-*` for artifact-specific questions. Review stops at findings.
+Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For review, use the [code-review](../plugins/sdlc/skills/code-review/SKILL.md) skill for the diff, [test](../plugins/sdlc/skills/test/SKILL.md) for verification evidence, [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) for cross-artifact convergence and the matching `guide-*` for artifact-specific questions. Review stops at findings.
 
 ### Compact or full ECR?
 
-Use a **compact** record when the change is local and reversible, affects one component, has one evident approach and changes no boundary, migration, security property, compatibility guarantee or consequential decision. Otherwise use the **full** record. The [ECR contract](../plugins/sdlc/skills/artifact-system/references/contracts/ecr.md) defines both shapes.
+Use a **compact** record when the change is local and reversible, affects one component, has one evident approach and changes no boundary, migration, security property, compatibility guarantee or consequential decision. Otherwise use the **full** record. The [ECR contract](../plugins/sdlc/skills/artifacts/references/contracts/ecr.md) defines both shapes.
 
 ## Make one end-to-end request
 
@@ -130,8 +130,8 @@ Follow [installation](installation.md#optional-design-connections) for optional 
 
 
 - Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
-- Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifact-system/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md).
-- Software types: [software types](../plugins/sdlc/skills/artifact-system/references/software-types.md).
+- Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) and [guide registry](../plugins/sdlc/skills/artifacts/references/guide-registry.md).
+- Software types: [software types](../plugins/sdlc/skills/artifacts/references/software-types.md).
 - Composition and fallback: [composition](../plugins/sdlc/skills/system/references/composition.md).
 - Client setup and limits: [installation](installation.md).
 
@@ -139,6 +139,6 @@ Follow [installation](installation.md#optional-design-connections) for optional 
 
 Use [explain](../plugins/documentation/skills/explain/SKILL.md) for a conversational explanation that builds a usable mental model. Use [technical-writing](../plugins/documentation/skills/technical-writing/SKILL.md) to write or review a durable product/engineering document, reference or procedure; its references cover common document types, formatting, concept explanation and review. Use [guide-system-documentation](../plugins/sdlc/skills/guide-system-documentation/SKILL.md) to explain structure, runtime/lifecycle behavior, interfaces, deployment and current versus target state from evidence. Use [skill-authoring](../plugins/documentation/skills/skill-authoring/SKILL.md) to create or revise a skill in this collection. Use [writing-for-agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) for instruction structure when writing or pruning a skill, `AGENTS.md`/`CLAUDE.md` or a reference an agent reaches through a pointer. All are directly selectable and model-available support; actual client discovery remains client-dependent.
 
-The [artifact system](../plugins/sdlc/skills/artifact-system/SKILL.md) owns the artifact model, contracts, planes, homes, quality bar and assurance. [Project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) and `setup` establish the repository artifact home map; `develop`, implementation and release read or update it. Before adding a persistent project document, inspect the existing map and related authorities, then decide whether to update a canonical page or create a distinct one with appropriate navigation. Design-system owns architectural decisions; writing guidance explains them. Existing formats and proportional scope remain authoritative; a routine edit needs no new tracker, document tree or full system audit.
+The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns the artifact model, contracts, planes, homes, quality bar and assurance. [Project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) and `setup` establish the repository artifact home map; `develop`, implementation and release read or update it. Before adding a persistent project document, inspect the existing map and related authorities, then decide whether to update a canonical page or create a distinct one with appropriate navigation. Design-system owns architectural decisions; writing guidance explains them. Existing formats and proportional scope remain authoritative; a routine edit needs no new tracker, document tree or full system audit.
 
 For new visual directions, [creative interface design](creative-interface.md) explains discovery, a shared brief, bundled method selection and rendered acceptance. Existing-product repairs reuse accepted decisions without a questionnaire.

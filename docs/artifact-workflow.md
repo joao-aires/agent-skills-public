@@ -2,25 +2,25 @@
 
 Every durable engineering output is an artifact: an ECR, PRD, roadmap, product feedback analysis, RFC, ADR, issue, PR, architecture view, data model, runbook, README, guide, code module, test suite or release note. Each has a type, a primary plane, a home, an authority, a maturity and relations. The ECR is the coordination spine for a change, not the only artifact.
 
-Use the [artifact system](../plugins/sdlc/skills/artifact-system/SKILL.md) for the shared model, contracts, homes, quality and assurance. This page is the practical route into it.
+Use the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill for the shared model, contracts, homes, quality and assurance. This page is the practical route into it.
 
 | Need | Owning guidance |
 | --- | --- |
-| Understand the artifact model, planes and relations | [Artifact model](../plugins/sdlc/skills/artifact-system/references/model.md) |
-| Choose the type, plane and contract | [Artifact catalog](../plugins/sdlc/skills/artifact-system/references/catalog.md) |
-| Decide what evidence a frontend, backend, AI or library/CLI design needs | [Software types](../plugins/sdlc/skills/artifact-system/references/software-types.md) |
-| Compare design directions and record the choice | [Option set](../plugins/sdlc/skills/design/references/option-set.md), [design proposal](../plugins/sdlc/skills/artifact-system/references/contracts/design-proposal.md), [design validation](../plugins/sdlc/skills/design/references/design-validation.md) |
-| Produce or review an artifact | [Artifact guide registry](../plugins/sdlc/skills/artifact-system/references/guide-registry.md) |
-| Resolve where an artifact lives, or establish the repository map | [Artifact homes](../plugins/sdlc/skills/artifact-system/references/homes.md) and [project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) |
+| Understand the artifact model, planes and relations | [Artifact model](../plugins/sdlc/skills/artifacts/references/model.md) |
+| Choose the type, plane and contract | [Artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) |
+| Decide what evidence a frontend, backend, AI or library/CLI design needs | [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) |
+| Compare design directions and record the choice | [Option set](../plugins/sdlc/skills/design/references/option-set.md), [design proposal](../plugins/sdlc/skills/artifacts/references/contracts/design-proposal.md), [design validation](../plugins/sdlc/skills/design/references/design-validation.md) |
+| Produce or review an artifact | [Artifact guide registry](../plugins/sdlc/skills/artifacts/references/guide-registry.md) |
+| Resolve where an artifact lives, or establish the repository map | [Artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) and [project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) |
 | Choose an activity and its stopping point | [System](../plugins/sdlc/skills/system/SKILL.md) |
-| Record an engineering change and check its evidence | [ECR contract](../plugins/sdlc/skills/artifact-system/references/contracts/ecr.md) and [artifact assurance](../plugins/sdlc/skills/artifact-system/references/assurance.md) |
+| Record an engineering change and check its evidence | [ECR contract](../plugins/sdlc/skills/artifacts/references/contracts/ecr.md) and [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) |
 | Know what the next phase needs | [Handoff](../plugins/sdlc/skills/system/references/handoff.md) |
-| Persist a coordination record | [Coordination storage](../plugins/sdlc/skills/artifact-system/references/storage/coordination.md) |
-| Hand work to an implementer or reviewer | [Issue contract](../plugins/sdlc/skills/artifact-system/references/contracts/issue.md) and [PR contract](../plugins/sdlc/skills/artifact-system/references/contracts/pr.md) |
+| Persist a coordination record | [Coordination storage](../plugins/sdlc/skills/artifacts/references/storage/coordination.md) |
+| Hand work to an implementer or reviewer | [Issue contract](../plugins/sdlc/skills/artifacts/references/contracts/issue.md) and [PR contract](../plugins/sdlc/skills/artifacts/references/contracts/pr.md) |
 | Document the current system or a durable data model | [System documentation guide](../plugins/sdlc/skills/guide-system-documentation/SKILL.md), [data model guide](../plugins/sdlc/skills/guide-data-model/SKILL.md) |
-| Write a runbook, README, guide or release note | [Runbook](../plugins/sdlc/skills/artifact-system/references/contracts/runbook.md), [repository README](../plugins/sdlc/skills/artifact-system/references/contracts/repository-readme.md), [guide](../plugins/sdlc/skills/artifact-system/references/contracts/guide.md), [release note](../plugins/sdlc/skills/artifact-system/references/contracts/release-note.md) |
-| Check sufficiency, links and rendered output | [Artifact quality bar](../plugins/sdlc/skills/artifact-system/references/quality-bar.md) |
-| Explain structure and interactions with accurate views | [Diagram lifecycle](../plugins/sdlc/skills/artifact-system/references/diagram-lifecycle.md) |
+| Write a runbook, README, guide or release note | [Runbook](../plugins/sdlc/skills/artifacts/references/contracts/runbook.md), [repository README](../plugins/sdlc/skills/artifacts/references/contracts/repository-readme.md), [guide](../plugins/sdlc/skills/artifacts/references/contracts/guide.md), [release note](../plugins/sdlc/skills/artifacts/references/contracts/release-note.md) |
+| Check sufficiency, links and rendered output | [Artifact quality bar](../plugins/sdlc/skills/artifacts/references/quality-bar.md) |
+| Explain structure and interactions with accurate views | [Diagram lifecycle](../plugins/sdlc/skills/artifacts/references/diagram-lifecycle.md) |
 
 ## Artifacts, contracts and guides
 
@@ -38,9 +38,9 @@ A handoff is **content, not a document**. The next phase may need a decision, a 
 
 ## Planes and homes
 
-Every artifact has a **primary plane** and a **home**. The plane is its role. The home is where the authoritative copy lives. They are different: a runbook is system knowledge but may live in an operations repository. An ECR is coordination knowledge that lives in the engineering workspace. Read the [artifact model](../plugins/sdlc/skills/artifact-system/references/model.md) for the plane definitions and [artifact homes](../plugins/sdlc/skills/artifact-system/references/homes.md) for resolution. Do not infer a home from a plane.
+Every artifact has a **primary plane** and a **home**. The plane is its role. The home is where the authoritative copy lives. They are different: a runbook is system knowledge but may live in an operations repository. An ECR is coordination knowledge that lives in the engineering workspace. Read the [artifact model](../plugins/sdlc/skills/artifacts/references/model.md) for the plane definitions and [artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) for resolution. Do not infer a home from a plane.
 
-A repository should record where its durable artifacts live. Put a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`. The [artifact homes](../plugins/sdlc/skills/artifact-system/references/homes.md) reference owns the default map — artifact, home, authority, owner and update trigger — so do not copy it here.
+A repository should record where its durable artifacts live. Put a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`. The [artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) reference owns the default map — artifact, home, authority, owner and update trigger — so do not copy it here.
 
 `setup` establishes or verifies the map. Implementation reads it before creating or moving a durable artifact and updates it when a type, home or owner changes. A missing map is a project-foundation gap, not permission to choose an arbitrary path.
 

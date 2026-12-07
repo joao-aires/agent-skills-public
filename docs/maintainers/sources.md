@@ -327,7 +327,7 @@ Generic means no required language, framework, provider or platform selection. C
 | Python/React/native/AI build, package and configuration mechanics | Matching technical package | Implements accepted decisions with compatible APIs and tools. |
 | GitHub Actions, Docker/Compose, registry and checker configuration | development-tooling | Supplies selected implementation details; no implied provider adoption or publication. |
 | Signal/recovery requirements, incidents and restoration exercises | sdlc (operations domain) | Owns running-system outcomes; platform and telemetry-backend configuration is optional technical expertise. |
-| Artifact contracts, homes and authoritative knowledge | artifact-system in sdlc; project-conventions for the repository map | Keeps artifact types, homes, quality and assurance current; architecture explanation and writing craft are separate domain/craft methods. |
+| Artifact contracts, homes and authoritative knowledge | artifacts in sdlc; project-conventions for the repository map | Keeps artifact types, homes, quality and assurance current; architecture explanation and writing craft are separate domain/craft methods. |
 
 A workflow-only setup still establishes applicable onboarding, reproducible commands, meaningful checks and artifact/delivery/recovery expectations. It uses available project facts and tools without promising specialist depth. Missing optional guidance neither deletes these outcomes nor requires installation. Methods are selected by needed capability against observed descriptions, with no cross-plugin filesystem links or automatic explicit-only task invocations.
 
@@ -371,7 +371,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [system](../../plugins/sdlc/skills/system/SKILL.md) | Local | `sdlc` |
 | [analyze-capacity-cost](../../plugins/sdlc/skills/analyze-capacity-cost/SKILL.md) | Local | `sdlc` |
 | [application-configuration](../../plugins/sdlc/skills/application-configuration/SKILL.md) | Local | `sdlc` |
-| [artifact-system](../../plugins/sdlc/skills/artifact-system/SKILL.md) | Local | `sdlc` |
+| [artifacts](../../plugins/sdlc/skills/artifacts/SKILL.md) | Local | `sdlc` |
 | [code-review](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/code-review) | Upstream | `sdlc` |
 | [codebase-design](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/codebase-design) | Upstream | `sdlc` |
 | [design](../../plugins/sdlc/skills/design/SKILL.md) | Local | `sdlc` |

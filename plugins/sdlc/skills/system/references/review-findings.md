@@ -35,8 +35,8 @@ If a missing check could hide a release-blocking problem, say so explicitly and 
 | Code-diff standards | [code-review](../../code-review/SKILL.md) | Standards findings, each in the four-part shape |
 | Code-diff spec | [code-review](../../code-review/SKILL.md) | Spec findings, each in the four-part shape |
 | Verification evidence and gaps | [test](../../test/SKILL.md) | Missing or weak evidence, stated as a gap and its consequence |
-| Cross-artifact convergence | [Artifact assurance](../../artifact-system/references/assurance.md) | Contradictions, stale claims and missing handoffs |
-| Shared artifact properties | [Quality bar](../../artifact-system/references/quality-bar.md) | Broken links, unsupported claims and incomplete records |
+| Cross-artifact convergence | [Artifact assurance](../../artifacts/references/assurance.md) | Contradictions, stale claims and missing handoffs |
+| Shared artifact properties | [Quality bar](../../artifacts/references/quality-bar.md) | Broken links, unsupported claims and incomplete records |
 | Artifact-specific questions | The matching `guide-*` | Guide findings in the same shape |
 
 Keep the axes separate. Do not merge or rerank findings across them: the separation is what stops a standards preference from suppressing a spec defect. Run both axes in one review context by default; split them only when the client supports parallel contexts and the diff is large enough to justify it. Say which happened.

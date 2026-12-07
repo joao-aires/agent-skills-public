@@ -86,7 +86,7 @@ This is a bounded review of five widely used open-source READMEs, read on 16 Nov
 
 ## Fit for this repository
 
-Use these patterns as design options, not a checklist. The local [README guide](../SKILL.md) and [repository README contract](../../artifact-system/references/contracts/repository-readme.md) own the required entry content. The strongest transferable moves are: a specific first screen, one honest proof near the adoption claim, a shortest working path, capability and documentation maps that link out, explicit support routing and an explicit license.
+Use these patterns as design options, not a checklist. The local [README guide](../SKILL.md) and [repository README contract](../../artifacts/references/contracts/repository-readme.md) own the required entry content. The strongest transferable moves are: a specific first screen, one honest proof near the adoption claim, a shortest working path, capability and documentation maps that link out, explicit support routing and an explicit license.
 
 Do not import:
 

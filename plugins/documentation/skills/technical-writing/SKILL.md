@@ -19,7 +19,7 @@ user-invocable: true
 
 Help the intended reader understand, decide or act correctly. This is a cross-type writing-craft skill: it owns reader fit, explanation, structure, examples, precision, navigation and presentation. It does not own artifact content contracts, authority, status or placement.
 
-The artifact contract states what the document must contain and for whom; the project artifact home map states where it lives. Use available artifact-system and project-conventions expertise for those decisions. This skill teaches how to make the required content understandable. Readability and navigation support the outcome; brevity or scanability alone does not establish quality. Preserve the project's vocabulary, language, document responsibilities and accepted decisions. A writing request does not authorize changing the product, restructuring folders or implementing a proposal.
+The artifact contract states what the document must contain and for whom; the project artifact home map states where it lives. Use available artifacts and project-conventions expertise for those decisions. This skill teaches how to make the required content understandable. Readability and navigation support the outcome; brevity or scanability alone does not establish quality. Preserve the project's vocabulary, language, document responsibilities and accepted decisions. A writing request does not authorize changing the product, restructuring folders or implementing a proposal.
 
 ## Reading path
 

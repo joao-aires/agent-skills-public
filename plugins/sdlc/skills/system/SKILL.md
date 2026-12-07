@@ -15,7 +15,7 @@ metadata:
 
 An **activity** is a requested engagement with an intent, entry conditions, an output, a stopping point, an authority boundary, the artifacts it produces or consumes, the supporting methods it may use, and the evidence that shows it is complete.
 
-The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. This skill owns how work moves: which activity applies, what it produces, where it stops, who may authorize what, what the next phase needs and which methods may deepen the work.
+The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This skill owns how work moves: which activity applies, what it produces, where it stops, who may authorize what, what the next phase needs and which methods may deepen the work.
 
 > **In one sentence:** every requested engagement is an activity with an intent, entry conditions, output, stopping point, authority, artifacts and evidence; `system` is the shared model that keeps work scoped and composable.
 
@@ -35,8 +35,8 @@ The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. Thi
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
 | Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
 | Decide how much solution to add | [Minimal change](references/minimal-change.md) |
-| Understand an artifact type, home or contract | [Artifact system](../artifact-system/SKILL.md) |
-| Persist a coordination artifact | [Coordination storage](../artifact-system/references/storage/coordination.md) |
+| Understand an artifact type, home or contract | [artifacts](../artifacts/SKILL.md) |
+| Persist a coordination artifact | [Coordination storage](../artifacts/references/storage/coordination.md) |
 
 ## Activity model
 
@@ -61,7 +61,7 @@ The [artifact system](../artifact-system/SKILL.md) owns the durable outputs. Thi
 3. **Check entry conditions.** If a consequential decision, source or authorization is missing, resolve what can be investigated and return the precise decision or blocker. Do not start dependent work on a guess.
 4. **State the stopping point.** A planning request stops at planning; a design request stops at design; an implementation request includes the code, checks and commits within the authorized flow. Do not silently invoke explicit-only activities.
 5. **Select supporting methods by capability**, not by a hardcoded list. Read the relevant guidance, check its fit and carry useful conclusions into the work. Missing optional guidance does not lower the acceptance standard.
-6. **Resolve artifacts and homes** with the [artifact system](../artifact-system/SKILL.md) and [artifact homes](../artifact-system/references/homes.md). The activity decides what is produced; the artifact system decides its type, contract, home and evidence.
+6. **Resolve artifacts and homes** with the [`artifacts`](../artifacts/SKILL.md) skill and [artifact homes](../artifacts/references/homes.md). The activity decides what is produced; the artifact system decides its type, contract, home and evidence.
 7. **Stop at the requested result.** Report the outcome, actual evidence, unresolved decisions and the next activity or owner. Do not continue into a later activity because its skill is available.
 
 ## Engagement state

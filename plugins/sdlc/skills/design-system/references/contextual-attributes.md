@@ -14,7 +14,7 @@ Compatibility asks what must keep working while the system changes: old clients,
 - Decide the cutover and rollback for migrations, and which mixed-version states must work during rollout.
 - State the compatibility claim and how it will be checked. Use the [compatibility matrix guide](../../guide-compatibility-matrix/SKILL.md) when a matrix is the fitting evidence.
 
-Compatibility obligations follow from the [design](../../design/SKILL.md) seam decision and [software types](../../artifact-system/references/software-types.md); this reference only keeps the dimension visible.
+Compatibility obligations follow from the [design](../../design/SKILL.md) seam decision and [software types](../../artifacts/references/software-types.md); this reference only keeps the dimension visible.
 
 ## Accessibility
 

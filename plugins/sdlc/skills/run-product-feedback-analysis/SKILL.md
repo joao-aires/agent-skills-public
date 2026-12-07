@@ -18,7 +18,7 @@ user-invocable: true
 
 Turn user evidence into a product-feedback analysis that supports a named decision, and stop at the recorded findings and their limits.
 
-Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifact-system/references/contracts/product-feedback-analysis.md) and [guide-product-feedback-analysis](../guide-product-feedback-analysis/SKILL.md). Resolve its home with [artifact homes](../artifact-system/references/homes.md) before writing.
+Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifacts/references/contracts/product-feedback-analysis.md) and [guide-product-feedback-analysis](../guide-product-feedback-analysis/SKILL.md). Resolve its home with [artifact homes](../artifacts/references/homes.md) before writing.
 
 When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
 
@@ -62,7 +62,7 @@ For a saved-search feature, ask whether users can save and later reuse a search.
 
 ## Write the evidence as one artifact
 
-Record the analysis in a `product-feedback-analysis` artifact instead of returning disconnected findings. Read its [contract](../artifact-system/references/contracts/product-feedback-analysis.md) for the required sections and the [guide](../guide-product-feedback-analysis/SKILL.md) for craft and review. This activity adds the synthesis but does not own a second structure.
+Record the analysis in a `product-feedback-analysis` artifact instead of returning disconnected findings. Read its [contract](../artifacts/references/contracts/product-feedback-analysis.md) for the required sections and the [guide](../guide-product-feedback-analysis/SKILL.md) for craft and review. This activity adds the synthesis but does not own a second structure.
 
 Keep raw records and source extracts available beside the artifact when they are durable. One analysis covers one decision and period. Start a new revision or artifact when either changes. Do not add implementation, design or release sections to make it look complete.
 

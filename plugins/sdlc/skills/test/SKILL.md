@@ -119,10 +119,10 @@ When work crosses actors or sessions, retain the provenance needed to interpret 
 
 ## Record the verification result
 
-Apply [artifact assurance](../artifact-system/references/assurance.md) to compare actual checked behavior with accepted requirements, protected existing behavior and proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not an automatic green result.
+Apply [artifact assurance](../artifacts/references/assurance.md) to compare actual checked behavior with accepted requirements, protected existing behavior and proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not an automatic green result.
 
 Record observations at the checked revision/target, the command or scenario, environment, result, evidence path, failed/skipped/unavailable checks, coverage gaps and design/diagram differences in the change record when authorized, or return a structured unpersisted record. Map each acceptance row to the requirement IDs it establishes. A requirement with no row is a coverage gap, not a pass. Return results, artifacts, actual boundaries and the next action. A green build alone does not establish behavior.
 
 ## Composition
 
-Apply [artifact-system](../artifact-system/SKILL.md) to the ECR sections used or produced by this activity, and [coordination storage](../artifact-system/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. This does not require an issue or permit unrelated writes. Read [project conventions](../project-conventions/SKILL.md) for the project's checks.
+Apply [artifacts](../artifacts/SKILL.md) to the ECR sections used or produced by this activity, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. This does not require an issue or permit unrelated writes. Read [project conventions](../project-conventions/SKILL.md) for the project's checks.

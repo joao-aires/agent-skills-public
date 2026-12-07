@@ -74,7 +74,7 @@ Threads:
 
 A thread moves through phases; it is not a phase and not a session.
 
-Read [software types](../../artifact-system/references/software-types.md) for the type evidence. A thread does not need a type when the design evidence is the same regardless of type.
+Read [software types](../../artifacts/references/software-types.md) for the type evidence. A thread does not need a type when the design evidence is the same regardless of type.
 
 ## Delegated execution
 

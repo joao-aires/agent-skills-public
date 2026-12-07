@@ -34,7 +34,7 @@ When the affected stack, architecture or domain has installed expertise or guida
 - Define actions with a causal rationale, owner, target and observable completion criterion.
 - Verify the control on the deployed or intended target: regression/fault test, alert delivery, restore exercise, runbook execution or observed invariant.
 - Distinguish proposed, accepted, implementing, locally validated, deployed, outcome-verified, deferred and superseded states.
-- Use the [postmortem contract](../artifact-system/references/contracts/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
+- Use the [postmortem contract](../artifacts/references/contracts/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
 
 ## Completion evidence
 

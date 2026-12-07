@@ -1,6 +1,6 @@
 # Coordination storage: the engineering workspace
 
-The engineering workspace is the **authoritative home for change-oriented engineering knowledge and standalone engineering research**, parallel to the application's source repository. It does not prescribe an issue tracker, wiki, folder tree, API schema, or synchronized duplicate store. Use [artifact system](../../SKILL.md) to choose the record and its content; this reference handles discovery, identity, persistence, revision and cross-system references only. The requested activity controls when and whether writes are authorized.
+The engineering workspace is the **authoritative home for change-oriented engineering knowledge and standalone engineering research**, parallel to the application's source repository. It does not prescribe an issue tracker, wiki, folder tree, API schema, or synchronized duplicate store. Use [`artifacts`](../../SKILL.md) to choose the record and its content; this reference handles discovery, identity, persistence, revision and cross-system references only. The requested activity controls when and whether writes are authorized.
 
 ## Resolve the workspace before editing
 
