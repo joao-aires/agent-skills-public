@@ -20,6 +20,8 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Run review reference in `system`: turning a flawed or blocked agent run into a context fix, a skill change or an eval case, and guidance for people managing agents on sampling output, limiting work in progress and owning the gates.
 - Factory use page: what Conditor owns and what the host owns, the ports, the host requirements (queue and lease, isolated workspace, scoped credentials, independent reviewer, approval pinned to the commit, telemetry, untrusted input handling), one work order carried by different transports, and the evidence a person can check for what the methodology cannot enforce. The issue reference maps a ticket onto the work order.
 - Eval runs take `--variant baseline|both` to run cases without Conditor skills and `--repeats N` (default 3); run records have a committed format and location under `evals/records/`.
+- Multi-turn eval cases that run turn by turn in one session and score the skills loaded and the documents written at each turn, with tokens and cost recorded per turn and per stage.
+- Eval cases for a greenfield drift from product talk to milestone readiness, standard documents instead of topic documents, an API listed only by endpoint, milestone tickets, hostile ticket text at intake and self-certified review.
 
 ### Changed
 
