@@ -32,12 +32,12 @@ The collection has 21 plugins with 139 skills: 9 generic plugins and 12 technica
 
 ## Quickstart
 
-The published packages live on the generated `claude-marketplace` branch, which holds complete bundles and catalogs for Claude Code and Codex. You do not need this checkout to install them.
+The repository is a Claude Code plugin marketplace. Its catalog installs the complete built bundles that CI publishes to the generated `claude-marketplace` branch, which also holds a Codex catalog. You do not need this checkout to install them.
 
 **Claude Code**
 
 ```bash
-claude plugin marketplace add joao-aires/agent-skills-public#claude-marketplace
+claude plugin marketplace add joao-aires/agent-skills-public
 claude plugin install sdlc@agent-skills-public
 ```
 
