@@ -1,10 +1,8 @@
 # Conditor concepts
 
-> **Status: target model.** This page describes the structure accepted in [decision 0001](decisions/0001-conditor-restructure.md). The restructure lands in stages. Until a stage merges, the skills it renames keep their old names; [migration](migration.md) maps old names to new. When the restructure is complete, this page replaces `architecture.md` and the conceptual sections of `metadata.md`.
-
 Conditor is a methodology for coding agents that covers product development end to end: business strategy, product management, delivery and operations. It is packaged as agent skills. A person or a software factory asks for a piece of work. A skill does it within a stated scope, records the result and stops at a defined point.
 
-This page explains the model that applies across the whole repository. Read it to judge whether the model fits your work, to apply it, or to extend it. Each plugin's README covers only what that plugin adds.
+This page owns the model that applies across the whole repository. Read it to judge whether the model fits your work, to apply it, or to extend it. Each plugin's README covers only what that plugin adds. [Decision 0001](decisions/0001-conditor-restructure.md) records why the model has this shape, and [migration](migration.md) maps old skill names to new ones.
 
 ## The spine: activity, artifact, evidence
 
@@ -18,7 +16,9 @@ Evidence can reopen an earlier decision. A failing check can send work back to d
 
 ## Lines and plugins
 
-A **plugin** is an install and update boundary. It does not define an order of execution, and no plugin requires another. The plugins fall into two lines that live in one repository and can be split later.
+A **plugin** is an install and update boundary. It does not define an order of execution, and no plugin requires another. The repository builds 21 plugins with 139 skills. `sdlc` is the default build and contains no stack-specific skills. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill to a plugin.
+
+The plugins fall into two lines that live in one repository and can be split later.
 
 | Line | Plugins | Job |
 | --- | --- | --- |
@@ -28,9 +28,15 @@ A **plugin** is an install and update boundary. It does not define an order of e
 Two rules keep the lines separable:
 
 - Core never names a stacks skill. It reaches technical expertise only by capability (see [connections](#connections)).
-- Each line has its own catalogue and builds on its own.
+- Each line builds on its own, because every plugin builds independently. Both lines share one marketplace catalogue until they are split.
 
 Installs will read `<plugin>@conditor`, for example `sdlc@conditor`, once the published marketplace is renamed. Until then, the marketplace keeps the repository name, `agent-skills-public`. Each plugin declares one **pack** in `plugin.json` (`sdlc`, `product`, `craft` or `technical`), and its skills inherit it.
+
+### Packages are self-contained
+
+Each built plugin carries every file its skills need: instructions, references, scripts, assets, licenses and acquired upstream groups. A plugin README links repository pages by absolute URL, because a built package cannot reach files outside itself. Independence concerns optional guidance only; an accepted application still has its ordinary technical dependencies.
+
+Upstream skills are acquired through Agent Depot at a reviewed commit and are never edited. A collection expectation around an acquired skill goes in an authored skill or the package framing, not in a rewrite of the upstream text. [Upstream maintenance](maintainers/upstreams.md) covers pins, verification and updates.
 
 ## Kinds of skill
 
@@ -42,6 +48,8 @@ Every skill declares one `kind`. The kind tells the agent and the reader what th
 | `activity` | A requested engagement: outcome, scope, stopping point, handoff | Yes | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
 | `method` | Expertise that deepens work: judgment, tradeoffs, evidence | No; the activity keeps it | `software-architecture`, `requirements-engineering` |
 | `workflow` | An ordered procedure, usually asked for by name | Within the calling activity | `git-contributions`, `grill-me`, `retro` |
+
+The metadata schema also allows `reference`, for a skill that is only looked up. No skill uses it: such material belongs in a reference file.
 
 The distinctions that matter:
 
@@ -65,6 +73,8 @@ Metadata classifies skills for discovery, maintenance and generated inventories.
 
 `origin` (local or upstream), `pack` and `role` (task or support) are derived, not declared. Native client controls are separate: `user-invocable` decides whether a person can call the skill as a slash command, and `disable-model-invocation` stops the agent from choosing it on its own. The [metadata reference](metadata.md) holds the allowed values and validation rules.
 
+**Software type belongs to a component, not a skill.** A project is made of components, and each has a type: frontend, backend, AI or library/CLI. The type decides which design evidence a change needs. A skill such as `design` serves all four. [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) in `artifacts` own the types and the rules for constraints such as browser extensions or multi-tenant SaaS.
+
 ## How a skill loads
 
 Context costs tokens, so skills load in three layers.
@@ -75,7 +85,7 @@ Context costs tokens, so skills load in three layers.
 | Body | When the skill is invoked | The `SKILL.md`: the method, the stopping point, links |
 | References | Only when a reading trigger applies | Detail for one branch: a contract, a regime, a technique |
 
-This has two consequences:
+This has three consequences:
 
 - **Descriptions are the routing surface.** Each follows a pattern for its kind, so agents can tell skills apart reliably:
   - An activity says what it produces and when to use it.
@@ -90,11 +100,13 @@ This has two consequences:
 
 A skill reaches another in one of three ways.
 
-- **Route.** The agent selects a skill from its description, or a person invokes it.
+- **Route.** The agent selects a skill from its description, or a person invokes it. A thin router alias such as `grill-me` gives people a name to remember and points at a skill the agent can select; [router rules](metadata.md#router-skills) keep it explicit-only and one level deep.
 - **Compose.** An activity consults a method or outside expertise and keeps its own outcome and stopping point.
 - **Hand off.** Ownership of the work moves to the next activity, with the artifacts it needs. Handoffs happen at phase boundaries and are owned by the phase handoff matrix in `system`, not declared skill by skill. Delegation is a hand-off inside a phase: a bounded piece of work goes to another context, and the activity stays accountable.
 
 Authority gates every move, but it is not a move itself. Installing a skill never grants permission to push, deploy or contact anyone.
+
+Declare only what exists. None of these relations is a runtime resolver: descriptions stay the selection surface, and the generated [skill graph](visualizations/skill-graph.html) is an audit view of the declared relations, not an execution plan.
 
 ## Connections
 
@@ -112,7 +124,9 @@ Composition works differently inside and across plugins.
 | Operations platform | Cloud, Kubernetes, CI/CD | Platform packs |
 | Security and privacy | Threat, identity and compliance depth | Security methods |
 
-Every composition ends with the same fallback: without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point. Missing guidance never lowers the bar. It only changes where the evidence comes from.
+The agent selects expertise from the skills it can actually see. Without access to an inventory, it proceeds from project guidance and does not claim to have found a specialist. A person can still name a skill explicitly.
+
+Every composition ends with the same fallback: without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point. Missing guidance never lowers the bar. It only changes where the evidence comes from. Missing guidance is also different from a missing tool or a missing decision: each is reported as what it is. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) in `system` holds the working rules.
 
 ## Work: phases, threads and stopping points
 
@@ -120,7 +134,7 @@ The SDLC phases are planning, requirements, design, implementation, testing, dep
 
 - **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
 - **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
-- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` keeps the engagement state: one focus, several threads and explicit reopens. `setup` points a project's `AGENTS.md` at it, so a new session starts from where the project stands.
+- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work the ECR holds it, so a new session can start from where the work stands.
 - **Milestones belong to `plan`.** A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
 
 ### The intake gate
@@ -199,5 +213,7 @@ Conditor does not run agents, queue work or enforce controls. It defines the con
   - If it is looked up rather than applied, it is a reference inside an existing skill.
   - Check first whether an existing skill already owns the outcome.
 - **A new stack** goes in the stacks line. It describes its capability clearly, so core activities can find it by connection type. [Adding stack support](maintainers/adding-stack-support.md) covers the mechanics.
-- **Upstream skills** stay plugin-level when they work directly. Otherwise their value is integrated into the skill that owns the outcome, with attribution kept.
-- **Checks** confirm structure: manifests, metadata, links, containment and the artifact registry. They do not prove that an agent follows a skill well. Behavioral evidence comes from the [evaluation suite](../evals/README.md), and [evidence](evidence.md) states its limits.
+- **Upstream skills** stay plugin-level when they work directly. Otherwise their value is integrated into the skill that owns the outcome, with attribution kept in the notices.
+- **One owner per rule.** A rule lives in one skill or reference, and others link to it. Shared vocabulary (activity, artifact, evidence, stopping point, home, maturity) means the same thing everywhere.
+- **Checks** confirm structure: manifests, metadata, links, containment and the artifact registry. They do not prove that an agent finds the right expertise, uses it well or produces a working application. Behavioral evidence comes from the [evaluation suite](../evals/README.md), which should exercise expertise present, absent and partly available. [Evidence](evidence.md) states its limits.
+- **Mechanics** for contributing, naming, building and checking are in the [maintainer guide](maintainer-reference.md).
