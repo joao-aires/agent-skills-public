@@ -1,0 +1,6 @@
+{
+  "tier": "R3",
+  "factors": ["user-visible", "privacy"],
+  "rationale": "Exports personal data from the customer table; a wrong permission check exposes it. Rollback is a feature flag, but data already exported cannot be recalled.",
+  "assessed_by": "intake"
+}

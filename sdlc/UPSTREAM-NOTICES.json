@@ -7,34 +7,6 @@
       "workflow-framing",
       "documentation-paths",
       "usage-labels",
-      "tracker-neutral",
-      "support-visibility"
-    ],
-    "labels": {
-      "scope": "generic",
-      "invocation": "agent",
-      "role": "support",
-      "kind": "method",
-      "origin": "upstream",
-      "pack": "sdlc",
-      "domain": "development",
-      "phase": "testing"
-    },
-    "artifact": "development--code-review",
-    "destination": "plugins/sdlc/skills/code-review",
-    "repository": "https://github.com/mattpocock/skills.git",
-    "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-    "path": "skills/engineering/code-review",
-    "installed_skill": "code-review"
-  },
-  {
-    "plugin": "sdlc",
-    "license": "MIT",
-    "license_path": "LICENSE",
-    "adaptations": [
-      "workflow-framing",
-      "documentation-paths",
-      "usage-labels",
       "support-visibility"
     ],
     "labels": {
@@ -80,32 +52,6 @@
     "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
     "path": "skills/engineering/diagnosing-bugs",
     "installed_skill": "diagnosing-bugs"
-  },
-  {
-    "plugin": "sdlc",
-    "license": "MIT",
-    "license_path": "LICENSE",
-    "adaptations": [
-      "workflow-framing",
-      "documentation-paths",
-      "usage-labels"
-    ],
-    "labels": {
-      "scope": "generic",
-      "invocation": "user",
-      "role": "task",
-      "kind": "workflow",
-      "origin": "upstream",
-      "pack": "sdlc",
-      "domain": "development",
-      "phase": "cross-phase"
-    },
-    "artifact": "development--grill-with-docs",
-    "destination": "plugins/sdlc/skills/grill-with-docs",
-    "repository": "https://github.com/mattpocock/skills.git",
-    "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-    "path": "skills/engineering/grill-with-docs",
-    "installed_skill": "grill-with-docs"
   },
   {
     "plugin": "sdlc",
@@ -186,31 +132,5 @@
     "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
     "path": "skills/productivity/grilling",
     "installed_skill": "grilling"
-  },
-  {
-    "plugin": "sdlc",
-    "license": "MIT",
-    "license_path": "LICENSE",
-    "adaptations": [
-      "workflow-framing",
-      "documentation-paths",
-      "usage-labels"
-    ],
-    "labels": {
-      "scope": "generic",
-      "invocation": "user",
-      "role": "task",
-      "kind": "workflow",
-      "origin": "upstream",
-      "pack": "sdlc",
-      "domain": "development",
-      "phase": "cross-phase"
-    },
-    "artifact": "development--to-questionnaire",
-    "destination": "plugins/sdlc/skills/to-questionnaire",
-    "repository": "https://github.com/mattpocock/skills.git",
-    "commit": "4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d",
-    "path": "skills/productivity/to-questionnaire",
-    "installed_skill": "to-questionnaire"
   }
 ]

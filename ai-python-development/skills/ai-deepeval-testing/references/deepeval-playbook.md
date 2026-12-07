@@ -1,6 +1,6 @@
 # DeepEval implementation playbook
 
-Use this reference after the evaluation approach and acceptance are agreed. It maps the decision to a DeepEval representation and names the boundaries that survive release changes. Case design, evidence levels and program authority stay with `ai-testing` and the evaluation activity.
+Use this reference after the evaluation approach and acceptance are agreed. It maps the decision to a DeepEval representation and names the boundaries that survive release changes. Case design, evidence levels and program authority stay with the AI evaluation method and the evaluation activity.
 
 ## Decide from the evidence, not the API
 

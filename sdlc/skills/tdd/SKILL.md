@@ -14,7 +14,7 @@ metadata:
   phase: implementation
 ---
 
-Read [activity system](../activity-system/SKILL.md) before applying this skill.
+Read [system](../system/SKILL.md) before applying this skill.
 
 
 # Test-Driven Development

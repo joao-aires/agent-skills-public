@@ -62,4 +62,4 @@ Cache changes need an explicit freshness and invalidation rule; a cache that hid
 - A smoke test checks the script, not capacity.
 - An unexercised degraded scenario remains an open risk, not a passed check.
 
-Hand the planning and scaling decision to [capacity planning](../../design-system/references/capacity-planning.md). Use [Run operations review](../../run-operations-review/SKILL.md) for the recurring measured review and [observability](../../design-system/references/observability-and-monitoring.md) for measurement quality. Retain the demand range, sizing findings, dependencies and the evidence needed to revisit them.
+Hand the planning and scaling decision to [capacity planning](../../software-architecture/references/capacity-planning.md). Use [Run operations review](../../run-operations-review/SKILL.md) for the recurring measured review and [observability](../../software-architecture/references/observability-and-monitoring.md) for measurement quality. Retain the demand range, sizing findings, dependencies and the evidence needed to revisit them.

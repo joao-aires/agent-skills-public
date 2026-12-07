@@ -1,10 +1,10 @@
 ---
 name: domain-modeling
 description: >-
-  Expertise and methods for domain modeling. Sharpen a project's domain language while
-  designing. Use when terms are overloaded or inconsistent, boundaries are unclear, or a
-  resolved term or consequential choice needs a glossary entry or decision record. It informs
-  the activity that composes it; that activity owns the decision and stopping point.
+  Method for domain modeling: sharpening a project's domain language and boundaries while
+  designing, and recording resolved terms in a glossary or decision record. Applies when terms
+  are overloaded or inconsistent, people use different words for the same thing, boundaries
+  between concepts are unclear, or a naming choice has consequences.
 user-invocable: true
 metadata:
   kind: method
@@ -16,18 +16,18 @@ metadata:
 
 # Domain modeling: make the language carry the design
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
-Domain modeling is the active discipline of deciding what the project's words mean while the design is still forming. Reading a glossary for vocabulary is not this method. This method changes terms, tests their boundaries against concrete behavior, and records the resolution where the project already keeps shared language and decisions. Use [artifact system](../artifact-system/SKILL.md) to choose the artifact and [artifact homes](../artifact-system/references/homes.md) to place it.
+Domain modeling is the active discipline of deciding what the project's words mean while the design is still forming. Reading a glossary for vocabulary is not this method. This method changes terms, tests their boundaries against concrete behavior, and records the resolution where the project already keeps shared language and decisions. Use [artifacts](../artifacts/SKILL.md) to choose the artifact and [artifact homes](../artifacts/references/homes.md) to place it.
 
 ## Reading path
 
 | Need | Read |
 | --- | --- |
-| Where glossary entries and decisions live | [Artifact system](../artifact-system/SKILL.md), [artifact homes](../artifact-system/references/homes.md) |
-| What a decision record must contain | [Decision record contract](../artifact-system/references/contracts/adr.md), [guide-adr](../guide-adr/SKILL.md) |
+| Where glossary entries and decisions live | [artifacts](../artifacts/SKILL.md), [artifact homes](../artifacts/references/homes.md) |
+| What a decision record must contain | [Decision record contract](../artifacts/references/types/adr.md), [decision record reference](../artifacts/references/types/adr.md) |
 | Sharper prompts, edge cases and recording triggers | [Terminology notes](references/terminology.md) |
-| Where the method is used | [refine](../refine/SKILL.md), [design](../design/SKILL.md) |
+| Where the method is used | [analyze](../analyze/SKILL.md), [design](../design/SKILL.md) |
 
 ## Find the terms that carry weight
 
@@ -70,7 +70,7 @@ Capture the resolution when the term is settled enough to reuse. Do not batch te
 
 ## Record a decision only when it earns one
 
-Use the existing [decision record contract](../artifact-system/references/contracts/adr.md) and [ADR guide](../guide-adr/SKILL.md) when a resolved choice must outlive the work. Offer an ADR or PDR only when all three are true:
+Use the existing [decision record contract](../artifacts/references/types/adr.md) and [ADR guide](../artifacts/references/types/adr.md) when a resolved choice must outlive the work. Offer an ADR or PDR only when all three are true:
 
 1. the choice is hard to reverse;
 2. a future reader would be surprised without the context;
@@ -82,6 +82,6 @@ The glossary owns terminology, not rationale. The decision record owns the accep
 
 ## Use it inside the work
 
-Apply this method during [refine](../refine/SKILL.md) when acceptance depends on a term, during [design](../design/SKILL.md) when options change the model, and during a grilling interview when the user's answers expose a boundary. The sharpened language should appear in requirement names, acceptance criteria, interface contracts and tests.
+Apply this method during [analyze](../analyze/SKILL.md) when acceptance depends on a term, during [design](../design/SKILL.md) when options change the model, and during a grilling interview when the user's answers expose a boundary. The sharpened language should appear in requirement names, acceptance criteria, interface contracts and tests.
 
 Stop when the terms that could change behavior or a decision are defined, checked against evidence and recorded in their existing home. Do not chase every synonym or produce a taxonomy the project will not use. Read [terminology notes](references/terminology.md) for sharper prompts, recording triggers and examples.

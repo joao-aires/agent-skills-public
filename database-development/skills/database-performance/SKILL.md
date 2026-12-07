@@ -1,11 +1,10 @@
 ---
 name: database-performance
 description: >-
-  Expertise and methods for database performance. Investigate database workload performance
-  and compare improvements while preserving correctness and operating budgets. Use for
-  latency, throughput, contention, connection or resource bottlenecks before choosing
-  engine-specific tuning. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for database performance: workload latency, throughput, contention, connections and
+  resources, and comparing improvements while preserving correctness and operating budgets.
+  Applies when queries are slow, the database is saturated, or someone asks whether an index,
+  cache or schema change would help.
 license: MIT
 metadata:
   kind: method
@@ -26,7 +25,7 @@ Locate the time spent in the affected user operation before tuning a query. Sepa
 
 Use aggregate workload evidence to choose which operations matter. A frequently executed moderate query can consume more resources than an occasional slow one; a severe tail can still make a critical journey unusable. Compare those costs with the accepted user outcome, then form a specific explanation to test.
 
-- Inspect representative plans, cardinalities, waits and resource pressure with matching technical expertise.
+- Inspect representative plans, cardinalities, waits and resource pressure with the engine connection under [Composition](#composition).
 - Separate cold/warm behavior and tenant/data-size slices where they affect the conclusion.
 - Estimated plan costs are not wall-clock measurements, and a scan or a particular join type is not inherently a defect.
 
@@ -45,3 +44,10 @@ Measure before/after correctness, latency distribution, throughput and relevant 
 - Preserve a rollback or forward recovery route appropriate to the change.
 
 Return the supported diagnosis, chosen tradeoff, actual measurements and remaining uncertainty. Use accepted operating signals to detect regression when deployment is separately authorized. Missing specialist guidance does not justify skipping measurement or selecting a different engine.
+
+## Composition
+
+- **Stack.** For the selected engine's plans, statistics, waits and configuration, use installed stack expertise when it is available.
+- **Operations platform.** For operating signals that detect regression after deployment, use installed observability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

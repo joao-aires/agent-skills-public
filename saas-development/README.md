@@ -53,7 +53,7 @@ Four facts stay separate throughout: the tenant and its lifecycle, the commercia
 
 ## Boundaries
 
-- **Authentication and security.** Sign-in, sessions, enforcement mechanics, privacy and threat modeling belong to the `sdlc` security methods (`design-security`, `run-security-maintenance`). This package decides organization authority and tenant isolation requirements.
+- **Authentication and security.** Sign-in, sessions, enforcement mechanics, privacy and threat modeling belong to the `sdlc` security methods (`software-security`, `run-security-maintenance`). This package decides organization authority and tenant isolation requirements.
 - **Product and architecture.** Product direction, service boundaries, data contracts and release authorization belong to `sdlc` and the domain packages. SaaS methods consume those decisions.
 - **Pricing and packaging.** `design-business-model` in `strategy` decides the pricing metric, packaging and economic model before the SDLC; `saas-billing` owns the commercial and entitlement state that implements an accepted model. Live price changes need the relevant authority.
 - **Commercial lifecycle.** `saas-design` owns tenant lifecycle and closure; `saas-billing` owns plan, entitlement and payment transitions, including dunning, cancellation and refund mechanics. A transition that changes tenant access must be reconciled across both.

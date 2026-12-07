@@ -1,11 +1,10 @@
 ---
 name: product-direction
 description: >-
-  Expertise and methods for product direction. Set product direction from user problems,
-  evidence and constraints. Use for discovery, prioritization, useful first slices, success
-  measures and product sequencing before development or when new evidence changes priorities;
-  reuse accepted decisions for defined changes. It informs the activity that composes it; that
-  activity owns the decision and stopping point.
+  Method for product direction: user problems, evidence and constraints turned into
+  priorities, useful first slices, success measures and sequencing. Applies when the
+  discussion turns to what users need, what to build first or why, how success will be
+  measured, or new evidence changes priorities.
 user-invocable: true
 metadata:
   kind: method
@@ -32,7 +31,7 @@ Read existing product decisions, supplied research, feedback and actual behavior
 
 Identify what the proposed feature would change in the current workflow. Compare it with a simpler product, a process change or an existing tool when those could solve the same problem. Investigate technical facts before asking the user to settle priorities, intended usage or commitments.
 
-Use installed `business-strategy` expertise when the question concerns competitive position, value capture or business viability. Work within accepted strategy; new product evidence can explain why a strategic decision needs revisiting.
+When the question concerns competitive position, value capture or business viability, draw on business strategy expertise (see Composition). Work within accepted strategy; new product evidence can explain why a strategic decision needs revisiting.
 
 ## Choose a useful slice and what to defer
 
@@ -82,7 +81,7 @@ Choose evidence for the decision that remains open:
 
 Before gathering more evidence, define which results would lead to continuing, revising or stopping. Prioritize assumptions whose failure would change the decision, then choose the least costly credible investigation.
 
-Use available usability research expertise for participant methods and the `run-product-feedback-analysis` activity in the `sdlc` pack for evidence synthesis. When a current product-feedback analysis exists, resolve it through the sdlc artifact homes and use its findings, limits and open questions rather than re-deriving them. Keep a prepared study distinct from one that ran. Contact, recording, telemetry changes and live experiments require the corresponding authorized scope.
+Use usability research expertise for participant methods and [run-product-feedback-analysis](../run-product-feedback-analysis/SKILL.md) for evidence synthesis. When a current product-feedback analysis exists, resolve it through the [artifact homes](../artifacts/references/homes.md) and use its findings, limits and open questions rather than re-deriving them. Keep a prepared study distinct from one that ran. Contact, recording, telemetry changes and live experiments require the corresponding authorized scope.
 
 ## Carry direction into development and back
 
@@ -102,3 +101,10 @@ Carry the accepted product decision into observable requirements, then system/ex
 ### After delivery
 
 Feed actual outcomes through product feedback and revisit the affected priority or assumption. Keep accepted product decisions authoritative until changed by new evidence or the user; neither a completed feature nor a polished prototype establishes product success.
+
+## Composition
+
+- **Discipline.** For participant research methods, use installed usability research expertise when it is available.
+- **Business and product.** For competitive position, value capture and business viability, use installed business strategy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

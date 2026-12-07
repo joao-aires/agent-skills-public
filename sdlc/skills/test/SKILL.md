@@ -1,6 +1,11 @@
 ---
 name: test
-description: Select, add, run and review checks; establish completion evidence for a change, journey, component or application. Use as part of implementation or the in-review step, or for an explicit verification request, within the authorized target scope.
+description: >-
+  Activity that connects a requested outcome to observable acceptance, selects and runs checks
+  that can observe it, and stops at a verification result stating what was established and the
+  remaining gaps. Applies when a change needs tests or completion evidence, someone asks
+  whether something works or is covered, checks fail or flake, or an implementation reaches
+  verification.
 user-invocable: true
 metadata:
   kind: activity
@@ -14,9 +19,7 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point.
 
 ## Establish the claim before implementation
 
@@ -55,7 +58,7 @@ These describe evidence, not additional approval ceremonies. A build, screenshot
 | --- | --- |
 | Domain logic | Focused behavior/regression tests at useful public interfaces |
 | API, stored state or authority | Real contract/persistence integration and allowed/denied outcomes |
-| UI or user journey | Installed testing-journey expertise, implemented component states, rendered review and actual target-platform operation |
+| UI or user journey | User-journey testing expertise, implemented component states, rendered review and actual target-platform operation |
 | Dependencies/configuration/runtime | Relevant lint/type/schema/build and actual startup/configuration checks |
 | Delivery or data migration | Delivery expertise, compatibility and recoverability |
 | Latency/load or controlled failures | Implementation expertise matching the selected load-test tool or [testing-resilience](../testing-resilience/SKILL.md), selected by the claim |
@@ -87,7 +90,7 @@ Stop when acceptance is established or a precise blocker remains. Repeated failu
 
 When this activity runs as a delegated context, it is the testing delegate for one thread. Start from the accepted requirements, the design and the actual revision, and read the evidence yourself. Testing is independent when it did not write the change and did not inherit its reasoning.
 
-If the change can only be verified by asking the implementer what it meant, the handoff is incomplete: name the missing artifact instead of borrowing the other context. The [delegation](../activity-system/references/delegation.md) envelope is what should have carried it.
+If the change can only be verified by asking the implementer what it meant, the handoff is incomplete: name the missing artifact instead of borrowing the other context. The [delegation](../system/references/delegation.md) envelope is what should have carried it.
 
 A verifier that repairs what it just certified removes the independence it was created for. Repair to diagnose — a fixture, a harness, a reproduction — and report the finding. A repair that changes production behavior reopens implementation, and the changed surface is verified again in a fresh pass.
 
@@ -100,7 +103,7 @@ Keep local and CI checks aligned, permissions/secrets protected and dependencies
 For changed critical journeys, keep accepted outcome/latency definitions, observation boundaries and signal/runbook links aligned.
 
 - Distinguish admission, durable effects, acknowledgement and completion so retries preserve the business invariant.
-- Use reliability expertise and observability expertise when installed; report unmeasured operational targets as such.
+- Use the [reliability](../software-architecture/references/reliability.md) and [observability](../software-architecture/references/observability-and-monitoring.md) references for operational targets; report unmeasured operational targets as such.
 - Data-destructive migrations need compatibility and recovery evidence beyond application rollback.
 
 ## Maintain trustworthy coverage and close
@@ -119,10 +122,16 @@ When work crosses actors or sessions, retain the provenance needed to interpret 
 
 ## Record the verification result
 
-Apply [artifact assurance](../artifact-system/references/assurance.md) to compare actual checked behavior with accepted requirements, protected existing behavior and proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not an automatic green result.
+Apply [artifact assurance](../artifacts/references/assurance.md) to compare actual checked behavior with accepted requirements, protected existing behavior and proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not an automatic green result.
 
 Record observations at the checked revision/target, the command or scenario, environment, result, evidence path, failed/skipped/unavailable checks, coverage gaps and design/diagram differences in the change record when authorized, or return a structured unpersisted record. Map each acceptance row to the requirement IDs it establishes. A requirement with no row is a coverage gap, not a pass. Return results, artifacts, actual boundaries and the next action. A green build alone does not establish behavior.
 
+Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. This does not require an issue or permit unrelated writes. Read [project conventions](../project-conventions/SKILL.md) for the project's checks.
+
 ## Composition
 
-Apply [artifact-system](../artifact-system/SKILL.md) to the ECR sections used or produced by this activity, and [coordination storage](../artifact-system/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. This does not require an issue or permit unrelated writes. Read [project conventions](../project-conventions/SKILL.md) for the project's checks.
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For user-journey, performance and AI evaluation methods, use installed testing expertise when it is available.
+- **Operations platform.** For the pipeline, artifact promotion and environment mechanics behind delivery checks, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

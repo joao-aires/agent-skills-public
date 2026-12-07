@@ -153,7 +153,7 @@ The handoff should state:
 
 Do not turn the operating plan into a feature roadmap. Do not let product planning silently change the strategy by redefining the target customer or the success measure.
 
-Use installed `product-direction` expertise for the product decision itself. Product evidence returns to this plan as a change in confidence or a reason to reopen the relevant strategic question.
+When product management expertise is installed, use it for the product decision itself; otherwise keep the handoff above explicit and leave product scope to the product owner. Product evidence returns to this plan as a change in confidence or a reason to reopen the relevant strategic question.
 
 ## Failure modes
 

@@ -16,7 +16,7 @@ metadata:
   phase: design
 ---
 
-Read [activity system](../activity-system/SKILL.md) before applying this skill.
+Read [system](../system/SKILL.md) before applying this skill.
 
 
 # Codebase Design

@@ -1,12 +1,11 @@
 ---
 name: rest-api-design
 description: >-
-  Expertise and methods for REST API design. Design a REST/HTTP API contract covering
-  resources, method and status semantics, representations, errors, collections, idempotency,
-  conditional requests, versioning, caching, authorization boundaries, rate limits and
-  OpenAPI. Use before implementing or changing an HTTP interface; not for service behavior
-  design or framework setup. It informs the activity that composes it; that activity owns the
-  decision and stopping point.
+  Method for REST API design: the HTTP contract, covering resources, method and status
+  semantics, representations, errors, collections, idempotency, conditional requests,
+  versioning, caching, authorization boundaries, rate limits and OpenAPI. Applies before an
+  HTTP interface is implemented or changed, or when the discussion turns to endpoints,
+  payloads, status codes or API versioning.
 user-invocable: true
 metadata:
   kind: method
@@ -130,16 +129,9 @@ Record the design where the project already keeps decisions: a design proposal o
 
 Verification must exercise the contract, not just the happy path: real consumer shapes, denied access, duplicate submission, concurrent update, cache behavior, page boundaries, deprecation notices and the old/new version combination. Generated types and a green schema diff do not establish semantic compatibility.
 
-## Composition
+## Boundaries
 
-| Need | Use |
-| --- | --- |
-| Operation meaning, authority, invariants, durable effects, retries and completion | `backend-design` in this package |
-| Service, data, client or deployment boundaries; option comparison | Installed system architecture guidance |
-| Design record, options, C4, sequence, state and compatibility artifacts | The artifact system's design-proposal, C4, sequence, state-machine and compatibility-matrix guides |
-| Framework routing, validation, serialization, sessions and deployment | The selected stack conventions, for example the Python/FastAPI guidance |
-| Identity, tokens, scopes, threat modeling, metrics, traces, SLOs and alerting | Installed security, identity and observability guidance |
-| Verification strategy and release evidence | The project's test and change-verification guidance |
+Use [backend design](../backend-design/SKILL.md) for operation meaning, authority, invariants, durable effects, retries and completion. Record the design and its compatibility evidence in the project's design record and verification record.
 
 ## Sources and fit
 
@@ -151,3 +143,12 @@ This method is original guidance informed by:
 - [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) (IETF draft, October 2026) for replay, fingerprint and duplicate handling. It and the [RateLimit header fields draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) are works in progress, so treat their semantics as documented conventions, not settled standards.
 
 These sources provide protocol constraints and common conventions. They do not define this project's authority model, product behavior, artifact homes or compatibility promises; no text is copied.
+
+## Composition
+
+- **Stack.** For framework routing, validation, serialization, sessions and deployment, use installed stack expertise when it is available.
+- **Discipline.** For service, data, client or deployment boundaries and option comparison, the design record and its C4, sequence and state views, and consumer-driven verification, use installed software architecture and verification expertise when it is available.
+- **Operations platform.** For metrics, traces, SLOs, alerting and release evidence, use installed observability and release expertise when it is available.
+- **Security and privacy.** For identity, tokens, scopes and threat modeling, use installed security and identity expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

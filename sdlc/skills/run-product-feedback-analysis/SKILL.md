@@ -1,10 +1,10 @@
 ---
 name: run-product-feedback-analysis
-description: Analyze existing user feedback and product usage evidence to evaluate outcomes,
-  identify friction and unmet needs, and inform the next product decision. Use when
-  reviewing a shipped feature, investigating adoption or usability, or prioritizing
-  from available evidence; do not start surveys, contact users or install analytics
-  without a request.
+description: >-
+  Activity that turns existing user feedback and usage evidence into a product feedback
+  analysis for a named decision, and stops at recorded findings and their limits. Applies when
+  a shipped feature is reviewed, the discussion turns to adoption, friction, churn or unmet
+  needs, or priorities should come from available evidence.
 metadata:
   kind: activity
   domain: development
@@ -18,9 +18,7 @@ user-invocable: true
 
 Turn user evidence into a product-feedback analysis that supports a named decision, and stop at the recorded findings and their limits.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifact-system/references/contracts/product-feedback-analysis.md) and [guide-product-feedback-analysis](../guide-product-feedback-analysis/SKILL.md). Resolve its home with [artifact homes](../artifact-system/references/homes.md) before writing.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifacts/references/types/product-feedback-analysis.md) and [product feedback analysis reference](../artifacts/references/types/product-feedback-analysis.md). Resolve its home with [artifact homes](../artifacts/references/homes.md) before writing.
 
 ## Ask a decision question
 
@@ -62,7 +60,7 @@ For a saved-search feature, ask whether users can save and later reuse a search.
 
 ## Write the evidence as one artifact
 
-Record the analysis in a `product-feedback-analysis` artifact instead of returning disconnected findings. Read its [contract](../artifact-system/references/contracts/product-feedback-analysis.md) for the required sections and the [guide](../guide-product-feedback-analysis/SKILL.md) for craft and review. This activity adds the synthesis but does not own a second structure.
+Record the analysis in a `product-feedback-analysis` artifact instead of returning disconnected findings. Read its [contract](../artifacts/references/types/product-feedback-analysis.md) for the required sections and the [guide](../artifacts/references/types/product-feedback-analysis.md) for craft and review. This activity adds the synthesis but does not own a second structure.
 
 Keep raw records and source extracts available beside the artifact when they are durable. One analysis covers one decision and period. Start a new revision or artifact when either changes. Do not add implementation, design or release sections to make it look complete.
 
@@ -80,7 +78,7 @@ For a recommended response, identify:
 - The observable outcome and how it will be assessed later.
 - Any remaining assumption that needs investigation before committing to the change.
 
-Hand the artifact to [plan](../plan/SKILL.md) and the available product-direction method as evidence for the next product decision. Plan uses the recorded findings, limits and open questions rather than re-deriving them. Use [refine](../refine/SKILL.md) when the accepted direction needs detailed requirements. Keep the roadmap and relevant decisions aligned without making every comment a backlog commitment.
+Hand the artifact to [plan](../plan/SKILL.md) and the available product-direction method as evidence for the next product decision. Plan uses the recorded findings, limits and open questions rather than re-deriving them. Use [analyze](../analyze/SKILL.md) when the accepted direction needs detailed requirements. Keep the roadmap and relevant decisions aligned without making every comment a backlog commitment.
 
 After the change, check whether the intended outcome improved. Reopen the analysis with a new revision when later evidence changes its conclusions. Contacting or reporting back to users remains subject to the requested scope.
 
@@ -91,3 +89,10 @@ Minimize collected personal data and raw contents, define purpose/retention/acce
 The upstream [Amplitude feedback skill](https://github.com/amplitude/builder-skills/tree/51838c2d85560466d1bbc174ea0e645bb9c44ea9/analytics-skills/skills/analyze-feedback) is an optional reference for projects already using its feedback/analytics MCP tools. It is vendor-specific and is not bundled here: no explicit redistribution license was found at that reviewed commit. Do not imply it is installed or configure Amplitude automatically. Installed research or clarification skills can support a requested investigation, but they are not substitutes for actual user evidence.
 
 Finish with the decision question, the artifact's home and revision, evidence and limits, recommended action and follow-up measure. Do not claim causality or broad adoption from a small sample.
+
+## Composition
+
+- **Stack.** For analytics and event instrumentation in the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interview, survey and usability evidence methods, use installed user research expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

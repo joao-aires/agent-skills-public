@@ -13,7 +13,7 @@ metadata:
   phase: cross-phase
 ---
 
-Read [activity system](../activity-system/SKILL.md) before applying this skill.
+Read [system](../system/SKILL.md) before applying this skill.
 
 
 Call the Skill tool with "grilling".

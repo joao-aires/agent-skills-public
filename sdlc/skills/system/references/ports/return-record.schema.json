@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "return-record.schema.json",
+  "title": "Return record",
+  "description": "What comes back from a work order: a result, not a transcript. It carries the stage outcome, the artifact at a revision, the evidence, deviations and any decision request. When the outcome is blocked, it names the blockers and, where a person must choose, the decision request.",
+  "type": "object",
+  "required": ["work_order", "result", "evidence", "deviations"],
+  "allOf": [
+    {"$ref": "outcomes.schema.json#/$defs/stage-result"}
+  ],
+  "properties": {
+    "work_order": {"type": "string", "minLength": 1, "description": "The work order ID"},
+    "thread": {"$ref": "work-order.schema.json#/$defs/thread"},
+    "result": {"type": "string", "minLength": 1, "description": "What is now true, in one short paragraph"},
+    "artifact": {
+      "type": "object",
+      "description": "The output at a revision",
+      "properties": {
+        "branch": {"type": "string", "description": "The work branch"},
+        "pull_request": {"type": "string", "description": "The pull request or change request, when one exists"},
+        "revision": {"type": "string", "description": "The revision the result and evidence describe"},
+        "records": {"type": "array", "items": {"type": "string"}, "description": "Artifacts written or updated, such as the ECR section or a design record"},
+        "changed_paths": {"type": "array", "items": {"type": "string"}, "description": "Files changed"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {"$ref": "evidence-block.schema.json"},
+    "deviations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Departures from the work order; an empty list means none"
+    },
+    "unrelated_findings": {"type": "array", "items": {"type": "string"}, "description": "Problems noticed outside the scope, left unfixed"},
+    "open_questions": {
+      "type": "array",
+      "description": "Questions that do not block the result, each with an owner",
+      "items": {
+        "type": "object",
+        "required": ["question", "owner"],
+        "properties": {
+          "question": {"type": "string", "minLength": 1, "description": "The question"},
+          "owner": {"type": "string", "minLength": 1, "description": "Who can answer it"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "decision_request": {"$ref": "decision-request.schema.json"}
+  },
+  "patternProperties": {"^x-": {}},
+  "unevaluatedProperties": false
+}

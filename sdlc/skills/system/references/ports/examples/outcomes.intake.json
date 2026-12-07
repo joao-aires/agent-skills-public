@@ -1,0 +1,8 @@
+{
+  "ticket": "tracker:PROJ-151",
+  "outcome": "needs-clarification",
+  "reason_code": "missing-acceptance",
+  "reason": "The ticket asks for faster exports but gives no target or measurement.",
+  "questions": ["Which export size and time should count as fast enough?", "Is the target for the UI or the API?"],
+  "unmet": ["observable acceptance"]
+}

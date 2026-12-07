@@ -95,4 +95,4 @@ A new application setup includes usable CI, artifact-build/release and deploymen
 - Deployment requires an agreed target and configuration, verifies served behavior and retains compatible recovery.
 - Native artifacts also require platform identity, signing/provisioning, installation/update and recovery evidence.
 
-Preparing release files is not publication permission. Use project-foundation and artifact-system guidance for the remaining destination decisions, and record unresolved targets rather than inventing placeholder success paths.
+Preparing release files is not publication permission. Use project-foundation and artifacts guidance for the remaining destination decisions, and record unresolved targets rather than inventing placeholder success paths.

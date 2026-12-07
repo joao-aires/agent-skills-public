@@ -1,10 +1,10 @@
 ---
 name: postgresql-operations
 description: >-
-  Expertise and methods for PostgreSQL operations. Plan or perform scoped PostgreSQL
-  backup/recovery, maintenance, replication and upgrades. Use for operating procedures and
-  readiness with the actual hosting model, recovery objectives and authorized target. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for PostgreSQL operations: backup and recovery, maintenance, replication and upgrades
+  for the actual hosting model, recovery objectives and authorized target. Applies when a
+  Postgres database needs a backup or restore plan, a version upgrade, replication or routine
+  maintenance.
 license: MIT
 metadata:
   kind: method

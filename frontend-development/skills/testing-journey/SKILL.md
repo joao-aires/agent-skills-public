@@ -1,11 +1,10 @@
 ---
 name: testing-journey
 description: >-
-  Expertise and methods for user-journey testing. Define, automate, explore and evaluate user
-  journeys across web, desktop and mobile applications, including browser extensions. Use for
-  UI/API/persistence changes, interaction and visual consistency, authentication,
-  authorization, lifecycle behavior and failing journey checks. It informs the activity that
-  composes it; that activity owns the decision and stopping point.
+  Method for user-journey testing: defining, automating, exploring and evaluating journeys
+  across web, desktop, mobile and browser-extension applications. Applies when a UI, API or
+  persistence change affects what a user does, authentication, authorization or lifecycle
+  behavior needs checking, or a journey check fails.
 metadata:
   kind: method
   domain: frontend
@@ -34,7 +33,7 @@ For a full-stack claim, exercise the real frontend, API and the application's ac
 | Desktop | Packaged application, native shell/IPC, lifecycle and OS integration on the supported target |
 | Mobile | Each supported emulator/device platform, lifecycle, permissions, keyboard, offline and OS behavior |
 
-Select driver guidance for the actual surface: web/component tooling for a browser interface, and compatible native implementation and driver expertise for a packaged client. A mobile viewport cannot establish native behavior, a web preview cannot establish a packaged shell, and a backend run cannot establish client integration. Record actual device/OS/browser/build identities and missing capabilities; selecting a method does not install a driver or change the client framework.
+Select driver guidance for the actual surface: web/component tooling for a browser interface, and compatible native implementation and driver expertise (see [Composition](#composition)) for a packaged client. A mobile viewport cannot establish native behavior, a web preview cannot establish a packaged shell, and a backend run cannot establish client integration. Record actual device/OS/browser/build identities and missing capabilities; selecting a method does not install a driver or change the client framework.
 
 Combine a small critical journey suite with component/state checks, visual regression, accessibility evaluation and bounded agent exploration.
 
@@ -92,4 +91,10 @@ For suite upkeep, follow verification: temporary flaky-test quarantine has accou
 
 Use verification for scenario selection and the implement/test/inspect/repair loop. This skill supplies platform and outcome evidence, including actual callers of shared components. Reconcile observed results with accepted interactions and visual references; investigate differences before changing a baseline. Preserve incomplete coverage and unresolved human judgments in the result.
 
-For the implementation feedback loop and evidence methods use [journey references](references/journey-references.md). For demand/load claims read [performance claims](references/performance-claims.md); actual driver/tool setup belongs to matching installed technical expertise. Core decisions above should suffice for ordinary work.
+For the implementation feedback loop and evidence methods use [journey references](references/journey-references.md). For demand/load claims read [performance claims](references/performance-claims.md); actual driver and tool setup belongs to the stack connection under [Composition](#composition). Core decisions above should suffice for ordinary work.
+
+## Composition
+
+- **Stack.** For the selected browser, native or component driver and load tool setup, use installed stack expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

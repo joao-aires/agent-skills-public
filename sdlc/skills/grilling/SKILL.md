@@ -14,7 +14,7 @@ metadata:
   phase: cross-phase
 ---
 
-Read [activity system](../activity-system/SKILL.md) before applying this skill.
+Read [system](../system/SKILL.md) before applying this skill.
 
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

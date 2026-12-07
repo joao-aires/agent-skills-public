@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-block.schema.json",
+  "title": "Evidence block",
+  "description": "What was checked, at which revision, by whom, with what result, and what was not checked. Evidence is stated as observed: a check that did not run is not-run, and green checks prove the checks passed at a revision, not that the behavior is correct.",
+  "type": "object",
+  "required": ["revision", "checks", "not_checked", "independence"],
+  "properties": {
+    "revision": {"type": "string", "minLength": 1, "description": "The commit, file hash or deployed target the evidence describes; never \"latest\""},
+    "environment": {"type": "string", "description": "Where the checks ran: local, CI job, staging target"},
+    "checks": {
+      "type": "array",
+      "description": "Each check that was planned, with its actual result",
+      "items": {"$ref": "#/$defs/check"}
+    },
+    "observed": {
+      "type": "array",
+      "description": "Behavior observed directly, beyond automated checks",
+      "items": {
+        "type": "object",
+        "required": ["claim", "how"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1, "description": "What was seen"},
+          "how": {"type": "string", "minLength": 1, "description": "The scenario, data and tool used"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Review findings, for a review or verification pass",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "not_checked": {
+      "type": "array",
+      "description": "Surfaces the evidence does not cover, and why; an empty list is a claim of full coverage",
+      "items": {
+        "type": "object",
+        "required": ["surface", "reason"],
+        "properties": {
+          "surface": {"type": "string", "minLength": 1, "description": "The path, client, environment, test, data or question not covered"},
+          "reason": {"type": "string", "minLength": 1, "description": "Why it was not covered"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "independence": {"$ref": "#/$defs/independence"},
+    "produced_by": {"type": "string", "description": "The role that produced it: implementer, reviewer, verifier, or a named person"}
+  },
+  "patternProperties": {"^x-": {}},
+  "unevaluatedProperties": false,
+  "$defs": {
+    "check": {
+      "title": "Check",
+      "type": "object",
+      "required": ["name", "result"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "What the check verifies"},
+        "command": {"type": "string", "description": "The command or scenario that ran it"},
+        "result": {"$ref": "#/$defs/result"},
+        "output": {"type": "string", "description": "Link to the log, report or test output"}
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "title": "Check result",
+      "oneOf": [
+        {"const": "passed", "description": "Ran and passed at the stated revision"},
+        {"const": "failed", "description": "Ran and failed"},
+        {"const": "skipped", "description": "Selected but skipped by the tool or a condition"},
+        {"const": "not-run", "description": "Planned but not run; say why in not_checked"}
+      ]
+    },
+    "independence": {
+      "title": "Independence",
+      "description": "How independent the pass was from the work it judges.",
+      "oneOf": [
+        {"const": "self", "description": "The author checked its own work; this is self-assessment"},
+        {"const": "same-context", "description": "A second pass in the author's context; a re-read, not assurance"},
+        {"const": "independent", "description": "A separate context or person that did not produce the work or see its reasoning"}
+      ]
+    },
+    "finding": {
+      "title": "Finding",
+      "description": "One review finding. A finding missing any of what, problem, fix or if_skipped is not ready to report.",
+      "type": "object",
+      "required": ["severity", "title", "location", "what", "problem", "fix", "if_skipped"],
+      "properties": {
+        "severity": {"type": "string", "minLength": 1, "description": "The repository's own severity label"},
+        "title": {"type": "string", "minLength": 1, "description": "Short name of the problem"},
+        "location": {"type": "string", "minLength": 1, "description": "File and line, or artifact section"},
+        "axis": {"type": "string", "description": "The review axis that produced it, such as standards, spec, evidence or convergence"},
+        "what": {"type": "string", "minLength": 1, "description": "What the code or artifact does now"},
+        "problem": {"type": "string", "minLength": 1, "description": "What goes wrong, for whom, under what conditions, and whether it is observed or suspected"},
+        "fix": {"type": "string", "minLength": 1, "description": "The smallest correct change"},
+        "if_skipped": {"type": "string", "minLength": 1, "description": "The consequence, its trigger and who owns accepting it"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

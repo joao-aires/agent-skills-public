@@ -124,4 +124,4 @@ Example: `warning: --app is deprecated; use --project. --app will be removed in 
 
 Record the chosen channels, the install/upgrade/uninstall commands, the platform matrix with evidence, the update owner and mechanism, the stable surface, the version scheme and the deprecation window. Attach a clean-install result and a packaged-artifact inspection, not only a build log. State untested platforms and unverified update paths explicitly; a local install on the development machine does not establish the consumer path.
 
-For claims about versions, platforms and tested combinations, use the `guide-compatibility-matrix` structure so evidence and unsupported cases stay visible.
+For claims about versions, platforms and tested combinations, use a compatibility matrix structure so evidence and unsupported cases stay visible.

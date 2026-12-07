@@ -1,11 +1,10 @@
 ---
 name: typescript-conventions
 description: >-
-  Expertise and methods for TypeScript implementation. Build, extend or review TypeScript
-  libraries, services and clients using the accepted runtime and toolchain. Use for
-  module/compiler configuration, public types, runtime boundaries, package compatibility and
-  meaningful verification independently of a frontend framework. It informs the activity that
-  composes it; that activity owns the decision and stopping point.
+  Method for TypeScript implementation: libraries, services and clients on the accepted
+  runtime and toolchain, covering module and compiler configuration, public types, runtime
+  boundaries, package compatibility and verification. Applies when TypeScript code is written,
+  extended or reviewed, or a type, build or packaging problem appears.
 license: MIT
 metadata:
   kind: method

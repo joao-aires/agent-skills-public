@@ -56,4 +56,4 @@ Use thin composite adapters around locally runnable scripts, shared tool checks/
 
 Bundled code-action artifacts need locked dependency installation, source tests and generated-bundle consistency in CI. Check untracked/deleted changes as well as modified tracked files and align builder/runtime versions. Reusable workflow defaults such as skipping unavailable schemas can preserve compatibility but must expose coverage limitations; they are not a universal validation standard.
 
-For shell implementation and adapter contracts use `bash-engineering`; for rendered-resource semantics use `kubernetes-resource-engineering`. These tasks remain separate from overall release/branching design.
+For shell implementation and adapter contracts use `bash-engineering`; for rendered-resource semantics use installed Kubernetes resource expertise. These tasks remain separate from overall release/branching design.

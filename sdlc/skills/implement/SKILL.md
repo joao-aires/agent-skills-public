@@ -1,6 +1,11 @@
 ---
 name: implement
-description: Implement an agreed change in small verified increments. Use when the work is ready to build, whether the client provides slash commands and a Git flow or only local files and tests.
+description: >-
+  Activity that implements one agreed change or ticket in small verified increments and stops
+  at a pushed change with green checks and every review comment settled. It prepares the work
+  inside the ticket, gets an independent review before pushing, watches the pipeline and
+  resolves review comments. Applies when work is ready to build, a ticket is picked up, the
+  discussion turns from what to build to building it, or someone asks to make the change.
 user-invocable: true
 metadata:
   kind: activity
@@ -14,19 +19,19 @@ metadata:
 
 Implement the agreed slice in verified increments and stop at a pushed, green change with every review comment settled.
 
-Read [activity system](../activity-system/SKILL.md) for scope and stopping point. Use the [local implementation flow](../develop/references/implementation-flow.md), run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run the review composition (`code-review`, artifact assurance, guides/quality bar) before pushing.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md) when client commands are missing, run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
 
 ## Establish the starting point
 
 Read the accepted requirements, design, affected code, tests and project commands. Identify the target revision or, in a non-versioned workspace, the file hashes and environment. If the accepted context is missing or contradictory, stop at the precise blocker instead of guessing.
 
-State the slice: what will be true afterward, what must not change and what is explicitly deferred.
+State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/deferral-ledger.md).
 
 ## Work in verifiable increments
 
-Before adding code, apply the [minimal-change ladder](../activity-system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
+Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
 
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
 2. **Test at the narrowest faithful seam.** Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim.
@@ -34,11 +39,11 @@ Before adding code, apply the [minimal-change ladder](../activity-system/referen
 4. **Run the full relevant suite at the end.** Record failed, skipped and unavailable checks.
 5. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
 
-When the authorized work contains independent slices, read [parallel increments](../activity-system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
+When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
 
 ## Use the client when it exists
 
-When the client supports `/tdd`, a typechecker, `/code-review`, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
+When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
 
 ## Own the change through green
 
@@ -48,17 +53,13 @@ Testing is a separate phase and delegate with its own context. Local checks are 
 
 ## Review before pushing
 
-Read the actual changed behavior from caller to result and compare it with the accepted requirements and the preserved behavior. Use [code-review](../code-review/SKILL.md) for the standards/spec axes, [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifact-system/references/assurance.md) for cross-artifact convergence.
+Run [review](../review/SKILL.md) on the diff before pushing, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the checks already run and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
 
-The review must come from a context that did not write the change: one dispatched from outside this context, or one started here when the client allows a nested context. Hand it the diff range, the accepted design and requirement IDs, the repository standards, the checks already run and the stopping point. Freshness is what makes the review independent: your own reading of the diff, or a second pass in this context, is not independent assurance — say which one happened. When the client limits nesting, let one review context run both axes itself instead of splitting them further.
-
-The reviewer reports findings with severity, location, impact and fix. It does not rewrite the change. You decide validity and make the fixes. A finding is an argument, not authority over an accepted decision.
-
-If `code-review` is unavailable, review inline against the same axes and record the adaptation.
+Use [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision.
 
 ## Record and commit
 
-Record the implemented behavior, deviations, checks and remaining gaps in the change record. Link implemented behavior to the requirement IDs it satisfies where the record cites them, and name the affected ID instead of silently changing a promise. Use the [artifact quality bar](../artifact-system/references/quality-bar.md) for links. Commit only when the repository and authorization support it. In a non-versioned workspace, use the local revision form instead.
+Record the implemented behavior, deviations, checks and remaining gaps in the change record. Link implemented behavior to the requirement IDs it satisfies where the record cites them, and name the affected ID instead of silently changing a promise. Use the [artifact quality bar](../artifacts/references/quality-bar.md) for links. Commit only when the repository and authorization support it. In a non-versioned workspace, use the local revision form instead.
 
 Keep one small, append-only block in the change record or pull-request description: the revision, the slice statement, the commands run with their results, the environment and known-flaky checks, and each attempt against a failing check or review comment with its outcome. A resumed context reads that instead of your transcript, and it is what you return when the work stops.
 
@@ -85,8 +86,15 @@ A reviewer comment is a claim, not authority. Check it against the accepted deci
 
 After a fix, re-run the affected checks and the review pass for the changed surface. If accepting the comment changes accepted behavior, reopen the decision instead of editing to match.
 
-When the change is not pushed — no repository, or no push authority — the pipeline and comment sections do not apply and the stopping point below is the reviewed change.
-
 ## Stopping point
 
 Stop when the change is committed and pushed, the checks are green at the pushed revision and every review comment is fixed, answered or escalated with a decision request. Return the branch and revision, the checks that passed, each comment's disposition, the remaining gaps and any open decision. Merge, deploy and publish remain separately authorized.
+
+When there is no repository or no push authority, the work stops short of that point: report the reviewed local change and its checks, and name push as the missing step rather than calling the work complete. Suggest the next activity: `test` for the testing phase, then `release` when delivery is requested.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interface, service-contract, data or AI design depth the ticket touches, use installed discipline expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

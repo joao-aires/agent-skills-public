@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision-request.schema.json",
+  "title": "Decision request",
+  "description": "A question only a person with authority can answer, returned instead of a guess. The agent that raises it stops the dependent work: it does not choose an option or start the one it prefers. Independent authorized work may continue.",
+  "type": "object",
+  "required": ["question", "options", "recommendation", "blocks", "owner"],
+  "properties": {
+    "question": {"type": "string", "minLength": 1, "description": "The specific decision, answerable by choosing an option"},
+    "thread": {"type": "string", "description": "The work item and phase the decision blocks"},
+    "context": {"type": "string", "description": "The finding that raised it: what was observed and its effect"},
+    "evidence": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Links to the code, records, checks or sources that support the finding"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Feasible options, each with its trade-offs",
+      "items": {
+        "type": "object",
+        "required": ["option", "tradeoffs"],
+        "properties": {
+          "option": {"type": "string", "minLength": 1, "description": "The option, stated as an action"},
+          "tradeoffs": {"type": "string", "minLength": 1, "description": "Cost, risk and what it commits to"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": ["option", "reason"],
+      "description": "The option the agent would pick and why; a recommendation is not a choice",
+      "properties": {
+        "option": {"type": "string", "minLength": 1, "description": "One of the options"},
+        "reason": {"type": "string", "minLength": 1, "description": "Why, in one or two sentences"}
+      },
+      "additionalProperties": false
+    },
+    "blocks": {"type": "string", "minLength": 1, "description": "What waits on the answer"},
+    "continues": {"type": "string", "description": "Independent work that proceeds meanwhile"},
+    "owner": {"type": "string", "minLength": 1, "description": "Who can decide: a role or a named person"}
+  },
+  "patternProperties": {"^x-": {}},
+  "unevaluatedProperties": false
+}

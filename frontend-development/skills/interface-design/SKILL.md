@@ -1,12 +1,10 @@
 ---
 name: interface-design
 description: >-
-  Expertise and methods for interface design. Design, inspect and improve complete user
-  interfaces across navigation, visual hierarchy, behavior, shared composition and
-  accessibility. Use for new UI, cross-screen changes, visual refinements, design reviews and
-  design-to-implementation handoffs; preserve accepted product direction and authorized scope.
-  It informs the activity that composes it; that activity owns the decision and stopping
-  point.
+  Method for interface design: complete user interfaces across navigation, visual hierarchy,
+  behavior, shared composition and accessibility, within accepted product direction. Applies
+  when new UI is designed, a change crosses screens, a visual refinement or design review is
+  asked for, or a design is handed to implementation.
 user-invocable: true
 metadata:
   kind: method
@@ -20,11 +18,11 @@ metadata:
 
 Own a coherent user-facing experience rather than separate visual, interaction and critique phases. Work from actual user tasks, accepted product decisions, existing application evidence and the requested stopping point. The method applies across web, desktop, browser extensions and native applications; domain specialists contribute application constraints and archetype patterns, and the accepted technical stack owns implementation.
 
-The package ships several optional design methods. Choose the one that fits the decision; no single method is a mandatory baseline. [UI/UX Pro Max](../ui-ux-pro-max/SKILL.md) is a searchable candidate catalogue for styles, palettes, typography and UX rules; use it when those choices are open and its candidates fit the brief. [Impeccable](../impeccable/SKILL.md) is a rendered critique, refinement and build system with its own workflow; use it when that workflow fits the requested surface. [Design research](../design-research/SKILL.md) supplies precedent and evidence. When methods disagree, treat their output as advice, choose a primary method, and reconcile against the accepted product direction, design system, accessibility requirements and observed evidence. Do not run competing systems side by side without a clear synthesis.
+The package ships several optional design methods. Choose the one that fits the decision; no single method is a mandatory baseline. [UI/UX Pro Max](../ui-ux-pro-max/SKILL.md) is a searchable candidate catalogue for styles, palettes, typography and UX rules; use it when those choices are open and its candidates fit the brief. [Impeccable](../impeccable/SKILL.md) is a rendered critique, refinement and build system with its own workflow; use it when that workflow fits the requested surface. [UX research](../ux-research/SKILL.md) supplies precedent and evidence. When methods disagree, treat their output as advice, choose a primary method, and reconcile against the accepted product direction, design system, accessibility requirements and observed evidence. Do not run competing systems side by side without a clear synthesis.
 
-For consequential UI work, run design research before settling the direction, then produce at least three materially different directions at comparable fidelity. Show the directions to the user and ask for focused feedback; when work is unattended or the user delegates, record the chosen direction and assumptions instead. Record what feedback changed and which direction was chosen before implementation. State what each direction optimizes and sacrifices, including empty, loading, error, denied and recovery states. Three cosmetic variants of one direction are not an option set. A routine local change still needs one recommended direction with a short rationale.
+For consequential UI work, run UX research before settling the direction, then produce at least three materially different directions at comparable fidelity. Show the directions to the user and ask for focused feedback; when work is unattended or the user delegates, record the chosen direction and assumptions instead. Record what feedback changed and which direction was chosen before implementation. State what each direction optimizes and sacrifices, including empty, loading, error, denied and recovery states. Three cosmetic variants of one direction are not an option set. A routine local change still needs one recommended direction with a short rationale.
 
-Use this skill to support `design`, `develop`, `implement`, `improve` and `review`. Direct requests to design, inspect or critique do not authorize source edits; authorized implementation preserves behavior and existing design commitments. A visual-only improvement should not redesign navigation, and a changed flow should not unnecessarily reopen branding.
+Use this skill to support design, implementation, improvement and review activities. Direct requests to design, inspect or critique do not authorize source edits; authorized implementation preserves behavior and existing design commitments. A visual-only improvement should not redesign navigation, and a changed flow should not unnecessarily reopen branding.
 
 ## Choose the needed depth
 
@@ -36,15 +34,15 @@ Use this skill to support `design`, `develop`, `implement`, `improve` and `revie
 | Read-only critique | Observed defects, severity, specific surface/state, smallest justified correction and verification gaps |
 | Design handoff and implementation | Shared composition, component/state mapping, responsive variants and actual rendered/behavioral checks |
 
-Establish audience, task, content, platform, roles, accepted choices and scope. Before settling a new design, inspect existing project constraints and relevant **application-archetype/domain** expertise (tasks, objects, data semantics and candidate patterns), **platform/technical** expertise (native surface, actual component-system behavior, accessibility contracts and feasibility), and accepted product evidence. Those inputs shape the design; they are not downstream implementation details. Select optional specialists by capability and installed descriptions, not a hardcoded catalogue or dependency. Distinguish evidence, hypotheses and reversible proposals. Ask only for material unresolved decisions; do not require a brand-asset hunt or research study for routine UI work.
+Establish audience, task, content, platform, roles, accepted choices and scope. Before settling a new design, inspect existing project constraints, the connections under [Composition](#composition) for relevant **application-archetype/domain** expertise (tasks, objects, data semantics and candidate patterns), **platform/technical** expertise (native surface, actual component-system behavior, accessibility contracts and feasibility), and accepted product evidence. Those inputs shape the design; they are not downstream implementation details. Select optional specialists by capability and installed descriptions, not a hardcoded catalogue or dependency. Distinguish evidence, hypotheses and reversible proposals. Ask only for material unresolved decisions; do not require a brand-asset hunt or research study for routine UI work.
 
 ## Discover direction and select supporting methods
 
-When a consequential design choice is open, read [Design Discovery](references/design-discovery.md) and run [design research](../design-research/SKILL.md) to assemble precedent. Show at least three materially different directions using the same representative task and realistic content. Use wireframes for a structural choice and rendered mockups for a visual choice. Explain the tradeoff, recommend a direction and ask for the user's decision in plain language. If the user delegates, state the choice and its assumptions. Keep unanswered decisions visible.
+When a consequential design choice is open, read [Design Discovery](references/design-discovery.md) and run [UX research](../ux-research/SKILL.md) to assemble precedent. Show at least three materially different directions using the same representative task and realistic content. Use wireframes for a structural choice and rendered mockups for a visual choice. Explain the tradeoff, recommend a direction and ask for the user's decision in plain language. If the user delegates, state the choice and its assumptions. Keep unanswered decisions visible.
 
 When the direction is settled, reuse it. For a routine repair, go directly to the affected behavior and its verification.
 
-This package ships three supporting methods. [UI/UX Pro Max](../ui-ux-pro-max/SKILL.md) offers searchable candidate styles, palettes, typography and UX rules; [Design research](../design-research/SKILL.md) supplies precedent and a comparable direction set when a consequential choice is open; [Impeccable](../impeccable/SKILL.md) supplies rendered critique, refinement and build workflows. Read [bundled design methods](references/bundled-design-methods.md) when selecting them. Load the methods the task needs, choose a primary method for the decision, preserve native invocation controls and direct invocation, and reconcile advice against the shared brief. This is agent selection and file loading, not a runtime dependency resolver or guaranteed automatic activation. Optional expertise outside this package remains capability-discovered.
+This package ships three supporting methods. [UI/UX Pro Max](../ui-ux-pro-max/SKILL.md) offers searchable candidate styles, palettes, typography and UX rules; [UX research](../ux-research/SKILL.md) supplies precedent and a comparable direction set when a consequential choice is open; [Impeccable](../impeccable/SKILL.md) supplies rendered critique, refinement and build workflows. Read [bundled design methods](references/bundled-design-methods.md) when selecting them. Load the methods the task needs, choose a primary method for the decision, preserve native invocation controls and direct invocation, and reconcile advice against the shared brief. This is agent selection and file loading, not a runtime dependency resolver or guaranteed automatic activation. Optional expertise outside this package remains capability-discovered.
 
 For an expressive web experience, interactive canvas or motion editor, read [creative implementation](references/creative-implementation.md) and its original worked mechanisms. For browser implementation or visual regression, read [rendered QA](references/rendered-qa.md); capture, inspect, repair and recheck actual output rather than treating screenshots as an unchecked deliverable.
 
@@ -81,3 +79,10 @@ Compare related rendered surfaces, inspect content growth and meaningful platfor
 ## Provenance and limits
 
 [Refactoring UI](https://refactoringui.com/) by Adam Wathan and Steve Schoger informs the original contextual heuristics in [visual principles](references/visual-principles.md) and [visual review](references/visual-review.md). The [creative visual-craft reference](references/visual-craft.md) also draws original lessons from the [Anthropic frontend-design skill](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design), without reproducing its instructional text. These are judgment aids, not universal style rules. Do not reproduce or distribute copyrighted book passages, images, templates, palettes or assets.
+
+## Composition
+
+- **Stack.** For the native surface, actual component-system behavior, accessibility contracts and implementation feasibility, use installed stack expertise when it is available.
+- **Discipline.** For application-archetype and domain tasks, objects, data semantics and candidate patterns, use installed domain expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

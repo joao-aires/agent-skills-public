@@ -1,11 +1,10 @@
 ---
 name: python-ai-observability
 description: >-
-  Expertise and methods for Python AI observability. Set up and verify Python AI observability
-  with OpenTelemetry and compatible model/framework instrumentation. Use for AI
-  task/tool/retrieval traces, usage and latency signals, export/privacy configuration and
-  operational diagnosis; keep the chosen backend and quality evaluation separate. It informs
-  the activity that composes it; that activity owns the decision and stopping point.
+  Method for Python AI observability: OpenTelemetry and model or framework instrumentation for
+  AI task, tool and retrieval traces, usage and latency signals, and export and privacy
+  configuration. Applies when a Python AI feature needs tracing or metrics, AI behavior must
+  be diagnosed from telemetry, or the discussion turns to what an agent did and what it cost.
 user-invocable: false
 metadata:
   kind: method
@@ -18,7 +17,7 @@ metadata:
 
 # Instrument Python AI execution
 
-Use the accepted task/service outcomes and operating constraints. Seek available reliability/observability and AI-evaluation expertise for signal meaning and quality boundaries; keep those outcomes explicit when specialist guidance is absent. This skill owns Python AI instrumentation and export integration. Collector/backend deployment, service SLO design and quality scoring remain separate responsibilities.
+Use the accepted task/service outcomes and operating constraints. Use the connections under [Composition](#composition) for signal meaning and quality boundaries; keep those outcomes explicit when they are absent. This skill owns Python AI instrumentation and export integration. Collector/backend deployment, service SLO design and quality scoring remain separate responsibilities.
 
 ## Establish instrumentation ownership
 
@@ -71,3 +70,10 @@ SDK initialization or successful export alone cannot prove queryable end-to-end 
 Exercise queue pressure, unreachable exporters, sampling and process shutdown to the extent relevant to the service. Distinguish dropped/sampled records from complete coverage and check overhead against the operating budget. Keep retention/export failures visible through the project's diagnostics without leaking payloads.
 
 Use traces to diagnose execution and select privacy-reviewed evaluation cases; use separate evaluators to judge task usefulness. Link known configuration/evaluator revisions rather than silently equating a healthy trace or a sampled online score with complete quality verification. Report the actual target, received signals, fixture/live boundaries and unresolved collection gaps, then update the relevant runbook/configuration notes.
+
+## Composition
+
+- **Discipline.** For quality boundaries and evaluation of task usefulness, use installed AI evaluation expertise when it is available.
+- **Operations platform.** For signal meaning, service SLO design and Collector or backend deployment, use installed reliability and observability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

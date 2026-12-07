@@ -1,6 +1,11 @@
 ---
 name: define-positioning
-description: Decide who the offer is for, what it is compared with, why the customer should switch and why the claim is credible. Use for positioning, category, value proposition and differentiation work; return a defensible argument with proof gaps and exclusions, not marketing copy.
+description: >-
+  Strategy activity that decides who the offer is for, what it is compared with, why the
+  customer should switch and why the claim is credible, and returns a positioning argument
+  with proof gaps and exclusions. Applies when the discussion turns to category,
+  differentiation, value proposition, the comparison set or why customers would choose the
+  offer.
 user-invocable: true
 metadata:
   kind: activity
@@ -14,9 +19,7 @@ metadata:
 
 Make the choice obvious relative to the alternatives the customer already understands: for whom, against what, with what magnitude of difference and at what switching cost. Stop at a recorded positioning choice product, pricing and sales can use.
 
-Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [positioning and category](../business-strategy/references/positioning-and-category.md) and [value proposition](../business-strategy/references/value-proposition.md). Use [competitive dynamics](../business-strategy/references/competitive-dynamics.md) and [craft-competitive-analysis](../craft-competitive-analysis/SKILL.md) for the comparison set.
-
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
+Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [positioning and category](../business-strategy/references/positioning-and-category.md) and [value proposition](../business-strategy/references/value-proposition.md). Use [competitive dynamics](../business-strategy/references/competitive-dynamics.md) and the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md) for the comparison set.
 
 ## Own the request
 
@@ -46,4 +49,4 @@ Frame the decision: which customer, comparison set, category frame and value cla
 
 ## Stop and hand off
 
-Stop at the positioning argument. Do not produce campaign copy, a brand system or a pricing decision here. Hand pricing and packaging implications to [design-business-model](../design-business-model/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), proof tests to [test-assumptions](../test-assumptions/SKILL.md), and an integrated strategy choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the positioning argument. Do not produce campaign copy, a brand system or a pricing decision here. Hand pricing and packaging implications to [design-business-model](../design-business-model/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), proof tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and an integrated strategy choice to [set-strategy](../set-strategy/SKILL.md).

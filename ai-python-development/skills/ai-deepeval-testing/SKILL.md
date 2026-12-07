@@ -1,11 +1,10 @@
 ---
 name: ai-deepeval-testing
 description: >-
-  Expertise and methods for DeepEval evaluation suites. Implement Python AI evaluation suites
-  with DeepEval for model, retrieval, agent trajectory, conversation and end-to-end quality.
-  Use when DeepEval is selected or being evaluated; preserve existing evaluation tools and do
-  not introduce model calls, hosted reporting or synthetic generation without scope. It
-  informs the activity that composes it; that activity owns the decision and stopping point.
+  Method for DeepEval evaluation suites: Python evaluations of model, retrieval, agent
+  trajectory, conversation and end-to-end quality, within the agreed scope for model calls and
+  reporting. Applies when DeepEval is selected or being considered, or a Python AI evaluation
+  needs metrics, test cases or CI wiring.
 user-invocable: false
 metadata:
   kind: method
@@ -24,12 +23,10 @@ Use the accepted task, quality criteria and evaluation approach. This skill owns
 
 | Need | Read |
 | --- | --- |
-| Decide what to evaluate and what the evidence means | `ai-testing` when installed |
-| Run evaluation as a program with acceptance, gates and reporting | `ai-evaluation` when installed |
+| Decide what to evaluate, what the evidence means, or run evaluation as a program | The AI evaluation connection under [Composition](#composition) |
 | Map the evaluation decision to cases, datasets, metrics and execution | [DeepEval playbook](references/deepeval-playbook.md) |
 | Wire the suite into CI and preserve result evidence | [CI and reporting](references/ci-and-reporting.md) |
-| Verify application behavior and persisted outcomes | `test` when installed |
-| Understand traces and execution signals | `design-system` observability guidance when available; project telemetry tooling |
+| Verify application behavior and persisted outcomes, or read traces | The connections under [Composition](#composition); project telemetry tooling |
 
 ## Select DeepEval or keep what exists
 
@@ -82,3 +79,10 @@ A passing metric establishes the evaluated cases and configuration. It does not 
 ## Sources and fit
 
 This is original integration guidance based on DeepEval's evaluation, metrics and CI documentation. Read the [evaluation introduction](https://deepeval.com/docs/evaluation-introduction) and [metrics](https://deepeval.com/docs/metrics-introduction) for the installed release's API. The official [DeepEval skills](https://github.com/confident-ai/deepeval/tree/main/skills) were reviewed as references; their mandatory intake, synthetic-generation, hosted-service preference and fixed iteration defaults are not adopted. Exact API names, parameters and flags must be checked against the installed release.
+
+## Composition
+
+- **Discipline.** For what to evaluate, what each evidence level means, running evaluation as a program with gates and reporting, and verifying application behavior and persisted outcomes, use installed AI evaluation and verification expertise when it is available.
+- **Operations platform.** For traces and execution signals, use installed observability expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.
