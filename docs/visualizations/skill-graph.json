@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "4ad77efa",
+  "digest": "d0457ad2",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,20 +31,20 @@
   "capabilities": 139,
   "records": 33,
   "work": 9,
-  "edges": 113,
+  "edges": 115,
   "by_relation": {
-   "compose": 54,
+   "compose": 55,
    "route": 1,
-   "produces": 47,
+   "produces": 48,
    "handoff": 11
   },
   "by_mechanism": {
    "section": 26,
    "alias": 1,
-   "catalog": 75,
+   "catalog": 77,
    "matrix": 11
   },
-  "mentions": 196,
+  "mentions": 195,
   "isolated_capabilities": 90,
   "linked_capabilities": 49
  },
@@ -268,6 +268,7 @@
     "plan",
     "release",
     "review",
+    "run-compliance-assessment",
     "run-dependency-maintenance",
     "run-incident-response",
     "run-operations-review",
@@ -292,7 +293,6 @@
     "prototype",
     "requirements-engineering",
     "research",
-    "run-compliance-assessment",
     "software-architecture",
     "software-security",
     "tdd",
@@ -2850,24 +2850,24 @@
    "id": "run-compliance-assessment",
    "label": "run-compliance-assessment",
    "abstraction": "capability",
-   "kind": "method",
+   "kind": "activity",
    "plugin": "sdlc",
    "phase": "cross-phase",
    "pack": "sdlc",
-   "role": "support",
+   "role": "task",
    "scope": "generic",
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Expertise and methods for compliance assessment. Run a scoped assurance assessment of applicable legal, contractual and privacy requirements \u2014 establish applicability and boundary, map controls to owners and evidence, and record gaps, disposition and unclaimed scope. Use for GDPR, CCPA/CPRA, SOC 2 or SaaS subprocessor, residency, export and deletion evidence; it does not certify the service or replace legal or audit judgment. It informs the activity that composes it; that activity owns the decision and stopping point.",
+   "description": "Activity that runs a scoped compliance assessment and stops at an assurance assessment: applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a customer security questionnaire, or the discussion turns to lawful basis, retention, data subject rights, subprocessors or control evidence.",
    "path": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "group": "sdlc method",
+   "group": "sdlc activity",
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
+   "degree": 3,
    "in_degree": 1,
-   "out_degree": 0
+   "out_degree": 2
   },
   {
    "id": "run-dependency-maintenance",
@@ -3095,8 +3095,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 3,
-   "in_degree": 3,
+   "degree": 4,
+   "in_degree": 4,
    "out_degree": 0
   },
   {
@@ -3945,8 +3945,8 @@
    "set": "supporting",
    "home": null,
    "constraints": {},
-   "degree": 1,
-   "in_degree": 1,
+   "degree": 2,
+   "in_degree": 2,
    "out_degree": 0,
    "path": "types/assurance-assessment.md"
   },
@@ -4936,6 +4936,18 @@
    }
   },
   {
+   "id": "compose:catalog:run-compliance-assessment->software-security",
+   "source": "run-compliance-assessment",
+   "target": "software-security",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 70
+   }
+  },
+  {
    "id": "produces:catalog:intake->issue",
    "source": "intake",
    "target": "issue",
@@ -5401,6 +5413,18 @@
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 69
+   }
+  },
+  {
+   "id": "produces:catalog:run-compliance-assessment->assurance-assessment",
+   "source": "run-compliance-assessment",
+   "target": "assurance-assessment",
+   "relation": "produces",
+   "mechanism": "catalog",
+   "confidence": "derived",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 70
    }
   },
   {
@@ -6167,25 +6191,19 @@
    "from": "run-compliance-assessment",
    "to": "system",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 22
-  },
-  {
-   "from": "run-compliance-assessment",
-   "to": "software-security",
-   "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 26
+   "line": 24
   },
   {
    "from": "run-compliance-assessment",
    "to": "harden",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 26
+   "line": 28
   },
   {
    "from": "run-compliance-assessment",
    "to": "run-security-maintenance",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 26
+   "line": 28
   },
   {
    "from": "run-dependency-maintenance",

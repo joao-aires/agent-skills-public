@@ -38,8 +38,8 @@ Two core models, a method layer, three cross-cutting dimensions:
 
 | Kind | Skills |
 | --- | ---: |
-| `method` | 99 |
-| `activity` | 32 |
+| `method` | 98 |
+| `activity` | 33 |
 | `workflow` | 6 |
 | `system` | 2 |
 
@@ -59,6 +59,7 @@ Every skill with `kind: activity`, derived from metadata. The sdlc bundle's [act
 | [plan](../plugins/sdlc/skills/plan/SKILL.md) | sdlc | planning | Decide whether and what to pursue for a feature, structural change, product area or new application. Use when discussion turns to what to ship first, what is in scope, whether it is feasible, or how to sequence and coordinate multiple changes. |
 | [release](../plugins/sdlc/skills/release/SKILL.md) | sdlc | deployment | Prepare, review or verify an application release or deployment, whether merge-triggered continuous deployment or an explicitly authorized target action. Use for release readiness, post-rollout verification or an authorized target action; bare invocation prepares and reports rather than deploying. |
 | [review](../plugins/sdlc/skills/review/SKILL.md) | sdlc | testing | Activity that reviews a code change and stops at findings. It pins the diff, finds the spec and the project's standards, reviews the standards axis and the spec axis separately from a context that did not write the change, and reports each finding with what the code does, the problem, the smallest fix and the consequence of skipping it, plus what was not checked. The risk tier sets the depth. Applies when someone asks to review a branch, pull request, diff or work in progress, asks whether a change does what was asked or is ready to merge, or an implementation reaches its review step. |
+| [run-compliance-assessment](../plugins/sdlc/skills/run-compliance-assessment/SKILL.md) | sdlc | cross-phase | Activity that runs a scoped compliance assessment and stops at an assurance assessment: applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a customer security questionnaire, or the discussion turns to lawful basis, retention, data subject rights, subprocessors or control evidence. |
 | [run-dependency-maintenance](../plugins/sdlc/skills/run-dependency-maintenance/SKILL.md) | sdlc | cross-phase | Run dependency and runtime maintenance: review updates, compatibility, release notes and dependent code paths, and handle dependency-update pull requests with CI evidence. Use for explicit or configured maintenance jobs; auto-merge only under an established eligible-update policy. Not for vulnerability triage or general supply-chain audit. |
 | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md) | sdlc | maintenance | Coordinate and investigate active service incidents using impact-led triage, reversible stabilization, causal evidence, escalation, communication and independent recovery verification. Use for live or authorized unattended response, not readiness exercises, recurring review or durable repair. |
 | [run-operations-review](../plugins/sdlc/skills/run-operations-review/SKILL.md) | sdlc | maintenance | Plan and run recurring operational reviews of capacity, artifact retention, backup activity, dependency queues, expiring access, scheduled environments, and runbook ownership. |

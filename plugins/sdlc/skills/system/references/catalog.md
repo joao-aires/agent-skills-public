@@ -67,15 +67,15 @@ Artifact writing guidance is not an activity. Each artifact type has one referen
 | [run-security-maintenance](../../run-security-maintenance/SKILL.md) | Credential lifecycle or vulnerability remediation | Verified rotation/revocation or patched targets | Every affected consumer/target verified or dispositioned | Operational system of record, ECR summary | [software-security](../../software-security/SKILL.md), [run-incident-response](../../run-incident-response/SKILL.md) |
 | [run-operations-review](../../run-operations-review/SKILL.md) | Recurring operational review | Prioritized findings and bounded actions | Review closed with owners | Operations review, ECR/issue links | [analyze-capacity-cost](../../analyze-capacity-cost/SKILL.md), recovery evidence, security maintenance, [runbook reference](../../artifacts/references/types/runbook.md) |
 | [run-postmortem](../../run-postmortem/SKILL.md) | Incident learning and action follow-up | Reviewed postmortem with verified actions | Actions verified or explicitly dispositioned | [Postmortem contract](../../artifacts/references/types/postmortem.md), action tracker | [run-incident-response](../../run-incident-response/SKILL.md), [improve](../../improve/SKILL.md) |
+| [run-compliance-assessment](../../run-compliance-assessment/SKILL.md) | GDPR, CCPA/CPRA, SOC 2, a DPIA or another scoped compliance question | Applicability, controls mapped to evidence, gaps and a disposition | Assurance assessment recorded; no certification, legal advice or external submission | [Assurance assessment](../../artifacts/references/types/assurance-assessment.md) | [software-security](../../software-security/SKILL.md), [security and privacy design](../../artifacts/references/types/security-and-privacy.md) |
 
 ## Assure
 
-Security and governance are **methods**, not phases. They attach to the activity that owns the decision and evidence.
+Security design is a **method**, not a phase: it attaches to the activity that owns the decision and evidence. A compliance assessment is an activity of its own, listed with the operating activities above.
 
 | Method | Use when | Output |
 | --- | --- | --- |
 | [software-security](../../software-security/SKILL.md) | Trust boundaries, data flow, privacy, authority placement, authentication, authorization, sessions, federation or machine identity | Security/privacy decisions in ADR/ECR, verification evidence and residual risk |
-| [run-compliance-assessment](../../run-compliance-assessment/SKILL.md) | GDPR, CCPA/CPRA, SOC 2 or another scoped compliance assessment | [Assurance assessment](../../artifacts/references/types/assurance-assessment.md) |
 | [harden](../../harden/SKILL.md) | Scoped security/privacy weakness or remediation | Evidenced fixes and residual risks |
 
 ## Explicit workflows

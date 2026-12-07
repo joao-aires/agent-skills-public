@@ -288,7 +288,7 @@ The [software design description](skills/artifacts/references/types/sdd.md) refe
 
 ### Security and governance
 
-`software-security` and `run-compliance-assessment` are assurance **methods**. They attach to the activity that owns the decision and evidence; they do not form a separate phase. Security decisions live in ADR/ECR and verification evidence. Compliance readiness uses the [assurance assessment](skills/artifacts/references/types/assurance-assessment.md) contract.
+`software-security` is a **method**: it attaches to the activity that owns the decision and evidence and does not form a separate phase. Security decisions live in the security and privacy design, ADRs, the ECR and verification evidence. `run-compliance-assessment` is an **activity** requested directly; it stops at an [assurance assessment](skills/artifacts/references/types/assurance-assessment.md), including DPIAs.
 
 ### Domain methods
 
@@ -337,6 +337,7 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `run-operations-review` | Prioritized operational findings and bounded actions |
 | `run-postmortem` | A reviewed postmortem with verified actions |
 | `run-product-feedback-analysis` | Scoped product evidence, findings and next decision from existing feedback |
+| `run-compliance-assessment` | An assurance assessment, including DPIAs: applicability, control evidence, gaps and disposition |
 
 ### Workflows
 
@@ -360,15 +361,10 @@ The conceptual model explains the layers; this map locates them in `sdlc`. It is
 | `research` | Decision-oriented investigation and evidence |
 | `application-configuration` | Configuration precedence, validation, secrets and reload behavior |
 | `analyze-capacity-cost` | Capacity and cost evidence for operational decisions |
-| `run-compliance-assessment` | Scoped compliance evidence, gaps and disposition |
 
 ### Acquired methods
 
 `codebase-design`, `diagnosing-bugs` and `tdd` arrive through Agent Depot with their upstream bodies and native controls. `grill-me` and `grilling` are acquired workflows, listed above; they keep their upstream workflow shape and are not local activities. `writing-for-agents` moved to `documentation`, which owns writing craft.
-
-### Intentional hybrids
-
-- `run-compliance-assessment` is an assurance assessment named `run-*`. The name records the operation; its `kind` is `method` because it attaches evidence to the activity that owns the decision.
 
 ## Composability and reusability rules
 
