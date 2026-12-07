@@ -25,7 +25,7 @@ The previous 225-case catalogue is preserved by the annotated tag
 | `EVAL_FULL=1 npm --prefix evals run eval:full -- --yes` | every case | yes | Explicit full suite; run it before a release |
 | `npm --prefix evals run judge -- .runs/<run>` | recorded run | judge model | Advisory grade; always exits 0 |
 
-CI runs only lint, config validation and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
+CI runs only case lint, trigger-matrix lint, config validation for both configurations and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
 manual or scheduled, builds every bundle its cases declare (`node scripts/bundles.mjs --gate nightly`),
 uses the model secret, and uploads `.runs/` for 7 days. Without the secret it skips with a notice.
 
@@ -70,7 +70,7 @@ never reveals the expected answer. Lint requires the inventory to contain every 
 to (expected, proposed and anti skills) and at least three distractor bundles that no prompt expects.
 `node scripts/bundles.mjs --triggers` prints the set to build.
 
-Run the structural check without a model:
+CI runs the structural check on every push and pull request. Run it locally without a model:
 
 ```sh
 npm --prefix evals run triggers:lint

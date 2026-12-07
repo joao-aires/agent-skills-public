@@ -51,7 +51,7 @@ EVAL_FULL=1 npm --prefix evals run eval:full -- --yes
 
 The pull-request gate and CI entry point use the same deterministic cases; nightly adds cross-phase journeys. Each case runs three times by default (`--repeats N`). `--variant baseline` runs the same cases with no Conditor skills, and `--variant both` runs both for comparison; the baseline never gates. A run writes `.runs/`, which is git-ignored. Commit a record only when a decision depends on it; [run records](../evals/records/README.md) gives the location, fields and procedure. No record has been committed for the current harness.
 
-No model evals run on pull requests. CI runs case lint, config validation and the grader self-test.
+No model evals run on pull requests. CI runs case lint, trigger-matrix lint, config validation and the grader self-test.
 
 ## Recorded limits
 
