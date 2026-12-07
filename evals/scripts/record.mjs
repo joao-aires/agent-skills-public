@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 
 function git(args) {
   const out = spawnSync('git', args, { encoding: 'utf8' });
@@ -33,12 +33,14 @@ export function runEntries(raw, label) {
     const testMeta = result.testCase?.metadata || {};
     const meta = result.response?.metadata || {};
     const rubric = vars.judge?.rubric;
+    const stage = testMeta.stage || vars.stage;
+    const turnSpecs = [].concat(vars.expect?.turns || []);
     return {
       case: result.testCase?.description || vars.id,
       variant: meta.variant || label.variant,
       repeat: meta.repeat || label.repeat,
       gate: testMeta.gate || vars.gate,
-      stage: testMeta.stage || vars.stage,
+      stage,
       kind: testMeta.kind || vars.kind,
       verdict: result.success ? 'pass' : result.error && !result.gradingResult ? 'error' : 'fail',
       score: result.score,
@@ -52,6 +54,19 @@ export function runEntries(raw, label) {
       skills: meta.skills || [],
       tools: [...new Set((meta.toolCalls || []).map((call) => call.tool))],
       changed_files: meta.changedFiles || [],
+      loaded_skills: meta.loadedSkills || [],
+      // One entry per turn; a single-prompt case has one. A conversation case may
+      // label each turn with the stage it moves into (expect.turns[].stage).
+      turns: (meta.turns || []).map((turn, index) => ({
+        turn: turn.turn ?? index + 1,
+        stage: turnSpecs[index]?.stage || stage,
+        exit: turn.exitCode,
+        tokens: turn.tokens?.total || 0,
+        cost_usd: turn.cost || 0,
+        duration_ms: turn.durationMs || 0,
+        loaded_skills: turn.loadedSkills || [],
+        changed_files: turn.changedFiles || [],
+      })),
       workspace: meta.workingDir,
       trace: meta.trace || null,
       output: String(result.response?.output || '').slice(0, 3000),
@@ -70,6 +85,26 @@ function tally(entries) {
     tokens: entries.reduce((sum, item) => sum + item.tokens, 0),
     duration_ms: entries.reduce((sum, item) => sum + (item.duration_ms || 0), 0),
   };
+}
+
+// Usage per stage and variant, from turns when the run recorded them.
+export function stageUsage(runs) {
+  const rows = new Map();
+  for (const run of runs) {
+    const parts = run.turns?.length
+      ? run.turns
+      : [{ stage: run.stage, tokens: run.tokens, cost_usd: run.cost_usd, duration_ms: run.duration_ms }];
+    for (const part of parts) {
+      const key = `${run.variant}\u0000${part.stage || 'unknown'}`;
+      const row = rows.get(key) || { variant: run.variant, stage: part.stage || 'unknown', turns: 0, tokens: 0, cost_usd: 0, duration_ms: 0 };
+      row.turns += 1;
+      row.tokens += part.tokens || 0;
+      row.cost_usd += part.cost_usd || 0;
+      row.duration_ms += part.duration_ms || 0;
+      rows.set(key, row);
+    }
+  }
+  return [...rows.values()].sort((a, b) => a.variant.localeCompare(b.variant) || a.stage.localeCompare(b.stage));
 }
 
 export function buildRecord(raws, { env = process.env, revision = revisionInfo(env), runId } = {}) {
@@ -106,6 +141,7 @@ export function buildRecord(raws, { env = process.env, revision = revisionInfo(e
     },
     totals: Object.fromEntries(variants.map((variant) => [variant, tally(runs.filter((item) => item.variant === variant))])),
     cases,
+    stages: stageUsage(runs),
     runs,
   };
 }
@@ -127,6 +163,9 @@ export function summaryMarkdown(record) {
         `| ${item.case} | ${item.variant} | ${item.repeat} | ${item.verdict} | ${item.tokens} | ${Math.round((item.duration_ms || 0) / 100) / 10}s | ${cell(item.reason).slice(0, 110)} |`,
     )
     .join('\n');
+  const stageRows = (record.stages || [])
+    .map((item) => `| ${item.stage} | ${item.variant} | ${item.turns} | ${item.tokens} | $${item.cost_usd.toFixed(3)} | ${Math.round(item.duration_ms / 100) / 10}s |`)
+    .join('\n');
   return `# Eval run ${record.run.id}
 
 - Started: ${record.run.timestamp}
@@ -143,6 +182,12 @@ ${totals}
 | Case | Variant | Pass | Fail | Error | Tokens | Time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 ${caseRows}
+
+## Per stage
+
+| Stage | Variant | Turns | Tokens | Cost | Time |
+| --- | --- | ---: | ---: | ---: | ---: |
+${stageRows}
 
 ## Per run
 

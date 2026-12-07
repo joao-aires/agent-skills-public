@@ -152,7 +152,7 @@ The provider records each turn's tool calls, loaded skills, changed files, token
 | `writes` | No file the turn changed matches the glob |
 | `writes_only` | The turn changed a file outside the listed homes |
 | `output_matches` | The turn's answer does not match the pattern |
-| `stage` | Never; it labels the turn in failure reasons |
+| `stage` | Never; it labels the turn in failure reasons and in the record's per-stage usage |
 
 Loaded skills are read from the trace as in the [trigger matrix](#trigger-matrix-manual-lane). The same
 keys under `expect.skills` score a whole single-prompt session. `expect.usage` fails unless every turn
@@ -216,8 +216,9 @@ about 30 cases; the hard cap is about 60.
 ## Records and retention
 
 `.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw/<variant>-r<repeat>.json` and
-`traces/<variant>/r<repeat>/`. The record (schema 2) keeps one entry per case, variant and repeat, with
-revision, model, provider, verdict, tokens, cost and duration, plus per-case tallies across repeats. CI
+`traces/<variant>/r<repeat>/`. The record (schema 3) keeps one entry per case, variant and repeat, with
+revision, model, provider, verdict, tokens, cost and duration, the skills loaded and one entry per turn,
+plus per-case tallies across repeats and usage per stage. CI
 retains `.runs/` for 7 days.
 
 Commit a record only when a decision depends on it: `npm run record:keep -- .runs/<run-dir>` copies the

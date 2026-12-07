@@ -9,7 +9,7 @@ records (see [legacy/README.md](legacy/README.md)).
 
 ```text
 evals/records/<date>-<revision>[-<gate>]/
-  record.json   machine-readable record (schema 2)
+  record.json   machine-readable record (schema 3)
   summary.md    the same run as tables
 ```
 
@@ -39,7 +39,7 @@ then does not reproduce it. Never edit a record by hand or write one without a r
 
 ## Fields
 
-`record.json` has five parts.
+`record.json` has six parts.
 
 | Part | Field | Meaning |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ then does not reproduce it. Never edit a record by hand or write one without a r
 | | `build`, `data_home`, `config` | Build label, data-home mode and configuration isolation |
 | `totals` | per variant | `runs`, `pass`, `fail`, `error`, `tokens`, `cost_usd`, `duration_ms` |
 | `cases` | per case and variant | The same tallies across repeats |
+| `stages` | per stage and variant | `turns`, `tokens`, `cost_usd`, `duration_ms`, summed from each run's turns; a turn takes its `expect.turns[].stage` label or the case stage |
 | `runs` | one entry per case, variant and repeat | See below |
 
 Each entry in `runs`:
@@ -68,6 +69,8 @@ Each entry in `runs`:
 | `model`, `provider_version` | As run |
 | `skills` | Skill source directories configured for the session (empty for `baseline`) |
 | `tools`, `changed_files` | Tools used and files changed in the workspace |
+| `loaded_skills` | Skills the session loaded, read from skill-tool calls and `SKILL.md` reads in the trace |
+| `turns` | One entry per turn (one for a single-prompt case): `turn`, `stage`, `exit`, `tokens`, `cost_usd`, `duration_ms`, `loaded_skills`, `changed_files` |
 | `output` | First 3000 characters of the final text |
 | `judge` | Advisory judge result when the case has a rubric and the judge ran |
 | `workspace`, `trace` | Local paths at run time; they do not exist on another machine |
