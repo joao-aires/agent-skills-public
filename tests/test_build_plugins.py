@@ -150,6 +150,10 @@ class InstallationTests(unittest.TestCase):
             self.assertEqual((output / 'test/skills/example/references/guide.md').read_text(), 'Complete reference')
             self.assertEqual((output / 'test/skills/example/UPSTREAM-LICENSE.txt').read_text(), 'Test license notice')
             self.assertFalse(any(p.is_symlink() for p in output.rglob('*')))
+            # Claude reads .claude-plugin/plugin.json: the root manifest's Claude fields only.
+            claude = json.loads((output / 'test/.claude-plugin/plugin.json').read_text())
+            self.assertEqual(claude, {'name': 'test', 'version': '0.1.0', 'description': 'Test',
+                                      'license': 'LicenseRef-Mixed'})
             metadata = yaml.safe_load((output / 'test/skills/example/SKILL.md').read_text().split('---', 2)[1])
             self.assertEqual(json.loads(metadata['metadata']['credits']),
                              {'author': 'Original Author', 'url': 'https://example.com/source'})
