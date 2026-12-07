@@ -18,7 +18,7 @@ user-invocable: true
 
 Help the intended reader understand, decide or act correctly. This is a cross-type writing-craft skill: it owns reader fit, explanation, structure, examples, precision, navigation and presentation. It does not own artifact content contracts, authority, status or placement.
 
-The artifact contract states what the document must contain and for whom; the project artifact home map states where it lives. Use available artifacts and project-conventions expertise for those decisions. This skill teaches how to make the required content understandable. Readability and navigation support the outcome; brevity or scanability alone does not establish quality. Preserve the project's vocabulary, language, document responsibilities and accepted decisions. A writing request does not authorize changing the product, restructuring folders or implementing a proposal.
+The artifact contract states what the document must contain and for whom; the project artifact home map states where it lives. Use artifact and project conventions expertise for those decisions. This skill teaches how to make the required content understandable. Readability and navigation support the outcome; brevity or scanability alone does not establish quality. Preserve the project's vocabulary, language, document responsibilities and accepted decisions. A writing request does not authorize changing the product, restructuring folders or implementing a proposal.
 
 ## Reading path
 
@@ -109,3 +109,9 @@ Apply `humanizer` for natural wording when available, preserving necessary expla
 ## Sources and fit
 
 This is original project-writing guidance informed by [Diátaxis](https://diataxis.fr/), [Google's audience guidance](https://developers.google.com/tech-writing/one/audience), [document guidance](https://developers.google.com/tech-writing/one/documents) and the [Google developer documentation style guide](https://developers.google.com/style/highlights), with [Write the Docs documentation principles](https://www.writethedocs.org/guide/writing/docs-principles/) for skimmable structure and current examples. Reviewed skills: [Anthropic doc-coauthoring](https://github.com/anthropics/skills/blob/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/doc-coauthoring/SKILL.md) for context and reader review, and [GitHub documentation-writer](https://github.com/github/awesome-copilot/blob/8bc0f5715b2ddc7901a62fddf144ded30d56de8b/skills/documentation-writer/SKILL.md) for purpose, accuracy and consistency. Their mandatory collaboration/approval workflows are not imported. Source evaluation is in the repository's maintainer reference.
+
+## Composition
+
+- **Discipline.** For the artifact contract, its home and the repository's documentation conventions, use installed artifact and project conventions expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

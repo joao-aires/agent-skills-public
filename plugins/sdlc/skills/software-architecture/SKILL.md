@@ -18,7 +18,7 @@ metadata:
 
 # Design the system around the outcome
 
-This is an architecture and tactical system design method, not a UI component library or a visual design system. A product's components, tokens, themes and interaction patterns belong to the installed interface and visual design expertise. This skill decides the structure those surfaces run on: boundaries, components, data flow, runtime shape and the commitments that make future change cheap or expensive.
+This is an architecture and tactical system design method, not a UI component library or a visual design system. A product's components, tokens, themes and interaction patterns belong to interface and visual design expertise. This skill decides the structure those surfaces run on: boundaries, components, data flow, runtime shape and the commitments that make future change cheap or expensive.
 
 Read [system](../system/SKILL.md) for scope and stopping point.
 
@@ -88,7 +88,7 @@ For a consequential choice, use the [option set](../design/references/option-set
 
 Recommend the simplest option that satisfies the accepted constraints. A service split should clarify independent ownership or operation; a queue should have a reason for deferring work and a policy for unfinished work; a cache should have an acceptable freshness and failure behavior. Describe what the chosen option makes easier, what it makes harder, and what evidence would cause the decision to be revisited. A named pattern or popular framework does not establish suitability.
 
-Use installed codebase-design for interfaces/test seams and domain-modeling for complex domain concepts.
+Use [codebase design](../codebase-design/SKILL.md) for interfaces and test seams, and [domain modeling](../domain-modeling/SKILL.md) for complex domain concepts.
 
 ### Describe the selected boundaries
 
@@ -102,7 +102,7 @@ At architecture depth, state the macro boundary, the major components and their 
 
 When the boundary joins more than one software type, decide the seam once: contract or data shape, error and denial mapping, auth/tenant boundaries, retry/idempotency, versioning and compatibility. Do not duplicate the seam in each component's design.
 
-Use relevant backend, frontend/native-client, AI and operations guidance when installed. For new apps/services and boundary-changing work, inspect the canonical implemented-state C4 and critical sequences and produce affected **proposed target** C4 and sequence views in the ECR/RFC engineering workspace. An unchanged local boundary warrants an explicit non-impact disposition. Reconcile application current-state docs after verified implementation, not upon design acceptance. A drawing alone is not a design.
+Use the matching stack and platform expertise. For new apps/services and boundary-changing work, inspect the canonical implemented-state C4 and critical sequences and produce affected **proposed target** C4 and sequence views in the ECR/RFC engineering workspace. An unchanged local boundary warrants an explicit non-impact disposition. Reconcile application current-state docs after verified implementation, not upon design acceptance. A drawing alone is not a design.
 
 ### Account for changes between observation and effect
 
@@ -139,7 +139,7 @@ Use the shared [consequential finding policy](../system/references/authority.md#
 - Preserve the required user capability when reopening architecture; a different technical solution can satisfy it without silently changing the product or accepting new terms/costs.
 - Label evaluation spikes separately from production commitments.
 
-Use service-contract design expertise for service state, authority and consumer contracts inside the chosen boundaries. Use installed interaction design expertise and visual design expertise for experience decisions, and AI contract and evaluation expertise for AI/protocol authority and evaluation. Select technical guidance from the accepted stack and actual inventory; an architecture method does not choose a framework by implication.
+Use service-contract design expertise for service state, authority and consumer contracts inside the chosen boundaries. Use interaction and visual design expertise for experience decisions, and AI contract and evaluation expertise for AI/protocol authority and evaluation. Select technical guidance from the accepted stack and actual inventory; an architecture method does not choose a framework by implication.
 
 ## Carry the design into delivery
 
@@ -148,3 +148,12 @@ Keep the consequential decisions in the project's existing architecture note or 
 Return a recommended/proposed design, the layer and depth it was decided at, meaningful alternatives, the technical owners for remaining implementation detail, material questions and a useful next increment. Design-only authority does not permit feature edits or deployment. Reassess the affected decision when new evidence arrives; do not force a complete redesign for each feature.
 
 For substantive architecture explanations or current/target views, use evidence-backed architecture explanation expertise. Keep architectural decisions separate from explaining structural, runtime, interface and evidence boundaries; a proposed design is not an implemented system.
+
+## Composition
+
+- **Stack.** For backend, frontend, native-client and AI implementation constraints, use installed stack expertise when it is available.
+- **Discipline.** For service contracts, protocol and data design, interaction and visual design, and AI contracts and evaluation inside the chosen boundaries, use installed discipline expertise when it is available.
+- **Communication.** For evidence-backed architecture explanations and current or target views, use installed architecture diagramming and technical writing expertise when they are available.
+- **Operations platform.** For provider services, infrastructure delivery and cost mechanics, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

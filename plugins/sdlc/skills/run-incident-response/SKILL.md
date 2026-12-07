@@ -25,8 +25,6 @@ Establish what is failing now, who is affected, and which parts still work. Comp
 
 Run stabilization and investigation together. Choose a mitigation for the effect it is expected to have, observe whether that effect occurred, and revise the hypothesis when it did not. Record the target, time and result so another responder can understand what changed. Do not delay a supported mitigation to finish a perfect diagnosis.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Response authority
 
 - **Live interactive response:** establish impact, current state and response ownership promptly. Ask only questions needed for the next decision; investigate available sources meanwhile.
@@ -71,3 +69,10 @@ Classify fact, hypothesis and unavailable information. Missing/sampled telemetry
 ## Completion evidence
 
 Deliver impact/severity with policy source, response ownership, current status, timestamped evidence/action ledger, recovery verification or explicit blocker, next update and handover. Report a temporary mitigation as such and retain required follow-up work. Do not claim that a mitigation or recovery proves a durable fix.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For the cloud, cluster and pipeline mechanics of the affected service, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

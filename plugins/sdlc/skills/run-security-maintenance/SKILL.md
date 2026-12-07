@@ -22,8 +22,6 @@ Read [system](../system/SKILL.md) for scope and stopping point. This is an opera
 
 Both surfaces follow the same operating loop: establish the authoritative inventory, connect each item to the actual consumer or deployed artifact, remediate within authority, verify the real target, and retain the residual risk.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Choose the work
 
 - **Credentials:** inventory, issue, rotate, revoke and retire secrets, keys and certificates. Read [credentials](references/credentials.md) for the lifecycle, [secrets architecture](references/secrets-architecture.md) for delivery design and [credential record](references/credential-record.md) for the metadata record.
@@ -42,3 +40,11 @@ When the affected stack, architecture or domain has installed expertise or guida
 ## Completion evidence
 
 Report the inventory scope, findings by target, actions, verification, overdue or blocked work, residual risk and owner. Distinguish discovered, issued, migrated, verified, revoked, fixed, deployed and closed states. Use the ECR or [Run operations review](../run-operations-review/SKILL.md) for the durable summary. Keep the detector and secret manager as the operational authorities.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For the chosen provider's credential stores, images and deployed targets, use installed operations platform expertise when it is available.
+- **Security and privacy.** For supply-chain auditing and vulnerability triage depth, use installed security expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

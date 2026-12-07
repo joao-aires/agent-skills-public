@@ -63,6 +63,4 @@ Create or update the PR body using the [PR contract](../artifacts/references/typ
 
 Before describing the PR as review-ready, apply [artifact assurance](../artifacts/references/assurance.md) to compare the *cumulative diff* (base to current head), current-head checks, material ECR design/acceptance, actual architecture/doc changes and reviewer description. Correct authorized discrepancies or report exact blockers; the PR is a projection, not a second ECR. Before reporting completion, verify the published head, diff and required checks. Report the PR link and actual state. Keep the worktree available for review fixes until its work is safely preserved and no longer needed.
 
-## Composition
-
 Use [artifacts](../artifacts/SKILL.md) for the PR reviewer view: why, actual changes, design/diagram departures, observed checks, risk and canonical ECR/issue links. Use [coordination storage](../artifacts/references/storage/coordination.md) only to resolve verified ECR destinations. Do not publish private workspace content to public PRs.

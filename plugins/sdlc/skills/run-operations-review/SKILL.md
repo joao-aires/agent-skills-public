@@ -23,8 +23,6 @@ Read [system](../system/SKILL.md) for scope and stopping point. Cover capacity, 
 
 Compare the current observation with the previous finding and local policy. Preserve unresolved age, exceptions and ownership so a repeated run follows work through rather than rediscovering it as new. Keep the review finite and return accountable findings. Deeper remediation can be a separate scoped action.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Modes and general purpose
 
 - In interactive work, explain review findings and resolve local policy/ownership decisions.
@@ -78,3 +76,10 @@ Record measured value, timestamp/window, policy comparison, result, action, owne
 Report completed checks, unknowns, material exceptions, changes made, and next review. A housekeeping review is complete when its findings are accountable. Deeper remediation can remain explicitly tracked.
 
 For retired features/services, coordinate consumer migration, remaining jobs/data, access revocation and resource/documentation cleanup with change-verification expertise. Age or naming alone is not evidence that a live dependency can be removed. Routine supported-version reviews can identify upgrade work separately from vulnerability deadlines.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For provider capacity, retention, cost and supported-version mechanics, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

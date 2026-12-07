@@ -58,7 +58,7 @@ Select verification through [verification](../test/SKILL.md) and establish the o
 - Record compatible dependencies and lockfiles, required configuration and a safe local setup. Make it possible to start and verify the first slice without guessing secrets or commands.
 - Add boundaries, services and infrastructure when a concrete requirement justifies them. Prefer domain-oriented code over layers with no present responsibility.
 
-Use the relevant backend/frontend/AI skills and installed upstream expertise; do not assume a reference is installed. Preserve compatible installed UI/UX guidance without redistributing private material. Investigate repeated corrections for a durable cause, then place a useful instruction, canonical procedure or executable check with its owner. A session workaround alone does not establish a project convention.
+Use the matching stack expertise without assuming a reference is installed. Preserve compatible UI/UX guidance the project already uses, without redistributing private material. Investigate repeated corrections for a durable cause, then place a useful instruction, canonical procedure or executable check with its owner. A session workaround alone does not establish a project convention.
 
 ## Establish the artifact home map
 
@@ -146,3 +146,11 @@ Maintain the supported runtime/dependency set and update process alongside lockf
 - Keep changes focused; major upgrades are deliberate migrations, not silent modernization.
 - Use vulnerability prioritization and remediation expertise for security-driven priority when available.
 - Flag unsupported/EOL choices with evidence rather than replacing them unasked.
+
+## Composition
+
+- **Stack.** For the selected language, framework, packaging and registry mechanics, use installed stack expertise when it is available.
+- **Discipline.** For interface and UX guidance the project already follows, use installed interface design expertise when it is available.
+- **Operations platform.** For delivery pipeline contracts and the selected provider's mechanics, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

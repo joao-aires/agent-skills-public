@@ -34,14 +34,14 @@ When an AI component meets a frontend, backend or external system, decide once:
 
 ## Variants and constraints
 
-| Variant | Constraint owner |
+| Variant | Expertise to look for |
 | --- | --- |
-| Provider-independent AI application | `ai-development` — patterns, protocols, harnesses |
-| Python provider/FastMCP integration | `ai-python-development` — provider and MCP APIs |
-| Google ADK agent | `ai-adk-development` — agent architecture and implementation |
-| LangChain/LangGraph | `ai-langchain-development` — graph, persistence and dependencies |
-| Evaluation-backed feature | `ai-development` and `ai-testing` — cases, graders, regression |
-| AI operations | `ai-operations` — quality signals, drift, cost, recovery |
+| Provider-independent AI application | AI application design: patterns, protocols, harnesses |
+| Python provider/FastMCP integration | Python AI and MCP expertise: provider and MCP APIs |
+| Google ADK agent | ADK expertise: agent architecture and implementation |
+| LangChain/LangGraph | LangChain and LangGraph expertise: graph, persistence and dependencies |
+| Evaluation-backed feature | AI testing and evaluation: cases, graders, regression |
+| AI operations | AI operations: quality signals, drift, cost, recovery |
 
 These are constraints on the AI baseline, not separate software types.
 
@@ -56,7 +56,7 @@ These are constraints on the AI baseline, not separate software types.
 
 ## Optional specialists
 
-`ai-development`, `ai-testing`, `ai-operations`, `ai-python-development`, `ai-adk-development`, `ai-langchain-development`, plus security/privacy and backend expertise when authority or data boundaries change. If absent, retain the task, evaluation, failure and human-control reasoning.
+AI application design, testing and operations expertise and the expertise for the AI framework in use, plus security/privacy and backend expertise when authority or data boundaries change. If absent, retain the task, evaluation, failure and human-control reasoning.
 
 ## Not required
 

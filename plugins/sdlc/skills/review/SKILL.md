@@ -64,3 +64,10 @@ Read the changed behavior from caller to result, not only the added lines. A fin
 Stop at the findings: one section per axis, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, and a **Not checked** section. Do not edit source, push, merge or post comments unless that is separately authorized.
 
 Suggest the next step: `implement` or `fix` to resolve the findings, `test` when the gaps are in evidence rather than code, or `release` when nothing blocks.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For domain depth the change touches, such as interface, API or data design, use installed discipline expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

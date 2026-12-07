@@ -100,6 +100,12 @@ Every outcome identifies who or what it affects, material choices, their accepta
 
 These are agent-assisted assessments unless wired into an executable gate. Do not invent check results, diagram nodes, file paths, signoffs or SLOs. Link decisions to affected requirements, slices and verification where useful, without a traceability spreadsheet for a small feature. Standardization means consistent fields and statuses, not identical word counts, a file per phase or mandatory approvals. Unperformed phases remain pending. A substantive architecture change expects diagrams and an RFC; a styling fix explains why they do not apply.
 
+## Boundaries
+
+This skill owns artifact types, contracts, status, evidence, home resolution, link navigation and cross-artifact consistency. Domain methods own the subject: requirements engineering, software architecture, operations, security and API contracts. Writing-craft expertise owns reader fit and presentation. [Project conventions](../project-conventions/SKILL.md) owns repository foundations and the artifact home map. The entry point and [Git contributions](../git-contributions/SKILL.md) own authorized publishing.
+
 ## Composition
 
-This skill owns artifact types, contracts, status, evidence, home resolution, link navigation and cross-artifact consistency. Domain methods own the subject: requirements engineering, software architecture, operations, security and API contracts. Writing-craft expertise owns reader fit and presentation. [Project conventions](../project-conventions/SKILL.md) owns repository foundations and the artifact home map. The entry point and Git contribution method own authorized publishing.
+- **Communication.** For reader fit, prose, diagrams and presentation of a document, use installed technical writing and diagramming expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

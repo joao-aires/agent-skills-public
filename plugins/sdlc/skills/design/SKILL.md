@@ -25,8 +25,6 @@ Read [system](../system/SKILL.md) for scope and stopping point. Design produces 
 
 Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact homes](../artifacts/references/homes.md) for persistence. Read [software types](../artifacts/references/software-types.md) to decide what evidence the affected components need. Use the [design proposal contract](../artifacts/references/types/design-proposal.md) for the record.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Reading path
 
 | Need | Read |
@@ -153,3 +151,12 @@ Return the accepted or proposed design, the evidence and the unknowns. Name what
 A small local change may need only a short explanation beside its acceptance criteria. A cross-component or expensive-to-reverse change benefits from an option set, linked artifacts, a seam decision and a recorded owner. Invoke only the design modes whose evidence the decision needs. Do not invoke every mode for every change.
 
 If new evidence invalidates the chosen direction, reopen the design decision, update the proposal and recheck dependents. Do not keep implementing on a contradicted design.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interface, API, event, data and AI design depth, use installed discipline expertise when it is available.
+- **Communication.** For C4, sequence and state diagrams and for explaining the design to its readers, use installed diagramming and technical writing expertise when they are available.
+- **Security and privacy.** For threat, identity and data-protection depth when the design crosses a trust boundary, use installed security and privacy expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

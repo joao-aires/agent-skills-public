@@ -4,14 +4,14 @@ A **software type** describes a component: the kind of thing it is and therefore
 
 The collection supports four types:
 
-| Type | Covers | Backed by |
+| Type | Covers | Expertise to look for |
 | --- | --- | --- |
-| [Frontend](software-types/frontend.md) | Software with a graphical user interface: web, desktop, mobile | `frontend-development`, `frontend-reactjs-development`, `frontend-native-development` |
-| [Backend](software-types/backend.md) | API, service, worker, cron, queue or event consumer | `backend-development`, `backend-python-development`; `database-*` and `operations-platforms` support it |
-| [AI](software-types/ai.md) | AI-backed application, agent or model feature | `ai-development`, `ai-python-development`, `ai-adk-development`, `ai-langchain-development` |
-| [Library/CLI](software-types/library-cli.md) | Published package, SDK, command-line tool or automation entry point | `go-development`, `typescript-development`, `backend-python-development` (Python automation) |
+| [Frontend](software-types/frontend.md) | Software with a graphical user interface: web, desktop, mobile | Interface design and the frontend or native framework in use |
+| [Backend](software-types/backend.md) | API, service, worker, cron, queue or event consumer | Service, API and event design and the backend language in use; database and operations platform expertise support it |
+| [AI](software-types/ai.md) | AI-backed application, agent or model feature | AI application design, evaluation and operations, and the AI framework in use |
+| [Library/CLI](software-types/library-cli.md) | Published package, SDK, command-line tool or automation entry point | The language and packaging toolchain in use |
 
-Embedded software has no supporting package and is out of scope. Data pipelines are a backend or AI concern, not a separate type. SaaS is a product/commercial context, not a component type.
+Embedded software is out of scope. Data pipelines are a backend or AI concern, not a separate type. SaaS is a product/commercial context, not a component type.
 
 ## Type belongs to the component
 
@@ -57,16 +57,16 @@ The type files below say what a design record must show for one change. This tab
 
 A **constraint** is an extra requirement from a platform, domain or product. It does not create a new type and does not get its own artifact contract.
 
-| Thing | Type | Constraint owner |
+| Thing | Type | Constraint expertise |
 | --- | --- | --- |
-| Browser extension | `frontend` | `browser-extension-development` — MV3, permissions, store delivery |
-| REST API service | `backend` | `backend-development` — resources, contract, versioning |
-| SaaS backend | `backend` | `saas-development` + `backend-development` — tenancy, entitlements, billing |
-| AI tech stack | `ai` | `ai-python`, `ai-adk`, `ai-langchain` — provider, framework, persistence |
-| React application | `frontend` | `frontend-reactjs-development` — components, tokens |
-| FastAPI service | `backend` | `backend-python-development` — Python conventions |
-| Go CLI | `library-cli` | `go-development` — packaging, compatibility |
-| PostgreSQL schema | `backend` | `database-postgresql-development` — schema, transactions |
+| Browser extension | `frontend` | Browser extension expertise: MV3, permissions, store delivery |
+| REST API service | `backend` | API design expertise: resources, contract, versioning |
+| SaaS backend | `backend` | SaaS and service design expertise: tenancy, entitlements, billing |
+| AI tech stack | `ai` | AI framework expertise: provider, framework, persistence |
+| React application | `frontend` | React and design system expertise: components, tokens |
+| FastAPI service | `backend` | Python backend expertise: conventions, persistence |
+| Go CLI | `library-cli` | Go expertise: packaging, compatibility |
+| PostgreSQL schema | `backend` | PostgreSQL expertise: schema, transactions |
 | Offline-first, real-time, multi-tenant, regulated data | Any | Project conventions plus the relevant specialist |
 
 List a constraint only when it changes what the design record must show. A REST service does not need a "REST" section when the contract is already obvious.

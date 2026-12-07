@@ -6,7 +6,22 @@ The requested activity owns its outcome, scope and stopping point. Supporting me
 
 Use the client's observed skill inventory or supported discovery. Match the **capability described** to the need; do not maintain a hardcoded list of specialist names, plugin identifiers or filesystem paths. A description is the portable selection surface. Metadata can help where the client exposes it.
 
-Name a resource in this package precisely when the activity requires it. Optional expertise in another package is described by **area** — the need and the kind of judgment it calls for — so the installed description does the selection. Naming another package makes an optional support look like a dependency, and it is the first thing to go stale when a specialist is renamed or not installed. Attribution is different from selection: "X owns Y" may name the owner, while "use X" describes the area, so a missing package changes depth instead of breaking the instruction.
+Inside a plugin, link the skill or reference at the point of use, with the reason to read it. Expertise in another plugin is described by **type and capability**, never by its skill or plugin name, so the installed description does the selection. Naming another plugin makes an optional support look like a dependency, and it is the first thing to go stale when a specialist is renamed or not installed.
+
+## The `## Composition` section
+
+A skill that relies on expertise from another plugin declares it in a `## Composition` section, the last section of its `SKILL.md`. The section holds only cross-plugin connections: one line per connection type, then the fallback.
+
+| Connection type | Reaches for |
+| --- | --- |
+| Stack | Idioms, commands and failure modes of the affected technology |
+| Discipline | Domain depth, such as interface, API, data or user research |
+| Business and product | Strategy, positioning, product direction |
+| Communication | Documentation, diagrams, presentations |
+| Operations platform | Cloud, Kubernetes, CI/CD |
+| Security and privacy | Threat, identity, supply-chain and compliance depth |
+
+Each line reads `- **<Type>.** For <need>, use installed <capability> expertise when it is available.` The section ends with: "Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point." A method, workflow or system skill writes "the calling activity's". The repository validator checks the labels, the wording, the fallback and that a skill relying on installed expertise has the section.
 
 | Need encountered during work | Expertise to seek | Fit to establish |
 | --- | --- | --- |

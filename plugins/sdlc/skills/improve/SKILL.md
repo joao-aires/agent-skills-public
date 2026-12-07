@@ -22,8 +22,6 @@ Assess codebase improvement opportunities or carry out a specified improvement o
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [verification](../test/SKILL.md) for baseline and verification, [git-contributions](../git-contributions/SKILL.md) for implementation when requested.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Assess opportunities
 
 Use the relevant codebase and history to find a problem that matters in practice. Look for changes that repeatedly touch unrelated modules, expensive operations in an important journey, failures that are difficult to diagnose, inconsistent interactions, or slow and unreliable development checks. Follow the evidence far enough to distinguish a cause from a disliked coding style.
@@ -56,3 +54,10 @@ Choose the relevant analysis without imposing another process:
 | Architecture | Examine responsibilities, dependency direction, ownership, coupling/change hotspots, seams and testability. The [architecture scan](references/architecture-scan.md) offers hotspot-weighted candidates, the deletion test and recommendation strength when an architecture assessment is requested; use [codebase-design](../codebase-design/SKILL.md) and domain modeling where useful. Neither the scan nor its optional before/after report is mandatory. |
 
 More abstractions are not inherently better. Tracker proposals/creation and live experiments follow the task's explicit scope.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interaction and visual critique, consequential copy and usability evidence, use installed interface design, UX writing and user research expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

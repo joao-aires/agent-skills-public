@@ -33,7 +33,7 @@ A skill that can state its stopping point is probably an activity. A skill that 
 
 ## Kind and role
 
-`kind` is conceptual: `system`, `activity`, `method`, `workflow`, `guide` or `reference`.
+`kind` is conceptual: `system`, `activity`, `method` or `workflow`. Reference material is a file inside a skill, not a kind.
 `role` is packaging: `task` or `support`.
 
 They are independent. A method can be a task entry point; an activity can be support in a larger composition. Native invocation controls are separate again. Use [metadata](https://github.com/joao-aires/agent-skills-public/blob/main/docs/metadata.md) for the current fields and meanings.
@@ -95,15 +95,15 @@ Examples:
 - a backend design method composes with architecture, API, event and distributed-system methods, but retains its own service contract;
 - an evaluation method composes with a selected runner, but does not require it.
 
-## Examples from this collection
+## Example shapes
 
 | Skill | Shape | Why it works |
 | --- | --- | --- |
-| `design` | Activity | Owns the decision, authority, option set and stopping point; delegates domain methods. |
-| `release` | Activity | Owns target, authorization, verification and recovery; pipeline design is separate. |
-| `architecture-patterns` | Method | Owns forces, pattern candidates and costs; the architecture decision stays with `software-architecture`. |
-| `ai-evaluation` | Method | Supplies evaluation program mechanics; the testing activity owns the claim and stopping point. |
-| `artifacts` | System | Holds one reference per artifact type, so the activity that writes a document reads one file. |
-| `cli-development` | Method | Owns the command surface; shell implementation and packaging mechanics are separate. |
+| A design activity | Activity | Owns the decision, authority, option set and stopping point; composes domain methods. |
+| A release activity | Activity | Owns target, authorization, verification and recovery; pipeline design is separate. |
+| An architecture-pattern method | Method | Owns forces, pattern candidates and costs; the architecture decision stays with the architecture method. |
+| An evaluation-program method | Method | Supplies evaluation program mechanics; the testing activity owns the claim and stopping point. |
+| An artifact system | System | Holds one reference per artifact type, so the activity that writes a document reads one file. |
+| A command-line design method | Method | Owns the command surface; shell implementation and packaging mechanics are separate. |
 
 Use these as shape examples, not templates to copy.

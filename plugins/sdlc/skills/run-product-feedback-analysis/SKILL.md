@@ -20,8 +20,6 @@ Turn user evidence into a product-feedback analysis that supports a named decisi
 
 Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifacts/references/types/product-feedback-analysis.md) and [product feedback analysis reference](../artifacts/references/types/product-feedback-analysis.md). Resolve its home with [artifact homes](../artifacts/references/homes.md) before writing.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Ask a decision question
 
 Start with the intended user outcome and the decision this evidence should inform: improve an interaction, investigate a problem, continue an experiment, change scope or stop. Read the product's assumptions and existing feedback. A shipped feature is an output. Whether people can achieve the intended outcome is the question. Keep the activity small enough to change a real decision.
@@ -91,3 +89,10 @@ Minimize collected personal data and raw contents, define purpose/retention/acce
 The upstream [Amplitude feedback skill](https://github.com/amplitude/builder-skills/tree/51838c2d85560466d1bbc174ea0e645bb9c44ea9/analytics-skills/skills/analyze-feedback) is an optional reference for projects already using its feedback/analytics MCP tools. It is vendor-specific and is not bundled here: no explicit redistribution license was found at that reviewed commit. Do not imply it is installed or configure Amplitude automatically. Installed research or clarification skills can support a requested investigation, but they are not substitutes for actual user evidence.
 
 Finish with the decision question, the artifact's home and revision, evidence and limits, recommended action and follow-up measure. Do not claim causality or broad adoption from a small sample.
+
+## Composition
+
+- **Stack.** For analytics and event instrumentation in the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interview, survey and usability evidence methods, use installed user research expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

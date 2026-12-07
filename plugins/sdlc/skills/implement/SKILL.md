@@ -23,8 +23,6 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use the [local i
 
 When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Establish the starting point
 
 Read the accepted requirements, design, affected code, tests and project commands. Identify the target revision or, in a non-versioned workspace, the file hashes and environment. If the accepted context is missing or contradictory, stop at the precise blocker instead of guessing.
@@ -93,3 +91,10 @@ After a fix, re-run the affected checks and the review pass for the changed surf
 Stop when the change is committed and pushed, the checks are green at the pushed revision and every review comment is fixed, answered or escalated with a decision request. Return the branch and revision, the checks that passed, each comment's disposition, the remaining gaps and any open decision. Merge, deploy and publish remain separately authorized.
 
 When there is no repository or no push authority, the work stops short of that point: report the reviewed local change and its checks, and name push as the missing step rather than calling the work complete. Suggest the next activity: `test` for the testing phase, then `release` when delivery is requested.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For interface, service-contract, data or AI design depth the ticket touches, use installed discipline expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

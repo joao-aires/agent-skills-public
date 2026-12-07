@@ -19,7 +19,7 @@ user-invocable: false
 
 Read [system](../system/SKILL.md) for scope and stopping point.
 
-Verify the promised user outcome when a relevant dependency or component fails, then verify recovery. Use existing test tools and the smallest boundary that answers the question. Keep tests beside the affected application; no chaos service, MCP or Kubernetes operator is required. Use installed user-journey testing guidance for demand/load claims and a matching technical specialist for the selected tool. Combine load with a fault only when that interaction is the intended experiment.
+Verify the promised user outcome when a relevant dependency or component fails, then verify recovery. Use existing test tools and the smallest boundary that answers the question. Keep tests beside the affected application; no chaos service, MCP or Kubernetes operator is required. Use user-journey and performance testing expertise for demand/load claims and stack expertise for the selected tool. Combine load with a fault only when that interaction is the intended experiment.
 
 ## Define the hypothesis and boundary
 
@@ -92,3 +92,10 @@ Verify the actual journey returns, accepted work is accounted for, queues drain 
 Run stable fixture/isolated checks in relevant CI jobs; pin dependencies, preserve failing exit status and retain sanitized logs/results on failure. Deployed experiments use explicit/manual or project-approved triggers and concurrency controls for the target. No background schedule is installed here. Use delivery expertise for job conventions and environment security.
 
 Report hypothesis, code/config revision, baseline, injected/confirmed fault, intended and observed outcomes, timing, stop/cleanup/recovery evidence and remaining uncertainty. A plan, a simulation, an executed isolated test and a verified deployed experiment are distinct states. Turn demonstrated failures into regression checks or runbook changes; broaden experiments only when new risk justifies them. See [failure experiments](references/failure-experiments.md) for optional tools and deeper cases.
+
+## Composition
+
+- **Stack.** For the selected fault-injection or load tool, use installed stack expertise when it is available.
+- **Discipline.** For demand and load claims, use installed user-journey and performance testing expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

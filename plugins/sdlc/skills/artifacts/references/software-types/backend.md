@@ -39,15 +39,15 @@ When the backend serves a frontend, AI component or external consumer, decide on
 
 ## Variants and constraints
 
-| Variant | Constraint owner |
+| Variant | Expertise to look for |
 | --- | --- |
-| REST API | `backend-development` — resources, contract, versioning |
-| GraphQL, gRPC or event-driven service | `backend-development` plus the accepted protocol guidance |
-| Worker, cron or queue consumer | `backend-development` — durable work, retries, completion |
-| SaaS backend | `saas-development` + `backend-development` — tenancy, entitlements, billing |
-| Python/FastAPI service | `backend-python-development` — conventions and persistence |
-| PostgreSQL schema | `database-postgresql-development` — schema, transactions, performance |
-| JVM/Kubernetes/AKS runtime | `operations-platforms` — resources, tuning, cost |
+| REST API | API design: resources, contract, versioning |
+| GraphQL, gRPC or event-driven service | Service design plus the accepted protocol guidance |
+| Worker, cron or queue consumer | Service design: durable work, retries, completion |
+| SaaS backend | SaaS and service design: tenancy, entitlements, billing |
+| Python/FastAPI service | Python backend: conventions and persistence |
+| PostgreSQL schema | PostgreSQL: schema, transactions, performance |
+| JVM/Kubernetes/AKS runtime | Operations platform: resources, tuning, cost |
 
 These are constraints, not separate software types.
 
@@ -62,7 +62,7 @@ These are constraints, not separate software types.
 
 ## Optional specialists
 
-`backend-design`, `backend-python-development`, `database-*`, `software-security`, `software-architecture` observability and recovery design, the [runbook reference](../types/runbook.md) and `operations-platforms` as applicable. If absent, retain the contract, ownership, failure and evidence reasoning.
+Service-contract design, the backend language, database and operations platform expertise in use, [software security](../../../software-security/SKILL.md), the [observability](../../../software-architecture/references/observability-and-monitoring.md) and [recovery](../../../software-architecture/references/reliability-disaster-recovery.md) design references and the [runbook reference](../types/runbook.md), as applicable. If absent, retain the contract, ownership, failure and evidence reasoning.
 
 ## Not required
 

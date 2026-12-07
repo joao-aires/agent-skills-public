@@ -65,3 +65,10 @@ Translate concrete risks into focused checks rather than a generic security test
 Keep architecture, data-flow, retention and decision notes synchronized with the change. Record what was checked, what changed and what remains uncertain. Do not label an application secure or compliant because scans pass. Hand live incident impact to [run-incident-response](../run-incident-response/SKILL.md), implementation changes to the relevant activity, and unresolved risk to a named owner with a review point.
 
 Sources and project interpretation are recorded in [sources](references/sources.md).
+
+## Composition
+
+- **Stack.** For the selected framework's authentication, session and secret-handling mechanics, use installed stack expertise when it is available.
+- **Security and privacy.** For supply-chain auditing and product-specific identity, tenancy and extension permission depth, use installed security expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

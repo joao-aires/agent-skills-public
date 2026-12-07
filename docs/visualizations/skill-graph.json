@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "7af4f29e",
+  "digest": "f6ffc8c1",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,22 +31,22 @@
   "capabilities": 139,
   "records": 33,
   "work": 9,
-  "edges": 117,
+  "edges": 101,
   "by_relation": {
-   "compose": 55,
+   "compose": 39,
    "route": 1,
    "produces": 49,
    "handoff": 12
   },
   "by_mechanism": {
-   "section": 26,
+   "section": 8,
    "alias": 1,
-   "catalog": 78,
+   "catalog": 80,
    "matrix": 12
   },
-  "mentions": 193,
-  "isolated_capabilities": 90,
-  "linked_capabilities": 49
+  "mentions": 218,
+  "isolated_capabilities": 92,
+  "linked_capabilities": 47
  },
  "groups": [
   {
@@ -2313,8 +2313,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
-   "in_degree": 2,
+   "degree": 1,
+   "in_degree": 1,
    "out_degree": 0
   },
   {
@@ -2336,9 +2336,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 6,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 6
+   "out_degree": 0
   },
   {
    "id": "artifacts",
@@ -2359,9 +2359,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 5,
-   "in_degree": 4,
-   "out_degree": 1
+   "degree": 1,
+   "in_degree": 1,
+   "out_degree": 0
   },
   {
    "id": "codebase-design",
@@ -2497,9 +2497,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 3,
-   "in_degree": 2,
-   "out_degree": 1
+   "degree": 1,
+   "in_degree": 1,
+   "out_degree": 0
   },
   {
    "id": "grill-me",
@@ -2704,8 +2704,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 4,
-   "in_degree": 4,
+   "degree": 1,
+   "in_degree": 1,
    "out_degree": 0
   },
   {
@@ -2750,9 +2750,9 @@
    "constraints": {
     "invocation": "explicit-only"
    },
-   "degree": 8,
-   "in_degree": 2,
-   "out_degree": 6
+   "degree": 6,
+   "in_degree": 1,
+   "out_degree": 5
   },
   {
    "id": "requirements-engineering",
@@ -2773,8 +2773,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
-   "in_degree": 2,
+   "degree": 1,
+   "in_degree": 1,
    "out_degree": 0
   },
   {
@@ -2865,8 +2865,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 3,
-   "in_degree": 1,
+   "degree": 2,
+   "in_degree": 0,
    "out_degree": 2
   },
   {
@@ -2911,8 +2911,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 8,
-   "in_degree": 3,
+   "degree": 7,
+   "in_degree": 2,
    "out_degree": 5
   },
   {
@@ -3003,9 +3003,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 8,
+   "degree": 4,
    "in_degree": 0,
-   "out_degree": 8
+   "out_degree": 4
   },
   {
    "id": "run-security-maintenance",
@@ -3026,8 +3026,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 5,
-   "in_degree": 2,
+   "degree": 4,
+   "in_degree": 1,
    "out_degree": 3
   },
   {
@@ -3095,8 +3095,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 4,
-   "in_degree": 4,
+   "degree": 3,
+   "in_degree": 3,
    "out_degree": 0
   },
   {
@@ -3118,9 +3118,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 1,
+   "degree": 0,
    "in_degree": 0,
-   "out_degree": 1
+   "out_degree": 0
   },
   {
    "id": "tdd",
@@ -3164,9 +3164,9 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 9,
-   "in_degree": 5,
-   "out_degree": 4
+   "degree": 6,
+   "in_degree": 4,
+   "out_degree": 2
   },
   {
    "id": "testing-resilience",
@@ -3187,8 +3187,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
-   "in_degree": 2,
+   "degree": 1,
+   "in_degree": 1,
    "out_degree": 0
   },
   {
@@ -4353,110 +4353,6 @@
    "note": "named capability"
   },
   {
-   "id": "compose:section:application-configuration->requirements-engineering",
-   "source": "application-configuration",
-   "target": "requirements-engineering",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
-    "line": 163
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:application-configuration->release",
-   "source": "application-configuration",
-   "target": "release",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
-    "line": 164
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:application-configuration->project-conventions",
-   "source": "application-configuration",
-   "target": "project-conventions",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
-    "line": 165
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:application-configuration->software-security",
-   "source": "application-configuration",
-   "target": "software-security",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
-    "line": 166
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:application-configuration->run-security-maintenance",
-   "source": "application-configuration",
-   "target": "run-security-maintenance",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
-    "line": 167
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:application-configuration->test",
-   "source": "application-configuration",
-   "target": "test",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
-    "line": 176
-   },
-   "note": "named capability"
-  },
-  {
-   "id": "compose:section:artifacts->project-conventions",
-   "source": "artifacts",
-   "target": "project-conventions",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/artifacts/SKILL.md",
-    "line": 105
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:git-contributions->artifacts",
-   "source": "git-contributions",
-   "target": "artifacts",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/git-contributions/SKILL.md",
-    "line": 68
-   },
-   "note": "linked capability"
-  },
-  {
    "id": "route:alias:grill-me->grilling",
    "source": "grill-me",
    "target": "grilling",
@@ -4468,136 +4364,6 @@
     "line": 7
    },
    "note": "router skill"
-  },
-  {
-   "id": "compose:section:release->artifacts",
-   "source": "release",
-   "target": "artifacts",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/release/SKILL.md",
-    "line": 73
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->release",
-   "source": "run-production-readiness-review",
-   "target": "release",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 98
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->run-incident-response",
-   "source": "run-production-readiness-review",
-   "target": "run-incident-response",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 100
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->analyze-capacity-cost",
-   "source": "run-production-readiness-review",
-   "target": "analyze-capacity-cost",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 101
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->testing-resilience",
-   "source": "run-production-readiness-review",
-   "target": "testing-resilience",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 101
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->test",
-   "source": "run-production-readiness-review",
-   "target": "test",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 101
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:run-production-readiness-review->run-compliance-assessment",
-   "source": "run-production-readiness-review",
-   "target": "run-compliance-assessment",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
-    "line": 102
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:system->git-contributions",
-   "source": "system",
-   "target": "git-contributions",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/SKILL.md",
-    "line": 97
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:test->artifacts",
-   "source": "test",
-   "target": "artifacts",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/test/SKILL.md",
-    "line": 133
-   },
-   "note": "linked capability"
-  },
-  {
-   "id": "compose:section:test->project-conventions",
-   "source": "test",
-   "target": "project-conventions",
-   "relation": "compose",
-   "mechanism": "section",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/test/SKILL.md",
-    "line": 133
-   },
-   "note": "linked capability"
   },
   {
    "id": "compose:catalog:intake->product-direction",
@@ -4741,6 +4507,30 @@
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
     "line": 19
+   }
+  },
+  {
+   "id": "compose:catalog:run-production-readiness-review->release",
+   "source": "run-production-readiness-review",
+   "target": "release",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 20
+   }
+  },
+  {
+   "id": "compose:catalog:run-production-readiness-review->test",
+   "source": "run-production-readiness-review",
+   "target": "test",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 20
    }
   },
   {
@@ -5882,10 +5672,64 @@
    "line": 65
   },
   {
+   "from": "application-configuration",
+   "to": "run-security-maintenance",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 141
+  },
+  {
+   "from": "application-configuration",
+   "to": "requirements-engineering",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 163
+  },
+  {
+   "from": "application-configuration",
+   "to": "release",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 164
+  },
+  {
+   "from": "application-configuration",
+   "to": "project-conventions",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 165
+  },
+  {
+   "from": "application-configuration",
+   "to": "software-security",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 166
+  },
+  {
+   "from": "application-configuration",
+   "to": "run-security-maintenance",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 167
+  },
+  {
+   "from": "application-configuration",
+   "to": "test",
+   "file": "plugins/sdlc/skills/application-configuration/SKILL.md",
+   "line": 169
+  },
+  {
    "from": "artifacts",
    "to": "system",
    "file": "plugins/sdlc/skills/artifacts/SKILL.md",
    "line": 32
+  },
+  {
+   "from": "artifacts",
+   "to": "project-conventions",
+   "file": "plugins/sdlc/skills/artifacts/SKILL.md",
+   "line": 105
+  },
+  {
+   "from": "artifacts",
+   "to": "git-contributions",
+   "file": "plugins/sdlc/skills/artifacts/SKILL.md",
+   "line": 105
   },
   {
    "from": "design",
@@ -5951,19 +5795,19 @@
    "from": "fix",
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
-   "line": 28
+   "line": 26
   },
   {
    "from": "fix",
    "to": "test",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
-   "line": 28
+   "line": 26
   },
   {
    "from": "fix",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
-   "line": 29
+   "line": 27
   },
   {
    "from": "git-contributions",
@@ -5978,6 +5822,12 @@
    "line": 35
   },
   {
+   "from": "git-contributions",
+   "to": "artifacts",
+   "file": "plugins/sdlc/skills/git-contributions/SKILL.md",
+   "line": 66
+  },
+  {
    "from": "harden",
    "to": "system",
    "file": "plugins/sdlc/skills/harden/SKILL.md",
@@ -6005,7 +5855,7 @@
    "from": "implement",
    "to": "review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 58
+   "line": 56
   },
   {
    "from": "improve",
@@ -6036,6 +5886,12 @@
    "to": "system",
    "file": "plugins/sdlc/skills/plan/SKILL.md",
    "line": 23
+  },
+  {
+   "from": "product-direction",
+   "to": "run-product-feedback-analysis",
+   "file": "plugins/sdlc/skills/product-direction/SKILL.md",
+   "line": 84
   },
   {
    "from": "project-conventions",
@@ -6096,6 +5952,12 @@
    "to": "system",
    "file": "plugins/sdlc/skills/release/SKILL.md",
    "line": 24
+  },
+  {
+   "from": "release",
+   "to": "artifacts",
+   "file": "plugins/sdlc/skills/release/SKILL.md",
+   "line": 69
   },
   {
    "from": "requirements-engineering",
@@ -6239,19 +6101,19 @@
    "from": "run-dependency-maintenance",
    "to": "run-security-maintenance",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 39
+   "line": 37
   },
   {
    "from": "run-dependency-maintenance",
    "to": "harden",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 39
+   "line": 37
   },
   {
    "from": "run-dependency-maintenance",
    "to": "release",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 42
+   "line": 40
   },
   {
    "from": "run-incident-response",
@@ -6263,37 +6125,37 @@
    "from": "run-incident-response",
    "to": "run-production-readiness-review",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 41
+   "line": 39
   },
   {
    "from": "run-incident-response",
    "to": "testing-resilience",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 43
+   "line": 41
   },
   {
    "from": "run-incident-response",
    "to": "harden",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 45
+   "line": 43
   },
   {
    "from": "run-incident-response",
    "to": "improve",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 45
+   "line": 43
   },
   {
    "from": "run-incident-response",
    "to": "run-postmortem",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 46
+   "line": 44
   },
   {
    "from": "run-incident-response",
    "to": "run-operations-review",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 47
+   "line": 45
   },
   {
    "from": "run-operations-review",
@@ -6317,13 +6179,61 @@
    "from": "run-product-feedback-analysis",
    "to": "analyze",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
-   "line": 83
+   "line": 81
   },
   {
    "from": "run-production-readiness-review",
    "to": "system",
    "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
    "line": 22
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "run-compliance-assessment",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 55
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "analyze-capacity-cost",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 56
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "testing-resilience",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 56
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "run-incident-response",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 58
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "run-incident-response",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 97
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "analyze-capacity-cost",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 98
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "testing-resilience",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 98
+  },
+  {
+   "from": "run-production-readiness-review",
+   "to": "run-compliance-assessment",
+   "file": "plugins/sdlc/skills/run-production-readiness-review/SKILL.md",
+   "line": 99
   },
   {
    "from": "run-security-maintenance",
@@ -6347,7 +6257,7 @@
    "from": "run-security-maintenance",
    "to": "run-operations-review",
    "file": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
-   "line": 44
+   "line": 42
   },
   {
    "from": "setup",
@@ -6366,6 +6276,18 @@
    "to": "system",
    "file": "plugins/sdlc/skills/software-architecture/SKILL.md",
    "line": 23
+  },
+  {
+   "from": "software-architecture",
+   "to": "codebase-design",
+   "file": "plugins/sdlc/skills/software-architecture/SKILL.md",
+   "line": 91
+  },
+  {
+   "from": "software-architecture",
+   "to": "domain-modeling",
+   "file": "plugins/sdlc/skills/software-architecture/SKILL.md",
+   "line": 91
   },
   {
    "from": "software-security",
@@ -6416,6 +6338,12 @@
    "line": 68
   },
   {
+   "from": "system",
+   "to": "git-contributions",
+   "file": "plugins/sdlc/skills/system/SKILL.md",
+   "line": 95
+  },
+  {
    "from": "test",
    "to": "system",
    "file": "plugins/sdlc/skills/test/SKILL.md",
@@ -6425,13 +6353,25 @@
    "from": "test",
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 28
+   "line": 26
   },
   {
    "from": "test",
    "to": "codebase-design",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 44
+   "line": 42
+  },
+  {
+   "from": "test",
+   "to": "artifacts",
+   "file": "plugins/sdlc/skills/test/SKILL.md",
+   "line": 129
+  },
+  {
+   "from": "test",
+   "to": "project-conventions",
+   "file": "plugins/sdlc/skills/test/SKILL.md",
+   "line": 129
   },
   {
    "from": "testing-resilience",

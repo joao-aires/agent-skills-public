@@ -32,12 +32,12 @@ When a library/CLI meets a service, runtime or consumer, decide once:
 
 ## Variants and constraints
 
-| Variant | Constraint owner |
+| Variant | Expertise to look for |
 | --- | --- |
-| Go module, service or CLI | `go-development` — lifecycle, dependency, error and verification contracts |
-| TypeScript package or CLI | `typescript-development` — module/package contracts and validation |
-| Python automation or CLI | `backend-python-development` — Python automation engineering |
-| Packaged binary or container | `development-tooling` — build, registry and supply-chain checks |
+| Go module, service or CLI | Go: lifecycle, dependency, error and verification contracts |
+| TypeScript package or CLI | TypeScript: module/package contracts and validation |
+| Python automation or CLI | Python automation engineering |
+| Packaged binary or container | Development tooling: build, registry and supply-chain checks |
 
 These are constraints on the library/CLI baseline, not separate software types.
 
@@ -51,7 +51,7 @@ These are constraints on the library/CLI baseline, not separate software types.
 
 ## Optional specialists
 
-`go-development`, `typescript-development`, `backend-python-development`, `development-tooling` and the relevant packaging guidance. If absent, retain the public-surface, compatibility and packaging reasoning.
+The expertise for the language in use, development tooling and the relevant packaging guidance. If absent, retain the public-surface, compatibility and packaging reasoning.
 
 ## Not required
 

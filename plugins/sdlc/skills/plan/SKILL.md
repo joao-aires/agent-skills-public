@@ -35,7 +35,7 @@ When plan takes over, say so: name the focus (a decision, a milestone or a break
 
 Say which mode you are in. A request can pass through several, such as milestones, then readiness, then breakdown.
 
-When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence: link the analysis and its revision, and route findings that change product direction to the product owner. When the affected stack or domain has installed expertise, read it and carry its conclusions; without it, use project evidence and primary sources.
+When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence: link the analysis and its revision, and route findings that change product direction to the product owner.
 
 ## Decide what to pursue
 
@@ -87,3 +87,10 @@ Order tickets by dependency, with uncertain or constraining work early. Record t
 Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and use [coordination storage](../artifacts/references/storage/coordination.md) for persistence. If the home map is missing or ambiguous, say so rather than choosing a path. For a single change being carried forward, record the outcome, scope and next decision in its ECR.
 
 Stop at the requested planning result. Suggest the next activity: `analyze` when a ticket or milestone needs requirements, `design` when consequential choices are open, `implement` when a ticket is ready, or the product owner when the question is a priority.
+
+## Composition
+
+- **Stack.** For estimates, spikes and sequencing that depend on the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For domain depth that changes the size or order of the work, use installed discipline expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

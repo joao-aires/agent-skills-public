@@ -26,8 +26,6 @@ For writing the artifact this activity produces, read [repository README referen
 
 Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the [greenfield foundation path](../system/references/greenfield.md) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Establish useful foundations
 
 Use project-conventions to discover the repository, accepted stack, commands, identity model, environments and critical journey.
@@ -52,3 +50,11 @@ Connect the foundations into a usable development path. A contributor should be 
 Ask about consequential product/platform choices, then record the accepted choices and working commands in existing instructions/docs. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
 Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md).
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Communication.** For the README and contributor documentation, use installed technical writing expertise when it is available.
+- **Operations platform.** For the chosen provider's CI, artifact, registry and environment mechanics, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

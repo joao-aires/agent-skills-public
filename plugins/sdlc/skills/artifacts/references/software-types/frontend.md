@@ -35,13 +35,13 @@ When the frontend meets a backend or AI component, decide once:
 
 ## Variants and constraints
 
-| Variant | Constraint owner |
+| Variant | Expertise to look for |
 | --- | --- |
-| Browser extension | `browser-extension-development` — MV3 lifecycle, permissions, runtime messaging, store delivery |
-| React/Next.js | `frontend-reactjs-development` — components, tokens, framework behavior |
-| Native/Tauri/Expo | `frontend-native-development` — platform lifecycle, packaging, native verification |
-| SaaS dashboard | `saas-development` — tasks, entitlements, billing administration |
-| Design system or theme | `frontend-development` and the project's accepted system |
+| Browser extension | Browser extension: MV3 lifecycle, permissions, runtime messaging, store delivery |
+| React/Next.js | React and Next.js: components, tokens, framework behavior |
+| Native/Tauri/Expo | Native client: platform lifecycle, packaging, native verification |
+| SaaS dashboard | SaaS dashboard design: tasks, entitlements, billing administration |
+| Design system or theme | Interface design and the project's accepted system |
 
 These are constraints on the frontend baseline, not separate software types.
 
@@ -55,7 +55,7 @@ These are constraints on the frontend baseline, not separate software types.
 
 ## Optional specialists
 
-`interface-design` for structure, interaction and visual craft; `ux-writing` for consequential copy; `usability-research` for participant evidence; the matching frontend pack for implementation constraints. If a specialist is absent, use the generic method, project evidence and primary sources; do not lower the evidence standard.
+Interface design expertise for structure, interaction and visual craft; UX writing expertise for consequential copy; usability research expertise for participant evidence; the matching frontend framework expertise for implementation constraints. If a specialist is absent, use the generic method, project evidence and primary sources; do not lower the evidence standard.
 
 ## Not required
 

@@ -138,7 +138,7 @@ Scanning is detection, not custody. Cover the stages where material can escape: 
 - A finding is not closed by deleting a file or rewriting history. Revoke or rotate the credential, then clean the remaining copies and artifacts as needed. Revocation is the security action; history cleanup is hygiene.
 - Never print suspected values in the report. Record location, type, status and remediation.
 
-Hand an exposed credential to incident response when impact is live, and use installed security maintenance guidance for the credential lifecycle.
+Hand an exposed credential to incident response when impact is live, and use [run-security-maintenance](../run-security-maintenance/SKILL.md) for the credential lifecycle.
 
 ## Report evidence
 
@@ -154,26 +154,19 @@ Return the configuration contract and the actual evidence, separating what was a
 
 A schema pass, a rendered ConfigMap, a green CI check or a manager update proves only its own stage. It does not prove that the running target loaded the intended value or that a rotated credential is in use.
 
-## Composition
+## Boundaries
 
-Use installed guidance by capability; absence changes the depth, not the outcomes above. This method owns how the application consumes configuration and secrets. It does not own credential custody, target delivery, identity or release authority.
+This method owns how the application consumes configuration and secrets. It does not own credential custody, target delivery, identity or release authority.
 
-| Need | Capability |
+| Need | Owner |
 | --- | --- |
-| Accepted configuration and secret policy in requirements | `requirements-engineering` and the ECR |
-| Release boundary, target authorization and served-state verification | `release` |
-| Repository layout, local setup, examples and configuration checks | `project-conventions` |
-| Security-sensitive choices, trust boundaries and data exposure | `software-security` |
-| Credential inventory, rotation, revocation and scanning operations | `run-security-maintenance` |
-| Identity, sessions, tokens and tenant authority | `software-security` |
-| Paid entitlement and plan authority (separate from a feature flag) | Installed billing and entitlement guidance |
-| Environment separation, artifact identity and gate design | Installed delivery-pipeline and gate design guidance |
-| Selected provider's configuration and secret-store mechanics | The selected provider's tooling guidance |
-| Kubernetes ConfigMap/Secret consumption and workload reload | Installed Kubernetes workload guidance |
-| Infrastructure-delivered configuration and desired-state reconciliation | Installed infrastructure-delivery guidance |
-| AWS-native configuration and secret services | Installed AWS platform guidance |
-| Signals that reveal effective configuration and failed reloads | Installed observability and monitoring guidance |
-| Behavior tests for startup, reload and tenant isolation | `test` |
+| Accepted configuration and secret policy in requirements | [requirements-engineering](../requirements-engineering/SKILL.md) and the ECR |
+| Release boundary, target authorization and served-state verification | [release](../release/SKILL.md) |
+| Repository layout, local setup, examples and configuration checks | [project-conventions](../project-conventions/SKILL.md) |
+| Security-sensitive choices, trust boundaries, data exposure, identity, sessions and tenant authority | [software-security](../software-security/SKILL.md) |
+| Credential inventory, rotation, revocation and scanning operations | [run-security-maintenance](../run-security-maintenance/SKILL.md) |
+| Signals that reveal effective configuration and failed reloads | [observability](../software-architecture/references/observability-and-monitoring.md) |
+| Behavior tests for startup, reload and tenant isolation | [test](../test/SKILL.md) |
 
 ## Sources
 
@@ -184,3 +177,10 @@ These are primary references for constraints, not project authority. Checked 202
 - [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) and [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) documentation describe consumption and reload limits; [good practices for Secrets](https://kubernetes.io/docs/concepts/security/secrets-good-practices/) states that base64 encoding is not encryption.
 - [OpenFeature specification](https://openfeature.dev/specification/) defines provider-neutral flag evaluation concepts; it does not define this application's audience, defaults or authority.
 - [CWE-798](https://cwe.mitre.org/data/definitions/798.html) covers hardcoded credentials; [NIST SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) provides key-management vocabulary.
+
+## Composition
+
+- **Discipline.** For paid entitlement and plan authority, kept separate from feature flags, use installed billing and entitlement expertise when it is available.
+- **Operations platform.** For environment separation and gate design, the selected provider's configuration and secret stores, Kubernetes ConfigMap and Secret consumption, and infrastructure-delivered configuration, use installed delivery pipeline and operations platform expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

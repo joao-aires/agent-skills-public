@@ -23,17 +23,15 @@ Read [system](../system/SKILL.md) for scope and stopping point. Readiness is a c
 
 This activity answers "is this service ready to be depended on?" It does not answer "may we perform this release?" or "is this SaaS offering ready for this customer cohort?".
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Separate the readiness questions
 
 | Question | Owner |
 | --- | --- |
 | May we perform this release, deployment or recovery action? | [release](../release/SKILL.md) |
 | Is this service ready to be depended on by these consumers, in this environment, for this launch? | production readiness |
-| Is this SaaS offering ready for this cohort and its commercial commitments? | Installed SaaS readiness guidance |
+| Is this SaaS offering ready for this cohort and its commercial commitments? | SaaS readiness expertise (see Composition) |
 
-When more than one applies, production readiness supplies the engineering and operating evidence, installed SaaS readiness guidance evaluates the customer and commercial promise, and `release` performs an authorized action. None of them grants authority held by another.
+When more than one applies, production readiness supplies the engineering and operating evidence, SaaS readiness expertise evaluates the customer and commercial promise, and [release](../release/SKILL.md) performs an authorized action. None of them grants authority held by another.
 
 ## Establish the readiness claim
 
@@ -93,12 +91,19 @@ Keep readiness evidence distinct from release authorization. Update an SLO, runb
 
 Report the verdict, scope, evidence inspected at its revision/target/window, material gaps and owners, accepted limits, what is not claimed and the next action. State inspected, exercised and observed states separately.
 
-## Composition
+## Boundaries
 
 - Use [release](../release/SKILL.md) for the authorized release, deployment or recovery action; this activity does not grant it.
-- Use installed SaaS readiness guidance when customer, tenant or commercial commitments define the cohort; this activity supplies the engineering and operating evidence.
-- Use [continuity/DR design](../software-architecture/references/reliability-disaster-recovery.md) and [runbook reference](../artifacts/references/types/runbook.md) and reliability/DR expertise for recovery evidence; an active outage belongs to [run-incident-response](../run-incident-response/SKILL.md).
-- Use [analyze-capacity-cost](../analyze-capacity-cost/SKILL.md), [testing-resilience](../testing-resilience/SKILL.md), [software-architecture observability](../software-architecture/references/observability-and-monitoring.md), [runbook reference](../artifacts/references/types/runbook.md) and [test](../test/SKILL.md) for the evidence each owns.
-- Use [run-compliance-assessment](../run-compliance-assessment/SKILL.md) for legal or contractual obligations and the assurance-assessment contract for the record.
+- Use [continuity/DR design](../software-architecture/references/reliability-disaster-recovery.md) and the [runbook reference](../artifacts/references/types/runbook.md) for recovery evidence; an active outage belongs to [run-incident-response](../run-incident-response/SKILL.md).
+- Use [analyze-capacity-cost](../analyze-capacity-cost/SKILL.md), [testing-resilience](../testing-resilience/SKILL.md), [observability](../software-architecture/references/observability-and-monitoring.md) and [test](../test/SKILL.md) for the evidence each owns.
+- Use [run-compliance-assessment](../run-compliance-assessment/SKILL.md) for legal or contractual obligations.
 
-These are optional supports, not prerequisites. Without them, apply this activity's scope, evidence and disposition checks using project records and primary sources. Do not invent provider behavior or convert an unavailable specialist into a pass.
+These are supports, not prerequisites. Do not invent provider behavior or turn an unavailable specialist into a pass.
+
+## Composition
+
+- **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.
+- **Discipline.** For customer, tenant and commercial readiness commitments, use installed SaaS readiness expertise when it is available.
+- **Operations platform.** For the target platform's rollout, scaling and recovery mechanics, use installed operations platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

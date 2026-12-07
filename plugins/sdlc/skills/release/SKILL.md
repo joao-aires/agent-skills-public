@@ -25,8 +25,6 @@ Read [system](../system/SKILL.md) for scope and stopping point. For the artifact
 
 When release takes over, say so: name the release and target as the focus, the record you will write (the release note and the ECR's delivery section) and the stopping point you will stop at.
 
-When the affected stack, architecture or domain has installed expertise or guidance, read it and carry its conclusions. If none exists, use project evidence and primary sources; this activity keeps the outcome, acceptance and stopping point.
-
 ## Establish the release boundary
 
 Resolve the requested stopping point before touching a target:
@@ -68,15 +66,12 @@ Keep a usable rollback or roll-forward route: the previous artifact and configur
 
 Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration. After a release, suggest the operating activity that follows: `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
 
+Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. Resolve and update the mapped release note, changelog, runbook or SLO using [artifact homes](../artifacts/references/homes.md) and the repository artifact home map. This does not require an issue or permit unrelated writes. Do not invent provider syntax or claim unverified recovery.
+
 ## Composition
 
-Apply [artifacts](../artifacts/SKILL.md) to the ECR sections used or produced by this activity, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. Resolve and update the mapped release note, changelog, runbook or SLO using [artifact homes](../artifacts/references/homes.md) and the repository artifact home map. This does not require an issue or permit unrelated writes.
+- **Stack.** For the runtime, data and observability consequences in the affected technology, use installed stack expertise when it is available.
+- **Operations platform.** For provider-neutral pipeline stage, promotion, gate and recovery design, and for the selected provider's mechanics, use installed delivery pipeline and operations platform expertise when they are available.
+- **Security and privacy.** For the security of CI/CD workflows in scope, use installed workflow-hardening expertise when it is available.
 
-When available and relevant, compose with:
-
-- installed delivery-pipeline guidance for provider-neutral stage, promotion, gate and recovery design;
-- installed tooling guidance for the selected provider's implementation mechanics;
-- installed workflow-hardening guidance when a GitHub Actions workflow is in scope;
-- stack and operations guidance by capability for runtime, data and observability consequences.
-
-These are optional supports, not prerequisites. Without them, apply this activity's own boundary, identity, verification and recovery checks using the project's commands and the identified target. Do not invent provider syntax or claim unverified recovery.
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

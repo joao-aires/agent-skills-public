@@ -76,3 +76,9 @@ Return one disposition:
 - **Needs decisions.** Name the exact choice, why dependent work waits for it, its owner and the independent work that can continue.
 
 Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Suggest the next activity: `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `plan` when scope or priority turned out to be open.
+
+## Composition
+
+- **Discipline.** For interaction decisions in UI work, and for state, ownership and recovery in backend work, use installed interface design and service-contract expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.

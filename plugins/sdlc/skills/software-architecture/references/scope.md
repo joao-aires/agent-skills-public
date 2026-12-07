@@ -25,20 +25,20 @@ Architecture sets constraints; system design realizes them; technical owners imp
 
 ## Technical-owner boundary
 
-Design-system owns cross-system decisions and the blueprint. It does not own every implementation detail inside a selected boundary. The split is about decision ownership, not importance: an authoritative-record choice can be architectural while the table that stores it is database design.
+Software architecture owns cross-system decisions and the blueprint. It does not own every implementation detail inside a selected boundary. The split is about decision ownership, not importance: an authoritative-record choice can be architectural while the table that stores it is database design.
 
-| Area | Design-system decides | Technical owner owns |
+| Area | Software architecture decides | Technical owner owns |
 | --- | --- | --- |
-| Service authority, state, transactions and failure inside a boundary | Where the boundary is, what the service is responsible for and what it promises other systems | Service-contract design (`backend-design` when installed): authority, invariants, idempotency, transaction and recovery behavior |
-| Protocol contracts | Which system exposes what, to which consumers, and the semantic seam | REST or GraphQL design (`rest-api-design` and `graphql-design` when installed): media types, schemas, status and error mapping, pagination, rate-limit semantics |
-| Data and schema | Which fact is authoritative, schema ownership, compatibility window and rebuild path | Database design (`database-design` when installed): logical and physical schema, constraints, indexes, migrations and engine mechanics |
-| Infrastructure and delivery | Infrastructure shape, topology, isolation, environments and operational boundary | Infrastructure delivery (`infra-delivery` when installed): IaC, GitOps, drift and delivery recovery; provider guidance for concrete services |
+| Service authority, state, transactions and failure inside a boundary | Where the boundary is, what the service is responsible for and what it promises other systems | Service-contract design expertise: authority, invariants, idempotency, transaction and recovery behavior |
+| Protocol contracts | Which system exposes what, to which consumers, and the semantic seam | REST or GraphQL design expertise: media types, schemas, status and error mapping, pagination, rate-limit semantics |
+| Data and schema | Which fact is authoritative, schema ownership, compatibility window and rebuild path | Database design expertise: logical and physical schema, constraints, indexes, migrations and engine mechanics |
+| Infrastructure and delivery | Infrastructure shape, topology, isolation, environments and operational boundary | Infrastructure delivery expertise: IaC, GitOps, drift and delivery recovery; provider guidance for concrete services |
 | Provider and platform mechanics | The dependency choice and its failure, cost and exit consequences | Installed provider/platform guidance: service limits, quotas, configuration and pricing mechanics |
-| User-facing surfaces | Which user capability the system must serve and the contract behind it | Interface and visual design (`interface-design` when installed): layout, components, tokens and content |
+| User-facing surfaces | Which user capability the system must serve and the contract behind it | Interface and visual design expertise: layout, components, tokens and content |
 
 Rules that keep the seam honest:
 
-- Design-system may constrain an implementation detail — "orders are authoritative in the billing service", "consumers may retry", "the cache must tolerate stale entries" — but it does not choose tables, indexes, framework APIs, manifests or provider configuration.
+- Software architecture may constrain an implementation detail — "orders are authoritative in the billing service", "consumers may retry", "the cache must tolerate stale entries" — but it does not choose tables, indexes, framework APIs, manifests or provider configuration.
 - If a decision cannot be stated without a specific framework mechanism, file or provider API, it is probably implementation detail.
 - When a technical owner is unavailable, use project evidence and general expertise, and record the missing depth as a limit rather than inventing the owner's decision.
 - The product's own design system (components, tokens, themes) is out of scope even though the words collide. Route that request to interface and visual design expertise.

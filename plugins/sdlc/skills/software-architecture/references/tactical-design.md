@@ -22,7 +22,7 @@ For each element, the design decides the policy, boundary or shape. The technica
 
 | Blueprint element | Design-level decision | Evidence | Implementation owner |
 | --- | --- | --- | --- |
-| Component behavior | Operations and state transitions; the completion point; what a caller may assume after success, rejection or timeout; retry, idempotency and concurrency behavior | Sequence view for the critical path; state machine where states and transitions matter | Service-contract design (`backend-design` when installed) |
+| Component behavior | Operations and state transitions; the completion point; what a caller may assume after success, rejection or timeout; retry, idempotency and concurrency behavior | Sequence view for the critical path; state machine where states and transitions matter | Service-contract design expertise |
 | Data flow | Producers and consumers; the authoritative record; derived state and its rebuild path; ordering, freshness and retention across the flow | Data-flow or sequence view; ownership list; incomplete-work behavior | Service-contract and database design |
 | Schema ownership | Which store owns which fact; identity and keys; migration and compatibility window; what may be reconstructed | Data ownership map; compatibility statement; rebuild path | Database design |
 | API boundary | Which operations are exposed, to which consumers, under which authority; error and denial mapping; idempotency; pagination and versioning expectations | Contract view and consumer list; contract test or bounded probe | REST or GraphQL design |

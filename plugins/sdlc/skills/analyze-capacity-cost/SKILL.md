@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 
 Capacity asks whether the system can serve observed or projected demand with acceptable latency and failure behavior. Cost asks which resources deliver that outcome and at what measured spend. Both are analysis questions here. The demand plan, sizing decision, cost tradeoff and accepted budget belong to design and the requirements record; this method supplies and tests the evidence behind them.
 
-[Software architecture](../software-architecture/SKILL.md) owns capacity and cost planning through its [capacity planning](../software-architecture/references/capacity-planning.md) and [cost planning](../software-architecture/references/cost-planning.md) references, and owns the design tradeoff. The ECR records the accepted decision. Provider-specific cost mechanics belong to installed platform expertise selected by capability, such as `aws-platform` or `operations-platforms`; do not import another provider's procedure.
+[Software architecture](../software-architecture/SKILL.md) owns capacity and cost planning through its [capacity planning](../software-architecture/references/capacity-planning.md) and [cost planning](../software-architecture/references/cost-planning.md) references, and owns the design tradeoff. The ECR records the accepted decision. Provider-specific cost mechanics come from the selected provider's platform expertise; do not import another provider's procedure.
 
 ## Establish the measured question
 
@@ -64,4 +64,10 @@ For each claim, state the cost or capacity driver, baseline period, comparison, 
 
 Use the ECR or design record for a planning decision and its evidence. Use [Run operations review](../run-operations-review/SKILL.md) for a recurring measured review, and keep original ages and findings rather than resetting them. Tie each finding to an owner and the decision it can trigger.
 
-Hand implementation changes to the relevant activity. Route provider-specific cost mechanics by capability, and measurement-quality questions to [observability](../software-architecture/references/observability-and-monitoring.md). Do not claim production savings or capacity from a local estimate alone.
+Hand implementation changes to the relevant activity. Route provider-specific cost mechanics to platform expertise, and measurement-quality questions to [observability](../software-architecture/references/observability-and-monitoring.md). Do not claim production savings or capacity from a local estimate alone.
+
+## Composition
+
+- **Operations platform.** For the selected provider's pricing, scaling, allocation and cost tooling, use installed cloud platform expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.
