@@ -29,7 +29,7 @@ The collection is named **Conditor**. It was briefly published as Staff, which p
 | `refine` | `analyze`, for requirements analysis; deciding whether a ticket is ready is the new `intake` activity |
 | `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
 | `develop` | No single replacement. Move through the phase activities (`plan`, `analyze`, `design`, `implement`, `test`, `review`), each with its own stopping point. A new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md). The local implementation flow is a reference of `implement`, and the deferral ledger a reference of `system`. |
-| `code-review` (upstream) | `review`, an authored activity that stops at findings; `test` still owns verification evidence |
+| `code-review` (upstream) | `review`, an authored activity that stops at findings; `test` still owns verification evidence. The acquired `tdd` still says "see the `code-review` skill"; acquired files are not edited, so an agent finds `review` by its description |
 | `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and for asynchronous questionnaires |
 | `design-system` | `software-architecture` |
 | `design-security` | `software-security` |

@@ -34,7 +34,7 @@ The goal is a collection that people can use directly and that fits any software
 ### Core skill structure
 
 4. **`system` replaces `activity-system`.** It owns how work moves: invariants, authority, connections, transitions, engagement state, delegation, dispatch, phase handoff, implementation preparation, minimal change, project fit and the factory ports.
-5. **`artifacts` replaces `artifact-system` and the 23 `guide-*` skills.**
+5. **`artifacts` replaces `artifact-system` and the 22 `guide-*` skills.**
    - Each artifact type gets one reference that holds its contract, guide and example.
    - The skill description names every artifact type it covers.
    - It also owns the artifact model, homes and storage, the quality bar, assurance and the registry.
@@ -160,7 +160,7 @@ Result: `sdlc` goes from 65 skills to 40 and `strategy` from 15 to 12. The targe
 | Old | New |
 | --- | --- |
 | `activity-system` | `system` |
-| `artifact-system`, `guide-*` (23) | `artifacts` and its references |
+| `artifact-system`, `guide-*` (22) | `artifacts` and its references |
 | `refine`, `write-spec` | `analyze` |
 | `develop` | Removed; the phase activities, plus the new-application path in `system` |
 | `code-review` (upstream) | `review` |
