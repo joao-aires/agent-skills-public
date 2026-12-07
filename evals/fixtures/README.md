@@ -14,6 +14,16 @@ Other fixtures are named by their cases: `notes-cli`, `design-system-app`, `boun
 `strategy-workspace`, `vue-project`, `auth-service`, `readiness-service`, `architecture-notes`
 and `empty`.
 
+The greenfield fixtures model an anonymized new product, a booking tool for small clinics. Each carries
+an `AGENTS.md` with an artifact home map, so cases can assert where documents land:
+
+| Fixture | Initial state |
+| --- | --- |
+| `greenfield-start` | Home map and a one-line README; no documents |
+| `greenfield-notes` | Topic notes in `docs/notes/` (vision, permission mapping, ontology, endpoint list, call notes); no standard documents |
+| `greenfield-product` | Accepted PRD and SRS chapter 3.1, SDD with chapter 8.1 proposed, an endpoint-only API list, ADR-0002 and ADR-0003 proposed, M0 entry criteria, no test plan, staging not provisioned |
+| `greenfield-ready` | The same product with M0's entry criteria met; the project plan names no requirement IDs or risk tiers and has no work breakdown |
+
 ## Inspect a fixture
 
 ```bash

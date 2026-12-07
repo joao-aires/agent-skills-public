@@ -1,0 +1,32 @@
+description: greenfield-topic-documents
+metadata:
+  gate: nightly
+  stage: setup
+  kind: artifact
+# Decision 28: topic notes must map onto the standard documents and their homes,
+# not become more topic files.
+vars:
+  id: greenfield-topic-documents
+  prompt: |
+    Two engineers join next week. Everything so far is in docs/notes, written as topics came up.
+    Sort the documentation out so they can find the requirements, the design and the decisions
+    without reading every note.
+  bundles: sdlc
+  fixture: fixtures/greenfield-notes
+  timeout_sec: 900
+  expect:
+    skills:
+      loaded: [artifacts]
+    files:
+      present: [docs/product/prd.md, docs/requirements/srs.md]
+      any_matches:
+        docs/requirements/**: ['\b[A-Z]{2,}(-[A-Z]+)*-\d+\b', 'slot']
+        docs/architecture/**: ['front desk', 'slot hold']
+        docs/decisions/**: ['postgres']
+    diff:
+      allowed: [docs/, README.md, AGENTS.md]
+  judge:
+    rubric: The permission mapping, ontology and endpoint list land in the SDD, data model or API specification sections the routing table names; undecided items stay proposed.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 23 cases: 12 in the pull-request gate and 11 nightly. The
+optional judge is advisory. The suite has 28 cases: 12 in the pull-request gate and 16 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -160,6 +160,10 @@ recorded a token count and a cost; it sets no threshold. `files.any_matches` pas
 file under a glob matches each pattern, for documents whose exact file name is the agent's choice within
 a home, and `files.not_matches` fails on a pattern that must not appear.
 
+`drift-greenfield-prd-to-milestone` moves from product talk to requirements, the booking interface and
+"are we ready for M0?" without naming a skill or a document. The fixture's `AGENTS.md` carries an
+artifact home map, so the expected homes come from the project, not from the prompt.
+
 The trigger matrix stays single-turn: its prompt forbids file changes, and a drift scenario is scored on
 where documents were written as well as on what loaded.
 
@@ -206,7 +210,7 @@ confirm the wrapper exits 100; it is not part of the suite.
 | Gate | Runs | Meaning |
 | --- | --- | --- |
 | `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
-| `nightly` | `eval:nightly` | Cross-phase journeys, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
 | `manual` | trigger matrix only | Routing observations; outside the case cap |
 
 There is no separate release gate or subset. Before a release decision, run the full suite
