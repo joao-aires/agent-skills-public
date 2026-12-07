@@ -35,7 +35,7 @@ Every model run takes two options, after `--` when run through npm:
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `--repeats N` | `EVAL_REPEATS` or 3 | Runs each case N times; each run is recorded separately |
+| `--repeats N` | `EVAL_REPEATS`, else 1 for `case`, `pr` and `ci` and 3 for `nightly` and `full` | Runs each case N times; each run is recorded separately. A gate fails if any repeat of the Conditor variant fails |
 | `--variant conditor\|baseline\|both` | `EVAL_VARIANTS` or `conditor` | `baseline` runs the same case and fixture with no Conditor skills configured |
 
 ```sh
@@ -86,8 +86,9 @@ npx promptfoo eval -c evals/promptfooconfig.triggers.yaml --filter-metadata gate
 
 The prompt asks the agent to load the skills it would use and then report its route as JSON, without
 changing files. The assertion scores what the session loaded, read from the trace's tool calls: a call to
-the skill tool (OpenCode 2.4 takes `id`; `name` is also accepted) or any tool input naming a
-`<skill>/SKILL.md` file. It fails if the workspace changed, the expected activity or expertise was not
+the skill tool (OpenCode 2.4 takes `id`; `name` is also accepted) or a read of a
+`<skill>/SKILL.md` file, by the read tool or a shell command that prints it. Listing or searching for
+the path does not count. It fails if the workspace changed, the expected activity or expertise was not
 loaded, an anti skill or an unrequested explicit-only skill was loaded, or the report omits a required
 proposal. The self-reported route is advisory: mismatches appear in the reason but do not fail the case.
 Set `EVAL_TRIGGER_SCORE=report` to score the self-report instead, for a client whose trace does not show

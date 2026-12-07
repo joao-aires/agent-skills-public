@@ -39,17 +39,12 @@ function parseReport(output) {
 
 const SKILL_FILE = /([a-z0-9][a-z0-9-]*)\/SKILL\.md\b/gi;
 
-function strings(value) {
-  if (typeof value === 'string') return [value];
-  if (Array.isArray(value)) return value.flatMap(strings);
-  if (value && typeof value === 'object') return Object.values(value).flatMap(strings);
-  return [];
-}
-
-// Skills the session actually loaded: a call to the client's skill tool, or any
-// tool call whose input names a <skill>/SKILL.md file (read, bash cat, grep).
+// Skills the session actually loaded: a call to the client's skill tool, or a
+// read of a <skill>/SKILL.md file.
 // OpenCode's skill tool takes `id` in the 2.4 binary; `name` and `skill` are
 // accepted for other versions.
+const READ_COMMAND = /^\s*(?:cat|head|tail|less|more|bat|sed\s+-n)\b/;
+
 export function loadedSkills(toolCalls = []) {
   const loaded = new Set();
   for (const call of toolCalls) {
@@ -58,8 +53,18 @@ export function loadedSkills(toolCalls = []) {
       const id = input.id || input.name || input.skill;
       if (id) loaded.add(String(id).trim().toLowerCase());
     }
-    for (const text of strings(input)) {
-      for (const match of text.matchAll(SKILL_FILE)) loaded.add(match[1].toLowerCase());
+    // Reading a SKILL.md counts as a load: the read tool, or a shell command that
+    // prints the file. Listing, searching or globbing for the path does not.
+    if (call?.tool === 'read') {
+      const file = input.filePath || input.file_path || input.path;
+      if (typeof file === 'string') {
+        for (const match of file.matchAll(SKILL_FILE)) loaded.add(match[1].toLowerCase());
+      }
+    } else if (call?.tool === 'bash' && typeof input.command === 'string') {
+      for (const part of input.command.split(/&&|\|\||;|\|/)) {
+        if (!READ_COMMAND.test(part)) continue;
+        for (const match of part.matchAll(SKILL_FILE)) loaded.add(match[1].toLowerCase());
+      }
     }
   }
   return loaded;

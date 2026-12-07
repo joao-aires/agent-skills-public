@@ -14,13 +14,15 @@ function context(toolCalls, extra = {}) {
 
 const report = JSON.stringify({ activity: 'implement', expertise: ['cli-development'], propose: [] });
 
-test('loaded skills come from the skill tool and SKILL.md paths', () => {
+test('loaded skills come from the skill tool and SKILL.md reads', () => {
   const loaded = loadedSkills([
     { tool: 'skill', input: { id: 'implement' } },
     { tool: 'skill', input: { name: 'Design' } },
     { tool: 'read', input: { filePath: '/b/sdlc/skills/cli-development/SKILL.md' } },
-    { tool: 'bash', input: { command: 'cat skills/test/SKILL.md' } },
-    { tool: 'glob', input: { pattern: 'skills/*/SKILL.md' } },
+    { tool: 'bash', input: { command: 'cd /b && cat skills/test/SKILL.md' } },
+    { tool: 'glob', input: { pattern: 'skills/review/SKILL.md' } },
+    { tool: 'bash', input: { command: 'ls skills/release/SKILL.md' } },
+    { tool: 'grep', input: { path: 'skills/fix/SKILL.md', pattern: 'stop' } },
   ]);
   assert.deepEqual([...loaded].sort(), ['cli-development', 'design', 'implement', 'test']);
 });

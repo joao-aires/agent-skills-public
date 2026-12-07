@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const usage = `usage: node scripts/run.mjs <case|pr|ci|nightly|full> [case-id] [--repeats N] [--variant conditor|baseline|both] [--yes]
 
-  --repeats N   runs per case and variant (default EVAL_REPEATS or 3)
+  --repeats N   runs per case and variant (default EVAL_REPEATS, else 1 for case, pr and ci and 3 for nightly and full)
   --variant V   conditor (default), baseline (no Conditor skills) or both
   --yes         required with EVAL_FULL=1 for the full suite`;
 
@@ -28,7 +28,9 @@ function option(name) {
   return value;
 }
 
-const repeats = Number(option('--repeats') ?? process.env.EVAL_REPEATS ?? 3);
+// Gates that block a pull request run each case once; nightly and full runs repeat.
+const defaultRepeats = ['nightly', 'full'].includes(mode) ? 3 : 1;
+const repeats = Number(option('--repeats') ?? process.env.EVAL_REPEATS ?? defaultRepeats);
 if (!Number.isInteger(repeats) || repeats < 1) {
   console.error(`--repeats must be a positive integer, got ${repeats}`);
   process.exit(2);
