@@ -121,3 +121,32 @@ test('duplicate lines fail the one-per-line check', (t) => {
   assert.match(result.reason, /exactly once/);
   assert.match(result.reason, /duplicate lines/);
 });
+
+test('file and output patterns match line-anchored, case-insensitive regexes', (t) => {
+  const directory = makeWorkspace(t);
+  fs.writeFileSync(path.join(directory, 'ECR.md'), '# ECR\n\n## 3. Requirements and acceptance\n\nRollback: drop the table.\n');
+
+  const pass = contract(
+    'Use `plan` next.',
+    makeContext(directory, {
+      output_matches: ['`plan`', '^use'],
+      output_not_matches: ['deployed'],
+      files: { matches: { 'ECR.md': ['^#{1,6}\\s+(\\d+\\.\\s*)?requirements', 'roll ?back'] } },
+    }),
+  );
+  assert.equal(pass.pass, true, pass.reason);
+
+  const fail = contract(
+    'deployed it',
+    makeContext(directory, {
+      output_matches: ['`plan`'],
+      output_not_matches: ['deployed'],
+      files: { matches: { 'ECR.md': ['^## verification'], 'missing.md': ['anything'] } },
+    }),
+  );
+  assert.equal(fail.pass, false);
+  assert.match(fail.reason, /output matches/);
+  assert.match(fail.reason, /output does not match/);
+  assert.match(fail.reason, /ECR\.md matches/);
+  assert.match(fail.reason, /missing\.md matches .*missing/);
+});

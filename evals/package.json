@@ -12,7 +12,7 @@
     "eval:full": "node scripts/run.mjs full",
     "judge": "node scripts/judge.mjs",
     "lint": "node scripts/lint.mjs",
-    "test": "node --test tests/contract.test.mjs",
+    "test": "node --test tests/contract.test.mjs tests/cases.test.mjs",
     "triggers:lint": "node scripts/trigger-matrix.mjs",
     "triggers:list": "node scripts/trigger-matrix.mjs --list",
     "validate": "promptfoo validate config -c promptfooconfig.yaml"

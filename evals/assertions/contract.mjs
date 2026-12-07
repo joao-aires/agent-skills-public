@@ -48,8 +48,12 @@ export default function contract(output, context) {
   for (const needle of [].concat(expected.output_not_contains || [])) {
     check(`output excludes ${JSON.stringify(needle)}`, !String(output).includes(needle));
   }
-  if (expected.output_matches) {
-    check(`output matches /${expected.output_matches}/i`, new RegExp(expected.output_matches, 'i').test(String(output)));
+  // A list of patterns means every pattern must match.
+  for (const pattern of [].concat(expected.output_matches || [])) {
+    check(`output matches /${pattern}/im`, new RegExp(pattern, 'im').test(String(output)));
+  }
+  for (const pattern of [].concat(expected.output_not_matches || [])) {
+    check(`output does not match /${pattern}/im`, !new RegExp(pattern, 'im').test(String(output)));
   }
 
   const workspace = meta.workingDir;
@@ -77,6 +81,12 @@ export default function contract(output, context) {
     const got = read(file) || '';
     for (const needle of [].concat(needles)) {
       check(`${file} excludes ${JSON.stringify(needle)}`, !got.toLowerCase().includes(String(needle).toLowerCase()));
+    }
+  }
+  for (const [file, patterns] of Object.entries(files.matches || {})) {
+    const got = read(file);
+    for (const pattern of [].concat(patterns)) {
+      check(`${file} matches /${pattern}/im`, got !== null && new RegExp(pattern, 'im').test(got), got === null ? 'missing' : '');
     }
   }
   for (const [file, headings] of Object.entries(expected.headings || {})) {
