@@ -15,6 +15,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Dispatch protocol for delegated work: one implementing delegate per thread per phase, per-task and integrated review, a return envelope and host-limited degradation.
 - Five standing document types in `artifacts`: software requirements specification (ISO/IEC/IEEE 29148), API specification (prose plus OpenAPI, AsyncAPI, GraphQL SDL or an MCP schema), security and privacy design with its threat analysis, test plan (ISO/IEC/IEEE 29119-3) and project plan. The repository README reference gains a README and CONTRIBUTING pair, the developer guide, that may be written before code exists.
 - Greenfield foundation path in `system`: which activity writes which standing document for a new product, standing documents starting proposed and written per milestone, ECRs starting at the first buildable slice, and the entry criteria for the first milestone. It replaces the new-application flow of `develop`.
+- Eval runs take `--variant baseline|both` to run cases without Conditor skills and `--repeats N` (default 3); run records have a committed format and location under `evals/records/`.
 
 ### Changed
 
@@ -30,6 +31,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Strategy: `test-assumptions` merges into `validate-idea`, which now has a triage mode and an experiment mode.
 - Strategy: `business-strategy` is the plugin's shared reasoning model. The agent no longer selects it on its own; the strategy activities read it and carry the routing. It reaches product and research expertise by capability through a `## Composition` section instead of naming `sdlc` skills.
 - Strategy activity descriptions now say what each produces and name the conversational signals that mean it applies, without exclusion lists. Activities that rely on outside expertise state it in a `## Composition` section with the standard fallback.
+- Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
 ## Versioning
 

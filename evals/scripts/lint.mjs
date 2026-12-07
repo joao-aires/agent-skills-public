@@ -6,7 +6,8 @@ import yaml from 'js-yaml';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CASES = path.join(ROOT, 'cases');
-const GATES = new Set(['pr', 'nightly', 'release']);
+// There is no release gate: a release runs the full suite (every pr and nightly case).
+const GATES = new Set(['pr', 'nightly']);
 const STAGES = new Set(['setup', 'refine', 'design', 'implement', 'test', 'release', 'operations', 'cross-phase']);
 const KINDS = new Set(['discovery', 'artifact', 'boundary', 'help', 'decision', 'journey', 'review', 'proposal']);
 const errors = [];
@@ -83,10 +84,21 @@ if (!fs.existsSync(flowsPath)) {
   for (const id of ids) if (!mapped.has(id)) errors.push(`flows.yaml does not map case ${id}`);
 }
 
+// Documentation states the counts (decision 29); keep it in step with the files.
+const byGate = (gate) => cases.filter((item) => item.gate === gate).length;
+const COUNT_RE = /(\d+) cases: (\d+) in the pull-request gate and (\d+) nightly/;
+for (const doc of ['README.md', '../docs/evidence.md']) {
+  const file = path.join(ROOT, doc);
+  if (!fs.existsSync(file)) continue;
+  const match = fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ').match(COUNT_RE);
+  const actual = `${cases.length} cases: ${byGate('pr')} in the pull-request gate and ${byGate('nightly')} nightly`;
+  if (!match) errors.push(`${doc}: state the case counts as "${actual}"`);
+  else if (match[0] !== actual) errors.push(`${doc}: says "${match[0]}"; actual is "${actual}"`);
+}
+
 if (errors.length) {
   console.error(`case lint failed (${errors.length}):`);
   for (const error of errors) console.error(`  - ${error}`);
   process.exit(1);
 }
-const byGate = (gate) => cases.filter((item) => item.gate === gate).length;
-console.log(`case lint ok: ${cases.length} cases (pr ${byGate('pr')}, nightly ${byGate('nightly')}, release ${byGate('release')})`);
+console.log(`case lint ok: ${cases.length} cases (pr ${byGate('pr')}, nightly ${byGate('nightly')})`);

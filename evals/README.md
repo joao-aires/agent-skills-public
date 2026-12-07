@@ -1,10 +1,13 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Lifecycle map](#lifecycle-map-10--13--20) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. V1 has 18 cases. The cap is about 60; do not add a case per skill or per guide.
+optional judge is advisory. The suite has 23 cases: 12 in the pull-request gate and 11 nightly. The
+case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
+when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
+add a case per skill or per guide.
 
 The previous 225-case catalogue is preserved by the annotated tag
 `evals-baseline-2026-11` (commit `11788bf`). The JSON files are gone from the working tree.
@@ -13,13 +16,13 @@ The previous 225-case catalogue is preserved by the annotated tag
 
 | Command | Cases | Needs a model | Purpose |
 | --- | --- | --- | --- |
-| `npm --prefix evals run lint` | config only | no | Unique ids, valid gate/stage/kind, fixtures, `pr` count, flows |
-| `npm --prefix evals test` | grader contract | no | Known passing and failing outputs through `assertions/contract.mjs` |
+| `npm --prefix evals run lint` | config only | no | Unique ids, valid gate/stage/kind, fixtures, bundles, `pr` count, flows, documented counts |
+| `npm --prefix evals test` | grader contract | no | Known outputs through the contract and trigger assertions; every case fails a do-nothing and a prompt-echo run; record format |
 | `npx promptfoo validate config -c evals/promptfooconfig.yaml` | config only | no | promptfoo schema and file references |
-| `npm --prefix evals run eval:pr` | 10 (`gate: pr`) | yes | Per-change gate; deterministic only |
-| `npm --prefix evals run eval:ci` | 10 (`gate: pr`) | yes | CI entry point; same set, writes `.runs/` |
-| `npm --prefix evals run eval:nightly` | 8 (`gate: nightly`) | yes | Longer journeys and cross-phase checks |
-| `EVAL_FULL=1 npm --prefix evals run eval:full -- --yes` | 18 | yes | Explicit full suite |
+| `npm --prefix evals run eval:pr` | `gate: pr` | yes | Per-change gate; deterministic only |
+| `npm --prefix evals run eval:ci` | `gate: pr` | yes | CI entry point; same set, writes `.runs/` |
+| `npm --prefix evals run eval:nightly` | `gate: nightly` | yes | Longer journeys and cross-phase checks |
+| `EVAL_FULL=1 npm --prefix evals run eval:full -- --yes` | every case | yes | Explicit full suite; run it before a release |
 | `npm --prefix evals run judge -- .runs/<run>` | recorded run | judge model | Advisory grade; always exits 0 |
 
 CI runs only lint, config validation and the grader self-test on pull requests. No model runs on PRs. The nightly workflow is
@@ -167,16 +170,17 @@ $OPENCODE_BIN run --standalone --archived --auto --format json \
 `promptfooconfig.control.yaml` + `control/failing.yaml` is a deliberate failing control. Run it to
 confirm the wrapper exits 100; it is not part of the suite.
 
-## Lifecycle map (10 / 13 / 20)
+## Gates
 
-| Level | Count | Meaning |
+| Gate | Runs | Meaning |
 | --- | --- | --- |
-| PR gate | 10 | Every change: discovery, scope, small/large records, release boundary, dependency policy, artifacts |
-| Release subset | 13 | The ten PR cases plus `new-application`, `artifact-workspace-cross-phase` and `production-readiness-review-scope`; a release decision should not skip these journeys |
-| Review threshold | 20 | Before adding more cases, review coverage and cost. V1 is 18; the hard cap is about 60 |
+| `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
+| `nightly` | `eval:nightly` | Cross-phase journeys, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `manual` | trigger matrix only | Routing observations; outside the case cap |
 
-The eight nightly cases add cross-phase journeys, stack-mismatch, fixture authentication, readiness and
-current-versus-proposed architecture. They exist because a PR-sized fixture cannot show those outcomes.
+There is no separate release gate or subset. Before a release decision, run the full suite
+(`eval:full`), which is every `pr` and `nightly` case. Review coverage and cost before the suite passes
+about 30 cases; the hard cap is about 60.
 
 ## Records and retention
 

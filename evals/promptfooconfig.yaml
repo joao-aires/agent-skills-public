@@ -1,6 +1,7 @@
 # One suite. Every case is one YAML file under cases/; the wrapper scripts add the
-# gate filter and write a record. No model runs from config validation.
-description: agent-skills deterministic eval suite (V1, 18 cases)
+# gate filter and write a record. No model runs from config validation. The case
+# count lives in the case files; `npm run lint` prints it.
+description: agent-skills deterministic eval suite
 
 prompts:
   - '{{prompt}}'
