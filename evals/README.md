@@ -1,6 +1,6 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
@@ -132,11 +132,42 @@ The provider copies `fixtures/bug-fix` to a fresh temporary workspace, runs one 
 then snapshots the workspace. `contract.mjs` reads `vars.expect` and checks files, headings, commands,
 diff scope, tools and budget. Four expectation groups is the normal maximum.
 
+## Conversation cases
+
+Skills should be found from the situation, not only from a named request (decision 27 in the
+[restructure record](../docs/decisions/0001-conditor-restructure.md)). A conversation case sends
+`vars.prompt` and then each entry of `vars.conversation.followups` to the same OpenCode session, one
+`opencode run --session <id>` per turn, in the same workspace. The follow-ups sit in an object because
+promptfoo expands a top-level array var into a test grid. `timeout_sec` applies to each turn, and a turn
+that exits non-zero ends the conversation. Continuation relies on `--session`, which the OpenCode 2.4.4
+help describes as "Session ID to continue, or to create if it does not exist". No recorded run has
+confirmed it yet, so check the first record's per-turn `loaded_skills` and outputs before trusting a score.
+
+The provider records each turn's tool calls, loaded skills, changed files, tokens, cost and duration.
+`expect.turns` has one entry per turn, and lint checks the count and the skill names:
+
+| Key | Fails when |
+| --- | --- |
+| `loaded`, `loaded_any`, `not_loaded` | The turn did not load a named skill, loaded none of a set, or loaded an excluded one |
+| `writes` | No file the turn changed matches the glob |
+| `writes_only` | The turn changed a file outside the listed homes |
+| `output_matches` | The turn's answer does not match the pattern |
+| `stage` | Never; it labels the turn in failure reasons |
+
+Loaded skills are read from the trace as in the [trigger matrix](#trigger-matrix-manual-lane). The same
+keys under `expect.skills` score a whole single-prompt session. `expect.usage` fails unless every turn
+recorded a token count and a cost; it sets no threshold. `files.any_matches` passes when at least one
+file under a glob matches each pattern, for documents whose exact file name is the agent's choice within
+a home, and `files.not_matches` fails on a pattern that must not appear.
+
+The trigger matrix stays single-turn: its prompt forbids file changes, and a drift scenario is scored on
+where documents were written as well as on what loaded.
+
 ## Deterministic and advisory
 
 | Lane | Owns | Can fail CI | Input |
 | --- | --- | --- | --- |
-| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, tokens/time | Yes | The workspace and trace |
+| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time | Yes | The workspace and trace |
 | Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality | No; always exits 0 | Output, changed-file list and file excerpts |
 
 The judge never receives a summary as a substitute for files, never changes a verdict, and records

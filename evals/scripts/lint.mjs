@@ -3,15 +3,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { loadSkills } from './trigger-matrix.mjs';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CASES = path.join(ROOT, 'cases');
 // There is no release gate: a release runs the full suite (every pr and nightly case).
 const GATES = new Set(['pr', 'nightly']);
-const STAGES = new Set(['setup', 'analyze', 'design', 'implement', 'test', 'release', 'operations', 'cross-phase']);
+const STAGES = new Set(['setup', 'intake', 'plan', 'analyze', 'design', 'implement', 'review', 'test', 'release', 'operations', 'cross-phase']);
 const KINDS = new Set(['discovery', 'artifact', 'boundary', 'help', 'decision', 'journey', 'review', 'proposal']);
 const errors = [];
 const cases = [];
+const skills = loadSkills();
 
 for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml')).sort()) {
   const file = path.join(CASES, name);
@@ -41,8 +43,33 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
   const expect = data?.vars?.expect;
   const keys = expect && typeof expect === 'object' ? Object.keys(expect) : [];
   if (keys.length < 2 || keys.length > 4) errors.push(`${where}: expect must have 2-4 deterministic groups, got ${keys.length}`);
-  if (!keys.some((key) => ['exit', 'files', 'json', 'commands', 'diff', 'tools', 'headings', 'links'].includes(key))) {
-    errors.push(`${where}: expect needs an observable check (files, json, commands, diff, tools, headings or links)`);
+  if (!keys.some((key) => ['exit', 'files', 'json', 'commands', 'diff', 'tools', 'headings', 'links', 'skills', 'turns'].includes(key))) {
+    errors.push(`${where}: expect needs an observable check (files, json, commands, diff, tools, headings, links, skills or turns)`);
+  }
+
+  // A conversation sends vars.prompt, then each follow-up, to one session.
+  // expect.turns has one entry per turn; skill names must exist.
+  const followups = data?.vars?.conversation?.followups;
+  if (followups !== undefined) {
+    if (!Array.isArray(followups) || !followups.length || followups.some((turn) => !String(turn || '').trim())) {
+      errors.push(`${where}: vars.conversation.followups must be a non-empty list of prompts`);
+    }
+    if (!Array.isArray(expect?.turns)) errors.push(`${where}: a conversation needs expect.turns`);
+  }
+  if (Array.isArray(data?.vars?.followups) || Array.isArray(data?.vars?.turns)) {
+    errors.push(`${where}: put follow-up turns under vars.conversation.followups; promptfoo expands top-level array vars`);
+  }
+  if (expect?.turns !== undefined) {
+    const want = 1 + (Array.isArray(followups) ? followups.length : 0);
+    if (!Array.isArray(expect.turns) || expect.turns.length !== want) {
+      errors.push(`${where}: expect.turns must have ${want} entries, one per turn`);
+    }
+  }
+  for (const spec of [expect?.skills, ...[].concat(expect?.turns || [])]) {
+    if (!spec) continue;
+    for (const name of ['loaded', 'loaded_any', 'not_loaded'].flatMap((key) => [].concat(spec[key] || []))) {
+      if (!skills.has(name)) errors.push(`${where}: unknown skill ${name}`);
+    }
   }
   if (data?.vars?.judge && !String(data.vars.judge.rubric || '').trim()) errors.push(`${where}: judge.rubric is required when judge is set`);
   const assertions = [].concat(data?.assert || []);

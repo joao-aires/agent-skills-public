@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { splitBundles } from '../scripts/bundles.mjs';
+import { loadedSkills } from '../assertions/trigger.mjs';
 
 const EVALS_ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const REPO_ROOT = path.resolve(EVALS_ROOT, '..');
@@ -56,6 +57,56 @@ function walk(dir, base = dir) {
 
 function snapshot(dir) {
   return new Map(walk(dir).map((file) => [file.path, file.hash]));
+}
+
+function diffSnapshots(before, after) {
+  const changed = [];
+  for (const [file, hash] of after) if (!before.has(file) || before.get(file) !== hash) changed.push(file);
+  for (const file of before.keys()) if (!after.has(file)) changed.push(file);
+  return changed.sort();
+}
+
+// Follow-up turns live in an object var: promptfoo would expand a top-level
+// array var into a test grid.
+export function conversationTurns(vars = {}) {
+  return [].concat(vars.conversation?.followups || []).map(String).filter((turn) => turn.trim());
+}
+
+// Parse the `text`, `tool_use` and `step_finish` events of `--format json`.
+export function parseEvents(stdout) {
+  const events = [];
+  for (const line of String(stdout || '').split('\n')) {
+    if (!line.trim().startsWith('{')) continue;
+    try {
+      events.push(JSON.parse(line));
+    } catch {
+      /* non-event line: ignore */
+    }
+  }
+  const text = events
+    .filter((event) => event.type === 'text')
+    .map((event) => event.part?.text || '')
+    .join('');
+  const toolCalls = events
+    .filter((event) => event.type === 'tool_use')
+    .map((event) => ({
+      tool: event.part?.tool,
+      status: event.part?.state?.status,
+      input: event.part?.state?.input,
+    }));
+  const cost = events.reduce((sum, event) => sum + (event.type === 'step_finish' ? event.part?.cost || 0 : 0), 0);
+  const tokens = events.reduce(
+    (acc, event) => {
+      if (event.type !== 'step_finish') return acc;
+      const usage = event.part?.tokens || {};
+      acc.input += usage.input || 0;
+      acc.output += usage.output || 0;
+      acc.reasoning += usage.reasoning || 0;
+      return acc;
+    },
+    { input: 0, output: 0, reasoning: 0 },
+  );
+  return { text, toolCalls, cost, tokens };
 }
 
 function safe(name) {
@@ -125,26 +176,11 @@ export default class OpenCodeProvider {
       ),
     );
 
-    const before = snapshot(workspace);
     const model = process.env.OPENCODE_MODEL || context?.providerConfig?.model || 'opencode-go/deepseek-v4.1-flash';
     // A unique suffix prevents resuming a previous run's session: the agent would
     // otherwise remember an old workspace path and write outside this copy.
     const session = `ses_eval_${safe(id).replaceAll('.', '_')}_${runRoot.split('-').pop().toLowerCase()}`;
     const timeoutSec = Number(vars.timeout_sec || 300);
-    const args = [
-      'run',
-      '--standalone',
-      '--archived',
-      '--auto',
-      '--format',
-      'json',
-      '--session',
-      session,
-      '-m',
-      model,
-      '--',
-      prompt,
-    ];
 
     // XDG_CONFIG_HOME is isolated and contains one file: opencode/opencode.json.
     // XDG_DATA_HOME is NOT isolated by this harness: provider credentials live
@@ -158,52 +194,51 @@ export default class OpenCodeProvider {
       ...(process.env.OPENCODE_DATA_HOME ? { XDG_DATA_HOME: process.env.OPENCODE_DATA_HOME } : {}),
     };
 
-    const result = spawnSync(BIN, args, {
-      cwd: workspace,
-      env,
-      encoding: 'utf8',
-      maxBuffer: 128 * 1024 * 1024,
-      timeout: timeoutSec * 1000,
-    });
-
-    const events = [];
-    for (const line of (result.stdout || '').split('\n')) {
-      if (!line.trim().startsWith('{')) continue;
-      try {
-        events.push(JSON.parse(line));
-      } catch {
-        /* non-event line: ignore */
-      }
+    // A conversation case sends its follow-up turns to the same session, one
+    // `opencode run` per turn, in the same workspace. Each turn records its own
+    // tool calls, loaded skills, changed files, tokens and cost.
+    const prompts = [prompt, ...conversationTurns(vars)];
+    const before = snapshot(workspace);
+    const turns = [];
+    const stdouts = [];
+    const stderrs = [];
+    let result = { status: null, signal: null };
+    for (const [index, text] of prompts.entries()) {
+      const turnStarted = Date.now();
+      const turnBefore = index === 0 ? before : snapshot(workspace);
+      const args = ['run', '--standalone', '--archived', '--auto', '--format', 'json', '--session', session, '-m', model, '--', text];
+      result = spawnSync(BIN, args, {
+        cwd: workspace,
+        env,
+        encoding: 'utf8',
+        maxBuffer: 128 * 1024 * 1024,
+        timeout: timeoutSec * 1000,
+      });
+      stdouts.push(result.stdout || '');
+      if (result.stderr) stderrs.push(result.stderr);
+      const parsed = parseEvents(result.stdout);
+      turns.push({
+        turn: index + 1,
+        exitCode: result.status,
+        output: parsed.text,
+        toolCalls: parsed.toolCalls,
+        loadedSkills: [...loadedSkills(parsed.toolCalls)].sort(),
+        changedFiles: diffSnapshots(turnBefore, snapshot(workspace)),
+        tokens: { ...parsed.tokens, total: parsed.tokens.input + parsed.tokens.output },
+        cost: parsed.cost,
+        durationMs: Date.now() - turnStarted,
+      });
+      if (result.status !== 0) break;
     }
-    const text = events
-      .filter((event) => event.type === 'text')
-      .map((event) => event.part?.text || '')
-      .join('');
-    const toolCalls = events
-      .filter((event) => event.type === 'tool_use')
-      .map((event) => ({
-        tool: event.part?.tool,
-        status: event.part?.state?.status,
-        input: event.part?.state?.input,
-      }));
-    const cost = events.reduce((sum, event) => sum + (event.type === 'step_finish' ? event.part?.cost || 0 : 0), 0);
-    const tokens = events.reduce(
-      (acc, event) => {
-        if (event.type !== 'step_finish') return acc;
-        const usage = event.part?.tokens || {};
-        acc.input += usage.input || 0;
-        acc.output += usage.output || 0;
-        acc.reasoning += usage.reasoning || 0;
-        return acc;
-      },
-      { input: 0, output: 0, reasoning: 0 },
-    );
 
-    const after = snapshot(workspace);
-    const changed = [];
-    for (const [file, hash] of after) if (!before.has(file) || before.get(file) !== hash) changed.push(file);
-    for (const file of before.keys()) if (!after.has(file)) changed.push(file);
-    changed.sort();
+    const text = turns.length > 1 ? turns.map((turn) => `[turn ${turn.turn}]\n${turn.output}`).join('\n\n') : turns[0].output;
+    const toolCalls = turns.flatMap((turn) => turn.toolCalls);
+    const cost = turns.reduce((sum, turn) => sum + turn.cost, 0);
+    const tokens = turns.reduce(
+      (acc, turn) => ({ input: acc.input + turn.tokens.input, output: acc.output + turn.tokens.output }),
+      { input: 0, output: 0 },
+    );
+    const changed = diffSnapshots(before, snapshot(workspace));
 
     const excerpts = changed.slice(0, 12).map((file) => {
       try {
@@ -232,14 +267,16 @@ export default class OpenCodeProvider {
       configHome,
       changedFiles: changed,
       toolCalls,
-      stderr: (result.stderr || '').slice(-4000),
+      loadedSkills: [...loadedSkills(toolCalls)].sort(),
+      turns: turns.map(({ output, ...turn }) => ({ ...turn, output: output.slice(0, 3000) })),
+      stderr: stderrs.join('\n').slice(-4000),
     };
 
-    const trace = writeTrace(id, result.stdout, result.stderr, metadata, excerpts);
+    const trace = writeTrace(id, stdouts.join(''), stderrs.join('\n'), metadata, excerpts);
     metadata.trace = trace;
 
     return {
-      output: text || '(no final text)',
+      output: text.trim() ? text : '(no final text)',
       error:
         result.status === 0
           ? undefined
