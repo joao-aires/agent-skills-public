@@ -6,6 +6,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Added
 
+- Built bundles drop the `.claude-plugin` and `.cursor-plugin` folders an upstream skill ships for its own repository (such as `humanizer`), because claude.ai skips a plugin whose manifest appears below its root. The built-output check rejects any nested `.claude-plugin`.
 - Built bundles carry `.claude-plugin/plugin.json`, derived from the root `plugin.json` with only the fields Claude defines, so claude.ai can validate the plugins from the repository marketplace. Other clients keep reading the root manifest.
 - Claude Code marketplace catalog at the repository root, so `claude plugin marketplace add joao-aires/agent-skills-public` works without naming the distribution branch. Entries install the built bundles from `claude-marketplace`; `scripts/build_plugin_marketplaces.py --repository .` generates it and CI checks that it is current.
 - Worked examples for an idea becoming an ECR, an accepted design becoming implementation evidence, and an incident becoming a postmortem.

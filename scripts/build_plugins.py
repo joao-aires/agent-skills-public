@@ -20,6 +20,9 @@ DEFAULT_PLUGINS = ('sdlc',)
 # Fields Claude's plugin manifest defines; other clients keep reading the root plugin.json.
 CLAUDE_MANIFEST_FIELDS = ('name', 'version', 'description', 'author', 'homepage', 'repository',
                           'license', 'keywords')
+# Plugin packaging an upstream skill may ship for its own repository. Inside a bundle the
+# skill is not a plugin, and claude.ai rejects a manifest below the plugin root.
+UPSTREAM_PLUGIN_PACKAGING = ('.claude-plugin', '.cursor-plugin')
 
 
 def claude_manifest(manifest):
@@ -30,6 +33,13 @@ def claude_manifest(manifest):
     are left out because Claude does not define them.
     """
     return {key: manifest[key] for key in CLAUDE_MANIFEST_FIELDS if key in manifest}
+
+
+def strip_plugin_packaging(skill):
+    """Remove an upstream skill's own plugin packaging from its bundled copy."""
+    for packaging in UPSTREAM_PLUGIN_PACKAGING:
+        if (skill / packaging).is_dir():
+            shutil.rmtree(skill / packaging)
 
 
 def select_plugins(root, requested=None, all_plugins=False):
@@ -148,6 +158,7 @@ def build(root, selected, destination):
             name = metadata['name']
             if name != target.name:
                 raise ValueError('Managed skill folder/name mismatch: ' + name)
+            strip_plugin_packaging(target)
             if (target / 'UPSTREAM.json').exists():
                 raise ValueError('Upstream reserves the generated provenance filename: ' + name)
             adapt_skill(target, source)

@@ -129,6 +129,10 @@ class InstallationTests(unittest.TestCase):
             (skill / 'references/guide.md').write_text('Complete reference')
             (skill / 'agents').mkdir()
             (skill / 'agents/openai.yaml').write_text('policy:\n  allow_implicit_invocation: false\n')
+            # Upstream skills may ship their own plugin packaging; a bundle must not nest it.
+            for packaging in ('.claude-plugin', '.cursor-plugin'):
+                (skill / packaging).mkdir()
+                (skill / packaging / 'plugin.json').write_text('{"name":"example"}')
             (upstream / 'LICENSE').write_text('Test license notice')
             subprocess.run(['git', '-C', str(upstream), 'add', '.'], check=True)
             subprocess.run(['git', '-C', str(upstream), '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'Fixture'], check=True)
@@ -150,6 +154,9 @@ class InstallationTests(unittest.TestCase):
             self.assertEqual((output / 'test/skills/example/references/guide.md').read_text(), 'Complete reference')
             self.assertEqual((output / 'test/skills/example/UPSTREAM-LICENSE.txt').read_text(), 'Test license notice')
             self.assertFalse(any(p.is_symlink() for p in output.rglob('*')))
+            self.assertEqual([p.relative_to(output) for p in output.rglob('.claude-plugin')],
+                             [Path('test/.claude-plugin')])
+            self.assertFalse((output / 'test/skills/example/.cursor-plugin').exists())
             # Claude reads .claude-plugin/plugin.json: the root manifest's Claude fields only.
             claude = json.loads((output / 'test/.claude-plugin/plugin.json').read_text())
             self.assertEqual(claude, {'name': 'test', 'version': '0.1.0', 'description': 'Test',

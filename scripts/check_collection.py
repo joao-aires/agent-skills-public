@@ -11,10 +11,10 @@ from urllib.parse import unquote, urlsplit
 
 try:
     from upstream_sources import load_sources
-    from build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill
+    from build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill, strip_plugin_packaging
 except ModuleNotFoundError:
     from scripts.upstream_sources import load_sources
-    from scripts.build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill
+    from scripts.build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill, strip_plugin_packaging
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -304,6 +304,9 @@ def check_built(root, built, selected=None):
                     errors.append(f"{plugin}: changed/missing plugin manifest")
             elif not copy.exists() or copy.read_bytes() != path.read_bytes():
                 errors.append(f"{plugin}: changed/missing local resource {path.relative_to(source)}")
+        for nested in target.rglob(".claude-plugin"):
+            if nested.parent != target:
+                errors.append(f"{plugin}: nested plugin manifest at {nested.relative_to(target)}")
         claude = target / ".claude-plugin" / "plugin.json"
         root_manifest = target / "plugin.json"
         if not claude.is_file() or not root_manifest.is_file():
@@ -340,6 +343,7 @@ def check_built(root, built, selected=None):
                 expected = Path(tmp) / notice['installed_skill']
                 shutil.copytree(root / notice['destination'], expected)
                 adapt_skill(expected, notice)
+                strip_plugin_packaging(expected)
                 actual_skill = target / 'skills' / notice['installed_skill']
                 expected_files = {p.relative_to(expected) for p in expected.rglob('*') if p.is_file()}
                 actual_files = {p.relative_to(actual_skill) for p in actual_skill.rglob('*') if p.is_file()} - {Path('UPSTREAM.json')}
