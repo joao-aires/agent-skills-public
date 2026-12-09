@@ -117,15 +117,18 @@ These are typical contributions. In a small team, one person can cover several. 
 
 | Phase | Leads | Contributes | ECR contribution |
 | --- | --- | --- | --- |
+| Strategy | Founder or strategist, with the `strategy` plugin's activities | Product manager on product direction and customer evidence | None directly; link the strategy or positioning decision a change depends on |
 | Planning | Product manager, or the change owner when the work is already defined | Architect on feasibility, engineer on cost, designer on the user problem, SRE on material operating risk | Outcome, scope, feasibility and next decision, with links to a brief, PRD or roadmap when useful |
-| Requirements | Product manager and architect together: the product intent and the technical requirements are one decision | Engineer on feasibility and interfaces, QA on observable acceptance, designer on journeys, SRE on reliability requirements and SLOs | Agreed behavior, quality constraints and acceptance |
-| Design | Architect and designer, each in their own concern | Engineer on implementability, QA on testability, SRE on operating and recovery implications | Affected software types, materially different options, linked artifacts, seam and accepted decision |
+| Requirements | Product manager and architect together: the product intent and the technical requirements are one decision | Engineer on feasibility and interfaces, QA on observable acceptance, designer on journeys, SRE on reliability requirements and SLOs, security engineer on security and privacy requirements | Agreed behavior, quality constraints and acceptance |
+| Design | Architect and designer, each in their own concern | Engineer on implementability, QA on testability, SRE on operating and recovery implications, security engineer on threats and controls | Affected software types, materially different options, linked artifacts, seam and accepted decision |
 | Implementation | Engineer | Architect on boundaries, designer on the affected surface, QA on test design, SRE on operability | Task breakdown, planned checks, actual changes and deviations |
-| Testing | Engineer and QA | Product manager on outcomes, designer on the experience, architect on affected contracts, SRE on reliability paths | Checked behavior, actual results and remaining gaps |
+| Testing | Engineer and QA | Product manager on outcomes, designer on the experience, architect on affected contracts, SRE on reliability paths, security engineer on security findings | Checked behavior, actual results and remaining gaps |
 | Deployment | Engineer and SRE, executing within the project's release authorization | QA on smoke checks, architect on compatibility and rollback | Target, rollout or rollback evidence and observed result |
-| Maintenance | SRE | Engineer on defects and changes, QA on regressions, product manager on priorities from feedback | Operational learning and linked follow-up decisions |
+| Maintenance | SRE; security engineer for hardening and security maintenance | Engineer on defects and changes, QA on regressions, product manager on priorities from feedback | Operational learning and linked follow-up decisions |
 
 Two leads in a phase means the decision is genuinely shared, not that both sign everything: requirements join product intent to technical constraints, testing joins implementation to deployment, deployment joins delivery to maintenance. A contributor supplies evidence or constraints for that phase's decision without owning it.
+
+The founder or strategist owns business direction through the `strategy` plugin, before planning starts. The security engineer leads `software-security` work wherever it applies, along with the `harden` and `run-security-maintenance` activities. They also contribute to `run-compliance-assessment`.
 
 ## Coverage and limits
 
