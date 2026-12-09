@@ -53,8 +53,12 @@ def main():
     if args.check:
         stale = [name for name, d in diagrams.items()
                  if not (OUTPUT / f'{name}.svg').exists() or (OUTPUT / f'{name}.svg').read_text() != d.render()]
+        extra = [] if args.names else sorted(p.name for p in OUTPUT.glob('*.svg') if p.stem not in FIGURES)
         if stale:
             print('stale diagrams: ' + ', '.join(stale) + '; run python scripts/diagrams/build.py', file=sys.stderr)
+        if extra:
+            print('docs/images holds SVGs the builder does not make: ' + ', '.join(extra), file=sys.stderr)
+        if stale or extra:
             return 1
         print(f'{len(diagrams)} diagrams are current')
         return 0

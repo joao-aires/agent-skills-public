@@ -15,11 +15,13 @@ DIAGRAMS = build.build()
 
 class DiagramTests(unittest.TestCase):
     def test_committed_diagrams_are_current(self):
+        committed = {path.stem for path in (ROOT / 'docs/images').glob('*.svg')}
+        self.assertEqual(committed, set(DIAGRAMS))
         for name, diagram in DIAGRAMS.items():
             self.assertEqual((ROOT / f'docs/images/{name}.svg').read_text(), diagram.render(), name)
 
     def test_text_renders_at_least_13px_at_github_width(self):
-        for path in (ROOT / f'docs/images/{name}.svg' for name in DIAGRAMS):
+        for path in (ROOT / 'docs/images').glob('*.svg'):
             text = path.read_text()
             width = float(re.search(r'viewBox="0 0 ([\d.]+) ', text).group(1))
             smallest = min(float(size) for size in re.findall(r'font-size="([\d.]+)"', text))
