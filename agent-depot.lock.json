@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "manifestHash": "67b43eebbb1daaf73586f0ce6055ef097c0b3a55023675fd4697b008c48b5ba0",
+  "manifestHash": "1bb70e352ae4d5b29dc93190ea38329d1893d02d37c5adc661833ea3951cc8e1",
   "sources": {
     "vercel-labs-agent-skills": {
       "repository": "https://github.com/vercel-labs/agent-skills.git"
@@ -2750,7 +2750,8 @@
           "adaptations": [
             "composition-framing",
             "usage-labels",
-            "support-visibility"
+            "support-visibility",
+            "nested-plugin-manifests"
           ],
           "labels": {
             "scope": "generic",

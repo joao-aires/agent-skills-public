@@ -6,6 +6,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Added
 
+- `nested-plugin-manifests` build adaptation: the built Humanizer skill leaves out the upstream repository's own `.claude-plugin/` directory, so claude.ai no longer skips the `documentation` plugin ("found nested: 'skills/humanizer/.claude-plugin/plugin.json'"). The built-output check rejects nested `.claude-plugin` directories. `documentation` 0.6.3.
 - Built bundles carry `.claude-plugin/plugin.json`, derived from the root `plugin.json` with only the fields Claude defines, so claude.ai can validate the plugins from the repository marketplace. Other clients keep reading the root manifest.
 - Claude Code marketplace catalog at the repository root, so `claude plugin marketplace add joao-aires/agent-skills-public` works without naming the distribution branch. Entries install the built bundles from `claude-marketplace`; `scripts/build_plugin_marketplaces.py --repository .` generates it and CI checks that it is current.
 - Worked examples for an idea becoming an ECR, an accepted design becoming implementation evidence, and an incident becoming a postmortem.

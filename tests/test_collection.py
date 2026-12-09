@@ -143,6 +143,10 @@ class CollectionTests(unittest.TestCase):
             claude.unlink()
             self.assertTrue(any("missing .claude-plugin" in e for e in collection.check_built(root, built)[0]))
             claude.write_text('{}')
+            nested = built / "example/skills/local/.claude-plugin"
+            nested.mkdir()
+            self.assertTrue(any("nested plugin manifest" in e for e in collection.check_built(root, built)[0]))
+            nested.rmdir()
             (built / "example/skills/local/resource.txt").unlink()
             (built / "example/skills/old-name").mkdir()
             errors, _ = collection.check_built(root, built)

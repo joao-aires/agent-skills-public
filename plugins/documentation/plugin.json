@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "documentation",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Cross-type technical writing craft, intuitive explanation, skill authoring, agent-instruction craft, session handoff and prose editing.",
   "author": {
     "name": "João Aires"

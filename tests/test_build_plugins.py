@@ -12,6 +12,10 @@ installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
 
 
+def text_endswith(path, suffix):
+    return path.read_text().endswith(suffix)
+
+
 class InstallationTests(unittest.TestCase):
     def test_support_visibility_preserves_explicit_native_controls(self):
         for explicit in (None, True, False):
@@ -32,6 +36,22 @@ class InstallationTests(unittest.TestCase):
                 self.assertEqual(result['metadata']['author'], 'Upstream')
                 self.assertTrue(text.endswith('\nOriginal body\n'))
                 self.assertEqual((skill / 'resource.txt').read_text(), 'Original resource')
+
+    def test_nested_plugin_manifests_are_left_out_of_the_built_skill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / 'example'
+            (skill / '.claude-plugin').mkdir(parents=True)
+            (skill / '.claude-plugin/plugin.json').write_text('{"name": "upstream"}')
+            (skill / '.cursor-plugin').mkdir()
+            (skill / '.cursor-plugin/plugin.json').write_text('{}')
+            (skill / 'SKILL.md').write_text('---\nname: example\ndescription: Example\n---\nBody\n')
+            installer.adapt_skill(skill, {'adaptations': ['nested-plugin-manifests']})
+            self.assertFalse((skill / '.claude-plugin').exists())
+            self.assertTrue((skill / '.cursor-plugin/plugin.json').is_file())
+            self.assertTrue(text_endswith(skill / 'SKILL.md', 'Body\n'))
+            # Declaring it where nothing is nested is a stale annotation, not a no-op.
+            with self.assertRaisesRegex(ValueError, 'without a nested'):
+                installer.adapt_skill(skill, {'adaptations': ['nested-plugin-manifests']})
 
     def test_implementation_entrypoint_retains_upstream_body_and_control(self):
         with tempfile.TemporaryDirectory() as tmp:
