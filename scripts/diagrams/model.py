@@ -79,18 +79,39 @@ class Model:
             packs[path.parent.name] = skill_metadata.plugin_pack(next(path.parent.glob('skills/*/SKILL.md')))
         return packs
 
+    def applicability(self):
+        """{plugin: 'Generic' | 'Generic support' | 'Technical'} from the package table in the source catalogue.
+
+        The line a plugin belongs to follows applicability, not the manifest pack: the core line
+        is every generic package, the stacks line every technical one (docs/concepts.md).
+        """
+        text = (self.root / 'docs/maintainers/sources.md').read_text()
+        section = text.split('| Plugin | Applicability | Skills | Responsibility |', 1)[1].split('\n\n', 1)[0]
+        found = dict(re.findall(r'^\| `([^`]+)` \| (Generic(?: support)?|Technical) \|', section, re.M))
+        if set(found) != set(self.plugins()):
+            raise ValueError('source catalogue package table does not match the plugin manifests')
+        return found
+
     def core_plugins(self):
+        """Generic packages: [methodology plugins], [stack-neutral discipline packs]."""
         order = ['sdlc', 'strategy', 'documentation', 'visualization']
-        names = [p for p, pack in self.plugins().items() if pack in CORE_PACKS]
-        return sorted(names, key=lambda n: (order.index(n) if n in order else len(order), n))
+        packs = self.plugins()
+        core = [p for p, a in self.applicability().items() if a.startswith('Generic')]
+        methodology = sorted((p for p in core if packs[p] in CORE_PACKS),
+                             key=lambda n: (order.index(n) if n in order else len(order), n))
+        disciplines = sorted(p for p in core if packs[p] not in CORE_PACKS)
+        return methodology, disciplines
+
+    def stack_plugins(self):
+        return sorted(p for p, a in self.applicability().items() if a == 'Technical')
 
     def stack_families(self):
-        """Technical plugins grouped into families such as frontend or ai: [(family, count)]."""
-        names = [p.removesuffix('-development') for p, pack in self.plugins().items() if pack not in CORE_PACKS]
+        """Technical packages grouped by a shared first word, such as ai or frontend: [(family, count)]."""
+        names = [p.removesuffix('-development') for p in self.stack_plugins()]
+        firsts = [n.split('-')[0] for n in names]
         families = {}
-        for name in names:
-            first = name.split('-')[0]
-            family = first if first != name and first in names else name
+        for name, first in zip(names, firsts):
+            family = first if firsts.count(first) > 1 else name
             families[family] = families.get(family, 0) + 1
         return sorted(families.items(), key=lambda item: (-item[1], item[0]))
 

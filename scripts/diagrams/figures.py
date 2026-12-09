@@ -56,10 +56,11 @@ def badge(d, x, y, n):
 
 # ----------------------------------------------------------------------------------------------
 def conditor_overview(m):
-    d = Diagram('conditor-overview', W, 578, 'Conditor in one picture',
+    d = Diagram('conditor-overview', W, 610, 'Conditor in one picture',
                 'Conditor is a methodology for coding agents from business strategy to operations. The strategy '
-                'plugin covers strategy; the sdlc plugin covers product direction, delivery and operations. Core '
-                'plugins reach the technical stacks only by capability. Every activity produces an artifact, the '
+                'plugin covers strategy; the sdlc plugin covers product direction, delivery and operations. The core '
+                'line holds the generic plugins and discipline packs; it reaches the technical stacks line only by '
+                'capability. Every activity produces an artifact, the '
                 'artifact carries evidence, and evidence can reopen a decision.')
     d.heading('Conditor in one picture', 'A methodology for coding agents, from business strategy to operations')
     stages = [('Strategy', 'where to play'), ('Product', 'what to build'), ('Delivery', 'how to build it'),
@@ -75,34 +76,36 @@ def conditor_overview(m):
     d.box(L + bw + 24, 144, R - L - bw - 24, 38, 'card', f'{sdlc} · {m.count("sdlc")} skills', size=14)
 
     # the two lines
-    top, h = 214, 168
-    core = m.core_plugins()
+    top, h = 214, 200
+    core, disciplines = m.core_plugins()
     cwid = 400
     d.rect(L, top, cwid, h, 'zfill zone', r=12)
     d.section(L + 18, top + 28, 'Core line')
-    d.text(L + 120, top + 28, 'the methodology, stack-neutral', 13, 'mu')
-    for i, name in enumerate(core[:4]):
+    d.text(L + 120, top + 28, f'{len(core) + len(disciplines)} stack-neutral plugins', 13, 'mu')
+    for i, name in enumerate(core):
         x, y = L + 18 + (i % 2) * 186, top + 46 + (i // 2) * 52
         d.box(x, y, 176, 40, 'card', name, size=14)
-    if len(core) > 4:
-        d.text(L + 18, top + h - 14, f'and {len(core) - 4} more stack-neutral plugins', 13, 'mu')
+    dy = top + 46 + math.ceil(len(core) / 2) * 52 + 4
+    d.text(L + 18, dy + 10, f'{len(disciplines)} discipline packs', 13, 'mu')
+    d.lines(L + 18, dy + 32, wrap(', '.join(p.removesuffix('-development') for p in disciplines), 14, cwid - 36),
+            14, 'tx', step=19, limit=cwid - 36)
     sx = L + cwid + 90
     d.rect(sx, top, R - sx, h, 'zfill zone', r=12)
     d.section(sx + 18, top + 28, 'Stacks line')
     families = m.stack_families()
-    d.text(sx + 130, top + 28, f'{sum(n for _, n in families)} technical plugins', 13, 'mu')
+    d.text(sx + 130, top + 28, f'{len(m.stack_plugins())} technical plugins', 13, 'mu')
     half = math.ceil(len(families) / 2)
     for i, (family, n) in enumerate(families):
         label = family + (f' ×{n}' if n > 1 else '')
-        d.text(sx + 18 + (i // half) * 156, top + 56 + (i % half) * 21, label, 14, 'tx', limit=170)
-    d.line([(L + cwid + 4, top + 70), (sx - 4, top + 70)], dash='5 4')
-    d.text((L + cwid + sx) / 2, top + 96, 'only by', 13, 'mu', 'middle')
-    d.text((L + cwid + sx) / 2, top + 113, 'capability', 13, 'mu', 'middle')
+        d.text(sx + 18 + (i // half) * 156, top + 58 + (i % half) * 24, label, 14, 'tx', limit=170)
+    d.line([(L + cwid + 4, top + 80), (sx - 4, top + 80)], dash='5 4')
+    d.text((L + cwid + sx) / 2, top + 106, 'only by', 13, 'mu', 'middle')
+    d.text((L + cwid + sx) / 2, top + 123, 'capability', 13, 'mu', 'middle')
     d.text(L, top + h + 24, f'{len(m.plugins())} plugins, {m.count()} skills. Each plugin installs on its own; '
            f'{sdlc} is the default build.', 13, 'mu')
 
     # the spine
-    y = 446
+    y = 478
     d.section(L, y - 14, 'Every activity')
     spine = [('Activity', 'requested, with a stopping point', 'act'),
              ('Artifact', 'durable output in a known home', 'sys'),

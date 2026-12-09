@@ -55,6 +55,21 @@ class DiagramTests(unittest.TestCase):
         self.assertEqual(roles['Design']['Security engineer'], 'contributes')
         self.assertEqual(roles['Requirements']['Product manager'], 'lead')
 
+    def test_overview_lines_follow_package_applicability(self):
+        # The core line is every generic package and the stacks line every technical one,
+        # as the source catalogue's package table and the README count them.
+        table = (ROOT / 'docs/maintainers/sources.md').read_text()
+        applicability = re.findall(r'^\| `[^`]+` \| (Generic(?: support)?|Technical) \| \d+ \|', table, re.M)
+        generic = sum(a.startswith('Generic') for a in applicability)
+        technical = applicability.count('Technical')
+        overview = DIAGRAMS['conditor-overview'].render()
+        self.assertIn(f'>{generic} stack-neutral plugins<', overview)
+        self.assertIn(f'>{technical} technical plugins<', overview)
+        readme = re.search(r'(\d+) generic plugins and (\d+) technical ones', (ROOT / 'README.md').read_text())
+        self.assertEqual((int(readme.group(1)), int(readme.group(2))), (generic, technical))
+        core, disciplines = Model().core_plugins()
+        self.assertEqual(len(core) + len(disciplines), generic)
+
     def test_business_strategy_is_not_drawn_as_an_activity(self):
         for name, diagram in DIAGRAMS.items():
             self.assertNotIn('business-strategy', diagram.render(), name)
