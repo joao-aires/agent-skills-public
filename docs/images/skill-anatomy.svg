@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 712" width="880" height="712" role="img" aria-labelledby="skill-anatomy-title skill-anatomy-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="skill-anatomy-title">Anatomy of a skill and how context loads</title>
+<desc id="skill-anatomy-desc">A skill is a SKILL.md with authored metadata (kind, domain, phase, scope, invocation) and derived labels (pack, origin, role). Four kinds are in use. Context loads in three layers: descriptions always, one SKILL.md body on invocation, references only when a reading trigger applies.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="skill-anatomy-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="skill-anatomy-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="skill-anatomy-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="712" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">Anatomy of a skill</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">Metadata decides where a skill is found; layers decide what the agent reads</text>
+<rect x="24" y="80" width="380" height="352" rx="10" class="card" stroke-width="1.5"/>
+<text x="40" y="106" class="tx" font-size="15" font-weight="700" text-anchor="start">skills/&lt;name&gt;/SKILL.md</text>
+<text x="40" y="134" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">AUTHORED</text>
+<text x="40" y="160" class="tx" font-size="14" font-weight="600" text-anchor="start">kind</text>
+<text x="136" y="160" class="mu" font-size="13" font-weight="400" text-anchor="start">system | activity |</text>
+<text x="40" y="182" class="tx" font-size="14" font-weight="600" text-anchor="start"></text>
+<text x="136" y="182" class="mu" font-size="13" font-weight="400" text-anchor="start">method | workflow</text>
+<text x="40" y="204" class="tx" font-size="14" font-weight="600" text-anchor="start">domain</text>
+<text x="136" y="204" class="mu" font-size="13" font-weight="400" text-anchor="start">capability area</text>
+<text x="40" y="226" class="tx" font-size="14" font-weight="600" text-anchor="start">phase</text>
+<text x="136" y="226" class="mu" font-size="13" font-weight="400" text-anchor="start">a phase, or cross-phase</text>
+<text x="40" y="248" class="tx" font-size="14" font-weight="600" text-anchor="start">scope</text>
+<text x="136" y="248" class="mu" font-size="13" font-weight="400" text-anchor="start">generic | stack-specific</text>
+<text x="40" y="270" class="tx" font-size="14" font-weight="600" text-anchor="start">invocation</text>
+<text x="136" y="270" class="mu" font-size="13" font-weight="400" text-anchor="start">agent | both | user</text>
+<text x="40" y="312" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">DERIVED AT BUILD</text>
+<text x="40" y="338" class="tx" font-size="14" font-weight="600" text-anchor="start">pack</text>
+<text x="136" y="338" class="mu" font-size="13" font-weight="400" text-anchor="start">from the plugin</text>
+<text x="40" y="360" class="tx" font-size="14" font-weight="600" text-anchor="start">origin</text>
+<text x="136" y="360" class="mu" font-size="13" font-weight="400" text-anchor="start">local | upstream</text>
+<text x="40" y="382" class="tx" font-size="14" font-weight="600" text-anchor="start">role</text>
+<text x="136" y="382" class="mu" font-size="13" font-weight="400" text-anchor="start">support | task</text>
+<text x="40" y="418" class="mu" font-size="13" font-weight="400" text-anchor="start">references/ sit beside it, read on demand</text>
+<text x="428" y="98" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">KIND, ONE COLOR EACH</text>
+<rect x="428" y="112" width="116" height="46" rx="8" class="sys" stroke-width="1.5"/>
+<text x="486" y="139.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">system</text>
+<text x="558" y="140" class="tx" font-size="13" font-weight="400" text-anchor="start">shared model; not requested on its own</text>
+<rect x="428" y="170" width="116" height="46" rx="8" class="act" stroke-width="1.5"/>
+<text x="486" y="197.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">activity</text>
+<text x="558" y="198" class="tx" font-size="13" font-weight="400" text-anchor="start">requested work with a stopping point</text>
+<rect x="428" y="228" width="116" height="46" rx="8" class="met" stroke-width="1.5"/>
+<text x="486" y="255.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">method</text>
+<text x="558" y="256" class="tx" font-size="13" font-weight="400" text-anchor="start">expertise that deepens an activity</text>
+<rect x="428" y="286" width="116" height="46" rx="8" class="wf" stroke-width="1.5"/>
+<text x="486" y="313.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">workflow</text>
+<text x="558" y="314" class="tx" font-size="13" font-weight="400" text-anchor="start">an ordered procedure</text>
+<rect x="428" y="344" width="116" height="46" rx="8" class="up" stroke-width="1.5"/>
+<text x="486" y="371.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">upstream</text>
+<text x="558" y="364" class="tx" font-size="13" font-weight="400" text-anchor="start">origin, not a kind: acquired</text>
+<text x="558" y="381" class="tx" font-size="13" font-weight="400" text-anchor="start">and kept as published</text>
+<text x="24" y="470" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">HOW CONTEXT LOADS</text>
+<rect x="24" y="484" width="832" height="52" rx="8" class="card" stroke-width="1.5"/>
+<text x="40" y="506" class="tx" font-size="15" font-weight="600" text-anchor="start">Always</text>
+<text x="40" y="526" class="mu" font-size="13" font-weight="400" text-anchor="start">name and description of every installed skill</text>
+<rect x="24" y="548" width="520" height="52" rx="8" class="card" stroke-width="1.5"/>
+<text x="40" y="570" class="tx" font-size="15" font-weight="600" text-anchor="start">On invocation</text>
+<text x="40" y="590" class="mu" font-size="13" font-weight="400" text-anchor="start">one SKILL.md body</text>
+<rect x="24" y="612" width="250" height="52" rx="8" class="card" stroke-width="1.5"/>
+<text x="40" y="634" class="tx" font-size="15" font-weight="600" text-anchor="start">On demand</text>
+<text x="40" y="654" class="mu" font-size="13" font-weight="400" text-anchor="start">references</text>
+<text x="290" y="634" class="tx" font-size="13" font-weight="400" text-anchor="start">only when a reading trigger applies</text>
+<text x="290" y="654" class="mu" font-size="13" font-weight="400" text-anchor="start">so small work reads little</text>
+<text x="24" y="694" class="mu" font-size="13" font-weight="400" text-anchor="start">Selection reads descriptions, so each says when to use the skill.</text>
+</svg>

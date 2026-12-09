@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 842" width="880" height="842" role="img" aria-labelledby="factory-fit-title factory-fit-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="factory-fit-title">One ticket through a software factory</title>
+<desc id="factory-fit-desc">A ticket moves through eight steps across three lanes: your product team, Conditor and your factory software. People file the ticket, answer decision requests and approve the exact commit. Conditor decides readiness, does the work within scope and shapes the return record. The factory software leases the work order, isolates the run, runs the independent review, releases and records telemetry.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="factory-fit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="factory-fit-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="factory-fit-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="842" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">One ticket through a software factory</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">Follow the numbers; each step sits in the lane that does it</text>
+<rect x="24" y="80" width="262" height="546" rx="10" class="zfill zone" stroke-width="1.6"/>
+<text x="155" y="108" class="tx" font-size="15" font-weight="700" text-anchor="middle">Your product team</text>
+<rect x="304" y="80" width="262" height="546" rx="10" class="zact" stroke-width="1.6"/>
+<text x="435" y="108" class="tx" font-size="15" font-weight="700" text-anchor="middle">Conditor</text>
+<rect x="584" y="80" width="272" height="546" rx="10" class="host" stroke-width="1.6"/>
+<text x="720" y="108" class="tx" font-size="15" font-weight="700" text-anchor="middle">Your factory software</text>
+<rect x="42" y="128" width="226" height="46" rx="8" class="card" stroke-width="1.5"/>
+<text x="155" y="144.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Ticket filed</text>
+<text x="155" y="161.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">by a person or a system</text>
+<circle cx="42" cy="128" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="42" y="133" class="tx" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<rect x="322" y="190" width="226" height="46" rx="8" class="act" stroke-width="1.5"/>
+<text x="435" y="206.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">intake</text>
+<text x="435" y="223.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">ready, or back with a reason</text>
+<circle cx="322" cy="190" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="322" y="195" class="tx" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<rect x="602" y="252" width="236" height="46" rx="8" class="host" stroke-width="1.5"/>
+<text x="720" y="268.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Work order leased</text>
+<text x="720" y="285.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">to one agent</text>
+<circle cx="602" cy="252" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="602" y="257" class="tx" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<rect x="322" y="314" width="226" height="46" rx="8" class="act" stroke-width="1.5"/>
+<text x="435" y="330.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">The activity runs</text>
+<text x="435" y="347.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">in scope, to its stopping point</text>
+<circle cx="322" cy="314" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="322" y="319" class="tx" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<rect x="322" y="376" width="226" height="46" rx="8" class="act" stroke-width="1.5"/>
+<text x="435" y="392.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Return record</text>
+<text x="435" y="409.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">result, evidence, open questions</text>
+<circle cx="322" cy="376" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="322" y="381" class="tx" font-size="14" font-weight="700" text-anchor="middle">5</text>
+<rect x="602" y="438" width="236" height="46" rx="8" class="host" stroke-width="1.5"/>
+<text x="720" y="454.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Independent review</text>
+<text x="720" y="471.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">findings in an evidence block</text>
+<circle cx="602" cy="438" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="602" y="443" class="tx" font-size="14" font-weight="700" text-anchor="middle">6</text>
+<rect x="42" y="500" width="226" height="46" rx="8" class="card" stroke-width="1.5"/>
+<text x="155" y="516.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Approval</text>
+<text x="155" y="533.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">of the exact commit</text>
+<circle cx="42" cy="500" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="42" y="505" class="tx" font-size="14" font-weight="700" text-anchor="middle">7</text>
+<rect x="602" y="562" width="236" height="46" rx="8" class="host" stroke-width="1.5"/>
+<text x="720" y="578.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Release and telemetry</text>
+<text x="720" y="595.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">under the host's controls</text>
+<circle cx="602" cy="562" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="602" y="567" class="tx" font-size="14" font-weight="700" text-anchor="middle">8</text>
+<path d="M269 151 L435 151 L435 187" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<path d="M549 213 L720 213 L720 249" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<path d="M601 275 L435 275 L435 311" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<path d="M435 361 L435 373" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<path d="M549 399 L720 399 L720 435" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<path d="M601 461 L155 461 L155 497" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<path d="M269 523 L720 523 L720 559" class="ln" fill="none" stroke-width="1.8" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<rect x="602" y="314" width="236" height="46" rx="8" class="host" stroke-width="1.5"/>
+<text x="720" y="330.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">Isolated workspace</text>
+<text x="720" y="347.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">scoped credentials</text>
+<path d="M550 337 L600 337" class="ln" fill="none" stroke-width="1.4" marker-end="url(#factory-fit-arrow)" marker-start="url(#factory-fit-back)" stroke-linejoin="round"/>
+<rect x="42" y="314" width="226" height="46" rx="8" class="card" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="155" y="333" class="tx" font-size="14" font-weight="600" text-anchor="middle">Decision request</text>
+<text x="155" y="351" class="mu" font-size="13" font-weight="400" text-anchor="middle">only a person can answer</text>
+<path d="M270 337 L320 337" class="ln" fill="none" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#factory-fit-arrow)" marker-start="url(#factory-fit-back)" stroke-linejoin="round"/>
+<text x="24" y="660" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">THE FORMS THEY EXCHANGE: PORTS</text>
+<rect x="24" y="674" width="268" height="72" rx="8" class="sys" stroke-width="1.5"/>
+<text x="38" y="698" class="tx" font-size="15" font-weight="700" text-anchor="start">Work order</text>
+<text x="38" y="718" class="tx" font-size="13" font-weight="400" text-anchor="start">what to do, scope, stopping point</text>
+<text x="38" y="736" class="mu" font-size="13" font-weight="400" text-anchor="start">step 3</text>
+<rect x="306" y="674" width="268" height="72" rx="8" class="sys" stroke-width="1.5"/>
+<text x="320" y="698" class="tx" font-size="15" font-weight="700" text-anchor="start">Return record</text>
+<text x="320" y="718" class="tx" font-size="13" font-weight="400" text-anchor="start">what was done, with evidence</text>
+<text x="320" y="736" class="mu" font-size="13" font-weight="400" text-anchor="start">step 5</text>
+<rect x="588" y="674" width="268" height="72" rx="8" class="sys" stroke-width="1.5"/>
+<text x="602" y="698" class="tx" font-size="15" font-weight="700" text-anchor="start">Decision request</text>
+<text x="602" y="718" class="tx" font-size="13" font-weight="400" text-anchor="start">a question for a person</text>
+<text x="602" y="736" class="mu" font-size="13" font-weight="400" text-anchor="start">step 4</text>
+<text x="24" y="780" class="tx" font-size="14" font-weight="700" text-anchor="start">Conditor defines the work and the forms; your software runs the agents and enforces the controls.</text>
+<path d="M24 820 L52 820" class="ln" fill="none" stroke-width="1.6" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<text x="58" y="825" class="mu" font-size="13" font-weight="400" text-anchor="start">next step</text>
+<path d="M142.14 820 L170.14 820" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#factory-fit-arrow)" stroke-linejoin="round"/>
+<text x="176.14" y="825" class="mu" font-size="13" font-weight="400" text-anchor="start">question and answer</text>
+</svg>

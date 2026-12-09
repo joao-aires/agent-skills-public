@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 731" width="880" height="731" role="img" aria-labelledby="roles-lifecycle-title roles-lifecycle-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="roles-lifecycle-title">Roles across the lifecycle</title>
+<desc id="roles-lifecycle-desc">A matrix of company roles against the strategy step and the seven phases, read from the roles table in the SDLC guide. A filled label means the role leads the phase; a ring means it contributes evidence or constraints.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="roles-lifecycle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="roles-lifecycle-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="roles-lifecycle-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="731" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">Who leads, who contributes</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">Typical contributions; one person can cover several roles</text>
+<text x="291.625" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">Founder or</text>
+<text x="291.625" y="109" class="tx" font-size="13" font-weight="700" text-anchor="middle">strategist</text>
+<text x="366.875" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">Product</text>
+<text x="366.875" y="109" class="tx" font-size="13" font-weight="700" text-anchor="middle">manager</text>
+<text x="442.125" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">Architect</text>
+<text x="517.375" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">Designer</text>
+<text x="592.625" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">Engineer</text>
+<text x="667.875" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">QA</text>
+<text x="743.125" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">SRE</text>
+<text x="818.375" y="92" class="tx" font-size="13" font-weight="700" text-anchor="middle">Security</text>
+<text x="818.375" y="109" class="tx" font-size="13" font-weight="700" text-anchor="middle">engineer</text>
+<rect x="24" y="124" width="832" height="61" rx="6" class="zfill" stroke-width="0"/>
+<text x="36" y="146" class="tx" font-size="15" font-weight="700" text-anchor="start">Strategy</text>
+<text x="36" y="164" class="mu" font-size="13" font-weight="400" text-anchor="start">11 strategy activities</text>
+<rect x="261.625" y="142.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="291.625" y="159" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="366.875" cy="154.5" r="8" class="bg ln" stroke-width="2"/>
+<text x="36" y="211" class="tx" font-size="15" font-weight="700" text-anchor="start">Planning</text>
+<text x="36" y="229" class="mu" font-size="13" font-weight="400" text-anchor="start">intake, setup, plan</text>
+<rect x="336.875" y="207.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="366.875" y="224" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="442.125" cy="219.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="517.375" cy="219.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="592.625" cy="219.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="743.125" cy="219.5" r="8" class="bg ln" stroke-width="2"/>
+<rect x="24" y="254" width="832" height="61" rx="6" class="zfill" stroke-width="0"/>
+<text x="36" y="276" class="tx" font-size="15" font-weight="700" text-anchor="start">Requirements</text>
+<text x="36" y="294" class="mu" font-size="13" font-weight="400" text-anchor="start">analyze</text>
+<rect x="336.875" y="272.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="366.875" y="289" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<rect x="412.125" y="272.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="442.125" y="289" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="517.375" cy="284.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="592.625" cy="284.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="667.875" cy="284.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="743.125" cy="284.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="818.375" cy="284.5" r="8" class="bg ln" stroke-width="2"/>
+<text x="36" y="341" class="tx" font-size="15" font-weight="700" text-anchor="start">Design</text>
+<text x="36" y="359" class="mu" font-size="13" font-weight="400" text-anchor="start">design</text>
+<rect x="412.125" y="337.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="442.125" y="354" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<rect x="487.375" y="337.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="517.375" y="354" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="592.625" cy="349.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="667.875" cy="349.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="743.125" cy="349.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="818.375" cy="349.5" r="8" class="bg ln" stroke-width="2"/>
+<rect x="24" y="384" width="832" height="61" rx="6" class="zfill" stroke-width="0"/>
+<text x="36" y="406" class="tx" font-size="15" font-weight="700" text-anchor="start">Implementation</text>
+<text x="36" y="424" class="mu" font-size="13" font-weight="400" text-anchor="start">implement</text>
+<circle cx="442.125" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="517.375" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
+<rect x="562.625" y="402.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="592.625" y="419" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="667.875" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="743.125" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
+<text x="36" y="471" class="tx" font-size="15" font-weight="700" text-anchor="start">Testing</text>
+<text x="36" y="489" class="mu" font-size="13" font-weight="400" text-anchor="start">test, review</text>
+<circle cx="366.875" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="442.125" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="517.375" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
+<rect x="562.625" y="467.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="592.625" y="484" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<rect x="637.875" y="467.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="667.875" y="484" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="743.125" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="818.375" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
+<rect x="24" y="514" width="832" height="76" rx="6" class="zfill" stroke-width="0"/>
+<text x="36" y="536" class="tx" font-size="15" font-weight="700" text-anchor="start">Deployment</text>
+<text x="36" y="554" class="mu" font-size="13" font-weight="400" text-anchor="start">release,</text>
+<text x="36" y="569" class="mu" font-size="13" font-weight="400" text-anchor="start">run-production-readiness-review</text>
+<circle cx="442.125" cy="552" r="8" class="bg ln" stroke-width="2"/>
+<rect x="562.625" y="540" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="592.625" y="556.5" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<circle cx="667.875" cy="552" r="8" class="bg ln" stroke-width="2"/>
+<rect x="713.125" y="540" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="743.125" y="556.5" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<text x="36" y="616" class="tx" font-size="15" font-weight="700" text-anchor="start">Maintenance</text>
+<text x="36" y="634" class="mu" font-size="13" font-weight="400" text-anchor="start">4 run-* activities</text>
+<circle cx="366.875" cy="624.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="592.625" cy="624.5" r="8" class="bg ln" stroke-width="2"/>
+<circle cx="667.875" cy="624.5" r="8" class="bg ln" stroke-width="2"/>
+<rect x="713.125" y="612.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="743.125" y="629" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<rect x="788.375" y="612.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
+<text x="818.375" y="629" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
+<rect x="24" y="673" width="18" height="13" rx="3" class="act" stroke-width="1.4"/>
+<text x="48" y="684" class="mu" font-size="13" font-weight="400" text-anchor="start">leads the phase</text>
+<circle cx="194" cy="679" r="7" class="bg ln" stroke-width="2"/>
+<text x="208" y="684" class="mu" font-size="13" font-weight="400" text-anchor="start">contributes evidence or constraints</text>
+<text x="24" y="713" class="tx" font-size="13" font-weight="400" text-anchor="start">Two leads mean a shared decision, not that both sign everything.</text>
+</svg>
