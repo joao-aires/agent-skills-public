@@ -47,8 +47,16 @@ def adapt_skill(target, source):
     adaptations = source.get('adaptations', [])
     if not adaptations:
         return
-    if set(adaptations) - {'workflow-framing', 'composition-framing', 'instruction-authoring-framing', 'documentation-paths', 'string-metadata', 'inline-adversarial-review', 'frontend-framing', 'backend-framing', 'ai-framing', 'usage-labels', 'support-visibility', 'implementation-entrypoint'}:
+    if set(adaptations) - {'nested-plugin-manifests', 'workflow-framing', 'composition-framing', 'instruction-authoring-framing', 'documentation-paths', 'string-metadata', 'inline-adversarial-review', 'frontend-framing', 'backend-framing', 'ai-framing', 'usage-labels', 'support-visibility', 'implementation-entrypoint'}:
         raise ValueError('Unknown upstream adaptation')
+    if 'nested-plugin-manifests' in adaptations:
+        # An upstream repository's own plugin packaging, not skill content. claude.ai
+        # skips a plugin that contains a nested .claude-plugin/plugin.json.
+        nested = [path for path in target.rglob('.claude-plugin') if path.is_dir()]
+        if not nested:
+            raise ValueError('nested-plugin-manifests declared without a nested .claude-plugin')
+        for path in nested:
+            shutil.rmtree(path)
     for document in target.rglob('*.md'):
         text = document.read_text()
         if 'documentation-paths' in adaptations:
