@@ -5,7 +5,8 @@
   "adaptations": [
     "composition-framing",
     "usage-labels",
-    "support-visibility"
+    "support-visibility",
+    "nested-plugin-manifests"
   ],
   "labels": {
     "scope": "generic",
