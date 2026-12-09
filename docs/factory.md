@@ -38,6 +38,8 @@ A host may add fields prefixed `x-`. It should not rename or drop the others, so
 
 ## One ticket through a factory
 
+![One ticket in eight numbered steps across three lanes: your product team, Conditor and your factory software, with the ports they exchange](images/factory-fit.svg)
+
 1. A person or system files a ticket.
 2. `intake` returns an outcome. Only `ready` continues. The others go back with questions, a decision request, a revisit trigger or a reason code.
 3. The host turns the ready ticket into a work order, or `plan` has already written it in that shape. The host leases it to one agent.

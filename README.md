@@ -89,15 +89,15 @@ A defect goes straight to `fix`, and a live incident to `run-incident-response`.
 
 ## How it works
 
-![An activity produces an artifact, which carries evidence; evidence can reopen the decision](docs/images/activity-artifact-evidence.svg)
+![Conditor in one picture: strategy, product, delivery and operations; the strategy and sdlc plugins; the core and stacks lines; and the activity, artifact and evidence spine](docs/images/conditor-overview.svg)
 
 An **activity** is the requested engagement: what it produces and where it deliberately stops. An **artifact** is the durable output, with a type, home, maturity and owner. **Evidence** is what lets the next reader trust the claim: checks, observations, review and explicit limits.
 
 A small fix can stay as a compact change record. A consequential design gets a proposal and linked views. An incident gets an incident record and a reviewed postmortem. The shape changes with the work; the activity, artifact and evidence chain does not.
 
-![Seven SDLC phases from project planning through maintenance, with feedback and shared expertise](docs/images/sdlc-cycle.svg)
+![Work moves from strategy and product direction through the intake gate into seven delivery phases and operations, and operations evidence reopens product and strategy decisions](docs/images/lifecycle-intake.svg)
 
-The cycle shows outcome dependencies, not a compulsory sequence of skill invocations. Enter at the activity the work needs, repeat implementation and verification as evidence demands, and reopen earlier decisions when product or operating evidence changes. [SDLC coverage](docs/sdlc.md) explains the phases and entry points.
+The second picture shows how work moves, not a compulsory sequence of skill invocations. `intake` is the gate: only ready work enters delivery. Enter at the activity the work needs, repeat implementation and verification as evidence demands, and reopen earlier decisions when product or operating evidence changes. [SDLC coverage](docs/sdlc.md) explains the phases and entry points.
 
 ## Evidence and limits
 

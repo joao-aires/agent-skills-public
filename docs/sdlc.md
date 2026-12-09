@@ -2,27 +2,27 @@
 
 The collection supports seven lifecycle outcomes: **planning, requirements, design, implementation, testing, deployment and maintenance**. These are outcomes, not stage gates or required skill invocations. Enter where an outcome is missing and revisit earlier decisions when evidence changes them. [Usage](usage.md#choose-a-path) shows common task compositions, and the [skill reference](sdlc-reference.md#skills-by-area) is the lookup catalogue.
 
-![Seven SDLC phases from project planning to maintenance, with feedback and shared expertise](images/sdlc-cycle.svg)
+![The seven phases as a loop, each with its activities, entered through intake, with cross-phase activities, methods in the center, feedback and reopens](images/lifecycle-cycle.svg)
 
 ## Work in parallel threads
 
 Work is not a single pipeline. Requirements, design, implementation and testing can run at the same time, and evidence can reopen an earlier decision. One focus is active at a time. Other threads remain open.
 
-![Parallel requirements, design, implementation, testing and operations threads with reopen paths](images/sdlc-threads.svg)
+![Parallel requirements, design, implementation, testing and operations threads with one focus and reopen paths](images/lifecycle-threads.svg)
 
-The lanes read as follows. Requirements frame outcome and acceptance. Design compares options, links artifacts and records the decision. Implementation builds and checks. Testing produces evidence and review findings. Deployment releases. Maintenance observes and learns. A missing state reopens design, a contradiction reopens the decision, and operating evidence can reopen requirements or design. [Engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) defines the record for focus, threads and reopens.
+The lanes read as follows. Requirements frame outcome and acceptance. Design compares options, links artifacts and records the decision. Implementation builds and checks. Testing produces evidence and review findings. Operations releases, observes and learns. A missing state reopens design, a contradiction reopens the decision, and operating evidence can reopen requirements or design. [Engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) defines the record for focus, threads and reopens.
 
 Every phase starts by checking its inputs, deciding what work is needed and identifying the evidence or decision the next person will need. Scale that preparation to the uncertainty. During implementation, break agreed requirements and design into deliverable increments, dependencies and checks. The [implementation preparation method](../plugins/sdlc/skills/system/references/implementation-preparation.md) supports requests that stop at a breakdown.
 
-| Part of the diagram | How it contributes |
+| Part of the cycle diagram | How it contributes |
 | --- | --- |
-| Product direction | Select users, problems, value, priorities and success signals; learn from delivered value |
-| Engineering lifecycle | Establish and deliver required behavior, design, implementation, evidence, release and long-lived operational health |
-| Project baseline | Reuse accepted decisions, contracts, instructions and evidence; update their canonical owners as they change |
-| Shared methods | Research, documentation, security and review provide conditional expertise across phases |
-| Technical and domain expertise | Choose by actual engineering concern and accepted stack rather than assuming a language or framework |
+| Product, strategy and `intake` | Product direction and strategy select users, problems, priorities and success signals; `intake` decides whether a request is ready to enter |
+| Phases | Each phase lists the activities whose metadata places them there, so the labels follow the skills |
+| Any phase | Cross-phase activities such as `fix`, `improve` and `harden` start wherever their evidence appears |
+| Methods in the center | Methods such as requirements engineering, architecture, security and resilience deepen the work in any phase |
+| Red paths | Feedback returns to product and strategy; evidence reopens requirements or design |
 
-Entry-point labels identify directly requested activities. Specialist labels identify supporting expertise. They are examples, not a dependency graph. The agent still respects user scope, runtime access, credentials and separate authorization for deployment or production actions.
+Reuse accepted decisions, contracts, instructions and evidence, and update their canonical owners as they change. Choose technical and domain expertise by the actual engineering concern and the accepted stack, not by assuming a language or framework. Activity labels are directly requested work and method labels are supporting expertise. They are examples, not a dependency graph. The agent still respects user scope, runtime access, credentials and separate authorization for deployment or production actions.
 
 ## Entry points
 
@@ -44,7 +44,7 @@ Entry-point labels identify directly requested activities. Specialist labels ide
 
 ## Starting situations
 
-![Six representative paths for a new product, existing feature, bug, assessment, operations or specialist question, with contextual methods and bounded outcomes](images/sdlc-use-cases.svg)
+![The six starting situations in the table below, with the activities each passes through, the methods it consults and where it stops](images/starting-situations.svg)
 
 The same capabilities serve full applications and bounded changes. Reuse accepted context and reopen only affected decisions. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. A bug fix starts with reproduction. An incident starts with response and recovery, not product planning.
 
@@ -129,6 +129,8 @@ These are typical contributions. In a small team, one person can cover several. 
 Two leads in a phase means the decision is genuinely shared, not that both sign everything: requirements join product intent to technical constraints, testing joins implementation to deployment, deployment joins delivery to maintenance. A contributor supplies evidence or constraints for that phase's decision without owning it.
 
 The founder or strategist owns business direction through the `strategy` plugin, before planning starts. The security engineer leads `software-security` work wherever it applies, along with the `harden` and `run-security-maintenance` activities. They also contribute to `run-compliance-assessment`.
+
+![Roles against the strategy step and the seven phases: which role leads and which contributes in each](images/roles-lifecycle.svg)
 
 ## Coverage and limits
 

@@ -24,6 +24,8 @@ Use this page when changing the collection. For installation and everyday use, s
 
 ## Maintaining the collection
 
+![Sources to edit, the offline build, generated output to leave alone, and the checks that confirm structure](images/repo-map.svg)
+
 1. Edit the owning skill under `plugins/<bundle>/skills/<name>/`, keeping its resources intact. Put specialist methods and diagrams beside that skill and user-facing guidance in the reader pages. Frame package responsibilities with the [plugin README template](maintainers/plugin-readme-template.md); keep a complex model in a linked `MODEL.md` appendix rather than expanding the default README.
 2. For upstream changes, follow [maintaining upstream snapshots](maintainers/upstreams.md). Agent Depot owns acquisition and snapshot integrity; consumer metadata owns adaptations and attribution. Preserve dependency groups, native controls and licenses. Never acquire private installed content or execute upstream setup during packaging.
 3. Update affected links, catalogue entries and migration notes. Bump the plugin version when packaged content changes. Add focused regression coverage for packaging behavior changes.
