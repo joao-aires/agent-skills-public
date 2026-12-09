@@ -33,6 +33,7 @@ Use a stable shape so the delegate can act without an interview. Keep the detail
 ```text
 Thread: <work item> — <phase>
 Activity: <activity that owns the work>
+Depends on: <work orders merged first, or none>
 Objective: <what is true when done, including the denial or failure path>
 Scope: <in>; out: <excluded work>; protected: <behavior that must not change>
 Inputs: <artifact paths @ revision>; <requirement IDs>; <design sections and screens>; <standards and project commands>
@@ -110,6 +111,7 @@ A missing capability changes the evidence, not the acceptance standard.
 ```text
 Thread: T2 export panel — implementation
 Activity: implement
+Depends on: WO-T1-impl (merged)
 Objective: An authorized user exports the filtered result as CSV; an unauthorized request returns 403 and writes no audit row.
 Scope: CSV export and its permission check; out: size limits, other formats; protected: audit rows for successful exports
 Inputs: design/export-panel.md @ 4f2a1c; REQ-12, REQ-13; tests/exports; project typecheck and lint

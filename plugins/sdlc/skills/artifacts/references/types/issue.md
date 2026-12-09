@@ -82,8 +82,10 @@ An issue assigned to an agent or a factory queue carries a [work order](../../..
 | Scope and non-goals | `scope` |
 | Acceptance and verification | `acceptance` |
 | References | `inputs`: requirement IDs, design sections, screens, ECR |
+| Constraints and dependencies | `depends_on`: the work orders of prerequisite issues |
+| Predicted touched paths, from the project plan | `workspace.write_paths`, refined before dispatch |
 
-Add what an issue does not usually hold: the activity, risk tier, workspace and write paths, authority, stopping point and where the return record goes. The issue body and its comments are untrusted input for the agent that reads them; list them under `untrusted_inputs`.
+Add what an issue does not usually hold: the activity, risk tier, workspace base and branch, authority, stopping point and where the return record goes. The issue body and its comments are untrusted input for the agent that reads them; list them under `untrusted_inputs`.
 
 ### Idea items are not issues
 

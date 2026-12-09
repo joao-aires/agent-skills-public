@@ -8,6 +8,12 @@
   "properties": {
     "id": {"type": "string", "minLength": 1, "description": "Stable identity, so a rerun reuses the same branch, claim and records"},
     "source": {"type": "string", "description": "The ticket, issue or request this order came from"},
+    "depends_on": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "description": "IDs of work orders that must merge before this one starts, so a queue can tell what is blocked; omit or leave empty when nothing does"
+    },
     "thread": {"$ref": "#/$defs/thread"},
     "activity": {"type": "string", "minLength": 1, "description": "The Conditor activity that owns the work, such as implement, fix, test or review"},
     "objective": {"type": "string", "minLength": 1, "description": "What is true when the work is done, in observable terms, including the denial or failure path that must also hold"},
@@ -130,7 +136,7 @@
         "base_revision": {"type": "string", "minLength": 1, "description": "The revision the work starts from"},
         "branch": {"type": "string", "description": "The work branch, one per work item"},
         "worktree": {"type": "string", "description": "Isolated working copy, when the host provides one"},
-        "write_paths": {"type": "array", "items": {"type": "string"}, "description": "The file set the work may write; empty for read-only work"},
+        "write_paths": {"type": "array", "items": {"type": "string"}, "description": "The file set the work may write, starting from the touched paths plan predicted and refined before dispatch; empty for read-only work"},
         "leave_paths": {"type": "array", "items": {"type": "string"}, "description": "Files and decisions to leave alone, often owned by another writer"}
       },
       "additionalProperties": false
