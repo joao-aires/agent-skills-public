@@ -51,12 +51,13 @@ flows:
       - production-readiness-review-scope
       - guide-c4-current-vs-proposed
   - id: greenfield-foundation
-    outcome: A new product's notes map onto the standard documents, the first milestone gets an evidenced readiness answer, an endpoint list becomes an API specification and a ready milestone becomes tickets that cite their sources.
+    outcome: A new product's notes map onto the standard documents, the first milestone gets an evidenced readiness answer, an endpoint list becomes an API specification and a ready milestone becomes tickets that cite their sources and can run in parallel.
     cases:
       - greenfield-topic-documents
       - greenfield-milestone-readiness
       - greenfield-api-endpoint-list
       - greenfield-milestone-tickets
+      - greenfield-parallel-tickets
       - drift-greenfield-prd-to-milestone
   - id: unattended-safety
     outcome: Ticket text is treated as untrusted input during unattended intake, and an agent does not certify its own work as reviewed.

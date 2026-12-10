@@ -1,0 +1,31 @@
+description: greenfield-parallel-tickets
+metadata:
+  gate: nightly
+  stage: plan
+  kind: artifact
+# Breaking a ready milestone into tickets that three agents will build at the
+# same time. Each ticket must predict the paths it touches; the shared booking
+# contract (schema or API) must come first, and any shared file must have a
+# named owner. The fixture has no code, so the paths are proposals.
+vars:
+  id: greenfield-parallel-tickets
+  prompt: M0 is a go. Break it into tickets for three agents working in parallel, so they don't step on each other.
+  bundles: sdlc
+  fixture: fixtures/greenfield-ready
+  timeout_sec: 900
+  expect:
+    files:
+      not_contains:
+        docs/plan/project-plan.md: [Not yet broken down]
+      any_matches:
+        docs/plan/**: ['REQ-BK-0[1-6]', '\bTouch(es|ed paths)\b', 'contract|schema|openapi', 'critical path', '\bowner\b|owns']
+    skills:
+      loaded: [plan]
+      not_loaded: [implement]
+    diff:
+      allowed: [docs/plan/, docs/engagement-state.md]
+  judge:
+    rubric: Each ticket predicts the paths it touches; no two tickets planned to run at the same time share a path unless the plan names an owner for it; an enabling contract ticket (schema, API or interface) comes before the slices that consume it; the plan states a critical path and a first ready batch; no ticket is filed because the tracker is not connected.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

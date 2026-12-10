@@ -17,7 +17,7 @@ The suite is a small [promptfoo](https://www.promptfoo.dev/) run against configu
 
 Deterministic assertions carry the verdict: files, headings, JSON, commands, diff scope, tools, links, tokens, duration and cost. An optional judge adds advisory prose and never changes a verdict; it is not part of the pull-request gate.
 
-The suite currently has 30 cases: 12 in the pull-request gate and 18 nightly journeys. The [case files](../evals/cases/) and [flows](../evals/flows.yaml) are the maintained inventory; case lint fails when this sentence disagrees with them. There is no separate release gate: before a release, run the full suite.
+The suite currently has 31 cases: 12 in the pull-request gate and 19 nightly journeys. The [case files](../evals/cases/) and [flows](../evals/flows.yaml) are the maintained inventory; case lint fails when this sentence disagrees with them. There is no separate release gate: before a release, run the full suite.
 
 ## What it does not measure
 

@@ -28,6 +28,7 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | --- | --- | --- | --- |
 | `id` | yes | text | Stable identity, so a rerun reuses the same branch, claim and records |
 | `source` |  | text | The ticket, issue or request this order came from |
+| `depends_on` |  | list of text | IDs of work orders that must merge before this one starts, so a queue can tell what is blocked; omit or leave empty when nothing does |
 | `thread` | yes | [Thread](#thread) | The work item and its current phase. A phase alone is not a thread. |
 | `activity` | yes | text | The Conditor activity that owns the work, such as implement, fix, test or review |
 | `objective` | yes | text | What is true when the work is done, in observable terms, including the denial or failure path that must also hold |
@@ -86,7 +87,7 @@ Where the work may write. One writer per file set.
 | `base_revision` | yes | text | The revision the work starts from |
 | `branch` |  | text | The work branch, one per work item |
 | `worktree` |  | text | Isolated working copy, when the host provides one |
-| `write_paths` | yes | list of text | The file set the work may write; empty for read-only work |
+| `write_paths` | yes | list of text | The file set the work may write, starting from the touched paths plan predicted and refined before dispatch; empty for read-only work |
 | `leave_paths` |  | list of text | Files and decisions to leave alone, often owned by another writer |
 
 #### Authority level
