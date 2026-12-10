@@ -1,6 +1,6 @@
 # Test plan: how the product is shown to work
 
-The test plan states what is tested, at which levels, against which requirements, in which environments and with which gates. Its exit criteria are the milestone exit gates the project plan uses. It is not a list of test cases, which live in code, and it is not the per-change verification in an ECR, which cites the plan's levels and gates for one change.
+The test plan states what is tested, at which levels, against which requirements, in which environments and with which gates. Its exit criteria are the milestone exit gates the project plan uses. It is not a list of test cases, which live in code, and it is not the per-change verification in an ECR, which cites the plan's levels and gates for one change. Like the ECR's planned verification, it is written with the requirements, before the implementation it covers: a change that adds a level, journey suite, environment or gate updates the plan first.
 
 | Field | Value |
 | --- | --- |
