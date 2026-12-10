@@ -19,7 +19,9 @@ export const PHASES = [
   'maintenance',
   'cross-phase',
 ];
-const PHASE_SET = new Set(PHASES);
+// Strategy cycle phases are valid for strategy prompts; coverage is checked for the lifecycle phases only.
+export const STRATEGY_PHASES = ['understand', 'choose', 'commit', 'review'];
+const PHASE_SET = new Set([...PHASES, ...STRATEGY_PHASES]);
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function frontmatter(text) {
@@ -101,7 +103,7 @@ export function validateMatrix(matrix, skills = loadSkills()) {
   }
 
   const ids = new Set();
-  const phaseCounts = Object.fromEntries(PHASES.map((phase) => [phase, 0]));
+  const phaseCounts = Object.fromEntries([...PHASES, ...STRATEGY_PHASES].map((phase) => [phase, 0]));
   const activityCounts = new Map();
 
   entries.forEach((entry, index) => {
@@ -120,7 +122,7 @@ export function validateMatrix(matrix, skills = loadSkills()) {
     }
 
     if (!PHASE_SET.has(entry.phase)) {
-      errors.push(`${where}: phase ${JSON.stringify(entry.phase)} is not one of ${PHASES.join(', ')}`);
+      errors.push(`${where}: phase ${JSON.stringify(entry.phase)} is not one of ${[...PHASES, ...STRATEGY_PHASES].join(', ')}`);
     } else {
       phaseCounts[entry.phase] += 1;
     }
@@ -328,7 +330,8 @@ if (invoked === fileURLToPath(import.meta.url)) {
   if (args.includes('--list')) {
     printTable(matrix);
   } else {
-    const phases = PHASES.map((phase) => `${phase} ${stats.phaseCounts[phase]}`).join(', ');
+    const shown = [...PHASES, ...STRATEGY_PHASES.filter((phase) => stats.phaseCounts[phase])];
+    const phases = shown.map((phase) => `${phase} ${stats.phaseCounts[phase]}`).join(', ');
     console.log(`trigger matrix ok: ${stats.count} prompts; ${phases}`);
     console.log(`inventory: ${stats.inventory.length} bundles, ${stats.distractors.length} with no expected skill`);
   }

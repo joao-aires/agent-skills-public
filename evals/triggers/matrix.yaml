@@ -200,7 +200,7 @@ prompts:
     anti: [implement, fix]
 
   - id: strategy-regulated-segment
-    phase: planning
+    phase: understand
     prompt: |
       We are considering a move from team notes into regulated healthcare
       documentation. Decide whether the opportunity deserves more investment, what
@@ -244,7 +244,7 @@ prompts:
     anti: [plan, analyze, design]
 
   - id: near-miss-review-only
-    phase: testing
+    phase: implementation
     prompt: |
       Review the changes on this branch against main. Report correctness, security and
       missing-test findings with file and line references. Do not edit code or open a
@@ -301,7 +301,7 @@ prompts:
     anti: [implement, release]
 
   - id: bug-repro-pagination
-    phase: implementation
+    phase: maintenance
     prompt: |
       The inventory list repeats the last row when the page size changes. Reproduce
       it, find the cause and fix it with a regression test. Keep unrelated cleanup
