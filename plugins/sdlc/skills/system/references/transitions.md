@@ -17,6 +17,8 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Design | Implementation preparation | Proposed target, affected software types, seam, alternatives and consequential decisions are understood or blocked | ECR solution design or design proposal, target views, RFC/ADR when independent |
 | Implementation preparation | Implementation | Dependency-ordered increments, verification, migration and rollback are covered | ECR implementation strategy, implementation-preparation reference |
 | Implementation | Testing | Actual change revision, protected behavior, deviations and planned checks are known | Work products, tests, ECR implementation/verification |
+| Review | Implementation | Review findings at the reviewed head, each in the [four-part shape](review-findings.md#the-four-parts) | Findings returned to the implement, test and review loop, fixed and rechecked |
+| Testing | Implementation | [Test](../../test/SKILL.md) findings at the checked revision, each in the [four-part shape](review-findings.md#the-four-parts) | Findings returned to the implement, test and review loop, fixed and rechecked |
 | Implementation | Design (reopen) | Implementation reveals a missing state, an invalid contract or a contradicted premise | Reopened design thread, updated seam, dependent work paused |
 | Testing | Design (reopen) | Observed behavior contradicts the accepted design or an assumption | Updated design proposal, ECR, recheck of dependents |
 | Testing | Deployment | Actual checked behavior, findings, coverage gaps and current-head evidence are available | ECR verification/change review, PR, release readiness |

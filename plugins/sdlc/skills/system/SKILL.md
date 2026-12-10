@@ -66,7 +66,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 4. **State the stopping point.** A planning request stops at planning; a design request stops at design; an implementation request includes the code, checks and commits within the authorized flow. Do not silently invoke explicit-only activities.
 5. **Select supporting methods by capability**, not by a hardcoded list. Read the relevant guidance, check its fit and carry useful conclusions into the work. Missing optional guidance does not lower the acceptance standard.
 6. **Resolve artifacts and homes** with the [`artifacts`](../artifacts/SKILL.md) skill and [artifact homes](../artifacts/references/homes.md). The activity decides what is produced; the artifact system decides its type, contract, home and evidence.
-7. **Stop at the requested result and ask before moving on.** Report the outcome, where it was written, actual evidence and unresolved decisions. Then ask whether to continue to the named next activity or change something, following [ask before moving on](references/transitions.md#ask-before-moving-on). Do not continue into a later activity because its skill is available.
+7. **Stop at the requested result and ask before moving on.** Report the outcome, where it was written, actual evidence and unresolved decisions. Then ask whether to continue to the named next activity or change something, following [ask before moving on](references/transitions.md#ask-before-moving-on). Do not continue into a later activity because its skill is available. The exception is the implement, test and review loop, which runs as one unit and asks once the change is verified.
 
 ## Engagement state
 
