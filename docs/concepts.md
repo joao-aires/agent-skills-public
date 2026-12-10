@@ -96,6 +96,10 @@ This has three consequences:
 - **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to, and at a phase change it suggests the next activity. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
 - **Bodies link conditionally.** A link carries the reason to read it ("when the change crosses a trust boundary, read…"). An agent doing a small change reads little.
 
+The diagram puts the last three sections together: a skill's kind, its metadata and the layers in which it loads.
+
+![A SKILL.md with authored and derived metadata, the four kinds with one color each, and the three loading layers](images/skill-anatomy.svg)
+
 ## How skills relate
 
 A skill reaches another in one of three ways.
@@ -127,6 +131,8 @@ Composition works differently inside and across plugins.
 The agent selects expertise from the skills it can actually see. Without access to an inventory, it proceeds from project guidance and does not claim to have found a specialist. A person can still name a skill explicitly.
 
 Every composition ends with the same fallback: without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point. Missing guidance never lowers the bar. It only changes where the evidence comes from. Missing guidance is also different from a missing tool or a missing decision: each is reported as what it is. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) in `system` holds the working rules.
+
+![Route, compose and hand off; an activity reaching other plugins through the six connection types; and the fallback when nothing is installed](images/capabilities-connect.svg)
 
 ## Work: phases, threads and stopping points
 

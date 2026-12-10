@@ -6,6 +6,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Added
 
+- Generated documentation diagrams: `python scripts/diagrams/build.py` writes eleven theme-aware SVGs to `docs/images/` from skill metadata, the artifact registry and the SDLC roles table, and `--check` fails in CI when a committed diagram is stale. The README, SDLC coverage, engineering artifacts, concepts, factory and maintainer pages use them in place of the Mermaid and hand-drawn diagrams and the exploratory set.
 - Parallel planning in `sdlc` 2.1.0: `plan` breakdowns predict each ticket's touched paths and end with a parallel plan (critical path, first ready batch, enabling contract tickets first, hotspot owners, when sequential work is cheaper), with detail in the new parallel breakdown reference. The project plan's ticket table gains a Touches column and hotspot owners. The work order gains an optional `depends_on`, and `write_paths` starts from the plan's prediction. `intake` checks collisions with in-flight work and sequences overlapping requests as `deferred` with `waiting-on-dependency`. Parallel increments regenerate generated files on the integration branch and fold standing-document edits in one change at a time. New nightly eval case `greenfield-parallel-tickets`.
 - `nested-plugin-manifests` build adaptation: the built Humanizer skill leaves out the upstream repository's own `.claude-plugin/` directory, so claude.ai no longer skips the `documentation` plugin ("found nested: 'skills/humanizer/.claude-plugin/plugin.json'"). The built-output check rejects nested `.claude-plugin` directories. `documentation` 0.6.3.
 - Built bundles carry `.claude-plugin/plugin.json`, derived from the root `plugin.json` with only the fields Claude defines, so claude.ai can validate the plugins from the repository marketplace. Other clients keep reading the root manifest.
@@ -28,6 +29,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Eval cases for a greenfield drift from product talk to milestone readiness, standard documents instead of topic documents, an API listed only by endpoint, milestone tickets, hostile ticket text at intake and self-certified review.
 
 ### Changed
+- The SDLC roles table adds a strategy row led by the founder or strategist, and the security engineer as a contributor to requirements, design and testing and a lead for hardening and security maintenance.
 - `setup` records in a project's `AGENTS.md` where the engagement state file lives for project-level work, so a new session resumes from it.
 
 - Root README and documentation map now present the collection as Conditor, the product-development methodology for coding agents. It was briefly named Staff; see [migration](docs/migration.md#collection-name).

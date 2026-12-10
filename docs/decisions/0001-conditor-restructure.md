@@ -88,7 +88,7 @@ Result: `sdlc` goes from 65 skills to 40 and `strategy` from 15 to 12. The targe
     - Plugin READMEs keep the template and describe only their own model.
     - Inventories are generated.
     - `docs/factory.md` covers factory use.
-20. **Diagrams.** The existing SDLC and document diagrams stay. New diagrams are SVG, ideally generated from metadata, and are explored as alternatives before any replaces an existing one. The first set of alternatives is in [exploratory diagrams](../images/explore/README.md).
+20. **Diagrams.** The existing SDLC and document diagrams stay. New diagrams are SVG, ideally generated from metadata, and are explored as alternatives before any replaces an existing one. The first set of alternatives is now generated into `docs/images/` by [the diagram builder](../../scripts/diagrams/build.py).
 
 ### Standing documents and new products
 
