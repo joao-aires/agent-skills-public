@@ -10,8 +10,8 @@ disable-model-invocation: true
 metadata:
   kind: method
   domain: product
-  phase: planning
-  version: '2.6'
+  phase: cross-phase
+  version: '2.7'
   scope: generic
   invocation: user
   references: ../../references/sources.md

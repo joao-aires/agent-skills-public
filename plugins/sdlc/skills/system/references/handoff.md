@@ -40,7 +40,7 @@ The envelope is not a new artifact type. Record it in the change record or the p
 | Design | Implementation preparation | Decision, affected components and types, alternatives, linked design artifacts, seam, validation, start/blocked | Design proposal, design specification, data model, C4/sequence/state views, RFC/ADR |
 | Implementation preparation | Implementation | Ordered increments, dependencies, verification per slice, migration and rollback | ECR implementation strategy, implementation-preparation reference, issue |
 | Implementation | Testing | Actual revision, changed behavior, protected behavior, planned checks, deviations | Code/tests, ECR implementation/verification, PR |
-| Implementation | Verification and review | Diff range at a head revision, spec or its absence, standards, risk tier, checks already run | PR, ECR implementation section, issue |
+| Implementation | Review | Diff range at a head revision, spec or its absence, standards, risk tier, checks already run | PR, ECR implementation section, issue |
 | Testing | Deployment | Checked behavior, evidence, findings, gaps, risk, readiness | ECR verification, PR, test evidence |
 | Deployment | Maintenance | Target, rollout, recovery, signals, runbook/SLO updates, observed state | Release note, deployment record, runbook, signal contract |
 | Maintenance | Incident / learning | Impact, response, recovery evidence, open questions | Incident record, operations review, runbook |

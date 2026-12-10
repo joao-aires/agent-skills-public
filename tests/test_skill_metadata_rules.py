@@ -9,7 +9,7 @@ skill_metadata = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(skill_metadata)
 
 
-def write_skill(root, **overrides):
+def write_skill(root, plugin_name="example", **overrides):
     fields = {
         "invocation": "agent",
         "kind": "method",
@@ -19,9 +19,10 @@ def write_skill(root, **overrides):
     }
     fields.update(overrides)
     metadata = "\n".join(f"  {key}: {value}" for key, value in fields.items())
-    plugin = root / "plugins/example"
+    plugin = root / "plugins" / plugin_name
     plugin.mkdir(parents=True)
-    (plugin / "plugin.json").write_text('{"extensions": {"com.joao-aires.agent-skills": {"pack": "sdlc"}}}')
+    (plugin / "plugin.json").write_text(
+        '{"name": "%s", "extensions": {"com.joao-aires.agent-skills": {"pack": "sdlc"}}}' % plugin_name)
     path = plugin / "skills/example-skill"
     path.mkdir(parents=True)
     (path / "SKILL.md").write_text(
@@ -51,6 +52,32 @@ class InvocationLabelTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             skill = write_skill(Path(directory), invocation="both")
             self.assertIsNotNone(skill_metadata.validate_local_skill_classification(skill))
+
+
+class PhasePluginTests(unittest.TestCase):
+    def test_strategy_phases_belong_only_to_the_strategy_plugin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            skill = write_skill(Path(directory), phase="commit")
+            with self.assertRaisesRegex(ValueError, "only for the strategy plugin"):
+                skill_metadata.validate_local_skill_classification(skill)
+
+    def test_strategy_plugin_rejects_sdlc_phases(self):
+        with tempfile.TemporaryDirectory() as directory:
+            skill = write_skill(Path(directory), plugin_name="strategy", phase="planning")
+            with self.assertRaisesRegex(ValueError, "not for the strategy plugin"):
+                skill_metadata.validate_local_skill_classification(skill)
+
+    def test_strategy_plugin_accepts_strategy_phases_and_cross_phase(self):
+        for phase in ("understand", "choose", "commit", "review", "cross-phase"):
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as directory:
+                skill = write_skill(Path(directory), plugin_name="strategy", phase=phase)
+                self.assertIsNotNone(skill_metadata.validate_local_skill_classification(skill))
+
+    def test_other_plugins_accept_sdlc_phases_and_cross_phase(self):
+        for phase in ("maintenance", "implementation", "cross-phase"):
+            with self.subTest(phase=phase), tempfile.TemporaryDirectory() as directory:
+                skill = write_skill(Path(directory), phase=phase)
+                self.assertIsNotNone(skill_metadata.validate_local_skill_classification(skill))
 
 
 if __name__ == "__main__":

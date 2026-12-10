@@ -11,14 +11,14 @@ disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: user
 ---
 
 # Improve
 
-Assess codebase improvement opportunities or carry out a specified improvement objective, and stop at evidence-backed proposals or the requested verified change.
+Assess codebase improvement opportunities or carry out a specified improvement objective, and stop at evidence-backed proposals or the requested verified change. Improving is perfective or adaptive maintenance, and it also starts during delivery when a weakness turns up.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [verification](../test/SKILL.md) for baseline and verification, [git-contributions](../git-contributions/SKILL.md) for implementation when requested.
 

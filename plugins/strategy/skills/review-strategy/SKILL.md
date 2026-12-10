@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: cross-phase
+  phase: review
   scope: generic
   invocation: both
 ---

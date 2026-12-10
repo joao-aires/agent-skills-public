@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: planning
+  phase: commit
   scope: generic
   invocation: both
 ---

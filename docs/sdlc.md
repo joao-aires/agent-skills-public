@@ -2,7 +2,7 @@
 
 The collection supports seven lifecycle outcomes: **planning, requirements, design, implementation, testing, deployment and maintenance**. These are outcomes, not stage gates or required skill invocations. Enter where an outcome is missing and revisit earlier decisions when evidence changes them. [Usage](usage.md#choose-a-path) shows common task compositions, and the [skill reference](sdlc-reference.md#skills-by-area) is the lookup catalogue.
 
-![The seven phases as a loop, each with its activities, entered through intake, with cross-phase activities, methods in the center, feedback and reopens](images/lifecycle-cycle.svg)
+![The seven phases as a loop, each with its activities, entered through intake, with review as the gate from implementation to testing, cross-phase activities, methods in the center, feedback and reopens](images/lifecycle-cycle.svg)
 
 ## Work in parallel threads
 
@@ -18,7 +18,9 @@ Every phase starts by checking its inputs, deciding what work is needed and iden
 | --- | --- |
 | Product, strategy and `intake` | Product direction and strategy select users, problems, priorities and success signals; `intake` decides whether a request is ready to enter |
 | Phases | Each phase lists the activities whose metadata places them there, so the labels follow the skills |
-| Any phase | Cross-phase activities such as `fix`, `improve` and `harden` start wherever their evidence appears |
+| Maintenance | `fix`, `improve` and `harden` are maintenance work (corrective, perfective or adaptive, and preventive); they also start during delivery when a defect or weakness turns up |
+| Review gate | `review` closes implementation before merge; it sits on the step to testing, not inside it |
+| Any phase | Cross-phase activities such as `run-compliance-assessment` start wherever their evidence appears |
 | Methods in the center | Methods such as requirements engineering, architecture, security and resilience deepen the work in any phase |
 | Red paths | Feedback returns to product and strategy; evidence reopens requirements or design |
 

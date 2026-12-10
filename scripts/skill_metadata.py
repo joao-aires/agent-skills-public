@@ -6,19 +6,35 @@ from pathlib import Path
 import yaml
 
 try:
-    from skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES
+    from skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES, phase_error
 except ModuleNotFoundError:
-    from scripts.skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES
+    from scripts.skill_schema import (DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES,
+                                      phase_error)
 
 SKILL_EXTENSION = 'com.joao-aires.agent-skills'
 
 
-def plugin_pack(skill):
-    """Read the pack declared once on the plugin manifest."""
+def plugin_manifest(skill):
+    """Return the plugin.json that owns `skill`."""
     manifest = next((parent / 'plugin.json' for parent in Path(skill).resolve().parents
                      if (parent / 'plugin.json').is_file()), None)
     if manifest is None:
         raise ValueError(f'Missing plugin manifest for skill: {skill}')
+    return manifest
+
+
+def plugin_name(skill):
+    """The owning plugin's name, falling back to its folder name."""
+    manifest = plugin_manifest(skill)
+    try:
+        return json.loads(manifest.read_text()).get('name') or manifest.parent.name
+    except (OSError, ValueError) as error:
+        raise ValueError(f'Invalid plugin manifest {manifest}: {error}') from error
+
+
+def plugin_pack(skill):
+    """Read the pack declared once on the plugin manifest."""
+    manifest = plugin_manifest(skill)
     try:
         extensions = json.loads(manifest.read_text()).get('extensions', {})
     except (OSError, ValueError) as error:
@@ -117,6 +133,9 @@ def validate_local_skill_classification(skill):
         raise ValueError(f'Missing local skill classification {missing}: {skill}')
     if labels.get('kind') == 'system' and not labels.get('role'):
         raise ValueError(f'Missing local skill role for system kind: {skill}')
+    error = phase_error(labels['phase'], plugin_name(skill))
+    if error:
+        raise ValueError(f'Invalid local skill phase: {error}: {skill}')
     derived = local_skill_labels(metadata, skill)
     for field in ('origin', 'pack', 'role'):
         if labels.get(field) and labels[field] != derived[field]:

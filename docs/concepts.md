@@ -67,7 +67,7 @@ Metadata classifies skills for discovery, maintenance and generated inventories.
 | --- | --- |
 | `kind` | The skill's role, as above |
 | `domain` | The capability area, such as development, operations, security, product or frontend |
-| `phase` | The primary SDLC phase, or `cross-phase` |
+| `phase` | The primary SDLC phase, the strategy cycle phase for a `strategy` skill, or `cross-phase` |
 | `scope` | `generic` or `stack-specific` |
 | `invocation` | Who the skill mainly serves: `user`, `agent` or `both` |
 
@@ -136,7 +136,7 @@ Every composition ends with the same fallback: without installed expertise, use 
 
 ## Work: phases, threads and stopping points
 
-The SDLC phases are planning, requirements, design, implementation, testing, deployment and maintenance. Strategy comes before them, and operations and feedback run around them. [SDLC coverage](sdlc.md) shows the cycle and its entry points.
+The SDLC phases are planning, requirements, design, implementation, testing, deployment and maintenance. Review closes implementation before merge, and maintenance holds corrective, adaptive, perfective and preventive change, so `fix`, `improve` and `harden` belong there even when a defect or weakness turns up during delivery. Strategy comes before the SDLC phases and runs its own cycle, and operations and feedback run around them. [SDLC coverage](sdlc.md) shows the cycle and its entry points.
 
 - **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
 - **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.

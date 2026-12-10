@@ -10,7 +10,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: planning
+  phase: choose
   scope: generic
   invocation: both
 ---

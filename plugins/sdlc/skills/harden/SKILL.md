@@ -10,14 +10,14 @@ disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: user
 ---
 
 # Harden
 
-Remove or bound a concrete security or privacy weakness in the requested scope, and stop at verified remediation or a reported gap.
+Remove or bound a concrete security or privacy weakness in the requested scope, and stop at verified remediation or a reported gap. Hardening is preventive maintenance, and it also starts during delivery when a change exposes a weakness.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Use [verification](../test/SKILL.md) for verified remediation and seek matching security/privacy expertise when available.
 

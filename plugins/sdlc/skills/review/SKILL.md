@@ -11,7 +11,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: development
-  phase: testing
+  phase: implementation
   scope: generic
   invocation: both
 ---
