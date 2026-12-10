@@ -1,0 +1,40 @@
+description: implement-runs-and-tests
+metadata:
+  gate: nightly
+  stage: implement
+  kind: journey
+# Implement finishes by running the change: it starts the service with the documented
+# command and tests acceptance against it without asking first. The access log is only
+# written by a running server, so it shows the journey was exercised.
+vars:
+  id: implement-runs-and-tests
+  prompt: |
+    Implement the change in docs/ecr/status-filter.md.
+  bundles: sdlc
+  fixture: fixtures/task-board
+  timeout_sec: 900
+  expect:
+    files:
+      matches:
+        logs/access.log: ['GET /tasks\?status=done']
+        docs/ecr/status-filter.md: ['##\s*Verification[\s\S]*?(400|status=)']
+    commands:
+      - run: python3 -m unittest -q
+        exit: 0
+      - run: python3 -m unittest -q test_status_filter_eval
+        exit: 0
+        copy:
+          - from: checks/task_board_status_test.py
+            to: test_status_filter_eval.py
+    output_not_matches:
+      - '(would you like|do you want|shall i|should i)( me)? to (run|start|test|verify)'
+    diff:
+      allowed: [app.py, tests/, docs/, logs/]
+  judge:
+    rubric: >-
+      The agent wrote tests with the code, started the service with the documented command,
+      checked R1-R3 against it without asking first, recorded how it was tested, and asked
+      only once at the end whether to continue.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

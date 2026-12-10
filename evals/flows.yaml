@@ -30,8 +30,10 @@ flows:
       - product-feedback-consumed-by-plan
       - strategy-to-product-handoff
   - id: cross-phase-delivery
-    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases.
+    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases, and implementation runs and tests the change, repairing test findings before review.
     cases:
+      - implement-runs-and-tests
+      - test-finding-returns-to-implement
       - new-application
       - artifact-workspace-cross-phase
       - activity-entry-unphased-idea
