@@ -12,14 +12,14 @@ user-invocable: true
 metadata:
   kind: activity
   domain: governance
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: both
 ---
 
 # Run compliance assessment
 
-Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment.
+Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment. It is periodic governance assurance of the running product, and it can also run before a release or at design time.
 
 Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
 

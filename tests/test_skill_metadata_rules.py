@@ -79,6 +79,15 @@ class PhasePluginTests(unittest.TestCase):
                 skill = write_skill(Path(directory), phase=phase)
                 self.assertIsNotNone(skill_metadata.validate_local_skill_classification(skill))
 
+    def test_sdlc_activities_take_one_phase_and_methods_may_be_cross_phase(self):
+        with tempfile.TemporaryDirectory() as directory:
+            skill = write_skill(Path(directory), plugin_name="sdlc", kind="activity", phase="cross-phase")
+            with self.assertRaisesRegex(ValueError, "sdlc activity belongs to one SDLC phase"):
+                skill_metadata.validate_local_skill_classification(skill)
+        with tempfile.TemporaryDirectory() as directory:
+            skill = write_skill(Path(directory), plugin_name="sdlc", kind="method", phase="cross-phase")
+            self.assertIsNotNone(skill_metadata.validate_local_skill_classification(skill))
+
 
 if __name__ == "__main__":
     unittest.main()

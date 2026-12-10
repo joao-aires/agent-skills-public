@@ -134,6 +134,9 @@ def validate_local_skill_classification(skill):
     if labels.get('kind') == 'system' and not labels.get('role'):
         raise ValueError(f'Missing local skill role for system kind: {skill}')
     error = phase_error(labels['phase'], plugin_name(skill))
+    if not error and labels['phase'] == 'cross-phase' and labels.get('kind') == 'activity' \
+            and plugin_name(skill) == 'sdlc':
+        error = 'an sdlc activity belongs to one SDLC phase; cross-phase is for systems, methods and workflows'
     if error:
         raise ValueError(f'Invalid local skill phase: {error}: {skill}')
     derived = local_skill_labels(metadata, skill)

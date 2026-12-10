@@ -191,8 +191,8 @@ def lifecycle_cycle(m):
     d = Diagram('lifecycle-cycle', W, 780, 'The lifecycle as a loop',
                 'Seven phases run clockwise from planning to maintenance, each listing the sdlc activities whose '
                 'metadata places them there. Review is the gate on the step from implementation to testing. '
-                'Intake is the way in from product and strategy. Cross-phase '
-                'activities apply in any phase. Methods in the center deepen any phase. Maintenance feeds back to '
+                'Intake is the way in from product and strategy. '
+                'Methods in the center deepen any phase. Maintenance feeds back to '
                 'product and strategy; operating evidence reopens requirements, and a failed test reopens design.')
     d.heading('The lifecycle as a loop', 'Outcomes, not stage gates: enter where something is missing')
     intake = m.skill('intake', 'activity', 'sdlc')
@@ -246,10 +246,11 @@ def lifecycle_cycle(m):
     methods = m.select('sdlc', 'method', origin='local')
     examples = [m.skill(n, 'method', 'sdlc') for n in
                 ('requirements-engineering', 'software-architecture', 'software-security', 'testing-resilience')]
-    d.box(cx - 130, cy - 62, 260, 124, 'met')
-    d.text(cx, cy - 36, 'Methods deepen any phase', 15, 'tx', 'middle', 700)
-    d.lines(cx, cy - 14, examples, 13, 'tx', 'middle', step=17)
-    d.text(cx, cy + 54, f'and {len(methods) - len(examples)} more', 13, 'mu', 'middle')
+    my0 = max(cy - 62, boxes[6][1] + boxes[6][2] / 2 + 16)   # clear of the maintenance box
+    d.box(cx - 130, my0, 260, 124, 'met')
+    d.text(cx, my0 + 26, 'Methods deepen any phase', 15, 'tx', 'middle', 700)
+    d.lines(cx, my0 + 48, examples, 13, 'tx', 'middle', step=17)
+    d.text(cx, my0 + 116, f'and {len(methods) - len(examples)} more', 13, 'mu', 'middle')
 
     # entry
     px, py = boxes[0][0], boxes[0][1] - boxes[0][2] / 2
@@ -271,14 +272,10 @@ def lifecycle_cycle(m):
     d.text(g[0] - 20, g[1] + g[2] / 2 + 42, 'a failed test', 13, 'rtx', 'start', 600)
     d.text(g[0] - 20, g[1] + g[2] / 2 + 59, 'reopens design', 13, 'rtx', 'start', 600)
 
-    # any phase
-    cross = m.phase_activities('cross-phase')
-    y = int(bottom + 34 + 36 + 46) if gated else 676
-    end = y - 22
-    if cross:
-        d.text(L, y, 'Any phase:', 14, 'tx', 'start', 700)
-        rows = flow([(a, 'act') for a in cross], R - L - 100)
-        end = draw_flow(d, L + 100, y - 18, rows)
+    # every sdlc activity sits in one phase (the validator rejects a cross-phase activity)
+    if m.phase_activities('cross-phase'):
+        raise ValueError('an sdlc activity is cross-phase; place it in a phase')
+    end = int(bottom + (34 + 36 + 12 if gated else 30))
     d.legend(L, end + 24, [('zfill zone', 'phase'), ('act', 'activity'), ('met', 'method'), ('->', 'next'),
                            ('red--', 'reopens'), ('red', 'feedback')])
     d.h = int(end + 50)

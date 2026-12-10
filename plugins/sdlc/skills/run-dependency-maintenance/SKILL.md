@@ -10,14 +10,14 @@ disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: user
 ---
 
 # Run dependency maintenance
 
-Update supported dependencies and runtimes within authority, and stop at a verified application change or a reported blocker. This activity does not own vulnerability triage or remediation, general supply-chain audit, package-manager or toolchain adoption, or release authorization.
+Update supported dependencies and runtimes within authority, and stop at a verified application change or a reported blocker. This activity does not own vulnerability triage or remediation, general supply-chain audit, package-manager or toolchain adoption, or release authorization. Dependency upkeep is preventive and adaptive maintenance; it also runs during delivery when an update is due.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [project-conventions](../project-conventions/SKILL.md) for supported dependencies and [git-contributions](../git-contributions/SKILL.md) for authorized update changes.
 

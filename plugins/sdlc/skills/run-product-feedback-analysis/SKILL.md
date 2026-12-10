@@ -8,7 +8,7 @@ description: >-
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: both
 user-invocable: true
@@ -16,7 +16,7 @@ user-invocable: true
 
 # Run product feedback analysis
 
-Turn user evidence into a product-feedback analysis that supports a named decision, and stop at the recorded findings and their limits.
+Turn user evidence into a product-feedback analysis that supports a named decision, and stop at the recorded findings and their limits. The analysis is maintenance work on a released product: its evidence feeds product direction and the next planning decision.
 
 Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifacts/references/types/product-feedback-analysis.md) and [product feedback analysis reference](../artifacts/references/types/product-feedback-analysis.md). Resolve its home with [artifact homes](../artifacts/references/homes.md) before writing.
 

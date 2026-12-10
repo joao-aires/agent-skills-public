@@ -17,7 +17,6 @@ export const PHASES = [
   'testing',
   'deployment',
   'maintenance',
-  'cross-phase',
 ];
 // Strategy cycle phases are valid for strategy prompts; coverage is checked for the lifecycle phases only.
 export const STRATEGY_PHASES = ['understand', 'choose', 'commit', 'review'];

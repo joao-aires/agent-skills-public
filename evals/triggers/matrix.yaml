@@ -211,7 +211,7 @@ prompts:
     anti: [plan, design]
 
   - id: product-feedback-triage
-    phase: cross-phase
+    phase: maintenance
     prompt: |
       The latest support tickets and usage notes are in docs/research/. Turn them into
       an evidence-backed product feedback analysis: findings, limits and the decision
@@ -367,7 +367,7 @@ prompts:
     anti: [implement, release]
 
   - id: compliance-dpia-analytics
-    phase: cross-phase
+    phase: maintenance
     prompt: |
       Legal asked whether the new analytics export needs a DPIA. Work out whether GDPR
       applies to it, what evidence we already have for the controls and what is missing,
