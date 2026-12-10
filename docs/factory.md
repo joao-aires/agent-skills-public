@@ -10,7 +10,7 @@ This page is for people who run or design such a setup. It applies to any host. 
 | --- | --- | --- | --- |
 | Intake: accept, clarify or reject a ticket | `intake` decides the outcome, reason and risk tier | Delivers the ticket and records the outcome | Answer clarifications; make product decisions |
 | Specification and plan | `analyze`, `design` and `plan` write the standing documents | Stores them where the artifact home map says | Accept requirements, designs and milestones |
-| Decomposition | `plan` breaks a milestone into tickets in the work-order shape | Files the tickets in its queue | Set priorities |
+| Decomposition | `plan` breaks a milestone into tickets in the work-order shape, with dependencies and predicted touched paths | Files the tickets in its queue and holds each until its dependencies merge | Set priorities |
 | Work order | Defines its fields and when it is ready | Creates, stores and assigns it | Grant authority beyond push |
 | Execution | The activity's method, scope and stopping point | Runs the agent in an isolated workspace with scoped credentials | — |
 | Review gate | What review checks and how findings are written | Runs an independent reviewer; blocks merge on open findings | Judge contested findings |
@@ -27,7 +27,7 @@ The ports are JSON Schemas in the `system` skill. The schemas are the source of 
 
 | Port | Carries |
 | --- | --- |
-| [Work order](../plugins/sdlc/skills/system/references/ports/README.md#work-order) | Objective, activity, thread and phase, scope, inputs (requirement IDs, design sections, screens, ECR), acceptance, risk tier, write paths, authority, stopping point, untrusted inputs, return expectations |
+| [Work order](../plugins/sdlc/skills/system/references/ports/README.md#work-order) | Objective, activity, thread and phase, dependencies, scope, inputs (requirement IDs, design sections, screens, ECR), acceptance, risk tier, write paths, authority, stopping point, untrusted inputs, return expectations |
 | [Return record](../plugins/sdlc/skills/system/references/ports/README.md#return-record) | Result, artifact at a revision, stage outcome, evidence, deviations, open questions, decision request |
 | [Evidence block](../plugins/sdlc/skills/system/references/ports/README.md#evidence-block) | Revision, checks and results, observations, findings, what was not checked, how independent the pass was |
 | [Decision request](../plugins/sdlc/skills/system/references/ports/README.md#decision-request) | A question only a person can answer, with options, a recommendation, what is blocked and who decides |
@@ -53,7 +53,7 @@ Conditor's controls are only as strong as the host that enforces them. A host su
 
 | Requirement | What it prevents | Evidence a person can check |
 | --- | --- | --- |
-| Queue and lease | Two agents writing the same work order or file set | One active lease per work order; the claim record matches the branch |
+| Queue and lease | Two agents writing the same work order or file set, or work starting before its prerequisites merge | One active lease per work order; the claim record matches the branch; no lease while a `depends_on` work order is unmerged |
 | Isolated workspace | One run's changes or secrets leaking into another | Each run has its own worktree or sandbox, created from the base revision in the work order |
 | Scoped credentials | An agent doing more than its grant: merging, deploying, contacting people | Credentials for the run allow only the authority levels in the work order; merge and deploy keys are absent |
 | Independent reviewer runtime | Self-certification | The reviewer's context did not include the author's transcript; the evidence block says `independent` |
