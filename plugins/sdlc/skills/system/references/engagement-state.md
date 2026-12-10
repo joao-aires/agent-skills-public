@@ -56,7 +56,7 @@ Focus: frontend saved-searches design. Backend contract accepted; AI not affecte
 2. **Switching is explicit.** Say what you are switching to and why.
 3. **Returning is a reopen, not a reset.** Check what evidence changed and which dependent decisions must be revisited.
 4. **Parallel phases are allowed.** Requirements and design, or frontend and backend design, can be active together. Each thread has its own stopping point and artifact.
-5. **Transitions are announcements, not gates.** "Moving from design to implementation preparation" is a state change; it does not require a ceremony.
+5. **Transitions are announcements, not gates.** "Moving from design to implementation preparation" is a state change. It needs the user's answer when [asking before moving on](transitions.md#ask-before-moving-on), and no other ceremony.
 6. **Side topics are classified.** In-scope aside, blocking decision, new activity or out of scope. Park nonblocking asides with a return point.
 7. **Static labels are not runtime state.** A skill's `phase` says where it primarily belongs; the engagement state says what is happening now.
 8. **One thread does not silently change another.** If a frontend decision changes the API contract, reopen the backend/seam thread explicitly.

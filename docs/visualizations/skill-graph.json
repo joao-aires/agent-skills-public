@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "c1f4ae2f",
+  "digest": "eaa659ba",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -43,7 +43,7 @@
    "catalog": 80,
    "matrix": 12
   },
-  "mentions": 251,
+  "mentions": 273,
   "isolated_capabilities": 103,
   "linked_capabilities": 36
  },
@@ -2700,7 +2700,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "sdlc",
-   "phase": "cross-phase",
+   "phase": "maintenance",
    "pack": "sdlc",
    "role": "task",
    "scope": "generic",
@@ -2799,7 +2799,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "sdlc",
-   "phase": "cross-phase",
+   "phase": "maintenance",
    "pack": "sdlc",
    "role": "task",
    "scope": "generic",
@@ -2853,7 +2853,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "sdlc",
-   "phase": "cross-phase",
+   "phase": "maintenance",
    "pack": "sdlc",
    "role": "task",
    "scope": "generic",
@@ -3110,7 +3110,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "sdlc",
-   "phase": "testing",
+   "phase": "implementation",
    "pack": "sdlc",
    "role": "task",
    "scope": "generic",
@@ -3539,7 +3539,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "commit",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3565,7 +3565,7 @@
    "abstraction": "capability",
    "kind": "method",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "cross-phase",
    "pack": "product",
    "role": "support",
    "scope": "generic",
@@ -3592,7 +3592,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "design",
+   "phase": "choose",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3616,7 +3616,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "design",
+   "phase": "choose",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3640,7 +3640,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "understand",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3666,7 +3666,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "commit",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3690,7 +3690,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "design",
+   "phase": "commit",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3716,7 +3716,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "commit",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3742,7 +3742,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "cross-phase",
+   "phase": "review",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3768,7 +3768,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "understand",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3794,7 +3794,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "choose",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -3821,7 +3821,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "strategy",
-   "phase": "planning",
+   "phase": "understand",
    "pack": "product",
    "role": "task",
    "scope": "generic",
@@ -6883,6 +6883,12 @@
    "line": 51
   },
   {
+   "from": "build-strategic-roadmap",
+   "to": "business-strategy",
+   "file": "plugins/strategy/skills/build-strategic-roadmap/SKILL.md",
+   "line": 51
+  },
+  {
    "from": "business-strategy",
    "to": "validate-idea",
    "file": "plugins/strategy/skills/business-strategy/SKILL.md",
@@ -6949,6 +6955,72 @@
    "line": 51
   },
   {
+   "from": "business-strategy",
+   "to": "run-market-scan",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 61
+  },
+  {
+   "from": "business-strategy",
+   "to": "discover-customers",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 61
+  },
+  {
+   "from": "business-strategy",
+   "to": "validate-idea",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 61
+  },
+  {
+   "from": "business-strategy",
+   "to": "set-strategy",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 62
+  },
+  {
+   "from": "business-strategy",
+   "to": "define-positioning",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 62
+  },
+  {
+   "from": "business-strategy",
+   "to": "design-business-model",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 62
+  },
+  {
+   "from": "business-strategy",
+   "to": "build-strategic-roadmap",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 63
+  },
+  {
+   "from": "business-strategy",
+   "to": "model-finances",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 63
+  },
+  {
+   "from": "business-strategy",
+   "to": "plan-go-to-market",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 63
+  },
+  {
+   "from": "business-strategy",
+   "to": "raise-capital",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 63
+  },
+  {
+   "from": "business-strategy",
+   "to": "review-strategy",
+   "file": "plugins/strategy/skills/business-strategy/SKILL.md",
+   "line": 64
+  },
+  {
    "from": "define-positioning",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/define-positioning/SKILL.md",
@@ -6979,6 +7051,12 @@
    "line": 52
   },
   {
+   "from": "define-positioning",
+   "to": "business-strategy",
+   "file": "plugins/strategy/skills/define-positioning/SKILL.md",
+   "line": 52
+  },
+  {
    "from": "design-business-model",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
@@ -7005,6 +7083,12 @@
   {
    "from": "design-business-model",
    "to": "set-strategy",
+   "file": "plugins/strategy/skills/design-business-model/SKILL.md",
+   "line": 51
+  },
+  {
+   "from": "design-business-model",
+   "to": "business-strategy",
    "file": "plugins/strategy/skills/design-business-model/SKILL.md",
    "line": 51
   },
@@ -7039,6 +7123,12 @@
    "line": 52
   },
   {
+   "from": "discover-customers",
+   "to": "business-strategy",
+   "file": "plugins/strategy/skills/discover-customers/SKILL.md",
+   "line": 52
+  },
+  {
    "from": "model-finances",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/model-finances/SKILL.md",
@@ -7059,6 +7149,12 @@
   {
    "from": "model-finances",
    "to": "build-strategic-roadmap",
+   "file": "plugins/strategy/skills/model-finances/SKILL.md",
+   "line": 51
+  },
+  {
+   "from": "model-finances",
+   "to": "business-strategy",
    "file": "plugins/strategy/skills/model-finances/SKILL.md",
    "line": 51
   },
@@ -7087,6 +7183,12 @@
    "line": 51
   },
   {
+   "from": "plan-go-to-market",
+   "to": "business-strategy",
+   "file": "plugins/strategy/skills/plan-go-to-market/SKILL.md",
+   "line": 51
+  },
+  {
    "from": "raise-capital",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/raise-capital/SKILL.md",
@@ -7107,6 +7209,12 @@
   {
    "from": "raise-capital",
    "to": "build-strategic-roadmap",
+   "file": "plugins/strategy/skills/raise-capital/SKILL.md",
+   "line": 51
+  },
+  {
+   "from": "raise-capital",
+   "to": "business-strategy",
    "file": "plugins/strategy/skills/raise-capital/SKILL.md",
    "line": 51
   },
@@ -7159,6 +7267,12 @@
    "line": 51
   },
   {
+   "from": "review-strategy",
+   "to": "business-strategy",
+   "file": "plugins/strategy/skills/review-strategy/SKILL.md",
+   "line": 51
+  },
+  {
    "from": "run-market-scan",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
@@ -7185,6 +7299,12 @@
   {
    "from": "run-market-scan",
    "to": "validate-idea",
+   "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
+   "line": 51
+  },
+  {
+   "from": "run-market-scan",
+   "to": "business-strategy",
    "file": "plugins/strategy/skills/run-market-scan/SKILL.md",
    "line": 51
   },
@@ -7225,6 +7345,12 @@
    "line": 52
   },
   {
+   "from": "set-strategy",
+   "to": "business-strategy",
+   "file": "plugins/strategy/skills/set-strategy/SKILL.md",
+   "line": 52
+  },
+  {
    "from": "validate-idea",
    "to": "business-strategy",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
@@ -7257,6 +7383,12 @@
   {
    "from": "validate-idea",
    "to": "build-strategic-roadmap",
+   "file": "plugins/strategy/skills/validate-idea/SKILL.md",
+   "line": 78
+  },
+  {
+   "from": "validate-idea",
+   "to": "business-strategy",
    "file": "plugins/strategy/skills/validate-idea/SKILL.md",
    "line": 78
   }

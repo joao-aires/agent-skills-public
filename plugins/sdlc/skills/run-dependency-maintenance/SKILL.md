@@ -50,7 +50,7 @@ Inspect CI and test affected behavior. Resolve conflicts or patch failures only 
 | Explicit auto-merge policy | Enforce eligibility, current head/base, required checks/reviews, branch protections, supported versions and no unresolved findings through available repository controls. |
 | Ambiguous or high-risk change | Keep it open with the evidence and reason. |
 
-Revalidate after every head change. Never merge a different unreviewed revision. Reuse existing update PRs and report per-item disposition, evidence and blockers. No finding is a valid result.
+Revalidate after every head change. Never merge a different unreviewed revision. Reuse existing update PRs and report per-item disposition, evidence and blockers. No finding is a valid result. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the PRs and records you changed, and ask whether to continue to the next activity or change something.
 
 ## Composition
 

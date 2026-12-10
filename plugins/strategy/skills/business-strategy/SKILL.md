@@ -52,6 +52,23 @@ This skill owns the strategy logic: the six questions, modes, evidence disciplin
 
 The activities are entry points, not a second copy of the method. **`set-strategy` is the commit and synthesis activity**: analysis, validation and design become a strategy only when it produces the integrated choices, exclusions, falsifiers and an accepted or explicitly proposed brief.
 
+## Strategy cycle
+
+The activities fall into four phases, recorded as each skill's `phase` metadata. Like the six questions, the cycle names outcomes, not a compulsory order.
+
+| Phase | Outcome | Activities |
+|---|---|---|
+| Understand | Evidence about customers, the market and the idea | [run-market-scan](../run-market-scan/SKILL.md), [discover-customers](../discover-customers/SKILL.md), [validate-idea](../validate-idea/SKILL.md) |
+| Choose | Integrated choices: where to play, how to win, how value is captured | [set-strategy](../set-strategy/SKILL.md), [define-positioning](../define-positioning/SKILL.md), [design-business-model](../design-business-model/SKILL.md) |
+| Commit | The period's bets: initiatives, numbers, go-to-market and capital | [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), [model-finances](../model-finances/SKILL.md), [plan-go-to-market](../plan-go-to-market/SKILL.md), [raise-capital](../raise-capital/SKILL.md) |
+| Review | A verdict on whether the strategy still holds | [review-strategy](../review-strategy/SKILL.md) |
+
+Review evidence reopens understand or choose. The roadmap bets accepted in commit hand off to product definition at the start of the delivery lifecycle, through the product management expertise named under [Composition](#composition).
+
+### Close each activity with a question
+
+When an activity finishes, present what it recorded and where: the brief, plan or record, with its path. Name the next activity that fits the result and ask the decision owner whether to continue to it or change what was just recorded. Do not start the next activity unasked, and do not leave the next step as a passing suggestion. With no one to ask, return the record and the proposed next activity.
+
 ## Core Principles
 
 ### 1. The initial idea is a hypothesis

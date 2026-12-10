@@ -48,7 +48,7 @@ Set the review's scope and decision owner: a scheduled quarterly review, a fired
 
 ## Stop and hand off
 
-Stop at the recorded verdict. Do not turn the review into task replanning or a new strategy document. Hand a changed thesis to [set-strategy](../set-strategy/SKILL.md), new evidence needs to [validate-idea](../validate-idea/SKILL.md) in experiment mode, model and pricing implications to [design-business-model](../design-business-model/SKILL.md) and [model-finances](../model-finances/SKILL.md), commercial execution to [plan-go-to-market](../plan-go-to-market/SKILL.md), and the next period's commitments to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+Stop at the recorded verdict. Do not turn the review into task replanning or a new strategy document. Hand a changed thesis to [set-strategy](../set-strategy/SKILL.md), new evidence needs to [validate-idea](../validate-idea/SKILL.md) in experiment mode, model and pricing implications to [design-business-model](../design-business-model/SKILL.md) and [model-finances](../model-finances/SKILL.md), commercial execution to [plan-go-to-market](../plan-go-to-market/SKILL.md), and the next period's commitments to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.
 
 ## Composition
 

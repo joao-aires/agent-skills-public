@@ -55,6 +55,8 @@ Choose the relevant analysis without imposing another process:
 
 More abstractions are not inherently better. Tracker proposals/creation and live experiments follow the task's explicit scope.
 
+When the proposals or the change are done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show what you wrote or changed and where, and ask whether to continue to the next activity or change something.
+
 ## Composition
 
 - **Stack.** For the idioms, commands and failure modes of the affected technology, use installed stack expertise when it is available.

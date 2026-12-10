@@ -49,7 +49,7 @@ Frame the decision: what must be chosen, by whom, by when, over what horizon and
 
 ## Stop and hand off
 
-Stop at the accepted or explicitly proposed strategy. Do not produce a product roadmap, PRD, operating plan or engineering change record. Hand strategic initiatives and OKRs to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), commercial execution to [plan-go-to-market](../plan-go-to-market/SKILL.md), business-model and pricing logic to [design-business-model](../design-business-model/SKILL.md), financial-model detail to [model-finances](../model-finances/SKILL.md), and open evidence to [validate-idea](../validate-idea/SKILL.md) in experiment mode.
+Stop at the accepted or explicitly proposed strategy. Do not produce a product roadmap, PRD, operating plan or engineering change record. Hand strategic initiatives and OKRs to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), commercial execution to [plan-go-to-market](../plan-go-to-market/SKILL.md), business-model and pricing logic to [design-business-model](../design-business-model/SKILL.md), financial-model detail to [model-finances](../model-finances/SKILL.md), and open evidence to [validate-idea](../validate-idea/SKILL.md) in experiment mode. Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.
 
 ## Composition
 

@@ -64,7 +64,7 @@ Keep a usable rollback or roll-forward route: the previous artifact and configur
 
 ## Report
 
-Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration. After a release, suggest the operating activity that follows: `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
+Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration. After a release, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the release record and where it lives, and ask whether to continue to the operating activity that follows or change something. That activity is `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
 
 Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. Resolve and update the mapped release note, changelog, runbook or SLO using [artifact homes](../artifacts/references/homes.md) and the repository artifact home map. This does not require an issue or permit unrelated writes. Do not invent provider syntax or claim unverified recovery.
 

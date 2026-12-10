@@ -93,6 +93,6 @@ These are named workflows, not default activities. They require an explicit requ
 - The **activity skill** owns the method and its detailed stopping point.
 - The **supporting methods** deepen a concern; they do not silently start another activity.
 - The **artifacts** column uses the [artifact catalog](../../artifacts/references/catalog.md) types. Resolve their homes with [artifact homes](../../artifacts/references/homes.md).
-- If the request spans several activities, move through them in turn: each stops at its own result and suggests the next. A new product follows the [greenfield foundation path](greenfield.md).
+- If the request spans several activities, move through them in turn: each stops at its own result and [asks before moving on](transitions.md#ask-before-moving-on) to the next. A new product follows the [greenfield foundation path](greenfield.md).
 - Several activities may run as parallel threads, especially requirements and design or frontend and backend design. Use [engagement state](engagement-state.md); report the current focus and do not pretend an inactive thread is finished.
 - If the request is for help, explain the matching activity and its result; do not start it.

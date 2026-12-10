@@ -63,7 +63,7 @@ Read the changed behavior from caller to result, not only the added lines. A fin
 
 Stop at the findings: one section per axis, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, and a **Not checked** section. Do not edit source, push, merge or post comments unless that is separately authorized.
 
-Suggest the next step: `implement` or `fix` to resolve the findings, `test` when the gaps are in evidence rather than code, or `release` when nothing blocks.
+Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue to the next activity or change the review. The next activity is `implement` or `fix` to resolve the findings, `test` when the gaps are in evidence rather than code, or `release` when nothing blocks.
 
 ## Composition
 

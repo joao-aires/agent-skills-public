@@ -92,6 +92,18 @@ Each activity states its stopping point in its own words. A return reports it wi
 - **Release** stops at readiness or the named authorized delivery action.
 - **Run compliance assessment** stops at the assurance assessment.
 
+## Ask before moving on
+
+When an activity finishes its job, it:
+
+1. presents what it wrote and where: the artifact, section or revision, with links or paths;
+2. names the next activity that fits the result, and why;
+3. asks the user whether to continue to that activity or change something in what was just done.
+
+Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+
+**Exception:** `implement`, `test` and `review` run as one loop. Inside it, the activities hand off to each other without asking; the loop asks once the change is verified.
+
 ## Handoff evidence
 
 At each handoff, the next activity should be able to identify:

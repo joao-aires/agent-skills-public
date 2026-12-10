@@ -93,7 +93,7 @@ This has three consequences:
   - A workflow names its procedure.
   - A system says it is a shared model.
   - Descriptions list no exclusions.
-- **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to, and at a phase change it suggests the next activity. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
+- **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to. When it finishes, it shows what it wrote and where, then asks whether to continue to the named next activity or change something. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
 - **Bodies link conditionally.** A link carries the reason to read it ("when the change crosses a trust boundary, read…"). An agent doing a small change reads little.
 
 The diagram puts the last three sections together: a skill's kind, its metadata and the layers in which it loads.
@@ -140,6 +140,7 @@ The SDLC phases are planning, requirements, design, implementation, testing, dep
 
 - **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
 - **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
+- **Each activity asks before moving on.** It presents what it wrote and where, then asks whether to continue to the next activity, by name, or change something. The implement, test and review loop runs as one unit and asks once the change is verified. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#ask-before-moving-on) in `system` own the rule.
 - **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work on one change the ECR holds it. For project-level work, such as a new product's standing documents, `setup` records in the project's `AGENTS.md` where the engagement state file lives, so a new session starts from where the work stands.
 - **Milestones belong to `plan`.** A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
 
