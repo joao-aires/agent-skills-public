@@ -144,6 +144,21 @@ The SDLC phases are planning, requirements, design, implementation, testing, dep
 - **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work on one change the ECR holds it. For project-level work, such as a new product's standing documents, `setup` records in the project's `AGENTS.md` where the engagement state file lives, so a new session starts from where the work stands.
 - **Milestones belong to `plan`.** A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
 
+### The strategy cycle
+
+Strategy work in the `strategy` plugin moves through four phases of its own, recorded in each skill's `phase` metadata.
+
+| Phase | Question | Activities |
+| --- | --- | --- |
+| `understand` | What is true about customers, the market and the idea? | `run-market-scan`, `discover-customers`, `validate-idea` |
+| `choose` | Where do we play, how do we win and how do we capture value? | `set-strategy`, `define-positioning`, `design-business-model` |
+| `commit` | Which bets, money, channels and capital do we commit for the period? | `build-strategic-roadmap`, `model-finances`, `plan-go-to-market`, `raise-capital` |
+| `review` | Does the strategy still hold? | `review-strategy`; its evidence reopens understand or choose |
+
+The roadmap bets accepted in commit hand off to product definition in the SDLC: product direction turns them into scope, priorities and a product roadmap. Like the SDLC phases, the cycle describes outcomes, not a compulsory order.
+
+![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
+
 ### The intake gate
 
 `intake` sits between product management and delivery. It is where a request or ticket enters, from a person or from a queue. It checks the request against the Definition of Ready and product direction, shapes its requirements, assigns a risk tier and ends at one of five outcomes.

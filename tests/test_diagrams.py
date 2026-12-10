@@ -70,6 +70,32 @@ class DiagramTests(unittest.TestCase):
         core, disciplines = Model().core_plugins()
         self.assertEqual(len(core) + len(disciplines), generic)
 
+    def test_review_is_drawn_as_the_gate_after_implementation(self):
+        model = Model()
+        self.assertEqual(model.gate('review'), 'review')
+        cycle = DIAGRAMS['lifecycle-cycle'].render()
+        self.assertNotIn('>implement, review<', cycle)
+        self.assertIn('>gate: closes implementation before merge<', cycle)
+        model.skills = dict(model.skills, review=dict(model.skills['review'], phase='testing'))
+        with self.assertRaises(ValueError):
+            model.gate('review')
+
+    def test_maintenance_activities_are_drawn_under_maintenance(self):
+        maintenance = Model().phase_activities('maintenance')
+        for name in ('fix', 'improve', 'harden'):
+            self.assertIn(name, maintenance)
+
+    def test_strategy_cycle_lists_every_strategy_activity_by_its_phase(self):
+        model = Model()
+        cycle = DIAGRAMS['strategy-cycle'].render()
+        drawn = [name for phase in ('understand', 'choose', 'commit', 'review')
+                 for name in model.strategy_activities(phase)]
+        self.assertEqual(sorted(drawn), sorted(model.select('strategy', 'activity')))
+        for name in drawn:
+            self.assertIn(f'>{name}<', cycle)
+        self.assertIn('>review-strategy<', cycle)
+        self.assertEqual(model.strategy_activities('review'), ['review-strategy'])
+
     def test_business_strategy_is_not_drawn_as_an_activity(self):
         for name, diagram in DIAGRAMS.items():
             self.assertNotIn('business-strategy', diagram.render(), name)

@@ -21,6 +21,9 @@ import skill_metadata  # noqa: E402
 import skill_relationships  # noqa: E402
 
 PHASES = ('planning', 'requirements', 'design', 'implementation', 'testing', 'deployment', 'maintenance')
+STRATEGY_PHASES = ('understand', 'choose', 'commit', 'review')
+# sdlc activities drawn on a transition instead of inside a phase: name -> (from phase, to phase).
+GATES = {'review': ('implementation', 'testing')}
 CORE_PACKS = ('sdlc', 'product', 'craft')
 ROLES = ('Founder or strategist', 'Product manager', 'Architect', 'Designer', 'Engineer', 'QA', 'SRE',
          'Security engineer')
@@ -68,6 +71,21 @@ class Model:
         order = ['intake', 'setup', 'plan', 'analyze', 'design', 'implement', 'test', 'review', 'release']
         names = self.select('sdlc', 'activity', phase)
         return sorted(names, key=lambda n: (order.index(n) if n in order else len(order), n))
+
+    def gate(self, name):
+        """Return `name` after checking that its metadata places it in the phase its gate closes."""
+        closes, _ = GATES[name]
+        self.skill(name, 'activity', 'sdlc')
+        if self.skills[name]['phase'] != closes:
+            raise ValueError(f'diagram draws {name!r} as the gate that closes {closes}, '
+                             f'but its metadata says {self.skills[name]["phase"]}')
+        return name
+
+    def strategy_activities(self, phase):
+        """strategy activities whose metadata places them in the strategy cycle `phase`."""
+        if phase not in STRATEGY_PHASES:
+            raise ValueError(f'{phase!r} is not a strategy cycle phase')
+        return sorted(self.select('strategy', 'activity', phase))
 
     def count(self, plugin=None):
         return len([r for r in self.rows if plugin is None or r['plugin'] == plugin])
