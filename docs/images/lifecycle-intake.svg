@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-labelledby="lifecycle-intake-title lifecycle-intake-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="lifecycle-intake-title">How work moves from strategy to operations</title>
+<desc id="lifecycle-intake-desc">Strategy and product direction feed intake. Intake checks the Definition of Ready, assigns a risk tier and ends at ready, needs-clarification, escalate-to-product, deferred or rejected. Only ready work enters the seven delivery phases. Released software runs in operations, and operations evidence reopens product and strategy decisions.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="lifecycle-intake-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="lifecycle-intake-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="lifecycle-intake-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="560" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">How work moves</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">From strategy, through one gate, to delivery and operations</text>
+<rect x="24" y="84" width="168" height="76" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="108" y="115.8" class="tx" font-size="16" font-weight="600" text-anchor="middle">Strategy</text>
+<text x="108" y="133.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">strategy plugin</text>
+<rect x="220" y="84" width="168" height="76" rx="8" class="zfill zone" stroke-width="1.5"/>
+<text x="304" y="115.8" class="tx" font-size="16" font-weight="600" text-anchor="middle">Product</text>
+<text x="304" y="133.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">product-direction</text>
+<path d="M194 122 L218 122" class="ln" fill="none" stroke-width="1.6" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<path d="M390 122 L414 122" class="ln" fill="none" stroke-width="1.6" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="416" y="78" width="440" height="150" rx="10" class="act" stroke-width="2.4"/>
+<text x="434" y="104" class="tx" font-size="17" font-weight="700" text-anchor="start">intake</text>
+<text x="498" y="104" class="mu" font-size="13" font-weight="400" text-anchor="start">Definition of Ready, risk tier R0–R3</text>
+<rect x="434" y="118" width="154.76" height="28" rx="6" class="bg zone" stroke-width="1.4"/>
+<text x="511.38" y="136.9" class="tx" font-size="14" font-weight="400" text-anchor="middle">needs-clarification</text>
+<rect x="598.76" y="118" width="162.04" height="28" rx="6" class="bg zone" stroke-width="1.4"/>
+<text x="679.78" y="136.9" class="tx" font-size="14" font-weight="400" text-anchor="middle">escalate-to-product</text>
+<rect x="434" y="154" width="86.72" height="28" rx="6" class="bg zone" stroke-width="1.4"/>
+<text x="477.36" y="172.9" class="tx" font-size="14" font-weight="400" text-anchor="middle">deferred</text>
+<rect x="530.72" y="154" width="83.08" height="28" rx="6" class="bg zone" stroke-width="1.4"/>
+<text x="572.26" y="172.9" class="tx" font-size="14" font-weight="400" text-anchor="middle">rejected</text>
+<rect x="765" y="154" width="73" height="30" rx="6" class="bg ok" stroke-width="1.4"/>
+<text x="801.5" y="174.25" class="tx" font-size="15" font-weight="700" text-anchor="middle">ready</text>
+<rect x="765" y="154" width="73" height="30" rx="6" class="ok" fill="none" stroke-width="2.4"/>
+<text x="434" y="214" class="mu" font-size="13" font-weight="400" text-anchor="start">Only ready continues; the rest go back with a reason.</text>
+<path d="M801.5 186 L801.5 260" class="ln" fill="none" stroke-width="2.2" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="24" y="262" width="832" height="108" rx="10" class="zfill zone" stroke-width="1.5"/>
+<text x="42" y="288" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">DELIVERY</text>
+<text x="134" y="288" class="mu" font-size="13" font-weight="400" text-anchor="start">seven phases; enter where an outcome is missing</text>
+<rect x="42" y="306" width="74.8" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="79.4" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Planning</text>
+<path d="M117.8 322 L137.983 322" class="ln" fill="none" stroke-width="1.3" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="138.983" y="306" width="116.1" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="197.033" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Requirements</text>
+<path d="M256.083 322 L276.267 322" class="ln" fill="none" stroke-width="1.3" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="277.267" y="306" width="62.2" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="308.367" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Design</text>
+<path d="M340.467 322 L360.65 322" class="ln" fill="none" stroke-width="1.3" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="361.65" y="306" width="132.2" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="427.75" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Implementation</text>
+<path d="M494.85 322 L515.033 322" class="ln" fill="none" stroke-width="1.3" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="516.033" y="306" width="70.6" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="551.333" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Testing</text>
+<path d="M587.633 322 L607.817 322" class="ln" fill="none" stroke-width="1.3" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="608.817" y="306" width="99.3" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="658.467" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Deployment</text>
+<path d="M709.117 322 L729.3 322" class="ln" fill="none" stroke-width="1.3" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<rect x="730.3" y="306" width="107.7" height="32" rx="6" class="act" stroke-width="1.4"/>
+<text x="784.15" y="326.9" class="tx" font-size="14" font-weight="600" text-anchor="middle">Maintenance</text>
+<text x="42" y="358" class="mu" font-size="13" font-weight="400" text-anchor="start">A failed test or review sends work back to an earlier phase.</text>
+<path d="M440 372 L440 410" class="ln" fill="none" stroke-width="2.2" marker-end="url(#lifecycle-intake-arrow)" stroke-linejoin="round"/>
+<text x="450" y="394" class="tx" font-size="13" font-weight="600" text-anchor="start">released software runs as a service</text>
+<rect x="24" y="412" width="832" height="76" rx="10" class="zfill zone" stroke-width="1.5"/>
+<text x="42" y="438" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">OPERATIONS</text>
+<text x="42" y="464" class="tx" font-size="14" font-weight="400" text-anchor="start">incidents, postmortems, operations reviews, upkeep, product feedback</text>
+<path d="M24 450 L10 450 L10 70 L108 70 L108 82" class="rf" fill="none" stroke-width="1.8" marker-end="url(#lifecycle-intake-red)" stroke-linejoin="round"/>
+<path d="M108 70 L304 70 L304 82" class="rf" fill="none" stroke-width="1.8" marker-end="url(#lifecycle-intake-red)" stroke-linejoin="round"/>
+<text x="24" y="516" class="rtx" font-size="13" font-weight="600" text-anchor="start">Red: operations evidence reopens product and strategy decisions.</text>
+</svg>

@@ -27,9 +27,9 @@ Use the [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill for the s
 
 Each artifact type has one reference that holds its contract, its writing guide, readiness checks and an example. The contract part owns lifecycle, authority, maturity, evidence and handoff. The guide part owns structure, conventions and review. The [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists every type and its reference; types without a reference, such as the deployment record, name the guidance that applies.
 
-The artifact graph shows relationships across intent, coordination, system knowledge, implementation, delivery and entry. Intent informs the ECR. The ECR links the design proposal and implementation. The design proposal links the design specification and the software design description. Code and tests produce review and release evidence. Release and operations produce runbook, incident and postmortem knowledge. Learning reopens the ECR. The ECR is one node, not the center.
+The diagram groups every registered type by its primary plane — intent, coordination, system knowledge, implementation, delivery and entry — with the activities that each type reference names as its writers. The ECR is the working record of one change. It links the other records instead of copying them, and issues and pull requests are views of it. Incident records and postmortems can reopen it.
 
-![Artifact graph across intent, coordination, system knowledge, implementation, delivery and entry](images/sdlc-artifact-graph.svg)
+![Every artifact type grouped by plane, with the activities that write each plane's types](images/artifacts-planes.svg)
 
 A handoff is **content, not a document**. The next phase may need a decision, a design specification, a contract, a test result and an open decision from different artifacts. Read [handoff](../plugins/sdlc/skills/system/references/handoff.md) for the phase matrix. The ECR is the index, not a copy of every artifact.
 

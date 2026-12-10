@@ -43,6 +43,7 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Artifact/contract/guide registry | `python scripts/artifact_registry.py --check` |
 | Factory port schemas, examples and field tables | `python scripts/ports.py --check` |
 | Skill graph freshness | `python scripts/skill_graph.py --check` |
+| Documentation diagram freshness | `python scripts/diagrams/build.py --check` |
 | Root marketplace catalog freshness | `python scripts/build_plugin_marketplaces.py --repository . --check` |
 | Skill classification inventory | `python scripts/skill_map.py --inventory` |
 | Packaging and validation regressions | `python -m unittest discover -s tests -v` |

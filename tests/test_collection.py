@@ -246,12 +246,11 @@ class CollectionTests(unittest.TestCase):
             root = Path(tmp)
             write_depot(root)
             self.fixture(root)
-            (root / 'docs/diagrams').mkdir()
             (root / 'docs/images').mkdir()
             (root / 'docs/migration.md').write_text('| `old-name` | `new-name` |\n')
-            (root / 'docs/diagrams/flow.mmd').write_text('A["new-name"]\n')
+            (root / 'docs/images/flow.svg').write_text('<svg><text>new-name</text></svg>\n')
             self.assertFalse(collection.check_links(root)[0])
-            (root / 'docs/diagrams/flow.mmd').write_text('A["old-name"]\n')
+            (root / 'docs/images/flow.svg').write_text('<svg><text>old-name</text></svg>\n')
             self.assertTrue(any('obsolete skill name old-name' in error
                                 for error in collection.check_links(root)[0]))
 

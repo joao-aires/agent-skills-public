@@ -24,6 +24,8 @@ Use this page when changing the collection. For installation and everyday use, s
 
 ## Maintaining the collection
 
+![Sources to edit, the offline build, generated output to leave alone, and the checks that confirm structure](images/repo-map.svg)
+
 1. Edit the owning skill under `plugins/<bundle>/skills/<name>/`, keeping its resources intact. Put specialist methods and diagrams beside that skill and user-facing guidance in the reader pages. Frame package responsibilities with the [plugin README template](maintainers/plugin-readme-template.md); keep a complex model in a linked `MODEL.md` appendix rather than expanding the default README.
 2. For upstream changes, follow [maintaining upstream snapshots](maintainers/upstreams.md). Agent Depot owns acquisition and snapshot integrity; consumer metadata owns adaptations and attribution. Preserve dependency groups, native controls and licenses. Never acquire private installed content or execute upstream setup during packaging.
 3. Update affected links, catalogue entries and migration notes. Bump the plugin version when packaged content changes. Add focused regression coverage for packaging behavior changes.
@@ -37,14 +39,14 @@ python scripts/artifact_registry.py --check
 python scripts/ports.py --check
 python scripts/build_plugin_marketplaces.py --repository . --check
 python scripts/skill_map.py --inventory
-# Regenerate a Mermaid diagram (requires Node/npx and a local Chrome):
-# PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-#   npx -y @mermaid-js/mermaid-cli -i docs/diagrams/<name>.mmd \
-#   -o docs/images/<name>.svg -b white --size 1400
+python scripts/skill_graph.py --check
+python scripts/diagrams/build.py --check
 python -m unittest discover -s tests -v
 ```
 
 CI builds all pinned bundles and each independently, checks inventories, notices, local-resource parity and duplicate names, and runs explorer smoke checks. Build the complete collection with `python scripts/build_plugins.py --all --destination <new-destination>`, then run `python scripts/check_collection.py --built <destination>`. For a selected build, repeat the checker's `--plugin` arguments to identify its expected packages. The checker rejects missing or extra packages, escaping or transitively missing owned resources, and missing acquisition-framing context. The link checker covers maintained Markdown guides and entry points; it does not fetch external URLs or parse every preserved resource example. Render changed diagrams separately. Evaluation-definition checks validate structure and flow references; behavioral trials remain explicit, separately recorded runs. Packaging checks do not establish application behavior.
+
+The documentation diagrams in `docs/images/` are generated. `python scripts/diagrams/build.py` writes them, reading skill names, kinds, phases and counts from skill metadata, each plugin's line from the Applicability column of the [package table](maintainers/sources.md#plugin-ownership), artifact types from the artifact registry and the role matrix from the [roles table](sdlc.md#roles-across-the-phases). Layout and prose labels live in `scripts/diagrams/figures.py`. The build fails when a diagram names a missing skill, draws one with the wrong kind, names a retired skill or sets text below 13px at GitHub's 880px content width. After a change, run it with `--preview <dir>` to write light and dark copies, render both at 880px and look at them before committing.
 
 The [marketplace publisher](../.github/workflows/publish-claude-marketplace.yml) calls this validation workflow at its own revision before publishing from `main`. It builds complete packages and uses `scripts/build_plugin_marketplaces.py` to add Claude Code and Codex catalogs. The build also writes each bundle's `.claude-plugin/plugin.json` from its root `plugin.json`, keeping only the fields Claude's manifest defines; claude.ai accepts a plugin only with its manifest there, and the built-output check fails when it is missing or differs. Only the publication job has repository write permission; failed validation prevents it from running, including a manual dispatch.
 

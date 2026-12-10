@@ -118,8 +118,7 @@ def check_links(root):
     word_names = {"develop", "refine", "design-system"}
     ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness",
                  *word_names}
-    for asset in sorted([*(root / "docs/diagrams").glob("*.mmd"),
-                         *(root / "docs/images").glob("*.svg")]):
+    for asset in sorted((root / "docs/images").glob("*.svg")):
         text = asset.read_text()
         for old in sorted(retired - ambiguous):
             if re.search(r"(?<![\w-])" + re.escape(old) + r"(?![\w-])", text, re.I):
