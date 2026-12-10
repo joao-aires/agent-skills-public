@@ -70,9 +70,11 @@ List what you checked. A "yes" without the checks is not an answer. Record the a
 
 ## Break a milestone down
 
-Break the milestone into vertical slices, each crossing the layers it needs so it can be built, tested and shown on its own. Break each slice into tickets one person or agent can finish and verify. Write each ticket in the [work-order](../system/references/ports/README.md#work-order) shape the project plan and [issue](../artifacts/references/types/issue.md) references describe: goal, sources (SRS IDs, design description sections, screens), acceptance, dependencies and risk tier. A ticket that cannot cite its sources is not ready; return the gap instead of inventing the source.
+Break the milestone into vertical slices, each crossing the layers it needs so it can be built, tested and shown on its own. Break each slice into tickets one person or agent can finish and verify. Write each ticket in the [work-order](../system/references/ports/README.md#work-order) shape the project plan and [issue](../artifacts/references/types/issue.md) references describe: goal, sources (SRS IDs, design description sections, screens), acceptance, dependencies, risk tier and the paths it will probably touch. A ticket that cannot cite its sources is not ready; return the gap instead of inventing the source. The touched paths are a starting write set that implementation refines.
 
-Order tickets by dependency, with uncertain or constraining work early. Record the breakdown in the project plan's work breakdown section, with a tracker link for each filed ticket or the reason it is not yet filed. Filing tickets in a tracker needs authority. Preparation inside one ticket belongs to `implement`, through [implementation preparation](../system/references/implementation-preparation.md).
+Order tickets by dependency, with uncertain or constraining work early. Tickets whose touched paths overlap are not independent: order them, move the shared change into an enabling ticket, or name an owner for the shared file. End the breakdown with a short parallel plan: the critical path, the first ready batch with shared contract tickets first, the owner of each hotspot, and a note when sequential work is cheaper. When several people or agents will build the milestone at the same time, read [parallel breakdown](references/parallel-breakdown.md).
+
+Record the breakdown in the project plan's work breakdown section, with a tracker link for each filed ticket or the reason it is not yet filed. Filing tickets in a tracker needs authority. Preparation inside one ticket belongs to `implement`, through [implementation preparation](../system/references/implementation-preparation.md).
 
 ## Everyday planning work
 
