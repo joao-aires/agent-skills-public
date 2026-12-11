@@ -24,12 +24,14 @@ Use this package when an accepted interface design needs React implementation: c
 
 ### Acquired sources
 
-| Skill | Source | Pin |
-| --- | --- | --- |
-| shadcn | shadcn-ui-ui | `6b600cf` |
-| tailwind-design-system | wshobson-agents | `46891e7` |
-| vercel-composition-patterns, vercel-react-best-practices | vercel-labs-agent-skills | `063bee9` |
+Each packaged skill keeps its upstream license: a license file, or the frontmatter license for the Vercel skills. `UPSTREAM-NOTICES.json` in the built package records adaptations.
+
+| Skill | Source | Pin | License |
+| --- | --- | --- | --- |
+| shadcn | shadcn-ui-ui | `6b600cf` | MIT |
+| tailwind-design-system | wshobson-agents | `46891e7` | MIT |
+| vercel-composition-patterns, vercel-react-best-practices | vercel-labs-agent-skills | `063bee9` | MIT |
 
 ## Maintenance
 
-Bump `plugin.json` when packaged content changes. Keep the skill descriptions as the selection surface: a new capability needs a description that says when to use it and when not to, not a route from another skill. Acquired skills stay pinned in `agent-depot.json`; update them through [upstream maintenance](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainers/upstreams.md) and never edit the upstream body.
+Bump the version in `plugin.json` when packaged content changes. Skill descriptions are the selection surface: a new capability needs a description that says when to use it and when not to, not a route from another skill. Acquired skills stay pinned in `agent-depot.json`; update them through [upstream snapshots](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainer-reference.md#upstream-snapshots) and never edit the upstream body.

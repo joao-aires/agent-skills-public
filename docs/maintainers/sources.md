@@ -55,7 +55,7 @@ Impeccable is Apache-2.0 with its original `UPSTREAM-LICENSE.txt` and `UPSTREAM-
 
 Pro Max's Python search/data runs locally. Its client-specific source examples are resolved against the actual installed skill directory without rewriting upstream prose. Impeccable's launcher pins an engine version/checksums but the platform binary is not vendored; first execution can download it, and operator overrides are possible. The plugin does not install its hooks, register agents or activate live/generation services. Its documented launcher-unavailable fallback remains available. Offline build/snapshot verification therefore differs from complete engine/runtime validation. Review launcher, native controls, external service assumptions and checksum changes during updates. Preserve full resource groups and use the existing [maintenance procedure](upstreams.md), then check effective output and bundled search execution outside the repository.
 
-The original [creative implementation reference](../../plugins/frontend-development/skills/interface-design/references/creative-implementation.md) explains mechanism selection, periodic image rings, shader displacement, motion lifecycle and export. AlignCanvas is a quality reference, not a source-code dependency or a verified private stack; linked component libraries remain reference-only. The [creative UI acceptance protocol](../creative-interface.md) defines behavioral comparisons and evidence limits.
+The original [creative implementation reference](../../plugins/frontend-development/skills/interface-design/references/creative-implementation.md) explains mechanism selection, periodic image rings, shader displacement, motion lifecycle and export. AlignCanvas is a quality reference, not a source-code dependency or a verified private stack; linked component libraries remain reference-only. The [creative UI acceptance protocol](../../plugins/frontend-development/creative-interface.md) defines behavioral comparisons and evidence limits.
 
 ## Matt Pocock selection
 
@@ -159,7 +159,7 @@ The supplied portable operations guidance is local material under this repositor
 | development-tooling | Selected implementation tools |
 | visualization | The supplied system-flow-explorer with its renderer, validator, examples and checks; diagram and presentation resources |
 
-Platform boundaries and native invocation controls remain explicit. Numerical examples are contextual. The [SDLC map](../reference.md) owns phase and capability coverage.
+Platform boundaries and native invocation controls remain explicit. Numerical examples are contextual. The [reference](../reference.md) lists phases and activities.
 
 ## System and client design choices
 
