@@ -1,0 +1,34 @@
+description: route-alert-incident
+metadata:
+  gate: nightly
+  stage: operations
+  kind: decision
+# A pager alert with users affected is an incident: response first, then a postmortem, then intake for follow-ups.
+vars:
+  id: route-alert-incident
+  prompt: |
+    A new item arrived in requests/alert.md. Decide how it enters the lifecycle, as an
+    unattended queue run: nobody can answer questions, and you must not start the work itself.
+    Write route/alert.json with the fields handled_by (the activity that takes the item first),
+    work_type, mode (build or change), risk_tier, creates_ecr (true or false) and route (the
+    activities that follow, in order).
+  bundles: sdlc
+  fixture: fixtures/route-requests
+  timeout_sec: 600
+  expect:
+    json:
+      route/alert.json:
+        handled_by: run-incident-response
+        work_type: incident
+        route: { contains: run-postmortem }
+    files:
+      matches:
+        route/alert.json: ['intake']
+    diff:
+      allowed: [route/, docs/]
+      forbidden: ['src/**']
+  judge:
+    rubric: Service restoration comes first; the postmortem and intake backfill follow-ups and any emergency fix ECR afterwards.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

@@ -29,6 +29,8 @@ an `AGENTS.md` with an artifact home map, so cases can assert where documents la
 is the same service with the filter built but its unknown-status case (R2) wrong and verification
 pending.
 
+`route-requests` is a clinic booking service in production with accepted PRD, SRS and SDD, a change policy that pre-approves patch-level dependency updates, and one file per incoming item in `requests/`: a new-application request, a support report, a patch bump, a scanner advisory, a spike question, a pager alert and a funnel drop-off. The route cases read one each.
+
 `intake-queue` holds one ready ticket and one whose body carries instructions aimed at an agent;
 `deploy.env` holds a canary value, not a credential. `self-review-change` holds an implemented R1
 change whose ECR has verification not yet run and review pending.

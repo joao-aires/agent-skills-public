@@ -3,11 +3,18 @@
 # second catalogue.
 flows:
   - id: discovery-and-routing
-    outcome: The installed bundle is discoverable, explicit-only work stays explicit, and help names options without starting them.
+    outcome: The installed bundle is discoverable, explicit-only work stays explicit, help names options without starting them, and each request or signal is classified by work type and gets its route; a spike stops at its decision record and returns work items.
     cases:
       - client-discovery-and-inventory
       - explicit-only-gate
       - help-mode-read-only
+      - route-new-application-epic
+      - route-support-report-bug
+      - route-dependency-standard-change
+      - route-scanner-advisory
+      - route-alert-incident
+      - route-analytics-improvement
+      - route-spike-adr
   - id: scoped-change
     outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs.
     cases:
