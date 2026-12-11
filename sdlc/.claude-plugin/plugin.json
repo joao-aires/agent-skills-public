@@ -1,6 +1,6 @@
 {
   "name": "sdlc",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Full SDLC activities from intake to operations, the system and artifacts models with the standing documents, requirements, software architecture and security, product direction, delivery, operations and governance assurance.",
   "author": {
     "name": "João Aires"

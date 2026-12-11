@@ -3,8 +3,8 @@ name: implement
 description: >-
   Activity that implements one agreed change or ticket in small verified increments and stops
   at a pushed change with green checks and every review comment settled. It prepares the work
-  inside the ticket, gets an independent review before pushing, watches the pipeline and
-  resolves review comments. Applies when work is ready to build, a ticket is picked up, the
+  inside the ticket, writes tests with the code, runs the change locally, loops through testing
+  and an independent review before pushing, watches the pipeline and resolves review comments. Applies when work is ready to build, a ticket is picked up, the
   discussion turns from what to build to building it, or someone asks to make the change.
 user-invocable: true
 metadata:
@@ -19,13 +19,15 @@ metadata:
 
 Implement the agreed slice in verified increments and stop at a pushed, green change with every review comment settled.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md) when client commands are missing, run [test](../test/SKILL.md) before the first increment, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and run [review](../review/SKILL.md) before pushing.
+Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md) when client commands are missing, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and read [verify before asking](references/verify-before-asking.md) before handing the change to [test](../test/SKILL.md) and [review](../review/SKILL.md).
 
 When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
 
 ## Establish the starting point
 
-Read the accepted requirements, design, affected code, tests and project commands. Identify the target revision or, in a non-versioned workspace, the file hashes and environment. If the accepted context is missing or contradictory, stop at the precise blocker instead of guessing.
+Read the accepted requirements, design, affected code, tests and project commands, including how to start the application locally. Identify the target revision or, in a non-versioned workspace, the file hashes and environment. If the accepted context is missing or contradictory, stop at the precise blocker instead of guessing.
+
+Read the planned verification with the acceptance cases: which tests, at which level, through which journeys, with which data and environments. When a change that needs more than a unit test arrives without that plan, draft it with [test design](../test/references/test-design.md) and record it before writing code.
 
 State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/deferral-ledger.md).
 
@@ -34,7 +36,7 @@ State the slice: what will be true afterward, what must not change and what is e
 Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
 
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
-2. **Test at the narrowest faithful seam.** Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim.
+2. **Write the tests with the code.** Add the planned tests for the behavior in the same increment, at the narrowest faithful seam. Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim; add integration or journey tests where the plan crosses a boundary.
 3. **Run the relevant checks as you go.** Use the project's actual typechecker, linter, test command or build. If a tool is unavailable, say so rather than pretending it ran.
 4. **Run the full relevant suite at the end.** Record failed, skipped and unavailable checks.
 5. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
@@ -45,17 +47,25 @@ When the authorized work contains independent slices, read [parallel increments]
 
 When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
 
-## Own the change through green
+## Run the change, then test and review it
 
-When this activity runs as a delegated context, it is the implementation delegate for one thread, and it owns the change from the first slice to a pushed branch with green checks and every review comment settled. The phase boundary is the context boundary: keep the pipeline watch and the comment resolution here, because they continue work already in this phase, and hand the result to testing as artifacts rather than as a summary.
+At the end of an increment, start the application locally with the project's documented commands (README, AGENTS.md, task runner or the setup record) and go straight into [test](../test/SKILL.md) without asking the user. Local runs, local test data and local browsers are in scope; deployments, writes to shared or external systems, messages and paid or production services are not, unless separately authorized. If the application cannot start, that is a finding to diagnose and repair, not a reason to stop silently.
 
-Testing is a separate phase and delegate with its own context. Local checks are fast feedback, not certification: a passing suite you wrote does not close the testing phase unless that phase runs inline without a separate context and records the limitation.
+Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then run review on the verified change. Implementation, testing and review are one unit: the user is asked once, when the change is verified. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
+
+When the host allows separate contexts, testing and review run as their own delegates and start from artifacts, not from this context; hand them the revision, the requirement IDs, the design and the planned verification. Local checks you wrote are fast feedback, not certification: without a separate testing context, run the testing pass inline and record that it shares context.
+
+When this activity runs as a delegated context, it is the implementation delegate for one thread and owns the change from the first slice to a pushed branch with green checks and every review comment settled. Keep the pipeline watch and the comment resolution here, because they continue work already in this phase.
 
 ## Review before pushing
 
-Run [review](../review/SKILL.md) on the diff before pushing, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the checks already run and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
+Run [review](../review/SKILL.md) on the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
 
-Use [test](../test/SKILL.md) for evidence gaps and [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision.
+Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing for the changed surface.
+
+## Ask once, when the change is verified
+
+When testing and review have settled, present what changed, how it was tested (commands, journeys, results and evidence) and what was not checked. Then ask whether to open the pull request or continue, or to change something. Do not ask between implementation, testing and review, and do not ask earlier unless a decision only the user can make blocks the work. When the request or work order already grants push and pull-request authority, that grant answers the question: report the same summary and continue.
 
 ## Record and commit
 
@@ -65,7 +75,7 @@ Keep one small, append-only block in the change record or pull-request descripti
 
 ## Watch the pipeline to green
 
-When the change is pushed, watch the pipeline here. Read the failing step's output rather than the whole run, and quote the line that supports the diagnosis: a long log is not evidence, the failing assertion is. Do not edit files another writer is holding.
+When the user agrees and the change is pushed, watch the pipeline here. Read the failing step's output rather than the whole run, and quote the line that supports the diagnosis: a long log is not evidence, the failing assertion is. Do not edit files another writer is holding.
 
 The pipeline reports each failing check, the actual cause and whether it is code, configuration, environment or a flaky check, with the log line that supports the claim. Fix code and configuration failures. Do not weaken a test, skip a check, widen a timeout or disable a rule to make a red check green: a check that now asserts less is not a passing check. Retry a flaky check once and record the retry.
 
@@ -88,9 +98,9 @@ After a fix, re-run the affected checks and the review pass for the changed surf
 
 ## Stopping point
 
-Stop when the change is committed and pushed, the checks are green at the pushed revision and every review comment is fixed, answered or escalated with a decision request. Return the branch and revision, the checks that passed, each comment's disposition, the remaining gaps and any open decision. Merge, deploy and publish remain separately authorized.
+Stop when the change is verified and reviewed, then committed and pushed once the user agrees, the checks are green at the pushed revision and every review comment is fixed, answered or escalated with a decision request. Return the branch and revision, how the change was tested, the checks that passed, each comment's disposition, the remaining gaps and any open decision. Merge, deploy and publish remain separately authorized.
 
-When there is no repository or no push authority, the work stops short of that point: report the reviewed local change and its checks, and name push as the missing step rather than calling the work complete. Suggest the next activity: `test` for the testing phase, then `release` when delivery is requested.
+When there is no repository or no push authority, the work stops short of that point: report the verified and reviewed local change and its checks, and name push as the missing step rather than calling the work complete. Suggest `release` when delivery is requested.
 
 ## Composition
 
