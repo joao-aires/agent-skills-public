@@ -14,6 +14,8 @@ Use `sdlc` when a coding agent should do scoped engineering work and leave recor
 | --- | --- | --- |
 | Activity | What work is requested, and where does it stop? | [`system`](skills/system/SKILL.md) and the [activity catalog](skills/system/references/catalog.md) |
 | Artifact | What durable output is produced, and what must it contain? | [`artifacts`](skills/artifacts/SKILL.md) and the [artifact catalog](skills/artifacts/references/catalog.md) |
+| Work type | What kind of work was asked for, and which route, depth and records follow? | [Work types](skills/system/references/work-types.md) and its [data](skills/system/references/work-types.json) |
+| Mode | Does the work build a baseline or change an accepted one? | [Work types](skills/system/references/work-types.md#mode-build-or-change-a-baseline) |
 | Standing document or change record | Does it describe the whole product or one change? | [Artifact catalog](skills/artifacts/references/catalog.md#standing-documents-and-change-records) |
 | Plane | What is the artifact's primary role? | [Artifact model](skills/artifacts/references/model.md) |
 | Home | Where does the authoritative copy live? | [Artifact homes](skills/artifacts/references/homes.md) |
@@ -112,10 +114,10 @@ The [activity catalog](skills/system/references/catalog.md) owns default results
 
 | Activity | Owns |
 | --- | --- |
-| `intake` | The outcome for one incoming request or ticket: ready, needs clarification, escalated, deferred or rejected, with a risk tier |
+| `intake` | The front door for every request, ticket or signal: the outcome (ready, needs clarification, escalated, deferred or rejected), the work type, mode, risk tier and route |
 | `setup` | Project foundations, commands and the artifact home map |
 | `define` | The product decision for a new product or large initiative, recorded in an accepted PRD: outcome, scope, first slice and milestone order |
-| `plan` | Rough milestones from the PRD, then, milestone by milestone, readiness and tickets in the work-order shape |
+| `plan` | For an epic only: rough milestones from the PRD, then, milestone by milestone, readiness and tickets in the work-order shape |
 | `analyze` | Testable requirements and observable acceptance in the SRS or ECR, by elicitation or synthesis |
 | `design` | Options and an accepted, limited or blocked design decision before code |
 | `implement` | A pushed change for one ticket, with green checks and every review comment settled |
@@ -163,6 +165,7 @@ The [activity catalog](skills/system/references/catalog.md) owns default results
 | Activity catalog, transitions, handoff matrix | `skills/system/references/catalog.md`, `transitions.md`, `handoff.md` |
 | Engagement state, delegation, dispatch | `skills/system/references/engagement-state.md`, `delegation.md`, `dispatch.md` |
 | Greenfield foundation path | [`skills/system/references/greenfield.md`](skills/system/references/greenfield.md) |
+| Work types, routes and signals | [`work-types.json`](skills/system/references/work-types.json), rendered into the [work-types reference](skills/system/references/work-types.md) and the artifact catalog's records by work type by `scripts/work_types.py` |
 | Factory ports | JSON Schemas in [`skills/system/references/ports/`](skills/system/references/ports/README.md), checked by `scripts/ports.py` |
 | Artifact types and their references | `skills/artifacts/references/types/`, listed in the generated [catalog](skills/artifacts/references/catalog.md) from `artifact-registry.json` |
 | Software types | [`skills/artifacts/references/software-types.md`](skills/artifacts/references/software-types.md) and one file per type |
@@ -172,11 +175,11 @@ The [activity catalog](skills/system/references/catalog.md) owns default results
 
 ## Reading paths
 
-1. **A ticket arrives:** `intake` decides the outcome and risk tier → `analyze` writes testable requirements → `design` when a consequential choice is open → `implement` → `review` and `test` → `release` when authorized.
-2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md): `define` sets the purpose in the PRD → `plan` drafts rough milestones → `analyze` and `design` write the proposed SRS, SDD and ADRs the first milestone needs → `setup` lays the foundations → `plan` answers "are we ready?" and cuts the milestone into tickets.
+1. **A request arrives:** `intake` decides the outcome, work type, mode and risk tier and returns the route → for a feature, `analyze` writes testable requirements → `design` → `implement` → `review` and `test` → `release` when authorized. A bug takes light analysis and design checks and goes to `fix`; it never needs `plan`.
+2. **A new product (an epic):** follow the [greenfield foundation path](skills/system/references/greenfield.md): `define` sets the purpose in the PRD → `plan` drafts rough milestones → `analyze` and `design` write the proposed SRS, SDD and ADRs the first milestone needs → `setup` lays the foundations → `plan` answers "are we ready?" and cuts the milestone into tickets.
 3. **A design decision:** read [software types](skills/artifacts/references/software-types.md) → compare options with the [option set](skills/design/references/option-set.md) → record the [design proposal](skills/artifacts/references/types/design-proposal.md) → validate and hand off through [design review](skills/design/references/design-review.md).
 4. **A repository document:** read the project's artifact home map → choose the type in the [artifact catalog](skills/artifacts/references/catalog.md) → follow its [type reference](skills/artifacts/references/types/README.md) → apply the [quality bar](skills/artifacts/references/quality-bar.md).
-5. **A defect or incident:** `fix` reproduces, repairs and verifies; `run-incident-response` stabilizes a live service, and `run-postmortem` records what was learned.
+5. **A signal from operation:** the activity that processes it, named in the [signals table](skills/system/references/work-types.md#signals-that-start-maintenance-work), turns it into work for `intake`. `run-incident-response` stabilizes a live service and `run-postmortem` records what was learned. Advisories, analytics and recurring causes go through their maintenance activity first.
 
 ## Boundaries
 

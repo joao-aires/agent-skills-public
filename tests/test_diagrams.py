@@ -104,5 +104,26 @@ class DiagramTests(unittest.TestCase):
             self.assertNotIn('business-strategy', diagram.render(), name)
 
 
+
+
+class ScenarioTests(unittest.TestCase):
+    def test_scenarios_follow_the_work_type_routes(self):
+        import figures
+        model = Model()
+        data = model.work_types()
+        steps = [('maintenance', 'support report', 'signal'), ('planning', 'intake', 'bug'),
+                 ('planning', 'plan', 'tickets')]
+        with self.assertRaises(ValueError):
+            figures.check_scenario(model, data, 'bad', ('bug',), steps)
+        with self.assertRaises(ValueError):
+            figures.check_scenario(model, data, 'bad', ('bug',), [('testing', 'fix', 'repair')])
+        figures.check_scenario(model, data, 'ok', ('bug',), [('implementation', 'fix', 'repair')])
+
+    def test_cycle_draws_one_ring_per_work_type(self):
+        cycle = DIAGRAMS['work-type-cycle'].render()
+        for work_type in Model().work_types()['work_types']:
+            self.assertIn(f'>{work_type["name"]}<', cycle)
+
+
 if __name__ == '__main__':
     unittest.main()

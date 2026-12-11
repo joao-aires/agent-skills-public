@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1076" width="880" height="1076" role="img" aria-labelledby="work-type-cycle-title work-type-cycle-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="work-type-cycle-title">The lifecycle as a cycle, with each work type's route</title>
+<desc id="work-type-cycle-desc">The seven SDLC phases form a ring, each labelled with its activities and the documents it writes. Intake sits in the center as the front door for every request. Each of the eight work types is a colored ring: a filled stop runs a phase fully, a hollow stop checks it and records the result, and a phase the ring passes without a stop is skipped. Dashed arrows return work to planning: an epic loops back to plan for each milestone, a spike returns new work items to intake, and an emergency fix and an incident return to intake for the backfilled record and follow-ups. Signals from operation enter at maintenance.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}.zs{stroke:#f6f8fa}.w0{stroke:#7a4fd6}.w0f{fill:#7a4fd6}.w1{stroke:#2f6fe4}.w1f{fill:#2f6fe4}.w2{stroke:#11808c}.w2f{fill:#11808c}.w3{stroke:#c4440f}.w3f{fill:#c4440f}.w4{stroke:#2b8a3e}.w4f{fill:#2b8a3e}.w5{stroke:#9a6400}.w5f{fill:#9a6400}.w6{stroke:#cc2a52}.w6f{fill:#cc2a52}.w7{stroke:#8a5a44}.w7f{fill:#8a5a44}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}.zs{stroke:#12171e}.w0{stroke:#a98bf0}.w0f{fill:#a98bf0}.w1{stroke:#7ea6ff}.w1f{fill:#7ea6ff}.w2{stroke:#3fc1cf}.w2f{fill:#3fc1cf}.w3{stroke:#ff8a5c}.w3f{fill:#ff8a5c}.w4{stroke:#5cc777}.w4f{fill:#5cc777}.w5{stroke:#e0a84a}.w5f{fill:#e0a84a}.w6{stroke:#ff7a98}.w6f{fill:#ff7a98}.w7{stroke:#c99a82}.w7f{fill:#c99a82}}</style>
+<defs><marker id="work-type-cycle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="work-type-cycle-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="work-type-cycle-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="1076" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">Work types and their routes</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">The cycle of phases, with each work type as a ring of stops</text>
+<circle cx="440" cy="452" r="250" class="zfill zone" stroke-width="1.4"/>
+<line x1="403.6" y1="376.3" x2="331.5" y2="226.8" class="ln" stroke-width="1" opacity="0.5"/>
+<line x1="476.4" y1="376.3" x2="548.5" y2="226.8" class="ln" stroke-width="1" opacity="0.5"/>
+<line x1="521.9" y1="433.3" x2="683.7" y2="396.4" class="ln" stroke-width="1" opacity="0.5"/>
+<line x1="505.7" y1="504.4" x2="635.5" y2="607.9" class="ln" stroke-width="1" opacity="0.5"/>
+<line x1="440.0" y1="536.0" x2="440.0" y2="702.0" class="ln" stroke-width="1" opacity="0.5"/>
+<line x1="374.3" y1="504.4" x2="244.5" y2="607.9" class="ln" stroke-width="1" opacity="0.5"/>
+<line x1="358.1" y1="433.3" x2="196.3" y2="396.4" class="ln" stroke-width="1" opacity="0.5"/>
+<defs><marker id="work-type-cycle-m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w0f"/></marker><marker id="work-type-cycle-m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w1f"/></marker><marker id="work-type-cycle-m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w2f"/></marker><marker id="work-type-cycle-m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w3f"/></marker><marker id="work-type-cycle-m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w4f"/></marker><marker id="work-type-cycle-m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w5f"/></marker><marker id="work-type-cycle-m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w6f"/></marker><marker id="work-type-cycle-m7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w7f"/></marker></defs>
+<path d="M440.0 216.0A236 236 0 0 1 670.1 504.5" class="w0" fill="none" stroke-width="5" stroke-linecap="round"/>
+<path d="M664.9 483.0A227 227 0 0 0 463.7 226.2" class="w0" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m0)"/>
+<circle cx="440.0" cy="216.0" r="7.5" class="w0f zs" stroke-width="2.5"/>
+<circle cx="624.5" cy="304.9" r="7.5" class="w0f zs" stroke-width="2.5"/>
+<circle cx="670.1" cy="504.5" r="7.5" class="w0f zs" stroke-width="2.5"/>
+<path d="M440.0 234.0A218 218 0 1 1 227.5 500.5" class="w1" fill="none" stroke-width="5" stroke-linecap="round"/>
+<circle cx="440.0" cy="234.0" r="6" class="zfill w1" stroke-width="3"/>
+<circle cx="610.4" cy="316.1" r="7.5" class="w1f zs" stroke-width="2.5"/>
+<circle cx="652.5" cy="500.5" r="7.5" class="w1f zs" stroke-width="2.5"/>
+<circle cx="534.6" cy="648.4" r="7.5" class="w1f zs" stroke-width="2.5"/>
+<circle cx="345.4" cy="648.4" r="7.5" class="w1f zs" stroke-width="2.5"/>
+<circle cx="227.5" cy="500.5" r="7.5" class="w1f zs" stroke-width="2.5"/>
+<path d="M440.0 252.0A200 200 0 1 1 245.0 496.5" class="w2" fill="none" stroke-width="5" stroke-linecap="round"/>
+<circle cx="440.0" cy="252.0" r="6" class="zfill w2" stroke-width="3"/>
+<circle cx="596.4" cy="327.3" r="6" class="zfill w2" stroke-width="3"/>
+<circle cx="635.0" cy="496.5" r="7.5" class="w2f zs" stroke-width="2.5"/>
+<circle cx="526.8" cy="632.2" r="7.5" class="w2f zs" stroke-width="2.5"/>
+<circle cx="353.2" cy="632.2" r="7.5" class="w2f zs" stroke-width="2.5"/>
+<circle cx="245.0" cy="496.5" r="7.5" class="w2f zs" stroke-width="2.5"/>
+<path d="M440.0 270.0A182 182 0 1 1 262.6 492.5" class="w3" fill="none" stroke-width="5" stroke-linecap="round"/>
+<circle cx="440.0" cy="270.0" r="6" class="zfill w3" stroke-width="3"/>
+<circle cx="582.3" cy="338.5" r="6" class="zfill w3" stroke-width="3"/>
+<circle cx="617.4" cy="492.5" r="6" class="zfill w3" stroke-width="3"/>
+<circle cx="519.0" cy="616.0" r="7.5" class="w3f zs" stroke-width="2.5"/>
+<circle cx="361.0" cy="616.0" r="7.5" class="w3f zs" stroke-width="2.5"/>
+<circle cx="262.6" cy="492.5" r="7.5" class="w3f zs" stroke-width="2.5"/>
+<path d="M440.0 288.0A164 164 0 1 1 280.1 488.5" class="w4" fill="none" stroke-width="5" stroke-linecap="round"/>
+<circle cx="440.0" cy="288.0" r="6" class="zfill w4" stroke-width="3"/>
+<circle cx="511.2" cy="599.8" r="7.5" class="w4f zs" stroke-width="2.5"/>
+<circle cx="368.8" cy="599.8" r="7.5" class="w4f zs" stroke-width="2.5"/>
+<circle cx="280.1" cy="488.5" r="7.5" class="w4f zs" stroke-width="2.5"/>
+<path d="M440.0 306.0A146 146 0 0 1 582.3 484.5" class="w5" fill="none" stroke-width="5" stroke-linecap="round"/>
+<path d="M575.7 470.7A137 137 0 0 0 454.3 315.8" class="w5" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m5)"/>
+<circle cx="440.0" cy="306.0" r="6" class="zfill w5" stroke-width="3"/>
+<circle cx="554.1" cy="361.0" r="6" class="zfill w5" stroke-width="3"/>
+<circle cx="582.3" cy="484.5" r="7.5" class="w5f zs" stroke-width="2.5"/>
+<path d="M495.5 567.3A128 128 0 0 1 339.9 372.2" class="w6" fill="none" stroke-width="5" stroke-linecap="round"/>
+<path d="M353.8 370.0A119 119 0 0 1 427.6 333.7" class="w6" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m6)"/>
+<circle cx="495.5" cy="567.3" r="7.5" class="w6f zs" stroke-width="2.5"/>
+<circle cx="384.5" cy="567.3" r="7.5" class="w6f zs" stroke-width="2.5"/>
+<circle cx="315.2" cy="480.5" r="7.5" class="w6f zs" stroke-width="2.5"/>
+<circle cx="339.9" cy="372.2" r="7.5" class="w6f zs" stroke-width="2.5"/>
+<path d="M366.8 382.4A101 101 0 0 1 429.4 351.6" class="w7" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m7)"/>
+<circle cx="354.0" cy="383.4" r="7.5" class="w7f zs" stroke-width="2.5"/>
+<text x="440" y="144" class="tx" font-size="15" font-weight="700" text-anchor="middle">Planning</text>
+<text x="440" y="163" class="tx" font-size="13" font-weight="600" text-anchor="middle">intake, define, plan</text>
+<text x="440" y="180" class="mu" font-size="13" font-weight="400" text-anchor="middle">PRD, project plan, work items, ECR opened</text>
+<text x="647.967" y="270.152" class="tx" font-size="15" font-weight="700" text-anchor="start">Requirements</text>
+<text x="647.967" y="289.152" class="tx" font-size="13" font-weight="600" text-anchor="start">analyze</text>
+<text x="647.967" y="306.152" class="mu" font-size="13" font-weight="400" text-anchor="start">SRS, or the ECR's requirements</text>
+<text x="647.967" y="323.152" class="mu" font-size="13" font-weight="400" text-anchor="start">section</text>
+<text x="699.331" y="495.191" class="tx" font-size="15" font-weight="700" text-anchor="start">Design</text>
+<text x="699.331" y="514.191" class="tx" font-size="13" font-weight="600" text-anchor="start">design</text>
+<text x="699.331" y="531.191" class="mu" font-size="13" font-weight="400" text-anchor="start">SDD views, API spec,</text>
+<text x="699.331" y="548.191" class="mu" font-size="13" font-weight="400" text-anchor="start">ADRs, security design</text>
+<text x="555.413" y="712.658" class="tx" font-size="15" font-weight="700" text-anchor="start">Implementation</text>
+<text x="555.413" y="731.658" class="tx" font-size="13" font-weight="600" text-anchor="start">implement, review</text>
+<text x="555.413" y="748.658" class="mu" font-size="13" font-weight="400" text-anchor="start">PR with code and document edits,</text>
+<text x="555.413" y="765.658" class="mu" font-size="13" font-weight="400" text-anchor="start">review findings</text>
+<text x="324.587" y="712.658" class="tx" font-size="15" font-weight="700" text-anchor="end">Testing</text>
+<text x="324.587" y="731.658" class="tx" font-size="13" font-weight="600" text-anchor="end">test</text>
+<text x="324.587" y="748.658" class="mu" font-size="13" font-weight="400" text-anchor="end">test evidence in the ECR, test plan</text>
+<text x="324.587" y="765.658" class="mu" font-size="13" font-weight="400" text-anchor="end">gates</text>
+<text x="180.669" y="503.691" class="tx" font-size="15" font-weight="700" text-anchor="end">Deployment</text>
+<text x="180.669" y="522.691" class="tx" font-size="13" font-weight="600" text-anchor="end">release</text>
+<text x="180.669" y="539.691" class="mu" font-size="13" font-weight="400" text-anchor="end">release notes</text>
+<text x="232.033" y="270.152" class="tx" font-size="15" font-weight="700" text-anchor="end">Maintenance</text>
+<text x="232.033" y="289.152" class="tx" font-size="13" font-weight="600" text-anchor="end">fix, improve, harden, run-*</text>
+<text x="232.033" y="306.152" class="mu" font-size="13" font-weight="400" text-anchor="end">incident records, postmortems,</text>
+<text x="232.033" y="323.152" class="mu" font-size="13" font-weight="400" text-anchor="end">reviews</text>
+<path d="M279.308 184.564 L309.18 234.28" class="ln" fill="none" stroke-width="2" marker-end="url(#work-type-cycle-arrow)" stroke-linejoin="round"/>
+<text x="275.308" y="144.564" class="tx" font-size="13" font-weight="700" text-anchor="end">signals from operation</text>
+<text x="275.308" y="162.564" class="mu" font-size="13" font-weight="400" text-anchor="end">monitoring, support,</text>
+<text x="275.308" y="178.564" class="mu" font-size="13" font-weight="400" text-anchor="end">advisories, analytics</text>
+<circle cx="440" cy="452" r="76" class="act" stroke-width="1.6"/>
+<text x="440" y="438" class="tx" font-size="17" font-weight="700" text-anchor="middle">intake</text>
+<text x="440" y="460" class="tx" font-size="13" font-weight="400" text-anchor="middle">front door for</text>
+<text x="440" y="477" class="tx" font-size="13" font-weight="400" text-anchor="middle">every request</text>
+<text x="24" y="814" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">WORK TYPES</text>
+<rect x="24" y="838" width="22" height="6" rx="3" class="w0f" stroke-width="0"/>
+<text x="54" y="846" class="tx" font-size="14" font-weight="700" text-anchor="start">Epic</text>
+<text x="54" y="865" class="mu" font-size="13" font-weight="400" text-anchor="start">define, analyze, design, then plan cuts tickets</text>
+<rect x="440" y="838" width="22" height="6" rx="3" class="w1f" stroke-width="0"/>
+<text x="470" y="846" class="tx" font-size="14" font-weight="700" text-anchor="start">Feature</text>
+<text x="470" y="865" class="mu" font-size="13" font-weight="400" text-anchor="start">a full change through every phase</text>
+<rect x="24" y="884" width="22" height="6" rx="3" class="w2f" stroke-width="0"/>
+<text x="54" y="892" class="tx" font-size="14" font-weight="700" text-anchor="start">Improvement</text>
+<text x="54" y="911" class="mu" font-size="13" font-weight="400" text-anchor="start">improve or harden: light requirements, real design</text>
+<rect x="440" y="884" width="22" height="6" rx="3" class="w3f" stroke-width="0"/>
+<text x="470" y="892" class="tx" font-size="14" font-weight="700" text-anchor="start">Bug</text>
+<text x="470" y="911" class="mu" font-size="13" font-weight="400" text-anchor="start">reproduce, impact check, fix, regression test</text>
+<rect x="24" y="930" width="22" height="6" rx="3" class="w4f" stroke-width="0"/>
+<text x="54" y="938" class="tx" font-size="14" font-weight="700" text-anchor="start">Standard change</text>
+<text x="54" y="957" class="mu" font-size="13" font-weight="400" text-anchor="start">routine and pre-approved: no ECR</text>
+<rect x="440" y="930" width="22" height="6" rx="3" class="w5f" stroke-width="0"/>
+<text x="470" y="938" class="tx" font-size="14" font-weight="700" text-anchor="start">Spike</text>
+<text x="470" y="957" class="mu" font-size="13" font-weight="400" text-anchor="start">stops at a decision; returns new work items</text>
+<rect x="24" y="976" width="22" height="6" rx="3" class="w6f" stroke-width="0"/>
+<text x="54" y="984" class="tx" font-size="14" font-weight="700" text-anchor="start">Emergency fix</text>
+<text x="54" y="1003" class="mu" font-size="13" font-weight="400" text-anchor="start">ship first, postmortem, backfilled ECR</text>
+<rect x="440" y="976" width="22" height="6" rx="3" class="w7f" stroke-width="0"/>
+<text x="470" y="984" class="tx" font-size="14" font-weight="700" text-anchor="start">Incident</text>
+<text x="470" y="1003" class="mu" font-size="13" font-weight="400" text-anchor="start">restore service; returns bugs and fixes</text>
+<circle cx="31" cy="1030" r="6.5" class="lnf"/>
+<text x="44" y="1035" class="mu" font-size="13" font-weight="400" text-anchor="start">runs the phase fully</text>
+<circle cx="203.70000000000002" cy="1030" r="5.5" class="bg ln" stroke-width="2.5"/>
+<text x="216.7" y="1035" class="mu" font-size="13" font-weight="400" text-anchor="start">checks it and records the result</text>
+<path d="M450 1030 L478 1030" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-arrow)" stroke-linejoin="round"/>
+<text x="484" y="1035" class="mu" font-size="13" font-weight="400" text-anchor="start">returns to planning</text>
+<text x="24" y="1060" class="mu" font-size="13" font-weight="400" text-anchor="start">A ring that passes a phase without a stop skips it. Read clockwise from planning.</text>
+</svg>

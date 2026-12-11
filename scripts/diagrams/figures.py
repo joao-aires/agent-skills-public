@@ -330,60 +330,6 @@ def lifecycle_threads(m):
 
 
 # ----------------------------------------------------------------------------------------------
-def starting_situations(m):
-    d = Diagram('starting-situations', W, 800, 'Starting situations',
-                'Six common starting situations from the SDLC guide, the activities each passes through, the '
-                'methods it consults and where it stops.')
-    d.heading('Starting situations', 'Reuse accepted context; reopen only the decisions affected')
-    s = m.skill
-    rows = [
-        ('Company product request',
-         [s('intake'), s('analyze'), s('design'), s('implement'), s('test'), s('review'), s('release')], '→',
-         [s('product-direction'), s('requirements-engineering')], 'each activity at its own point; later ones as authorized'),
-        ('Refactor or rearchitecture', [s('analyze'), s('design'), s('implement')], '→',
-         [s('software-architecture'), s('domain-modeling')], 'compatible increments with rollback and checks'),
-        ('Agent-assisted feature or new app', [s('plan'), s('analyze'), s('design'), s('implement')], '→',
-         [s('product-direction')], 'each activity at its own point; a new product takes the greenfield path'),
-        ('Known bug or narrow change', [s('fix')], '→', [s('diagnosing-bugs')],
-         'reproduced, repaired and verified; no new specification'),
-        ('Incident or operational drift', [s('run-incident-response'), s('run-postmortem'), s('improve')], '→',
-         [s('testing-resilience')], 'service restored, learning recorded; follow-up only when warranted'),
-        ('Exploration, security review or architecture question', [s('harden'), s('review')], 'or',
-         [s('research'), s('software-security'), s('software-architecture')], 'the requested analysis; no implementation'),
-    ]
-    rx = 252
-    y = 82
-    for i, (title, acts, sep, meths, stop) in enumerate(rows):
-        title_lines = wrap(title, 15, rx - L - 30, 700)
-        stop_lines = wrap('Stops at: ' + stop, 13, R - rx - 8)
-        h = 18 + 26 + 10 + 26 + 10 + 18 * len(stop_lines) + 8
-        if i % 2 == 0:
-            d.rect(L, y, R - L, h, 'zfill', r=6, stroke=0)
-        d.lines(L + 12, y + 28, title_lines, 15, 'tx', 'start', 700, step=19)
-        x = rx
-        sep_w = 18 if sep == '→' else 26
-        for k, a in enumerate(acts):
-            w = d.pill(x, y + 12, a, chip_class(m, a), CHIP, 26, 10)
-            if k < len(acts) - 1:
-                if sep == '→':
-                    d.line([(x + w + 2, y + 25), (x + w + sep_w - 2, y + 25)], width=1.3)
-                else:
-                    d.text(x + w + sep_w / 2, y + 30, 'or', 13, 'mu', 'middle')
-            x += w + sep_w
-            if x > R + 1:
-                d.fit_errors.append(f'starting-situations: row "{title}" overflows')
-        d.text(rx, y + 67, 'consults', 13, 'mu')
-        x = rx + 62
-        for a in meths:
-            x += d.pill(x, y + 48, a, chip_class(m, a), CHIP, 26, 10) + 8
-        d.lines(rx, y + 98, stop_lines, 13, 'tx', step=18)
-        y += h + 6
-    d.text(L, y + 16, 'Work from a factory queue enters through intake first.', 13, 'mu')
-    d.legend(L, y + 34, [('act', 'activity'), ('met', 'method'), ('up', 'upstream method')])
-    d.h = int(y + 62)
-    return d
-
-
 # ----------------------------------------------------------------------------------------------
 def roles_lifecycle(m):
     matrix = m.roles()
@@ -771,19 +717,305 @@ def strategy_cycle(m):
     return d
 
 
+# ----------------------------------------------------------------------------------------------
+def arc_path(cx, cy, r, a1, a2, clockwise=True):
+    """SVG arc from angle a1 to a2 (degrees, 0 = east, clockwise positive)."""
+    x1, y1 = cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1))
+    x2, y2 = cx + r * math.cos(math.radians(a2)), cy + r * math.sin(math.radians(a2))
+    span = (a2 - a1) % 360 if clockwise else (a1 - a2) % 360
+    return (f'M{x1:.1f} {y1:.1f}A{r:g} {r:g} 0 {1 if span > 180 else 0} {1 if clockwise else 0} '
+            f'{x2:.1f} {y2:.1f}')
+
+
+def phase_activities_in_routes(m, data, phase):
+    """sdlc activities whose metadata places them in `phase` and that a route or signal uses."""
+    used = {s['activity'] for w in data['work_types'] for s, _ in steps_of(w)}
+    used |= {n for s in data['signals'] for n in s['processed_by']}
+    return [a for a in m.phase_activities(phase) if a in used]
+
+
+def steps_of(work_type):
+    for item in work_type['route']:
+        if 'for_each' in item:
+            for step in item['steps']:
+                yield step, item['for_each']
+        else:
+            yield item, None
+
+
+def work_type_cycle(m):
+    data = m.work_types()
+    types = data['work_types']
+    d = Diagram('work-type-cycle', W, 1000, 'The lifecycle as a cycle, with each work type\'s route',
+                'The seven SDLC phases form a ring, each labelled with its activities and the documents it writes. '
+                'Intake sits in the center as the front door for every request. Each of the eight work types is a '
+                'colored ring: a filled stop runs a phase fully, a hollow stop checks it and records the result, and '
+                'a phase the ring passes without a stop is skipped. Dashed arrows return work to planning: an '
+                'epic loops back to plan for each milestone, a spike returns new work items to intake, and an '
+                'emergency fix and an incident return to intake for the backfilled record and follow-ups. Signals '
+                'from operation enter at maintenance.')
+    d.heading('Work types and their routes', 'The cycle of phases, with each work type as a ring of stops')
+    cx, cy = 440, 452
+    zone, outer, step = 250, 236, 18
+    radii = [outer - i * step for i in range(len(types))]
+    n = len(PHASES)
+    angle = [-90 + i * 360 / n for i in range(n)]
+
+    d.raw(f'<circle cx="{cx}" cy="{cy}" r="{zone}" class="zfill zone" stroke-width="1.4"/>')
+    for a in angle:
+        b = math.radians(a - 180 / n)
+        d.raw(f'<line x1="{cx + 84 * math.cos(b):.1f}" y1="{cy + 84 * math.sin(b):.1f}" '
+              f'x2="{cx + zone * math.cos(b):.1f}" y2="{cy + zone * math.sin(b):.1f}" class="ln" '
+              f'stroke-width="1" opacity="0.5"/>')
+
+    # markers for the dashed returns, one per work-type color
+    d.raw('<defs>' + ''.join(
+        f'<marker id="work-type-cycle-m{k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" '
+        f'markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="w{k}f"/></marker>'
+        for k in range(len(types))) + '</defs>')
+
+    for k, work_type in enumerate(types):
+        r = radii[k]
+        depth = m.depth(work_type)
+        stops = [i for i, phase in enumerate(PHASES) if depth[phase]]
+        a1, a2 = angle[stops[0]], angle[stops[-1]]
+        if len(stops) > 1:
+            d.raw(f'<path d="{arc_path(cx, cy, r, a1, a2)}" class="w{k}" fill="none" stroke-width="5" '
+                  f'stroke-linecap="round"/>')
+        if work_type.get('returns_to'):
+            target = angle[PHASES.index(m.route_phase({'activity': work_type['returns_to']['activity']}))]
+            back = (a2 - target) % 360 <= (target - a2) % 360
+            rr = r - 9
+            start = a2 - 5 if back else a2 + 5
+            end = target + 6 if back else target - 6
+            d.raw(f'<path d="{arc_path(cx, cy, rr, start, end, clockwise=not back)}" class="w{k}" fill="none" '
+                  f'stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m{k})"/>')
+        for i in stops:
+            x, y = cx + r * math.cos(math.radians(angle[i])), cy + r * math.sin(math.radians(angle[i]))
+            if depth[PHASES[i]] == 'full':
+                d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" class="w{k}f zs" stroke-width="2.5"/>')
+            else:
+                d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" class="zfill w{k}" stroke-width="3"/>')
+
+    # phase labels outside the ring
+    label_r = zone + 16
+    for i, phase in enumerate(PHASES):
+        a = math.radians(angle[i])
+        c, s = math.cos(a), math.sin(a)
+        x, y = cx + label_r * c, cy + label_r * s
+        anchor = 'middle' if abs(c) < 0.3 else ('start' if c > 0 else 'end')
+        if phase == 'maintenance':
+            maintenance = m.select('sdlc', 'activity', 'maintenance')
+            named = [m.skill(n, 'activity', 'sdlc') for n in ('fix', 'improve', 'harden')]
+            if not all(n in maintenance for n in named) or not any(n.startswith('run-') for n in maintenance):
+                raise ValueError('maintenance label no longer matches the maintenance activities')
+            acts = ', '.join(named) + ', run-*'
+        else:
+            acts = ', '.join(phase_activities_in_routes(m, data, phase))
+        width = 300 if anchor == 'middle' else (R - x if anchor == 'start' else x - L)
+        width = min(width, 300 if anchor == 'middle' else 230)
+        writes = wrap(data['phases'][phase]['writes'], 13, width)
+        acts_lines = wrap(acts, 13, width, 600)
+        block = 19 + 17 * (len(acts_lines) + len(writes))
+        if s < -0.9:
+            top = y - block - 4
+        elif s > 0.5:
+            top = y + 6
+        else:
+            top = y - block / 2 + 4
+        d.text(x, top + 15, phase.capitalize(), 15, 'tx', anchor, 700, limit=width)
+        yy = d.lines(x, top + 34, acts_lines, 13, 'tx', anchor, 600, step=17, limit=width)
+        d.lines(x, yy, writes, 13, 'mu', anchor, step=17, limit=width)
+
+    # signals entering at maintenance
+    a = math.radians(-121)
+    x1, y1 = cx + (zone + 62) * math.cos(a), cy + (zone + 62) * math.sin(a)
+    x2, y2 = cx + (zone + 4) * math.cos(a), cy + (zone + 4) * math.sin(a)
+    d.line([(x1, y1), (x2, y2)], width=2)
+    d.text(x1 - 4, y1 - 40, 'signals from operation', 13, 'tx', 'end', 700)
+    d.lines(x1 - 4, y1 - 22, ['monitoring, support,', 'advisories, analytics'], 13, 'mu', 'end', step=16)
+
+    # intake in the center
+    intake = m.skill('intake', 'activity', 'sdlc')
+    d.raw(f'<circle cx="{cx}" cy="{cy}" r="76" class="act" stroke-width="1.6"/>')
+    d.text(cx, cy - 14, intake, 17, 'tx', 'middle', 700)
+    d.lines(cx, cy + 8, ['front door for', 'every request'], 13, 'tx', 'middle', step=17)
+
+    # legend: one row per work type
+    y = cy + zone + 112
+    d.section(L, y, 'Work types')
+    col = (R - L) / 2
+    for k, work_type in enumerate(types):
+        x0, y0 = L + (k % 2) * col, y + 20 + (k // 2) * 46
+        d.rect(x0, y0 + 4, 22, 6, f'w{k}f', r=3, stroke=0)
+        d.text(x0 + 30, y0 + 12, work_type['name'], 14, 'tx', 'start', 700)
+        d.text(x0 + 30, y0 + 31, work_type['summary'], 13, 'mu', limit=col - 40)
+    y += 20 + 4 * 46 + 6
+    x = L
+    d.raw(f'<circle cx="{x + 7}" cy="{y + 6}" r="6.5" class="lnf"/>')
+    d.text(x + 20, y + 11, 'runs the phase fully', 13, 'mu')
+    x += 20 + text_width('runs the phase fully', 13) + 24
+    d.raw(f'<circle cx="{x + 7}" cy="{y + 6}" r="5.5" class="bg ln" stroke-width="2.5"/>')
+    d.text(x + 20, y + 11, 'checks it and records the result', 13, 'mu')
+    x += 20 + text_width('checks it and records the result', 13) + 24
+    d.line([(x, y + 6), (x + 28, y + 6)], dash='5 4')
+    d.text(x + 34, y + 11, 'returns to planning', 13, 'mu')
+    d.text(L, y + 36, 'A ring that passes a phase without a stop skips it. Read clockwise from planning.', 13, 'mu')
+    d.h = int(y + 52)
+    return d
+
+
+# Static versions of the scenario explorer. Each step is (lane, label, output); a label that names a
+# skill is checked against its metadata and the work types' routes.
+LANES = ('strategy',) + PHASES
+SCENARIOS = {
+    'scenario-new-application': (
+        'New application', ('epic', 'feature'),
+        'Strategy hands an epic to intake; define and plan set the scope and milestones; each milestone is '
+        'analyzed, designed and cut into tickets that run in parallel; operation feeds new work back.',
+        [('strategy', 'strategy', 'roadmap bet'), ('planning', 'intake', 'epic, build mode'),
+         ('planning', 'define', 'PRD'), ('planning', 'plan', 'rough milestones'),
+         ('requirements', 'analyze', 'SRS for the milestone'), ('design', 'design', 'SDD, API spec, ADRs'),
+         ('planning', 'plan', 'readiness, tickets'), ('planning', 'intake', 'ticket ready, R1'),
+         ('implementation', 'implement', 'PR'), ('testing', 'test', 'test evidence'),
+         ('implementation', 'review', 'findings'), ('deployment', 'release', 'release notes'),
+         ('maintenance', 'operate', 'signals')],
+        [(4, 11, 'for each milestone'), (7, 11, 'for each ticket, in parallel')]),
+    'scenario-bug': (
+        'Bug from a customer', ('bug',),
+        'A support report becomes a bug. Analysis reproduces it and names the violated requirement; design '
+        'usually records no impact; the fix ships with a regression test. No plan is involved.',
+        [('maintenance', 'support report', 'signal'), ('planning', 'intake', 'bug, R1'),
+         ('requirements', 'analyze', 'light: reproduction, REQ'), ('design', 'design', 'light: no design impact'),
+         ('implementation', 'fix', 'repair, regression test'), ('testing', 'test', 'test evidence'),
+         ('implementation', 'review', 'findings'), ('deployment', 'release', 'release note')], []),
+    'scenario-incident': (
+        'Incident', ('incident', 'emergency-fix'),
+        'Monitoring raises an incident. Service is restored first, with an emergency fix; the postmortem then '
+        'sends the backfilled record and its follow-ups through intake.',
+        [('maintenance', 'alert', 'signal'), ('maintenance', 'run-incident-response', 'incident record'),
+         ('implementation', 'fix', 'hotfix PR'), ('testing', 'test', 'smoke tests'),
+         ('deployment', 'release', 'hotfix release'), ('maintenance', 'run-postmortem', 'postmortem'),
+         ('planning', 'intake', 'backfilled ECR, follow-ups')], []),
+    'scenario-security-advisory': (
+        'Security advisory', ('standard-change',),
+        'A scanner flags a vulnerable dependency. Security maintenance assesses exposure; a routine upgrade is a '
+        'standard change with no ECR, and an exploited one would be an emergency fix.',
+        [('maintenance', 'advisory', 'signal'), ('maintenance', 'run-security-maintenance', 'exposure assessment'),
+         ('planning', 'intake', 'standard change, R0'), ('implementation', 'implement', 'upgrade PR'),
+         ('testing', 'test', 'test evidence'), ('implementation', 'review', 'approval'),
+         ('deployment', 'release', 'release note')], []),
+}
+
+
+def check_scenario(m, data, name, type_ids, steps):
+    """Each named activity sits in the lane its route or metadata gives it, and belongs to a route or signal."""
+    by_id = {w['id']: w for w in data['work_types']}
+    route_phases, allowed = {}, set()
+    for type_id in type_ids:
+        work_type = by_id[type_id]
+        for step, _ in steps_of(work_type):
+            route_phases.setdefault(step['activity'], set()).add(m.route_phase(step))
+            allowed.add(step['activity'])
+        if work_type.get('returns_to'):
+            allowed.add(work_type['returns_to']['activity'])
+    signals = {n for s in data['signals'] for n in s['processed_by']}
+    for lane, label, _ in steps:
+        if label in m.skills:
+            row = m.skills[label]
+            if row['plugin'] != 'sdlc' or label not in allowed | signals:
+                raise ValueError(f'{name}: {label} is not on the {"/".join(type_ids)} route or a signal path')
+            phases = route_phases.get(label) or {row['phase']}
+            if lane not in phases:
+                raise ValueError(f'{name}: {label} drawn in {lane}, but its route puts it in {sorted(phases)}')
+            m.skill(label)
+        elif lane not in ('strategy', 'maintenance'):
+            raise ValueError(f'{name}: {label!r} is neither a skill nor a signal in the strategy or maintenance lane')
+
+
+def scenario(m, name):
+    data = m.work_types()
+    title, type_ids, note, steps, groups = SCENARIOS[name]
+    check_scenario(m, data, name, type_ids, steps)
+    color = [w['id'] for w in data['work_types']].index(type_ids[0])
+    names = ', '.join(by['name'].lower() for by in data['work_types'] if by['id'] in type_ids)
+    d = Diagram(name, W, 800, f'Scenario: {title}',
+                f'{note} Lanes are strategy and the seven SDLC phases; the numbered path runs left to right '
+                f'through the lanes in which each step works: ' + ', then '.join(label for _, label, _ in steps)
+                + '.')
+    d.heading(title, f'Work type: {names}')
+    lw, top, rh = 132, 80, 40
+    n = len(steps)
+    cw = (R - L - lw) / n
+    for i, lane in enumerate(LANES):
+        y = top + i * rh
+        if i % 2 == 0:
+            d.rect(L, y, R - L, rh, 'zfill', r=0, stroke=0)
+        d.text(L + 10, y + rh / 2 + 5, lane.capitalize(), 14, 'tx', 'start', 600)
+    bottom = top + len(LANES) * rh
+
+    def X(k):
+        return L + lw + k * cw + cw / 2
+
+    def Y(lane):
+        return top + LANES.index(lane) * rh + rh / 2
+
+    for gi, (a, b, label) in enumerate(groups):
+        x1, x2 = L + lw + a * cw + 3, L + lw + (b + 1) * cw - 3
+        y1, y2 = top + 3 + gi * 5, bottom - 3 - gi * 5
+        d.raw(f'<rect x="{x1:.1f}" y="{y1:.1f}" width="{x2 - x1:.1f}" height="{y2 - y1:.1f}" rx="8" '
+              f'class="w{color}" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>')
+        d.text(x1 + 6, y1 + 16, label, 13, f'w{color}f', 'start', 700)
+    if groups:
+        # faint copies of the innermost group's path: the same steps run for several items at once
+        a, b, _ = groups[-1]
+        for offset in (7, 14):
+            ghost = ' L'.join(f'{X(k) + offset:.1f} {Y(steps[k][0]) + offset * 0.4:.1f}' for k in range(a, b + 1))
+            d.raw(f'<path d="M{ghost}" class="w{color}" fill="none" stroke-width="2" opacity="0.35"/>')
+    points = ' L'.join(f'{X(k):.1f} {Y(lane):.1f}' for k, (lane, _, _) in enumerate(steps))
+    d.raw(f'<path d="M{points}" class="w{color}" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
+    for k, (lane, label, _) in enumerate(steps):
+        x, y = X(k), Y(lane)
+        d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" class="w{color}f"/>')
+        d.text(x, y + 4.5, str(k + 1), 13, 'bg', 'middle', 700)
+    # numbered steps below the lanes, in two columns
+    y = bottom + 30
+    half = math.ceil(n / 2)
+    colw = (R - L) / 2
+    for column in range(2):
+        rows = list(enumerate(steps))[column * half:(column + 1) * half]
+        if not rows:
+            continue
+        x0 = L + column * colw
+        name_w = max(text_width(label, 13, 700) for _, (_, label, _) in rows) + 12
+        for k, (lane, label, output) in rows:
+            y0 = y + (k - column * half) * 22
+            d.text(x0 + 10, y0, f'{k + 1}', 13, 'mu', 'middle', 700)
+            d.text(x0 + 26, y0, label, 13, 'tx', 'start', 700)
+            d.text(x0 + 26 + name_w, y0, output, 13, 'mu', limit=colw - 36 - name_w)
+    y += half * 22
+    d.lines(L, y + 6, wrap(note, 13, R - L), 13, 'mu', step=18)
+    d.h = int(y + 6 + 18 * len(wrap(note, 13, R - L)) + 4)
+    return d
+
+
 FIGURES = {
     'conditor-overview': conditor_overview,
     'lifecycle-intake': lifecycle_intake,
     'lifecycle-cycle': lifecycle_cycle,
     'lifecycle-threads': lifecycle_threads,
     'strategy-cycle': strategy_cycle,
-    'starting-situations': starting_situations,
     'roles-lifecycle': roles_lifecycle,
     'artifacts-planes': artifacts_planes,
     'skill-anatomy': skill_anatomy,
     'capabilities-connect': capabilities_connect,
     'factory-fit': factory_fit,
     'repo-map': repo_map,
+    'work-type-cycle': work_type_cycle,
+    'scenario-new-application': lambda m: scenario(m, 'scenario-new-application'),
+    'scenario-bug': lambda m: scenario(m, 'scenario-bug'),
+    'scenario-incident': lambda m: scenario(m, 'scenario-incident'),
+    'scenario-security-advisory': lambda m: scenario(m, 'scenario-security-advisory'),
 }
 
 RETIRED = re.compile(r'(?<![\w-])(refine|develop|write-spec|code-review|guide-[a-z-]+|design-system|'

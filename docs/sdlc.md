@@ -16,7 +16,7 @@ Every phase starts by checking its inputs, deciding what work is needed and iden
 
 | Part of the cycle diagram | How it contributes |
 | --- | --- |
-| Product, strategy and `intake` | Product direction and strategy select users, problems, priorities and success signals; `intake` decides whether a request is ready to enter |
+| Product, strategy and `intake` | Product direction and strategy select users, problems, priorities and success signals; `intake` decides whether a request is ready to enter, classifies its work type and returns its route |
 | Phases | Each phase lists the activities whose metadata places them there, so the labels follow the skills |
 | Maintenance | `fix`, `improve`, `harden` and `run-dependency-maintenance` are maintenance work (corrective, perfective or adaptive, and preventive) and also start during delivery when a defect, weakness or due update turns up. `run-product-feedback-analysis` turns post-release evidence into input for product decisions, and `run-compliance-assessment` gives periodic assurance and can also run before a release or at design time |
 | Review gate | `review` closes implementation before merge; it sits on the step to testing, not inside it |
@@ -30,33 +30,40 @@ Reuse accepted decisions, contracts, instructions and evidence, and update their
 | Need or missing outcome | Entry point |
 | --- | --- |
 | Business direction | `business-strategy` |
-| Product direction, priority or first slice | [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) |
+| Product definition: users, scope, first slice and the PRD | [define](../plugins/sdlc/skills/define/SKILL.md), supported by [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) |
 | Engineering requirements and acceptance | [analyze](../plugins/sdlc/skills/analyze/SKILL.md), supported by [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) when substantive |
 | Architecture, user experience or a contract | `design`, with `software-architecture`, `interface-design` or `backend-design` expertise when applicable |
-| Milestones, milestone readiness or tickets | `plan` |
+| Milestones, milestone readiness or tickets for an epic | `plan` |
 | Ordering the work inside one ticket | Ask `implement` for an implementation breakdown |
 | Build an already-defined change | `implement` |
-| A request or ticket that may enter delivery | `intake` |
+| Any request, ticket or signal that may enter delivery | `intake`, which returns the work type and route |
 | Behavior checks and change assessment | `test` for evidence and `review` for code findings |
 | Delivery readiness or a named authorized deployment | `release` |
 | A live incident or restoration | [run-incident-response](../plugins/sdlc/skills/run-incident-response/SKILL.md), with recovery expertise as applicable |
 | Proactive improvement or upkeep | `improve`, `run-dependency-maintenance`, `run-operations-review`, `run-security-maintenance`, with [observability and monitoring](../plugins/sdlc/skills/software-architecture/references/observability-and-monitoring.md) as supporting detail |
 | Project foundations or activity selection | `setup`, `system` |
 
-## Starting situations
+## Work types and their routes
 
-![The six starting situations in the table below, with the activities each passes through, the methods it consults and where it stops](images/starting-situations.svg)
+`intake` classifies each request by [work type](concepts.md#work-types-what-kind-of-work-and-its-route) and returns the route: which activities run, at what depth, and which artifacts they create or update. Reuse accepted context and reopen only the decisions a route affects. The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns every route; the scenarios below show four of them.
 
-The same capabilities serve full applications and bounded changes. Reuse accepted context and reopen only affected decisions. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. A bug fix starts with reproduction. An incident starts with response and recovery, not product planning.
+| Starting situation | Work type | Route and stopping points |
+| --- | --- | --- |
+| New application or roadmap bet | Epic | `intake` → `define` (PRD) → `plan` (rough milestones) → per milestone `analyze`, `design` and `plan` (readiness and tickets); each ticket returns to `intake`. A new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) |
+| Company product request that fits one ticket | Feature | `intake` → `analyze` → `design` → `implement` → `test` → `review` → `release` as authorized; change mode edits the SRS and SDD in place |
+| Refactor, performance or hardening | Improvement | `analyze` the quality goal and preserved contracts → `design` the migration boundary → `improve` or `harden` in compatible increments with rollback and checks |
+| Customer report or known defect | Bug | Light `analyze` and `design` checks, then `fix` with a regression test. No `plan` |
+| Pre-approved routine change | Standard change | Confirm it is routine, then `implement` → `test` → `review` → `release`. No ECR |
+| Open technical question | Spike | Stops at an ADR, design section or prototype and returns new work items to `intake`. Nothing ships |
+| Live incident | Incident, then emergency fix | `run-incident-response` restores service; the postmortem sends the backfilled ECR and follow-ups through `intake` |
 
-| Starting situation | Typical work and stopping points |
-| --- | --- |
-| Company product request | Product direction sets priority → `intake` decides whether the ticket is ready → `analyze` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, `review` and `release` as authorized |
-| Refactor or rearchitecture | Inspect current behavior and maintenance pain → `analyze` the preserved contracts, migration constraints and outcome → `design` alternatives and migration boundary → authorized implementation in compatible increments with rollback and checks |
-| Agent-assisted feature or new app | Move through `define`, `plan`, `analyze`, `design` and `implement`, each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) |
-| Known bug or narrow change | Use `fix` to reproduce, repair and verify. No planning ceremony or new specification |
-| Incident, recovery or operational drift | Start with the matching operations activity and causal evidence. Turn confirmed learning into a requirement, design change or improvement only when warranted |
-| Exploration, security review or architecture question | Request research, `harden`, `review` or specialist expertise; stop at the requested analysis rather than beginning implementation |
+![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets that run in parallel](images/scenario-new-application.svg)
+
+![Bug from a customer: a support report goes through intake, light analysis and design checks, fix with a regression test, test, review and release, with no plan](images/scenario-bug.svg)
+
+![Incident: an alert goes to incident response, an emergency fix ships, then the postmortem sends the backfilled record and follow-ups through intake](images/scenario-incident.svg)
+
+![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a standard change with no ECR](images/scenario-security-advisory.svg)
 
 Direct strategy, design, documentation and specialist requests can end at their own useful results. People and trusted automation can request the same activities. The host supplies triggers, tools, credentials, limits and action scope. Implementation and testing iterate, and a passing test does not establish a deployment or recovery.
 

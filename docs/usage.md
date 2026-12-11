@@ -43,13 +43,17 @@ A plain request such as "Use test for the current change" works where selection 
 
 Each path is a composition, not a compulsory pipeline. Stop at the requested outcome.
 
-| Starting point | Typical path | Main artifacts |
+| Starting point | Work type and path | Main artifacts |
 | --- | --- | --- |
-| New application | The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `define` → `plan` for rough milestones → `analyze` → `design` → `setup` → `plan` for readiness → `implement` → `test` → `review` → `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
-| Queued ticket | `intake` → `analyze` when requirements are thin → `implement` → `test` → `review` | Intake outcome and risk tier, ECR, PR |
-| Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → `review` | Compact or full ECR, design proposal, PR |
-| Bug fix | Reproduce → `fix` → `test` → `review` | Compact ECR or commit/PR note, regression test |
-| Idea to implementation | `define` → `analyze` → `design` → `implement` → `test` → `review` | PRD, design proposal, ECR, README, tests |
+| New application | Epic, by the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `intake` → `define` → `plan` for rough milestones → `analyze` → `design` → `setup` → `plan` for readiness and tickets → each ticket through `intake`, `implement`, `test`, `review` and `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
+| Queued ticket | `intake` returns the work type and route; a ticket `plan` cut passes quickly → `implement` → `test` → `review` | Intake outcome, work type and risk tier, ECR, PR |
+| Existing feature | Feature, in change mode: `intake` → `analyze` → `design` → `implement` → `test` → `review` | ECR listing the in-place SRS and SDD edits, PR |
+| Bug fix | Bug: `intake` → light `analyze` and `design` checks → `fix` → `test` → `review`; no `plan` | Compact ECR with the root cause, regression test |
+| Dependency or security update | Standard change when routine and pre-approved; `run-security-maintenance` or `run-dependency-maintenance` first when a signal raised it | Work item and PR; no ECR |
+
+The [SDLC coverage](sdlc.md#work-types-and-their-routes) page shows the routes as scenario diagrams. This is the new-application route:
+
+![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets that run in parallel](images/scenario-new-application.svg)
 
 Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For a code change, use [review](../plugins/sdlc/skills/review/SKILL.md): it reports standards and spec findings and stops there. [test](../plugins/sdlc/skills/test/SKILL.md) owns verification evidence. Documents are checked by the activity that owns them, using [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) and the readiness checks in each artifact type reference.
 
@@ -74,6 +78,7 @@ Provide the outcome, relevant repository and context, constraints and the desire
 | --- | --- |
 | Compare design directions | Use design to compare three materially different saved-search directions for the web client and API, with wireframes, a contract sketch and the seam decision. |
 | Define a feature | Use analyze to define read-only saved-search sharing from this brief and the existing code. |
+| Define a product | Use define to write the PRD for the staff rostering bet: users, scope, first slice and success signals. |
 | Plan an initiative | Use plan to draft milestones for the accepted reporting PRD, with entry and exit criteria. |
 | Build defined work | Use implement for the agreed sharing behavior and acceptance criteria. |
 | Assess a PR | Use review for the supplied PR against the agreed behavior and appropriate checks. |

@@ -27,6 +27,7 @@ SYSTEM = ROOT / 'plugins/sdlc/skills/system/references'
 DATA = SYSTEM / 'work-types.json'
 REFERENCE = SYSTEM / 'work-types.md'
 CATALOG = artifact_registry.CATALOG
+CONCEPTS = ROOT / 'docs/concepts.md'
 WORK_ORDER = SYSTEM / 'ports/work-order.schema.json'
 # Reading order of the lifecycle phases (ISO/IEC/IEEE 12207 processes).
 PHASES = ('planning', 'requirements', 'design', 'implementation', 'testing', 'deployment', 'maintenance')
@@ -257,7 +258,8 @@ def blocks(data=None, known=None):
             rows.append((label, ', '.join(created.get(name, [])) or '–', ', '.join(updated.get(name, [])) or '–'))
     records = table(['Record', 'Created by', 'Updated by'], rows)
     return {REFERENCE: {'work-type-routes': routes, 'work-type-depth': depths, 'work-type-signals': signals},
-            CATALOG: {'work-type-records': records}}
+            CATALOG: {'work-type-records': records},
+            CONCEPTS: {'work-type-signals': signals}}
 
 
 def generate(path, bodies):
