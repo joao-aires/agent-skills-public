@@ -21,7 +21,7 @@ metadata:
 
 Define a product or a large initiative, and stop at an accepted [PRD](../artifacts/references/types/prd.md). Define owns the product decision: whether to pursue the work, for whom, the outcome, the scope, the first useful slice and the order of milestones. It writes no software requirements, design, milestone plan or code.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Requests reach define through `intake`, which routes a request too large for one ticket here. An accepted roadmap bet from strategy also arrives through intake.
+Read [system](../system/SKILL.md) for scope and stopping point. Requests reach define through `intake`, which classifies a request too large for one ticket as an epic and routes it here; an accepted roadmap bet from strategy arrives the same way. Define is the second step of the [epic route](../system/references/work-types.md#routes).
 
 When define takes over, say so: name the product or initiative as the focus, the PRD and section you will write, the mode and the expertise you draw on. The mode follows the documents, not the size of the idea:
 

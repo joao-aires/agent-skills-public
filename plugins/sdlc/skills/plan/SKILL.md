@@ -23,7 +23,7 @@ Plan the delivery of a product or a large initiative in rolling waves: draft rou
 
 Read [system](../system/SKILL.md) for scope and stopping point. The [project plan reference](../artifacts/references/types/project-plan.md) owns the shape of milestones, readiness answers and the ticket index; this skill owns how to reach them.
 
-When plan takes over, say so: name the focus (a milestone plan, a readiness answer or a breakdown), the document and section you will write (the project plan's milestone or work breakdown section) and the expertise you draw on. Whether to pursue the work, its scope, first slice and milestone order belong to `define` and the accepted [PRD](../artifacts/references/types/prd.md); plan sequences what the PRD has accepted. A single feature or bug never needs plan: ordering the work inside one ticket is part of `implement`.
+When plan takes over, say so: name the focus (a milestone plan, a readiness answer or a breakdown), the document and section you will write (the project plan's milestone or work breakdown section) and the expertise you draw on. Whether to pursue the work, its scope, first slice and milestone order belong to `define` and the accepted [PRD](../artifacts/references/types/prd.md); plan sequences what the PRD has accepted. Plan serves the [epic route](../system/references/work-types.md#routes) only. A single feature or bug never needs plan: ordering the work inside one ticket is part of `implement`.
 
 ## Choose the mode
 

@@ -37,6 +37,7 @@ python scripts/check_collection.py
 npm --prefix evals run lint
 python scripts/artifact_registry.py --check
 python scripts/ports.py --check
+python scripts/work_types.py --check
 python scripts/build_plugin_marketplaces.py --repository . --check
 python scripts/skill_map.py --inventory
 python scripts/skill_graph.py --check

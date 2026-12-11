@@ -22,6 +22,7 @@ Closes #
 | Links, names and inventories | `python scripts/check_collection.py` | |
 | Artifact registry | `python scripts/artifact_registry.py --check` | |
 | Factory ports | `python scripts/ports.py --check` | |
+| Work types | `python scripts/work_types.py --check` | |
 | Skill graph | `python scripts/skill_graph.py --check` | |
 | Packaging tests | `python -m unittest discover -s tests` | |
 | Eval lint | `npm --prefix evals run lint` | |
