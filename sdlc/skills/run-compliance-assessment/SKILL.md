@@ -12,14 +12,14 @@ user-invocable: true
 metadata:
   kind: activity
   domain: governance
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: both
 ---
 
 # Run compliance assessment
 
-Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment.
+Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment. It is periodic governance assurance of the running product, and it can also run before a release or at design time.
 
 Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
 
@@ -59,4 +59,4 @@ A DPIA is an assurance assessment of one processing activity. Under GDPR Article
 
 ## Stopping point
 
-Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, `harden` or `implement`). Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.
+Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, `harden` or `implement`), and [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the assessment and where it lives, and ask whether to continue to that activity or change the assessment. Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.

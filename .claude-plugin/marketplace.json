@@ -111,13 +111,13 @@
       "name": "sdlc",
       "source": "./sdlc",
       "description": "Full SDLC activities from intake to operations, the system and artifacts models with the standing documents, requirements, software architecture and security, product direction, delivery, operations and governance assurance.",
-      "version": "2.1.0"
+      "version": "2.2.0"
     },
     {
       "name": "strategy",
       "source": "./strategy",
       "description": "Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions.",
-      "version": "0.4.0"
+      "version": "0.5.0"
     },
     {
       "name": "typescript-development",

@@ -10,14 +10,14 @@ user-invocable: true
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: both
 ---
 
 # Fix a defect
 
-Repair a defect from reproduction through verified repair, and stop at the requested source change with its evidence. Use this repair method when a source change is authorized.
+Repair a defect from reproduction through verified repair, and stop at the requested source change with its evidence. Use this repair method when a source change is authorized. Fixing is corrective maintenance, and it also starts during delivery when a defect turns up.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Confirm the requested stopping point and scope. For an active service incident, use available run-incident-response expertise for impact, mitigation and recovery.
 
@@ -25,6 +25,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Confirm the requ
 2. Choose a focused correction. Use [minimal change](../system/references/minimal-change.md) for the smallest correct repair; it does not excuse missing safety or evidence. Trace which existing paths use the changed condition or state transition, including what happens after errors, retries or cancellation when applicable. Preserve behavior that the request leaves in scope. Use relevant design expertise when the repair changes a contract, state transition or boundary. Apply [implementation preparation](../system/references/implementation-preparation.md) when ordering work or verification needs care.
 3. Use [Git contributions](../git-contributions/SKILL.md) for the authorized source change. Verify the original failure path and the affected existing behavior identified during design with [change verification](../test/SKILL.md). Recheck after repairing failures.
 4. Use [artifacts](../artifacts/SKILL.md) and [engineering workspace](../artifacts/references/storage/coordination.md) for the handoff. Record the intended behavior, cause or remaining uncertainty, repair, actual verification and next action. Update authorized issue or PR views when applicable. Keep incident recovery and deployment claims tied to their own observed evidence.
+5. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the change, its evidence and where they are recorded, and ask whether to continue to the next activity, usually `review` or `release`, or change the repair.
 
 ## Composition
 

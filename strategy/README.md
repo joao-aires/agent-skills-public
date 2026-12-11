@@ -15,6 +15,8 @@ The plugin has 12 skills: 11 activities and one shared reasoning model.
 
 - **The activities carry the routing.** Each description says what the activity produces and the situations in which it applies. Each body owns the request, inputs, work, output, stopping point and handoff, and loads only the references the question needs.
 - **`business-strategy` holds the logic**: the six strategy questions, modes, the option set, evidence discipline, and the references and templates. The agent does not select it on its own (`disable-model-invocation: true`). Activities read it, and a person can invoke it directly.
+- **The activities form a cycle**: understand (`run-market-scan`, `discover-customers`, `validate-idea`), choose (`set-strategy`, `define-positioning`, `design-business-model`), commit (`build-strategic-roadmap`, `model-finances`, `plan-go-to-market`, `raise-capital`) and review (`review-strategy`). Each skill's `phase` metadata records its place. Review evidence reopens understand or choose, and the roadmap bets accepted in commit feed product definition at the start of the SDLC.
+- **Each activity closes with a question.** It shows what it recorded and where, then asks whether to continue to the next activity, by name, or change the record. `business-strategy` holds the cycle and this rule.
 - **Strategy is iterative.** The activities are ordered only where a real dependency exists. Evidence from any of them can reopen an earlier choice. `set-strategy` is the commit point: analysis becomes strategy only when it produces integrated choices, exclusions, falsifiers and an accepted or explicitly proposed brief.
 
 ## Entry points

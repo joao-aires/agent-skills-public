@@ -10,7 +10,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: design
+  phase: choose
   scope: generic
   invocation: both
 ---
@@ -49,4 +49,4 @@ Frame the decision: which customer, comparison set, category frame and value cla
 
 ## Stop and hand off
 
-Stop at the positioning argument. Do not produce campaign copy, a brand system or a pricing decision here. Hand pricing and packaging implications to [design-business-model](../design-business-model/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), proof tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and an integrated strategy choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the positioning argument. Do not produce campaign copy, a brand system or a pricing decision here. Hand pricing and packaging implications to [design-business-model](../design-business-model/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), proof tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and an integrated strategy choice to [set-strategy](../set-strategy/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.

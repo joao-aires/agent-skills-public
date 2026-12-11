@@ -39,7 +39,7 @@ Both surfaces follow the same operating loop: establish the authoritative invent
 
 ## Completion evidence
 
-Report the inventory scope, findings by target, actions, verification, overdue or blocked work, residual risk and owner. Distinguish discovered, issued, migrated, verified, revoked, fixed, deployed and closed states. Use the ECR or [Run operations review](../run-operations-review/SKILL.md) for the durable summary. Keep the detector and secret manager as the operational authorities.
+Report the inventory scope, findings by target, actions, verification, overdue or blocked work, residual risk and owner. Distinguish discovered, issued, migrated, verified, revoked, fixed, deployed and closed states. Use the ECR or [Run operations review](../run-operations-review/SKILL.md) for the durable summary. Keep the detector and secret manager as the operational authorities. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show what you changed and recorded, and ask whether to continue to the next activity or change something.
 
 ## Composition
 
