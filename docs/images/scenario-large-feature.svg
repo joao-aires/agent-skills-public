@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 608" width="880" height="608" role="img" aria-labelledby="scenario-large-feature-title scenario-large-feature-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="scenario-large-feature-title">Scenario: Large feature on an existing product</title>
+<desc id="scenario-large-feature-desc">An epic in change mode. Define writes the feature PRD; analyze and design edit the standing documents in place under one feature-level ECR; plan cuts tickets, and each ticket runs its own route. Lanes are strategy and the seven SDLC phases; the numbered path runs left to right through the lanes in which each step works: intake, then define, then plan, then analyze, then design, then plan, then intake, then implement, then test, then review, then release.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}.zs{stroke:#f6f8fa}.w0{stroke:#7a4fd6}.w0f{fill:#7a4fd6}.w1{stroke:#2f6fe4}.w1f{fill:#2f6fe4}.w2{stroke:#11808c}.w2f{fill:#11808c}.w3{stroke:#c4440f}.w3f{fill:#c4440f}.w4{stroke:#2b8a3e}.w4f{fill:#2b8a3e}.w5{stroke:#9a6400}.w5f{fill:#9a6400}.w6{stroke:#cc2a52}.w6f{fill:#cc2a52}.w7{stroke:#8a5a44}.w7f{fill:#8a5a44}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}.zs{stroke:#12171e}.w0{stroke:#a98bf0}.w0f{fill:#a98bf0}.w1{stroke:#7ea6ff}.w1f{fill:#7ea6ff}.w2{stroke:#3fc1cf}.w2f{fill:#3fc1cf}.w3{stroke:#ff8a5c}.w3f{fill:#ff8a5c}.w4{stroke:#5cc777}.w4f{fill:#5cc777}.w5{stroke:#e0a84a}.w5f{fill:#e0a84a}.w6{stroke:#ff7a98}.w6f{fill:#ff7a98}.w7{stroke:#c99a82}.w7f{fill:#c99a82}}</style>
+<defs><marker id="scenario-large-feature-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="scenario-large-feature-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="scenario-large-feature-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="608" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">Large feature on an existing product</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">Work type: epic, feature</text>
+<rect x="24" y="80" width="832" height="40" rx="0" class="zfill" stroke-width="0"/>
+<text x="34" y="105" class="tx" font-size="14" font-weight="600" text-anchor="start">Strategy</text>
+<text x="34" y="145" class="tx" font-size="14" font-weight="600" text-anchor="start">Planning</text>
+<rect x="24" y="160" width="832" height="40" rx="0" class="zfill" stroke-width="0"/>
+<text x="34" y="185" class="tx" font-size="14" font-weight="600" text-anchor="start">Requirements</text>
+<text x="34" y="225" class="tx" font-size="14" font-weight="600" text-anchor="start">Design</text>
+<rect x="24" y="240" width="832" height="40" rx="0" class="zfill" stroke-width="0"/>
+<text x="34" y="265" class="tx" font-size="14" font-weight="600" text-anchor="start">Implementation</text>
+<text x="34" y="305" class="tx" font-size="14" font-weight="600" text-anchor="start">Testing</text>
+<rect x="24" y="320" width="832" height="40" rx="0" class="zfill" stroke-width="0"/>
+<text x="34" y="345" class="tx" font-size="14" font-weight="600" text-anchor="start">Deployment</text>
+<text x="34" y="385" class="tx" font-size="14" font-weight="600" text-anchor="start">Maintenance</text>
+<rect x="540.8" y="83.0" width="312.2" height="314.0" rx="8" class="w0" fill="none" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="546.818" y="99" class="w0f" font-size="13" font-weight="700" text-anchor="start">for each ticket, in parallel</text>
+<path d="M576.6 142.8 L640.3 262.8 L703.9 302.8 L767.5 262.8 L831.2 342.8" class="w0" fill="none" stroke-width="2" opacity="0.35"/>
+<path d="M583.6 145.6 L647.3 265.6 L710.9 305.6 L774.5 265.6 L838.2 345.6" class="w0" fill="none" stroke-width="2" opacity="0.35"/>
+<path d="M187.8 140.0 L251.5 140.0 L315.1 140.0 L378.7 180.0 L442.4 220.0 L506.0 140.0 L569.6 140.0 L633.3 260.0 L696.9 300.0 L760.5 260.0 L824.2 340.0" class="w0" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="187.8" cy="140.0" r="10" class="w0f"/>
+<text x="187.818" y="144.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<circle cx="251.5" cy="140.0" r="10" class="w0f"/>
+<text x="251.455" y="144.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<circle cx="315.1" cy="140.0" r="10" class="w0f"/>
+<text x="315.091" y="144.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<circle cx="378.7" cy="180.0" r="10" class="w0f"/>
+<text x="378.727" y="184.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<circle cx="442.4" cy="220.0" r="10" class="w0f"/>
+<text x="442.364" y="224.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">5</text>
+<circle cx="506.0" cy="140.0" r="10" class="w0f"/>
+<text x="506" y="144.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">6</text>
+<circle cx="569.6" cy="140.0" r="10" class="w0f"/>
+<text x="569.636" y="144.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">7</text>
+<circle cx="633.3" cy="260.0" r="10" class="w0f"/>
+<text x="633.273" y="264.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">8</text>
+<circle cx="696.9" cy="300.0" r="10" class="w0f"/>
+<text x="696.909" y="304.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">9</text>
+<circle cx="760.5" cy="260.0" r="10" class="w0f"/>
+<text x="760.545" y="264.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">10</text>
+<circle cx="824.2" cy="340.0" r="10" class="w0f"/>
+<text x="824.182" y="344.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">11</text>
+<text x="34" y="430" class="mu" font-size="13" font-weight="700" text-anchor="middle">1</text>
+<text x="50" y="430" class="tx" font-size="13" font-weight="700" text-anchor="start">intake</text>
+<text x="112.7" y="430" class="mu" font-size="13" font-weight="400" text-anchor="start">epic, change mode</text>
+<text x="34" y="452" class="mu" font-size="13" font-weight="700" text-anchor="middle">2</text>
+<text x="50" y="452" class="tx" font-size="13" font-weight="700" text-anchor="start">define</text>
+<text x="112.7" y="452" class="mu" font-size="13" font-weight="400" text-anchor="start">feature PRD</text>
+<text x="34" y="474" class="mu" font-size="13" font-weight="700" text-anchor="middle">3</text>
+<text x="50" y="474" class="tx" font-size="13" font-weight="700" text-anchor="start">plan</text>
+<text x="112.7" y="474" class="mu" font-size="13" font-weight="400" text-anchor="start">rough milestones</text>
+<text x="34" y="496" class="mu" font-size="13" font-weight="700" text-anchor="middle">4</text>
+<text x="50" y="496" class="tx" font-size="13" font-weight="700" text-anchor="start">analyze</text>
+<text x="112.7" y="496" class="mu" font-size="13" font-weight="400" text-anchor="start">SRS edits, feature ECR</text>
+<text x="34" y="518" class="mu" font-size="13" font-weight="700" text-anchor="middle">5</text>
+<text x="50" y="518" class="tx" font-size="13" font-weight="700" text-anchor="start">design</text>
+<text x="112.7" y="518" class="mu" font-size="13" font-weight="400" text-anchor="start">SDD edits, ADR</text>
+<text x="34" y="540" class="mu" font-size="13" font-weight="700" text-anchor="middle">6</text>
+<text x="50" y="540" class="tx" font-size="13" font-weight="700" text-anchor="start">plan</text>
+<text x="112.7" y="540" class="mu" font-size="13" font-weight="400" text-anchor="start">readiness, tickets</text>
+<text x="450" y="430" class="mu" font-size="13" font-weight="700" text-anchor="middle">7</text>
+<text x="466" y="430" class="tx" font-size="13" font-weight="700" text-anchor="start">intake</text>
+<text x="546.9" y="430" class="mu" font-size="13" font-weight="400" text-anchor="start">ticket ready, R1</text>
+<text x="450" y="452" class="mu" font-size="13" font-weight="700" text-anchor="middle">8</text>
+<text x="466" y="452" class="tx" font-size="13" font-weight="700" text-anchor="start">implement</text>
+<text x="546.9" y="452" class="mu" font-size="13" font-weight="400" text-anchor="start">PR</text>
+<text x="450" y="474" class="mu" font-size="13" font-weight="700" text-anchor="middle">9</text>
+<text x="466" y="474" class="tx" font-size="13" font-weight="700" text-anchor="start">test</text>
+<text x="546.9" y="474" class="mu" font-size="13" font-weight="400" text-anchor="start">test evidence</text>
+<text x="450" y="496" class="mu" font-size="13" font-weight="700" text-anchor="middle">10</text>
+<text x="466" y="496" class="tx" font-size="13" font-weight="700" text-anchor="start">review</text>
+<text x="546.9" y="496" class="mu" font-size="13" font-weight="400" text-anchor="start">findings</text>
+<text x="450" y="518" class="mu" font-size="13" font-weight="700" text-anchor="middle">11</text>
+<text x="466" y="518" class="tx" font-size="13" font-weight="700" text-anchor="start">release</text>
+<text x="546.9" y="518" class="mu" font-size="13" font-weight="400" text-anchor="start">release note</text>
+<text x="24" y="568" class="mu" font-size="13" font-weight="400" text-anchor="start">An epic in change mode. Define writes the feature PRD; analyze and design edit the standing documents in place under one</text>
+<text x="24" y="586" class="mu" font-size="13" font-weight="400" text-anchor="start">feature-level ECR; plan cuts tickets, and each ticket runs its own route.</text>
+</svg>

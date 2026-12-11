@@ -881,6 +881,25 @@ SCENARIOS = {
          ('implementation', 'review', 'findings'), ('deployment', 'release', 'release notes'),
          ('maintenance', 'operate', 'signals')],
         [(4, 11, 'for each milestone'), (7, 11, 'for each ticket, in parallel')]),
+    'scenario-large-feature': (
+        'Large feature on an existing product', ('epic', 'feature'),
+        'An epic in change mode. Define writes the feature PRD; analyze and design edit the standing documents in '
+        'place under one feature-level ECR; plan cuts tickets, and each ticket runs its own route.',
+        [('planning', 'intake', 'epic, change mode'), ('planning', 'define', 'feature PRD'),
+         ('planning', 'plan', 'rough milestones'), ('requirements', 'analyze', 'SRS edits, feature ECR'),
+         ('design', 'design', 'SDD edits, ADR'), ('planning', 'plan', 'readiness, tickets'),
+         ('planning', 'intake', 'ticket ready, R1'), ('implementation', 'implement', 'PR'),
+         ('testing', 'test', 'test evidence'), ('implementation', 'review', 'findings'),
+         ('deployment', 'release', 'release note')],
+        [(6, 10, 'for each ticket, in parallel')]),
+    'scenario-feature': (
+        'Feature', ('feature',),
+        'A feature small enough for one ticket: no define or plan. Analysis and design are recorded in its ECR '
+        'and edit the SRS and SDD in place, in the same pull request as the code.',
+        [('planning', 'intake', 'feature, change mode, R1'), ('requirements', 'analyze', 'SRS edit, ECR'),
+         ('design', 'design', 'SDD edit, ECR design'), ('implementation', 'implement', 'PR'),
+         ('testing', 'test', 'test evidence'), ('implementation', 'review', 'findings'),
+         ('deployment', 'release', 'release note')], []),
     'scenario-bug': (
         'Bug from a customer', ('bug',),
         'A support report becomes a bug. Analysis reproduces it and names the violated requirement; design '
@@ -905,6 +924,21 @@ SCENARIOS = {
          ('planning', 'intake', 'standard change, R0'), ('implementation', 'implement', 'upgrade PR'),
          ('testing', 'test', 'test evidence'), ('implementation', 'review', 'approval'),
          ('deployment', 'release', 'release note')], []),
+    'scenario-product-insight': (
+        'Product insight', ('improvement',),
+        'Analytics show users dropping off. Feedback analysis turns the signal into an improvement; a light analysis '
+        'sets the quality goal, design edits the UX spec and SDD, and the improvement ships like any change.',
+        [('maintenance', 'analytics', 'signal'), ('maintenance', 'run-product-feedback-analysis', 'insight'),
+         ('planning', 'intake', 'improvement, R1'), ('requirements', 'analyze', 'light: quality goal'),
+         ('design', 'design', 'UX spec and SDD edits'), ('implementation', 'improve', 'PR'),
+         ('testing', 'test', 'test evidence'), ('implementation', 'review', 'findings'),
+         ('deployment', 'release', 'release note')], []),
+    'scenario-spike': (
+        'Spike', ('spike',),
+        'A question that needs research or a decision before the work can be sized. The spike stops at an '
+        'accepted ADR, design section or prototype and hands new work items back to intake; nothing ships.',
+        [('planning', 'intake', 'spike, question and time box'), ('requirements', 'analyze', 'light: question, options'),
+         ('design', 'design', 'ADR, design section or prototype'), ('planning', 'intake', 'new work items')], []),
 }
 
 
@@ -1013,9 +1047,13 @@ FIGURES = {
     'repo-map': repo_map,
     'work-type-cycle': work_type_cycle,
     'scenario-new-application': lambda m: scenario(m, 'scenario-new-application'),
+    'scenario-large-feature': lambda m: scenario(m, 'scenario-large-feature'),
+    'scenario-feature': lambda m: scenario(m, 'scenario-feature'),
     'scenario-bug': lambda m: scenario(m, 'scenario-bug'),
     'scenario-incident': lambda m: scenario(m, 'scenario-incident'),
     'scenario-security-advisory': lambda m: scenario(m, 'scenario-security-advisory'),
+    'scenario-product-insight': lambda m: scenario(m, 'scenario-product-insight'),
+    'scenario-spike': lambda m: scenario(m, 'scenario-spike'),
 }
 
 RETIRED = re.compile(r'(?<![\w-])(refine|develop|write-spec|code-review|guide-[a-z-]+|design-system|'
