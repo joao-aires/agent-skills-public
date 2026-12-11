@@ -8,7 +8,7 @@ smaller than 13px.
 import math
 import re
 
-from model import GATES, PHASES, ROLES, STRATEGY_PHASES
+from model import PHASES, ROLES, STRATEGY_PHASES
 from svg import KIND_CLASS, Diagram, text_width, wrap
 
 W = 880
@@ -121,164 +121,6 @@ def conditor_overview(m):
     ex, ax = L + 2 * (sw + gap) + sw / 2, L + sw / 2
     d.line([(ex, y + 64), (ex, y + 88), (ax, y + 88), (ax, y + 66)], 'rf', width=1.8)
     d.text(W / 2, y + 110, 'evidence can reopen a decision', 14, 'rtx', 'middle', 600)
-    return d
-
-
-# ----------------------------------------------------------------------------------------------
-def lifecycle_intake(m):
-    d = Diagram('lifecycle-intake', W, 560, 'How work moves from strategy to operations',
-                'Strategy and product direction feed intake. Intake checks the Definition of Ready, assigns a risk '
-                'tier and ends at ready, needs-clarification, escalate-to-product, deferred or rejected. Only ready '
-                'work enters the seven delivery phases. Released software runs in operations, and operations '
-                'evidence reopens product and strategy decisions.')
-    d.heading('How work moves', 'From strategy, through one gate, to delivery and operations')
-    intake = m.skill('intake', 'activity', 'sdlc')
-    direction = m.skill('product-direction', 'method', 'sdlc')
-    d.box(L, 84, 168, 76, 'zfill zone', 'Strategy', m.plugin('strategy') + ' plugin', size=16)
-    d.box(L + 196, 84, 168, 76, 'zfill zone', 'Product', direction, size=16)
-    d.line([(L + 170, 122), (L + 194, 122)])
-    gx, gw = L + 392, R - L - 392
-    d.line([(L + 366, 122), (gx - 2, 122)])
-    d.rect(gx, 78, gw, 150, 'act', r=10, stroke=2.4)
-    d.text(gx + 18, 104, intake, 17, 'tx', 'start', 700)
-    d.text(gx + 82, 104, 'Definition of Ready, risk tier R0–R3', 13, 'mu')
-    x = gx + 18
-    for label in ('needs-clarification', 'escalate-to-product'):
-        x += d.pill(x, 118, label, 'bg zone', 14, weight=400) + 10
-    x = gx + 18
-    for label in ('deferred', 'rejected'):
-        x += d.pill(x, 154, label, 'bg zone', 14, weight=400) + 10
-    rx = gx + gw - 18 - chip_width('ready', 15, 14)
-    d.pill(rx, 154, 'ready', 'bg ok', 15, 30, 14, 700)
-    d.raw(f'<rect x="{rx:g}" y="154" width="{chip_width("ready", 15, 14):g}" height="30" rx="6" '
-          f'class="ok" fill="none" stroke-width="2.4"/>')
-    d.text(gx + 18, 214, 'Only ready continues; the rest go back with a reason.', 13, 'mu')
-    rcx = rx + chip_width('ready', 15, 14) / 2
-
-    # delivery
-    top = 262
-    d.line([(rcx, 186), (rcx, top - 2)], width=2.2)
-    d.rect(L, top, R - L, 108, 'zfill zone', r=10)
-    d.section(L + 18, top + 26, 'Delivery')
-    d.text(L + 110, top + 26, 'seven phases; enter where an outcome is missing', 13, 'mu')
-    names = [p.capitalize() for p in PHASES]
-    widths = [chip_width(n, 14, 8) for n in names]
-    gap = (R - L - 36 - sum(widths)) / (len(names) - 1)
-    x = L + 18
-    for i, (name, w) in enumerate(zip(names, widths)):
-        d.pill(x, top + 44, name, 'act', 14, 32, 8, width=w)
-        if i < len(names) - 1:
-            d.line([(x + w + 1, top + 60), (x + w + gap - 1, top + 60)], width=1.3)
-        x += w + gap
-    d.text(L + 18, top + 96, 'A failed test or review sends work back to an earlier phase.', 13, 'mu')
-
-    # operations
-    otop = top + 150
-    d.line([(W / 2, top + 110), (W / 2, otop - 2)], width=2.2)
-    d.text(W / 2 + 10, top + 132, 'released software runs as a service', 13, 'tx', 'start', 600)
-    d.rect(L, otop, R - L, 76, 'zfill zone', r=10)
-    d.section(L + 18, otop + 26, 'Operations')
-    d.text(L + 18, otop + 52, 'incidents, postmortems, operations reviews, upkeep, product feedback', 14, 'tx')
-    # feedback
-    d.line([(L, otop + 38), (10, otop + 38), (10, 70), (L + 84, 70), (L + 84, 82)], 'rf', width=1.8)
-    d.line([(L + 84, 70), (L + 280, 70), (L + 280, 82)], 'rf', width=1.8)
-    d.text(L, otop + 104, 'Red: operations evidence reopens product and strategy decisions.', 13, 'rtx', 'start', 600)
-    return d
-
-
-# ----------------------------------------------------------------------------------------------
-def lifecycle_cycle(m):
-    d = Diagram('lifecycle-cycle', W, 780, 'The lifecycle as a loop',
-                'Seven phases run clockwise from planning to maintenance, each listing the sdlc activities whose '
-                'metadata places them there. Review is the gate on the step from implementation to testing. '
-                'Intake is the way in from product and strategy. '
-                'Methods in the center deepen any phase. Maintenance feeds back to '
-                'product and strategy; operating evidence reopens requirements, and a failed test reopens design.')
-    d.heading('The lifecycle as a loop', 'Outcomes, not stage gates: enter where something is missing')
-    intake = m.skill('intake', 'activity', 'sdlc')
-    gates = {m.gate(name): (PHASES.index(a), PHASES.index(b)) for name, (a, b) in GATES.items()}
-    cx, cy, rx, ry, bw = 440, 400, 302, 222, 220
-    boxes = []
-    for i, phase in enumerate(PHASES):
-        acts = [a for a in m.phase_activities(phase) if a != intake and a not in gates]
-        lines = []
-        for a in acts:
-            if lines and text_width(lines[-1] + ', ' + a, 13) <= bw - 20:
-                lines[-1] += ', ' + a
-            else:
-                lines.append(a)
-        h = 32 + 18 * max(1, len(lines))
-        a = math.radians(-90 + i * 360 / 7)
-        boxes.append((cx + rx * math.cos(a), cy + ry * math.sin(a), h, phase.capitalize(), lines))
-
-    def edge(i, j):
-        (x1, y1, h1, *_), (x2, y2, h2, *_) = boxes[i], boxes[j]
-
-        def clip(x, y, h, dx, dy):
-            t = min((bw / 2 + 4) / abs(dx) if dx else 1e9, (h / 2 + 4) / abs(dy) if dy else 1e9)
-            return (x + dx * t, y + dy * t)
-        return [clip(x1, y1, h1, x2 - x1, y2 - y1), clip(x2, y2, h2, x1 - x2, y1 - y2)]
-
-    gated = {frm: name for name, (frm, to) in gates.items()}
-    for i in range(7):
-        if i not in gated:
-            d.line(edge(i, (i + 1) % 7), width=2)
-    bottom = max(y + h / 2 for _, y, h, *_ in boxes)
-    for i, name in gated.items():
-        # the transition dips below the two boxes and passes through the gate
-        (x1, y1, h1, *_), (x2, y2, h2, *_) = boxes[i], boxes[(i + 1) % 7]
-        gy = bottom + 34
-        gw = chip_width(name, 14, 14)
-        gx = (x1 + x2) / 2 - gw / 2
-        d.line([(x1 - 50, y1 + h1 / 2 + 2), (x1 - 50, gy), (gx + gw + 2, gy)], width=2, end=False)
-        d.line([(gx - 2, gy), (x2 + 50, gy), (x2 + 50, y2 + h2 / 2 + 4)], width=2)
-        d.pill(gx, gy - 15, name, 'act', 14, 30, 14)
-        d.rect(gx, gy - 15, gw, 30, 'act', r=6, stroke=3)
-        d.text(gx + gw / 2, gy + 5, name, 14, 'tx', 'middle', 700)
-        d.text(gx + gw / 2, gy + 36, f'gate: closes {PHASES[i]} before merge', 13, 'mu', 'middle')
-    for i, (x, y, h, name, lines) in enumerate(boxes):
-        d.rect(x - bw / 2, y - h / 2, bw, h, 'zfill zone')
-        d.text(x, y - h / 2 + 22, name, 15, 'tx', 'middle', 700)
-        d.lines(x, y - h / 2 + 42, lines, 13, 'tx', 'middle', step=18, limit=bw - 4)
-        badge(d, x - bw / 2 + 2, y - h / 2 + 2, i + 1)
-
-    # center: methods
-    methods = m.select('sdlc', 'method', origin='local')
-    examples = [m.skill(n, 'method', 'sdlc') for n in
-                ('requirements-engineering', 'software-architecture', 'software-security', 'testing-resilience')]
-    my0 = max(cy - 62, boxes[6][1] + boxes[6][2] / 2 + 16)   # clear of the maintenance box
-    d.box(cx - 130, my0, 260, 124, 'met')
-    d.text(cx, my0 + 26, 'Methods deepen any phase', 15, 'tx', 'middle', 700)
-    d.lines(cx, my0 + 48, examples, 13, 'tx', 'middle', step=17)
-    d.text(cx, my0 + 116, f'and {len(methods) - len(examples)} more', 13, 'mu', 'middle')
-
-    # entry
-    px, py = boxes[0][0], boxes[0][1] - boxes[0][2] / 2
-    d.box(L, 76, 176, 44, 'zfill zone', 'Product, strategy', size=14)
-    d.box(L + 206, 76, 110, 44, 'act', intake, size=15)
-    d.line([(L + 178, 98), (L + 204, 98)])
-    d.line([(L + 318, 98), (px, 98), (px, py - 4)])
-
-    # feedback and reopens
-    mx, my, mh = boxes[6][0], boxes[6][1], boxes[6][2]
-    d.line([(mx - 70, my - mh / 2 - 2), (mx - 70, 122)], 'rf', width=1.8)
-    d.text(mx - 62, 150, 'feedback', 13, 'rtx', 'start', 600)
-    qx, qy, qh = boxes[1][0], boxes[1][1], boxes[1][2]
-    ly = min(my + mh / 2, qy + qh / 2) - 12
-    d.line([(mx + bw / 2 + 2, ly), (qx - bw / 2 - 4, ly)], 'rf', dash='5 4', width=1.8)
-    d.text(cx, ly + 20, 'evidence reopens requirements', 13, 'rtx', 'middle', 600)
-    t, g = boxes[4], boxes[2]
-    d.line([(t[0] + 60, t[1] - t[2] / 2 - 4), (g[0] - 80, g[1] + g[2] / 2 + 4)], 'rf', dash='5 4', width=1.8)
-    d.text(g[0] - 20, g[1] + g[2] / 2 + 42, 'a failed test', 13, 'rtx', 'start', 600)
-    d.text(g[0] - 20, g[1] + g[2] / 2 + 59, 'reopens design', 13, 'rtx', 'start', 600)
-
-    # every sdlc activity sits in one phase (the validator rejects a cross-phase activity)
-    if m.phase_activities('cross-phase'):
-        raise ValueError('an sdlc activity is cross-phase; place it in a phase')
-    end = int(bottom + (34 + 36 + 12 if gated else 30))
-    d.legend(L, end + 24, [('zfill zone', 'phase'), ('act', 'activity'), ('met', 'method'), ('->', 'next'),
-                           ('red--', 'reopens'), ('red', 'feedback')])
-    d.h = int(end + 50)
     return d
 
 
@@ -1035,8 +877,6 @@ def scenario(m, name):
 
 FIGURES = {
     'conditor-overview': conditor_overview,
-    'lifecycle-intake': lifecycle_intake,
-    'lifecycle-cycle': lifecycle_cycle,
     'lifecycle-threads': lifecycle_threads,
     'strategy-cycle': strategy_cycle,
     'roles-lifecycle': roles_lifecycle,

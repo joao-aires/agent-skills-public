@@ -252,9 +252,26 @@ The repository's own guides moved from `documentation/` to `docs/`. Relative lin
 | Previous path | Current path |
 | --- | --- |
 | `documentation/` | `docs/` |
-| `documentation/start-here.md` | `docs/usage.md#choose-a-path` |
+| `documentation/start-here.md` | `docs/usage.md` |
 | `documentation/railway-analogy.md` | Removed; `docs/concepts.md` explains composition and fallback |
 | `documentation/maintainers/capability-expansion.md` | Removed; `docs/maintainers/sources.md` and the maintainer guide own current decisions |
 | `documentation/maintainers/guidance-audit.md` | Removed; `skill-authoring` and the maintainer guide own the authoring rule |
+
+### Simplified reader path
+
+The documentation is now the README plus three pages: concepts, usage and reference. Bookmarks to the removed pages need the new paths:
+
+| Previous page | Current page |
+| --- | --- |
+| `docs/sdlc.md` (SDLC coverage) | [Concepts](concepts.md) for phases and work types, [usage](usage.md) for the scenarios, [reference](reference.md) for activities by phase and the roles table |
+| `docs/sdlc-reference.md` (skills by area) | [Skills explorer](skills-map.html) and the [reference](reference.md#more-lookups); upstream techniques in the [source catalogue](maintainers/sources.md) |
+| `docs/artifact-workflow.md` | [Usage: where things live](usage.md#where-things-live), the [reference](reference.md#documents-and-homes) and the `artifacts` skill |
+| `docs/factory.md` | [Concepts](concepts.md#how-does-conditor-fit-a-software-factory) and the [reference](reference.md#software-factory) |
+| `docs/evidence.md` | [Evaluation suite](../evals/README.md) |
+| `docs/creative-interface.md` | `creative-interface.md` in the `frontend-development` plugin |
+| `docs/metadata.md` | [Maintainer guide: metadata](maintainer-reference.md#metadata) |
+| `docs/maintainers/upstreams.md` | [Maintainer guide: upstream snapshots](maintainer-reference.md#upstream-snapshots) |
+| `docs/maintainers/adding-stack-support.md` | [Maintainer guide: add stack support](maintainer-reference.md#add-stack-support) |
+| `docs/maintainers/releases.md` | [Maintainer guide: releases](maintainer-reference.md#releases) |
 
 Plugin package names, skill names and project artifact paths are unaffected. A project's own `documentation/` folder remains a valid project convention; this change applies only to this repository.

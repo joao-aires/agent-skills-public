@@ -70,12 +70,9 @@ class DiagramTests(unittest.TestCase):
         core, disciplines = Model().core_plugins()
         self.assertEqual(len(core) + len(disciplines), generic)
 
-    def test_review_is_drawn_as_the_gate_after_implementation(self):
+    def test_review_is_the_gate_after_implementation(self):
         model = Model()
         self.assertEqual(model.gate('review'), 'review')
-        cycle = DIAGRAMS['lifecycle-cycle'].render()
-        self.assertNotIn('>implement, review<', cycle)
-        self.assertIn('>gate: closes implementation before merge<', cycle)
         model.skills = dict(model.skills, review=dict(model.skills['review'], phase='testing'))
         with self.assertRaises(ValueError):
             model.gate('review')
@@ -86,7 +83,6 @@ class DiagramTests(unittest.TestCase):
                      'run-compliance-assessment'):
             self.assertIn(name, maintenance)
         self.assertEqual(Model().phase_activities('cross-phase'), [])
-        self.assertNotIn('Any phase', DIAGRAMS['lifecycle-cycle'].render())
 
     def test_strategy_cycle_lists_every_strategy_activity_by_its_phase(self):
         model = Model()
