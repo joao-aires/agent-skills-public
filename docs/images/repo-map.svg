@@ -42,8 +42,8 @@
 <text x="706" y="317.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">root marketplace catalog</text>
 <text x="706" y="334.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">from the manifests</text>
 <rect x="572" y="374" width="268" height="68" rx="8" class="gen" stroke-width="1.5"/>
-<text x="706" y="401.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">docs inventories</text>
-<text x="706" y="418.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">skill map, graph, diagrams</text>
+<text x="706" y="401.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">docs tables and diagrams</text>
+<text x="706" y="418.4" class="mu" font-size="13" font-weight="400" text-anchor="middle">reference tables, SVG diagrams</text>
 <text x="24" y="500" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">CHECKS: STRUCTURE, NOT AGENT BEHAVIOR</text>
 <rect x="24" y="514" width="158.4" height="56" rx="8" class="card" stroke-width="1.5"/>
 <text x="103.2" y="535.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">validate_plugins</text>

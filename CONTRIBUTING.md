@@ -46,7 +46,6 @@ Run the checks that cover your change. The full set for a repository change:
 | Maintained links, names and package inventories | `python scripts/check_collection.py` |
 | Artifact, contract and guide registry | `python scripts/artifact_registry.py --check` |
 | Factory port schemas, examples and field tables | `python scripts/ports.py --check` |
-| Skill graph freshness | `python scripts/skill_graph.py --check` |
 | Skill classification inventory | `python scripts/skill_map.py --inventory` |
 | Packaging and validation regressions | `python -m unittest discover -s tests` |
 | Eval config and case lint | `npm --prefix evals run lint` |

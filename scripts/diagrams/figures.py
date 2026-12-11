@@ -475,7 +475,7 @@ def repo_map(m):
     d.section(556, 94, 'Generated: never edit')
     d.rect(556, 106, R - 556, 356, 'gen', r=12)
     gen = [('bundles', 'one per plugin, new destination'), ('claude-marketplace branch', 'published by CI'),
-           ('root marketplace catalog', 'from the manifests'), ('docs inventories', 'skill map, graph, diagrams')]
+           ('root marketplace catalog', 'from the manifests'), ('docs tables and diagrams', 'reference tables, SVG diagrams')]
     for i, (a, b) in enumerate(gen):
         d.box(572, 122 + i * 84, R - 572 - 16, 68, 'gen', a, b, size=14)
 

@@ -30,7 +30,6 @@ python scripts/work_types.py --check
 python scripts/reference.py --check
 python scripts/build_plugin_marketplaces.py --repository . --check
 python scripts/skill_map.py --inventory
-python scripts/skill_graph.py --check
 python scripts/diagrams/build.py --check
 python -m unittest discover -s tests -v
 python scripts/build_plugins.py --all --destination <new-destination>
@@ -48,7 +47,6 @@ For a selected build, repeat the checker's `--plugin` arguments. The built-outpu
 | Route and signal tables in the work-types reference, the artifact catalog and concepts | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
 | Artifact catalog tables | `scripts/artifact_registry.py --write` | `artifact-registry.json` and each type reference's field table |
 | Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
-| Skill graph | `scripts/skill_graph.py` | Declared skill relationships |
 | `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
 
 The diagram build fails when a diagram names a missing or retired skill, draws one with the wrong kind, or sets text below 13px at GitHub's 880px width. After a change, run it with `--preview <dir>`, render the light and dark copies at 880px and look at them.

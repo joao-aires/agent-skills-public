@@ -392,5 +392,4 @@ Every skill in every plugin, with its kind, its phase and the first sentence of 
 | Every artifact type, its plane and the records each work type writes | [Artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) |
 | Which design evidence each component type needs | [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the [design proposal](../plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
 | What each phase hands to the next | [Handoff](../plugins/sdlc/skills/system/references/handoff.md) |
-| Declared relationships between skills | [Skill graph](visualizations/skill-graph.html) and [relationship board](visualizations/sdlc-relationships.html) |
 | Owners, upstream sources, pins and licenses | [Source catalogue](maintainers/sources.md) |
