@@ -1,6 +1,6 @@
 # Using the plugins
 
-[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Concepts](concepts.md) explains how guidance composes, [SDLC coverage](sdlc.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
+[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Concepts](concepts.md) explains how guidance composes, [SDLC coverage](concepts.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
 
 ## Invoke an activity
 
@@ -51,7 +51,7 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 | Bug fix | Bug: `intake` → light `analyze` and `design` checks → `fix` → `test` → `review`; no `plan` | Compact ECR with the root cause, regression test |
 | Dependency or security update | Standard change when routine and pre-approved; `run-security-maintenance` or `run-dependency-maintenance` first when a signal raised it | Work item and PR; no ECR |
 
-The [SDLC coverage](sdlc.md#work-types-and-their-routes) page shows the routes as scenario diagrams. This is the new-application route:
+The [SDLC coverage](reference.md#work-types-and-routes) page shows the routes as scenario diagrams. This is the new-application route:
 
 ![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets that run in parallel](images/scenario-new-application.svg)
 

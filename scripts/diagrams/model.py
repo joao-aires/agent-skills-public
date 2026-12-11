@@ -3,7 +3,7 @@
 Skill names, kinds, phases, plugins and counts come from skill metadata through
 `skill_map`; artifact types, planes and writers from the artifact registry; the
 connection types from `skill_relationships`; the role matrix from the roles
-table in `docs/sdlc.md`. A diagram that names a skill goes through `skill()`,
+table in `docs/reference.md`. A diagram that names a skill goes through `skill()`,
 so a rename or a kind change fails the build instead of leaving a stale label.
 """
 import re
@@ -180,8 +180,8 @@ class Model:
 
     # ---- roles --------------------------------------------------------------------------
     def roles(self):
-        """{phase: {role: 'lead' | 'contributes'}} from the roles table in docs/sdlc.md."""
-        text = (self.root / 'docs/sdlc.md').read_text()
+        """{phase: {role: 'lead' | 'contributes'}} from the roles table in docs/reference.md."""
+        text = (self.root / 'docs/reference.md').read_text()
         section = text.split('## Roles across the phases', 1)[1].split('\n## ', 1)[0]
         matrix = {}
         for line in section.splitlines():

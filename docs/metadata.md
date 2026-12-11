@@ -1,6 +1,6 @@
 # Metadata reference
 
-This page lists the allowed metadata values and the rules the validators apply. [Concepts](concepts.md#metadata) explains what the fields mean and why they exist. Metadata classifies skills for discovery, maintenance and generated inventories. It does not route work or grant permissions.
+This page lists the allowed metadata values and the rules the validators apply. [Concepts](concepts.md) explains what the fields mean and why they exist. Metadata classifies skills for discovery, maintenance and generated inventories. It does not route work or grant permissions.
 
 ## Declared skill fields
 
@@ -8,9 +8,9 @@ Every local skill declares these fields under `metadata` in its `SKILL.md` front
 
 | Field | Allowed values | Rule |
 | --- | --- | --- |
-| `kind` | `system`, `activity`, `method`, `workflow`, `reference` | Required. `reference` is allowed but unused: material that is looked up belongs in a reference file inside a skill. The [concepts page](concepts.md#kinds-of-skill) defines each kind. |
+| `kind` | `system`, `activity`, `method`, `workflow`, `reference` | Required. `reference` is allowed but unused: material that is looked up belongs in a reference file inside a skill. The [concepts page](concepts.md#why-activities-and-what-kinds-of-skill-are-there) defines each kind. |
 | `domain` | `development`, `design`, `delivery`, `operations`, `security`, `governance`, `product`, `saas`, `frontend`, `backend`, `database`, `ai`, `tooling`, `platform`, `documentation`, `visualization`, `browser-extension`, `native`, `go`, `typescript` | Required. The capability area. |
-| `phase` | SDLC: `planning`, `requirements`, `design`, `implementation`, `testing`, `deployment`, `maintenance`; strategy: `understand`, `choose`, `commit`, `review`; both: `cross-phase` | Required. One primary phase, not a list. The strategy phases are valid only in the `strategy` plugin, and that plugin uses no SDLC phase. `implementation` includes the review that closes it before merge; `testing` covers verification; `deployment` covers release and rollout. `maintenance` covers corrective, adaptive, perfective and preventive change (ISO/IEC 14764), so `fix`, `improve` and `harden` sit there even when they start during delivery. Use `cross-phase` for systems, methods and workflows that span the lifecycle; an `sdlc` activity always takes one SDLC phase. The SDLC names follow [SDLC coverage](sdlc.md); the [strategy cycle](concepts.md#the-strategy-cycle) explains the strategy names. |
+| `phase` | SDLC: `planning`, `requirements`, `design`, `implementation`, `testing`, `deployment`, `maintenance`; strategy: `understand`, `choose`, `commit`, `review`; both: `cross-phase` | Required. One primary phase, not a list. The strategy phases are valid only in the `strategy` plugin, and that plugin uses no SDLC phase. `implementation` includes the review that closes it before merge; `testing` covers verification; `deployment` covers release and rollout. `maintenance` covers corrective, adaptive, perfective and preventive change (ISO/IEC 14764), so `fix`, `improve` and `harden` sit there even when they start during delivery. Use `cross-phase` for systems, methods and workflows that span the lifecycle; an `sdlc` activity always takes one SDLC phase. The SDLC names follow [SDLC coverage](reference.md); the [strategy cycle](reference.md#phases-and-activities) explains the strategy names. |
 | `scope` | `generic`, `stack-specific` | Required. A `stack-specific` skill also declares a non-empty `stack`. |
 | `invocation` | `user`, `agent`, `both` | Required. Who the skill mainly serves. |
 | `role` | `task`, `support` | Declared only by a `kind: system` skill. Derived for every other kind. |

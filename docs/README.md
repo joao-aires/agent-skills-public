@@ -16,7 +16,7 @@ Conditor is a product-development methodology for coding agents. These pages are
 | --- | --- |
 | Build, load, update, uninstall or verify the bundles in a client | [Installation](installation.md) |
 | Choose an activity, a path or a request pattern | [Usage](usage.md) |
-| See where each activity fits in the lifecycle, and the starting situations | [SDLC coverage](sdlc.md) |
+| See where each activity fits in the lifecycle, and the starting situations | [SDLC coverage](concepts.md) |
 | Record a change, choose an artifact home or hand off work | [Engineering artifacts and workspaces](artifact-workflow.md) |
 | Plan and evaluate a distinctive interface | [Creative interface work](creative-interface.md) |
 | See a realistic request become an artifact | [Worked examples](../examples/README.md) |
@@ -29,7 +29,7 @@ Conditor is a product-development methodology for coding agents. These pages are
 
 | Need | Read |
 | --- | --- |
-| Run Conditor with queued agent work: ownership, ports, host requirements and limits | [Factory use](factory.md) |
+| Run Conditor with queued agent work: ownership, ports, host requirements and limits | [Factory use](concepts.md#how-does-conditor-fit-a-software-factory) |
 
 ## Extend
 

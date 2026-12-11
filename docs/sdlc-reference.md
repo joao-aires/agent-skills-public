@@ -1,6 +1,6 @@
 # SDLC skill reference
 
-Use [SDLC coverage](sdlc.md) for the lifecycle map, entry points and phase walkthrough. This page is a curated area catalogue: local or stack-specific applicability and upstream techniques for the areas that need framing. For the complete, generated inventory use the [skills map](skills-map.md) or the [filterable explorer](skills-map.html). It is intentionally a lookup page, not the first read.
+Use [SDLC coverage](concepts.md) for the lifecycle map, entry points and phase walkthrough. This page is a curated area catalogue: local or stack-specific applicability and upstream techniques for the areas that need framing. For the complete, generated inventory use the [skills map](skills-map.md) or the [filterable explorer](skills-map.html). It is intentionally a lookup page, not the first read.
 
 ## Skills by area
 

@@ -159,7 +159,7 @@ The supplied portable operations guidance is local material under this repositor
 | development-tooling | Selected implementation tools |
 | visualization | The supplied system-flow-explorer with its renderer, validator, examples and checks; diagram and presentation resources |
 
-Platform boundaries and native invocation controls remain explicit. Numerical examples are contextual. The [SDLC map](../sdlc.md) owns phase and capability coverage.
+Platform boundaries and native invocation controls remain explicit. Numerical examples are contextual. The [SDLC map](../reference.md) owns phase and capability coverage.
 
 ## System and client design choices
 

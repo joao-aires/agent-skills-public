@@ -43,6 +43,7 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Artifact/contract/guide registry | `python scripts/artifact_registry.py --check` |
 | Factory port schemas, examples and field tables | `python scripts/ports.py --check` |
 | Work types, routes and signals, and their generated tables | `python scripts/work_types.py --check` |
+| Generated reference tables | `python scripts/reference.py --check` |
 | Skill graph freshness | `python scripts/skill_graph.py --check` |
 | Documentation diagram freshness | `python scripts/diagrams/build.py --check` |
 | Root marketplace catalog freshness | `python scripts/build_plugin_marketplaces.py --repository . --check` |

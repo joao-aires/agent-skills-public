@@ -40,6 +40,8 @@ jobs:
         run: python scripts/ports.py --check
       - name: Check work types, routes, signals and their tables
         run: python scripts/work_types.py --check
+      - name: Check generated reference tables
+        run: python scripts/reference.py --check
       - name: Check root Claude Code marketplace catalog
         run: python scripts/build_plugin_marketplaces.py --repository . --check
       - name: Build every pinned plugin

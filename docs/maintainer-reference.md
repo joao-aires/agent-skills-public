@@ -19,7 +19,7 @@ Use this page when changing the collection. For installation and everyday use, s
 | Run evals or inspect evidence and open limits | [Evaluation suite](../evals/README.md) |
 | Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
 | Classify a skill, pack or domain | [Metadata reference](metadata.md) |
-| Find skills by development phase | [SDLC coverage](sdlc.md) and [skill reference](sdlc-reference.md) |
+| Find skills by development phase | [SDLC coverage](reference.md) and [skill reference](sdlc-reference.md) |
 | Rename or replace an installed skill | [Migration](migration.md) |
 
 ## Maintaining the collection
@@ -38,6 +38,7 @@ npm --prefix evals run lint
 python scripts/artifact_registry.py --check
 python scripts/ports.py --check
 python scripts/work_types.py --check
+python scripts/reference.py --check
 python scripts/build_plugin_marketplaces.py --repository . --check
 python scripts/skill_map.py --inventory
 python scripts/skill_graph.py --check
@@ -47,7 +48,7 @@ python -m unittest discover -s tests -v
 
 CI builds all pinned bundles and each independently, checks inventories, notices, local-resource parity and duplicate names, and runs explorer smoke checks. Build the complete collection with `python scripts/build_plugins.py --all --destination <new-destination>`, then run `python scripts/check_collection.py --built <destination>`. For a selected build, repeat the checker's `--plugin` arguments to identify its expected packages. The checker rejects missing or extra packages, escaping or transitively missing owned resources, and missing acquisition-framing context. The link checker covers maintained Markdown guides and entry points; it does not fetch external URLs or parse every preserved resource example. Render changed diagrams separately. Evaluation-definition checks validate structure and flow references; behavioral trials remain explicit, separately recorded runs. Packaging checks do not establish application behavior.
 
-The documentation diagrams in `docs/images/` are generated. `python scripts/diagrams/build.py` writes them, reading skill names, kinds, phases and counts from skill metadata, each plugin's line from the Applicability column of the [package table](maintainers/sources.md#plugin-ownership), artifact types from the artifact registry and the role matrix from the [roles table](sdlc.md#roles-across-the-phases). Layout and prose labels live in `scripts/diagrams/figures.py`. The build fails when a diagram names a missing skill, draws one with the wrong kind, names a retired skill or sets text below 13px at GitHub's 880px content width. After a change, run it with `--preview <dir>` to write light and dark copies, render both at 880px and look at them before committing.
+The documentation diagrams in `docs/images/` are generated. `python scripts/diagrams/build.py` writes them, reading skill names, kinds, phases and counts from skill metadata, each plugin's line from the Applicability column of the [package table](maintainers/sources.md#plugin-ownership), artifact types from the artifact registry and the role matrix from the [roles table](reference.md#roles-across-the-phases). Layout and prose labels live in `scripts/diagrams/figures.py`. The build fails when a diagram names a missing skill, draws one with the wrong kind, names a retired skill or sets text below 13px at GitHub's 880px content width. After a change, run it with `--preview <dir>` to write light and dark copies, render both at 880px and look at them before committing.
 
 The [marketplace publisher](../.github/workflows/publish-claude-marketplace.yml) calls this validation workflow at its own revision before publishing from `main`. It builds complete packages and uses `scripts/build_plugin_marketplaces.py` to add Claude Code and Codex catalogs. The build also writes each bundle's `.claude-plugin/plugin.json` from its root `plugin.json`, keeping only the fields Claude's manifest defines; claude.ai accepts a plugin only with its manifest there, and the built-output check fails when it is missing or differs. Only the publication job has repository write permission; failed validation prevents it from running, including a manual dispatch.
 
@@ -59,7 +60,7 @@ The generated `claude-marketplace` branch is distribution output; never edit it 
 
 Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in [migration](migration.md), without duplicate aliases.
 
-Declare `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill, with `stack` for stack-specific guidance. The [metadata reference](metadata.md) lists the allowed values, the derived labels and the native controls, and [concepts](concepts.md#metadata) explains them. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
+Declare `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill, with `stack` for stack-specific guidance. The [metadata reference](metadata.md) lists the allowed values, the derived labels and the native controls, and [concepts](metadata.md) explains them. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
 
 ## Capability architecture
 

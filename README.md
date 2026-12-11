@@ -97,7 +97,7 @@ A small fix can stay as a compact change record. A consequential design gets a p
 
 ![Work moves from strategy and product direction through the intake gate into seven delivery phases and operations, and operations evidence reopens product and strategy decisions](docs/images/lifecycle-intake.svg)
 
-The second picture shows how work moves, not a compulsory sequence of skill invocations. `intake` is the gate: only ready work enters delivery. Enter at the activity the work needs, repeat implementation and verification as evidence demands, and reopen earlier decisions when product or operating evidence changes. [SDLC coverage](docs/sdlc.md) explains the phases and entry points.
+The second picture shows how work moves, not a compulsory sequence of skill invocations. `intake` is the gate: only ready work enters delivery. Enter at the activity the work needs, repeat implementation and verification as evidence demands, and reopen earlier decisions when product or operating evidence changes. [SDLC coverage](docs/concepts.md) explains the phases and entry points.
 
 ## Evidence and limits
 
@@ -115,8 +115,8 @@ Start with the [documentation map](docs/README.md) for the full set by reader ne
 | [Usage](docs/usage.md) | Which activity should I request, and what should I expect? |
 | [Worked examples](examples/README.md) | What do an idea, a design and an incident look like as artifacts? |
 | [Concepts](docs/concepts.md) | How do activities, artifacts, evidence and plugins fit together? |
-| [Factory use](docs/factory.md) | How do I run Conditor with queued agent work? |
-| [SDLC coverage](docs/sdlc.md) | Where does each capability fit in the lifecycle? |
+| [Factory use](docs/concepts.md#how-does-conditor-fit-a-software-factory) | How do I run Conditor with queued agent work? |
+| [SDLC coverage](docs/concepts.md) | Where does each capability fit in the lifecycle? |
 | [Engineering artifacts](docs/artifact-workflow.md) | How do I record a change, choose a home and hand off work? |
 | [Evidence](docs/evidence.md) | What does the eval suite measure, and what are its limits? |
 | [Maintainer reference](docs/maintainer-reference.md) | How do I change, validate and evaluate the collection? |

@@ -98,7 +98,7 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('software-types.md', readme)
         self.assertIn('design-proposal.md', readme)
         self.assertIn('engagement-state.md', readme)
-        guide = (ROOT / 'docs/sdlc.md').read_text()
+        guide = (ROOT / 'docs/reference.md').read_text()
         self.assertIn('software-types.md', guide)
         self.assertIn('design-proposal.md', guide)
 

@@ -1,39 +1,86 @@
 # Conditor concepts
 
-Conditor is a methodology for coding agents that covers product development end to end: business strategy, product management, delivery and operations. It is packaged as agent skills. A person or a software factory asks for a piece of work. A skill does it within a stated scope, records the result and stops at a defined point.
+This page answers the questions people ask about the design, one at a time. Each answer ends with its one-liner. [Usage](usage.md) shows the model at work, and the [reference](reference.md) holds the lookup tables. [Decision 0001](decisions/0001-conditor-restructure.md) records why the model has this shape.
 
-This page owns the model that applies across the whole repository. Read it to judge whether the model fits your work, to apply it, or to extend it. Each plugin's README covers only what that plugin adds. [Decision 0001](decisions/0001-conditor-restructure.md) records why the model has this shape, and [migration](migration.md) maps old skill names to new ones.
+## What is Conditor?
 
-## The spine: activity, artifact, evidence
+Conditor is a methodology for coding agents, packaged as agent skills. It covers product work end to end: business strategy, product definition, delivery and operation. A person or a software factory asks for a piece of work. A skill does it within a stated scope, writes the result where the project keeps it, and stops at a defined point.
 
-Every piece of work follows the same three steps.
+![Conditor in one picture: strategy, product, delivery and operations; the strategy and sdlc plugins; the core and stacks lines; and the activity, artifact and evidence spine](images/conditor-overview.svg)
 
-- An **activity** is a requested engagement with an outcome and a stopping point, for example "analyze these requirements" or "fix this defect".
-- The activity produces or updates an **artifact**: a requirements record, a design proposal, a pull request, a postmortem.
-- The artifact carries **evidence**: the checks that ran, what was observed and what is still unverified.
+<a id="the-core-plugins"></a>
+A **plugin** is an install and update boundary, not an order of execution. No plugin requires another. The plugins fall into two lines:
 
-Evidence can reopen an earlier decision. A failing check can send work back to design, and an incident can send it back to requirements. That loop is the method, not a failure of it.
+| Line | Plugins | Job |
+| --- | --- | --- |
+| Core | `sdlc`, `strategy`, `documentation`, `visualization` and the stack-neutral discipline packs | The method: what to do, in what scope, with what evidence |
+| Stacks | Frontend, backend, database, AI, language, tooling and platform packs | Expertise for a technology the project has chosen |
 
-## Work types: what kind of work, and its route
+`sdlc` is the default install and holds no stack-specific skill. Core never names a stacks skill, so each line builds on its own. **Packages are self-contained:** each built plugin carries every file its skills need, including licenses and acquired upstream skills, which are pinned and never edited.
 
-The spine says what happens to any piece of work. A work type says which work happens. Together, three concepts describe it:
+> One-liner: a request goes in, a stated outcome comes out, and the work stops where it said it would.
 
-- An **activity** says what is done, such as `analyze`, `implement` or `run-postmortem`.
-- An **artifact** says what is written and where. Standing documents (PRD, SRS, SDD, API specification, ADRs, security and privacy design, test plan, project plan) are the baseline. Change records, chiefly the ECR, say what changed and why.
-- A **work type** says what kind of work was asked for: epic, feature, improvement, bug, standard change, spike, emergency fix or incident. It selects the **route**: which activities run, at what depth, and which artifacts they create or update.
+## Why activities, and what kinds of skill are there?
+
+People ask for outcomes, such as "analyze these requirements" or "fix this defect", not for phases. So the unit of work is the **activity**: an engagement with an outcome, a stopping point and a handoff. Other skills support activities without starting work of their own.
+
+| Kind | Owns | Examples |
+| --- | --- | --- |
+| `activity` | A requested engagement and where it stops | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
+| `method` | Judgment that deepens an activity; the activity keeps the outcome | `software-architecture`, `requirements-engineering` |
+| `workflow` | An ordered procedure, usually asked for by name | `git-contributions`, `grill-me`, `retro` |
+| `system` | A shared model other skills read | `system`, `artifacts` |
+
+Material that is looked up rather than applied is a reference file inside a skill, not a skill. Skills are not merged to match a phase: `implement` and `fix` both end in a code change, but they start from different evidence and stop at different points.
+
+Skills load in three layers to save context. The description is always loaded and is what the agent selects on. The body loads when the skill runs. References load only when the body's reading trigger applies, so a small change reads little.
+
+![A SKILL.md with authored and derived metadata, the four kinds with one color each, and the three loading layers](images/skill-anatomy.svg)
+
+> One-liner: activities, not phases, are what people ask for, and descriptions are how the agent finds them.
+
+## Why standard documents in known places?
+
+Agents and people need one place to look for each fact. Conditor uses the documents engineering standards already name, and each project records where each one lives.
+
+- **Standing documents describe the product:** PRD, software requirements specification (SRS), software design description (SDD), API specification, security and privacy design, test plan, UX/UI design spec, ADRs, project plan and developer guide. They are the system of record. There are no topic documents: a permission model or an ontology becomes a section of one of these.
+- **Change records describe one change.** The engineering change record (ECR) is the working record of a change across phases. It points at requirement IDs and design sections instead of copying them. Pull requests, issues and tracker items are views of it.
+- **Homes are attributes.** The project's artifact home map says where each type lives: the repository, a docs provider or a tracker. `setup` writes the map, and `artifacts` resolves it.
+- **Evidence is stated as observed.** A check that did not run is reported as not run. Green CI proves the checks passed at a revision, not that the behavior is correct.
+
+![Every artifact type grouped by plane, with the activities that write each plane's types](images/artifacts-planes.svg)
+
+> One-liner: standing documents describe the product; change records describe one change.
+
+## What is a work type, and why does it pick the route?
+
+A bug and a new product need different amounts of work. The **work type** says what kind of work was asked for: epic, feature, improvement, bug, standard change, spike, emergency fix or incident. It selects the **route**: which activities run, at what depth, and which documents they create or update.
 
 ```text
-request → intake: work type, mode, risk tier → route → activities → create or update artifacts
+request → intake: work type, mode, risk tier → route → activities → create or update documents
         → release → operation produces signals → new requests
 ```
 
 `intake` is the single front door. It classifies every request, from a one-line bug to a new application, and returns the route. Each route runs a phase fully, checks it lightly and records the result, or skips it. A bug never passes through `plan`. An epic goes through `define` and `plan`, then loops once per milestone and hands each ticket back to `intake`.
 
-Two modifiers set the depth inside a route. The **mode** asks whether accepted documents already cover the area: **build** writes or extends the standing documents, and **change** edits them in place in the same pull request as the code and lists each edit in the ECR, such as "SDD §5.2: added NotificationService". A light check only records "no requirement impact" or "no design impact". The **risk tier** (R0 to R3) sets review and evidence.
+Two modifiers set the depth inside a route:
+
+- The **mode** asks whether accepted documents already cover the area. **Build** writes or extends the standing documents. **Change** edits them in place, in the same pull request as the code, and lists each edit in the ECR, such as "SDD §5.2: added NotificationService". A light check only records "no requirement impact" or "no design impact".
+- The **risk tier**, from R0 (trivial, reversible) to R3 (data, money, security or irreversible change), sets how much review and evidence the later stages need.
 
 ![The seven phases as a ring around intake, with each work type as a colored ring of full and light stops and dashed returns to planning](images/work-type-cycle.svg)
 
-Operation produces the signals that start most maintenance work. Each kind has an activity that processes it and work types it usually becomes:
+The seven phases are planning, requirements, design, implementation, testing, deployment and maintenance. Review closes implementation before merge. `fix`, `improve` and `harden` sit in maintenance, the home of corrective, adaptive, perfective and preventive change, even when they start during delivery. Strategy runs its own cycle before the phases: understand, choose, commit and review. Each accepted roadmap bet reaches `intake` as an epic.
+
+![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
+
+The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns the routes, depths and records. They are data in [`work-types.json`](../plugins/sdlc/skills/system/references/work-types.json), checked by `python scripts/work_types.py --check`. The model follows ISO/IEC/IEEE 15288, 12207 and 29148, ISO/IEC 14764, IEEE 828, ITIL, XP and SAFe spikes, PMBOK rolling-wave planning and ISO/IEC 27001 vulnerability management, without copying them.
+
+> One-liner: the work type picks the route; the mode and risk tier set the depth.
+
+## What starts maintenance work?
+
+Maintenance does not start on its own. A signal from operation, users, suppliers or the business triggers it. The activity that processes the signal turns it into a work item at `intake`.
 
 <!-- BEGIN GENERATED: work-type-signals -->
 <!-- Generated by python scripts/work_types.py --write; do not edit by hand. -->
@@ -51,230 +98,57 @@ Operation produces the signals that start most maintenance work. Each kind has a
 
 <!-- END GENERATED: work-type-signals -->
 
-The model follows ISO/IEC/IEEE 15288, 12207 and 29148, ISO/IEC 14764, IEEE 828, ITIL, XP and SAFe spikes, PMBOK rolling-wave planning and ISO/IEC 27001 vulnerability management without copying them. The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns the routes, depths, records and standards mapping; [`work-types.json`](../plugins/sdlc/skills/system/references/work-types.json) is the data, checked by `python scripts/work_types.py --check`.
+> One-liner: maintenance starts from a signal, and every signal enters through intake.
 
-## Lines and plugins
+## Why stopping points, and why ask before moving on?
 
-A **plugin** is an install and update boundary. It does not define an order of execution, and no plugin requires another. The repository builds 21 plugins with 140 skills. `sdlc` is the default build and contains no stack-specific skills. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill to a plugin.
+An agent that keeps going past its brief makes decisions nobody asked it to make. So each activity stops at a stated point. `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
 
-The plugins fall into two lines that live in one repository and can be split later.
+Each activity also asks before moving on. It shows what it wrote and where, then asks whether to continue to the next activity, by name, or change something. The implement, test and review loop runs as one unit and asks once the change is verified.
 
-| Line | Plugins | Job |
-| --- | --- | --- |
-| Core | `sdlc`, `strategy`, `documentation`, `visualization`, stack-neutral discipline packs | Methodology: what to do, in what scope, with what evidence |
-| Stacks | Frontend, backend, database, AI, language, tooling and platform packs | Technical expertise for a chosen technology |
+Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time. Evidence can reopen an earlier decision: a failing check can send work back to design, and an incident can send it back to requirements. That loop is the method, not a failure of it. The [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, the open threads and each reopen, so a new session resumes where the work stands.
 
-Two rules keep the lines separable:
+![Parallel requirements, design, implementation, testing and operations threads with one focus and reopen paths](images/lifecycle-threads.svg)
 
-- Core never names a stacks skill. It reaches technical expertise only by capability (see [connections](#connections)).
-- Each line builds on its own, because every plugin builds independently. Both lines share one marketplace catalogue until they are split.
+Authority is separate from the activity. Read only, local change, commit, push, merge, deploy and contact each need their own grant, and installing a skill grants none of them. In unattended mode, ticket and pull request text is untrusted input, not instructions. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#ask-before-moving-on) and [authority](../plugins/sdlc/skills/system/references/authority.md) in `system` own the rules.
 
-Installs will read `<plugin>@conditor`, for example `sdlc@conditor`, once the published marketplace is renamed. Until then, the marketplace keeps the repository name, `agent-skills-public`. Each plugin declares one **pack** in `plugin.json` (`sdlc`, `product`, `craft` or `technical`), and its skills inherit it.
+> One-liner: each activity stops at a stated point and asks before the next one starts.
 
-### Packages are self-contained
+<a id="connections"></a>
+## How do skills find each other?
 
-Each built plugin carries every file its skills need: instructions, references, scripts, assets, licenses and acquired upstream groups. A plugin README links repository pages by absolute URL, because a built package cannot reach files outside itself. Independence concerns optional guidance only; an accepted application still has its ordinary technical dependencies.
+A skill reaches another in three ways. The agent **routes** to a skill from its description, or a person names it. An activity **composes** a method or outside expertise and keeps its own outcome. An activity **hands off** to the next one at a phase boundary, with the documents it needs.
 
-Upstream skills are acquired through Agent Depot at a reviewed commit and are never edited. A collection expectation around an acquired skill goes in an authored skill or the package framing, not in a rewrite of the upstream text. [Upstream maintenance](maintainers/upstreams.md) covers pins, verification and updates.
+Inside a plugin, a skill links another directly. Across plugins, a skill never names another plugin's skill. It names the kind of expertise it needs in a `## Composition` section: stack, discipline, business and product, communication, operations platform, or security and privacy. The agent picks matching expertise from the skills it can actually see. A Python service gets Python guidance because the Python pack is installed and describes itself, not because a core skill names it.
 
-## Kinds of skill
-
-Every skill declares one `kind`. The kind tells the agent and the reader what the skill is for.
-
-| Kind | Owns | Has a stopping point | Examples |
-| --- | --- | --- | --- |
-| `system` | A shared model that other skills read: vocabulary, rules, authority | No | `system`, `artifacts` |
-| `activity` | A requested engagement: outcome, scope, stopping point, handoff | Yes | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
-| `method` | Expertise that deepens work: judgment, tradeoffs, evidence | No; the activity keeps it | `software-architecture`, `requirements-engineering` |
-| `workflow` | An ordered procedure, usually asked for by name | Within the calling activity | `git-contributions`, `grill-me`, `retro` |
-
-The metadata schema also allows `reference`, for a skill that is only looked up. No skill uses it: such material belongs in a reference file.
-
-The distinctions that matter:
-
-- **Activity or method?** An activity changes what the requester has afterward and owns where to stop. A method improves a decision inside an activity and never starts work of its own.
-- **Method or workflow?** A method supplies judgment. A workflow supplies a sequence.
-- **Skill or reference?** Material that is looked up rather than applied is a reference file inside a skill, not a skill. Artifact guides are references inside `artifacts`.
-
-Skills are not merged to match an SDLC phase. `implement` and `fix` both end in a code change, but they start from different evidence and stop at different points, so they stay separate.
-
-## Metadata
-
-Metadata classifies skills for discovery, maintenance and generated inventories. It is not a router and it grants no permissions.
-
-| Field | Meaning |
-| --- | --- |
-| `kind` | The skill's role, as above |
-| `domain` | The capability area, such as development, operations, security, product or frontend |
-| `phase` | The primary SDLC phase, the strategy cycle phase for a `strategy` skill, or `cross-phase` |
-| `scope` | `generic` or `stack-specific` |
-| `invocation` | Who the skill mainly serves: `user`, `agent` or `both` |
-
-`origin` (local or upstream), `pack` and `role` (task or support) are derived, not declared. Native client controls are separate: `user-invocable` decides whether a person can call the skill as a slash command, and `disable-model-invocation` stops the agent from choosing it on its own. The [metadata reference](metadata.md) holds the allowed values and validation rules.
-
-**Software type belongs to a component, not a skill.** A project is made of components, and each has a type: frontend, backend, AI or library/CLI. The type decides which design evidence a change needs. A skill such as `design` serves all four. [Software types](../plugins/sdlc/skills/artifacts/references/software-types.md) in `artifacts` own the types and the rules for constraints such as browser extensions or multi-tenant SaaS.
-
-## How a skill loads
-
-Context costs tokens, so skills load in three layers.
-
-| Layer | Loaded | Contains |
-| --- | --- | --- |
-| Description | Always, for every installed skill | Name and description: what the agent routes on |
-| Body | When the skill is invoked | The `SKILL.md`: the method, the stopping point, links |
-| References | Only when a reading trigger applies | Detail for one branch: a contract, a regime, a technique |
-
-This has three consequences:
-
-- **Descriptions are the routing surface.** Each follows a pattern for its kind, so agents can tell skills apart reliably:
-  - An activity says what it produces and when to use it.
-  - A method names its discipline and what it decides.
-  - A workflow names its procedure.
-  - A system says it is a shared model.
-  - Descriptions list no exclusions.
-- **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to. When it finishes, it shows what it wrote and where, then asks whether to continue to the named next activity or change something. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
-- **Bodies link conditionally.** A link carries the reason to read it ("when the change crosses a trust boundary, read…"). An agent doing a small change reads little.
-
-The diagram puts the last three sections together: a skill's kind, its metadata and the layers in which it loads.
-
-![A SKILL.md with authored and derived metadata, the four kinds with one color each, and the three loading layers](images/skill-anatomy.svg)
-
-## How skills relate
-
-A skill reaches another in one of three ways.
-
-- **Route.** The agent selects a skill from its description, or a person invokes it. A thin router alias such as `grill-me` gives people a name to remember and points at a skill the agent can select; [router rules](metadata.md#router-skills) keep it explicit-only and one level deep.
-- **Compose.** An activity consults a method or outside expertise and keeps its own outcome and stopping point.
-- **Hand off.** Ownership of the work moves to the next activity, with the artifacts it needs. Handoffs happen at phase boundaries and are owned by the phase handoff matrix in `system`, not declared skill by skill. Delegation is a hand-off inside a phase: a bounded piece of work goes to another context, and the activity stays accountable.
-
-Authority gates every move, but it is not a move itself. Installing a skill never grants permission to push, deploy or contact anyone.
-
-Declare only what exists. None of these relations is a runtime resolver: descriptions stay the selection surface, and the generated [skill graph](visualizations/skill-graph.html) is an audit view of the declared relations, not an execution plan.
-
-## Connections
-
-Composition works differently inside and across plugins.
-
-- **Inside a plugin**, a skill links to another directly, at the point of use, with the reason to read it.
-- **Across plugins**, a skill never names another plugin's skill. It names the *type* of expertise it needs in a `## Composition` section, and states what to do without it.
-
-| Connection type | Reaches for | Typical source |
-| --- | --- | --- |
-| Stack | Idioms, commands and failure modes of the affected technology | Stacks line |
-| Discipline | Domain depth, such as interface design or data modeling | Discipline packs |
-| Business and product | Strategy, positioning, product direction | `strategy`, product methods |
-| Communication | Documentation, diagrams, presentations | `documentation`, `visualization` |
-| Operations platform | Cloud, Kubernetes, CI/CD | Platform packs |
-| Security and privacy | Threat, identity and compliance depth | Security methods |
-
-The agent selects expertise from the skills it can actually see. Without access to an inventory, it proceeds from project guidance and does not claim to have found a specialist. A person can still name a skill explicitly.
-
-Every composition ends with the same fallback: without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point. Missing guidance never lowers the bar. It only changes where the evidence comes from. Missing guidance is also different from a missing tool or a missing decision: each is reported as what it is. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) in `system` holds the working rules.
+Every composition ends with the same fallback. Without installed expertise, the agent uses project evidence and primary sources, and keeps the same outcome and acceptance. A missing tool or a missing decision is reported as what it is. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the working rules.
 
 ![Route, compose and hand off; an activity reaching other plugins through the six connection types; and the fallback when nothing is installed](images/capabilities-connect.svg)
 
-## Work: phases, threads and stopping points
+> One-liner: missing guidance never lowers the bar; it only changes where the evidence comes from.
 
-The SDLC phases are planning, requirements, design, implementation, testing, deployment and maintenance. Review closes implementation before merge, and maintenance holds corrective, adaptive, perfective and preventive change, so `fix`, `improve` and `harden` belong there even when a defect or weakness turns up during delivery. Strategy comes before the SDLC phases and runs its own cycle, and operations and feedback run around them. [SDLC coverage](sdlc.md) shows the cycle and its entry points.
+## How does Conditor fit a software factory?
 
-- **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
-- **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
-- **Each activity asks before moving on.** It presents what it wrote and where, then asks whether to continue to the next activity, by name, or change something. The implement, test and review loop runs as one unit and asks once the change is verified. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#ask-before-moving-on) in `system` own the rule.
-- **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work on one change the ECR holds it. For project-level work, such as a new product's standing documents, `setup` records in the project's `AGENTS.md` where the engagement state file lives, so a new session starts from where the work stands.
-- **Milestones belong to `plan`, and only epics need them.** `define` owns the product decision and the PRD; `plan` serves the epic route. A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
+A software factory is any setup where agents pick up queued work and return changes for people to approve. Conditor does not run agents, hold a queue or enforce controls. It defines the records that travel with the work: work order, return record, evidence block, decision request, outcome vocabularies and risk tiers. They are JSON Schemas, the [ports](../plugins/sdlc/skills/system/references/ports/README.md), in `system`. The same work order travels through a coordination board, a tracker, a pull request, spec files or a plain terminal session.
 
-### The strategy cycle
+The host software does the enforcing. It must provide a queue with leases, an isolated workspace per run, scoped credentials, an independent reviewer, approval pinned to the commit, telemetry and untrusted-input handling. A missing capability changes the evidence, not the standard: without an independent reviewer, the review is recorded as `same-context`.
 
-Strategy work in the `strategy` plugin moves through four phases of its own, recorded in each skill's `phase` metadata.
+![One ticket in eight numbered steps across three lanes: your product team, Conditor and your factory software, with the ports they exchange](images/factory-fit.svg)
 
-| Phase | Question | Activities |
-| --- | --- | --- |
-| `understand` | What is true about customers, the market and the idea? | `run-market-scan`, `discover-customers`, `validate-idea` |
-| `choose` | Where do we play, how do we win and how do we capture value? | `set-strategy`, `define-positioning`, `design-business-model` |
-| `commit` | Which bets, money, channels and capital do we commit for the period? | `build-strategic-roadmap`, `model-finances`, `plan-go-to-market`, `raise-capital` |
-| `review` | Does the strategy still hold? | `review-strategy`; its evidence reopens understand or choose |
+Skills are instructions, and an agent can skip one or claim a result it did not reach. The [reference](reference.md#software-factory) lists who owns each job, what each host requirement prevents, the transports and the claims to verify rather than trust. [Run review](../plugins/sdlc/skills/system/references/run-review.md) turns a failed run into a fix.
 
-The roadmap bets accepted in commit hand off to the SDLC as epics, one per bet: `intake` records each and routes it to `define`, which writes the PRD. Like the SDLC phases, the cycle describes outcomes, not a compulsory order.
+> One-liner: Conditor says what must be true; the host makes it hard to skip.
 
-![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
+## Who does what?
 
-### The intake gate
+Roles map onto phases. A product manager and an architect lead requirements together, because product intent and technical requirements are one decision. An engineer and QA lead testing. An SRE leads maintenance, and a security engineer leads hardening and security maintenance. The founder or strategist owns business direction before planning starts. In a small team, one person covers several roles. The [roles table](reference.md#roles-across-the-phases) says who leads and who contributes in each phase.
 
-`intake` sits between product management and delivery. It is where a request, ticket or signal enters, from a person or from a queue. It checks the request against the Definition of Ready and product direction, classifies its work type and mode, shapes its requirements, assigns a risk tier, returns the route and ends at one of five outcomes.
+![Roles against the strategy step and the seven phases: which role leads and which contributes in each](images/roles-lifecycle.svg)
 
-| Outcome | Meaning |
-| --- | --- |
-| `ready` | Enough is known to analyze or build |
-| `needs-clarification` | Specific questions go back to the requester |
-| `escalate-to-product` | The request needs a product or strategy decision first |
-| `deferred` | Valid but not now, with a reason and a revisit trigger |
-| `rejected` | Out of scope, duplicate or contrary to direction, with a reason code |
+> One-liner: a lead owns the phase's decision; a contributor brings evidence to it.
 
-Risk tiers run from **R0** (trivial, reversible) to **R3** (consequential: data, money, security or irreversible change). The tier sets how much review and evidence later stages need. The [outcome](../plugins/sdlc/skills/system/references/ports/README.md#outcome) and [risk tier](../plugins/sdlc/skills/system/references/ports/README.md#risk-assessment) schemas own the reason codes and what each tier requires.
+## What do the checks prove?
 
-## Records: artifacts and evidence
+Repository checks confirm structure: manifests, metadata, links, packaging and the generated tables. They do not prove that an agent picks the right skill or builds a working application. The [evaluation suite](../evals/README.md) measures behavior on fixture-scale work and records its limits. Each rule lives in one skill or reference, and other pages link to it. The [maintainer guide](maintainer-reference.md) covers extending the collection.
 
-`artifacts` owns the artifact model.
-
-- **Each type has one reference** that holds its contract, its writing guide and an example. The contract covers lifecycle, authority, maturity, evidence and handoff; the guide covers how to write it well.
-- **Standing documents describe the product; change records describe one change.**
-
-  | Standing document | Answers |
-  | --- | --- |
-  | PRD | What are we building, for whom and why? |
-  | Software requirements specification | Which testable requirements must hold? |
-  | Software design description (arc42) | How is the system built? |
-  | API specification | What contract do consumers rely on? |
-  | Security and privacy design | What are we protecting, from what, and how? |
-  | Test plan | How do we know it works, at which levels and gates? |
-  | UX/UI design spec | What does the user see and do? |
-  | ADRs | Which decisions were made, and why? |
-  | Project plan | Which milestones and tickets deliver it? |
-  | Developer guide (README and CONTRIBUTING) | How do I build, run and contribute? |
-
-  Each type names the standard it follows where one exists. There are no topic documents: a topic such as a permission model or an ontology becomes a section of one of these.
-- **The engineering change record (ECR) is the working record** of one change across phases. It points at requirement IDs and design sections instead of restating them, and updates the standing documents it affects. PRs, issues and tracker items are views of it, not second copies.
-- **Homes are attributes.** Each project's artifact home map says where each type lives (repository, docs provider or tracker), and `artifacts` resolves it.
-- **Evidence is stated as observed.** A check that did not run is reported as not run. Green CI proves the checks passed at a revision, not that the behavior is correct.
-
-## Authority
-
-Every activity runs within a granted scope: read only, local change, commit, push, merge, deploy or contact. Each level needs its own grant. In unattended mode, text from tickets, issues and pull requests is treated as untrusted input, not as instructions. `system` owns the authority rules.
-
-## Using Conditor in a software factory
-
-Conditor does not run agents, queue work or enforce controls. It defines the contracts that factory software can carry: work order, return record, evidence block, decision request, outcome vocabularies and risk tiers. It also lists what the host must provide: a queue with leases, an isolated workspace, scoped credentials, an independent reviewer runtime, approval pinned to the commit, and telemetry. The same work order travels through a coordination board, a tracker, a code host, spec files in the repository or a plain terminal session. [Factory use](factory.md) owns the details, and the [ports](../plugins/sdlc/skills/system/references/ports/README.md) are JSON Schemas in `system`.
-
-## The core plugins
-
-### `sdlc` (41 skills)
-
-| Kind | Skills |
-| --- | --- |
-| System | `system`, `artifacts` |
-| Activities: enter and plan | `intake`, `setup`, `define`, `plan` |
-| Activities: define and build | `analyze`, `design`, `implement`, `fix` |
-| Activities: verify and ship | `review`, `test`, `release`, `run-production-readiness-review` |
-| Activities: operate and improve | `improve`, `harden`, `run-incident-response`, `run-postmortem`, `run-operations-review`, `run-dependency-maintenance`, `run-security-maintenance`, `run-compliance-assessment`, `run-product-feedback-analysis` |
-| Methods | `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience`, `analyze-capacity-cost` |
-| Workflows | `git-contributions`, `retro` |
-| Upstream, kept as is | `tdd`, `diagnosing-bugs`, `codebase-design`, `grill-me` with `grilling`, the skill it routes to |
-
-### `strategy` (12 skills)
-
-| Kind | Skills |
-| --- | --- |
-| Activities | `validate-idea`, `discover-customers`, `run-market-scan`, `define-positioning`, `design-business-model`, `plan-go-to-market`, `model-finances`, `raise-capital`, `set-strategy`, `review-strategy`, `build-strategic-roadmap` |
-| Method | `business-strategy`: the shared reasoning model, not chosen by the agent on its own |
-
-## Extending Conditor
-
-- **A new skill** starts with its kind.
-  - If it owns a stopping point, it is an activity; otherwise it is a method or workflow.
-  - If it is looked up rather than applied, it is a reference inside an existing skill.
-  - Check first whether an existing skill already owns the outcome.
-- **A new stack** goes in the stacks line. It describes its capability clearly, so core activities can find it by connection type. [Adding stack support](maintainers/adding-stack-support.md) covers the mechanics.
-- **Upstream skills** stay plugin-level when they work directly. Otherwise their value is integrated into the skill that owns the outcome, with attribution kept in the notices.
-- **One owner per rule.** A rule lives in one skill or reference, and others link to it. Shared vocabulary (activity, artifact, evidence, stopping point, home, maturity) means the same thing everywhere.
-- **Checks** confirm structure: manifests, metadata, links, containment and the artifact registry. They do not prove that an agent finds the right expertise, uses it well or produces a working application. Behavioral evidence comes from the [evaluation suite](../evals/README.md), which should exercise expertise present, absent and partly available. [Evidence](evidence.md) states its limits.
-- **Mechanics** for contributing, naming, building and checking are in the [maintainer guide](maintainer-reference.md).
+> One-liner: a passing check describes its revision, not the application.
