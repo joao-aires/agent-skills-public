@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "a3a138b3",
+  "digest": "9f6cfc6d",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -2502,7 +2502,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that turns a request, brief, ticket or conversation into testable requirements with stable IDs and observable acceptance, written to the software requirements specification or the ECR requirements section. Elicit mode draws out uncertain needs through interviews or questionnaires; synthesize mode writes up what was already agreed. Applies when the discussion turns to what a feature must do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, or a ready ticket still has loose requirements.",
+   "description": "Activity that turns a request, brief, ticket or conversation into testable requirements with stable IDs and observable acceptance, written to the software requirements specification or the ECR requirements section. It builds the SRS for a new area, edits it in place for a change, or runs a light check that reproduces a bug, names the requirement it violates and records \"no requirement impact\". Elicit mode draws out uncertain needs; synthesize mode writes up what was already agreed. Applies when the discussion turns to what a feature must do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, a milestone needs its requirements, or a ready ticket or bug report still has loose ones.",
    "connections": [
     "discipline"
    ],
@@ -2657,7 +2657,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that settles a consequential solution before implementation and stops at a recorded design decision: the question, affected components, materially different options, linked artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen direction. It covers UI interactions, backend contracts, AI behavior and architecture, and records a design that a conversation already settled. Applies when the discussion turns to how something should work, boundaries, components or data ownership, comparing directions, reviewing a proposal, or an exploratory conversation reaching a technical decision.",
+   "description": "Activity that settles a consequential solution before implementation and stops at a recorded design decision: the question, affected components, materially different options, linked artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen direction. It covers UI interactions, backend contracts, AI behavior and architecture, and records a design that a conversation already settled. It builds the software design description, API specification and ADRs for a new area, runs an impact analysis that edits them in place for a change, or records \"no design impact\" after a light check. Applies when the discussion turns to how something should work, boundaries, components or data ownership, comparing directions, reviewing a proposal, a milestone needs its design, or an exploratory conversation reaching a technical decision.",
    "connections": [
     "stack",
     "discipline",
@@ -6157,13 +6157,13 @@
    "from": "analyze",
    "to": "system",
    "file": "plugins/sdlc/skills/analyze/SKILL.md",
-   "line": 23
+   "line": 25
   },
   {
    "from": "analyze",
    "to": "project-conventions",
    "file": "plugins/sdlc/skills/analyze/SKILL.md",
-   "line": 32
+   "line": 34
   },
   {
    "from": "analyze-capacity-cost",
@@ -6253,13 +6253,13 @@
    "from": "design",
    "to": "system",
    "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 24
+   "line": 27
   },
   {
    "from": "design",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/design/SKILL.md",
-   "line": 26
+   "line": 29
   },
   {
    "from": "domain-modeling",

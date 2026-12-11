@@ -5,9 +5,12 @@ description: >-
   design decision: the question, affected components, materially different options, linked
   artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen
   direction. It covers UI interactions, backend contracts, AI behavior and architecture, and
-  records a design that a conversation already settled. Applies when the discussion turns to
-  how something should work, boundaries, components or data ownership, comparing directions,
-  reviewing a proposal, or an exploratory conversation reaching a technical decision.
+  records a design that a conversation already settled. It builds the software design
+  description, API specification and ADRs for a new area, runs an impact analysis that edits
+  them in place for a change, or records "no design impact" after a light check. Applies when
+  the discussion turns to how something should work, boundaries, components or data ownership,
+  comparing directions, reviewing a proposal, a milestone needs its design, or an exploratory
+  conversation reaching a technical decision.
 user-invocable: true
 metadata:
   kind: activity
@@ -40,6 +43,14 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact
 | Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifacts/references/diagram-lifecycle.md) |
 | Parallel design threads and reopens | [Engagement state](../system/references/engagement-state.md) |
 | Consistency across artifacts | [Artifact assurance](../artifacts/references/assurance.md) |
+
+## Follow the route's depth
+
+The request's [work type](../system/references/work-types.md) sets how deep design goes, and the accepted documents set the mode:
+
+- **Build.** No accepted design covers the area, as for an epic's milestone or a spike. Write or extend the [software design description](../artifacts/references/types/sdd.md) with its C4 views, the [API specification](../artifacts/references/types/api-spec.md), [ADRs](../artifacts/references/types/adr.md) and the [security and privacy design](../artifacts/references/types/security-and-privacy.md). They start proposed and are accepted milestone by milestone.
+- **Change.** Accepted documents cover the area. Run an impact analysis: find which views, interfaces and decisions are added or changed, edit them in place in the same pull request as the code, and list each edit in the ECR, for example "SDD §5.2: added NotificationService between Booking and Email". Create a document only for something genuinely new: an ADR for a real decision, a UI prototype, an API specification for a new service. Do not write a separate architecture diff; the Git diff is exact and the ECR summarizes it.
+- **Light check.** The route asks only for confirmation, as for a bug. Check the affected views and interfaces and record "no design impact" in the ECR. Real impact goes back to `intake` to reclassify the request.
 
 ## Modes
 

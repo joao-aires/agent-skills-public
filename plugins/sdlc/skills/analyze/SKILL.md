@@ -3,10 +3,12 @@ name: analyze
 description: >-
   Activity that turns a request, brief, ticket or conversation into testable requirements with
   stable IDs and observable acceptance, written to the software requirements specification or
-  the ECR requirements section. Elicit mode draws out uncertain needs through interviews or
-  questionnaires; synthesize mode writes up what was already agreed. Applies when the
-  discussion turns to what a feature must do, who may do what, edge cases, failure behavior,
-  acceptance criteria or quality targets, or a ready ticket still has loose requirements.
+  the ECR requirements section. It builds the SRS for a new area, edits it in place for a
+  change, or runs a light check that reproduces a bug, names the requirement it violates and
+  records "no requirement impact". Elicit mode draws out uncertain needs; synthesize mode
+  writes up what was already agreed. Applies when the discussion turns to what a feature must
+  do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, a
+  milestone needs its requirements, or a ready ticket or bug report still has loose ones.
 user-invocable: true
 metadata:
   kind: activity
@@ -30,6 +32,14 @@ When analyze takes over, say so: name the change as the focus, the document and 
 - **ECR requirements section.** Otherwise write section 3 of the [ECR](../artifacts/references/types/ecr.md#3-requirements-and-acceptance). Use the compact form for a small local change and the full form when the change spans areas, dimensions or a surface obligation.
 
 The [ECR reference](../artifacts/references/types/ecr.md#requirement-ids) owns the requirement ID and acceptance rules for both. Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and read [project-conventions](../project-conventions/SKILL.md) for project constraints. When the next contributor needs a ticket, use the [issue reference](../artifacts/references/types/issue.md).
+
+## Follow the route's depth
+
+The request's [work type](../system/references/work-types.md) sets how deep analysis goes, and the accepted documents set the mode:
+
+- **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone.
+- **Change.** The SRS covers the area. Find the requirement IDs the change adds or alters, edit them in place in the same pull request as the code, and list each edit in the ECR.
+- **Light check.** The route asks only for confirmation, as for a bug or an improvement. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. Real impact goes back to `intake` to reclassify the request.
 
 ## Choose the mode
 

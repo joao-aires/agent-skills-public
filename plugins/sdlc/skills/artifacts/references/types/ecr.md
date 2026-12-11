@@ -196,7 +196,7 @@ Acceptance maps to requirement IDs, not the reverse. Each acceptance row cites t
 | Project plan | Milestone, slice or ticket changes | |
 | README | Setup, usage or contribution changes | |
 
-List only the documents the product has and the change touches. Note a missing standing document; do not create one to fill the row.
+List only the documents the product has and the change touches. Note a missing standing document; do not create one to fill the row. Edit the documents in place in the same pull request as the code, and name each edit here, for example "SDD §5.2: added NotificationService between Booking and Email"; the Git diff is the exact change and this table is its readable summary. When a light check of requirements or design finds nothing to change, record "No requirement impact" or "No design impact" so a reviewer sees it was checked.
 
 ### Status and evidence
 
