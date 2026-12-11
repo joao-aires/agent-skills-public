@@ -21,7 +21,7 @@
 <text x="440" y="695.015" class="mu" font-size="13" font-weight="400" text-anchor="middle">gate: closes implementation before merge</text>
 <rect x="330" y="153" width="220" height="50" rx="8" class="zfill zone" stroke-width="1.5"/>
 <text x="440" y="175" class="tx" font-size="15" font-weight="700" text-anchor="middle">Planning</text>
-<text x="440" y="195" class="tx" font-size="13" font-weight="400" text-anchor="middle">setup, plan</text>
+<text x="440" y="195" class="tx" font-size="13" font-weight="400" text-anchor="middle">setup, plan, define</text>
 <circle cx="332.0" cy="155.0" r="12" class="bg ln" stroke-width="1.8"/>
 <text x="332" y="160" class="tx" font-size="14" font-weight="700" text-anchor="middle">1</text>
 <rect x="566.113" y="236.585" width="220" height="50" rx="8" class="zfill zone" stroke-width="1.5"/>

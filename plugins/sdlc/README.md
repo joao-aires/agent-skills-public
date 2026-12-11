@@ -114,7 +114,8 @@ The [activity catalog](skills/system/references/catalog.md) owns default results
 | --- | --- |
 | `intake` | The outcome for one incoming request or ticket: ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | `setup` | Project foundations, commands and the artifact home map |
-| `plan` | Milestones with entry and exit criteria, milestone readiness, tickets in the work-order shape, or a decision to proceed, investigate or defer |
+| `define` | The product decision for a new product or large initiative, recorded in an accepted PRD: outcome, scope, first slice and milestone order |
+| `plan` | Rough milestones from the PRD, then, milestone by milestone, readiness and tickets in the work-order shape |
 | `analyze` | Testable requirements and observable acceptance in the SRS or ECR, by elicitation or synthesis |
 | `design` | Options and an accepted, limited or blocked design decision before code |
 | `implement` | A pushed change for one ticket, with green checks and every review comment settled |
@@ -172,7 +173,7 @@ The [activity catalog](skills/system/references/catalog.md) owns default results
 ## Reading paths
 
 1. **A ticket arrives:** `intake` decides the outcome and risk tier → `analyze` writes testable requirements → `design` when a consequential choice is open → `implement` → `review` and `test` → `release` when authorized.
-2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md): `plan` sets the purpose in the PRD → `analyze` and `design` write the proposed SRS, SDD and ADRs the first milestone needs → `plan` defines the milestone and its tickets → `setup` lays the foundations → `plan` answers "are we ready?".
+2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md): `define` sets the purpose in the PRD → `plan` drafts rough milestones → `analyze` and `design` write the proposed SRS, SDD and ADRs the first milestone needs → `setup` lays the foundations → `plan` answers "are we ready?" and cuts the milestone into tickets.
 3. **A design decision:** read [software types](skills/artifacts/references/software-types.md) → compare options with the [option set](skills/design/references/option-set.md) → record the [design proposal](skills/artifacts/references/types/design-proposal.md) → validate and hand off through [design review](skills/design/references/design-review.md).
 4. **A repository document:** read the project's artifact home map → choose the type in the [artifact catalog](skills/artifacts/references/catalog.md) → follow its [type reference](skills/artifacts/references/types/README.md) → apply the [quality bar](skills/artifacts/references/quality-bar.md).
 5. **A defect or incident:** `fix` reproduces, repairs and verifies; `run-incident-response` stabilizes a live service, and `run-postmortem` records what was learned.

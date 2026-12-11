@@ -9,7 +9,9 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | From | To | Entry evidence | Output / artifact |
 | --- | --- | --- | --- |
 | Setup / foundations | Planning | Working context, commands, artifact home map and accepted constraints are discoverable | README, project instructions, artifact home map, ECR workspace pointer |
-| Planning | Requirements or investigation | Outcome, scope, feasibility and next decision are clear or linked | ECR problem/scope, PRD or roadmap link, investigation issue |
+| Product definition | Project planning | The PRD is accepted: outcome, scope, non-goals, first slice and milestone order | PRD |
+| Project planning | Requirements | A rough milestone plan names the milestone in focus and its entry criteria | Project plan, PRD |
+| Design | Project planning | The milestone's design is accepted; readiness and tickets are next | SDD sections, ADRs, design spec, project plan |
 | Requirements | Design | Actors, permissions, behavior, quality constraints and observable acceptance are sufficient | ECR requirements and acceptance, or a decision blocker |
 | Requirements | Design (parallel) | A material design question can be explored while requirements settle; the open requirement is named | Parallel threads, provisional design options, open decision |
 | Design | Design validation | The chosen direction still carries material uncertainty about behavior, feasibility or quality | Validation evidence, revised option or explicit limit |
@@ -83,7 +85,8 @@ Do not let an aside silently change the phase. If it changes a design premise, s
 Each activity states its stopping point in its own words. A return reports it with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`.
 
 - **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected.
-- **Plan** stops at the requested planning result: a decision to proceed, investigate or defer, milestones, a readiness answer or a breakdown into tickets.
+- **Define** stops at an accepted PRD, or a proposed one with named open decisions.
+- **Plan** stops at the requested planning result: milestones, a readiness answer or a breakdown into tickets.
 - **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.
 - **Design** stops when the target is accepted, limited or blocked; it does not implement.
 - **Design validation** stops at validated, limited or blocked; it does not become implementation verification.

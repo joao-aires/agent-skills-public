@@ -1,12 +1,13 @@
 ---
 name: plan
 description: >-
-  Activity that plans delivery and stops at a recorded decision, milestone or breakdown:
-  whether and what to pursue, milestones with entry and exit criteria in the project plan,
-  whether a milestone is ready to start, and slices and tickets that cite SRS IDs, design
-  sections and screens. Applies when the discussion turns to what to ship first, scope,
-  sequencing, milestones, "are we ready to build this?", breaking work into tickets, the
-  backlog, estimates or a status update.
+  Activity that plans the delivery of a product or large initiative and stops at a recorded
+  milestone plan, readiness answer or breakdown: rough milestones with entry and exit criteria
+  drafted from the accepted PRD, then, milestone by milestone once its design is accepted,
+  whether it is ready to start and the slices and tickets that cite SRS IDs, design sections
+  and screens. Applies when an accepted PRD needs milestones, someone asks "are we ready to
+  build this?", a milestone needs breaking into tickets, or the discussion turns to
+  sequencing, the backlog, estimates or a status update.
 user-invocable: true
 metadata:
   kind: activity
@@ -18,34 +19,23 @@ metadata:
 
 # Plan
 
-Plan delivery: decide what to pursue, shape it into milestones, check whether a milestone is ready, and break it into tickets. Stop at the planning result the request asked for. Plan writes no requirements, design or code.
+Plan the delivery of a product or a large initiative in rolling waves: draft rough milestones from the accepted PRD, then, once a milestone's design is accepted, check that it is ready and cut it into tickets. Stop at the planning result the request asked for. Plan writes no requirements, design or code, and it does not make the product decision.
 
 Read [system](../system/SKILL.md) for scope and stopping point. The [project plan reference](../artifacts/references/types/project-plan.md) owns the shape of milestones, readiness answers and the ticket index; this skill owns how to reach them.
 
-When plan takes over, say so: name the focus (a decision, a milestone or a breakdown), the document and section you will write (the project plan's milestone or work breakdown section, the ECR overview, or a roadmap link) and the expertise you draw on. Product priorities stay with product management and the [roadmap](../artifacts/references/types/roadmap.md); plan sequences what product direction has accepted.
+When plan takes over, say so: name the focus (a milestone plan, a readiness answer or a breakdown), the document and section you will write (the project plan's milestone or work breakdown section) and the expertise you draw on. Whether to pursue the work, its scope, first slice and milestone order belong to `define` and the accepted [PRD](../artifacts/references/types/prd.md); plan sequences what the PRD has accepted. A single feature or bug never needs plan: ordering the work inside one ticket is part of `implement`.
 
 ## Choose the mode
 
 | Mode | Use when | Stops at |
 | --- | --- | --- |
-| **Decide** | Whether to pursue the work, its first useful slice or its feasibility is open | Proceed, investigate or defer, with the evidence and next action |
-| **Milestones** | Accepted direction needs to become demonstrable steps | Milestones with outcome, entry and exit criteria, recorded in the project plan |
-| **Readiness** | Someone asks whether a milestone can start | Ready, ready with limits or not ready, with what is missing, loose ends and a recommendation |
+| **Milestones** | An accepted PRD needs to become demonstrable steps | Rough milestones with outcome, entry and exit criteria, recorded in the project plan |
+| **Readiness** | A milestone's design is accepted, or someone asks whether a milestone can start | Ready, ready with limits or not ready, with what is missing, loose ends and a recommendation |
 | **Breakdown** | A milestone that is ready, or nearly ready, needs tickets | Slices and tickets in the work-order shape, ready for a tracker or a queue |
 
-Say which mode you are in. A request can pass through several, such as milestones, then readiness, then breakdown.
+Say which mode you are in. A milestone usually passes through all three, with `analyze` and `design` between the milestone plan and the readiness check.
 
-When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence: link the analysis and its revision, and route findings that change product direction to the product owner.
-
-## Decide what to pursue
-
-Use the conversation, accepted product direction, repository facts and feedback as evidence. Reuse settled decisions and scale the investigation to what could change the decision. Before adding scope, use [minimal change](../system/references/minimal-change.md).
-
-- **Outcome and scope.** Who benefits, the problem or engineering outcome, what counts as success, the smallest useful slice and what to defer. Use [product-direction](../product-direction/SKILL.md) when user value, priority or the first slice is open.
-- **Feasibility.** Constraints, current boundaries and dependencies that could change the decision. Carry solution choices that need deeper work into `design`.
-- **Coordination.** Sequencing, prerequisites and owners when delivery spans several changes. Distinguish proposals from commitments.
-
-Recommend proceeding, investigating or deferring, with the evidence, the open decisions and the next action.
+When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence for sequencing: link the analysis and its revision, and route findings that change product scope to `define`.
 
 ## Define milestones
 
@@ -55,7 +45,7 @@ A milestone is a group of slices that delivers a demonstrable outcome. For each,
 - **Entry criteria:** the documents that must be accepted (named SRS IDs and design sections, not "design ready"), the decisions that must be closed (DEC- IDs, ADRs), and the accounts, environments and access that must exist.
 - **Exit criteria:** the acceptance criteria (AC IDs) the milestone must pass and the [test plan](../artifacts/references/types/test-plan.md)'s gates for it.
 
-Plan the next milestone in detail and later ones as outcomes. For a new product, follow the [greenfield foundation path](../system/references/greenfield.md).
+Plan the next milestone in detail and later ones as outcomes, in the order the PRD gives. Detail a later milestone only when its turn comes and its design is accepted. For a new product, follow the [greenfield foundation path](../system/references/greenfield.md).
 
 ## Check milestone readiness
 
@@ -86,9 +76,9 @@ Record the breakdown in the project plan's work breakdown section, with a tracke
 
 ## Record and hand off
 
-Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and use [coordination storage](../artifacts/references/storage/coordination.md) for persistence. If the home map is missing or ambiguous, say so rather than choosing a path. For a single change being carried forward, record the outcome, scope and next decision in its ECR.
+Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and use [coordination storage](../artifacts/references/storage/coordination.md) for persistence. If the home map is missing or ambiguous, say so rather than choosing a path.
 
-Stop at the requested planning result. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the plan and where it lives, and ask whether to continue to the next activity or change the plan. The next activity is `analyze` when a ticket or milestone needs requirements, `design` when consequential choices are open, `implement` when a ticket is ready, or the product owner when the question is a priority.
+Stop at the requested planning result. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the plan and where it lives, and ask whether to continue to the next activity or change the plan. After a milestone plan, the next activity is `analyze` and then `design` for the first milestone. After a breakdown, each ticket enters `intake`, where it passes quickly because it cites its sources. When scope or priority turns out to be open, the next activity is `define`.
 
 ## Composition
 

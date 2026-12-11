@@ -19,7 +19,8 @@ A plain request such as "Use test for the current change" works where selection 
 | You do not know where to start | `system` | Relevant capabilities, examples and a next activity |
 | A request or ticket arrives | `intake` | Ready, needs clarification, escalated, deferred or rejected, with a risk tier |
 | A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
-| The outcome, first slice, feasibility or milestones are open | `plan` | A scoped decision and next action, or milestones with entry and exit criteria |
+| A new product or large initiative needs its outcome, scope, first slice or feasibility settled | `define` | A decision to proceed, investigate or defer, and an accepted PRD |
+| An accepted PRD needs milestones | `plan` | Rough milestones with entry and exit criteria |
 | Requirements need definition | `analyze` | Behavior, applicable quality constraints and observable acceptance |
 | A milestone needs a readiness answer or tickets | `plan` | Ready, ready with limits or not ready, and slices and tickets that cite their sources |
 | One ticket needs ordering before edits | Ask `implement` for an implementation breakdown | Bounded increments and their verification |
@@ -34,7 +35,7 @@ A plain request such as "Use test for the current change" works where selection 
 | Dependencies need attention | `run-dependency-maintenance` | Compatibility review and permitted remediation |
 | Delivery needs preparation | `release` | Readiness assessment, or a named authorized action |
 
-`plan`, `analyze` and `design` stop at their own outcomes. A rough idea moves through `plan`, `analyze`, `design` and `implement`, each stopping at its result and suggesting the next; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
+`define`, `plan`, `analyze` and `design` stop at their own outcomes. A rough idea for a new product moves through `define`, `plan`, `analyze`, `design` and `implement`, each stopping at its result and asking before the next; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
 
 `implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me` and `retro`; `analyze` covers document-grounded interviews and questionnaires. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
 
@@ -44,11 +45,11 @@ Each path is a composition, not a compulsory pipeline. Stop at the requested out
 
 | Starting point | Typical path | Main artifacts |
 | --- | --- | --- |
-| New application | The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `plan` → `analyze` → `design` → `plan` for milestones → `setup` → `plan` for readiness → `implement` → `test` → `review` → `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
+| New application | The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `define` → `plan` for rough milestones → `analyze` → `design` → `setup` → `plan` for readiness → `implement` → `test` → `review` → `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
 | Queued ticket | `intake` → `analyze` when requirements are thin → `implement` → `test` → `review` | Intake outcome and risk tier, ECR, PR |
 | Existing feature | Inspect the current system → `analyze` → `design` if consequential → `implement` → `test` → `review` | Compact or full ECR, design proposal, PR |
 | Bug fix | Reproduce → `fix` → `test` → `review` | Compact ECR or commit/PR note, regression test |
-| Idea to implementation | `plan` → `analyze` → `design` → `implement` → `test` → `review` | Product brief or PRD, design proposal, ECR, README, tests |
+| Idea to implementation | `define` → `analyze` → `design` → `implement` → `test` → `review` | PRD, design proposal, ECR, README, tests |
 
 Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For a code change, use [review](../plugins/sdlc/skills/review/SKILL.md): it reports standards and spec findings and stops there. [test](../plugins/sdlc/skills/test/SKILL.md) owns verification evidence. Documents are checked by the activity that owns them, using [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) and the readiness checks in each artifact type reference.
 
@@ -59,7 +60,7 @@ Use a **compact** record when the change is local and reversible, affects one co
 ## Start a new product
 
 ```text
-Use plan to start a nutritionist/client progress application from this brief.
+Use define to start a nutritionist/client progress application from this brief.
 Follow the greenfield foundation path, ask about consequential product and
 design choices and state reversible assumptions. Stop at the first milestone's
 readiness answer.
@@ -73,7 +74,7 @@ Provide the outcome, relevant repository and context, constraints and the desire
 | --- | --- |
 | Compare design directions | Use design to compare three materially different saved-search directions for the web client and API, with wireframes, a contract sketch and the seam decision. |
 | Define a feature | Use analyze to define read-only saved-search sharing from this brief and the existing code. |
-| Plan agreed work | Use plan to sequence this sharing feature and its verification. |
+| Plan an initiative | Use plan to draft milestones for the accepted reporting PRD, with entry and exit criteria. |
 | Build defined work | Use implement for the agreed sharing behavior and acceptance criteria. |
 | Assess a PR | Use review for the supplied PR against the agreed behavior and appropriate checks. |
 | Improve architecture | Use improve to reduce coupling in the reporting module while preserving behavior. |

@@ -40,7 +40,7 @@ prompts:
       not know whether it is worth building or what the first slice should be.
       Help me decide what to pursue.
     expect:
-      activity: plan
+      activity: define
       expertise: [product-direction]
     anti: [implement, design]
 

@@ -126,7 +126,7 @@ Read the analysis as the decision owner would:
 
 ## Handoff
 
-The product direction and planning reader needs the decision question, supported findings, limits, competing explanations, recommended next decision and open questions. The analysis stays the evidence authority. `plan` links the revision it used and summarizes only what the planning decision or ECR needs; it does not re-derive the analysis or keep a second evidence narrative. Requirements work links the findings that constrain behavior and acceptance. When the recommendation is accepted, the affected change record owns scope and delivery, and later evidence reopens that decision. See [handoff](../../../system/references/handoff.md).
+The product direction and planning reader needs the decision question, supported findings, limits, competing explanations, recommended next decision and open questions. The analysis stays the evidence authority. `define` or `plan` links the revision it used and summarizes only what the product decision, plan or ECR needs; it does not re-derive the analysis or keep a second evidence narrative. Requirements work links the findings that constrain behavior and acceptance. When the recommendation is accepted, the affected change record owns scope and delivery, and later evidence reopens that decision. See [handoff](../../../system/references/handoff.md).
 
 ## Example
 

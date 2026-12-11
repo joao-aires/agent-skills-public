@@ -27,7 +27,7 @@ flows:
   - id: product-to-plan
     outcome: Strategy and existing feedback become a bounded product or planning decision without invented evidence.
     cases:
-      - product-feedback-consumed-by-plan
+      - product-feedback-consumed-by-define
       - strategy-to-product-handoff
   - id: cross-phase-delivery
     outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases, and implementation runs and tests the change, repairing test findings before review.

@@ -28,7 +28,7 @@ The `sdlc` bundle covers the full lifecycle. Add other bundles only for the capa
 | Delivery and stack expertise | [operations-platforms](plugins/operations-platforms/), [development-tooling](plugins/development-tooling/), [typescript-development](plugins/typescript-development/), [go-development](plugins/go-development/) | Platforms, CI/CD, diagnostics and language guidance |
 | Communication and explanation | [documentation](plugins/documentation/), [visualization](plugins/visualization/) | Writing craft, agent-instruction craft, diagrams and interactive explanation |
 
-The collection has 21 plugins with 139 skills: 9 generic plugins and 12 technical ones. `sdlc` alone has 40 skills, and `strategy` has 12. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
+The collection has 21 plugins with 140 skills: 9 generic plugins and 12 technical ones. `sdlc` alone has 41 skills, and `strategy` has 12. Technical guidance applies only when the project has accepted the matching technology. The optional [sdlc-mod](integrations/sdlc-mod/) local state aid for OpenCode is separate from the plugin bundles.
 
 ## Quickstart
 

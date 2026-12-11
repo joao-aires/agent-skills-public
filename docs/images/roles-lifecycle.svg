@@ -24,7 +24,7 @@
 <text x="291.625" y="159" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
 <circle cx="366.875" cy="154.5" r="8" class="bg ln" stroke-width="2"/>
 <text x="36" y="211" class="tx" font-size="15" font-weight="700" text-anchor="start">Planning</text>
-<text x="36" y="229" class="mu" font-size="13" font-weight="400" text-anchor="start">intake, setup, plan</text>
+<text x="36" y="229" class="mu" font-size="13" font-weight="400" text-anchor="start">intake, setup, plan, define</text>
 <rect x="336.875" y="207.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
 <text x="366.875" y="224" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
 <circle cx="442.125" cy="219.5" r="8" class="bg ln" stroke-width="2"/>

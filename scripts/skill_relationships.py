@@ -59,6 +59,7 @@ WORK_KIND = {name: ("phase" if index < 7 else "boundary") for index, name in enu
 WORK_LABELS = {
     "planning": "planning",
     "intake": "planning",
+    "product definition": "planning",
     "project planning": "planning",
     "requirements": "requirements",
     "requirements analysis": "requirements",

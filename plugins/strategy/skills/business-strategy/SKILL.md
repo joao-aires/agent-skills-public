@@ -63,7 +63,7 @@ The activities fall into four phases, recorded as each skill's `phase` metadata.
 | Commit | The period's bets: initiatives, numbers, go-to-market and capital | [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), [model-finances](../model-finances/SKILL.md), [plan-go-to-market](../plan-go-to-market/SKILL.md), [raise-capital](../raise-capital/SKILL.md) |
 | Review | A verdict on whether the strategy still holds | [review-strategy](../review-strategy/SKILL.md) |
 
-Review evidence reopens understand or choose. The roadmap bets accepted in commit hand off to product definition at the start of the delivery lifecycle, through the product management expertise named under [Composition](#composition).
+Review evidence reopens understand or choose. The roadmap bets accepted in commit hand off to the delivery lifecycle as epics, one per bet: its front door records each bet as an epic and routes it to product definition, which writes the PRD with engineering in the loop. Reach that work through the product management expertise named under [Composition](#composition).
 
 ### Close each activity with a question
 

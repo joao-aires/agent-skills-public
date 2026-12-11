@@ -24,7 +24,7 @@
 <rect x="24" y="144" width="190" height="38" rx="8" class="card" stroke-width="1.5"/>
 <text x="119" y="167.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">strategy · 12 skills</text>
 <rect x="238" y="144" width="618" height="38" rx="8" class="card" stroke-width="1.5"/>
-<text x="547" y="167.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">sdlc · 40 skills</text>
+<text x="547" y="167.2" class="tx" font-size="14" font-weight="600" text-anchor="middle">sdlc · 41 skills</text>
 <rect x="24" y="214" width="400" height="200" rx="12" class="zfill zone" stroke-width="1.5"/>
 <text x="42" y="242" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">CORE LINE</text>
 <text x="144" y="242" class="mu" font-size="13" font-weight="400" text-anchor="start">9 stack-neutral plugins</text>
@@ -53,7 +53,7 @@
 <path d="M428 294 L510 294" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#conditor-overview-arrow)" stroke-linejoin="round"/>
 <text x="469" y="320" class="mu" font-size="13" font-weight="400" text-anchor="middle">only by</text>
 <text x="469" y="337" class="mu" font-size="13" font-weight="400" text-anchor="middle">capability</text>
-<text x="24" y="438" class="mu" font-size="13" font-weight="400" text-anchor="start">21 plugins, 139 skills. Each plugin installs on its own; sdlc is the default build.</text>
+<text x="24" y="438" class="mu" font-size="13" font-weight="400" text-anchor="start">21 plugins, 140 skills. Each plugin installs on its own; sdlc is the default build.</text>
 <text x="24" y="464" class="tx" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.2">EVERY ACTIVITY</text>
 <rect x="24" y="478" width="232" height="62" rx="8" class="act" stroke-width="1.5"/>
 <text x="140" y="502.8" class="tx" font-size="16" font-weight="600" text-anchor="middle">Activity</text>

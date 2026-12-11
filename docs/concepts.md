@@ -16,7 +16,7 @@ Evidence can reopen an earlier decision. A failing check can send work back to d
 
 ## Lines and plugins
 
-A **plugin** is an install and update boundary. It does not define an order of execution, and no plugin requires another. The repository builds 21 plugins with 139 skills. `sdlc` is the default build and contains no stack-specific skills. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill to a plugin.
+A **plugin** is an install and update boundary. It does not define an order of execution, and no plugin requires another. The repository builds 21 plugins with 140 skills. `sdlc` is the default build and contains no stack-specific skills. The [ownership map](maintainers/sources.md#plugin-ownership) assigns every skill to a plugin.
 
 The plugins fall into two lines that live in one repository and can be split later.
 
@@ -208,12 +208,12 @@ Conditor does not run agents, queue work or enforce controls. It defines the con
 
 ## The core plugins
 
-### `sdlc` (40 skills)
+### `sdlc` (41 skills)
 
 | Kind | Skills |
 | --- | --- |
 | System | `system`, `artifacts` |
-| Activities: enter and plan | `intake`, `setup`, `plan` |
+| Activities: enter and plan | `intake`, `setup`, `define`, `plan` |
 | Activities: define and build | `analyze`, `design`, `implement`, `fix` |
 | Activities: verify and ship | `review`, `test`, `release`, `run-production-readiness-review` |
 | Activities: operate and improve | `improve`, `harden`, `run-incident-response`, `run-postmortem`, `run-operations-review`, `run-dependency-maintenance`, `run-security-maintenance`, `run-compliance-assessment`, `run-product-feedback-analysis` |

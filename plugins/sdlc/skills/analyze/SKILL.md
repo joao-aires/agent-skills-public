@@ -40,7 +40,7 @@ The [ECR reference](../artifacts/references/types/ecr.md#requirement-ids) owns t
 
 Say which mode you are using. A request can start in synthesize mode and switch to elicit mode for one open area. When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence and link its findings, limits and open questions instead of re-deriving them.
 
-If the conversation settled a technical design rather than behavior, it becomes a design record through `design` in its Decide mode, not a requirements set. If outcome, scope or priority is still open, that is `plan` work.
+If the conversation settled a technical design rather than behavior, it becomes a design record through `design` in its Decide mode, not a requirements set. If outcome, scope or priority is still open, that is `define` work.
 
 ## Establish the change
 
@@ -75,7 +75,7 @@ Return one disposition:
 - **Ready for implementation.** Also, the design choices that change that behavior are settled.
 - **Needs decisions.** Name the exact choice, why dependent work waits for it, its owner and the independent work that can continue.
 
-Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the requirements and where they live, and ask whether to continue to the next activity or change them. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `plan` when scope or priority turned out to be open.
+Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the requirements and where they live, and ask whether to continue to the next activity or change them. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `define` when scope or priority turned out to be open.
 
 ## Composition
 

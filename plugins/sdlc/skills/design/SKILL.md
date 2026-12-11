@@ -144,7 +144,7 @@ Before handing the design to implementation, apply [design review](references/de
 - are reuse, changed responsibilities and integration points named;
 - are open decisions and owners explicit.
 
-Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the design and where it lives, and ask whether to continue to the next activity or change the design. The next activity is `plan` to break the work into milestones and tickets, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
+Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the design and where it lives, and ask whether to continue to the next activity or change the design. The next activity is `plan` for the milestone's readiness and tickets when the design serves a milestone, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
 
 ## Proportionality
 

@@ -5,7 +5,7 @@
 ## Request
 
 ```text
-Use plan to decide whether saved-search sharing belongs in this release.
+Run intake on this request, then analyze it: should saved-search sharing ship in this release?
 Read the product brief and the saved-search code. Return a scope decision and
 the requirements that should go into the ECR. Do not implement.
 ```
@@ -14,7 +14,7 @@ the requirements that should go into the ECR. Do not implement.
 
 The repository already stores saved searches per user and resolves each result set through the same query service. There is no share table, no recipient model and no public URL. The product brief names three possible audiences: teammates in the same organization, external clients and anonymous visitors.
 
-The plan activity separated those audiences before choosing a scope. Two questions changed the result:
+Intake classified the request as a feature in change mode: the accepted PRD already covers saved searches, so the request needs no `define` or `plan`. Analysis separated those audiences before choosing a scope. Two questions changed the result:
 
 - **Who may open a shared link?** The accepted answer was authenticated members of the same organization. Anonymous access would add a public discovery and abuse surface that the release does not support.
 - **What may a recipient do?** Read the result set and its filters. Editing, copying into their own account and commenting are out of scope.
@@ -75,6 +75,6 @@ The next activity is `design`, not implementation. The open audit question may c
 
 ## Owning guidance
 
-- [plan](../plugins/sdlc/skills/plan/SKILL.md) for the scope decision.
+- [intake](../plugins/sdlc/skills/intake/SKILL.md) for the work type and route.
 - [analyze](../plugins/sdlc/skills/analyze/SKILL.md) for requirements and acceptance.
 - [ECR guide](../plugins/sdlc/skills/artifacts/references/types/ecr.md) and the [ECR contract](../plugins/sdlc/skills/artifacts/references/types/ecr.md) for the record.

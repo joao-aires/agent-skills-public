@@ -53,7 +53,7 @@ The same capabilities serve full applications and bounded changes. Reuse accepte
 | --- | --- |
 | Company product request | Product direction sets priority → `intake` decides whether the ticket is ready → `analyze` defines behavior and quality constraints → `design` settles consequential choices → `implement`, `test`, `review` and `release` as authorized |
 | Refactor or rearchitecture | Inspect current behavior and maintenance pain → `analyze` the preserved contracts, migration constraints and outcome → `design` alternatives and migration boundary → authorized implementation in compatible increments with rollback and checks |
-| Agent-assisted feature or new app | Move through `plan`, `analyze`, `design` and `implement`, each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) |
+| Agent-assisted feature or new app | Move through `define`, `plan`, `analyze`, `design` and `implement`, each with its own stopping point; a new product follows the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) |
 | Known bug or narrow change | Use `fix` to reproduce, repair and verify. No planning ceremony or new specification |
 | Incident, recovery or operational drift | Start with the matching operations activity and causal evidence. Turn confirmed learning into a requirement, design change or improvement only when warranted |
 | Exploration, security review or architecture question | Request research, `harden`, `review` or specialist expertise; stop at the requested analysis rather than beginning implementation |
@@ -66,7 +66,7 @@ Direct strategy, design, documentation and specialist requests can end at their 
 
 Use [intake](../plugins/sdlc/skills/intake/SKILL.md) when a request or ticket arrives: it decides whether the ticket is ready, needs clarification, needs a product decision, is deferred or is rejected, and assigns a risk tier.
 
-Use [plan](../plugins/sdlc/skills/plan/SKILL.md) to agree why a change is worth doing, its first useful scope and whether it is feasible. `plan` also owns milestones: it defines each with entry and exit criteria in the [project plan](../plugins/sdlc/skills/artifacts/references/types/project-plan.md), answers "are we ready for this milestone?" and breaks a milestone into slices and tickets in the work-order shape. Product expertise supplies discovery and priority, engineering supplies feasibility, and delivery coordination helps when several changes or owners share prerequisites. Record a change decision in the ECR or link the existing product brief or roadmap.
+Use [define](../plugins/sdlc/skills/define/SKILL.md) for a new product or large initiative: it agrees why the work is worth doing, its first useful scope, whether it is feasible and the order of milestones, and records them in the PRD. Use [plan](../plugins/sdlc/skills/plan/SKILL.md) for milestones: it defines each with entry and exit criteria in the [project plan](../plugins/sdlc/skills/artifacts/references/types/project-plan.md), answers "are we ready for this milestone?" and breaks a milestone into slices and tickets in the work-order shape. Product expertise supplies discovery and priority, engineering supplies feasibility, and delivery coordination helps when several changes or owners share prerequisites.
 
 ### 2. Requirements
 

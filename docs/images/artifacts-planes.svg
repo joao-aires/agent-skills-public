@@ -20,10 +20,10 @@
 <text x="327.725" y="133.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">Roadmap</text>
 <rect x="374.65" y="116" width="199.4" height="26" rx="6" class="sys" stroke-width="1.4"/>
 <text x="474.35" y="133.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">Product feedback analysis</text>
-<rect x="594" y="116" width="47.3" height="26" rx="6" class="act" stroke-width="1.4"/>
-<text x="617.65" y="133.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">plan</text>
-<rect x="649.3" y="116" width="70.7" height="26" rx="6" class="act" stroke-width="1.4"/>
-<text x="684.65" y="133.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">analyze</text>
+<rect x="594" y="116" width="62.9" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="625.45" y="133.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">define</text>
+<rect x="664.9" y="116" width="70.7" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="700.25" y="133.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">analyze</text>
 <rect x="594" y="150" width="226.7" height="26" rx="6" class="act" stroke-width="1.4"/>
 <text x="707.35" y="167.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">run-product-feedback-analysis</text>
 <rect x="24" y="206" width="832" height="122" rx="8" class="zfill zone" stroke-width="1.3"/>

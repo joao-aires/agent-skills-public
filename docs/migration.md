@@ -12,6 +12,16 @@ Use this guide to replace an older installation or update saved skill references
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](installation.md).
 
+## Work types and the define activity
+
+`sdlc` 2.4.0 adds the work type as a third core concept and a new activity, `define`. No skill is renamed or removed, so rebuild and replace the `sdlc` package and update saved prompts that relied on the old behavior:
+
+| Previous behavior | Current owner |
+| --- | --- |
+| `plan` in Decide mode: whether to pursue work, its first slice and feasibility | `define`, which writes the PRD and stops at an accepted one. `plan` keeps milestones, readiness and breakdown, planned in rolling waves. |
+| "Use plan to start a new product" | Start at `intake` or `define`; the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) begins with `define`. |
+| A single feature or bug routed through `plan` | `intake`, then the route for its work type; only epics use `plan`. |
+
 ## Conditor restructure
 
 [Decision 0001](decisions/0001-conditor-restructure.md) renamed the collection and reshaped its core skills. No aliases are shipped, so rebuild and replace each complete package, then update saved prompts, project instructions and links with the tables below.

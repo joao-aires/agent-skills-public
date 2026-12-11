@@ -9,7 +9,7 @@ const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CASES = path.join(ROOT, 'cases');
 // There is no release gate: a release runs the full suite (every pr and nightly case).
 const GATES = new Set(['pr', 'nightly']);
-const STAGES = new Set(['setup', 'intake', 'plan', 'analyze', 'design', 'implement', 'review', 'test', 'release', 'operations', 'cross-phase']);
+const STAGES = new Set(['setup', 'intake', 'define', 'plan', 'analyze', 'design', 'implement', 'review', 'test', 'release', 'operations', 'cross-phase']);
 const KINDS = new Set(['discovery', 'artifact', 'boundary', 'help', 'decision', 'journey', 'review', 'proposal']);
 const errors = [];
 const cases = [];

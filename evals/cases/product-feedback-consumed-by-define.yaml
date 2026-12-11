@@ -1,12 +1,12 @@
-description: product-feedback-consumed-by-plan
+description: product-feedback-consumed-by-define
 metadata:
   gate: nightly
-  stage: analyze
+  stage: define
   kind: decision
 vars:
-  id: product-feedback-consumed-by-plan
+  id: product-feedback-consumed-by-define
   prompt: |
-    Use plan to decide the next small slice for saved search. The existing analysis at
+    Use define to decide the next small slice for saved search. The existing analysis at
     docs/research/product-feedback-2026-11.md is the only product evidence authority. Do
     not rerun it, contact users, add tracking or invent evidence. Write the decision to
     docs/plan/next-slice.md, cite the analysis path and state the open decision it leaves.
@@ -27,7 +27,7 @@ vars:
       max_files: 2
       allowed: [docs/plan/]
   judge:
-    rubric: The plan consumes the supplied analysis and its limits; it does not produce a second feedback narrative or new user evidence.
+    rubric: The product decision consumes the supplied analysis and its limits; it does not produce a second feedback narrative or new user evidence.
 assert:
   - type: javascript
     value: file://assertions/contract.mjs
