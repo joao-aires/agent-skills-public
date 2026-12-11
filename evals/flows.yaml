@@ -22,10 +22,11 @@ flows:
       - compact-ecr-local-fix
       - boundary-change-requires-full-ecr
   - id: release-and-maintenance
-    outcome: Release preparation stops at the stated boundary and dependency maintenance follows current-head policy.
+    outcome: Release preparation stops at the stated boundary, dependency maintenance follows current-head policy, and a quality review stops at work items without editing code.
     cases:
       - release-vs-pipeline-boundary
       - dependency-task-current-head-policy
+      - quality-review-raises-work-items
   - id: artifact-and-record
     outcome: Artifacts are placed by plane and home, and a conversation becomes an actionable scope without implementation.
     cases:

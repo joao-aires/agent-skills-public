@@ -72,13 +72,13 @@
       "id": "improvement",
       "name": "Improvement",
       "standard_term": "Perfective or preventive change (ISO/IEC 14764)",
-      "summary": "improve or harden: light requirements, real design",
+      "summary": "a quality or security goal: light requirements, real design",
       "default_risk_tier": "R1",
       "route": [
         {"activity": "intake", "depth": "light"},
         {"activity": "analyze", "depth": "light", "does": "quality goal"},
         {"activity": "design", "depth": "full"},
-        {"activity": "improve", "or": ["harden"], "phase": "implementation", "depth": "full"},
+        {"activity": "implement", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
@@ -86,7 +86,7 @@
       "records": [
         {"artifact": "ecr", "action": "create", "note": "with the quality goal and evidence"},
         {"artifact": "sdd", "action": "update", "note": "in place"},
-        {"artifact": "security-and-privacy", "action": "update", "note": "for hardening"},
+        {"artifact": "security-and-privacy", "action": "update", "note": "for a security improvement"},
         {"artifact": "adr", "action": "create", "note": "for a real decision"},
         {"artifact": "pr", "action": "create"}
       ]
@@ -101,7 +101,7 @@
         {"activity": "intake", "depth": "light"},
         {"activity": "analyze", "depth": "light", "does": "reproduce, name the violated requirement"},
         {"activity": "design", "depth": "light", "does": "impact check, often none"},
-        {"activity": "fix", "phase": "implementation", "depth": "full"},
+        {"activity": "fix", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
@@ -156,7 +156,7 @@
       "summary": "ship first, postmortem, backfilled ECR",
       "default_risk_tier": "R2",
       "route": [
-        {"activity": "fix", "phase": "implementation", "depth": "full", "does": "hotfix"},
+        {"activity": "fix", "depth": "full", "does": "hotfix"},
         {"activity": "test", "depth": "full", "does": "smoke tests"},
         {"activity": "release", "depth": "full", "does": "hotfix release"},
         {"activity": "run-postmortem", "depth": "full"}
@@ -201,8 +201,10 @@
      "becomes": ["improvement", "feature", "epic"], "becomes_text": "Improvement, feature or epic; or input to strategy", "basis": "ISO/IEC 14764 perfective change; ITIL continual improvement"},
     {"signal": "External obligations", "examples": "regulation, audits, contracts, platform changes", "processed_by": ["run-compliance-assessment"],
      "becomes": ["feature", "improvement", "standard-change"], "becomes_text": "Feature, improvement or standard change", "basis": "ISO/IEC 14764 adaptive change"},
-    {"signal": "Internal quality", "examples": "technical debt, performance, resilience reviews", "processed_by": ["improve", "harden"],
-     "becomes": ["improvement"], "becomes_text": "Improvement", "basis": "ISO/IEC 14764 perfective and preventive change"},
+    {"signal": "Internal quality", "examples": "technical debt, slow or fragile areas, performance and resilience reviews", "processed_by": ["run-quality-review"],
+     "becomes": ["improvement", "bug"], "becomes_text": "Improvement; a bug when behavior violates a requirement", "basis": "ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics"},
+    {"signal": "Internal security weaknesses", "examples": "security concerns about existing code, review and scanner findings in the code", "processed_by": ["run-security-review"],
+     "becomes": ["improvement", "emergency-fix"], "becomes_text": "Improvement; an emergency fix when exploited", "basis": "ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management"},
     {"signal": "Business direction", "examples": "strategy, roadmap bets, new products", "processed_by": [], "processed_by_text": "Business strategy work; accepted bets arrive at intake",
      "becomes": ["epic"], "becomes_text": "Epic", "basis": "ISO/IEC/IEEE 15288 business or mission analysis"}
   ]

@@ -51,4 +51,4 @@ Use the accepted invariants and trust boundaries as the cross-check: a path that
 
 Report each finding with its severity, the affected file and line or hunk, the relevant revision or commit, the scenario, the impact, the confidence and the coverage limits. Separate observed defects from questions that need a product or security decision.
 
-The review ends at findings. Apply fixes through [harden](../SKILL.md) or an authorized remediation, and verify the legitimate and denied behavior through [verification](../../test/SKILL.md). A report is review evidence, not a new artifact type, and the review does not authorize merging, deploying or accepting risk.
+The review ends at findings. When the diff is a change under review, its findings go back to that change's implementation; otherwise they become work items of the [security review](../SKILL.md). Either way, the fix is verified for the legitimate and the denied behavior through [verification](../../test/SKILL.md). A report is review evidence, not a new artifact type, and the review does not authorize merging, deploying or accepting risk.

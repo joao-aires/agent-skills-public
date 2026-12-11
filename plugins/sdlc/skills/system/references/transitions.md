@@ -31,7 +31,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Design (spike) | Intake | The spike's question is answered in an accepted ADR, design section or research note | The document and the new work items it implies; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
-Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. The maintenance activities `fix`, `improve` and `harden` also start during delivery when a defect or weakness turns up. So does `run-dependency-maintenance` when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
+Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
 
 ## Parallel threads
 
@@ -92,7 +92,7 @@ Each activity states its stopping point in its own words. A return reports it wi
 - **Design** stops when the target is accepted, limited or blocked; it does not implement.
 - **Design validation** stops at validated, limited or blocked; it does not become implementation verification.
 - **Implementation preparation** stops at the breakdown when that is the request.
-- **Implement** stops at a pushed change with green checks and every review comment settled. **Fix** and **harden** include the authorized code, checks and commits within their flow. None of them silently merges, deploys or publishes.
+- **Implement** stops at a pushed change with green checks and every review comment settled. **Fix** includes the authorized code, checks and commits within its flow. **Run quality review** and **run security review** stop at work items and change no code. None of them silently merges, deploys or publishes.
 - **Test** stops at the verification result and evidence gaps.
 - **Review** is an activity for code changes: `review` reports standards and spec findings, `test` supplies evidence, and documents are checked by the activity that owns them. It stops at findings; source edits, posting and merge require their own authority.
 - **Release** stops at readiness or the named authorized delivery action.

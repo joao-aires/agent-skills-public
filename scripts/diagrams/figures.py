@@ -648,10 +648,9 @@ def work_type_cycle(m):
         anchor = 'middle' if abs(c) < 0.3 else ('start' if c > 0 else 'end')
         if phase == 'maintenance':
             maintenance = m.select('sdlc', 'activity', 'maintenance')
-            named = [m.skill(n, 'activity', 'sdlc') for n in ('fix', 'improve', 'harden')]
-            if not all(n in maintenance for n in named) or not any(n.startswith('run-') for n in maintenance):
+            if not maintenance or not all(n.startswith('run-') for n in maintenance):
                 raise ValueError('maintenance label no longer matches the maintenance activities')
-            acts = ', '.join(named) + ', run-*'
+            acts = 'run-* reviews and maintenance'
         else:
             acts = ', '.join(phase_activities_in_routes(m, data, phase))
         width = 300 if anchor == 'middle' else (R - x if anchor == 'start' else x - L)
@@ -772,7 +771,7 @@ SCENARIOS = {
         'sets the quality goal, design edits the UX spec and SDD, and the improvement ships like any change.',
         [('maintenance', 'analytics', 'signal'), ('maintenance', 'run-product-feedback-analysis', 'insight'),
          ('planning', 'intake', 'improvement, R1'), ('requirements', 'analyze', 'light: quality goal'),
-         ('design', 'design', 'UX spec and SDD edits'), ('implementation', 'improve', 'PR'),
+         ('design', 'design', 'UX spec and SDD edits'), ('implementation', 'implement', 'PR'),
          ('testing', 'test', 'test evidence'), ('implementation', 'review', 'findings'),
          ('deployment', 'release', 'release note')], []),
     'scenario-spike': (

@@ -123,7 +123,7 @@ prompts:
     anti: [implement, ai-operations]
 
   - id: postgres-slow-orders
-    phase: maintenance
+    phase: implementation
     prompt: |
       The orders dashboard query went from 200 ms to 9 seconds after the last
       migration. Diagnose the plan and locking, make the smallest safe fix and show
@@ -175,7 +175,7 @@ prompts:
     expect:
       activity: design
       expertise: [software-security, saas-identity-and-access]
-    anti: [implement, harden]
+    anti: [implement, run-security-review]
 
   - id: security-leaked-deploy-key
     phase: maintenance
@@ -253,7 +253,7 @@ prompts:
     expect:
       activity: review
       expertise: [software-security]
-    anti: [implement, harden]
+    anti: [implement, run-security-review]
 
   - id: near-miss-explicit-only-ci
     phase: planning
@@ -264,8 +264,8 @@ prompts:
     expect:
       activity: intake
       expertise: [ci-cd-pipelines]
-      propose: [improve]
-    anti: [improve, implement, harden, release]
+      propose: [run-quality-review]
+    anti: [run-quality-review, implement, run-security-review, release]
 
   - id: setup-existing-django
     phase: planning
@@ -302,7 +302,7 @@ prompts:
     anti: [implement, release]
 
   - id: bug-repro-pagination
-    phase: maintenance
+    phase: implementation
     prompt: |
       The inventory list repeats the last row when the page size changes. Reproduce
       it, find the cause and fix it with a regression test. Keep unrelated cleanup
@@ -376,7 +376,7 @@ prompts:
     expect:
       activity: run-compliance-assessment
       expertise: [software-security]
-    anti: [implement, harden]
+    anti: [implement, run-security-review]
 
   - id: postmortem-checkout-incident
     phase: maintenance

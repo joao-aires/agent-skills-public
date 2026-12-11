@@ -30,6 +30,8 @@ Read this reference when `intake` classifies a request, when an activity needs t
 | `emergency-fix` | A live problem needs a change now; intake records it after the fact and backfills the ECR |
 | `incident` | The service is down or degraded; restore it first. An incident is not a change. |
 
+An open question about quality or security, such as "what should we improve next?" or "is this secure?", is not yet an improvement: `run-quality-review` or `run-security-review` answers it with work items, which come back to intake. A request that already names the change and its goal, such as "harden this endpoint against account enumeration", is an improvement now.
+
 When a light check finds real impact, such as a bug that turns out to need a new requirement, intake reclassifies the request and returns the new route. Tickets that `plan` cut from an epic arrive citing requirement IDs and design sections, and pass quickly.
 
 ## Mode: build or change a baseline
@@ -51,7 +53,7 @@ The route sets the depth for each phase; the mode decides whether that depth wri
 | --- | --- | --- | --- | --- |
 | `epic` | Initiative or epic; a new baseline area | `intake` (classify as an epic) → `define` (PRD) → `plan` (rough milestones) → for each milestone: `analyze` (SRS) → `design` (SDD, ADRs, API spec) → `plan` (readiness and tickets); returns to `intake` with each ticket, which then follows its own route | Creates: ADR, ECR (feature-level, when changing an existing product), issue (the tickets). Creates or updates: PRD (a feature PRD or section on an existing product), SRS, SDD, API specification, security and privacy design, UX/UI design spec, project plan, test plan. | per ticket |
 | `feature` | Perfective or adaptive change (ISO/IEC 14764) | `intake` (light) → `analyze` → `design` → `implement` → `test` → `review` → `release` | Creates: ECR, ADR (for a real decision), pull request, release note. Updates: SRS (in place), SDD (in place), API specification (in place), UX/UI design spec (in place). | R1 |
-| `improvement` | Perfective or preventive change (ISO/IEC 14764) | `intake` (light) → `analyze` (light: quality goal) → `design` → `improve` or `harden` → `test` → `review` → `release` | Creates: ECR (with the quality goal and evidence), ADR (for a real decision), pull request. Updates: SDD (in place), security and privacy design (for hardening). | R1 |
+| `improvement` | Perfective or preventive change (ISO/IEC 14764) | `intake` (light) → `analyze` (light: quality goal) → `design` → `implement` → `test` → `review` → `release` | Creates: ECR (with the quality goal and evidence), ADR (for a real decision), pull request. Updates: SDD (in place), security and privacy design (for a security improvement). | R1 |
 | `bug` | Corrective change (ISO/IEC 14764), from a problem report | `intake` (light) → `analyze` (light: reproduce, name the violated requirement) → `design` (light: impact check, often none) → `fix` → `test` → `review` → `release` | Creates: ECR (short, with the root cause), work product (the regression test), pull request. | R1 |
 | `standard-change` | Standard change (ITIL): routine, low risk, pre-approved | `intake` (light: confirm it is routine) → `implement` → `test` → `review` → `release` | Creates: issue (the work item), pull request. | R0 |
 | `spike` | Spike (XP); exploration or architecture enabler (SAFe) | `intake` (light: set the question and time box) → `analyze` (light: question and options) → `design` (ADR, design section or prototype); returns to `intake` with new work items; nothing ships | Creates: ADR, research report (or a prototype), issue (the new work items). Updates: SDD (a design section). | R0 |
@@ -106,7 +108,8 @@ Maintenance work does not start on its own. A signal from operation, users, supp
 | Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Standard change; an emergency fix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
 | Product signals | analytics, experiments, engagement, customer feedback and interviews | `run-product-feedback-analysis` | Improvement, feature or epic; or input to strategy | ISO/IEC 14764 perfective change; ITIL continual improvement |
 | External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or standard change | ISO/IEC 14764 adaptive change |
-| Internal quality | technical debt, performance, resilience reviews | `improve`, `harden` | Improvement | ISO/IEC 14764 perfective and preventive change |
+| Internal quality | technical debt, slow or fragile areas, performance and resilience reviews | `run-quality-review` | Improvement; a bug when behavior violates a requirement | ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics |
+| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; an emergency fix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
 | Business direction | strategy, roadmap bets, new products | Business strategy work; accepted bets arrive at intake | Epic | ISO/IEC/IEEE 15288 business or mission analysis |
 
 <!-- END GENERATED: work-type-signals -->

@@ -71,7 +71,7 @@
 <text x="699.331" y="531.191" class="mu" font-size="13" font-weight="400" text-anchor="start">SDD views, API spec,</text>
 <text x="699.331" y="548.191" class="mu" font-size="13" font-weight="400" text-anchor="start">ADRs, security design</text>
 <text x="555.413" y="712.658" class="tx" font-size="15" font-weight="700" text-anchor="start">Implementation</text>
-<text x="555.413" y="731.658" class="tx" font-size="13" font-weight="600" text-anchor="start">implement, review</text>
+<text x="555.413" y="731.658" class="tx" font-size="13" font-weight="600" text-anchor="start">implement, review, fix</text>
 <text x="555.413" y="748.658" class="mu" font-size="13" font-weight="400" text-anchor="start">PR with code and document edits,</text>
 <text x="555.413" y="765.658" class="mu" font-size="13" font-weight="400" text-anchor="start">review findings</text>
 <text x="324.587" y="712.658" class="tx" font-size="15" font-weight="700" text-anchor="end">Testing</text>
@@ -81,10 +81,11 @@
 <text x="180.669" y="503.691" class="tx" font-size="15" font-weight="700" text-anchor="end">Deployment</text>
 <text x="180.669" y="522.691" class="tx" font-size="13" font-weight="600" text-anchor="end">release</text>
 <text x="180.669" y="539.691" class="mu" font-size="13" font-weight="400" text-anchor="end">release notes</text>
-<text x="232.033" y="270.152" class="tx" font-size="15" font-weight="700" text-anchor="end">Maintenance</text>
-<text x="232.033" y="289.152" class="tx" font-size="13" font-weight="600" text-anchor="end">fix, improve, harden, run-*</text>
-<text x="232.033" y="306.152" class="mu" font-size="13" font-weight="400" text-anchor="end">incident records, postmortems,</text>
-<text x="232.033" y="323.152" class="mu" font-size="13" font-weight="400" text-anchor="end">reviews</text>
+<text x="232.033" y="261.652" class="tx" font-size="15" font-weight="700" text-anchor="end">Maintenance</text>
+<text x="232.033" y="280.652" class="tx" font-size="13" font-weight="600" text-anchor="end">run-* reviews and</text>
+<text x="232.033" y="297.652" class="tx" font-size="13" font-weight="600" text-anchor="end">maintenance</text>
+<text x="232.033" y="314.652" class="mu" font-size="13" font-weight="400" text-anchor="end">incident records, postmortems,</text>
+<text x="232.033" y="331.652" class="mu" font-size="13" font-weight="400" text-anchor="end">reviews</text>
 <path d="M279.308 184.564 L309.18 234.28" class="ln" fill="none" stroke-width="2" marker-end="url(#work-type-cycle-arrow)" stroke-linejoin="round"/>
 <text x="275.308" y="144.564" class="tx" font-size="13" font-weight="700" text-anchor="end">signals from operation</text>
 <text x="275.308" y="162.564" class="mu" font-size="13" font-weight="400" text-anchor="end">monitoring, support,</text>
@@ -102,7 +103,7 @@
 <text x="470" y="865" class="mu" font-size="13" font-weight="400" text-anchor="start">a full change through every phase</text>
 <rect x="24" y="884" width="22" height="6" rx="3" class="w2f" stroke-width="0"/>
 <text x="54" y="892" class="tx" font-size="14" font-weight="700" text-anchor="start">Improvement</text>
-<text x="54" y="911" class="mu" font-size="13" font-weight="400" text-anchor="start">improve or harden: light requirements, real design</text>
+<text x="54" y="911" class="mu" font-size="13" font-weight="400" text-anchor="start">a quality or security goal: light requirements, real design</text>
 <rect x="440" y="884" width="22" height="6" rx="3" class="w3f" stroke-width="0"/>
 <text x="470" y="892" class="tx" font-size="14" font-weight="700" text-anchor="start">Bug</text>
 <text x="470" y="911" class="mu" font-size="13" font-weight="400" text-anchor="start">reproduce, impact check, fix, regression test</text>

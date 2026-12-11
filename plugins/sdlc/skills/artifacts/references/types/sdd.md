@@ -12,7 +12,7 @@ Its parts are the views: [C4 views](c4-view.md), [sequence views](sequence-view.
 | Absorbs | Technology constraints (chapter 2), integrations, deployment topology, identity and permissions (the permission model), domain model and ontology (the data model part and the glossary), and AI design (prompts, evaluation, cost) for AI components. A small system may keep the [security and privacy design](security-and-privacy.md) as a chapter. |
 | Default home | Application repository `docs/architecture/`, with an index and one file per view where useful. A multi-repo system may use a dedicated architecture repository. |
 | Status | Per section: `proposed`, `accepted`, `current`, `mixed` or `retired`. A new SDD starts `proposed`; a section becomes `accepted` when its design is accepted and `current` once it is implemented and evidenced at a linked revision. |
-| Written by | `design` writes proposed sections. Current-state sections are written from discovery by `setup`, `improve` or any activity that changes the structure. |
+| Written by | `design` writes proposed sections. Current-state sections are written from discovery by `setup`, `run-quality-review` or any activity that changes the structure. |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). The [software type](../software-types.md) of each component decides which sections are required: for example, a domain model and permission model for a multi-tenant backend, AI design for an AI component, and integrations wherever the system calls an external system.
 

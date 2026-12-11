@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "f6ebdb6a",
+  "digest": "24c5f390",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,19 +31,19 @@
   "capabilities": 140,
   "records": 33,
   "work": 9,
-  "edges": 93,
+  "edges": 91,
   "by_relation": {
    "route": 1,
    "compose": 32,
-   "produces": 47,
+   "produces": 45,
    "handoff": 13
   },
   "by_mechanism": {
    "alias": 1,
-   "catalog": 79,
+   "catalog": 77,
    "matrix": 13
   },
-  "mentions": 279,
+  "mentions": 276,
   "isolated_capabilities": 103,
   "linked_capabilities": 37
  },
@@ -261,9 +261,7 @@
     "define",
     "design",
     "fix",
-    "harden",
     "implement",
-    "improve",
     "intake",
     "plan",
     "release",
@@ -275,7 +273,9 @@
     "run-postmortem",
     "run-product-feedback-analysis",
     "run-production-readiness-review",
+    "run-quality-review",
     "run-security-maintenance",
+    "run-security-review",
     "setup",
     "test"
    ]
@@ -2727,7 +2727,7 @@
    "abstraction": "capability",
    "kind": "activity",
    "plugin": "sdlc",
-   "phase": "maintenance",
+   "phase": "implementation",
    "pack": "sdlc",
    "role": "task",
    "scope": "generic",
@@ -2821,33 +2821,6 @@
    "out_degree": 0
   },
   {
-   "id": "harden",
-   "label": "harden",
-   "abstraction": "capability",
-   "kind": "activity",
-   "plugin": "sdlc",
-   "phase": "maintenance",
-   "pack": "sdlc",
-   "role": "task",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": true,
-   "user_invocable": true,
-   "description": "Activity that removes or bounds a concrete security or privacy weakness in a feature, diff or repository, and stops at verified remediation or a reported gap. Applies when someone asks to secure or harden something, a change handles credentials, personal data or untrusted input, a security concern is raised about existing code, or a review or scanner finds a weakness in it.",
-   "connections": [
-    "stack",
-    "security and privacy"
-   ],
-   "path": "plugins/sdlc/skills/harden/SKILL.md",
-   "group": "sdlc activity",
-   "constraints": {
-    "invocation": "explicit-only"
-   },
-   "degree": 3,
-   "in_degree": 0,
-   "out_degree": 3
-  },
-  {
    "id": "implement",
    "label": "implement",
    "abstraction": "capability",
@@ -2875,33 +2848,6 @@
    "out_degree": 5
   },
   {
-   "id": "improve",
-   "label": "improve",
-   "abstraction": "capability",
-   "kind": "activity",
-   "plugin": "sdlc",
-   "phase": "maintenance",
-   "pack": "sdlc",
-   "role": "task",
-   "scope": "generic",
-   "origin": "local",
-   "explicit": true,
-   "user_invocable": true,
-   "description": "Activity that assesses codebase improvement opportunities or carries out a named improvement, and stops at evidence-backed proposals or the requested verified change. Applies when the discussion turns to architecture, performance, reliability, testability, UX consistency or developer experience, code feels hard to change, technical debt or a performance or resilience review calls for an improvement, or someone asks what to improve next.",
-   "connections": [
-    "stack",
-    "discipline"
-   ],
-   "path": "plugins/sdlc/skills/improve/SKILL.md",
-   "group": "sdlc activity",
-   "constraints": {
-    "invocation": "explicit-only"
-   },
-   "degree": 5,
-   "in_degree": 1,
-   "out_degree": 4
-  },
-  {
    "id": "intake",
    "label": "intake",
    "abstraction": "capability",
@@ -2921,8 +2867,8 @@
    "constraints": {
     "invocation": "model-invoked"
    },
-   "degree": 2,
-   "in_degree": 0,
+   "degree": 3,
+   "in_degree": 1,
    "out_degree": 2
   },
   {
@@ -3346,6 +3292,33 @@
    "out_degree": 4
   },
   {
+   "id": "run-quality-review",
+   "label": "run-quality-review",
+   "abstraction": "capability",
+   "kind": "activity",
+   "plugin": "sdlc",
+   "phase": "maintenance",
+   "pack": "sdlc",
+   "role": "task",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": true,
+   "user_invocable": true,
+   "description": "Activity that assesses a codebase and its running software for quality problems (architecture, performance, reliability, testability, UX consistency, developer experience) and stops at evidence-backed work items, each with a quality goal, a suggested work type and a risk tier, without changing code. Applies when someone asks what to improve next or to review technical debt, code feels hard to change, a part of the product feels slow, fragile or inconsistent, or a performance or resilience review is due.",
+   "connections": [
+    "stack",
+    "discipline"
+   ],
+   "path": "plugins/sdlc/skills/run-quality-review/SKILL.md",
+   "group": "sdlc activity",
+   "constraints": {
+    "invocation": "explicit-only"
+   },
+   "degree": 3,
+   "in_degree": 0,
+   "out_degree": 3
+  },
+  {
    "id": "run-security-maintenance",
    "label": "run-security-maintenance",
    "abstraction": "capability",
@@ -3372,6 +3345,33 @@
    "degree": 4,
    "in_degree": 1,
    "out_degree": 3
+  },
+  {
+   "id": "run-security-review",
+   "label": "run-security-review",
+   "abstraction": "capability",
+   "kind": "activity",
+   "plugin": "sdlc",
+   "phase": "maintenance",
+   "pack": "sdlc",
+   "role": "task",
+   "scope": "generic",
+   "origin": "local",
+   "explicit": true,
+   "user_invocable": true,
+   "description": "Activity that assesses code, configuration and data flows for security and privacy weaknesses and stops at evidence-backed work items, each with the weakness, the threat, a suggested work type and a risk tier, without changing code. Applies when someone asks whether something is secure or to harden it, a change handles credentials, personal data or untrusted input, a security concern is raised about existing code, or a scanner or review finds a weakness in it.",
+   "connections": [
+    "stack",
+    "security and privacy"
+   ],
+   "path": "plugins/sdlc/skills/run-security-review/SKILL.md",
+   "group": "sdlc activity",
+   "constraints": {
+    "invocation": "explicit-only"
+   },
+   "degree": 2,
+   "in_degree": 0,
+   "out_degree": 2
   },
   {
    "id": "setup",
@@ -4045,8 +4045,8 @@
    "set": "change",
    "home": null,
    "constraints": {},
-   "degree": 14,
-   "in_degree": 14,
+   "degree": 12,
+   "in_degree": 12,
    "out_degree": 0,
    "path": "types/ecr.md"
   },
@@ -4130,8 +4130,8 @@
    "set": "change",
    "home": null,
    "constraints": {},
-   "degree": 4,
-   "in_degree": 4,
+   "degree": 6,
+   "in_degree": 6,
    "out_degree": 0,
    "path": "types/issue.md"
   },
@@ -4402,8 +4402,8 @@
    "set": "implementation",
    "home": null,
    "constraints": {},
-   "degree": 5,
-   "in_degree": 5,
+   "degree": 3,
+   "in_degree": 3,
    "out_degree": 0,
    "path": "types/work-product.md"
   },
@@ -4872,42 +4872,6 @@
    }
   },
   {
-   "id": "compose:catalog:improve->codebase-design",
-   "source": "improve",
-   "target": "codebase-design",
-   "relation": "compose",
-   "mechanism": "catalog",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
-   }
-  },
-  {
-   "id": "compose:catalog:improve->domain-modeling",
-   "source": "improve",
-   "target": "domain-modeling",
-   "relation": "compose",
-   "mechanism": "catalog",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
-   }
-  },
-  {
-   "id": "compose:catalog:harden->software-security",
-   "source": "harden",
-   "target": "software-security",
-   "relation": "compose",
-   "mechanism": "catalog",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
-   }
-  },
-  {
    "id": "compose:catalog:run-product-feedback-analysis->define",
    "source": "run-product-feedback-analysis",
    "target": "define",
@@ -4916,7 +4880,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 25
+    "line": 23
    }
   },
   {
@@ -4928,7 +4892,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 25
+    "line": 23
    }
   },
   {
@@ -4940,7 +4904,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 25
+    "line": 23
    }
   },
   {
@@ -4952,7 +4916,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 67
+    "line": 65
    }
   },
   {
@@ -4964,7 +4928,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 67
+    "line": 65
    }
   },
   {
@@ -4976,7 +4940,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 67
+    "line": 65
    }
   },
   {
@@ -4988,7 +4952,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -5000,7 +4964,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -5012,7 +4976,7 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 69
+    "line": 67
    }
   },
   {
@@ -5024,13 +4988,49 @@
    "confidence": "declared",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 70
+    "line": 68
    }
   },
   {
-   "id": "compose:catalog:run-postmortem->improve",
+   "id": "compose:catalog:run-postmortem->intake",
    "source": "run-postmortem",
-   "target": "improve",
+   "target": "intake",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 68
+   }
+  },
+  {
+   "id": "compose:catalog:run-quality-review->codebase-design",
+   "source": "run-quality-review",
+   "target": "codebase-design",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 69
+   }
+  },
+  {
+   "id": "compose:catalog:run-quality-review->domain-modeling",
+   "source": "run-quality-review",
+   "target": "domain-modeling",
+   "relation": "compose",
+   "mechanism": "catalog",
+   "confidence": "declared",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 69
+   }
+  },
+  {
+   "id": "compose:catalog:run-security-review->software-security",
+   "source": "run-security-review",
+   "target": "software-security",
    "relation": "compose",
    "mechanism": "catalog",
    "confidence": "declared",
@@ -5364,54 +5364,6 @@
    }
   },
   {
-   "id": "produces:catalog:improve->ecr",
-   "source": "improve",
-   "target": "ecr",
-   "relation": "produces",
-   "mechanism": "catalog",
-   "confidence": "derived",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
-   }
-  },
-  {
-   "id": "produces:catalog:improve->work-product",
-   "source": "improve",
-   "target": "work-product",
-   "relation": "produces",
-   "mechanism": "catalog",
-   "confidence": "derived",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 23
-   }
-  },
-  {
-   "id": "produces:catalog:harden->ecr",
-   "source": "harden",
-   "target": "ecr",
-   "relation": "produces",
-   "mechanism": "catalog",
-   "confidence": "derived",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
-   }
-  },
-  {
-   "id": "produces:catalog:harden->work-product",
-   "source": "harden",
-   "target": "work-product",
-   "relation": "produces",
-   "mechanism": "catalog",
-   "confidence": "derived",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 24
-   }
-  },
-  {
    "id": "produces:catalog:run-product-feedback-analysis->product-feedback-analysis",
    "source": "run-product-feedback-analysis",
    "target": "product-feedback-analysis",
@@ -5420,7 +5372,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 25
+    "line": 23
    }
   },
   {
@@ -5432,7 +5384,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 26
+    "line": 24
    }
   },
   {
@@ -5444,7 +5396,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 67
+    "line": 65
    }
   },
   {
@@ -5456,7 +5408,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 67
+    "line": 65
    }
   },
   {
@@ -5468,7 +5420,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 68
+    "line": 66
    }
   },
   {
@@ -5480,7 +5432,7 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 69
+    "line": 67
    }
   },
   {
@@ -5492,13 +5444,37 @@
    "confidence": "derived",
    "provenance": {
     "file": "plugins/sdlc/skills/system/references/catalog.md",
-    "line": 69
+    "line": 67
    }
   },
   {
    "id": "produces:catalog:run-postmortem->postmortem",
    "source": "run-postmortem",
    "target": "postmortem",
+   "relation": "produces",
+   "mechanism": "catalog",
+   "confidence": "derived",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 68
+   }
+  },
+  {
+   "id": "produces:catalog:run-quality-review->issue",
+   "source": "run-quality-review",
+   "target": "issue",
+   "relation": "produces",
+   "mechanism": "catalog",
+   "confidence": "derived",
+   "provenance": {
+    "file": "plugins/sdlc/skills/system/references/catalog.md",
+    "line": 69
+   }
+  },
+  {
+   "id": "produces:catalog:run-security-review->issue",
+   "source": "run-security-review",
+   "target": "issue",
    "relation": "produces",
    "mechanism": "catalog",
    "confidence": "derived",
@@ -6334,18 +6310,6 @@
    "line": 66
   },
   {
-   "from": "harden",
-   "to": "system",
-   "file": "plugins/sdlc/skills/harden/SKILL.md",
-   "line": 22
-  },
-  {
-   "from": "harden",
-   "to": "test",
-   "file": "plugins/sdlc/skills/harden/SKILL.md",
-   "line": 22
-  },
-  {
    "from": "implement",
    "to": "system",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
@@ -6361,25 +6325,7 @@
    "from": "implement",
    "to": "review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 62
-  },
-  {
-   "from": "improve",
-   "to": "system",
-   "file": "plugins/sdlc/skills/improve/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "improve",
-   "to": "test",
-   "file": "plugins/sdlc/skills/improve/SKILL.md",
-   "line": 23
-  },
-  {
-   "from": "improve",
-   "to": "git-contributions",
-   "file": "plugins/sdlc/skills/improve/SKILL.md",
-   "line": 23
+   "line": 63
   },
   {
    "from": "intake",
@@ -6587,7 +6533,7 @@
   },
   {
    "from": "run-compliance-assessment",
-   "to": "harden",
+   "to": "run-security-review",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
    "line": 31
   },
@@ -6623,12 +6569,6 @@
   },
   {
    "from": "run-dependency-maintenance",
-   "to": "harden",
-   "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 40
-  },
-  {
-   "from": "run-dependency-maintenance",
    "to": "release",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
    "line": 43
@@ -6650,18 +6590,6 @@
    "to": "testing-resilience",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
    "line": 43
-  },
-  {
-   "from": "run-incident-response",
-   "to": "harden",
-   "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 45
-  },
-  {
-   "from": "run-incident-response",
-   "to": "improve",
-   "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 45
   },
   {
    "from": "run-incident-response",
@@ -6760,6 +6688,18 @@
    "line": 99
   },
   {
+   "from": "run-quality-review",
+   "to": "system",
+   "file": "plugins/sdlc/skills/run-quality-review/SKILL.md",
+   "line": 24
+  },
+  {
+   "from": "run-quality-review",
+   "to": "run-security-review",
+   "file": "plugins/sdlc/skills/run-quality-review/SKILL.md",
+   "line": 24
+  },
+  {
    "from": "run-security-maintenance",
    "to": "system",
    "file": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
@@ -6767,7 +6707,7 @@
   },
   {
    "from": "run-security-maintenance",
-   "to": "harden",
+   "to": "run-security-review",
    "file": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
    "line": 21
   },
@@ -6782,6 +6722,24 @@
    "to": "run-operations-review",
    "file": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
    "line": 44
+  },
+  {
+   "from": "run-security-review",
+   "to": "system",
+   "file": "plugins/sdlc/skills/run-security-review/SKILL.md",
+   "line": 23
+  },
+  {
+   "from": "run-security-review",
+   "to": "run-security-maintenance",
+   "file": "plugins/sdlc/skills/run-security-review/SKILL.md",
+   "line": 23
+  },
+  {
+   "from": "run-security-review",
+   "to": "run-incident-response",
+   "file": "plugins/sdlc/skills/run-security-review/SKILL.md",
+   "line": 45
   },
   {
    "from": "setup",
@@ -6821,7 +6779,7 @@
   },
   {
    "from": "software-security",
-   "to": "harden",
+   "to": "run-security-review",
    "file": "plugins/sdlc/skills/software-security/SKILL.md",
    "line": 24
   },
@@ -6841,7 +6799,7 @@
    "from": "software-security",
    "to": "run-incident-response",
    "file": "plugins/sdlc/skills/software-security/SKILL.md",
-   "line": 65
+   "line": 69
   },
   {
    "from": "system",
@@ -6901,13 +6859,13 @@
    "from": "test",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 100
+   "line": 102
   },
   {
    "from": "test",
    "to": "project-conventions",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 100
+   "line": 102
   },
   {
    "from": "testing-resilience",

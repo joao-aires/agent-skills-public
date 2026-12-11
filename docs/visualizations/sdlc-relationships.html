@@ -116,7 +116,7 @@ const DATA = {
      source:'docs/sdlc.md#3-design'},
     {id:'implementation', label:'Implementation', short:'04', color:'var(--implementation)', angle:154.29,
      outcome:'Build the accepted change in bounded increments, with verification carried alongside.',
-     activities:['implement','fix','harden'],
+     activities:['implement','fix'],
      skills:['git-contributions','project-conventions','application-configuration'],
      source:'docs/sdlc.md#4-implementation'},
     {id:'testing', label:'Testing', short:'05', color:'var(--testing)', angle:205.71,
@@ -131,7 +131,7 @@ const DATA = {
      source:'docs/sdlc.md#6-deployment'},
     {id:'maintenance', label:'Maintenance', short:'07', color:'var(--maintenance)', angle:308.57,
      outcome:'Restore service, learn from incidents, and evolve reliability, security and dependencies.',
-     activities:['run-incident-response','run-postmortem','run-operations-review','run-security-maintenance','run-dependency-maintenance','improve'],
+     activities:['run-incident-response','run-postmortem','run-operations-review','run-security-maintenance','run-dependency-maintenance','run-quality-review','run-security-review'],
      skills:['run-security-maintenance','run-dependency-maintenance'],
      source:'docs/sdlc.md#7-maintenance'}
   ],
@@ -229,7 +229,7 @@ const DATA = {
     {id:'readiness', label:'run-production-readiness-review', phase:'deployment', angle:236,
      note:'A readiness verdict is evidence for release, not release authorization.'}
   ],
-  explicitOnly: ['setup','release','harden','improve','run-dependency-maintenance','handoff','retro','grill-me'],
+  explicitOnly: ['setup','release','run-quality-review','run-security-review','run-dependency-maintenance','handoff','retro','grill-me'],
   context: [
     {id:'strategy', label:'Strategy', count:'13 triggers', phase:'planning', angle:338, radius:632,
      note:'Pre-SDLC direction: six questions, twelve triggers, two craft methods.'},

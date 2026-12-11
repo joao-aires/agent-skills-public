@@ -1,6 +1,6 @@
 # Architecture scan
 
-Use this reference when an improvement request concerns architecture: understanding, boundaries, dependency direction, change cost or testability. Read [codebase-design](../../codebase-design/SKILL.md) for the shared vocabulary and its principles; this reference covers where to look, how to judge a candidate and how to present it. The scan is an assessment. Stop at findings unless implementation is requested separately.
+Use this reference when a quality review concerns architecture: understanding, boundaries, dependency direction, change cost or testability. Read [codebase-design](../../codebase-design/SKILL.md) for the shared vocabulary and its principles; this reference covers where to look, how to judge a candidate and how to present it. The scan is an assessment and stops at findings.
 
 ## Scope before scanning
 
@@ -43,6 +43,6 @@ Keep the report outside the repository — a temporary directory is usually enou
 
 ## Return findings
 
-For each candidate, report the affected area and files, the observed friction and its evidence, the bounded change, the behavior that must be protected, the recommendation strength and the verification that would show improvement. Order by strength and cost.
+For each candidate, report the affected area and files, the observed friction and its evidence, the bounded change, the behavior that must be protected, the recommendation strength and the verification that would show improvement. Order by strength and cost. Each candidate worth pursuing becomes a work item in the shape the [quality review](../SKILL.md) describes.
 
 Stop at findings. Implementation, tickets, ADR changes and publication each need their own request.

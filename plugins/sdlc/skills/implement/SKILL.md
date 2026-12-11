@@ -39,7 +39,8 @@ Before adding code, apply the [minimal-change ladder](../system/references/minim
 2. **Write the tests with the code.** Add the planned tests for the behavior in the same increment, at the narrowest faithful seam. Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim; add integration or journey tests where the plan crosses a boundary.
 3. **Run the relevant checks as you go.** Use the project's actual typechecker, linter, test command or build. If a tool is unavailable, say so rather than pretending it ran.
 4. **Run the full relevant suite at the end.** Record failed, skipped and unavailable checks.
-5. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
+5. **Refactor in small, behavior-preserving steps.** For an improvement or a refactoring, keep regression checks green after each step, so the change to structure stays separate from any change to behavior.
+6. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
 
 When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
 

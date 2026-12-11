@@ -42,7 +42,7 @@ This activity is for active impact. A readiness exercise, procedure rehearsal or
 | Author, exercise or audit a procedure or runbook | [runbook reference](../artifacts/references/types/runbook.md) |
 | Controlled failure experiment or game day | [testing-resilience](../testing-resilience/SKILL.md) |
 | Recovery design, RTO/RPO, failover and failback | [software-architecture continuity and DR](../software-architecture/references/reliability-disaster-recovery.md) |
-| Durable source repair | [fix](../fix/SKILL.md), [harden](../harden/SKILL.md) or [improve](../improve/SKILL.md) |
+| Durable source repair | [fix](../fix/SKILL.md) on the bug or emergency-fix route, or `implement` for an improvement raised through `intake` |
 | Learning and action follow-up | [run-postmortem](../run-postmortem/SKILL.md) |
 | Recurring operational drift | [run-operations-review](../run-operations-review/SKILL.md) |
 | Credential or vulnerability operations | [run-security-maintenance](../run-security-maintenance/SKILL.md) |

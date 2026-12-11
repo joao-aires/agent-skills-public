@@ -14,7 +14,7 @@ Building does not install or remove client plugins, configure tools or connect a
 
 ## Work types and the define activity
 
-`sdlc` 2.4.0 adds the work type as a third core concept and a new activity, `define`. No skill is renamed or removed, so rebuild and replace the `sdlc` package and update saved prompts that relied on the old behavior:
+`sdlc` 2.4.0 adds the work type as a third core concept and a new activity, `define`. No skill is renamed or removed in 2.4.0, so rebuild and replace the `sdlc` package and update saved prompts that relied on the old behavior:
 
 | Previous behavior | Current owner |
 | --- | --- |
@@ -22,6 +22,19 @@ Building does not install or remove client plugins, configure tools or connect a
 | "Use plan to start a new product" | Start at `intake` or `define`; the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) begins with `define`. |
 | A single feature or bug routed through `plan` | `intake`, then the route for its work type; only epics use `plan`. |
 | Work orders and intake results without a work type | An optional `type` on the [work order](../plugins/sdlc/skills/system/references/ports/README.md#work-order), and `work_type`, `mode` and `route` on the intake result. Hosts that map tickets can carry the type as a Plane work item type, a GitHub issue type or a `type:` label. |
+
+### Quality and security reviews
+
+`sdlc` 2.5.0 renames two activities and narrows them to one job: a maintenance activity notices problems and raises work, and a delivery activity carries it out. No aliases are shipped, so rebuild and replace the `sdlc` package and update saved prompts and links:
+
+| Previous name | Current owner |
+| --- | --- |
+| `improve` | [`run-quality-review`](../plugins/sdlc/skills/run-quality-review/SKILL.md) assesses the code and the running software and stops at work items with a quality goal. It no longer changes code: the work item goes to `intake` as an improvement, and `implement` builds it. |
+| `harden` | [`run-security-review`](../plugins/sdlc/skills/run-security-review/SKILL.md) assesses code, configuration and data flows and stops at work items with the threat. Remediation goes through `intake` and `implement`, with `software-security`. |
+| `plugins/sdlc/skills/improve/references/architecture-scan.md` | `plugins/sdlc/skills/run-quality-review/references/architecture-scan.md` |
+| `plugins/sdlc/skills/harden/references/security-diff-review.md` | `plugins/sdlc/skills/run-security-review/references/security-diff-review.md` |
+
+A prompt such as "improve the export performance" or "harden this endpoint" that names the change and its goal now starts at `intake` as an improvement. `fix` is now in the `implementation` phase, as the build step of the bug and emergency-fix routes.
 
 ## Conditor restructure
 
@@ -205,10 +218,10 @@ The acquired SDLC set was reviewed against the local activity, artifact and meth
 | --- | --- |
 | `agents-md` | [Project conventions](../plugins/sdlc/skills/project-conventions/references/repository-instructions.md) |
 | `implement-spec` | [implement](../plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](../plugins/sdlc/skills/system/references/implementation-preparation.md) |
-| `improve-codebase-architecture` | [improve](../plugins/sdlc/skills/improve/SKILL.md) with optional [architecture scan](../plugins/sdlc/skills/improve/references/architecture-scan.md) |
+| `improve-codebase-architecture` | [run-quality-review](../plugins/sdlc/skills/run-quality-review/SKILL.md) with optional [architecture scan](../plugins/sdlc/skills/run-quality-review/references/architecture-scan.md) |
 | `to-spec` | [analyze](../plugins/sdlc/skills/analyze/SKILL.md) in synthesize mode |
 | `property-based-testing` | [Property-based testing reference](../plugins/sdlc/skills/test/references/property-based.md) |
-| `differential-review` | [Security diff review reference](../plugins/sdlc/skills/harden/references/security-diff-review.md) |
+| `differential-review` | [Security diff review reference](../plugins/sdlc/skills/run-security-review/references/security-diff-review.md) |
 | `research` | Local [research](../plugins/sdlc/skills/research/SKILL.md) |
 | `domain-modeling` | Local [domain modeling](../plugins/sdlc/skills/domain-modeling/SKILL.md) |
 | `prototype` | Local [prototype](../plugins/sdlc/skills/prototype/SKILL.md) |

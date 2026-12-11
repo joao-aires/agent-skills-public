@@ -28,7 +28,7 @@ Read [system](../system/SKILL.md) for scope and authority, and the [assurance as
 
 When the assessment takes over, say so: name the regime and service boundary as the focus, the assurance assessment you will write (and, for a DPIA, the privacy section of the [security and privacy design](../artifacts/references/types/security-and-privacy.md) it draws on) and the expertise you use.
 
-[Software security](../software-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This activity owns applicability, control and evidence mapping, and the assessment disposition.
+[Software security](../software-security/SKILL.md) owns the engineering protections, [run-security-review](../run-security-review/SKILL.md) finds weaknesses in the code, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This activity owns applicability, control and evidence mapping, and the assessment disposition.
 
 ## Establish applicability and scope
 
@@ -62,4 +62,4 @@ A DPIA is an assurance assessment of one processing activity. Under GDPR Article
 
 ## Stopping point
 
-Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, `harden` or `implement`), and [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the assessment and where it lives, and ask whether to continue to that activity or change the assessment. Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.
+Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, or `implement` through `intake`), and [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the assessment and where it lives, and ask whether to continue to that activity or change the assessment. Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.

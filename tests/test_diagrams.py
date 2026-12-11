@@ -79,9 +79,11 @@ class DiagramTests(unittest.TestCase):
 
     def test_maintenance_activities_are_drawn_under_maintenance(self):
         maintenance = Model().phase_activities('maintenance')
-        for name in ('fix', 'improve', 'harden', 'run-dependency-maintenance', 'run-product-feedback-analysis',
-                     'run-compliance-assessment'):
+        for name in ('run-quality-review', 'run-security-review', 'run-dependency-maintenance',
+                     'run-product-feedback-analysis', 'run-compliance-assessment'):
             self.assertIn(name, maintenance)
+        self.assertNotIn('fix', maintenance)
+        self.assertIn('fix', Model().phase_activities('implementation'))
         self.assertEqual(Model().phase_activities('cross-phase'), [])
 
     def test_strategy_cycle_lists_every_strategy_activity_by_its_phase(self):

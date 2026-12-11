@@ -10,14 +10,14 @@ user-invocable: true
 metadata:
   kind: activity
   domain: development
-  phase: maintenance
+  phase: implementation
   scope: generic
   invocation: both
 ---
 
 # Fix a defect
 
-Repair a defect from reproduction through verified repair, and stop at the requested source change with its evidence. Use this repair method when a source change is authorized. Fixing is corrective maintenance, and it also starts during delivery when a defect turns up.
+Repair a defect from reproduction through verified repair, and stop at the requested source change with its evidence. Use this repair method when a source change is authorized. Fixing is corrective change (ISO/IEC 14764) and sits in implementation, whether the defect was reported from operation or turned up during delivery.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Confirm the requested stopping point and scope. For an active service incident, use available run-incident-response expertise for impact, mitigation and recovery.
 

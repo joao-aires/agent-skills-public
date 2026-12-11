@@ -37,7 +37,7 @@ Resolve the named repository/update PRs and any trusted maintenance policy. Use 
 
 | Concern | Owner |
 | --- | --- |
-| Vulnerability prioritization, patching and remediation | [run-security-maintenance](../run-security-maintenance/SKILL.md) or [harden](../harden/SKILL.md) |
+| Vulnerability prioritization, patching and remediation | [run-security-maintenance](../run-security-maintenance/SKILL.md) |
 | Supply-chain risk audit and lockfile coverage | Supply-chain auditing expertise (see Composition) |
 | Package-manager, build-tool or runtime adoption | Stack and tooling expertise (see Composition) and the accepted stack decision |
 | Release authorization and deployment | [release](../release/SKILL.md) |

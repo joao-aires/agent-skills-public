@@ -18,7 +18,7 @@ metadata:
 
 Maintain the two security surfaces that change without a feature release: credentials and vulnerabilities. Stop at verified remediation or retained residual risk.
 
-Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [software-security](../software-security/SKILL.md), scoped code fixes to [harden](../harden/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
+Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [software-security](../software-security/SKILL.md), weaknesses found in the code itself to [run-security-review](../run-security-review/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
 
 **Signals.** Security maintenance processes security advisories: CVE alerts, scanner findings, leaked or expiring credentials. It assesses exposure first; a routine remediation becomes a standard change and an exploited one an emergency fix, recorded through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 

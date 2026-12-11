@@ -86,7 +86,7 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
 | prototype | Replace with local method | Stays separate from design but composes with interface design, UX writing and frontend conventions. |
 | codebase-design | Keep | Module/interface design technique; project vocabulary takes precedence over its terminology preferences. |
-| Architecture scan | Integrate into `improve` | The scan becomes an optional reference; no HTML/CDN/interview requirement. |
+| Architecture scan | Integrate into `run-quality-review` | The scan becomes an optional reference; no HTML/CDN/interview requirement. |
 | retro | Replace with local method | Keeps session learning but drops foreign repository and reviewer-agent assumptions. |
 | handoff | Move to `documentation` | It is a reader-facing context note, not an SDLC activity. |
 | writing-for-agents | Keep, move to `documentation` | Instruction structure, pointers and progressive disclosure; complements Humanizer's prose editing and belongs with documentation craft. |
@@ -382,9 +382,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [git-contributions](../../plugins/sdlc/skills/git-contributions/SKILL.md) | Local | `sdlc` |
 | [grill-me](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grill-me) | Upstream | `sdlc` |
 | [grilling](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grilling) | Upstream | `sdlc` |
-| [harden](../../plugins/sdlc/skills/harden/SKILL.md) | Local | `sdlc` |
 | [implement](../../plugins/sdlc/skills/implement/SKILL.md) | Local | `sdlc` |
-| [improve](../../plugins/sdlc/skills/improve/SKILL.md) | Local | `sdlc` |
 | [intake](../../plugins/sdlc/skills/intake/SKILL.md) | Local | `sdlc` |
 | [plan](../../plugins/sdlc/skills/plan/SKILL.md) | Local | `sdlc` |
 | [product-direction](../../plugins/sdlc/skills/product-direction/SKILL.md) | Local | `sdlc` |
@@ -402,7 +400,9 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [run-postmortem](../../plugins/sdlc/skills/run-postmortem/SKILL.md) | Local | `sdlc` |
 | [run-product-feedback-analysis](../../plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md) | Local | `sdlc` |
 | [run-production-readiness-review](../../plugins/sdlc/skills/run-production-readiness-review/SKILL.md) | Local | `sdlc` |
+| [run-quality-review](../../plugins/sdlc/skills/run-quality-review/SKILL.md) | Local | `sdlc` |
 | [run-security-maintenance](../../plugins/sdlc/skills/run-security-maintenance/SKILL.md) | Local | `sdlc` |
+| [run-security-review](../../plugins/sdlc/skills/run-security-review/SKILL.md) | Local | `sdlc` |
 | [setup](../../plugins/sdlc/skills/setup/SKILL.md) | Local | `sdlc` |
 | [tdd](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/tdd) | Upstream | `sdlc` |
 | [test](../../plugins/sdlc/skills/test/SKILL.md) | Local | `sdlc` |
