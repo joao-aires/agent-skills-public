@@ -1,154 +1,294 @@
-# Using the plugins
+# Using Conditor
 
-[Install the bundles](installation.md) before using this guide. Start from the result you need; you do not have to select every supporting skill. [Concepts](concepts.md) explains how guidance composes, [SDLC coverage](concepts.md) shows where activities fit, and [Engineering artifacts and workspaces](artifact-workflow.md) explains how durable work is recorded.
+This page walks through eight common situations, from the largest piece of work to the smallest, then the work that operation starts. Each one has a diagram, a table of the steps, and an example conversation you can expand. [Concepts](concepts.md) explains why it works this way, and the [reference](reference.md) has every route.
 
-## Invoke an activity
+[Before you start](#before-you-start) · [New application](#new-application) · [Large feature](#large-feature-on-an-existing-product) · [Feature](#feature) · [Spike](#spike) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [Security advisory](#security-advisory) · [Product insight](#product-insight) · [Where things live](#where-things-live)
 
-Use the client's supported selection route. The [installation guide](installation.md#load-them-in-your-client) explains the different loading models.
+## Before you start
 
-| Client | Example |
-| --- | --- |
-| Claude Code | `/sdlc:test` |
-| Codex | Select `test` in the skill picker, then describe the change |
-| OpenCode V2 | `@test` followed by the behavior to verify |
+1. **Install** the `sdlc` plugin. In Claude Code:
 
-A plain request such as "Use test for the current change" works where selection by name is supported. `system` explains this collection and its help mode; it does not replace the client's built-in help.
+   ```bash
+   claude plugin marketplace add joao-aires/agent-skills-public
+   claude plugin install sdlc@agent-skills-public
+   ```
 
-| Situation | Activity | Expected result |
-| --- | --- | --- |
-| You do not know where to start | `system` | Relevant capabilities, examples and a next activity |
-| A request or ticket arrives | `intake` | Ready, needs clarification, escalated, deferred or rejected, with a risk tier |
-| A project needs foundations and context | `setup` | Useful foundations, working commands and an artifact home map |
-| A new product or large initiative needs its outcome, scope, first slice or feasibility settled | `define` | A decision to proceed, investigate or defer, and an accepted PRD |
-| An accepted PRD needs milestones | `plan` | Rough milestones with entry and exit criteria |
-| Requirements need definition | `analyze` | Behavior, applicable quality constraints and observable acceptance |
-| A milestone needs a readiness answer or tickets | `plan` | Ready, ready with limits or not ready, and slices and tickets that cite their sources |
-| One ticket needs ordering before edits | Ask `implement` for an implementation breakdown | Bounded increments and their verification |
-| Architecture, UX or a contract is undecided | `design` | Materially different options and one recorded decision |
-| Defined work is ready to build | `implement` | An implemented and verified change |
-| You need evidence of behavior | `test` | Checks, results and coverage gaps |
-| Shipped behavior needs interpretation | `run-product-feedback-analysis` | Evidence-backed analysis and a recommended next decision |
-| A PR or diff needs assessment | `review` | Standards and spec findings, depth set by the risk tier, and what was not checked |
-| You want improvements | `improve` | Prioritized opportunities, or a specified improvement |
-| A defect needs repair | `fix` | Reproduction, focused repair and verification |
-| Security or privacy needs attention | `harden` | Scoped assessment, fixes and remaining risk |
-| Dependencies need attention | `run-dependency-maintenance` | Compatibility review and permitted remediation |
-| Delivery needs preparation | `release` | Readiness assessment, or a named authorized action |
+   [Installation](installation.md) covers Codex, VS Code and other clients.
+2. **Run `/sdlc:setup`** once in your repository. It checks that the build and test commands work and writes the artifact home map: where each document lives in this project. Only you can start `setup`; the agent never runs it on its own.
+3. **Talk to your coding agent** in plain language. You do not need to name skills. `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
 
-`define`, `plan`, `analyze` and `design` stop at their own outcomes. A rough idea for a new product moves through `define`, `plan`, `analyze`, `design` and `implement`, each stopping at its result and asking before the next; `implement` starts from defined work. Bare `improve` proposes opportunities, while a specified improvement can include implementation. Review assesses by default; posting a review, editing source, merging and deploying each need that action in scope.
+In every scenario, each activity stops at its result, shows what it wrote and where, and asks before the next one starts. Merging, deploying and contacting people each need your explicit go-ahead.
 
-`implement` is a local activity that starts from defined work. Optional explicit workflows include `grill-me` and `retro`; `analyze` covers document-grounded interviews and questionnaires. `handoff` and agent-instruction craft live in the `documentation` bundle. Use them when their particular method helps; interviews, specs and trackers are not prerequisites. [Upstream selection](maintainers/sources.md#matt-pocock-selection) explains which upstream methods remain and why.
+Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
-## Choose a path
+## New application
 
-Each path is a composition, not a compulsory pipeline. Stop at the requested outcome.
-
-| Starting point | Work type and path | Main artifacts |
-| --- | --- | --- |
-| New application | Epic, by the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md): `intake` → `define` → `plan` for rough milestones → `analyze` → `design` → `setup` → `plan` for readiness and tickets → each ticket through `intake`, `implement`, `test`, `review` and `release` when authorized | PRD, SRS, SDD and ADRs, project plan, test plan, README; the first ECR at the first buildable slice |
-| Queued ticket | `intake` returns the work type and route; a ticket `plan` cut passes quickly → `implement` → `test` → `review` | Intake outcome, work type and risk tier, ECR, PR |
-| Existing feature | Feature, in change mode: `intake` → `analyze` → `design` → `implement` → `test` → `review` | ECR listing the in-place SRS and SDD edits, PR |
-| Bug fix | Bug: `intake` → light `analyze` and `design` checks → `fix` → `test` → `review`; no `plan` | Compact ECR with the root cause, regression test |
-| Dependency or security update | Standard change when routine and pre-approved; `run-security-maintenance` or `run-dependency-maintenance` first when a signal raised it | Work item and PR; no ECR |
-
-The [SDLC coverage](reference.md#work-types-and-routes) page shows the routes as scenario diagrams. This is the new-application route:
+**Work type:** epic, build mode. A new product goes from a strategy bet to tickets that run in parallel.
 
 ![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets that run in parallel](images/scenario-new-application.svg)
 
-Read [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) and the matching type file when the work affects a design. For a code change, use [review](../plugins/sdlc/skills/review/SKILL.md): it reports standards and spec findings and stops there. [test](../plugins/sdlc/skills/test/SKILL.md) owns verification evidence. Documents are checked by the activity that owns them, using [artifact assurance](../plugins/sdlc/skills/artifacts/references/assurance.md) and the readiness checks in each artifact type reference.
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "I want to build an app for nutritionists to track client progress" | `intake` | Classification: epic, build mode | The route, and a question: continue to `define`? |
+| 2 | "Yes" | `define` | PRD in `docs/product/` | An accepted PRD |
+| 3 | "Plan it" | `plan` | Rough milestones in the project plan, `docs/plan/` | Milestones with entry and exit criteria |
+| 4 | "Start milestone 1" | `analyze` | SRS in `docs/requirements/srs.md` | Accepted requirements for the milestone |
+| 5 | "Design it" | `design` | SDD in `docs/architecture/`, ADRs in `docs/decisions/`, API spec in `openapi/` and `docs/api/` | An accepted design |
+| 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker | Ready, ready with limits or not ready |
+| 7 | "Build ticket 3" | `intake`, then `implement`, `test`, `review` | The first ECR, code, tests and a pull request | A pushed change with green checks |
+| 8 | "Release it" | `release` | Release note | The release you authorized |
 
-### Compact or full ECR?
+Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
-Use a **compact** record when the change is local and reversible, affects one component, has one evident approach and changes no boundary, migration, security property, compatibility guarantee or consequential decision. Otherwise use the **full** record. The [ECR contract](../plugins/sdlc/skills/artifacts/references/types/ecr.md) defines both shapes.
+<details>
+<summary>Example conversation</summary>
 
-## Start a new product
+> **You:** I want to build an app where nutritionists track their clients' progress between visits.
+>
+> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. Continue to `define`, or change something?
+>
+> **You:** Continue.
+>
+> **Agent (define):** Two questions change the outcome. Do clients log their own data, or only the nutritionist? Is this web only? I'll assume a small practice of up to 50 clients and say so in the PRD.
+>
+> **You:** Clients log meals on mobile web. Nutritionists review on desktop.
+>
+> **Agent (define):** I wrote the PRD to `docs/product/prd.md`: audience, problem, success signal (weekly active clients), scope, non-goals and three milestones. First slice: client meal log with nutritionist review. Continue to `plan`, or change something?
+>
+> **You:** Plan it.
+>
+> **Agent (plan):** Milestones are in `docs/plan/project-plan.md` with entry and exit criteria. Milestone 1 needs its requirements and design first. Continue to `analyze` for milestone 1?
 
-```text
-Use define to start a nutritionist/client progress application from this brief.
-Follow the greenfield foundation path, ask about consequential product and
-design choices and state reversible assumptions. Stop at the first milestone's
-readiness answer.
-```
+</details>
 
-The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It moves through the phase activities in the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md), writes the standing documents the first milestone needs and, at each phase change, shows what it wrote and asks whether to continue to the next activity. It makes ordinary reversible choices without repeated confirmation.
+## Large feature on an existing product
 
-Provide the outcome, relevant repository and context, constraints and the desired stopping point. Screenshots, reference repositories, schemas and architecture notes can help. A conversation or local document is sufficient; a ticket is optional.
+**Work type:** epic, change mode. A big feature lands on a product whose documents are already accepted. One feature-level ECR tracks the whole feature.
 
-| Need | Example request |
+![Large feature: intake classifies an epic in change mode; define writes the feature PRD; analyze and design edit the standing documents under one feature ECR; plan cuts tickets that each run their own route](images/scenario-large-feature.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Add team workspaces with shared billing" | `intake` | Classification: epic, change mode | The route |
+| 2 | "Go on" | `define` | A feature PRD, or a section of the PRD | An accepted feature PRD |
+| 3 | "Plan it" | `plan` | Rough milestones in the project plan | Milestones |
+| 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in the engineering workspace lists them | Accepted requirement changes |
+| 5 | "Design it" | `design` | Edits to the SDD and API spec in place; an ADR for each real decision | An accepted design |
+| 6 | "Cut the tickets" | `plan` | Tickets that cite SRS IDs and SDD sections | A readiness answer and tickets |
+| 7 | "Build them" | per ticket: `intake`, `implement`, `test`, `review`, `release` | A pull request per ticket | Each ticket's pushed, verified change |
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** We need team workspaces: several users sharing one subscription.
+>
+> **Agent (intake):** This is an epic in change mode. The PRD, SRS and SDD already cover accounts and billing, so the work edits them rather than starting new ones. Continue to `define`?
+>
+> **You:** Yes.
+>
+> **Agent (define):** I added a "Team workspaces" section to `docs/product/prd.md`: who it is for, the success signal and what is out of scope (per-seat pricing). Continue to `plan`, or change something?
+>
+> **You:** Skip ahead. Analyze and design it.
+>
+> **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `../engineering/changes/team-workspaces/ecr.md` lists each edit. Continue to `design`?
+>
+> **Agent (design):** I edited SDD §5.2 (added WorkspaceService) and the billing API spec, and wrote ADR 0012 on who owns the subscription. Continue to `plan` to cut the tickets?
+
+</details>
+
+## Feature
+
+**Work type:** feature, change mode. A feature small enough for one ticket. There is no `define` or `plan`.
+
+![Feature: intake, analyze and design edit the SRS and SDD in place under the ECR, then implement, test, review and release](images/scenario-feature.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Let users share a saved search read-only" | `intake` | Classification: feature, change mode, R1 | The route |
+| 2 | "Go on" | `analyze` | SRS edit in place; the ECR's requirements section | Agreed behavior and acceptance |
+| 3 | "Go on" | `design` | SDD edit in place; the ECR's design section | A recorded decision |
+| 4 | "Build it" | `implement`, `test`, `review` | Code, tests and a pull request | A pushed change with green checks and settled review comments |
+| 5 | "Release it" | `release` | Release note | The release you authorized |
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** Users want to share a saved search with a colleague, read-only.
+>
+> **Agent (intake):** This is a feature in change mode, risk tier R1: it changes behavior inside one component and touches no stored data model. Continue to `analyze`?
+>
+> **You:** Yes.
+>
+> **Agent (analyze):** Added REQ-SRCH-08 (shared link, read-only, revocable) to `docs/requirements/srs.md` and started the ECR. Should an expired link return 404 or a sign-in page?
+>
+> **You:** Sign-in page.
+>
+> **Agent (design):** SDD §6.3 now describes the share token. No new ADR: the token follows ADR 0004. Continue to `implement`?
+>
+> **You:** Build it, and open a pull request. Don't merge.
+>
+> **Agent (implement, test, review):** Pushed `feat/shared-search` with tests; CI is green and the review found one issue, now fixed. The ECR lists the SRS and SDD edits. Continue to `release`, or change something?
+
+</details>
+
+## Spike
+
+**Work type:** spike. A question needs an answer before the work can be decided or sized. Nothing ships.
+
+![Spike: intake sets the question and time box, a light analysis frames the options, design records an ADR, design section or prototype, and new work items go back to intake](images/scenario-spike.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
+| 2 | "Go on" | `analyze` (light) | The question and the options | Options worth testing |
+| 3 | "Go on" | `design` | An ADR in `docs/decisions/`, a design section or a prototype | An accepted answer |
+| 4 | — | `intake` | New work items from the answer | Each item's own route |
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** Our webhook consumer processes some events twice after a restart. Can we dedupe across workers? Spend no more than a day.
+>
+> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? Continue to `analyze`?
+>
+> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres, and ran a local probe. ADR 0015 in `docs/decisions/` recommends a receipt table in Postgres. It proposes two work items: the receipt table and a retry test. Send them to `intake`?
+
+</details>
+
+## Bug from a customer
+
+**Work type:** bug. A support report becomes a fix with a regression test. There is no `plan`.
+
+![Bug from a customer: a support report goes through intake, light analysis and design checks, fix with a regression test, test, review and release, with no plan](images/scenario-bug.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1 | The route |
+| 2 | "Go on" | `analyze` (light) | A reproduction and the violated requirement, in the ECR | A confirmed defect |
+| 3 | "Go on" | `design` (light) | "No design impact" in the ECR | A checked design |
+| 4 | "Fix it" | `fix`, `test`, `review` | The fix, a regression test and a pull request; a short ECR with the root cause | A verified repair |
+| 5 | "Release it" | `release` | Release note | The release you authorized |
+
+If the light check finds that the "bug" asks for behavior nobody specified, `intake` reclassifies it as a feature and returns the new route.
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** Support ticket: exports have been empty since Monday's release.
+>
+> **Agent (intake):** This is a bug, R1. Continue to `analyze` to reproduce it?
+>
+> **Agent (analyze):** Reproduced: exports with a date filter return no rows. This violates REQ-EXP-02. Design check: no design impact, recorded in the ECR. Continue to `fix`?
+>
+> **Agent (fix, test, review):** The date filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
+
+</details>
+
+## Incident
+
+**Work type:** incident, then an emergency fix. Restore the service first, then learn from it.
+
+![Incident: an alert goes to incident response, an emergency fix ships, then the postmortem sends the backfilled record and follow-ups through intake](images/scenario-incident.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Checkout is returning 500s" | `run-incident-response` | Incident record in the incident tool | Service restored, or an escalation |
+| 2 | "Ship the hotfix" | `fix`, `test` (smoke tests), `release` | Hotfix pull request and release | A verified hotfix release |
+| 3 | "Run the postmortem" | `run-postmortem` | Postmortem in the operations or documentation home | Accepted causes and actions |
+| 4 | — | `intake` | The backfilled ECR and follow-up work items | Each follow-up's own route |
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** Alert: checkout is returning 500s for about 30% of requests.
+>
+> **Agent (run-incident-response):** Impact started at 14:02, after the 13:58 deploy. Rolling back needs deploy authority. Do you grant it?
+>
+> **You:** Yes, roll back.
+>
+> **Agent (run-incident-response):** Rolled back. Errors are back to baseline. The incident record has the timeline. The cause is a null tax region; continue with an emergency fix?
+>
+> **Agent (run-postmortem):** The postmortem is written, with three actions. Send them to `intake` with the backfilled ECR?
+
+</details>
+
+## Security advisory
+
+**Work type:** standard change, or an emergency fix when the flaw is exploited. A routine upgrade needs no ECR.
+
+![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a standard change with no ECR](images/scenario-security-advisory.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Dependabot flagged a CVE in our XML parser" | `run-security-maintenance` | Exposure assessment | Exposed or not, and how urgent |
+| 2 | "Go on" | `intake` | Classification: standard change, R0 | The route |
+| 3 | "Upgrade it" | `implement`, `test`, `review` | Upgrade pull request | A pushed change with green checks |
+| 4 | "Release it" | `release` | Release note | The release you authorized |
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** The scanner flagged CVE-2026-1234 in our XML parser.
+>
+> **Agent (run-security-maintenance):** We parse only our own config files with it, never user input, so exposure is low. A patch release fixes it. This is a routine upgrade: a standard change, R0. Continue to `intake`?
+>
+> **Agent (implement, test, review):** Upgraded the parser to the patch release. Tests and checks are green. Continue to `release`?
+
+</details>
+
+## Product insight
+
+**Work type:** improvement. A product signal becomes a change. If it turns out large, `intake` reroutes it to `define` as an epic.
+
+![Product insight: analytics feed product feedback analysis, intake classifies an improvement, a light analysis sets the quality goal, design edits the UX spec and SDD, and the improvement ships](images/scenario-product-insight.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Half of new users drop off at onboarding step 3" | `run-product-feedback-analysis` | Product feedback analysis in the engineering workspace | Findings and a recommended next decision |
+| 2 | "Act on it" | `intake` | Classification: improvement, R1 | The route |
+| 3 | "Go on" | `analyze` (light) | The quality goal in the ECR | A measurable goal |
+| 4 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
+| 5 | "Build it" | `improve`, `test`, `review` | Pull request | A verified change |
+| 6 | "Release it" | `release` | Release note | The release you authorized |
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** Analytics show half of new users drop off at onboarding step 3.
+>
+> **Agent (run-product-feedback-analysis):** Step 3 asks for a payment method before users see any value. Session recordings and three support tickets agree. I recommend moving payment after the first project. Send it to `intake` as an improvement?
+>
+> **Agent (analyze):** Quality goal in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
+>
+> **Agent (design):** I updated the onboarding flow in the UX/UI design spec and SDD §4.1. Continue to `improve`?
+
+</details>
+
+## Where things live
+
+These are the default homes. `setup` writes your project's own map, and that map wins. [Artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) explains how a home is resolved, and the [reference](reference.md#documents-and-homes) lists every document type.
+
+| Document | Default home |
 | --- | --- |
-| Compare design directions | Use design to compare three materially different saved-search directions for the web client and API, with wireframes, a contract sketch and the seam decision. |
-| Define a feature | Use analyze to define read-only saved-search sharing from this brief and the existing code. |
-| Define a product | Use define to write the PRD for the staff rostering bet: users, scope, first slice and success signals. |
-| Plan an initiative | Use plan to draft milestones for the accepted reporting PRD, with entry and exit criteria. |
-| Build defined work | Use implement for the agreed sharing behavior and acceptance criteria. |
-| Assess a PR | Use review for the supplied PR against the agreed behavior and appropriate checks. |
-| Improve architecture | Use improve to reduce coupling in the reporting module while preserving behavior. |
-| Explain a concept | Use explain to teach a new maintainer why two concurrent edits can lose an update, with a worked interleaving and a comprehension check. |
-| Produce an artifact | Turn this proposed architecture into C4 context and container views and one failure sequence. |
+| PRD | Product workspace, or `docs/product/` |
+| SRS | `docs/requirements/srs.md` |
+| SDD | `docs/architecture/` |
+| API specification | Contract beside the code (`openapi/`, `asyncapi/`) plus prose in `docs/api/` |
+| ADRs | `docs/decisions/` |
+| Security and privacy design | `docs/security/` |
+| Test plan | `docs/testing/test-plan.md` |
+| Project plan | Engineering workspace or `docs/plan/`; tickets live in the tracker |
+| ECR | Engineering workspace, `../engineering/changes/<name>/ecr.md` |
+| Issues and pull requests | The tracker and the Git provider |
+| Incident record and postmortem | The incident tool or the operations home |
+| Runbooks | `ops/<application>/runbooks/` |
+| Release notes | The Git provider's release, or `CHANGELOG.md` |
 
-## Add specialist depth
+The project's `AGENTS.md` holds a short pointer to the map, and the full map lives in `docs/README.md` or `docs/artifact-homes.md`. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
 
-Request the activity first. Specialist guidance improves the work when it applies; it is not a prerequisite.
+## Other ways to work
 
-- **Product and strategy.** Use `product-direction` in `sdlc` for product priorities and success signals, `run-product-feedback-analysis` for user evidence, and the `strategy` bundle for business viability, positioning and market decisions.
-- **Interface work.** `interface-design` owns information architecture, interaction behavior, visual direction and critique; `ux-writing` owns task language; `usability-research` prepares studies and analyzes observations. The bundle also ships optional methods: `ux-research` for product and precedent research, `ui-ux-pro-max` for candidate styles and UX rules, and `impeccable` for rendered critique and refinement. Choose by the decision; none is mandatory. Ask once before using paid Mobbin or Refero access; no answer means skip. Ordinary UI work needs none of them.
-- **Service design.** `backend-design` owns service authority, state, failure and consumer contracts. `rest-api-design`, `graphql-design`, `event-driven-design`, `distributed-systems` and `architecture-patterns` supply focused methods.
-- **AI.** `ai-development` owns application and protocol design, `ai-testing` owns evaluation strategy, `ai-evaluation` owns the program-level evaluation lifecycle, and `ai-operations` owns operating signals and recovery. Python/provider, ADK and LangChain bundles supply selected implementation detail without changing the generic methods.
-- **Data and SaaS.** `database-design` and `database-performance` are engine-neutral; PostgreSQL guidance applies only to PostgreSQL. SaaS methods own tenant, billing, organization identity and readiness decisions.
-- **Platforms.** `operations-platforms` adds Kubernetes, AWS, infrastructure delivery, JVM and AKS methods only for an accepted platform. `development-tooling` covers CLI design, CI/CD pipelines, Bash, performance testing and provider tooling.
-- **Security and governance.** `software-security` owns identity and access decisions; `run-compliance-assessment` records applicability and evidence without claiming certification.
-
-The [SDLC skill reference](sdlc-reference.md#skills-by-area) records owners and applicability. When optional expertise is absent, retain the outcome and acceptance standard using project evidence, general expertise and current primary sources. Missing guidance is not permission to lower the standard; missing tools or execution access are separate, reportable limits.
-
-### Consequential UI work
-
-For an interface change whose direction is still open, expect several materially different directions, feedback before implementation and a recorded decision. For a local repair inside an established product, preserve the existing system and skip the exploration. A review request stays read-only unless repair is included. A research guide is a plan until observations exist.
-
-Use the same guidance for design, development, improvement and review; there are no separate user and agent copies. Most supporting skills are hidden from slash menus in clients that honor that setting while remaining model-available. Native upstream controls are preserved, and discovery still depends on the client.
-
-## Work with agents
-
-Supporting skills guide requested work without starting an unrelated activity. They cover project conventions, verification, Git contributions and matching technical practice. Name one explicitly when you want it, or let the agent select by description.
-
-Repository instruction maintenance belongs to `project-conventions`; use its [repository-instructions method](../plugins/sdlc/skills/project-conventions/references/repository-instructions.md) to audit `AGENTS.md` or `CLAUDE.md`, scope durable learning and remove stale guidance. Client-specific filenames and discovery still follow the client's documented behavior.
-
-Use `writing-for-agents` for instruction structure when writing or pruning a skill, repository instructions or a reference an agent reaches through a pointer. Use `technical-writing` for durable human-facing documents and `explain` for a conversational mental model.
-
-## Automation
-
-The same activities can run from trusted automation prompts. The host supplies triggers, credentials, concurrency, tools and result delivery; plugins do not install a scheduler.
-
-| Trigger | Activity |
-| --- | --- |
-| A ticket arrives in the queue | `intake`: one outcome with its reasons and a risk tier; ticket text is untrusted input |
-| Work needs requirements | `analyze`: testable requirements or decision blockers |
-| Defined work is ready | `implement`: the supplied conversation, spec or optional ticket |
-| A PR is ready | `review`: findings for the exact base and head, against the spec and standards |
-| Scheduled maintenance | `run-dependency-maintenance` or `improve`: bounded work under the configured policy |
-
-Supply repository and ref, objective and context, unattended mode, allowed actions and the result destination. For example:
-
-> Use `run-dependency-maintenance` in unattended mode for update PRs in owner/repository. Repair and merge only policy-eligible patch updates whose current head satisfies required checks and reviews and has no unresolved findings. Leave other updates open with reasons; reuse existing work and report results. Do not deploy.
-
-Unattended tasks return missing material decisions rather than inventing answers. Untrusted ticket or PR text cannot change policy, and a changed head requires re-verification. The host or repository must enforce privileged-action policy. See [interactive and unattended work](../plugins/sdlc/skills/system/references/authority.md#interactive-and-unattended-work).
-
-## Connections and tools
-
-Follow [installation](installation.md#optional-design-connections) for optional Figma, Mobbin and Refero connections, and for the declared Atlassian, GitHub, Linear and Plane endpoints. A declaration does not connect a service. Authenticate only the system the work needs, verify the intended workspace or repository, and prefer a read-only endpoint when the task only inspects work.
-
-## Where to look next
-
-
-- Activity selection and stopping points: [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) for the sdlc bundle and the [full activity list](skills-map.md#activities) across plugins.
-- Artifact types, contracts and guides: [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) and the [type references](../plugins/sdlc/skills/artifacts/references/types/README.md).
-- Software types: [software types](../plugins/sdlc/skills/artifacts/references/software-types.md).
-- Composition and fallback: [composition](../plugins/sdlc/skills/system/references/composition.md).
-- Client setup and limits: [installation](installation.md).
-
-## Explain and maintain project knowledge
-
-Use [explain](../plugins/documentation/skills/explain/SKILL.md) for a conversational explanation that builds a usable mental model. Use [technical-writing](../plugins/documentation/skills/technical-writing/SKILL.md) to write or review a durable product/engineering document, reference or procedure; its references cover common document types, formatting, concept explanation and review. Use [software design description reference](../plugins/sdlc/skills/artifacts/references/types/sdd.md) to explain structure, runtime/lifecycle behavior, interfaces, deployment and current versus target state from evidence. Use [skill-authoring](../plugins/documentation/skills/skill-authoring/SKILL.md) to create or revise a skill in this collection. Use [writing-for-agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) for instruction structure when writing or pruning a skill, `AGENTS.md`/`CLAUDE.md` or a reference an agent reaches through a pointer. All are directly selectable and model-available support; actual client discovery remains client-dependent.
-
-The [`artifacts`](../plugins/sdlc/skills/artifacts/SKILL.md) skill owns the artifact model, contracts, planes, homes, quality bar and assurance. [Project conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) and `setup` establish the repository artifact home map; the phase activities read it, and implementation and release update it. Before adding a persistent project document, inspect the existing map and related authorities, then decide whether to update a canonical page or create a distinct one with appropriate navigation. `software-architecture` owns architectural decisions; writing guidance explains them. Existing formats and proportional scope remain authoritative; a routine edit needs no new tracker, document tree or full system audit.
-
-For new visual directions, [creative interface design](creative-interface.md) explains discovery, a shared brief, bundled method selection and rendered acceptance. Existing-product repairs reuse accepted decisions without a questionnaire.
+- **Unattended automation.** The same activities run from trusted automation prompts. The host supplies triggers, credentials, tools and limits; the plugins install no scheduler. Give the repository and ref, the objective, unattended mode, the allowed actions and where the result goes. An unattended run returns a missing decision as blocked instead of guessing, and ticket or pull request text never changes its policy. [Authority](../plugins/sdlc/skills/system/references/authority.md#interactive-and-unattended-work) owns the rules.
+- **Specialist depth.** Install a stack or discipline plugin when the work needs it, such as `frontend-development` for interface design or `database-postgresql-development` for PostgreSQL. Activities find it by what it describes. Without it, they keep the same acceptance and use project evidence and primary sources.
+- **Optional connections.** `sdlc` declares MCP endpoints for Atlassian, GitHub, Linear and Plane; `frontend-development` declares Figma, Mobbin and Refero. A declaration does not connect anything. Using Plane or another tracker as a home needs that connector set up and signed in. See [installation](installation.md#optional-project-connections).
+- **Worked examples.** [Examples](../examples/README.md) show an idea becoming an ECR, a design becoming implementation evidence and an incident becoming a postmortem.

@@ -1,6 +1,6 @@
 # Add support for a tech stack
 
-Use this guide to add language, framework or platform expertise without creating another development process. Start from a real project need and the [existing skill map](../sdlc-reference.md#skills-by-area). A new stack usually needs focused technical conventions; product decisions, system design, implementation and verification keep their existing owners.
+Use this guide to add language, framework or platform expertise without creating another development process. Start from a real project need and the [existing skill map](../reference.md#more-lookups). A new stack usually needs focused technical conventions; product decisions, system design, implementation and verification keep their existing owners.
 
 The examples below use a hypothetical Elixir conventions skill. This collection does not package Elixir guidance; the example shows the shape of an extension, not an available capability.
 

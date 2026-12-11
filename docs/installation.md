@@ -293,4 +293,4 @@ Each server acts as the signed-in user and inherits that account's permissions. 
 
 Linear also exposes read-only access at `https://mcp.linear.app/mcp/readonly`. GitHub exposes read-only variants such as `https://api.githubcopilot.com/mcp/readonly`; the declared `X-MCP-Toolsets: default,projects` header adds Projects tools to its default set. Use a read-only endpoint when the task only needs to inspect work.
 
-After installation, [choose your first activity](usage.md#invoke-an-activity).
+After installation, [choose your first activity](usage.md#before-you-start).

@@ -19,7 +19,7 @@ Use this page when changing the collection. For installation and everyday use, s
 | Run evals or inspect evidence and open limits | [Evaluation suite](../evals/README.md) |
 | Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
 | Classify a skill, pack or domain | [Metadata reference](metadata.md) |
-| Find skills by development phase | [SDLC coverage](reference.md) and [skill reference](sdlc-reference.md) |
+| Find skills by development phase | [Reference](reference.md) |
 | Rename or replace an installed skill | [Migration](migration.md) |
 
 ## Maintaining the collection

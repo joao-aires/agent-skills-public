@@ -117,7 +117,7 @@ Start with the [documentation map](docs/README.md) for the full set by reader ne
 | [Concepts](docs/concepts.md) | How do activities, artifacts, evidence and plugins fit together? |
 | [Factory use](docs/concepts.md#how-does-conditor-fit-a-software-factory) | How do I run Conditor with queued agent work? |
 | [SDLC coverage](docs/concepts.md) | Where does each capability fit in the lifecycle? |
-| [Engineering artifacts](docs/artifact-workflow.md) | How do I record a change, choose a home and hand off work? |
+| [Artifacts skill](plugins/sdlc/skills/artifacts/SKILL.md) | How do I record a change, choose a home and hand off work? |
 | [Evidence](docs/evidence.md) | What does the eval suite measure, and what are its limits? |
 | [Maintainer reference](docs/maintainer-reference.md) | How do I change, validate and evaluate the collection? |
 | [Release process](docs/maintainers/releases.md) | How do I version, tag and publish a bundle? |
