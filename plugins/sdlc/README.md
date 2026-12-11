@@ -38,4 +38,4 @@ No skill grants permission to create issues, publish, merge, deploy or contact a
 
 ## Maintenance
 
-Skill bodies and references are the owning sources. The artifact catalog tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
+Skill bodies and references are the owning sources. The artifact catalog tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).

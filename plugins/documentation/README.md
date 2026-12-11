@@ -27,4 +27,4 @@ Three layers meet in a document. The artifact contract says what it must contain
 
 ## Maintenance
 
-Bump the version in `plugin.json` when packaged content changes. Edit the local `skills/*/SKILL.md` files and their references. Update acquired folders only through [upstream snapshots](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainer-reference.md#upstream-snapshots). Renamed and moved skills are listed in [migration](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
+Bump the version in `plugin.json` when packaged content changes. Edit the local `skills/*/SKILL.md` files and their references. Update acquired folders only through [upstream snapshots](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainer-reference.md#upstream-snapshots). Renamed and moved skills are listed in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).

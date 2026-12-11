@@ -1,6 +1,6 @@
 # Maintainer guide
 
-Use this page when changing, checking or releasing the collection. [Concepts](concepts.md) explains the model; the [source catalogue](maintainers/sources.md) records owners, upstream pins, licenses and adaptations; [migration](migration.md) records renames.
+Use this page when changing, checking or releasing the collection. [Concepts](concepts.md) explains the model; the [source catalogue](maintainers/sources.md) records owners, upstream pins, licenses and adaptations; the [changelog migration notes](../CHANGELOG.md#migration) record renames.
 
 <a id="upstream-catalogue"></a>
 <a id="source-selection"></a>
@@ -16,7 +16,7 @@ Use this page when changing, checking or releasing the collection. [Concepts](co
 
 1. Edit the owning source under `plugins/<plugin>/`: `plugin.json`, `skills/<name>/SKILL.md` and its references, scripts and assets, and the plugin README ([template](maintainers/plugin-readme-template.md)). Build output is generated; never edit it.
 2. For upstream skills, follow [upstream snapshots](#upstream-snapshots). Acquired folders are immutable inputs.
-3. Update affected links, catalogue entries and [migration](migration.md) notes. Bump the plugin version when packaged content changes. Add focused tests for packaging behavior changes.
+3. Update affected links, catalogue entries and the [changelog migration notes](../CHANGELOG.md#migration). Bump the plugin version when packaged content changes. Add focused tests for packaging behavior changes.
 4. Run the checks, then build into a fresh destination and check the complete output.
 
 ```bash
@@ -85,7 +85,7 @@ Moving a skill to another plugin changes its pack. Update local links, `agent-de
 
 ## Naming and invocation
 
-Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together, and record the old name in [migration](migration.md) without a duplicate alias. Some support skills set `user-invocable: false` to keep the command surface small; `product-direction`, `interface-design`, `backend-design`, `ux-writing` and `usability-research` stay directly selectable, with the same body for people and agents.
+Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together, and record the old name in the [changelog migration notes](../CHANGELOG.md#migration) and in `scripts/retired-skill-names.txt`, which `check_collection.py` uses to flag the old name in maintained documents and diagrams, without a duplicate alias. Some support skills set `user-invocable: false` to keep the command surface small; `product-direction`, `interface-design`, `backend-design`, `ux-writing` and `usability-research` stay directly selectable, with the same body for people and agents.
 
 A skill that relies on another plugin's expertise ends with `## Composition`: one line per connection type it needs, naming the capability, plus the fallback sentence. `validate_plugins.py` rejects other type labels, a missing fallback and another plugin's skill names. It recognizes the established reliance phrasing ("installed … expertise, guidance or specialist", "affected stack"); reviewers still check new skills that phrase it differently.
 

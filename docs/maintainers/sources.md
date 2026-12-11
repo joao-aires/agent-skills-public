@@ -73,15 +73,15 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | wizard | Remove | Generates a scripted human provisioning procedure; adds machinery beyond the default contribution workflow. |
 | pr | Remove | Its mandatory visual/evidence/merge-danger template overlaps and conflicts with the concise local contribution guide. |
 | grill-me | Keep | The one interview skill: explicit, without persistent domain docs; calls grilling. |
-| Document-grounded interview | Integrate into `analyze` elicit mode | Interviewing grounded in project documents becomes guidance in the elicitation reference, with answers recorded in the SRS, ECR or glossary. Acquisition removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Document-grounded interview | Integrate into `analyze` elicit mode | Interviewing grounded in project documents becomes guidance in the elicitation reference, with answers recorded in the SRS, ECR or glossary. Acquisition removed in the Conditor restructure (`sdlc` 2.0.0). |
 | grilling | Keep | The target `grill-me` calls; a shared interview primitive used only within requested clarification. Kept so the unchanged `grill-me` still resolves. |
 | domain-modeling | Replace with local method | Keeps terminology discipline but follows local glossary and ADR homes/formats. |
-| Asynchronous questionnaire | Integrate into `analyze` elicit mode | The asynchronous questionnaire becomes guidance in the elicitation reference; writing it does not authorize sending it. Acquisition removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Asynchronous questionnaire | Integrate into `analyze` elicit mode | The asynchronous questionnaire becomes guidance in the elicitation reference; writing it does not authorize sending it. Acquisition removed in the Conditor restructure (`sdlc` 2.0.0). |
 | Spec synthesis | Integrate into `analyze` synthesize mode | Synthesis remains useful; tracker publication and the exhaustive story catalogue do not fit. |
 | implement | Retire acquired entry | Replaced by a local SDLC implementation activity; source link recorded in the plugin README, no copied body. |
 | Dependency-ordered implementation | Integrate into `implement` | Parallel-increment ordering becomes an optional mode; no tracker or second activity. |
 | tdd | Keep | Behavior-focused testing; apply proportionately at established test boundaries. |
-| Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed in the Conditor restructure (`sdlc` 2.0.0). |
 | diagnosing-bugs | Keep | Reproduction, hypothesis tests, regression evidence and cleanup. |
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
 | prototype | Replace with local method | Stays separate from design but composes with interface design, UX writing and frontend conventions. |

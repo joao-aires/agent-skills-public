@@ -1,6 +1,6 @@
 # Conditor concepts
 
-This page answers the design questions one at a time, each with a one-liner. [Usage](usage.md) shows the model at work, the [reference](reference.md) holds the lookup tables, and [decision 0001](decisions/0001-conditor-restructure.md) records why the model has this shape.
+This page answers the design questions one at a time, each with a one-liner. [Usage](usage.md) shows the model at work, the [reference](reference.md) holds the lookup tables, and the [changelog](../CHANGELOG.md) records what changed between releases.
 
 ## What is Conditor?
 
@@ -16,7 +16,7 @@ A **plugin** is an install and update boundary, not an order of execution, and n
 | Core | `sdlc`, `strategy`, `documentation`, `visualization` and the stack-neutral discipline packs | The method: what to do, in what scope, with what evidence |
 | Stacks | Frontend, backend, database, AI, language, tooling and platform packs | Expertise for a technology the project has chosen |
 
-`sdlc` is the default install. Core never names a stacks skill, so each line builds on its own. Each built plugin carries every file its skills need, including licenses and pinned, unedited upstream skills.
+`sdlc` is the default install. `strategy` is a separate plugin because founders and delivery teams are different audiences. Core never names a stacks skill, so each line builds on its own. Each built plugin carries every file its skills need, including licenses and pinned, unedited upstream skills.
 
 > One-liner: a request goes in, a stated outcome comes out, and the work stops where it said it would.
 

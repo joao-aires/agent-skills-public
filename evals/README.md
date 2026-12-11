@@ -155,8 +155,7 @@ diff scope, tools and budget. Four expectation groups is the normal maximum.
 
 ## Conversation cases
 
-Skills should be found from the situation, not only from a named request (decision 27 in the
-[restructure record](../docs/decisions/0001-conditor-restructure.md)). A conversation case sends
+Skills should be found from the situation, not only from a named request. A conversation case sends
 `vars.prompt` and then each entry of `vars.conversation.followups` to the same OpenCode session, one
 `opencode run --session <id>` per turn, in the same workspace. The follow-ups sit in an object because
 promptfoo expands a top-level array var into a test grid. `timeout_sec` applies to each turn, and a turn

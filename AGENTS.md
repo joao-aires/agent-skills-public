@@ -17,7 +17,7 @@ For acquisition and updates, follow [upstream maintenance](docs/maintainer-refer
 - Match the guidance to its job: workflows explain transitions, craft explains judgment, reference explains mechanisms and maintenance explains what to retain or change. Keep the reasoning intelligible, use structure according to meaning and follow the [authoring guidance](docs/maintainer-reference.md#keep-guidance-focused). No common template or expansion of every short skill is required.
 - Generalize findings into decision guidance; put concrete reproductions in `evals/` or justified deterministic tests. Avoid incident-specific prohibition lists, generated applications, scaffolds and mandatory process machinery.
 - Preserve explicit-only activity controls and the requested action scope. Descriptive metadata does not enforce permissions. Add MCP connections or client hooks only for a concrete need with documented setup.
-- Use lowercase kebab-case: short activities for tasks and recognizable disciplines for support. Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in migration notes without duplicate aliases.
+- Use lowercase kebab-case: short activities for tasks and recognizable disciplines for support. Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in the CHANGELOG migration notes and `scripts/retired-skill-names.txt` without duplicate aliases.
 
 ## Documentation and contributions
 
@@ -68,4 +68,4 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Sources, licenses, adaptations and ownership | [Source catalogue](docs/maintainers/sources.md) |
 | Eval suite, cases and recorded limits | [Evaluation suite](evals/README.md) |
 | New framework, language or platform | [Adding stack support](docs/maintainer-reference.md#add-stack-support) |
-| Replacing old packages or names | [Migration](docs/migration.md) |
+| Replacing old packages or names | [Changelog migration notes](CHANGELOG.md#migration) |

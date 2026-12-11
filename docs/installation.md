@@ -49,7 +49,7 @@ These clients read skill directories from a local build. Point them at the built
 | Copilot CLI | `copilot --plugin-dir "$AGENT_PLUGINS_DIR/sdlc"` | [Copilot CLI plugins](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) |
 | Antigravity CLI | `agy plugin install "$AGENT_PLUGINS_DIR/sdlc"` (from a local trial; confirm against your version) | — |
 
-Skill-directory routes load skills only. They do not configure MCP endpoints. To remove, delete the entries and start a new session. Read [migration](migration.md) before replacing an old installation.
+Skill-directory routes load skills only. They do not configure MCP endpoints. To remove, delete the entries and start a new session. Read the [migration notes](../CHANGELOG.md#migration) before replacing an old installation.
 
 The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state aid for OpenCode, separate from the plugins.
 
