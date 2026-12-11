@@ -89,7 +89,7 @@ Use the [assurance assessment contract](../artifacts/references/types/assurance-
 
 Keep readiness evidence distinct from release authorization. Update an SLO, runbook, alert or release note only through its owning artifact and authority. Do not relax a target, mute an alert or waive a finding to make the verdict pass. Hand remediation to the owning activity and re-assess after a material change, incident, scale or provider change.
 
-Report the verdict, scope, evidence inspected at its revision/target/window, material gaps and owners, accepted limits, what is not claimed and the next action. State inspected, exercised and observed states separately.
+Report the verdict, scope, evidence inspected at its revision/target/window, material gaps and owners, accepted limits, what is not claimed and the next action. State inspected, exercised and observed states separately. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the assessment lives, and ask whether to continue to the next activity or change the assessment.
 
 ## Boundaries
 

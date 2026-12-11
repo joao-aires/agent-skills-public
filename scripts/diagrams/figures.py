@@ -8,7 +8,7 @@ smaller than 13px.
 import math
 import re
 
-from model import PHASES, ROLES
+from model import GATES, PHASES, ROLES, STRATEGY_PHASES
 from svg import KIND_CLASS, Diagram, text_width, wrap
 
 W = 880
@@ -190,15 +190,17 @@ def lifecycle_intake(m):
 def lifecycle_cycle(m):
     d = Diagram('lifecycle-cycle', W, 780, 'The lifecycle as a loop',
                 'Seven phases run clockwise from planning to maintenance, each listing the sdlc activities whose '
-                'metadata places them there. Intake is the way in from product and strategy. Cross-phase '
-                'activities apply in any phase. Methods in the center deepen any phase. Maintenance feeds back to '
+                'metadata places them there. Review is the gate on the step from implementation to testing. '
+                'Intake is the way in from product and strategy. '
+                'Methods in the center deepen any phase. Maintenance feeds back to '
                 'product and strategy; operating evidence reopens requirements, and a failed test reopens design.')
     d.heading('The lifecycle as a loop', 'Outcomes, not stage gates: enter where something is missing')
     intake = m.skill('intake', 'activity', 'sdlc')
+    gates = {m.gate(name): (PHASES.index(a), PHASES.index(b)) for name, (a, b) in GATES.items()}
     cx, cy, rx, ry, bw = 440, 400, 302, 222, 220
     boxes = []
     for i, phase in enumerate(PHASES):
-        acts = [a for a in m.phase_activities(phase) if a != intake]
+        acts = [a for a in m.phase_activities(phase) if a != intake and a not in gates]
         lines = []
         for a in acts:
             if lines and text_width(lines[-1] + ', ' + a, 13) <= bw - 20:
@@ -217,8 +219,23 @@ def lifecycle_cycle(m):
             return (x + dx * t, y + dy * t)
         return [clip(x1, y1, h1, x2 - x1, y2 - y1), clip(x2, y2, h2, x1 - x2, y1 - y2)]
 
+    gated = {frm: name for name, (frm, to) in gates.items()}
     for i in range(7):
-        d.line(edge(i, (i + 1) % 7), width=2)
+        if i not in gated:
+            d.line(edge(i, (i + 1) % 7), width=2)
+    bottom = max(y + h / 2 for _, y, h, *_ in boxes)
+    for i, name in gated.items():
+        # the transition dips below the two boxes and passes through the gate
+        (x1, y1, h1, *_), (x2, y2, h2, *_) = boxes[i], boxes[(i + 1) % 7]
+        gy = bottom + 34
+        gw = chip_width(name, 14, 14)
+        gx = (x1 + x2) / 2 - gw / 2
+        d.line([(x1 - 50, y1 + h1 / 2 + 2), (x1 - 50, gy), (gx + gw + 2, gy)], width=2, end=False)
+        d.line([(gx - 2, gy), (x2 + 50, gy), (x2 + 50, y2 + h2 / 2 + 4)], width=2)
+        d.pill(gx, gy - 15, name, 'act', 14, 30, 14)
+        d.rect(gx, gy - 15, gw, 30, 'act', r=6, stroke=3)
+        d.text(gx + gw / 2, gy + 5, name, 14, 'tx', 'middle', 700)
+        d.text(gx + gw / 2, gy + 36, f'gate: closes {PHASES[i]} before merge', 13, 'mu', 'middle')
     for i, (x, y, h, name, lines) in enumerate(boxes):
         d.rect(x - bw / 2, y - h / 2, bw, h, 'zfill zone')
         d.text(x, y - h / 2 + 22, name, 15, 'tx', 'middle', 700)
@@ -229,10 +246,11 @@ def lifecycle_cycle(m):
     methods = m.select('sdlc', 'method', origin='local')
     examples = [m.skill(n, 'method', 'sdlc') for n in
                 ('requirements-engineering', 'software-architecture', 'software-security', 'testing-resilience')]
-    d.box(cx - 130, cy - 62, 260, 124, 'met')
-    d.text(cx, cy - 36, 'Methods deepen any phase', 15, 'tx', 'middle', 700)
-    d.lines(cx, cy - 14, examples, 13, 'tx', 'middle', step=17)
-    d.text(cx, cy + 54, f'and {len(methods) - len(examples)} more', 13, 'mu', 'middle')
+    my0 = max(cy - 62, boxes[6][1] + boxes[6][2] / 2 + 16)   # clear of the maintenance box
+    d.box(cx - 130, my0, 260, 124, 'met')
+    d.text(cx, my0 + 26, 'Methods deepen any phase', 15, 'tx', 'middle', 700)
+    d.lines(cx, my0 + 48, examples, 13, 'tx', 'middle', step=17)
+    d.text(cx, my0 + 116, f'and {len(methods) - len(examples)} more', 13, 'mu', 'middle')
 
     # entry
     px, py = boxes[0][0], boxes[0][1] - boxes[0][2] / 2
@@ -254,12 +272,10 @@ def lifecycle_cycle(m):
     d.text(g[0] - 20, g[1] + g[2] / 2 + 42, 'a failed test', 13, 'rtx', 'start', 600)
     d.text(g[0] - 20, g[1] + g[2] / 2 + 59, 'reopens design', 13, 'rtx', 'start', 600)
 
-    # any phase
-    cross = m.phase_activities('cross-phase')
-    y = 676
-    d.text(L, y, 'Any phase:', 14, 'tx', 'start', 700)
-    rows = flow([(a, 'act') for a in cross], R - L - 100)
-    end = draw_flow(d, L + 100, y - 18, rows)
+    # every sdlc activity sits in one phase (the validator rejects a cross-phase activity)
+    if m.phase_activities('cross-phase'):
+        raise ValueError('an sdlc activity is cross-phase; place it in a phase')
+    end = int(bottom + (34 + 36 + 12 if gated else 30))
     d.legend(L, end + 24, [('zfill zone', 'phase'), ('act', 'activity'), ('met', 'method'), ('->', 'next'),
                            ('red--', 'reopens'), ('red', 'feedback')])
     d.h = int(end + 50)
@@ -687,11 +703,80 @@ def repo_map(m):
     return d
 
 
+# ----------------------------------------------------------------------------------------------
+def strategy_cycle(m):
+    d = Diagram('strategy-cycle', W, 520, 'The strategy cycle',
+                'The strategy plugin\'s four phases as a loop, each listing the strategy activities whose metadata '
+                'places them there: understand, choose, commit and review. Review evidence reopens understand or '
+                'choose. The roadmap bets accepted in commit hand off, dashed, to product definition in the sdlc '
+                'plugin, reached by capability.')
+    d.heading('The strategy cycle', 'Understand, choose, commit, review; evidence reopens earlier choices')
+    questions = {'understand': 'What is true about customers, market and idea?',
+                 'choose': 'Where to play, how to win, how to capture value',
+                 'commit': 'The bets, numbers, channels and capital for the period',
+                 'review': 'Does the strategy still hold?'}
+    bw, gap_x, gap_y, top = 262, 52, 74, 84
+    inner = bw - 28
+    cells = {}
+    for phase in STRATEGY_PHASES:
+        q = wrap(questions[phase], 13, inner)
+        rows = flow([(a, 'act') for a in m.strategy_activities(phase)], inner)
+        cells[phase] = (q, rows, 58 + 17 * len(q) + len(rows) * 34)
+    row_h = [max(cells['understand'][2], cells['choose'][2]), max(cells['commit'][2], cells['review'][2])]
+    # loop order: understand (top left) -> choose (top right) -> commit (bottom right) -> review (bottom left)
+    xs = {'understand': L, 'choose': L + bw + gap_x, 'commit': L + bw + gap_x, 'review': L}
+    ys = {'understand': top, 'choose': top, 'commit': top + row_h[0] + gap_y, 'review': top + row_h[0] + gap_y}
+    hs = {'understand': row_h[0], 'choose': row_h[0], 'commit': cells['commit'][2], 'review': cells['review'][2]}
+    for i, phase in enumerate(STRATEGY_PHASES):
+        x, y, h = xs[phase], ys[phase], hs[phase]
+        q, rows, _ = cells[phase]
+        d.rect(x, y, bw, h, 'zfill zone')
+        badge(d, x + 2, y + 2, i + 1)
+        d.text(x + 20, y + 28, phase.capitalize(), 15, 'tx', 'start', 700)
+        d.lines(x + 20, y + 48, q, 13, 'mu', step=17, limit=inner)
+        draw_flow(d, x + 14, y + 46 + 17 * len(q), rows)
+
+    ux, cx_, kx, rx_ = (xs[p] for p in STRATEGY_PHASES)
+    uy, cy_, ky, ry_ = (ys[p] for p in STRATEGY_PHASES)
+    mid0 = top + 40
+    d.line([(ux + bw + 2, mid0), (cx_ - 4, mid0)], width=2)                          # understand -> choose
+    d.line([(cx_ + bw / 2, cy_ + hs['choose'] + 2), (kx + bw / 2, ky - 4)], width=2)  # choose -> commit
+    mid1 = ky + 40
+    d.line([(kx - 2, mid1), (rx_ + bw + 4, mid1)], width=2)                           # commit -> review
+    # review evidence reopens understand and choose
+    gap_top, gap_bottom = uy + hs['understand'], ry_
+    vx = ux + 70
+    d.line([(vx, gap_bottom - 2), (vx, gap_top + 4)], 'rf', dash='5 4', width=1.8)
+    d.line([(ux + bw - 40, gap_bottom - 2), (cx_ + 40, gap_top + 4)], 'rf', dash='5 4', width=1.8)
+    d.text(vx + 12, (gap_top + gap_bottom) / 2 + 5, 'evidence reopens', 13, 'rtx', 'start', 600)
+
+    # handoff to product definition in sdlc
+    hx = kx + bw + 104
+    hw = R - hx
+    sdlc = m.plugin('sdlc')
+    d.rect(hx, ky + 10, hw, 76, 'host', r=8)
+    d.text(hx + hw / 2, ky + 38, sdlc, 15, 'tx', 'middle', 700, limit=hw - 12)
+    d.text(hx + hw / 2, ky + 58, 'product definition', 13, 'mu', 'middle', limit=hw - 12)
+    d.text(hx + hw / 2, ky + 75, 'by capability', 13, 'mu', 'middle', limit=hw - 12)
+    d.line([(kx + bw + 2, ky + 66), (hx - 4, ky + 66)], dash='5 4', width=1.8)
+    d.lines((kx + bw + hx) / 2, ky + 34, ['accepted', 'roadmap bets'], 13, 'tx', 'middle', 600, step=17,
+            limit=hx - kx - bw - 8)
+
+    end = max(ky + hs['commit'], ry_ + hs['review'])
+    d.text(L, end + 32, 'Phases come from each strategy skill\'s metadata. They name outcomes, not a compulsory order.',
+           13, 'tx')
+    d.legend(L, end + 52, [('zfill zone', 'phase'), ('act', 'activity'), ('->', 'next'), ('red--', 'reopens'),
+                           ('-->', 'handoff'), ('host', 'other plugin')])
+    d.h = int(end + 80)
+    return d
+
+
 FIGURES = {
     'conditor-overview': conditor_overview,
     'lifecycle-intake': lifecycle_intake,
     'lifecycle-cycle': lifecycle_cycle,
     'lifecycle-threads': lifecycle_threads,
+    'strategy-cycle': strategy_cycle,
     'starting-situations': starting_situations,
     'roles-lifecycle': roles_lifecycle,
     'artifacts-planes': artifacts_planes,

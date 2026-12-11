@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: planning
+  phase: commit
   scope: generic
   invocation: both
 ---
@@ -48,7 +48,7 @@ Frame the period, the decision owner and the outcomes the strategy requires next
 
 ## Stop and hand off
 
-Stop at the strategic roadmap. It is a pre-SDLC strategy record: the strategy pack owns its craft and the record it produces. Do not produce a product roadmap, PRD, feature sequence, release plan or delivery commitment. Product direction turns this direction into those artifacts at the start of the SDLC. Hand evidence gaps to [validate-idea](../validate-idea/SKILL.md) in experiment mode, channel and commercial capacity requirements to [plan-go-to-market](../plan-go-to-market/SKILL.md), and the period-end verdict to [review-strategy](../review-strategy/SKILL.md).
+Stop at the strategic roadmap. It is a pre-SDLC strategy record: the strategy pack owns its craft and the record it produces. Do not produce a product roadmap, PRD, feature sequence, release plan or delivery commitment. Product direction turns this direction into those artifacts at the start of the SDLC. Hand evidence gaps to [validate-idea](../validate-idea/SKILL.md) in experiment mode, channel and commercial capacity requirements to [plan-go-to-market](../plan-go-to-market/SKILL.md), and the period-end verdict to [review-strategy](../review-strategy/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.
 
 ## Composition
 

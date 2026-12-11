@@ -8,7 +8,7 @@ description: >-
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: both
 user-invocable: true
@@ -16,7 +16,7 @@ user-invocable: true
 
 # Run product feedback analysis
 
-Turn user evidence into a product-feedback analysis that supports a named decision, and stop at the recorded findings and their limits.
+Turn user evidence into a product-feedback analysis that supports a named decision, and stop at the recorded findings and their limits. The analysis is maintenance work on a released product: its evidence feeds product direction and the next planning decision.
 
 Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifacts/references/types/product-feedback-analysis.md) and [product feedback analysis reference](../artifacts/references/types/product-feedback-analysis.md). Resolve its home with [artifact homes](../artifacts/references/homes.md) before writing.
 
@@ -88,7 +88,7 @@ Minimize collected personal data and raw contents, define purpose/retention/acce
 
 The upstream [Amplitude feedback skill](https://github.com/amplitude/builder-skills/tree/51838c2d85560466d1bbc174ea0e645bb9c44ea9/analytics-skills/skills/analyze-feedback) is an optional reference for projects already using its feedback/analytics MCP tools. It is vendor-specific and is not bundled here: no explicit redistribution license was found at that reviewed commit. Do not imply it is installed or configure Amplitude automatically. Installed research or clarification skills can support a requested investigation, but they are not substitutes for actual user evidence.
 
-Finish with the decision question, the artifact's home and revision, evidence and limits, recommended action and follow-up measure. Do not claim causality or broad adoption from a small sample.
+Finish with the decision question, the artifact's home and revision, evidence and limits, recommended action and follow-up measure. Do not claim causality or broad adoption from a small sample. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): ask whether to continue to the next activity, usually `plan`, or change the analysis.
 
 ## Composition
 

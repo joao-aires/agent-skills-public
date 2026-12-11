@@ -65,7 +65,7 @@ design choices and state reversible assumptions. Stop at the first milestone's
 readiness answer.
 ```
 
-The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It moves through the phase activities in the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md), writes the standing documents the first milestone needs and suggests the next activity at each phase change. It makes ordinary reversible choices without repeated confirmation.
+The agent inspects context, preserves existing answers and asks only questions that materially change the outcome. It moves through the phase activities in the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md), writes the standing documents the first milestone needs and, at each phase change, shows what it wrote and asks whether to continue to the next activity. It makes ordinary reversible choices without repeated confirmation.
 
 Provide the outcome, relevant repository and context, constraints and the desired stopping point. Screenshots, reference repositories, schemas and architecture notes can help. A conversation or local document is sufficient; a ticket is optional.
 

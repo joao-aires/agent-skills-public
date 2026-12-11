@@ -11,14 +11,14 @@ disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: user
 ---
 
 # Improve
 
-Assess codebase improvement opportunities or carry out a specified improvement objective, and stop at evidence-backed proposals or the requested verified change.
+Assess codebase improvement opportunities or carry out a specified improvement objective, and stop at evidence-backed proposals or the requested verified change. Improving is perfective or adaptive maintenance, and it also starts during delivery when a weakness turns up.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [verification](../test/SKILL.md) for baseline and verification, [git-contributions](../git-contributions/SKILL.md) for implementation when requested.
 
@@ -54,6 +54,8 @@ Choose the relevant analysis without imposing another process:
 | Architecture | Examine responsibilities, dependency direction, ownership, coupling/change hotspots, seams and testability. The [architecture scan](references/architecture-scan.md) offers hotspot-weighted candidates, the deletion test and recommendation strength when an architecture assessment is requested; use [codebase-design](../codebase-design/SKILL.md) and domain modeling where useful. Neither the scan nor its optional before/after report is mandatory. |
 
 More abstractions are not inherently better. Tracker proposals/creation and live experiments follow the task's explicit scope.
+
+When the proposals or the change are done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show what you wrote or changed and where, and ask whether to continue to the next activity or change something.
 
 ## Composition
 

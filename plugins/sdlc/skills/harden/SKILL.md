@@ -10,14 +10,14 @@ disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
-  phase: cross-phase
+  phase: maintenance
   scope: generic
   invocation: user
 ---
 
 # Harden
 
-Remove or bound a concrete security or privacy weakness in the requested scope, and stop at verified remediation or a reported gap.
+Remove or bound a concrete security or privacy weakness in the requested scope, and stop at verified remediation or a reported gap. Hardening is preventive maintenance, and it also starts during delivery when a change exposes a weakness.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Use [verification](../test/SKILL.md) for verified remediation and seek matching security/privacy expertise when available.
 
@@ -33,7 +33,7 @@ Apply bounded fixes within the request at the component that owns the protection
 
 Use vulnerability prioritization and remediation expertise for dependency findings, credential management expertise for credential authority, and specialist reviews within their coverage.
 
-Report residual risks and unverified boundaries. Live credential rotation, authentication rewrites, risk acceptance, merging and legal/security certification each require the corresponding scope and evidence.
+Report residual risks and unverified boundaries. Live credential rotation, authentication rewrites, risk acceptance, merging and legal/security certification each require the corresponding scope and evidence. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the remediation or gap report and where it lives, and ask whether to continue to the next activity, usually `review`, or change something.
 
 ## Composition
 

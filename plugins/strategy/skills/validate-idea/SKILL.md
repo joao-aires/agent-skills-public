@@ -11,7 +11,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: planning
+  phase: understand
   scope: generic
   invocation: both
 ---
@@ -75,7 +75,7 @@ Read [experiments and PMF](../business-strategy/references/experiments-and-pmf.m
 
 Stop at the premise verdict or at the evidence-based decision for the tested assumptions. Do not rewrite the whole strategy from one test or scale acquisition before retention is understood. A pivot changes the strategy: propose it and hand it to [set-strategy](../set-strategy/SKILL.md).
 
-Hand customer evidence gaps to [discover-customers](../discover-customers/SKILL.md), market questions to [run-market-scan](../run-market-scan/SKILL.md), a scheduled verdict to [review-strategy](../review-strategy/SKILL.md) and the next period's commitments to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+Hand customer evidence gaps to [discover-customers](../discover-customers/SKILL.md), market questions to [run-market-scan](../run-market-scan/SKILL.md), a scheduled verdict to [review-strategy](../review-strategy/SKILL.md) and the next period's commitments to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.
 
 ## Composition
 

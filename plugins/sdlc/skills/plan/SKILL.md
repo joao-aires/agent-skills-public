@@ -88,7 +88,7 @@ Record the breakdown in the project plan's work breakdown section, with a tracke
 
 Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and use [coordination storage](../artifacts/references/storage/coordination.md) for persistence. If the home map is missing or ambiguous, say so rather than choosing a path. For a single change being carried forward, record the outcome, scope and next decision in its ECR.
 
-Stop at the requested planning result. Suggest the next activity: `analyze` when a ticket or milestone needs requirements, `design` when consequential choices are open, `implement` when a ticket is ready, or the product owner when the question is a priority.
+Stop at the requested planning result. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the plan and where it lives, and ask whether to continue to the next activity or change the plan. The next activity is `analyze` when a ticket or milestone needs requirements, `design` when consequential choices are open, `implement` when a ticket is ready, or the product owner when the question is a priority.
 
 ## Composition
 
