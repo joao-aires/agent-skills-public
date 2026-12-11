@@ -70,7 +70,7 @@ Two modifiers set the depth inside a route:
 
 ![The seven phases as a ring around intake, with each work type as a colored ring of full and light stops and dashed returns to planning](images/work-type-cycle.svg)
 
-The seven phases are planning, requirements, design, implementation, testing, deployment and maintenance. Review closes implementation before merge. `fix`, `improve` and `harden` sit in maintenance, the home of corrective, adaptive, perfective and preventive change, even when they start during delivery. Strategy runs its own cycle before the phases: understand, choose, commit and review. Each accepted roadmap bet reaches `intake` as an epic.
+The seven phases are planning, requirements, design, implementation, testing, deployment and maintenance. Review closes implementation before merge, and `fix` builds bugs and emergency fixes there. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, which go through `intake` as improvements and are built by `implement`. Strategy runs its own cycle before the phases: understand, choose, commit and review. Each accepted roadmap bet reaches `intake` as an epic.
 
 ![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
 
@@ -142,7 +142,7 @@ Skills are instructions, and an agent can skip one or claim a result it did not 
 
 ## Who does what?
 
-Roles map onto phases. A product manager and an architect lead requirements together, because product intent and technical requirements are one decision. An engineer and QA lead testing. An SRE leads maintenance, and a security engineer leads hardening and security maintenance. The founder or strategist owns business direction before planning starts. In a small team, one person covers several roles. The [roles table](reference.md#roles-across-the-phases) says who leads and who contributes in each phase.
+Roles map onto phases. A product manager and an architect lead requirements together, because product intent and technical requirements are one decision. An engineer and QA lead testing. An SRE leads maintenance, and a security engineer leads security reviews and security maintenance. The founder or strategist owns business direction before planning starts. In a small team, one person covers several roles. The [roles table](reference.md#roles-across-the-phases) says who leads and who contributes in each phase.
 
 ![Roles against the strategy step and the seven phases: which role leads and which contributes in each](images/roles-lifecycle.svg)
 

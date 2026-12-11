@@ -240,6 +240,8 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 **Work type:** improvement. A product signal becomes a change. If it turns out large, `intake` reroutes it to `define` as an epic.
 
+A quality or security review starts the same route. Ask "what should we improve next?" or "is this secure?" and `run-quality-review` or `run-security-review` takes step 1: it writes work items with the evidence, a quality goal or threat, and a suggested work type, and changes no code. Each item then enters `intake` at step 2.
+
 ![Product insight: analytics feed product feedback analysis, intake classifies an improvement, a light analysis sets the quality goal, design edits the UX spec and SDD, and the improvement ships](images/scenario-product-insight.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
@@ -248,7 +250,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 | 2 | "Act on it" | `intake` | Classification: improvement, R1 | The route |
 | 3 | "Go on" | `analyze` (light) | The quality goal in the ECR | A measurable goal |
 | 4 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
-| 5 | "Build it" | `improve`, `test`, `review` | Pull request | A verified change |
+| 5 | "Build it" | `implement`, `test`, `review` | Pull request | A verified change |
 | 6 | "Release it" | `release` | Release note | The release you authorized |
 
 <details>
@@ -260,7 +262,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 >
 > **Agent (analyze):** Quality goal in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
 >
-> **Agent (design):** I updated the onboarding flow in the UX/UI design spec and SDD §4.1. Continue to `improve`?
+> **Agent (design):** I updated the onboarding flow in the UX/UI design spec and SDD §4.1. Continue to `implement`?
 
 </details>
 
