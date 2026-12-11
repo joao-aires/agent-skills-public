@@ -1,10 +1,10 @@
 ---
 name: harden
 description: >-
-  Activity that removes or bounds a concrete security or privacy weakness in a feature, diff
-  or repository, and stops at verified remediation or a reported gap. Applies when someone
-  asks to secure or harden something, a change handles credentials, personal data or untrusted
-  input, or a security concern is raised about existing code.
+  Activity that removes or bounds a concrete security or privacy weakness in a feature, diff or
+  repository, and stops at verified remediation or a reported gap. Applies when someone asks to
+  secure or harden something, a change handles credentials, personal data or untrusted input, a
+  security concern is raised about existing code, or a review or scanner finds a weakness in it.
 user-invocable: true
 disable-model-invocation: true
 metadata:
@@ -20,6 +20,8 @@ metadata:
 Remove or bound a concrete security or privacy weakness in the requested scope, and stop at verified remediation or a reported gap. Hardening is preventive maintenance, and it also starts during delivery when a change exposes a weakness.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Use [verification](../test/SKILL.md) for verified remediation and seek matching security/privacy expertise when available.
+
+**Signals.** Harden processes internal security and privacy weaknesses found in code and reviews. It raises improvements, which enter `intake` and follow the improvement route, with harden as its implementation step. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 ## Assess and remediate within scope
 

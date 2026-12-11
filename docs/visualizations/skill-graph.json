@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "9f6cfc6d",
+  "digest": "f6ebdb6a",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -31,17 +31,17 @@
   "capabilities": 140,
   "records": 33,
   "work": 9,
-  "edges": 94,
+  "edges": 93,
   "by_relation": {
    "route": 1,
    "compose": 32,
    "produces": 47,
-   "handoff": 14
+   "handoff": 13
   },
   "by_mechanism": {
    "alias": 1,
    "catalog": 79,
-   "matrix": 14
+   "matrix": 13
   },
   "mentions": 279,
   "isolated_capabilities": 103,
@@ -2734,7 +2734,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that repairs reported incorrect behavior and stops at a verified source change with its evidence: the intended behavior established, the defect reproduced, a focused repair and the original failure path checked. Applies when someone reports a bug, an error or a regression, behavior differs from what was intended, or an incident needs a durable code repair.",
+   "description": "Activity that repairs reported incorrect behavior and stops at a verified source change with its evidence: the intended behavior established, the defect reproduced, a focused repair and the original failure path checked. Applies when someone reports a bug, an error or a regression, behavior differs from what was intended, an incident needs a durable code repair, or an emergency fix must ship to restore service.",
    "connections": [
     "stack",
     "discipline"
@@ -2833,7 +2833,7 @@
    "origin": "local",
    "explicit": true,
    "user_invocable": true,
-   "description": "Activity that removes or bounds a concrete security or privacy weakness in a feature, diff or repository, and stops at verified remediation or a reported gap. Applies when someone asks to secure or harden something, a change handles credentials, personal data or untrusted input, or a security concern is raised about existing code.",
+   "description": "Activity that removes or bounds a concrete security or privacy weakness in a feature, diff or repository, and stops at verified remediation or a reported gap. Applies when someone asks to secure or harden something, a change handles credentials, personal data or untrusted input, a security concern is raised about existing code, or a review or scanner finds a weakness in it.",
    "connections": [
     "stack",
     "security and privacy"
@@ -2887,7 +2887,7 @@
    "origin": "local",
    "explicit": true,
    "user_invocable": true,
-   "description": "Activity that assesses codebase improvement opportunities or carries out a named improvement, and stops at evidence-backed proposals or the requested verified change. Applies when the discussion turns to architecture, performance, reliability, testability, UX consistency or developer experience, code feels hard to change, or someone asks what to improve next.",
+   "description": "Activity that assesses codebase improvement opportunities or carries out a named improvement, and stops at evidence-backed proposals or the requested verified change. Applies when the discussion turns to architecture, performance, reliability, testability, UX consistency or developer experience, code feels hard to change, technical debt or a performance or resilience review calls for an improvement, or someone asks what to improve next.",
    "connections": [
     "stack",
     "discipline"
@@ -3171,7 +3171,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that runs a scoped compliance assessment and stops at an assurance assessment: applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a customer security questionnaire, or the discussion turns to lawful basis, retention, data subject rights, subprocessors or control evidence.",
+   "description": "Activity that runs a scoped compliance assessment and stops at an assurance assessment: applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export and deletion evidence, and data protection impact assessments (DPIAs). Applies when a new regulation, audit, contract or platform change creates an obligation, someone asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a customer security questionnaire, or the discussion turns to lawful basis, retention, data subject rights, subprocessors or control evidence.",
    "connections": [],
    "path": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
    "group": "sdlc activity",
@@ -3195,7 +3195,7 @@
    "origin": "local",
    "explicit": true,
    "user_invocable": true,
-   "description": "Activity that updates supported dependencies and runtimes within authority and stops at a verified change or a reported blocker, including dependency-update pull requests with CI evidence. Applies when updates are pending, a dependency or runtime reaches end of support, a scheduled maintenance job runs, or someone asks to bump versions.",
+   "description": "Activity that updates supported dependencies and runtimes within authority and stops at a verified change or a reported blocker, including dependency-update pull requests with CI evidence. Applies when updates are pending, an advisory affects a dependency, a dependency or runtime reaches end of support, a scheduled maintenance job runs, or someone asks to bump versions.",
    "connections": [
     "stack",
     "security and privacy"
@@ -3222,7 +3222,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that coordinates an active service incident and stops at a supported mitigation or an explicit handoff: impact-led triage, reversible stabilization, causal evidence, escalation, communication and recovery verification. Applies when a service is down or degraded, users report failures in production, alerts fire, or someone asks for help with an outage.",
+   "description": "Activity that coordinates an active service incident and stops at a supported mitigation or an explicit handoff: impact-led triage, reversible stabilization, causal evidence, escalation, communication and recovery verification. Applies when a service is down or degraded, users report failures in production, alerts fire, an SLO burns or errors spike, or someone asks for help with an outage.",
    "connections": [
     "stack",
     "operations platform"
@@ -3276,7 +3276,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that runs an incident postmortem and stops at supported learning actions with owners and verification criteria: evidence reconstructed, causes and response analysed, and controls checked on the real target. Applies after an incident is mitigated, when someone asks what went wrong or how to prevent it, or postmortem actions need follow-up.",
+   "description": "Activity that runs an incident postmortem and stops at supported learning actions with owners and verification criteria: evidence reconstructed, causes and response analysed, and controls checked on the real target. Applies after an incident is mitigated, when incidents repeat, when someone asks what went wrong or how to prevent it, or postmortem actions need follow-up.",
    "connections": [
     "stack",
     "operations platform"
@@ -3303,7 +3303,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that turns existing user feedback and usage evidence into a product feedback analysis for a named decision, and stops at recorded findings and their limits. Applies when a shipped feature is reviewed, the discussion turns to adoption, friction, churn or unmet needs, or priorities should come from available evidence.",
+   "description": "Activity that turns existing user feedback and usage evidence into a product feedback analysis for a named decision, and stops at recorded findings and their limits. Applies when a shipped feature is reviewed, analytics, experiments or support themes show users dropping off or a metric moving, the discussion turns to adoption, friction, churn or unmet needs, or priorities should come from available evidence.",
    "connections": [
     "stack",
     "discipline"
@@ -3358,7 +3358,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that maintains credentials and vulnerabilities between feature releases and stops at verified remediation or retained residual risk: inventory, issue, rotate, revoke and retire credentials, and triage, remediate and verify findings. Applies when a scanner reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about security debt in dependencies, images or infrastructure.",
+   "description": "Activity that maintains credentials and vulnerabilities between feature releases and stops at verified remediation or retained residual risk: inventory, issue, rotate, revoke and retire credentials, and triage, remediate and verify findings. Applies when a scanner or a CVE alert reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about security debt in dependencies, images or infrastructure.",
    "connections": [
     "stack",
     "operations platform",
@@ -4563,8 +4563,8 @@
    "group": "work",
    "order": 3,
    "constraints": {},
-   "degree": 4,
-   "in_degree": 2,
+   "degree": 3,
+   "in_degree": 1,
    "out_degree": 2,
    "path": "plugins/sdlc/skills/system/references/handoff.md"
   },
@@ -4647,9 +4647,9 @@
    "group": "work",
    "order": 9,
    "constraints": {},
-   "degree": 3,
+   "degree": 2,
    "in_degree": 1,
-   "out_degree": 2,
+   "out_degree": 1,
    "path": "plugins/sdlc/skills/system/references/handoff.md"
   }
  ],
@@ -5778,18 +5778,6 @@
     "file": "plugins/sdlc/skills/system/references/handoff.md",
     "line": 52
    }
-  },
-  {
-   "id": "handoff:matrix:work:postmortem->work:design",
-   "source": "work:postmortem",
-   "target": "work:design",
-   "relation": "handoff",
-   "mechanism": "matrix",
-   "confidence": "declared",
-   "provenance": {
-    "file": "plugins/sdlc/skills/system/references/handoff.md",
-    "line": 52
-   }
   }
  ],
  "mentions": [
@@ -6313,19 +6301,19 @@
    "from": "fix",
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
-   "line": 26
+   "line": 28
   },
   {
    "from": "fix",
    "to": "test",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
-   "line": 26
+   "line": 28
   },
   {
    "from": "fix",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/fix/SKILL.md",
-   "line": 27
+   "line": 29
   },
   {
    "from": "git-contributions",
@@ -6595,55 +6583,55 @@
    "from": "run-compliance-assessment",
    "to": "system",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 24
+   "line": 25
   },
   {
    "from": "run-compliance-assessment",
    "to": "harden",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 28
+   "line": 31
   },
   {
    "from": "run-compliance-assessment",
    "to": "run-security-maintenance",
    "file": "plugins/sdlc/skills/run-compliance-assessment/SKILL.md",
-   "line": 28
+   "line": 31
   },
   {
    "from": "run-dependency-maintenance",
    "to": "system",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 22
+   "line": 23
   },
   {
    "from": "run-dependency-maintenance",
    "to": "project-conventions",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 22
+   "line": 23
   },
   {
    "from": "run-dependency-maintenance",
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 22
+   "line": 23
   },
   {
    "from": "run-dependency-maintenance",
    "to": "run-security-maintenance",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 37
+   "line": 40
   },
   {
    "from": "run-dependency-maintenance",
    "to": "harden",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 37
+   "line": 40
   },
   {
    "from": "run-dependency-maintenance",
    "to": "release",
    "file": "plugins/sdlc/skills/run-dependency-maintenance/SKILL.md",
-   "line": 40
+   "line": 43
   },
   {
    "from": "run-incident-response",
@@ -6655,37 +6643,37 @@
    "from": "run-incident-response",
    "to": "run-production-readiness-review",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 39
+   "line": 41
   },
   {
    "from": "run-incident-response",
    "to": "testing-resilience",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 41
+   "line": 43
   },
   {
    "from": "run-incident-response",
    "to": "harden",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 43
+   "line": 45
   },
   {
    "from": "run-incident-response",
    "to": "improve",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 43
+   "line": 45
   },
   {
    "from": "run-incident-response",
    "to": "run-postmortem",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 44
+   "line": 46
   },
   {
    "from": "run-incident-response",
    "to": "run-operations-review",
    "file": "plugins/sdlc/skills/run-incident-response/SKILL.md",
-   "line": 45
+   "line": 47
   },
   {
    "from": "run-operations-review",
@@ -6703,19 +6691,19 @@
    "from": "run-product-feedback-analysis",
    "to": "system",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
-   "line": 21
+   "line": 22
   },
   {
    "from": "run-product-feedback-analysis",
    "to": "plan",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
-   "line": 81
+   "line": 84
   },
   {
    "from": "run-product-feedback-analysis",
    "to": "analyze",
    "file": "plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md",
-   "line": 81
+   "line": 84
   },
   {
    "from": "run-production-readiness-review",
@@ -6793,7 +6781,7 @@
    "from": "run-security-maintenance",
    "to": "run-operations-review",
    "file": "plugins/sdlc/skills/run-security-maintenance/SKILL.md",
-   "line": 42
+   "line": 44
   },
   {
    "from": "setup",

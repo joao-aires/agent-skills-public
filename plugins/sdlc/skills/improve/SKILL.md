@@ -1,11 +1,11 @@
 ---
 name: improve
 description: >-
-  Activity that assesses codebase improvement opportunities or carries out a named
-  improvement, and stops at evidence-backed proposals or the requested verified change.
-  Applies when the discussion turns to architecture, performance, reliability, testability, UX
-  consistency or developer experience, code feels hard to change, or someone asks what to
-  improve next.
+  Activity that assesses codebase improvement opportunities or carries out a named improvement,
+  and stops at evidence-backed proposals or the requested verified change. Applies when the
+  discussion turns to architecture, performance, reliability, testability, UX consistency or
+  developer experience, code feels hard to change, technical debt or a performance or resilience
+  review calls for an improvement, or someone asks what to improve next.
 user-invocable: true
 disable-model-invocation: true
 metadata:
@@ -21,6 +21,8 @@ metadata:
 Assess codebase improvement opportunities or carry out a specified improvement objective, and stop at evidence-backed proposals or the requested verified change. Improving is perfective or adaptive maintenance, and it also starts during delivery when a weakness turns up.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [verification](../test/SKILL.md) for baseline and verification, [git-contributions](../git-contributions/SKILL.md) for implementation when requested.
+
+**Signals.** Improve processes internal quality signals: technical debt, performance and resilience reviews. It raises improvements, which enter `intake` and follow the improvement route, with improve as its implementation step. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 ## Assess opportunities
 

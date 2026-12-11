@@ -4,10 +4,11 @@ description: >-
   Activity that runs a scoped compliance assessment and stops at an assurance assessment:
   applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and
   what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export
-  and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone
-  asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a
-  customer security questionnaire, or the discussion turns to lawful basis, retention, data
-  subject rights, subprocessors or control evidence.
+  and deletion evidence, and data protection impact assessments (DPIAs). Applies when a new
+  regulation, audit, contract or platform change creates an obligation, someone asks whether a
+  regulation or framework applies, needs a DPIA, prepares for an audit or a customer security
+  questionnaire, or the discussion turns to lawful basis, retention, data subject rights,
+  subprocessors or control evidence.
 user-invocable: true
 metadata:
   kind: activity
@@ -22,6 +23,8 @@ metadata:
 Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment. It is periodic governance assurance of the running product, and it can also run before a release or at design time.
 
 Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
+
+**Signals.** A compliance assessment processes external obligations: regulation, audits, contracts and platform changes. Its gaps become features, improvements or standard changes through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 When the assessment takes over, say so: name the regime and service boundary as the focus, the assurance assessment you will write (and, for a DPIA, the privacy section of the [security and privacy design](../artifacts/references/types/security-and-privacy.md) it draws on) and the expertise you use.
 

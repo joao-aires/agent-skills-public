@@ -49,7 +49,8 @@ The envelope is not a new artifact type. Record it in the change record or the p
 | Deployment | Maintenance | Target, rollout, recovery, signals, runbook/SLO updates, observed state | Release note, deployment record, runbook, signal contract |
 | Maintenance | Incident / learning | Impact, response, recovery evidence, open questions | Incident record, operations review, runbook |
 | Incident | Postmortem | Timeline, impact, response, recovery, preserved evidence | Incident record, logs/signals, runbook |
-| Postmortem | Planning / design | Causal analysis, actions, changed assumptions, owners | Postmortem, action register, ECR/decision |
+| Postmortem | Intake | Causal analysis, actions as follow-up work items, changed assumptions, owners; the backfilled ECR of an emergency fix | Postmortem, action register, ECR/decision |
+| Design | Intake | For a spike: the accepted answer and the new work items it implies | ADR, SDD section, research report |
 | Any reopen | Earlier phase | What changed, invalidated premise, dependent work, pause/authority | Design proposal/ECR/decision, verification evidence |
 
 ## What each handoff must make visible
