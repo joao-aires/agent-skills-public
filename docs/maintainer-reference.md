@@ -44,11 +44,10 @@ For a selected build, repeat the checker's `--plugin` arguments. The built-outpu
 | File | Generator | Source |
 | --- | --- | --- |
 | `docs/images/*.svg` | `scripts/diagrams/build.py` | Skill metadata, the artifact registry, the work-type data, the package table in the source catalogue and the [roles table](reference.md#roles-across-the-phases). Layout and labels live in `scripts/diagrams/figures.py` |
-| Tables in `docs/reference.md` | `scripts/reference.py` | Skill metadata, the artifact registry, the port schemas and `work-types.json` |
+| Tables in `docs/reference.md`, including the skills table | `scripts/reference.py` | Skill metadata and `agent-depot.json` labels (through `scripts/skill_map.py`), the artifact registry, the port schemas and `work-types.json` |
 | Route and signal tables in the work-types reference, the artifact catalog and concepts | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
 | Artifact catalog tables | `scripts/artifact_registry.py --write` | `artifact-registry.json` and each type reference's field table |
 | Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
-| `docs/skills-map.md` and `.html` | `scripts/skill_map.py` | Skill metadata and `agent-depot.json` labels |
 | Skill graph | `scripts/skill_graph.py` | Declared skill relationships |
 | `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
 

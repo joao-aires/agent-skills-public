@@ -36,7 +36,7 @@ A definition check proves structure. A behavioral probe proves one case. Neither
 - Declare the required metadata and native invocation controls.
 - Add the skill to the plugin’s ownership and capabilities.
 - Bump the plugin version when packaged content changes.
-- Update the source catalogue, counts, generated skills map and migration notes when the inventory changes.
+- Update the source catalogue, counts, generated reference tables and migration notes when the inventory changes.
 - Add or update evaluation cases and negative controls.
 - Keep relative links inside the package. A standalone build will not contain another package’s source path.
 - For an upstream acquisition, follow the upstream-maintenance policy; never edit acquired bytes.

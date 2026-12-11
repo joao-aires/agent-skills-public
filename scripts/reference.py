@@ -4,7 +4,8 @@
     python scripts/reference.py --write    rewrite the generated tables
     python scripts/reference.py --check    fail if a generated table is stale
 
-Activities by phase come from skill metadata, documents and homes from the
+Activities by phase and the skill lookup come from skill metadata (through
+`skill_map.build_rows`), documents and homes from the
 artifact registry and each type reference's field table, outcomes and risk
 tiers from the port schemas, and routes from the work-type data. The page's
 hand-written tables (roles, software factory) sit outside the generated blocks.
@@ -78,6 +79,24 @@ def activities():
     return table(['Phase', 'Cycle', 'Settles', 'Activities'], out)
 
 
+def purpose(description, limit=150):
+    """The first sentence of a description, shortened for a lookup table."""
+    text = re.split(r'(?<=[.!?])\s', description, maxsplit=1)[0]
+    text = re.split(r',? covering ', text, maxsplit=1)[0].rstrip('.:,;')
+    if len(text) > limit:
+        text = text[:limit].rsplit(' ', 1)[0].rstrip(',;:-( ') + '…'
+    return text.replace('|', '\\|')
+
+
+def skills():
+    rows = sorted(skill_map.build_rows(), key=lambda r: (r['plugin'] != 'sdlc', r['plugin'], r['name']))
+    body = table(['Skill', 'Plugin', 'Kind', 'Phase', 'Purpose'],
+                 [(f'[{r["name"]}]({link(r["path"])})', r['plugin'], r['kind'], r['phase'], purpose(r['description']))
+                  for r in rows])
+    plugins = len({r['plugin'] for r in rows})
+    return f'{len(rows)} skills in {plugins} plugins.\n\n{body}'
+
+
 def documents():
     rows = []
     for entry in artifact_registry.load():
@@ -130,6 +149,7 @@ def blocks():
         'depth': routes['work-type-depth'],
         'documents': documents(),
         **outcomes(),
+        'skills': skills(),
     }
 
 

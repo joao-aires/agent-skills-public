@@ -15,7 +15,7 @@ Read the [README](../README.md) first, then these three pages:
 | Install in Claude Code, Codex, VS Code or another client, or build from source | [Installation](installation.md) |
 | Replace an old installation, package or skill name | [Migration](migration.md) |
 | See a request become real documents | [Worked examples](../examples/README.md) |
-| Browse every skill | [Skills explorer](skills-map.html) |
+| Browse every skill | [Reference: skills](reference.md#skills) |
 | Know what the evaluation suite measures and its limits | [Evaluation suite](../evals/README.md) |
 | Change, check or release the collection | [Maintainer guide](maintainer-reference.md) and [source catalogue](maintainers/sources.md) |
 | See why the model has its shape | [Decisions](decisions/0001-conditor-restructure.md) |

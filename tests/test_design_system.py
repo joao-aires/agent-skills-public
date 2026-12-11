@@ -110,10 +110,13 @@ class DesignSystemTests(unittest.TestCase):
         self.assertNotIn('`kind: guide`', text)
         self.assertIn('artifact catalog', text.lower())
 
-    def test_skill_map_counts_skills_and_points_at_the_catalog(self):
-        text = (ROOT / 'docs/skills-map.md').read_text()
-        expected = len(list((ROOT / 'plugins').glob('*/skills/*/SKILL.md')))
-        self.assertIn(f'{expected} skills', text)
+    def test_reference_lists_every_skill_and_points_at_the_catalog(self):
+        text = (ROOT / 'docs/reference.md').read_text()
+        skills = list((ROOT / 'plugins').glob('*/skills/*/SKILL.md'))
+        self.assertIn(f'{len(skills)} skills in', text)
+        for path in skills:
+            with self.subTest(skill=path.parent.name):
+                self.assertIn(f'/skills/{path.parent.name}/SKILL.md)', text)
         self.assertIn('artifacts/references/catalog.md', text)
         self.assertNotIn('guide-adr', text)
 

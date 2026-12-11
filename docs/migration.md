@@ -277,7 +277,7 @@ The documentation is now the README plus three pages: concepts, usage and refere
 | Previous page | Current page |
 | --- | --- |
 | `docs/sdlc.md` (SDLC coverage) | [Concepts](concepts.md) for phases and work types, [usage](usage.md) for the scenarios, [reference](reference.md) for activities by phase and the roles table |
-| `docs/sdlc-reference.md` (skills by area) | [Skills explorer](skills-map.html) and the [reference](reference.md#more-lookups); upstream techniques in the [source catalogue](maintainers/sources.md) |
+| `docs/sdlc-reference.md` (skills by area) | The [reference](reference.md#skills); upstream techniques in the [source catalogue](maintainers/sources.md) |
 | `docs/artifact-workflow.md` | [Usage: where things live](usage.md#where-things-live), the [reference](reference.md#documents-and-homes) and the `artifacts` skill |
 | `docs/factory.md` | [Concepts](concepts.md#how-does-conditor-fit-a-software-factory) and the [reference](reference.md#software-factory) |
 | `docs/evidence.md` | [Evaluation suite](../evals/README.md) |
