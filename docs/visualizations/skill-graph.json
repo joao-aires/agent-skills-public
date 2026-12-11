@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "9b8cb8ec",
+  "digest": "a3a138b3",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -2914,7 +2914,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that decides what happens to an incoming request or ticket before delivery starts. It classifies it, removes duplicates, checks product fit, applies the Definition of Ready, shapes its requirements and assigns a risk tier (R0 to R3), and ends at ready, needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies when a ticket, issue, bug report or feature request arrives, someone asks whether a ticket is ready, or a backlog needs triage.",
+   "description": "Activity that is the front door for every request, from a one-line bug to a new application. It classifies the work type (epic, feature, improvement, bug, standard change, spike, emergency fix or incident), the mode and the risk tier (R0 to R3) and returns the route, removes duplicates, checks product fit and the Definition of Ready, and ends at ready, needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies when a ticket, issue, support report, bug report or feature request arrives, someone brings an idea for a new product or a large initiative, a maintenance activity or a postmortem raises follow-up work, someone asks whether a ticket is ready, or a backlog needs triage.",
    "connections": [],
    "path": "plugins/sdlc/skills/intake/SKILL.md",
    "group": "sdlc activity",
@@ -6397,7 +6397,7 @@
    "from": "intake",
    "to": "system",
    "file": "plugins/sdlc/skills/intake/SKILL.md",
-   "line": 23
+   "line": 25
   },
   {
    "from": "plan",

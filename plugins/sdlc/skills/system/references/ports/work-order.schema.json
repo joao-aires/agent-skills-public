@@ -8,6 +8,7 @@
   "properties": {
     "id": {"type": "string", "minLength": 1, "description": "Stable identity, so a rerun reuses the same branch, claim and records"},
     "source": {"type": "string", "description": "The ticket, issue or request this order came from"},
+    "type": {"$ref": "#/$defs/work-type"},
     "depends_on": {
       "type": "array",
       "items": {"type": "string", "minLength": 1},
@@ -89,6 +90,20 @@
   "patternProperties": {"^x-": {}},
   "unevaluatedProperties": false,
   "$defs": {
+    "work-type": {
+      "title": "Work type",
+      "description": "What kind of work was asked for; it selects the route. intake sets it, and a tracker can carry it as a Plane work item type, a GitHub issue type or a type label. The system work-types reference owns the routes.",
+      "oneOf": [
+        {"const": "epic", "description": "Too large for one ticket: a new product, area or initiative, defined, planned and cut into tickets"},
+        {"const": "feature", "description": "New or changed behavior that fits one ticket (perfective or adaptive change)"},
+        {"const": "improvement", "description": "Better quality of existing behavior: performance, reliability, security or maintainability (perfective or preventive change)"},
+        {"const": "bug", "description": "Behavior differs from an accepted requirement (corrective change)"},
+        {"const": "standard-change", "description": "Routine, low-risk change of a pre-approved kind; no ECR"},
+        {"const": "spike", "description": "A time-boxed question answered by a document; nothing ships"},
+        {"const": "emergency-fix", "description": "A change shipped first to restore service, recorded and backfilled afterwards"},
+        {"const": "incident", "description": "Restoring a degraded service; not a change"}
+      ]
+    },
     "thread": {
       "title": "Thread",
       "description": "The work item and its current phase. A phase alone is not a thread.",

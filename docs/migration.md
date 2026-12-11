@@ -21,6 +21,7 @@ Building does not install or remove client plugins, configure tools or connect a
 | `plan` in Decide mode: whether to pursue work, its first slice and feasibility | `define`, which writes the PRD and stops at an accepted one. `plan` keeps milestones, readiness and breakdown, planned in rolling waves. |
 | "Use plan to start a new product" | Start at `intake` or `define`; the [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) begins with `define`. |
 | A single feature or bug routed through `plan` | `intake`, then the route for its work type; only epics use `plan`. |
+| Work orders and intake results without a work type | An optional `type` on the [work order](../plugins/sdlc/skills/system/references/ports/README.md#work-order), and `work_type`, `mode` and `route` on the intake result. Hosts that map tickets can carry the type as a Plane work item type, a GitHub issue type or a `type:` label. |
 
 ## Conditor restructure
 

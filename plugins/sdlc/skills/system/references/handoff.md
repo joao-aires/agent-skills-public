@@ -32,7 +32,7 @@ The envelope is not a new artifact type. Record it in the change record or the p
 
 | From | To | Handoff content | May be assembled from |
 | --- | --- | --- | --- |
-| Intake | Requirements / Implementation | Outcome `ready`, classification, shaped ticket, risk tier, sources cited, open questions | Issue or tracker ticket, PRD, SRS IDs |
+| Intake | Requirements / Implementation | Outcome `ready`, work type, mode, route, shaped ticket, risk tier, sources cited, open questions | Issue or tracker ticket, PRD, SRS IDs |
 | Intake | Product definition | A request too large for one ticket, classified as an epic, with its source and the decision it needs | Issue or tracker ticket, roadmap bet, strategy brief |
 | Product definition | Project planning | Accepted PRD: outcome, audience, scope and non-goals, first slice, milestone order, open decisions and owners | PRD, research report, product feedback analysis |
 | Project planning | Requirements | The milestone in focus, its outcome and entry criteria, the PRD sections it rests on | Project plan, PRD |

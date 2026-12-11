@@ -68,6 +68,10 @@ class WorkTypeTests(unittest.TestCase):
         found = errors(drop)
         self.assertTrue(any('run-operations-review processes no signal' in e for e in found), found)
 
+    def test_work_order_type_matches_the_work_types(self):
+        found = errors(lambda d: d['work_types'].pop())
+        self.assertTrue(any('work-order.schema.json work-type values' in e for e in found), found)
+
     def test_depth_follows_the_deepest_step_per_phase(self):
         self.assertEqual(work_types.depth(find(DATA, 'bug'), KNOWN)['design'], 'light')
         self.assertEqual(work_types.depth(find(DATA, 'bug'), KNOWN)['implementation'], 'full')

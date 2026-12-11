@@ -78,6 +78,7 @@ An issue assigned to an agent or a factory queue carries a [work order](../../..
 
 | Issue section | Work order field |
 | --- | --- |
+| Issue type or type label | `type`: the work type, carried by a Plane work item type, a GitHub issue type or a `type:` label |
 | Intended outcome | `objective` |
 | Scope and non-goals | `scope` |
 | Acceptance and verification | `acceptance` |

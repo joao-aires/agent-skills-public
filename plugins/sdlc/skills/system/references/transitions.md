@@ -84,7 +84,7 @@ Do not let an aside silently change the phase. If it changes a design premise, s
 
 Each activity states its stopping point in its own words. A return reports it with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`.
 
-- **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected.
+- **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected. A ready outcome carries the work type and its route.
 - **Define** stops at an accepted PRD, or a proposed one with named open decisions.
 - **Plan** stops at the requested planning result: milestones, a readiness answer or a breakdown into tickets.
 - **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.
