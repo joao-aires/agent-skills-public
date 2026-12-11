@@ -1,6 +1,6 @@
 # Maintainer guide
 
-Use this page when changing the collection. For installation and everyday use, start with [Installation](installation.md) and [Usage](usage.md).
+Use this page when changing, checking or releasing the collection. [Concepts](concepts.md) explains the model; the [source catalogue](maintainers/sources.md) records owners, upstream pins, licenses and adaptations; [migration](migration.md) records renames.
 
 <a id="upstream-catalogue"></a>
 <a id="source-selection"></a>
@@ -8,33 +8,22 @@ Use this page when changing the collection. For installation and everyday use, s
 <a id="generation-trials"></a>
 <a id="recorded-evidence-and-limits"></a>
 
-| Need | Reference |
-| --- | --- |
-| Understand the model: kinds, loading, connections and fallback | [Concepts](concepts.md) |
-| Write or revise a package README | [Plugin README template](maintainers/plugin-readme-template.md) |
-| Inspect plugin boundaries and every skill owner | [Plugin ownership map](maintainers/sources.md#plugin-ownership) |
-| Add a framework, language or platform | [Adding stack support](maintainers/adding-stack-support.md) |
-| Acquire, verify or update committed snapshots | [Upstream maintenance](maintainers/upstreams.md) |
-| Check origins, licenses, adaptations or selection decisions | [Sources and compatibility](maintainers/sources.md) |
-| Run evals or inspect evidence and open limits | [Evaluation suite](../evals/README.md) |
-| Version, tag and publish a bundle | [Release process](maintainers/releases.md) |
-| Classify a skill, pack or domain | [Metadata reference](metadata.md) |
-| Find skills by development phase | [Reference](reference.md) |
-| Rename or replace an installed skill | [Migration](migration.md) |
+[Change the collection](#maintaining-the-collection) · [Metadata](#metadata) · [Naming](#naming-and-invocation) · [Keep guidance focused](#keep-guidance-focused) · [Add stack support](#add-stack-support) · [Upstream snapshots](#upstream-snapshots) · [Releases](#releases)
 
 ## Maintaining the collection
 
 ![Sources to edit, the offline build, generated output to leave alone, and the checks that confirm structure](images/repo-map.svg)
 
-1. Edit the owning skill under `plugins/<bundle>/skills/<name>/`, keeping its resources intact. Put specialist methods and diagrams beside that skill and user-facing guidance in the reader pages. Frame package responsibilities with the [plugin README template](maintainers/plugin-readme-template.md); keep a complex model in a linked `MODEL.md` appendix rather than expanding the default README.
-2. For upstream changes, follow [maintaining upstream snapshots](maintainers/upstreams.md). Agent Depot owns acquisition and snapshot integrity; consumer metadata owns adaptations and attribution. Preserve dependency groups, native controls and licenses. Never acquire private installed content or execute upstream setup during packaging.
-3. Update affected links, catalogue entries and migration notes. Bump the plugin version when packaged content changes. Add focused regression coverage for packaging behavior changes.
-4. Run the checks below. Build into a fresh destination; replace client installations with complete bundles rather than overwriting local edits.
+1. Edit the owning source under `plugins/<plugin>/`: `plugin.json`, `skills/<name>/SKILL.md` and its references, scripts and assets, and the plugin README ([template](maintainers/plugin-readme-template.md)). Build output is generated; never edit it.
+2. For upstream skills, follow [upstream snapshots](#upstream-snapshots). Acquired folders are immutable inputs.
+3. Update affected links, catalogue entries and [migration](migration.md) notes. Bump the plugin version when packaged content changes. Add focused tests for packaging behavior changes.
+4. Run the checks, then build into a fresh destination and check the complete output.
 
 ```bash
 python scripts/validate_plugins.py
 python scripts/check_collection.py
 npm --prefix evals run lint
+npm --prefix evals test
 python scripts/artifact_registry.py --check
 python scripts/ports.py --check
 python scripts/work_types.py --check
@@ -44,137 +33,150 @@ python scripts/skill_map.py --inventory
 python scripts/skill_graph.py --check
 python scripts/diagrams/build.py --check
 python -m unittest discover -s tests -v
+python scripts/build_plugins.py --all --destination <new-destination>
+python scripts/check_collection.py --built <new-destination>
 ```
 
-CI builds all pinned bundles and each independently, checks inventories, notices, local-resource parity and duplicate names, and runs explorer smoke checks. Build the complete collection with `python scripts/build_plugins.py --all --destination <new-destination>`, then run `python scripts/check_collection.py --built <destination>`. For a selected build, repeat the checker's `--plugin` arguments to identify its expected packages. The checker rejects missing or extra packages, escaping or transitively missing owned resources, and missing acquisition-framing context. The link checker covers maintained Markdown guides and entry points; it does not fetch external URLs or parse every preserved resource example. Render changed diagrams separately. Evaluation-definition checks validate structure and flow references; behavioral trials remain explicit, separately recorded runs. Packaging checks do not establish application behavior.
+For a selected build, repeat the checker's `--plugin` arguments. The built-output check rejects missing or extra packages, resources that escape a package and missing framing. CI builds every plugin together and each one on its own. These checks establish structure, not agent behavior; that needs the [evaluation suite](../evals/README.md).
 
-The documentation diagrams in `docs/images/` are generated. `python scripts/diagrams/build.py` writes them, reading skill names, kinds, phases and counts from skill metadata, each plugin's line from the Applicability column of the [package table](maintainers/sources.md#plugin-ownership), artifact types from the artifact registry and the role matrix from the [roles table](reference.md#roles-across-the-phases). Layout and prose labels live in `scripts/diagrams/figures.py`. The build fails when a diagram names a missing skill, draws one with the wrong kind, names a retired skill or sets text below 13px at GitHub's 880px content width. After a change, run it with `--preview <dir>` to write light and dark copies, render both at 880px and look at them before committing.
+### Generated files
 
-The [marketplace publisher](../.github/workflows/publish-claude-marketplace.yml) calls this validation workflow at its own revision before publishing from `main`. It builds complete packages and uses `scripts/build_plugin_marketplaces.py` to add Claude Code and Codex catalogs. The build also writes each bundle's `.claude-plugin/plugin.json` from its root `plugin.json`, keeping only the fields Claude's manifest defines; claude.ai accepts a plugin only with its manifest there, and the built-output check fails when it is missing or differs. Only the publication job has repository write permission; failed validation prevents it from running, including a manual dispatch.
+| File | Generator | Source |
+| --- | --- | --- |
+| `docs/images/*.svg` | `scripts/diagrams/build.py` | Skill metadata, the artifact registry, the work-type data, the package table in the source catalogue and the [roles table](reference.md#roles-across-the-phases). Layout and labels live in `scripts/diagrams/figures.py` |
+| Tables in `docs/reference.md` | `scripts/reference.py` | Skill metadata, the artifact registry, the port schemas and `work-types.json` |
+| Route and signal tables in the work-types reference, the artifact catalog and concepts | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
+| Artifact catalog tables | `scripts/artifact_registry.py --write` | `artifact-registry.json` and each type reference's field table |
+| Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
+| `docs/skills-map.md` and `.html` | `scripts/skill_map.py` | Skill metadata and `agent-depot.json` labels |
+| Skill graph | `scripts/skill_graph.py` | Declared skill relationships |
+| `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
 
-The repository root also holds a Claude Code catalog, `.claude-plugin/marketplace.json`, so `claude plugin marketplace add joao-aires/agent-skills-public` works from the default branch. It is generated from the source manifests: each entry is a `git-subdir` source for the built bundle on the `claude-marketplace` branch, never `plugins/<name>`, because source directories hold unadapted upstream snapshots. Regenerate it with `python scripts/build_plugin_marketplaces.py --repository .` after adding a bundle or changing a manifest's name, description or version; CI and a unit test fail when it is stale. A fork that wants its own root catalog regenerates it with `--url` set to its repository and keeps that URL in the CI check. Between a merge and the next publication the root catalog can list a version the branch has not published yet.
+The diagram build fails when a diagram names a missing or retired skill, draws one with the wrong kind, or sets text below 13px at GitHub's 880px width. After a change, run it with `--preview <dir>`, render the light and dark copies at 880px and look at them.
 
-The generated `claude-marketplace` branch is distribution output; never edit it by hand. Each publication retains its parent commit, removes stale build files and pushes without forcing history. Unchanged output creates no commit, and a conflicting remote update fails rather than overwriting it. Branch protection must allow the workflow's ordinary publication push if it covers this branch. Enable Actions in a fork to publish under that fork's owner. Native client installation and update verification remain separate from catalog generation; use [installation](installation.md) for client routes.
+### Publication
+
+The [publish workflow](../.github/workflows/publish-claude-marketplace.yml) runs the full validation at its revision, builds every plugin and publishes them from `main` to the `claude-marketplace` branch with Claude Code and Codex catalogs. A failed validation blocks it. The build writes each plugin's `.claude-plugin/plugin.json` from its root manifest, with only the fields Claude defines. Publications keep history, remove stale files and never force-push; never edit that branch by hand.
+
+The root catalog's entries are `git-subdir` sources for the built plugins on `claude-marketplace`, never `plugins/<name>`, because source folders hold unadapted upstream snapshots. Regenerate it after adding a plugin or changing a manifest's name, description or version. A fork regenerates it with `--url` set to its repository. Between a merge and the next publication, the root catalog can list a version not yet published.
+
+## Metadata
+
+Metadata classifies skills for discovery, maintenance and generated inventories. It does not route work or grant permission. Every local skill declares these fields under `metadata` in its `SKILL.md` frontmatter:
+
+| Field | Allowed values | Rule |
+| --- | --- | --- |
+| `kind` | `system`, `activity`, `method`, `workflow`, `reference` | Required. `reference` is allowed but unused: looked-up material belongs in a reference file |
+| `domain` | `development`, `design`, `delivery`, `operations`, `security`, `governance`, `product`, `saas`, `frontend`, `backend`, `database`, `ai`, `tooling`, `platform`, `documentation`, `visualization`, `browser-extension`, `native`, `go`, `typescript` | Required |
+| `phase` | SDLC: `planning`, `requirements`, `design`, `implementation`, `testing`, `deployment`, `maintenance`; strategy: `understand`, `choose`, `commit`, `review`; both: `cross-phase` | Required; one value. Strategy phases are valid only in `strategy`, which uses no SDLC phase. An `sdlc` activity always takes an SDLC phase; `cross-phase` is for systems, methods and workflows |
+| `scope` | `generic`, `stack-specific` | Required. `stack-specific` also needs a non-empty `stack` |
+| `invocation` | `user`, `agent`, `both` | Required. Who the skill mainly serves |
+| `role` | `task`, `support` | Declared only by a `kind: system` skill |
+
+Derived labels: `origin` is `local` or `upstream`; `pack` comes from the owning `plugin.json` (`sdlc`, `product` for `strategy`, `craft` for `documentation` and `visualization`, `technical` for the rest); `role` is `task` for an activity and `support` otherwise. A local skill may repeat a derived label only with the same value. Acquired skills get their labels from `agent-depot.json`; their files are not edited. `scripts/skill_schema.py` holds the allowed values.
+
+Native controls are separate. `user-invocable: false` hides a slash command but keeps the skill available to the agent. `disable-model-invocation: true` stops the agent from choosing it. The validator rejects `invocation: user` with `user-invocable: false`, and an `agents/openai.yaml` that allows implicit invocation of a skill with `disable-model-invocation: true`.
+
+<a id="router-skills"></a>
+**Routers.** A router, such as `grill-me` pointing at `grilling`, is a user-invoked alias. It sets `disable-model-invocation: true`, stays user-invocable, points only at existing model-invoked skills, never at itself or another router, and carries no method of its own.
+
+**Compositions.** Names and links under `## Composition` must resolve inside the same plugin. A capability in another plugin is described by its [connection type](concepts.md#connections).
+
+**Software type is not skill metadata.** Do not add a `software_type` field to `SKILL.md` or to acquired labels. The type belongs to a component and is recorded in the change; [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) own the four types. Artifact types are not skill metadata either; the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists them.
+
+Moving a skill to another plugin changes its pack. Update local links, `agent-depot.json` and lock destinations for acquired skills, package counts, migration notes and the generated inventory with it.
 
 ## Naming and invocation
 
-Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together; record old names in [migration](migration.md), without duplicate aliases.
+Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together, and record the old name in [migration](migration.md) without a duplicate alias. Some support skills set `user-invocable: false` to keep the command surface small; `product-direction`, `interface-design`, `backend-design`, `ux-writing` and `usability-research` stay directly selectable, with the same body for people and agents.
 
-Declare `kind`, `domain`, `phase`, `scope` and `invocation` in a local skill, with `stack` for stack-specific guidance. The [metadata reference](metadata.md) lists the allowed values, the derived labels and the native controls, and [concepts](metadata.md) explains them. Support skills are agent-usable whether or not `user-invocable` is true; some set it false to keep the user command surface small. product-direction, interface-design, backend-design, UX writing and usability research are also directly selectable with `user-invocable: true`, using the same body for people and agents. Preserve upstream controls and record client limitations. [system](../plugins/sdlc/skills/system/SKILL.md) owns activity selection, execution scope, project fit and consequential decisions. The engineering artifact and workspace skills own their respective contracts.
+A skill that relies on another plugin's expertise ends with `## Composition`: one line per connection type it needs, naming the capability, plus the fallback sentence. `validate_plugins.py` rejects other type labels, a missing fallback and another plugin's skill names. It recognizes the established reliance phrasing ("installed … expertise, guidance or specialist", "affected stack"); reviewers still check new skills that phrase it differently.
 
-## Capability architecture
-
-| Responsibility | Owner |
-| --- | --- |
-| Engagement, stopping point and requested execution | Activity entry point and system |
-| Product priorities, useful scope and success signal | product-direction; business-strategy owns business direction |
-| Architecture and service behavior | software-architecture, backend-design, architecture-patterns |
-| Visual direction, interaction behavior and critique | interface-design |
-| AI application, capability and protocol design | ai-development |
-| AI testing strategy and evaluation program | ai-testing, ai-evaluation |
-| AI operating decisions and quality monitoring | ai-operations |
-| Selected Python AI implementation | ai-conventions, ai-deepeval-testing, python-ai-observability |
-| Pipeline design and release flow | ci-cd-pipelines |
-| Framework APIs, configuration and platform mechanics | Matching technical conventions and upstream specialists |
-| Scope, consequential decisions and completion evidence | Shared workflow and the existing verification owner |
-
-UI design composition follows the [composition guidance](../plugins/sdlc/skills/system/references/composition.md#compose-domain-interface-and-technical-guidance): the requested activity coordinates application context, general interface methods and compatible platform implementation. Future blueprint specialists advertise applicability through descriptions and conditional references; there is no global registry or fixed dependency chain.
-
-Role (task/support), applicability (generic/stack-specific) and invocation remain distinct dimensions, even though role follows kind for non-system skills. Plugins package useful capabilities and may contain multiple dimensions. Methods and adapters can use conditional references; a separate skill is justified by a coherent independently useful decision, not by the need to split every paragraph. Navigation describes needed capabilities and matches observed specialist descriptions rather than hardcoding optional skill names or using a global router.
-
-Select only relevant expertise, reuse accepted decisions and preserve existing stack choices. Each capability retains its essential reasoning without assuming optional plugins exist. Missing guidance falls back to project evidence, general expertise and appropriate primary sources; missing execution tools have a separate evidence boundary. See [composition fallback](../plugins/sdlc/skills/system/references/composition.md#fallback-when-expertise-is-absent) and [product and capability architecture](maintainers/sources.md#product-and-capability-architecture) for the rationale and boundaries.
-
-A skill that relies on expertise from another plugin ends with a `## Composition` section: one line per connection type it needs (stack, discipline, business and product, communication, operations platform, security and privacy), naming the capability rather than another plugin's skill, and the fallback sentence. `python scripts/validate_plugins.py` rejects other type labels, a missing fallback and skill names from another plugin. The [concepts page](concepts.md#connections) explains the model. The reliance check recognizes the established phrasing ("installed … expertise, guidance or specialist", "affected stack"); a skill that phrases outside reliance differently is not detected, so reviewers still check new skills for it.
-
-## Description vocabulary
-
-The activity and the expertise it may consult have to describe themselves in the same terms. The activity says "installed expertise or guidance for the affected stack, architecture or domain"; the expertise says what it is expertise for. The bridge is vocabulary, not a skill name.
-
-| Area | Canonical noun | Aliases to include | Phase words |
-| --- | --- | --- | --- |
-| AI | AI evaluation, AI testing | RAG, retrieval, agent traces, evals, hallucination | design, test, release |
-| Database | PostgreSQL | Postgres, psql, Supabase | design, implement, test, operate |
-| Platform | Kubernetes | K8s, Helm, manifests, workloads | design, implement, operate |
-| Browser | Chrome Manifest V3 | MV3, content script, service worker, Web Store | design, implement, test, release |
-| Frontend | React, Next.js | shadcn, Tailwind | design, implement, test |
-| Go | Go | Golang, go.mod, modules | design, implement, test |
-| TypeScript | TypeScript | TS, tsconfig, Node | design, implement, test |
-| Native | native clients | Tauri, React Native, Expo, iOS, Android | design, implement, test, release |
-| Security | security design | threat model, authn/authz, trust boundary, privacy | requirements, design, harden |
-| Requirements | requirements | spec, acceptance, scope, behavior | analyze |
-| Delivery | release | deploy, ship, promote, rollback | release |
-| Visualization | architecture diagrams, presentations | C4, HTML deck, explorer | design, explain |
-| Strategy | business strategy | positioning, business model, market scan, go-to-market | plan, design |
-
-Use the canonical noun and the aliases users actually type; the noun alone under-triggers. Keep the opening to one clause and the rest specific.
-
-**Boundary wording.** Do not use "Not for" to exclude adjacent work a method can inform. Say "Informs X; Y owns the decision." Reserve "Not for" for genuine exclusions: a different artifact type, another activity's stopping point, or authority the skill does not hold.
+**Description vocabulary.** An activity and the expertise it may consult must describe themselves in the same terms. Use the canonical noun and the aliases users actually type: "PostgreSQL" with "Postgres, psql, Supabase"; "Kubernetes" with "K8s, Helm"; "Chrome Manifest V3" with "MV3, content script"; "Go" with "Golang, go.mod". The noun alone under-triggers. Do not use "Not for" to exclude work a method can inform; say "Informs X; Y owns the decision".
 
 ## Keep guidance focused
 
-| Rule | Owner |
+Each rule has one owner, and others link to it: request scope and project fit in `system`, repository foundations in `project-conventions`, worktrees and pull requests in `git-contributions`, verification evidence in `test`, domain methods in the specialist skill. Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts.
+
+When revising a skill, start from the decision it helps make and the evidence that marks completion. State the desired behavior directly. Reserve strict sequences for real dependencies. There is no required template or target length. Judge each skill by five questions: can someone select it for the right work, perform the work, make a different choice when appropriate, find the detail they need, and judge the result?
+
+| Knowledge | Where it belongs |
 | --- | --- |
-| Request and automation scope | system |
-| Upstream project fit and consequential user decisions | system |
-| Repository foundations | project-conventions |
-| Worktrees, commits and PRs | git-contributions |
-| Verification and completion evidence | test |
-| Domain methods and exceptions | Relevant specialist skill |
+| Outcome, entry conditions, stopping point, authority, judgment, local standards | Skill body |
+| Stable checklists, decision tables, worked examples | Local reference, linked with a reading trigger |
+| Deterministic transformation or check | Script |
+| Templates, fixtures, icons, fonts | Asset |
+| API signatures, flags, versions, quotas, pricing | The external authority, linked or checked |
+| Environment facts and inventories | The environment or a generated check |
 
-Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts; it owns the sentence-level pass and the Markdown conventions.
+Own the judgment and procedure, disclose branch detail, run the deterministic part, and link the authority. Keep detail inline only for safety or authority invariants, local conventions, non-obvious traps, or when the external source is unreliable or needed offline. An observed failure should improve a general rule, a pointer, a tool or an evaluation; keep the concrete reproduction in an eval case. A shorter skill is not, by itself, evidence of better behavior.
 
-Link the owner instead of copying its rules. Optional guidance is selected from actual inventory and relevance; it does not require a dependency engine. Consolidate further only after [eval comparisons](../evals/README.md#compare-and-simplify) show what agents actually read or miss.
+[skill-authoring](../plugins/documentation/skills/skill-authoring/SKILL.md) owns the authoring loop: define the outcome and the nearest neighbor, choose a skill, reference, script or no change, draft, test with and without the skill, revise and validate. [writing-for-agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) owns agent-facing instruction craft. Before handing off, check that the skill can be selected without a near neighbor, that each behavior claim is tied to a command or scenario, that links resolve inside the built package, and that native controls and licenses are preserved. Do not claim independent testing when only the author reviewed it.
 
-When revising a skill, start from the decision it helps make and the evidence that marks completion. Keep the principle, its applicability and the required outcome together. State the desired behavior directly; reserve strict sequences for dependencies and operational invariants that require them. Use the pinned `writing-for-agents` guidance for instruction hierarchy and pruning, and [structured instructions](../plugins/documentation/skills/technical-writing/references/structured-instructions.md) to choose the form and explanatory depth. A workflow needs useful transitions; craft needs judgment and critique; technical reference needs precise mechanisms; maintenance needs criteria for retaining, changing and removing information.
+## Add stack support
 
-Assess each authored skill against its actual job:
+Start from a real project need and the [reference](reference.md#more-lookups). A new stack usually needs focused technical conventions; product, design, implementation and verification keep their owners.
 
-| Question | Review for |
+| Need | Change |
 | --- | --- |
-| Can someone select it for the right work? | A recognizable job, applicability and useful scope |
-| Can they perform that work? | A method or decision principles with enough concrete explanation |
-| Can they make a different choice when appropriate? | Constraints distinguished from defaults, heuristics and examples |
-| Can they find the needed detail? | Meaningful structure, conditional references and clear ownership |
-| Can they judge the result? | Observable outcomes or relevant quality criteria and honest evidence limits |
+| A small variation within a stack | A conditional section or reference in the owning skill |
+| Expertise useful across activities | A support skill with a precise description |
+| A separately useful install choice | A new plugin |
+| A new outcome with a different stopping point | Possibly an activity; a framework alone never needs one |
 
-Choose paragraphs, lists, sequences, comparisons and examples according to meaning. There is no required template, formatting quota or target length. A result can be a decision, an interaction or a verified change; it need not be another document. Retain guidance that already does its job.
+A stack skill lives at `plugins/<plugin>/skills/<name>/SKILL.md` with `scope: stack-specific`, a `stack` value and usually `user-invocable: false`. It explains the technology's decisions, failure boundaries and evidence, links substantial detail with reading triggers, and keeps links inside its plugin. It describes its capability so activities find it; no router registration or workflow edit is needed. Without it, activities still reason about transactions, recovery and verification.
 
-An observed failure should improve a general decision rule, a navigation pointer, a deterministic tool or an evaluation. Keep its concrete reproduction in the evaluation rather than adding another prohibition to every skill. Check that the revision preserves the intended outcome, safeguards, explicit user preferences and completion evidence. Compare both old regressions and unfamiliar scenarios; shorter text alone is not evidence of better behavior.
+A new plugin needs `plugins/<plugin>/plugin.json` (see the [schema](../schemas/plugin.schema.json)), its own version and license, a README, an entry in the source catalogue's package table and CI coverage in `.github/workflows/validate.yml`. Run the checks, a complete build and the independent build. Before claiming behavior, run scoped evals: a matching-stack change, an application on another stack that must stay intact, and a standalone install without optional methods.
 
-### Own the capability, disclose the detail, link the authority
+## Upstream snapshots
 
-A skill is a scoped capability contract, not a summary of external documentation. It states what outcome it owns, how to reach it, which judgment and local standards matter, what evidence proves completion, and what to load, execute or look up.
+Third-party skills are acquired with Agent Depot and committed unmodified under `plugins/<owner>/skills/<name>/`. Builds use them offline and apply declared adaptations only to the output.
 
+| Record | Purpose |
+| --- | --- |
+| [agent-depot.json](../agent-depot.json) `sources` | Each upstream repository, declared once |
+| `artifacts` in the same file | Each skill's accepted `commit`, root, destination and license mappings; optional `track` (such as `{ "branch": "main" }`) says where to look for candidates |
+| `artifacts.<id>.metadata.packaging` | `plugin` (must match the destination), `license`, `license_path`, `adaptations` (allowlisted output transformations) and `labels` |
+| [agent-depot.lock.json](../agent-depot.lock.json) | Accepted declarations, file hashes and executable modes |
+| [tooling/agent-depot.json](../tooling/agent-depot.json) | The pinned maintenance CLI revision |
 
-| Knowledge | Where it belongs | Why |
-| --- | --- | --- |
-| Outcome, entry conditions, stopping point, authority | Skill body | The agent must know what work it is doing and where it stops |
-| Local standards, conventions and accepted decisions | Skill body or a local reference | They cannot be reconstructed from a public source |
-| Judgment, tradeoffs, failure modes and evidence | Skill body | This is the capability the skill exists to provide |
-| Stable checklists, decision tables and worked examples | Local reference | Useful, but too long for every invocation |
-| Deterministic transformation or check | Script | Executable knowledge beats prose and can be tested |
-| Output template, fixture, icon or font | Asset | It is used in the result, not read as guidance |
-| API signatures, flags, config keys and syntax | External authority | The framework or provider owns them and changes them |
-| Version-specific behavior, quotas and pricing | External authority or a dated vendor note | Commercial and release facts change independently |
-| Environment facts and generated inventories | The environment or a generated check | A copy becomes a stale cache |
+Never edit a managed folder or the lockfile to accept drift. Put collection-specific guidance in an authored companion skill or the plugin README, not in a new build-time rewrite. Existing adaptations are reviewed on every update because wording-dependent replacements can break.
 
-The rule of thumb: **own the judgment and procedure, disclose branch detail, execute the deterministic part, and link or verify the authority.** A skill that only links has abdicated its method; a skill that mirrors docs has taken on maintenance it cannot win.
+The CLI needs Git and Node.js 22.12 or newer:
 
-Keep the detail when it is a safety, security or authority invariant; a local convention or accepted decision; a non-obvious trap or a criterion for choosing between external options; the external docs are unreliable, inaccessible or version-fragmented; a minimal name or command is needed for orientation; or an offline fallback is required.
+```bash
+git clone https://github.com/joao-aires/agent-depot.git .agent-depot/tool
+git -C .agent-depot/tool checkout --detach "$(node -p "require('./tooling/agent-depot.json').commit")"
+npm --prefix .agent-depot/tool ci --ignore-scripts
+npm --prefix .agent-depot/tool run build
+node .agent-depot/tool/dist/cli.js --json verify
+```
 
-## Authoring a skill
+`.agent-depot/` is ignored local state; keep its transaction records until recovery is complete. To add or update a skill, review the upstream method, resources and license, declare or change the artifact with a full commit, then plan, inspect and apply:
 
-Use the repository's [skill-authoring](../plugins/documentation/skills/skill-authoring/SKILL.md) method for the operational loop: define the contract, choose the form, draft the smallest complete capability, test with realistic prompts, and validate packaging. It also covers progressive disclosure, cross-plugin composition and the review questions. [Writing for agents](../plugins/documentation/skills/writing-for-agents/SKILL.md) owns agent-facing instruction craft, and [technical writing](../plugins/documentation/skills/technical-writing/SKILL.md) owns prose craft.
+```bash
+node .agent-depot/tool/dist/cli.js plan --artifact <id> --to <full-commit> --output /tmp/<new-name>.json
+node .agent-depot/tool/dist/cli.js diff /tmp/<new-name>.json --patch
+node .agent-depot/tool/dist/cli.js update --plan /tmp/<new-name>.json
+node .agent-depot/tool/dist/cli.js verify
+```
 
-Creating or revising a skill is a loop, not a one-pass draft: define the outcome and nearest adjacent skill; choose a new skill, expansion, reference, script, asset or no change; draft; test with and without the skill; read the outputs and revise; validate; repeat only while evidence shows a real improvement.
+Review the exact diff: removed resources, license changes, invocation controls and changed instructions. Add a `-text` rule in `.gitattributes` for a new destination, keep groups of mutually required skills together, bump the owning plugin version, run the checks and inspect the built output. Commit the declaration, lock, snapshots and consumer changes together, and revert them together. `sync` restores missing locked snapshots; `recover` finishes an interrupted operation. A metadata-only change leaves snapshots untouched; bump the version only if the built output changes.
 
-## Review before handoff
+CI verifies committed snapshots offline. The upstream-maintenance workflow runs from `main` on a schedule or manual dispatch, checks only artifacts with a `track` policy (or one named artifact and commit), and opens a review pull request with patch bumps. It never merges, and it does not judge whether new instructions are suitable.
 
-- Can a reader select the skill for the intended work without choosing a near neighbour?
-- Can an agent start, act, verify and stop using the guidance?
-- Is every claim about behavior tied to a command, scenario, revision or link?
-- Is each meaning in one authoritative place, with a clear owner and validation path?
-- Do the links resolve inside an independently built package?
-- Does the change preserve native controls, licenses and accepted project decisions?
+## Releases
 
-Validation commands and evidence limits are above. A manual reader review is sufficient for ordinary edits; a fresh reader or authorized independent agent helps for consequential documents. Do not claim independent testing when only the author reviewed it.
+Each plugin's `version` in `plugins/<name>/plugin.json` is the only version. Bump it when packaged content changes: skills, references, the plugin README, notices or resources. Changes outside every package, such as CI, evals or repository docs, bump nothing.
+
+Tag after the merge to `main` is green, as `<plugin>-v<version>`:
+
+```bash
+git switch main && git pull --ff-only
+git tag -a sdlc-v2.4.0 -m "sdlc 2.4.0"
+git push origin sdlc-v2.4.0
+```
+
+Before tagging, confirm the manifest version matches the tag and that the marketplace branch publishes it. Never move or delete a published tag; publish a new patch instead. Publish a human-written GitHub Release for the tag, from the merged revision, with these sections: Summary, Changes, Fixes, Migration, Verification (checks actually run, client steps performed and what remains unverified) and Known limits. Record unreleased work in the [CHANGELOG](../CHANGELOG.md).
+
+Some follow-ups need repository permissions and cannot live in a pull request: tags and releases, the About panel, branch protection, Actions permissions and secrets, and security settings. Track them in a release issue, and do not call them done because the code merged.

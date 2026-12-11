@@ -19,4 +19,4 @@ Each example keeps four things visible:
 
 The examples deliberately stop at different points. Planning stops before design; implementation stops before merge or deployment; an incident response stops at recovery and hands learning to a postmortem. The [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) owns those stopping points.
 
-For the evidence model behind the excerpts, read [evidence and limits](../docs/evidence.md) and the [evaluation suite](../evals/README.md).
+For the evidence model behind the excerpts, read [evidence and limits](../evals/README.md#what-it-measures-and-what-it-does-not) and the [evaluation suite](../evals/README.md).

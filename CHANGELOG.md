@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to the repository and its bundles. This file records unreleased work on `main`; a bundle's release notes belong to its tag. See [release process](docs/maintainers/releases.md).
+Notable changes to the repository and its bundles. This file records unreleased work on `main`; a bundle's release notes belong to its tag. See [release process](docs/maintainer-reference.md#releases).
 
 ## Unreleased
 

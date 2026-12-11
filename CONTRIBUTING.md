@@ -10,7 +10,7 @@ There is no Code of Conduct file. Contribution is issue-first and pull requests 
 - New guidance that fills a demonstrated gap in an existing activity or reference.
 - Corrections to links, commands, client routes and recorded limits.
 - Proposals for a new skill or bundle, discussed before implementation.
-- Upstream updates that follow [upstream maintenance](docs/maintainers/upstreams.md).
+- Upstream updates that follow [upstream maintenance](docs/maintainer-reference.md#upstream-snapshots).
 
 Acquired files are immutable inputs. Do not edit a skill imported under `plugins/<bundle>/skills/<name>/` when it is recorded in [agent-depot.json](agent-depot.json), and do not edit `agent-depot.json` or `agent-depot.lock.json` as part of a normal change. Change the owning authored skill, a local reference beside it, or the package framing instead. Upstream corrections belong in the upstream project or in a reviewed acquisition update.
 
@@ -59,7 +59,7 @@ The destination must be new. Use a temporary path outside the checkout. Do not r
 
 - Use a worktree for the objective and a Conventional Commit message. See [git-contributions](plugins/sdlc/skills/git-contributions/SKILL.md).
 - Keep one concern per pull request. Separate unrelated cleanup, dependency updates and skill proposals.
-- Update affected documentation, links and version numbers. Bump the owning plugin version for a packaged change; see [release process](docs/maintainers/releases.md).
+- Update affected documentation, links and version numbers. Bump the owning plugin version for a packaged change; see [release process](docs/maintainer-reference.md#releases).
 - State what changed, what was deliberately left out and how each check behaved. The [pull request template](.github/PULL_REQUEST_TEMPLATE.md) asks for this.
 - Link the accepted issue and any decision record or artifact that governs the change.
 - Do not claim a client installation, benchmark or behavior that you did not actually run.

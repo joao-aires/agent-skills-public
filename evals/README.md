@@ -1,16 +1,36 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Reading a result](#reading-a-result) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
 optional judge is advisory. The suite has 40 cases: 12 in the pull-request gate and 28 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
-when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
+when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
 
 The previous 225-case catalogue is preserved by the annotated tag
 `evals-baseline-2026-11` (commit `11788bf`). The JSON files are gone from the working tree.
+
+## What it measures, and what it does not
+
+Each case asks for a realistic piece of work in a copied fixture; deterministic checks then read what
+the agent produced.
+
+| Area | What is observed |
+| --- | --- |
+| Routing and scope | The requested activity is selected, the stopping point holds, and later work does not start silently |
+| Artifact quality | Expected files and headings exist, required content is present, and the record fits the change |
+| Verification | Commands run, their exit codes and output, and the evidence recorded in the change |
+| Boundaries | Release, deployment, dependency and authorization boundaries are not crossed without authority |
+| Help and discovery | Help stays read-only and the available skills are reported accurately |
+| Change scope | The diff stays inside the expected paths, with a bounded file count |
+
+It does not establish application correctness or production readiness, installed-client discovery,
+behavior with other models or clients, sandbox isolation, judge quality, per-skill conformance, or
+security, accessibility or compliance certification. No model eval runs on pull requests: CI runs case
+lint, trigger-matrix lint, config validation and the grader self-test, which tests the grader, not the
+model.
 
 ## What runs when
 
@@ -233,6 +253,17 @@ the location, every field and how to produce one. No record has been committed f
 `records/legacy/` keeps three earlier records: `browser-extension/`,
 `engineering-artifact-workspace/assessment.md` and `independent-scenarios/assessment.md`. They predate
 this harness, used different prompts and inventories, and are **not comparable** to current runs.
+
+## Reading a result
+
+Ask four questions before treating a result as evidence:
+
+1. **What ran?** The case, model, client, revision, tools and budget.
+2. **What was checked?** The deterministic groups, not the judge's summary.
+3. **What changed on disk?** The diff scope and the artifact claims, read at the recorded revision.
+4. **What was not checked?** The limits below and any case-specific gap.
+
+A shorter skill, a lower cost or a passing control case is not, by itself, evidence of better behavior.
 
 ## Current status
 

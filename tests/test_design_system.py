@@ -89,7 +89,7 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('Design validation', text)
 
     def test_documentation_states_software_type_is_not_metadata(self):
-        text = (ROOT / 'docs/metadata.md').read_text()
+        text = (ROOT / 'docs/maintainer-reference.md').read_text()
         self.assertIn('software type is not skill metadata', text.lower())
         self.assertIn('software_type', text)
 
@@ -103,7 +103,7 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('design-proposal.md', guide)
 
     def test_metadata_has_no_guide_kind(self):
-        text = (ROOT / 'docs/metadata.md').read_text()
+        text = (ROOT / 'docs/maintainer-reference.md').read_text()
         for kind in ('system', 'activity', 'method', 'workflow', 'reference'):
             with self.subTest(kind=kind):
                 self.assertIn(f'`{kind}`', text)

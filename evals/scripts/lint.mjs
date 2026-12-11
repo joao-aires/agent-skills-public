@@ -114,7 +114,7 @@ if (!fs.existsSync(flowsPath)) {
 // Documentation states the counts (decision 29); keep it in step with the files.
 const byGate = (gate) => cases.filter((item) => item.gate === gate).length;
 const COUNT_RE = /(\d+) cases: (\d+) in the pull-request gate and (\d+) nightly/;
-for (const doc of ['README.md', '../docs/evidence.md']) {
+for (const doc of ['README.md']) {
   const file = path.join(ROOT, doc);
   if (!fs.existsSync(file)) continue;
   const match = fs.readFileSync(file, 'utf8').replace(/\s+/g, ' ').match(COUNT_RE);

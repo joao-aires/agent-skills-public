@@ -137,7 +137,7 @@ Result: `sdlc` goes from 65 skills to 40 and `strategy` from 15 to 12. The targe
 
 29. **Corrections from the collection review** are fixed in the stage that touches the skill:
     - `implement` has one stopping point: a pushed change with green checks and settled review comments.
-    - Scope labels (`generic`, `technical`), domains, versions and `user-invocable` match the [metadata contract](../metadata.md).
+    - Scope labels (`generic`, `technical`), domains, versions and `user-invocable` match the [metadata contract](../maintainer-reference.md#metadata).
     - Stale references are removed: "development workflow", the issue-tracker path in the old `code-review` adaptation, the `coordinates` relation in the sdlc README, and missing reading paths to `system` references.
     - Eval documentation states the actual case counts and release gate.
 30. **Software types live in `artifacts`**, beside the documents whose required sections they decide. `design` reads them.

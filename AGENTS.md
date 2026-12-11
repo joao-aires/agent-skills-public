@@ -7,7 +7,7 @@
 - Put new collection-specific methods and workflow expectations in authored companion skills or package framing. Do not patch acquired instructions to add them, including through new build-time rewrites. Existing declared output adaptations still require explicit review during upstream updates; their presence is not a reason to add another semantic patch.
 - Keep packages self-contained. Preserve original strategy/visual resources, complete upstream groups, native invocation controls and licenses. Acquire public sources through Agent Depot at reviewed artifact commit pins and record adaptations in notices; never redistribute private installed skills.
 
-For acquisition and updates, follow [upstream maintenance](docs/maintainers/upstreams.md). Ordinary builds use committed resources and never fetch upstream repositories.
+For acquisition and updates, follow [upstream maintenance](docs/maintainer-reference.md#upstream-snapshots). Ordinary builds use committed resources and never fetch upstream repositories.
 
 ## Architecture and authoring
 
@@ -58,13 +58,15 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Need | Source |
 | --- | --- |
 | Shared model: kinds, loading, connections, fallback and authority | [Concepts](docs/concepts.md) |
+| Lookup tables: phases, routes, documents and homes, outcomes, roles, factory | [Reference](docs/reference.md) |
+| Scenarios from request to release | [Usage](docs/usage.md) |
 | Activity, artifact, plane and home models | [SDLC plugin README](plugins/sdlc/README.md), [artifact model](plugins/sdlc/skills/artifacts/references/model.md) |
 | Software types and required design evidence | [Software types](plugins/sdlc/skills/artifacts/references/software-types.md) |
 | Design options, proposal, validation and review | [Design activity](plugins/sdlc/skills/design/SKILL.md), [design proposal](plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
 | Focus, parallel threads and reopens | [Engagement state](plugins/sdlc/skills/system/references/engagement-state.md) |
-| Allowed metadata values and validation rules | [Metadata reference](docs/metadata.md) |
-| Contribution procedure, naming and build/check commands | [Maintainer guide](docs/maintainer-reference.md) |
+| Allowed metadata values and validation rules | [Metadata reference](docs/maintainer-reference.md#metadata) |
+| Contribution procedure, naming, build/check commands, upstream snapshots and releases | [Maintainer guide](docs/maintainer-reference.md) |
 | Sources, licenses, adaptations and ownership | [Source catalogue](docs/maintainers/sources.md) |
 | Eval suite, cases and recorded limits | [Evaluation suite](evals/README.md) |
-| New framework, language or platform | [Adding stack support](docs/maintainers/adding-stack-support.md) |
+| New framework, language or platform | [Adding stack support](docs/maintainer-reference.md#add-stack-support) |
 | Replacing old packages or names | [Migration](docs/migration.md) |

@@ -100,7 +100,7 @@ The `strategy` plugin keeps its activities and folds its supporting skills into 
 | Previous page | Current page |
 | --- | --- |
 | `docs/architecture.md` | [Concepts](concepts.md), which also took over the conceptual sections of the metadata page |
-| `docs/metadata.md` (metadata contract) | [Metadata reference](metadata.md): allowed values and validation rules only |
+| `docs/metadata.md` (metadata contract) | [Metadata reference](maintainer-reference.md#metadata): allowed values and validation rules only |
 
 ## Plugin package split
 
@@ -193,7 +193,7 @@ Security and privacy design belongs to `sdlc`'s [software-security](../plugins/s
 
 ## Committed upstream snapshots
 
-Upstream skills are committed inside their owning plugin folders. The build command stays the same and uses those snapshots without fetching repositories; its old `--cache` option is removed. Snapshot acquisition and updates now use Agent Depot, with explicit artifact commits and destinations in `agent-depot.json` and file identities in `agent-depot.lock.json`. These replace `upstream.lock.json`. See [upstream maintenance](maintainers/upstreams.md) before changing a managed folder.
+Upstream skills are committed inside their owning plugin folders. The build command stays the same and uses those snapshots without fetching repositories; its old `--cache` option is removed. Snapshot acquisition and updates now use Agent Depot, with explicit artifact commits and destinations in `agent-depot.json` and file identities in `agent-depot.lock.json`. These replace `upstream.lock.json`. See [upstream maintenance](maintainer-reference.md#upstream-snapshots) before changing a managed folder.
 
 Continue loading complete built bundles, since raw acquired skills do not yet contain the collection’s adaptations or generated notices. The legacy skills-only helper continues to expose authored skills only. Rebuild bundles when updating; avoid overlaying them onto edited client installations.
 
