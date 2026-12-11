@@ -9,9 +9,10 @@ from pathlib import Path
 import re
 
 try:
-    from skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES
+    from skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES, phase_error
 except ModuleNotFoundError:
-    from scripts.skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES
+    from scripts.skill_schema import (DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES,
+                                      phase_error)
 
 
 def load_sources(root, selected=None, verify=True):
@@ -58,6 +59,8 @@ def load_sources(root, selected=None, verify=True):
             value = labels.get(field)
             if value is not None and value not in allowed:
                 raise ValueError(f'Invalid packaging {field} label {value!r}: {artifact_id}')
+        if labels.get('phase') is not None and phase_error(labels['phase'], plugin):
+            raise ValueError(f'Invalid packaging phase label: {phase_error(labels["phase"], plugin)}: {artifact_id}')
         destination = Path(artifact['destination'])
         if (artifact['kind'] != 'skill' or len(destination.parts) != 4 or
                 destination.parts[:3] != ('plugins', plugin, 'skills') or

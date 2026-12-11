@@ -68,4 +68,4 @@ The [risk-tier port](../system/references/ports/README.md#risk-assessment) is th
 
 Stop at the outcome with its reasons, written on the ticket or returned in the conversation. Do not start analysis, design or code, and do not move the ticket into a delivery state unless the project policy lets intake do so.
 
-Suggest the next step by outcome: `ready` goes to `analyze` when requirements are still loose, or to `design`, `implement` or `fix` when the sources are accepted; `escalate-to-product` goes to the product owner or `plan`; `needs-clarification` goes back to the requester.
+Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the outcome and where it was recorded, and ask whether to continue to the next step or change the outcome. The next step depends on the outcome: `ready` goes to `analyze` when requirements are still loose, or to `design`, `implement` or `fix` when the sources are accepted; `escalate-to-product` goes to the product owner or `plan`; `needs-clarification` goes back to the requester.

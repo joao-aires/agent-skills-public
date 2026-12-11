@@ -55,7 +55,7 @@
 <circle cx="818.375" cy="349.5" r="8" class="bg ln" stroke-width="2"/>
 <rect x="24" y="384" width="832" height="61" rx="6" class="zfill" stroke-width="0"/>
 <text x="36" y="406" class="tx" font-size="15" font-weight="700" text-anchor="start">Implementation</text>
-<text x="36" y="424" class="mu" font-size="13" font-weight="400" text-anchor="start">implement</text>
+<text x="36" y="424" class="mu" font-size="13" font-weight="400" text-anchor="start">implement, review</text>
 <circle cx="442.125" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
 <circle cx="517.375" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
 <rect x="562.625" y="402.5" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
@@ -63,7 +63,7 @@
 <circle cx="667.875" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
 <circle cx="743.125" cy="414.5" r="8" class="bg ln" stroke-width="2"/>
 <text x="36" y="471" class="tx" font-size="15" font-weight="700" text-anchor="start">Testing</text>
-<text x="36" y="489" class="mu" font-size="13" font-weight="400" text-anchor="start">test, review</text>
+<text x="36" y="489" class="mu" font-size="13" font-weight="400" text-anchor="start">test</text>
 <circle cx="366.875" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
 <circle cx="442.125" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
 <circle cx="517.375" cy="479.5" r="8" class="bg ln" stroke-width="2"/>
@@ -84,7 +84,7 @@
 <rect x="713.125" y="540" width="60" height="24" rx="12" class="act" stroke-width="1.6"/>
 <text x="743.125" y="556.5" class="tx" font-size="13" font-weight="700" text-anchor="middle">leads</text>
 <text x="36" y="616" class="tx" font-size="15" font-weight="700" text-anchor="start">Maintenance</text>
-<text x="36" y="634" class="mu" font-size="13" font-weight="400" text-anchor="start">4 run-* activities</text>
+<text x="36" y="634" class="mu" font-size="13" font-weight="400" text-anchor="start">fix and 9 more</text>
 <circle cx="366.875" cy="624.5" r="8" class="bg ln" stroke-width="2"/>
 <circle cx="592.625" cy="624.5" r="8" class="bg ln" stroke-width="2"/>
 <circle cx="667.875" cy="624.5" r="8" class="bg ln" stroke-width="2"/>

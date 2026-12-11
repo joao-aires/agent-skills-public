@@ -20,9 +20,9 @@ from pathlib import Path
 import yaml
 
 try:
-    from skill_schema import PHASES
+    from skill_schema import SDLC_PHASES
 except ModuleNotFoundError:
-    from scripts.skill_schema import PHASES
+    from scripts.skill_schema import SDLC_PHASES
 
 ROUTER_CALL = re.compile(r"Call the Skill tool[^\n]*")
 QUOTED = re.compile(r'"([A-Za-z0-9][A-Za-z0-9-]*)"')
@@ -68,6 +68,7 @@ WORK_LABELS = {
     "implementation": "implementation",
     "testing": "testing",
     "verification and review": "testing",
+    "review": "implementation",
     "deployment": "deployment",
     "release": "deployment",
     "maintenance": "maintenance",
@@ -392,7 +393,7 @@ def validate_handoff_coverage(root):
                 f"handoff row {number}: {target_label!r} is not a work state or wildcard"
             )
         reached.update(source)
-    for phase in sorted(PHASES - {"cross-phase"}):
+    for phase in sorted(SDLC_PHASES):
         if phase not in reached:
             failures.append(f"phase {phase} has no row in the phase handoff matrix")
     return failures

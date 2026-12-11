@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: design
+  phase: commit
   scope: generic
   invocation: both
 ---
@@ -48,7 +48,7 @@ Frame the decision: which motion and channels should reach this buyer now, what 
 
 ## Stop and hand off
 
-Stop at the commercial plan. Do not commit product scope, feature dates or a delivery roadmap, and do not treat a launch date as a strategy milestone. Hand capacity and strategic initiatives to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), channel or launch hypotheses to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and model consistency to [model-finances](../model-finances/SKILL.md).
+Stop at the commercial plan. Do not commit product scope, feature dates or a delivery roadmap, and do not treat a launch date as a strategy milestone. Hand capacity and strategic initiatives to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md), channel or launch hypotheses to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and model consistency to [model-finances](../model-finances/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.
 
 ## Composition
 

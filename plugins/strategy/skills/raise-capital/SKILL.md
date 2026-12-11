@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: planning
+  phase: commit
   scope: generic
   invocation: both
 ---
@@ -48,7 +48,7 @@ Frame the decision: whether to raise now, how much, from whom, for which milesto
 
 ## Stop and hand off
 
-Stop at the capital plan and readiness decision. Do not provide legal, tax or securities advice, promise a valuation, or contact investors without explicit authorization. Hand the underlying model to [model-finances](../model-finances/SKILL.md), a strategy change to [set-strategy](../set-strategy/SKILL.md), and capital-driven scope choices to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+Stop at the capital plan and readiness decision. Do not provide legal, tax or securities advice, promise a valuation, or contact investors without explicit authorization. Hand the underlying model to [model-finances](../model-finances/SKILL.md), a strategy change to [set-strategy](../set-strategy/SKILL.md), and capital-driven scope choices to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.
 
 ## Composition
 

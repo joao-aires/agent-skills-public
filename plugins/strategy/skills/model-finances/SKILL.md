@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: planning
+  phase: commit
   scope: generic
   invocation: both
 ---
@@ -48,4 +48,4 @@ Frame the decision the model must inform: affordability, runway, a pricing chang
 
 ## Stop and hand off
 
-Stop at the decision the model informs. Do not issue a valuation opinion, run a fundraise or set live prices. Hand capital sizing and process to [raise-capital](../raise-capital/SKILL.md), pricing and packaging choices to [design-business-model](../design-business-model/SKILL.md), and capacity implications to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md).
+Stop at the decision the model informs. Do not issue a valuation opinion, run a fundraise or set live prices. Hand capital sizing and process to [raise-capital](../raise-capital/SKILL.md), pricing and packaging choices to [design-business-model](../design-business-model/SKILL.md), and capacity implications to [build-strategic-roadmap](../build-strategic-roadmap/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.

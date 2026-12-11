@@ -39,7 +39,7 @@ For writing the artifact this activity produces, read [postmortem reference](../
 
 ## Completion evidence
 
-Deliver the postmortem, evidence ledger, unanswered questions, action register, owner states and verification results. Link the source incident and preserve original action age when work moves between tickets. A written or merged action is not proof that the failure mode is controlled.
+Deliver the postmortem, evidence ledger, unanswered questions, action register, owner states and verification results. Link the source incident and preserve original action age when work moves between tickets. A written or merged action is not proof that the failure mode is controlled. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the postmortem and where it lives, and ask whether to continue to the next activity, such as `plan` or `design` for a learning action, or change the postmortem.
 
 ## Composition
 

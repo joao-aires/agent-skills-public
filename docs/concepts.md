@@ -67,7 +67,7 @@ Metadata classifies skills for discovery, maintenance and generated inventories.
 | --- | --- |
 | `kind` | The skill's role, as above |
 | `domain` | The capability area, such as development, operations, security, product or frontend |
-| `phase` | The primary SDLC phase, or `cross-phase` |
+| `phase` | The primary SDLC phase, the strategy cycle phase for a `strategy` skill, or `cross-phase` |
 | `scope` | `generic` or `stack-specific` |
 | `invocation` | Who the skill mainly serves: `user`, `agent` or `both` |
 
@@ -93,7 +93,7 @@ This has three consequences:
   - A workflow names its procedure.
   - A system says it is a shared model.
   - Descriptions list no exclusions.
-- **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to, and at a phase change it suggests the next activity. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
+- **Agents pick skills from the situation.** Descriptions name the conversational signals that mean a skill applies, not only direct requests. When an activity takes over, it names the document and section it writes to. When it finishes, it shows what it wrote and where, then asks whether to continue to the named next activity or change something. Selection stays a model judgment, so the evaluation suite measures it with multi-turn scenarios.
 - **Bodies link conditionally.** A link carries the reason to read it ("when the change crosses a trust boundary, read…"). An agent doing a small change reads little.
 
 The diagram puts the last three sections together: a skill's kind, its metadata and the layers in which it loads.
@@ -136,12 +136,28 @@ Every composition ends with the same fallback: without installed expertise, use 
 
 ## Work: phases, threads and stopping points
 
-The SDLC phases are planning, requirements, design, implementation, testing, deployment and maintenance. Strategy comes before them, and operations and feedback run around them. [SDLC coverage](sdlc.md) shows the cycle and its entry points.
+The SDLC phases are planning, requirements, design, implementation, testing, deployment and maintenance. Review closes implementation before merge, and maintenance holds corrective, adaptive, perfective and preventive change, so `fix`, `improve` and `harden` belong there even when a defect or weakness turns up during delivery. Strategy comes before the SDLC phases and runs its own cycle, and operations and feedback run around them. [SDLC coverage](sdlc.md) shows the cycle and its entry points.
 
 - **Activities, not phases, are what people ask for.** A phase can involve several activities, and an activity can span phases.
 - **Each activity stops at a stated point.** For example, `design` stops at an accepted, limited or blocked decision, with no code. `implement` stops at a pushed change with green checks and settled review comments. Crossing a stopping point needs a new request or explicit authority.
+- **Each activity asks before moving on.** It presents what it wrote and where, then asks whether to continue to the next activity, by name, or change something. The implement, test and review loop runs as one unit and asks once the change is verified. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#ask-before-moving-on) in `system` own the rule.
 - **Work can run in parallel threads.** Requirements, design and implementation can each be at a different point. `system` defines the engagement state: one focus, several threads and explicit reopens. For long work on one change the ECR holds it. For project-level work, such as a new product's standing documents, `setup` records in the project's `AGENTS.md` where the engagement state file lives, so a new session starts from where the work stands.
 - **Milestones belong to `plan`.** A milestone groups slices into a demonstrable outcome, with entry criteria (documents accepted, decisions closed, access ready) and exit criteria (acceptance and the test plan's gates). `plan` answers "are we ready for this milestone?" and breaks it into tickets. A new product follows the greenfield foundation path in `system`: standing documents start as proposed and are written just in time, per milestone.
+
+### The strategy cycle
+
+Strategy work in the `strategy` plugin moves through four phases of its own, recorded in each skill's `phase` metadata.
+
+| Phase | Question | Activities |
+| --- | --- | --- |
+| `understand` | What is true about customers, the market and the idea? | `run-market-scan`, `discover-customers`, `validate-idea` |
+| `choose` | Where do we play, how do we win and how do we capture value? | `set-strategy`, `define-positioning`, `design-business-model` |
+| `commit` | Which bets, money, channels and capital do we commit for the period? | `build-strategic-roadmap`, `model-finances`, `plan-go-to-market`, `raise-capital` |
+| `review` | Does the strategy still hold? | `review-strategy`; its evidence reopens understand or choose |
+
+The roadmap bets accepted in commit hand off to product definition in the SDLC: product direction turns them into scope, priorities and a product roadmap. Like the SDLC phases, the cycle describes outcomes, not a compulsory order.
+
+![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
 
 ### The intake gate
 

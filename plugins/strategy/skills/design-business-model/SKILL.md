@@ -9,7 +9,7 @@ user-invocable: true
 metadata:
   kind: activity
   domain: product
-  phase: design
+  phase: choose
   scope: generic
   invocation: both
 ---
@@ -48,4 +48,4 @@ Frame the decision: which business model, pricing metric and packaging should th
 
 ## Stop and hand off
 
-Stop at the model and its economics. Do not build the full multi-year financial model, launch the motion or change live prices. Hand the driver-based model and runway to [model-finances](../model-finances/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), willingness-to-pay tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and the integrated choice to [set-strategy](../set-strategy/SKILL.md).
+Stop at the model and its economics. Do not build the full multi-year financial model, launch the motion or change live prices. Hand the driver-based model and runway to [model-finances](../model-finances/SKILL.md), reach and launch to [plan-go-to-market](../plan-go-to-market/SKILL.md), willingness-to-pay tests to [validate-idea](../validate-idea/SKILL.md) in experiment mode, and the integrated choice to [set-strategy](../set-strategy/SKILL.md). Then [close with a question](../business-strategy/SKILL.md#close-each-activity-with-a-question): show what you recorded and where, and ask whether to continue to the activity that fits the result or change the record.

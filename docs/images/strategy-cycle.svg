@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" width="880" height="660" role="img" aria-labelledby="strategy-cycle-title strategy-cycle-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="strategy-cycle-title">The strategy cycle</title>
+<desc id="strategy-cycle-desc">The strategy plugin's four phases as a loop, each listing the strategy activities whose metadata places them there: understand, choose, commit and review. Review evidence reopens understand or choose. The roadmap bets accepted in commit hand off, dashed, to product definition in the sdlc plugin, reached by capability.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}}</style>
+<defs><marker id="strategy-cycle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="strategy-cycle-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="strategy-cycle-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="660" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">The strategy cycle</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">Understand, choose, commit, review; evidence reopens earlier choices</text>
+<rect x="24" y="84" width="262" height="194" rx="8" class="zfill zone" stroke-width="1.5"/>
+<circle cx="26" cy="86" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="26" y="91" class="tx" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<text x="44" y="112" class="tx" font-size="15" font-weight="700" text-anchor="start">Understand</text>
+<text x="44" y="132" class="mu" font-size="13" font-weight="400" text-anchor="start">What is true about customers,</text>
+<text x="44" y="149" class="mu" font-size="13" font-weight="400" text-anchor="start">market and idea?</text>
+<rect x="38" y="164" width="155.85" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="115.925" y="181.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">discover-customers</text>
+<rect x="38" y="198" width="132.45" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="104.225" y="215.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">run-market-scan</text>
+<rect x="38" y="232" width="105.8" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="90.9" y="249.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">validate-idea</text>
+<rect x="338" y="84" width="262" height="194" rx="8" class="zfill zone" stroke-width="1.5"/>
+<circle cx="340" cy="86" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="340" y="91" class="tx" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<text x="358" y="112" class="tx" font-size="15" font-weight="700" text-anchor="start">Choose</text>
+<text x="358" y="132" class="mu" font-size="13" font-weight="400" text-anchor="start">Where to play, how to win, how to</text>
+<text x="358" y="149" class="mu" font-size="13" font-weight="400" text-anchor="start">capture value</text>
+<rect x="352" y="164" width="140.9" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="422.45" y="181.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">define-positioning</text>
+<rect x="352" y="198" width="167.55" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="435.775" y="215.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">design-business-model</text>
+<rect x="352" y="232" width="109.7" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="406.85" y="249.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">set-strategy</text>
+<rect x="338" y="352" width="262" height="228" rx="8" class="zfill zone" stroke-width="1.5"/>
+<circle cx="340" cy="354" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="340" y="359" class="tx" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<text x="358" y="380" class="tx" font-size="15" font-weight="700" text-anchor="start">Commit</text>
+<text x="358" y="400" class="mu" font-size="13" font-weight="400" text-anchor="start">The bets, numbers, channels and</text>
+<text x="358" y="417" class="mu" font-size="13" font-weight="400" text-anchor="start">capital for the period</text>
+<rect x="352" y="432" width="183.15" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="443.575" y="449.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">build-strategic-roadmap</text>
+<rect x="352" y="466" width="120.75" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="412.375" y="483.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">model-finances</text>
+<rect x="352" y="500" width="140.25" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="422.125" y="517.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">plan-go-to-market</text>
+<rect x="352" y="534" width="105.8" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="404.9" y="551.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">raise-capital</text>
+<rect x="24" y="352" width="262" height="109" rx="8" class="zfill zone" stroke-width="1.5"/>
+<circle cx="26" cy="354" r="12" class="bg ln" stroke-width="1.8"/>
+<text x="26" y="359" class="tx" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<text x="44" y="380" class="tx" font-size="15" font-weight="700" text-anchor="start">Review</text>
+<text x="44" y="400" class="mu" font-size="13" font-weight="400" text-anchor="start">Does the strategy still hold?</text>
+<rect x="38" y="415" width="132.45" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="104.225" y="432.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">review-strategy</text>
+<path d="M288 124 L334 124" class="ln" fill="none" stroke-width="2" marker-end="url(#strategy-cycle-arrow)" stroke-linejoin="round"/>
+<path d="M469 280 L469 348" class="ln" fill="none" stroke-width="2" marker-end="url(#strategy-cycle-arrow)" stroke-linejoin="round"/>
+<path d="M336 392 L290 392" class="ln" fill="none" stroke-width="2" marker-end="url(#strategy-cycle-arrow)" stroke-linejoin="round"/>
+<path d="M94 350 L94 282" class="rf" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#strategy-cycle-red)" stroke-linejoin="round"/>
+<path d="M246 350 L378 282" class="rf" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#strategy-cycle-red)" stroke-linejoin="round"/>
+<text x="106" y="320" class="rtx" font-size="13" font-weight="600" text-anchor="start">evidence reopens</text>
+<rect x="704" y="362" width="152" height="76" rx="8" class="host" stroke-width="1.5"/>
+<text x="780" y="390" class="tx" font-size="15" font-weight="700" text-anchor="middle">sdlc</text>
+<text x="780" y="410" class="mu" font-size="13" font-weight="400" text-anchor="middle">product definition</text>
+<text x="780" y="427" class="mu" font-size="13" font-weight="400" text-anchor="middle">by capability</text>
+<path d="M602 418 L700 418" class="ln" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#strategy-cycle-arrow)" stroke-linejoin="round"/>
+<text x="652" y="386" class="tx" font-size="13" font-weight="600" text-anchor="middle">accepted</text>
+<text x="652" y="403" class="tx" font-size="13" font-weight="600" text-anchor="middle">roadmap bets</text>
+<text x="24" y="612" class="tx" font-size="13" font-weight="400" text-anchor="start">Phases come from each strategy skill's metadata. They name outcomes, not a compulsory order.</text>
+<rect x="24" y="632" width="18" height="13" rx="3" class="zfill zone" stroke-width="1.4"/>
+<text x="48" y="643" class="mu" font-size="13" font-weight="400" text-anchor="start">phase</text>
+<rect x="106.4" y="632" width="18" height="13" rx="3" class="act" stroke-width="1.4"/>
+<text x="130.4" y="643" class="mu" font-size="13" font-weight="400" text-anchor="start">activity</text>
+<path d="M203.88 638 L231.88 638" class="ln" fill="none" stroke-width="1.6" marker-end="url(#strategy-cycle-arrow)" stroke-linejoin="round"/>
+<text x="237.88" y="643" class="mu" font-size="13" font-weight="400" text-anchor="start">next</text>
+<path d="M289 638 L317 638" class="rf" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#strategy-cycle-red)" stroke-linejoin="round"/>
+<text x="323" y="643" class="mu" font-size="13" font-weight="400" text-anchor="start">reopens</text>
+<path d="M395.96 638 L423.96 638" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#strategy-cycle-arrow)" stroke-linejoin="round"/>
+<text x="429.96" y="643" class="mu" font-size="13" font-weight="400" text-anchor="start">handoff</text>
+<rect x="502.92" y="632" width="18" height="13" rx="3" class="host" stroke-width="1.4"/>
+<text x="526.92" y="643" class="mu" font-size="13" font-weight="400" text-anchor="start">other plugin</text>
+</svg>

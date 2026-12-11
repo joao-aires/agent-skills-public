@@ -17,6 +17,8 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Design | Implementation preparation | Proposed target, affected software types, seam, alternatives and consequential decisions are understood or blocked | ECR solution design or design proposal, target views, RFC/ADR when independent |
 | Implementation preparation | Implementation | Dependency-ordered increments, verification, migration and rollback are covered | ECR implementation strategy, implementation-preparation reference |
 | Implementation | Testing | Actual change revision, protected behavior, deviations and planned checks are known | Work products, tests, ECR implementation/verification |
+| Review | Implementation | Review findings at the reviewed head, each in the [four-part shape](review-findings.md#the-four-parts) | Findings returned to the implement, test and review loop, fixed and rechecked |
+| Testing | Implementation | [Test](../../test/SKILL.md) findings at the checked revision, each in the [four-part shape](review-findings.md#the-four-parts) | Findings returned to the implement, test and review loop, fixed and rechecked |
 | Implementation | Design (reopen) | Implementation reveals a missing state, an invalid contract or a contradicted premise | Reopened design thread, updated seam, dependent work paused |
 | Testing | Design (reopen) | Observed behavior contradicts the accepted design or an assumption | Updated design proposal, ECR, recheck of dependents |
 | Testing | Deployment | Actual checked behavior, findings, coverage gaps and current-head evidence are available | ECR verification/change review, PR, release readiness |
@@ -26,7 +28,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Postmortem | Planning or design | Learning actions change a requirement, design, control or runbook | Postmortem, action register, ECR/decision update |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
-Cross-cutting activities (`fix`, `improve`, `harden`, `run-dependency-maintenance`) can start at any point and do not require a full lifecycle. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
+The maintenance activities `fix`, `improve` and `harden` also start during delivery when a defect or weakness turns up. So does `run-dependency-maintenance` when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
 
 ## Parallel threads
 
@@ -91,6 +93,18 @@ Each activity states its stopping point in its own words. A return reports it wi
 - **Review** is an activity for code changes: `review` reports standards and spec findings, `test` supplies evidence, and documents are checked by the activity that owns them. It stops at findings; source edits, posting and merge require their own authority.
 - **Release** stops at readiness or the named authorized delivery action.
 - **Run compliance assessment** stops at the assurance assessment.
+
+## Ask before moving on
+
+When an activity finishes its job, it:
+
+1. presents what it wrote and where: the artifact, section or revision, with links or paths;
+2. names the next activity that fits the result, and why;
+3. asks the user whether to continue to that activity or change something in what was just done.
+
+Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+
+**Exception:** `implement`, `test` and `review` run as one loop. Inside it, the activities hand off to each other without asking; the loop asks once the change is verified.
 
 ## Handoff evidence
 

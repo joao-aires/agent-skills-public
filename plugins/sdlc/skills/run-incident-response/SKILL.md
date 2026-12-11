@@ -68,7 +68,7 @@ Classify fact, hypothesis and unavailable information. Missing/sampled telemetry
 
 ## Completion evidence
 
-Deliver impact/severity with policy source, response ownership, current status, timestamped evidence/action ledger, recovery verification or explicit blocker, next update and handover. Report a temporary mitigation as such and retain required follow-up work. Do not claim that a mitigation or recovery proves a durable fix.
+Deliver impact/severity with policy source, response ownership, current status, timestamped evidence/action ledger, recovery verification or explicit blocker, next update and handover. Report a temporary mitigation as such and retain required follow-up work. Do not claim that a mitigation or recovery proves a durable fix. Once the service is stable, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the incident record and where it lives, and ask whether to continue to the next activity, such as `run-postmortem` or a durable repair, or change the record.
 
 ## Composition
 
