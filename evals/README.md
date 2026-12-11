@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 31 cases: 12 in the pull-request gate and 19 nightly. The
+optional judge is advisory. The suite has 33 cases: 12 in the pull-request gate and 21 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.

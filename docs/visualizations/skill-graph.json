@@ -19,7 +19,7 @@
  },
  "generated": {
   "repository": "joao-aires/agent-skills-public",
-  "digest": "98505a39",
+  "digest": "b8639b45",
   "sources": [
    "plugins/*/skills/*/SKILL.md",
    "plugins/sdlc/skills/system/references/catalog.md",
@@ -43,7 +43,7 @@
    "catalog": 80,
    "matrix": 13
   },
-  "mentions": 273,
+  "mentions": 275,
   "isolated_capabilities": 103,
   "linked_capabilities": 36
  },
@@ -2833,7 +2833,7 @@
    "origin": "local",
    "explicit": false,
    "user_invocable": true,
-   "description": "Activity that implements one agreed change or ticket in small verified increments and stops at a pushed change with green checks and every review comment settled. It prepares the work inside the ticket, gets an independent review before pushing, watches the pipeline and resolves review comments. Applies when work is ready to build, a ticket is picked up, the discussion turns from what to build to building it, or someone asks to make the change.",
+   "description": "Activity that implements one agreed change or ticket in small verified increments and stops at a pushed change with green checks and every review comment settled. It prepares the work inside the ticket, writes tests with the code, runs the change locally, loops through testing and an independent review before pushing, watches the pipeline and resolves review comments. Applies when work is ready to build, a ticket is picked up, the discussion turns from what to build to building it, or someone asks to make the change.",
    "connections": [
     "stack",
     "discipline"
@@ -6340,7 +6340,7 @@
    "from": "implement",
    "to": "review",
    "file": "plugins/sdlc/skills/implement/SKILL.md",
-   "line": 56
+   "line": 62
   },
   {
    "from": "improve",
@@ -6838,25 +6838,37 @@
    "from": "test",
    "to": "git-contributions",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 26
+   "line": 22
+  },
+  {
+   "from": "test",
+   "to": "diagnosing-bugs",
+   "file": "plugins/sdlc/skills/test/SKILL.md",
+   "line": 28
+  },
+  {
+   "from": "test",
+   "to": "tdd",
+   "file": "plugins/sdlc/skills/test/SKILL.md",
+   "line": 28
   },
   {
    "from": "test",
    "to": "codebase-design",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 42
+   "line": 34
   },
   {
    "from": "test",
    "to": "artifacts",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 129
+   "line": 100
   },
   {
    "from": "test",
    "to": "project-conventions",
    "file": "plugins/sdlc/skills/test/SKILL.md",
-   "line": 129
+   "line": 100
   },
   {
    "from": "testing-resilience",

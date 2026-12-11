@@ -48,7 +48,8 @@ Use a **compact record** only when all are true: local and reversible; one compo
 What changes, for whom, why and the current status.
 
 ## Change and acceptance
-The implemented behavior, preserved behavior and observable acceptance.
+The implemented behavior, preserved behavior, observable acceptance and how each
+case will be tested.
 
 ## Verification
 What ran, at which revision, with what result and what remains unverified.
@@ -81,6 +82,7 @@ This section owns the requirement ID and acceptance rules for the collection. Th
 
 - Actors and permitted actions, functional behavior, relevant quality, security and operating constraints, denied, partial and failure paths, and compatibility.
 - Named, observable acceptance cases. For each, state the action, the condition, the result a reader can observe and its status. Include the denial or failure path where it affects the promised behavior.
+- Planned verification for each acceptance case, written with the requirements and before implementation: the test level, the journey, the data and the environment that will show it. The [test design](../../../test/references/test-design.md) reference covers the choices. It is a plan; the result belongs in section 6 once the check has run.
 - Open decisions that block readiness, with their owner. Label material requirements accepted, proposed or unknown.
 - A user journey or wireflow when interaction work benefits from it. Do not invent a design mechanism or an arbitrary SLO.
 
@@ -135,7 +137,7 @@ With an SRS, the FR, NFR and DR tables list only the deltas, with an extra `SRS 
 Requirements: R1 <observable behavior>; R2 <failure or denial path>.
 Constraints: <only the applicable dimension with its target or tolerance and observation>.
 Design: <the user-facing or contract obligation, only when one exists>.
-Acceptance: R1 <check at environment/revision → result, evidence>; R2 <...>.
+Acceptance: R1 <planned level, data, environment> → <check at environment/revision → result, evidence>; R2 <...>.
 Open: DEC-001 <decision>, owner <owner>.
 ```
 
@@ -169,7 +171,7 @@ Acceptance maps to requirement IDs, not the reverse. Each acceptance row cites t
 ### 6. Verification and release
 
 - What was actually exercised, at which revision or target, in which environment, with the exact command or scenario, the observed result and the evidence path.
-- Failed, skipped, unavailable and blocked checks. Variance from the proposed design. Material review findings. Remaining risk.
+- Failed, skipped, unavailable and blocked checks. Test findings returned to implementation, with each repair revision and re-test result. Variance from the proposed design. Material review findings. Remaining risk.
 - Documentation reconciliation, including the standing-document updates listed in section 7, and release or readiness versus the actual deployed state.
 - Links to CI, review and run evidence and the PR. A green build is not proof of user-visible behavior.
 - A CI run, test report or PR check may be the evidence authority. Link it; do not create a Markdown copy unless the project already uses one.
@@ -212,7 +214,7 @@ A section is complete when a reader who was not in the conversation can answer i
 | --- | --- |
 | Overview | What is changing, what state is it in, what is the next action, and who owns it? |
 | Problem and scope | What is broken or missing today, for whom, and what is deliberately excluded? |
-| Requirements | Which affected areas and requirement IDs apply, what observable outcomes will be accepted including denial and failure, and which are still open? |
+| Requirements | Which affected areas and requirement IDs apply, what observable outcomes will be accepted including denial and failure, how each will be tested, and which are still open? |
 | Solution design | What exists today at which revision, what is proposed, what alternatives were rejected and why, and what can fail? |
 | Implementation strategy | In what order will this be delivered, what depends on what, and how will each increment be checked? |
 | Verification | What command or scenario ran, where, at which revision, what was observed, and what remains unverified? |
