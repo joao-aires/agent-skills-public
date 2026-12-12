@@ -89,7 +89,7 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('Design validation', text)
 
     def test_documentation_states_software_type_is_not_metadata(self):
-        text = (ROOT / 'docs/metadata.md').read_text()
+        text = (ROOT / 'docs/maintainer-reference.md').read_text()
         self.assertIn('software type is not skill metadata', text.lower())
         self.assertIn('software_type', text)
 
@@ -98,22 +98,25 @@ class DesignSystemTests(unittest.TestCase):
         self.assertIn('software-types.md', readme)
         self.assertIn('design-proposal.md', readme)
         self.assertIn('engagement-state.md', readme)
-        guide = (ROOT / 'docs/sdlc.md').read_text()
+        guide = (ROOT / 'docs/reference.md').read_text()
         self.assertIn('software-types.md', guide)
         self.assertIn('design-proposal.md', guide)
 
     def test_metadata_has_no_guide_kind(self):
-        text = (ROOT / 'docs/metadata.md').read_text()
+        text = (ROOT / 'docs/maintainer-reference.md').read_text()
         for kind in ('system', 'activity', 'method', 'workflow', 'reference'):
             with self.subTest(kind=kind):
                 self.assertIn(f'`{kind}`', text)
         self.assertNotIn('`kind: guide`', text)
         self.assertIn('artifact catalog', text.lower())
 
-    def test_skill_map_counts_skills_and_points_at_the_catalog(self):
-        text = (ROOT / 'docs/skills-map.md').read_text()
-        expected = len(list((ROOT / 'plugins').glob('*/skills/*/SKILL.md')))
-        self.assertIn(f'{expected} skills', text)
+    def test_reference_lists_every_skill_and_points_at_the_catalog(self):
+        text = (ROOT / 'docs/reference.md').read_text()
+        skills = list((ROOT / 'plugins').glob('*/skills/*/SKILL.md'))
+        self.assertIn(f'{len(skills)} skills in', text)
+        for path in skills:
+            with self.subTest(skill=path.parent.name):
+                self.assertIn(f'/skills/{path.parent.name}/SKILL.md)', text)
         self.assertIn('artifacts/references/catalog.md', text)
         self.assertNotIn('guide-adr', text)
 

@@ -92,6 +92,15 @@ def check_svg_xml(root):
     return errors
 
 
+RETIRED_NAMES = "scripts/retired-skill-names.txt"
+
+
+def retired_names(root):
+    """Old skill names from the maintained list that backs the CHANGELOG migration notes."""
+    lines = (root / RETIRED_NAMES).read_text().splitlines()
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
 def check_links(root):
     errors, checked = [], 0
     documents = maintained_documents(root)
@@ -103,19 +112,13 @@ def check_links(root):
                 errors.append(f"{document.relative_to(root)}: missing {value}")
             elif fragment and target.suffix == ".md" and unquote(fragment) not in anchors(target.read_text()):
                 errors.append(f"{document.relative_to(root)}: missing heading {value}")
-    # Migration is the maintained rename map. Historical selection notes are exempt.
-    migration = (root / "docs/migration.md").read_text()
-    old_names = set()
-    for row in migration.splitlines():
-        if row.startswith("| `") or row.startswith("| Standalone `"):
-            old_names.update(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`", row.split("|")[1]))
     current = {p.parent.name for p in root.glob("plugins/*/skills/*/SKILL.md")}
-    retired = old_names - current
+    retired = retired_names(root) - current
     # These nouns remain valid artifact or concept names after their former
     # skill was renamed or merged. Link resolution still catches stale paths.
-    # "develop" and "refine" are also ordinary verbs, and "design-system" is the
-    # common UI term for a component and token library.
-    word_names = {"develop", "refine", "design-system"}
+    # "develop", "refine", "improve" and "harden" are also ordinary verbs, and
+    # "design-system" is the common UI term for a component and token library.
+    word_names = {"develop", "refine", "improve", "harden", "design-system"}
     ambiguous = {"runbook", "postmortem", "observability", "data-recovery", "dependencies", "production-readiness",
                  *word_names}
     for asset in sorted((root / "docs/images").glob("*.svg")):
@@ -125,10 +128,10 @@ def check_links(root):
                 errors.append(f"{asset.relative_to(root)}: obsolete skill name {old}")
 
     for document in documents:
-        if document.name in {"migration.md", "maintainer-reference.md"}:
+        if document.name == "maintainer-reference.md":
             continue
-        # Decision records and the changelog are history: they name what changed.
-        if document == root / "CHANGELOG.md" or (root / "docs/decisions") in document.parents:
+        # The changelog is history: its migration notes name what changed.
+        if document == root / "CHANGELOG.md":
             continue
         body = prose(document.read_text())
         # External primary-source URLs may contain legacy names as URL path
@@ -146,8 +149,8 @@ def check_links(root):
             if re.search(pattern, prose_without_urls, re.I):
                 errors.append(f"{document.relative_to(root)}: obsolete skill name {old}")
         for old in sorted(retired - ambiguous):
-            # Catch skill identities in prose as well as backticks. The migration
-            # table is the authority; ordinary words like "interaction design"
+            # Catch skill identities in prose as well as backticks. The retired-names
+            # list is the authority; ordinary words like "interaction design"
             # are not themselves obsolete names.
             if re.search(r"(?<![\w-])" + re.escape(old) + r"(?![\w-])", prose_without_urls, re.I):
                 errors.append(f"{document.relative_to(root)}: obsolete skill name {old}")

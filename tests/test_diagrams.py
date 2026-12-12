@@ -70,23 +70,21 @@ class DiagramTests(unittest.TestCase):
         core, disciplines = Model().core_plugins()
         self.assertEqual(len(core) + len(disciplines), generic)
 
-    def test_review_is_drawn_as_the_gate_after_implementation(self):
+    def test_review_is_the_gate_after_implementation(self):
         model = Model()
         self.assertEqual(model.gate('review'), 'review')
-        cycle = DIAGRAMS['lifecycle-cycle'].render()
-        self.assertNotIn('>implement, review<', cycle)
-        self.assertIn('>gate: closes implementation before merge<', cycle)
         model.skills = dict(model.skills, review=dict(model.skills['review'], phase='testing'))
         with self.assertRaises(ValueError):
             model.gate('review')
 
     def test_maintenance_activities_are_drawn_under_maintenance(self):
         maintenance = Model().phase_activities('maintenance')
-        for name in ('fix', 'improve', 'harden', 'run-dependency-maintenance', 'run-product-feedback-analysis',
-                     'run-compliance-assessment'):
+        for name in ('run-quality-review', 'run-security-review', 'run-dependency-maintenance',
+                     'run-product-feedback-analysis', 'run-compliance-assessment'):
             self.assertIn(name, maintenance)
+        self.assertNotIn('fix', maintenance)
+        self.assertIn('fix', Model().phase_activities('implementation'))
         self.assertEqual(Model().phase_activities('cross-phase'), [])
-        self.assertNotIn('Any phase', DIAGRAMS['lifecycle-cycle'].render())
 
     def test_strategy_cycle_lists_every_strategy_activity_by_its_phase(self):
         model = Model()
@@ -102,6 +100,38 @@ class DiagramTests(unittest.TestCase):
     def test_business_strategy_is_not_drawn_as_an_activity(self):
         for name, diagram in DIAGRAMS.items():
             self.assertNotIn('business-strategy', diagram.render(), name)
+
+
+
+
+class ScenarioTests(unittest.TestCase):
+    def test_scenarios_follow_the_work_type_routes(self):
+        import figures
+        model = Model()
+        data = model.work_types()
+        steps = [('maintenance', 'support report', 'signal'), ('planning', 'intake', 'bug'),
+                 ('planning', 'plan', 'tickets')]
+        with self.assertRaises(ValueError):
+            figures.check_scenario(model, data, 'bad', ('bug',), steps)
+        with self.assertRaises(ValueError):
+            figures.check_scenario(model, data, 'bad', ('bug',), [('testing', 'fix', 'repair')])
+        figures.check_scenario(model, data, 'ok', ('bug',), [('implementation', 'fix', 'repair')])
+
+    def test_cycle_draws_one_ring_per_work_type(self):
+        cycle = DIAGRAMS['work-type-cycle'].render()
+        for work_type in Model().work_types()['work_types']:
+            self.assertIn(f'>{work_type["name"]}<', cycle)
+
+    def test_lifecycle_ring_follows_the_work_type_data(self):
+        model = Model()
+        data = model.work_types()
+        ring = DIAGRAMS['lifecycle-ring'].render()
+        self.assertIn(f'>Work types (4 of {len(data["work_types"])})<', ring)
+        for work_type in ('epic', 'feature', 'bug', 'incident'):
+            self.assertIn(f'>{work_type}<', ring)
+        for phase in data['phases']:
+            self.assertIn(f'>{phase.capitalize()}<', ring)
+            self.assertIn(f'>{model.phase_document(phase)}<', ring)
 
 
 if __name__ == '__main__':

@@ -3,10 +3,12 @@ name: analyze
 description: >-
   Activity that turns a request, brief, ticket or conversation into testable requirements with
   stable IDs and observable acceptance, written to the software requirements specification or
-  the ECR requirements section. Elicit mode draws out uncertain needs through interviews or
-  questionnaires; synthesize mode writes up what was already agreed. Applies when the
-  discussion turns to what a feature must do, who may do what, edge cases, failure behavior,
-  acceptance criteria or quality targets, or a ready ticket still has loose requirements.
+  the ECR requirements section. It builds the SRS for a new area, edits it in place for a
+  change, or runs a light check that reproduces a bug, names the requirement it violates and
+  records "no requirement impact". Elicit mode draws out uncertain needs; synthesize mode
+  writes up what was already agreed. Applies when the discussion turns to what a feature must
+  do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, a
+  milestone needs its requirements, or a ready ticket or bug report still has loose ones.
 user-invocable: true
 metadata:
   kind: activity
@@ -31,6 +33,14 @@ When analyze takes over, say so: name the change as the focus, the document and 
 
 The [ECR reference](../artifacts/references/types/ecr.md#requirement-ids) owns the requirement ID and acceptance rules for both. Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and read [project-conventions](../project-conventions/SKILL.md) for project constraints. When the next contributor needs a ticket, use the [issue reference](../artifacts/references/types/issue.md).
 
+## Follow the route's depth
+
+The request's [work type](../system/references/work-types.md) sets how deep analysis goes, and the accepted documents set the mode:
+
+- **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone.
+- **Change.** The SRS covers the area. Find the requirement IDs the change adds or alters, edit them in place in the same pull request as the code, and list each edit in the ECR.
+- **Light check.** The route asks only for confirmation, as for a bug or an improvement. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. Real impact goes back to `intake` to reclassify the request.
+
 ## Choose the mode
 
 | Mode | Use when | Read |
@@ -40,7 +50,7 @@ The [ECR reference](../artifacts/references/types/ecr.md#requirement-ids) owns t
 
 Say which mode you are using. A request can start in synthesize mode and switch to elicit mode for one open area. When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence and link its findings, limits and open questions instead of re-deriving them.
 
-If the conversation settled a technical design rather than behavior, it becomes a design record through `design` in its Decide mode, not a requirements set. If outcome, scope or priority is still open, that is `plan` work.
+If the conversation settled a technical design rather than behavior, it becomes a design record through `design` in its Decide mode, not a requirements set. If outcome, scope or priority is still open, that is `define` work.
 
 ## Establish the change
 
@@ -75,7 +85,7 @@ Return one disposition:
 - **Ready for implementation.** Also, the design choices that change that behavior are settled.
 - **Needs decisions.** Name the exact choice, why dependent work waits for it, its owner and the independent work that can continue.
 
-Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the requirements and where they live, and ask whether to continue to the next activity or change them. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `plan` when scope or priority turned out to be open.
+Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the requirements and where they live, and ask whether to continue to the next activity or change them. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `define` when scope or priority turned out to be open.
 
 ## Composition
 

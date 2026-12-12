@@ -21,7 +21,7 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 
 Security design decides where trust changes, who may do what, which data may move and what happens under abuse. It is not a checklist applied after the architecture is settled. Read the feature, architecture, accepted data flows and prior decisions. Name the valuable data or action, the actors, each entrypoint, and the boundary this change creates or moves.
 
-[Security in design](../software-architecture/references/security.md) owns the design constraints and routes security questions. This method owns the in-depth design. Scoped remediation belongs to [harden](../harden/SKILL.md), credential lifecycle and vulnerability operations to [run-security-maintenance](../run-security-maintenance/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md). Compliance is not a security outcome, and a provider attestation describes the provider.
+[Security in design](../software-architecture/references/security.md) owns the design constraints and routes security questions. This method owns the in-depth design. Finding weaknesses in existing code belongs to [run-security-review](../run-security-review/SKILL.md), which raises them as work items, credential lifecycle and vulnerability operations to [run-security-maintenance](../run-security-maintenance/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md). Compliance is not a security outcome, and a provider attestation describes the provider.
 
 ## Trace what crosses the boundary
 
@@ -51,6 +51,10 @@ Identify what an attacker, a careless client or a runaway integration can make h
 
 Read [threat and abuse](references/threat-and-abuse.md) for abuse cases, hostile input, authority confusion, resource exhaustion and the checks that distinguish a control from a claim. Use [OWASP threat modeling](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) and the relevant cheat sheet for the actual risk. A few documented abuse cases often suffice for a small feature; an exhaustive audit is a different job.
 
+## Remediate a known weakness
+
+When `design` or `implement` takes on a weakness raised by a security review, start from its threat path, not from the symptom a scanner named. Fix it at the component that owns the protection: the server operation, the data layer or the policy that every route crosses. A hidden control or a rejected frontend action does not protect the underlying operation. Verify both the legitimate operation and the attempt that must fail, including ownership or tenant denial, invalid input and secret handling, and update the security and privacy design when the boundary or a control changes.
+
 ## Verify and keep the design connected
 
 Exercise the behaviors that settle the design:
@@ -60,7 +64,7 @@ Exercise the behaviors that settle the design:
 - Missing configuration, hostile input and a necessary provider outage.
 - Stale caches and existing sessions against the accepted revocation window.
 
-Translate concrete risks into focused checks rather than a generic security test list. Use [security diff review](../harden/references/security-diff-review.md) for an affected change and available supply-chain auditing expertise for dependency risk. An unassessable result is not a clean bill of health. Choose further specialist tools only when their scope matches the application and the request.
+Translate concrete risks into focused checks rather than a generic security test list. Use [security diff review](../run-security-review/references/security-diff-review.md) for an affected change and available supply-chain auditing expertise for dependency risk. An unassessable result is not a clean bill of health. Choose further specialist tools only when their scope matches the application and the request.
 
 Keep architecture, data-flow, retention and decision notes synchronized with the change. Record what was checked, what changed and what remains uncertain. Do not label an application secure or compliant because scans pass. Hand live incident impact to [run-incident-response](../run-incident-response/SKILL.md), implementation changes to the relevant activity, and unresolved risk to a named owner with a review point.
 

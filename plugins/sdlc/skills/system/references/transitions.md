@@ -9,7 +9,9 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | From | To | Entry evidence | Output / artifact |
 | --- | --- | --- | --- |
 | Setup / foundations | Planning | Working context, commands, artifact home map and accepted constraints are discoverable | README, project instructions, artifact home map, ECR workspace pointer |
-| Planning | Requirements or investigation | Outcome, scope, feasibility and next decision are clear or linked | ECR problem/scope, PRD or roadmap link, investigation issue |
+| Product definition | Project planning | The PRD is accepted: outcome, scope, non-goals, first slice and milestone order | PRD |
+| Project planning | Requirements | A rough milestone plan names the milestone in focus and its entry criteria | Project plan, PRD |
+| Design | Project planning | The milestone's design is accepted; readiness and tickets are next | SDD sections, ADRs, design spec, project plan |
 | Requirements | Design | Actors, permissions, behavior, quality constraints and observable acceptance are sufficient | ECR requirements and acceptance, or a decision blocker |
 | Requirements | Design (parallel) | A material design question can be explored while requirements settle; the open requirement is named | Parallel threads, provisional design options, open decision |
 | Design | Design validation | The chosen direction still carries material uncertainty about behavior, feasibility or quality | Validation evidence, revised option or explicit limit |
@@ -25,10 +27,11 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Deployment | Maintenance | Actual artifact, target, gates, rollout/recovery and observed state are separated | Release note, deployment record, runbook/SLO updates |
 | Maintenance | Incident or improvement | A signal, user impact or review finding warrants action | Incident record, operations review, change proposal |
 | Incident | Recovery and postmortem | Impact is stabilized and evidence is preserved | Recovery evidence, incident record, postmortem draft |
-| Postmortem | Planning or design | Learning actions change a requirement, design, control or runbook | Postmortem, action register, ECR/decision update |
+| Postmortem | Intake | Learning actions change a requirement, design, control or runbook; an emergency fix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
+| Design (spike) | Intake | The spike's question is answered in an accepted ADR, design section or research note | The document and the new work items it implies; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
-The maintenance activities `fix`, `improve` and `harden` also start during delivery when a defect or weakness turns up. So does `run-dependency-maintenance` when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
+Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
 
 ## Parallel threads
 
@@ -82,13 +85,14 @@ Do not let an aside silently change the phase. If it changes a design premise, s
 
 Each activity states its stopping point in its own words. A return reports it with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`.
 
-- **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected.
-- **Plan** stops at the requested planning result: a decision to proceed, investigate or defer, milestones, a readiness answer or a breakdown into tickets.
+- **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected. A ready outcome carries the work type and its route.
+- **Define** stops at an accepted PRD, or a proposed one with named open decisions.
+- **Plan** stops at the requested planning result: milestones, a readiness answer or a breakdown into tickets.
 - **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.
 - **Design** stops when the target is accepted, limited or blocked; it does not implement.
 - **Design validation** stops at validated, limited or blocked; it does not become implementation verification.
 - **Implementation preparation** stops at the breakdown when that is the request.
-- **Implement** stops at a pushed change with green checks and every review comment settled. **Fix** and **harden** include the authorized code, checks and commits within their flow. None of them silently merges, deploys or publishes.
+- **Implement** stops at a pushed change with green checks and every review comment settled. **Fix** includes the authorized code, checks and commits within its flow. **Run quality review** and **run security review** stop at work items and change no code. None of them silently merges, deploys or publishes.
 - **Test** stops at the verification result and evidence gaps.
 - **Review** is an activity for code changes: `review` reports standards and spec findings, `test` supplies evidence, and documents are checked by the activity that owns them. It stops at findings; source edits, posting and merge require their own authority.
 - **Release** stops at readiness or the named authorized delivery action.

@@ -32,11 +32,14 @@ The envelope is not a new artifact type. Record it in the change record or the p
 
 | From | To | Handoff content | May be assembled from |
 | --- | --- | --- | --- |
-| Intake | Requirements / Implementation | Outcome `ready`, classification, shaped ticket, risk tier, sources cited, open questions | Issue or tracker ticket, PRD, SRS IDs |
-| Planning | Requirements | Outcome, first useful slice, feasibility, constraints, next decision | PRD/roadmap, ECR overview, research report, product feedback analysis |
+| Intake | Requirements / Implementation | Outcome `ready`, work type, mode, route, shaped ticket, risk tier, sources cited, open questions | Issue or tracker ticket, PRD, SRS IDs |
+| Intake | Product definition | A request too large for one ticket, classified as an epic, with its source and the decision it needs | Issue or tracker ticket, roadmap bet, strategy brief |
+| Product definition | Project planning | Accepted PRD: outcome, audience, scope and non-goals, first slice, milestone order, open decisions and owners | PRD, research report, product feedback analysis |
+| Project planning | Requirements | The milestone in focus, its outcome and entry criteria, the PRD sections it rests on | Project plan, PRD |
 | Project planning | Implementation | Milestone readiness answer, ticket in the work-order shape with SRS IDs, design sections, screens, acceptance, dependencies and risk tier | Project plan, issue or tracker ticket |
 | Requirements | Design | Actors and permissions, behavior, observable acceptance, constraints, open decisions | SRS or ECR requirements/acceptance, PRD, issue, research report, product feedback analysis |
 | Requirements analysis | Implementation | Requirement IDs ready for implementation, acceptance, the settled design choices they depend on, test seam | SRS or ECR requirements, issue |
+| Design | Project planning | The milestone's accepted SDD sections, ADRs, screens and interfaces, ready for the readiness check and tickets | SDD, ADRs, design spec, API specification |
 | Design | Implementation preparation | Decision, affected components and types, alternatives, linked design artifacts, seam, validation, start/blocked | Design proposal, design specification, data model, C4/sequence/state views, RFC/ADR |
 | Implementation preparation | Implementation | Ordered increments, dependencies, verification per slice, migration and rollback | ECR implementation strategy, implementation-preparation reference, issue |
 | Implementation | Testing | Actual revision, changed behavior, protected behavior, planned checks, deviations | Code/tests, ECR implementation/verification, PR |
@@ -46,7 +49,8 @@ The envelope is not a new artifact type. Record it in the change record or the p
 | Deployment | Maintenance | Target, rollout, recovery, signals, runbook/SLO updates, observed state | Release note, deployment record, runbook, signal contract |
 | Maintenance | Incident / learning | Impact, response, recovery evidence, open questions | Incident record, operations review, runbook |
 | Incident | Postmortem | Timeline, impact, response, recovery, preserved evidence | Incident record, logs/signals, runbook |
-| Postmortem | Planning / design | Causal analysis, actions, changed assumptions, owners | Postmortem, action register, ECR/decision |
+| Postmortem | Intake | Causal analysis, actions as follow-up work items, changed assumptions, owners; the backfilled ECR of an emergency fix | Postmortem, action register, ECR/decision |
+| Design | Intake | For a spike: the accepted answer and the new work items it implies | ADR, SDD section, research report |
 | Any reopen | Earlier phase | What changed, invalidated premise, dependent work, pause/authority | Design proposal/ECR/decision, verification evidence |
 
 ## What each handoff must make visible

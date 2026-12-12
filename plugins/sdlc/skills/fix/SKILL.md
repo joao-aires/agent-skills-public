@@ -4,22 +4,24 @@ description: >-
   Activity that repairs reported incorrect behavior and stops at a verified source change with
   its evidence: the intended behavior established, the defect reproduced, a focused repair and
   the original failure path checked. Applies when someone reports a bug, an error or a
-  regression, behavior differs from what was intended, or an incident needs a durable code
-  repair.
+  regression, behavior differs from what was intended, an incident needs a durable code repair,
+  or an emergency fix must ship to restore service.
 user-invocable: true
 metadata:
   kind: activity
   domain: development
-  phase: maintenance
+  phase: implementation
   scope: generic
   invocation: both
 ---
 
 # Fix a defect
 
-Repair a defect from reproduction through verified repair, and stop at the requested source change with its evidence. Use this repair method when a source change is authorized. Fixing is corrective maintenance, and it also starts during delivery when a defect turns up.
+Repair a defect from reproduction through verified repair, and stop at the requested source change with its evidence. Use this repair method when a source change is authorized. Fixing is corrective change (ISO/IEC 14764) and sits in implementation, whether the defect was reported from operation or turned up during delivery.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Confirm the requested stopping point and scope. For an active service incident, use available run-incident-response expertise for impact, mitigation and recovery.
+
+**Route.** Fix is the implementation step of the bug and emergency-fix [work types](../system/references/work-types.md): for a bug it reuses the reproduction and impact check from the light analysis and design, and for an emergency fix it ships first and leaves the ECR for `intake` to backfill.
 
 1. Establish intended behavior from the report, existing contracts, decisions and affected callers. Separate observations from hypotheses. Use [defect diagnosis](../diagnosing-bugs/SKILL.md) to reproduce the failure and test the likely cause. If reproduction is unavailable, record the evidence and limits before proposing a repair.
 2. Choose a focused correction. Use [minimal change](../system/references/minimal-change.md) for the smallest correct repair; it does not excuse missing safety or evidence. Trace which existing paths use the changed condition or state transition, including what happens after errors, retries or cancellation when applicable. Preserve behavior that the request leaves in scope. Use relevant design expertise when the repair changes a contract, state transition or boundary. Apply [implementation preparation](../system/references/implementation-preparation.md) when ordering work or verification needs care.

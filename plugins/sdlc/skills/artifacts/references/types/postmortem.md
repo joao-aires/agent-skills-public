@@ -68,7 +68,7 @@ Be blameless: explain the information and controls available to responders at th
 - Separate confirmed impact from plausible exposure, and customer impact from response duration.
 - Define each action with an observable completion criterion and a causal rationale that ties it to the pathway.
 - Take the timeline from the incident record and link it. Do not rewrite it to fit the conclusion.
-- Link the source incident, evidence, affected [runbooks](runbook.md) and related incidents. Actions that change the system become tracked work through `plan`; runbook gaps go back to the runbook.
+- Link the source incident, evidence, affected [runbooks](runbook.md) and related incidents. Actions that change the system become work items through `intake`; runbook gaps go back to the runbook.
 
 Common failures:
 

@@ -1,6 +1,6 @@
 # SDD current-state mapping: discovering the implemented system
 
-This companion to the [software design description](sdd.md) covers current-state discovery: how to find out what the system actually does before writing or refreshing its current sections. Read it when `setup`, `improve` or another activity documents an existing system, or when a recurring review refreshes the SDD against a new revision.
+This companion to the [software design description](sdd.md) covers current-state discovery: how to find out what the system actually does before writing or refreshing its current sections. Read it when `setup`, `run-quality-review` or another activity documents an existing system, or when a recurring review refreshes the SDD against a new revision.
 
 A useful map answers what users do, which components take part, what must work, who owns it and where the evidence lives. A catalogue of repository names does not answer those questions.
 

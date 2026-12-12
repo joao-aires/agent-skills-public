@@ -1,205 +1,41 @@
 # SDLC plugin: activities, artifacts and evidence
 
-The `sdlc` plugin is the default Conditor bundle. It carries the activities that take a product from an incoming request through requirements, design, implementation, verification, release and operation, together with the two shared skills that hold its models: `system` for how work moves and `artifacts` for what work leaves behind. It does not carry business strategy, writing craft, diagrams or stack-specific expertise; other plugins provide those.
+The `sdlc` plugin is the default Conditor bundle. It takes a product from an incoming request through requirements, design, implementation, verification, release and operation. It does not carry business strategy, writing craft, diagrams or stack-specific expertise; other plugins provide those. The [concepts page](https://github.com/joao-aires/agent-skills-public/blob/main/docs/concepts.md) explains the model and the [reference page](https://github.com/joao-aires/agent-skills-public/blob/main/docs/reference.md) lists phases, routes, documents and homes.
 
-The model that applies across every plugin (activity, artifact and evidence; kinds of skill; how skills load and connect; authority) is on the [concepts page](https://github.com/joao-aires/agent-skills-public/blob/main/docs/concepts.md). This README covers only what `sdlc` adds.
+## Skills
 
-## Purpose
+Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes, stopping points, transitions, [engagement state](skills/system/references/engagement-state.md), delegation, composition and fallback, authority, the greenfield path, run review and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
 
-Use `sdlc` when a coding agent should do scoped engineering work and leave records the next person can trust. Each activity states its outcome and stopping point, writes to a named document, and reports the evidence it gathered and what it did not check. Strategy work before the SDLC belongs to the `strategy` plugin; technical depth for a chosen stack comes from the stack plugins, found by capability.
-
-## Conceptual model
-
-| Concept | Question it answers | Owner |
-| --- | --- | --- |
-| Activity | What work is requested, and where does it stop? | [`system`](skills/system/SKILL.md) and the [activity catalog](skills/system/references/catalog.md) |
-| Artifact | What durable output is produced, and what must it contain? | [`artifacts`](skills/artifacts/SKILL.md) and the [artifact catalog](skills/artifacts/references/catalog.md) |
-| Standing document or change record | Does it describe the whole product or one change? | [Artifact catalog](skills/artifacts/references/catalog.md#standing-documents-and-change-records) |
-| Plane | What is the artifact's primary role? | [Artifact model](skills/artifacts/references/model.md) |
-| Home | Where does the authoritative copy live? | [Artifact homes](skills/artifacts/references/homes.md) |
-| Relation | How does one artifact depend on another? | [Artifact model](skills/artifacts/references/model.md) |
-| Software type | What kind of component is being designed? | [Software types](skills/artifacts/references/software-types.md) |
-| Engagement state | Which thread has focus, which are open, what was reopened? | [Engagement state](skills/system/references/engagement-state.md) |
-| Evidence | What supports the claim, and what is still unverified? | [Quality bar](skills/artifacts/references/quality-bar.md) and [assurance](skills/artifacts/references/assurance.md) |
-
-### Activities
-
-An activity has the same explicit shape every time.
-
-| Field | Question |
+| Group | Activities |
 | --- | --- |
-| Intent | What outcome does the requester want? |
-| Entry conditions | What must be known or decided first? |
-| Output | What does the requester have afterward? |
-| Stopping point | Where does the activity deliberately stop? |
-| Authority | What may it read, write, publish, merge or deploy? |
-| Artifacts | Which types does it produce or read? |
-| Supporting methods | Which disciplines may deepen the work? |
-| Evidence | What shows it is complete? |
-| Transitions | What can follow, and what must not start silently? |
+| Enter and plan | `intake` (work type, mode, risk tier and route), `setup` (foundations and the artifact home map), `define` (an accepted PRD), `plan` (milestones, readiness and tickets for an epic) |
+| Define and build | `analyze` (testable requirements), `design` (an accepted decision before code), `implement` (a pushed, verified change), `fix` (a verified repair) |
+| Verify and ship | `review`, `test`, `release`, `run-production-readiness-review` |
+| Operate and improve | `run-quality-review` and `run-security-review` (work items, no code changes), `run-incident-response`, `run-postmortem`, `run-operations-review`, `run-dependency-maintenance`, `run-security-maintenance`, `run-compliance-assessment`, `run-product-feedback-analysis` |
 
-[Transitions](skills/system/references/transitions.md) and the [phase handoff matrix](skills/system/references/handoff.md) own what moves between activities. [Authority](skills/system/references/authority.md) owns action scope and unattended work. [Project fit](skills/system/references/project-fit.md) keeps the work proportionate.
+The [activity catalog](skills/system/references/catalog.md) owns each activity's result and stopping point.
 
-### Artifacts
-
-An artifact is a durable, addressable unit of intent, knowledge, implementation or evidence. Each one has an identity, a type, a primary plane, a home, an authority, a maturity, a reader, a contract, relations, evidence, a freshness trigger and an access boundary. The [artifact model](skills/artifacts/references/model.md) defines each field.
-
-Two sets matter most:
-
-- **Standing documents** describe the product: PRD, software requirements specification, software design description (arc42), API specification, security and privacy design, test plan, UX/UI design specification, ADRs, project plan and the developer guide. Each starts proposed and becomes accepted. For a new product they are written per milestone, not all up front.
-- **Change records** describe one change: the ECR, issue, pull request and release note. The ECR points at requirement IDs and design sections instead of restating them, and updates the standing documents it affects.
-
-There are no topic documents. A permission model or an ontology is a section of one of the standing documents.
-
-### Planes
-
-A plane is the artifact's primary role, not a storage location.
-
-| Plane | Role | Example artifacts |
-| --- | --- | --- |
-| Intent | Why and what to pursue | PRD, SRS, roadmap, product feedback analysis |
-| Coordination | Track a change, its decisions and evidence | ECR, research report, RFC, issue, PR, project plan |
-| System knowledge | Explain the system | Software design description, API specification, data model, ADRs, runbooks |
-| Implementation | Build and verify the system | Code, tests, migrations, configuration |
-| Delivery and operations | Release and operate | Release notes, deployment records, incidents, postmortems |
-| Entry and knowledge | Help someone start or learn | README, developer guide, tutorials, glossary |
-
-An artifact has one primary plane and may relate to others. A PR is coordination first and delivery evidence second; a test suite is implementation first and verification evidence second.
-
-### Homes
-
-A home is where the authoritative copy lives, and it is separate from the plane. The same type can move homes without changing its contract. Each project records its homes in a repository artifact home map: a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`. For each type the map names the home, the owner, the update trigger and the access boundary. `setup` establishes or verifies the map; the phase activities read it. A missing map is a project-foundation gap, not a reason to pick an arbitrary `docs/` path.
-
-### The artifact graph
-
-Relations use a fixed vocabulary: `derives_from`, `informs`, `decides`, `proposes`, `implements`, `verifies`, `documents`, `projects`, `supersedes`, `releases` and `operates`. Read each line as "subject relation object".
-
-```text
-ECR                  ──derives_from──▶ PRD, SRS requirement IDs
-RFC, design proposal ──proposes──────▶ the design for the ECR
-ADR                  ──decides───────▶ a choice the ECR and SDD depend on
-issue, PR            ──projects──────▶ the ECR, for a tracker or reviewer
-code, tests          ──implements────▶ the accepted change in the ECR
-CI and runtime data  ──verifies──────▶ the behavior the ECR claims
-SDD, runbook         ──documents─────▶ the implemented system
-release note         ──releases──────▶ the change to a target
-```
-
-The ECR is the working record of a change, but every node is an artifact with its own authority and evidence. Code and tests are not appendices to the ECR, and repository documents are not copies of it.
-
-### Requirements on an artifact
-
-| Layer | Examples | Owner |
-| --- | --- | --- |
-| Functional | Purpose, authority, required sections, status, evidence, relations, update rules | The type reference and the domain method |
-| Shared floor | Self-contained context, readable structure, resolvable links, render fidelity, one authority | [Quality bar](skills/artifacts/references/quality-bar.md) |
-| Writing craft | Reader modeling, explanation, examples, precision, navigation | Writing-craft expertise, such as the `documentation` plugin |
-
-A type reference states what the artifact must achieve. Craft guidance teaches how to achieve it. There is no universal template: a PRD, an ADR and a runbook have different functional requirements.
-
-## Responsibilities
-
-The [activity catalog](skills/system/references/catalog.md) owns default results and stopping points, and the [artifact catalog](skills/artifacts/references/catalog.md) owns types. The tables below locate each skill.
-
-### Shared models
-
-| Skill | Owns |
-| --- | --- |
-| [system](skills/system/SKILL.md) | Activity selection, stopping points, transitions, engagement state, delegation and dispatch, composition and fallback, authority, project fit, the greenfield foundation path, run review and the factory ports |
-| [artifacts](skills/artifacts/SKILL.md) | The artifact model, planes, relations and homes; one reference per type with its contract, guide and example; software types; the quality bar and assurance |
-
-### Activities
-
-| Activity | Owns |
-| --- | --- |
-| `intake` | The outcome for one incoming request or ticket: ready, needs clarification, escalated, deferred or rejected, with a risk tier |
-| `setup` | Project foundations, commands and the artifact home map |
-| `plan` | Milestones with entry and exit criteria, milestone readiness, tickets in the work-order shape, or a decision to proceed, investigate or defer |
-| `analyze` | Testable requirements and observable acceptance in the SRS or ECR, by elicitation or synthesis |
-| `design` | Options and an accepted, limited or blocked design decision before code |
-| `implement` | A pushed change for one ticket, with green checks and every review comment settled |
-| `review` | Standards and spec findings for a code change, depth set by the risk tier |
-| `test` | Checks, observations, results and coverage gaps |
-| `release` | A prepared readiness assessment or an authorized delivery |
-| `run-production-readiness-review` | A scoped readiness verdict or precise gaps |
-| `fix` | A diagnosed, verified repair and handoff |
-| `improve` | Prioritized findings or a focused implementation for an explicit objective |
-| `harden` | Scoped security and privacy fixes and residual risk |
-| `run-dependency-maintenance` | Per-item compatibility evidence and disposition for updates |
-| `run-incident-response` | A stabilized service with evidence and handover |
-| `run-security-maintenance` | Verified rotation, revocation or patched targets |
-| `run-operations-review` | Prioritized operational findings and bounded actions |
-| `run-postmortem` | A reviewed postmortem with verified actions |
-| `run-product-feedback-analysis` | Scoped product evidence, findings and the next decision from existing feedback |
-| `run-compliance-assessment` | An assurance assessment, including DPIAs: applicability, control evidence, gaps and disposition |
-
-### Methods and workflows
-
-| Skill | Kind | Owns |
-| --- | --- | --- |
-| `software-architecture` | method | Strategic architecture and tactical system design, including quality attributes, observability, capacity and recovery |
-| `software-security` | method | Trust boundaries, authority placement and security and privacy decisions |
-| `requirements-engineering` | method | Elicitation, measurable constraints, conflict validation and acceptance links |
-| `product-direction` | method | The product problem, priority, first useful slice and success signal within accepted strategy |
-| `domain-modeling` | method | Domain language, boundaries and model decisions |
-| `research` | method | Decision-oriented investigation and evidence |
-| `prototype` | method | Time-boxed exploration that answers a named design question |
-| `application-configuration` | method | Configuration precedence, validation, secrets and reload behavior |
-| `project-conventions` | method | Repository foundations and placement conventions |
-| `testing-resilience` | method | Failure, recovery and degradation verification |
-| `analyze-capacity-cost` | method | Capacity and cost evidence for operational decisions |
-| `git-contributions` | workflow | Worktree, verification, commit, push and PR mechanics; the [PR reference](skills/artifacts/references/types/pr.md) owns the PR's content |
-| `retro` | workflow | Retrospective learning from a coding session |
-
-### Acquired skills
-
-`tdd`, `diagnosing-bugs` and `codebase-design` are upstream methods. `grill-me` is the upstream interview workflow and routes to `grilling`, which is hidden from the slash-command list. All five arrive through Agent Depot with their upstream bodies and native controls unchanged. Interviews grounded in project documents and asynchronous questionnaires are guidance in `analyze`'s elicit mode.
-
-## How it materialized
-
-| Model element | Implementation |
-| --- | --- |
-| Activity catalog, transitions, handoff matrix | `skills/system/references/catalog.md`, `transitions.md`, `handoff.md` |
-| Engagement state, delegation, dispatch | `skills/system/references/engagement-state.md`, `delegation.md`, `dispatch.md` |
-| Greenfield foundation path | [`skills/system/references/greenfield.md`](skills/system/references/greenfield.md) |
-| Factory ports | JSON Schemas in [`skills/system/references/ports/`](skills/system/references/ports/README.md), checked by `scripts/ports.py` |
-| Artifact types and their references | `skills/artifacts/references/types/`, listed in the generated [catalog](skills/artifacts/references/catalog.md) from `artifact-registry.json` |
-| Software types | [`skills/artifacts/references/software-types.md`](skills/artifacts/references/software-types.md) and one file per type |
-| Coordination storage | `skills/artifacts/references/storage/`: discovery, identity, persistence, revisions and provider limits for the ECR and research reports |
-| Design options, validation and review | [design](skills/design/SKILL.md), its [option set](skills/design/references/option-set.md), [design validation](skills/design/references/design-validation.md), [design review](skills/design/references/design-review.md) and the [design proposal reference](skills/artifacts/references/types/design-proposal.md) |
-| Milestones, readiness and breakdown | [plan](skills/plan/SKILL.md) and the [project plan reference](skills/artifacts/references/types/project-plan.md) |
+Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `git-contributions` and `retro`.
 
 ## Reading paths
 
-1. **A ticket arrives:** `intake` decides the outcome and risk tier → `analyze` writes testable requirements → `design` when a consequential choice is open → `implement` → `review` and `test` → `release` when authorized.
-2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md): `plan` sets the purpose in the PRD → `analyze` and `design` write the proposed SRS, SDD and ADRs the first milestone needs → `plan` defines the milestone and its tickets → `setup` lays the foundations → `plan` answers "are we ready?".
-3. **A design decision:** read [software types](skills/artifacts/references/software-types.md) → compare options with the [option set](skills/design/references/option-set.md) → record the [design proposal](skills/artifacts/references/types/design-proposal.md) → validate and hand off through [design review](skills/design/references/design-review.md).
-4. **A repository document:** read the project's artifact home map → choose the type in the [artifact catalog](skills/artifacts/references/catalog.md) → follow its [type reference](skills/artifacts/references/types/README.md) → apply the [quality bar](skills/artifacts/references/quality-bar.md).
-5. **A defect or incident:** `fix` reproduces, repairs and verifies; `run-incident-response` stabilizes a live service, and `run-postmortem` records what was learned.
+1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks and goes to `fix`; an improvement sets its quality goal, gets a real design and goes to `implement`.
+2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets.
+3. **A design decision:** read software types, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
+4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).
 
-## Boundaries
+## Optional expertise and fallback
 
-This is guidance, not an executable gate. Package checks establish structure, links and packaging; they do not establish agent adherence, application behavior or deployment. A compact artifact can pass and a long one can fail: the test is whether the reader can decide and act.
+Activities reach stack, discipline, product, communication, platform and security expertise by capability through their `## Composition` sections. Without it, they keep the same outcome and acceptance, using project evidence and primary sources.
 
 ## Authority and optional tools
 
-The activities and artifact model grant no permission to create issues, publish documents, merge, deploy or reach providers beyond the requested scope. [Authority](skills/system/references/authority.md) defines each level.
+No skill grants permission to create issues, publish, merge, deploy or contact anyone beyond the requested scope; [authority](skills/system/references/authority.md) defines each level. [mcp.json](mcp.json) declares optional endpoints for Atlassian, GitHub, Linear and Plane. A declaration connects nothing: each server acts as the signed-in user once you connect it. [Installation](https://github.com/joao-aires/agent-skills-public/blob/main/docs/installation.md#optional-project-connections) lists the endpoints and read-only variants.
 
-The plugin declares optional hosted endpoints for common project-management systems in [mcp.json](mcp.json):
+## Upstream sources
 
-| System | Endpoint | Authentication |
-| --- | --- | --- |
-| Atlassian (Jira, Confluence, Bitbucket) | `https://mcp.atlassian.com/v2/mcp` | OAuth 2.1 |
-| GitHub, including Projects | `https://api.githubcopilot.com/mcp/` | OAuth or a personal access token |
-| Linear | `https://mcp.linear.app/mcp` | OAuth 2.1 |
-| Plane | `https://mcp.plane.so/http/mcp` | OAuth |
-
-Each server acts as the signed-in user and inherits that account's permissions. Declaring an endpoint does not connect it or grant write authority. Connect only when the work needs that system, check the workspace, project or repository before changing work items, and use the narrowest account and scopes the task allows. Linear also exposes a read-only endpoint at `https://mcp.linear.app/mcp/readonly`. GitHub exposes read-only variants such as `https://api.githubcopilot.com/mcp/readonly`; the declared `X-MCP-Toolsets: default,projects` header adds Projects tools to its default set.
+`tdd`, `diagnosing-bugs`, `codebase-design`, `grill-me` and `grilling` (which `grill-me` routes to) come from [mattpocock/skills](https://github.com/mattpocock/skills) through Agent Depot, with bodies and native controls unchanged. `implement` cites the upstream [mattpocock/skills implement](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/implement) (MIT) as a source; its body is not packaged.
 
 ## Maintenance
 
-- Skill bodies and references are the owning sources. The artifact catalog tables, including the standing set, are generated from `artifact-registry.json` by `scripts/artifact_registry.py`. The skill graph and skills map are generated by their own scripts.
-- Bump `version` in `plugin.json` when packaged content changes.
-- Update this README when a skill is added, removed or renamed, or when the activity or artifact model changes. Record renamed skills in the [migration guide](https://github.com/joao-aires/agent-skills-public/blob/main/docs/migration.md).
-- `implement` cites the upstream [mattpocock/skills implement](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/implement) (MIT) as a source. Its body is not packaged.
-- The user guide for artifacts is [engineering artifacts and workspaces](https://github.com/joao-aires/agent-skills-public/blob/main/docs/artifact-workflow.md).
+Skill bodies and references are the owning sources. The artifact catalog tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).

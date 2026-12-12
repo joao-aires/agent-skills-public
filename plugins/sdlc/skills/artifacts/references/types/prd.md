@@ -10,7 +10,7 @@ A product requirements document (PRD), also called a product brief, explains why
 | Absorbs | Personas and audience notes, value proposition, success metrics, non-goals, product risks |
 | Default home | Product or project workspace; application repository `docs/product/` when the team keeps product documents with code |
 | Status | Draft, proposed, accepted, superseded |
-| Written by | `plan` with `product-direction`; product management keeps it current |
+| Written by | `define` with `product-direction`; product management keeps it current |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). The PRD is complete when a product or engineering reader can tell who the work is for, what outcome matters, what is excluded and what would change the priority.
 

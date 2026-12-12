@@ -75,6 +75,7 @@ A full ECR has the seven headings below, in this order. Use truthful `Pending`, 
 - Current observed problem, actor or customer impact, intended outcome, inclusions and exclusions, important existing behavior, feasibility evidence and assumptions.
 - Distinguish supplied evidence from hypotheses and approved product direction. Link the PRD for product-wide value or priority; do not copy it.
 - Delivery prerequisites when they affect the decision to proceed.
+- For an improvement, the quality goal: the characteristic being improved, the baseline measured before the change with how it was measured, and the target, measurable where possible. Link the review finding or signal that raised it.
 
 ### 3. Requirements and acceptance
 
@@ -171,6 +172,7 @@ Acceptance maps to requirement IDs, not the reverse. Each acceptance row cites t
 ### 6. Verification and release
 
 - What was actually exercised, at which revision or target, in which environment, with the exact command or scenario, the observed result and the evidence path.
+- For an improvement, the same measurement taken after the change, compared with the baseline and the target in section 2.
 - Failed, skipped, unavailable and blocked checks. Test findings returned to implementation, with each repair revision and re-test result. Variance from the proposed design. Material review findings. Remaining risk.
 - Documentation reconciliation, including the standing-document updates listed in section 7, and release or readiness versus the actual deployed state.
 - Links to CI, review and run evidence and the PR. A green build is not proof of user-visible behavior.
@@ -196,7 +198,7 @@ Acceptance maps to requirement IDs, not the reverse. Each acceptance row cites t
 | Project plan | Milestone, slice or ticket changes | |
 | README | Setup, usage or contribution changes | |
 
-List only the documents the product has and the change touches. Note a missing standing document; do not create one to fill the row.
+List only the documents the product has and the change touches. Note a missing standing document; do not create one to fill the row. Edit the documents in place in the same pull request as the code, and name each edit here, for example "SDD §5.2: added NotificationService between Booking and Email"; the Git diff is the exact change and this table is its readable summary. When a light check of requirements or design finds nothing to change, record "No requirement impact" or "No design impact" so a reviewer sees it was checked.
 
 ### Status and evidence
 

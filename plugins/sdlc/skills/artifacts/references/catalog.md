@@ -22,11 +22,11 @@ One page for the whole product. The table is generated from the registry and eac
 
 | Document | Answers | Holds | Default home | Written by | Standard |
 | --- | --- | --- | --- | --- | --- |
-| [Product requirements document (PRD)](types/prd.md) | What problem are we solving, for whom, and how will we know it worked? | User problem, audience, value, outcomes, scope, non-goals and product risks | Product or project workspace; application repository `docs/product/` when the team keeps product documents with code | `plan` with `product-direction`; product management keeps it current | None formal; follows the common PRD structure: problem, audience, outcomes, scope, non-goals and success metrics |
+| [Product requirements document (PRD)](types/prd.md) | What problem are we solving, for whom, and how will we know it worked? | User problem, audience, value, outcomes, scope, non-goals and product risks | Product or project workspace; application repository `docs/product/` when the team keeps product documents with code | `define` with `product-direction`; product management keeps it current | None formal; follows the common PRD structure: problem, audience, outcomes, scope, non-goals and success metrics |
 | [Software requirements specification (SRS)](types/srs.md) | Which testable requirements must hold? | Testable functional and non-functional requirements with stable IDs, quality targets and acceptance | Application repository `docs/requirements/srs.md`, or the product documentation home | `analyze` with `requirements-engineering`; a change that alters a requirement updates it | ISO/IEC/IEEE 29148 (software requirements specification content) |
-| [Software design description (SDD)](types/sdd.md) | How is the system built, how does it behave, and why is it built that way? | Context, constraints, building blocks, runtime, deployment, cross-cutting concepts, quality and risks | Application repository `docs/architecture/`, with an index and one file per view where useful. A multi-repo system may use a dedicated architecture repository. | `design` writes proposed sections. Current-state sections are written from discovery by `setup`, `improve` or any activity that changes the structure. | arc42 (12 chapters) for structure, with C4 for structural views. The term follows IEEE 1016. |
+| [Software design description (SDD)](types/sdd.md) | How is the system built, how does it behave, and why is it built that way? | Context, constraints, building blocks, runtime, deployment, cross-cutting concepts, quality and risks | Application repository `docs/architecture/`, with an index and one file per view where useful. A multi-repo system may use a dedicated architecture repository. | `design` writes proposed sections. Current-state sections are written from discovery by `setup`, `run-quality-review` or any activity that changes the structure. | arc42 (12 chapters) for structure, with C4 for structural views. The term follows IEEE 1016. |
 | [API specification](types/api-spec.md) | What contract do consumers rely on? | Operations with semantics, auth, errors, versioning and compatibility, plus the machine-readable contract | Application repository: the machine-readable contract beside the code, and the prose in `docs/api/` | `design`, with available API or interface design expertise; the change that alters the contract updates it | OpenAPI for HTTP, AsyncAPI for events and messaging, GraphQL SDL for GraphQL, the MCP tool and resource schema for MCP servers; prose alongside the machine-readable form |
-| [Security and privacy design](types/security-and-privacy.md) | What are we protecting, from what, and how? | Data inventory, trust boundaries, identity and permissions, threat analysis, privacy, secrets, logging and resulting requirements | Application repository `docs/security/`; restricted detail may live in a restricted home, with a pointer from this document | `design` with `software-security`; `harden` and `run-security-maintenance` keep it current | None prescribes the sections. It combines NIST SP 800-218 PW.1 (threat modeling as risk modeling; security requirements, risks and design decisions tracked together), the W3C Threat Modeling Guide, STRIDE for security threats and LINDDUN for privacy threats |
+| [Security and privacy design](types/security-and-privacy.md) | What are we protecting, from what, and how? | Data inventory, trust boundaries, identity and permissions, threat analysis, privacy, secrets, logging and resulting requirements | Application repository `docs/security/`; restricted detail may live in a restricted home, with a pointer from this document | `design` with `software-security`; `implement` updates it with a security improvement, and `run-security-review` and `run-security-maintenance` report where it has drifted | None prescribes the sections. It combines NIST SP 800-218 PW.1 (threat modeling as risk modeling; security requirements, risks and design decisions tracked together), the W3C Threat Modeling Guide, STRIDE for security threats and LINDDUN for privacy threats |
 | [Test plan](types/test-plan.md) | How do we know it works, at which levels and gates? | Test levels, mapping to SRS IDs, evaluation sets and metrics, environments, CI gates and entry and exit criteria per milestone | Application repository `docs/testing/test-plan.md` | `test`; `plan` uses its gates as milestone exit criteria; a change that adds a level, environment or gate updates it | ISO/IEC/IEEE 29119-3 (test documentation) |
 | [UX/UI design specification](types/design-spec.md) | What must the interface look like and do, in every state, for implementation to build it and QA to verify it? | Flows, screens, states, content, components, accessibility, responsive behavior and acceptance | The design workspace or the application repository's design docs, with the design tool file and revision linked | `design`, with available interface-design expertise; changes that alter the interface update the affected sections | None formal; flows, screens, states, components and accessibility, with WCAG 2.2 as the accessibility reference where applicable |
 | [Architecture decision record (ADR)](types/adr.md) | What was decided, why, and what follows from it? | One consequential decision: context, options, decision, consequences and status | Application repository `docs/decisions/`; the engineering workspace while the decision is still proposed | `design` (decide mode); any activity that makes a consequential decision proposes one | Nygard ADR format; MADR is a compatible alternative |
@@ -45,6 +45,35 @@ A small product may combine documents, for example the security and privacy desi
 | [Issue](types/issue.md) | What bounded work is to be picked up, by whom, with what acceptance? | The ECR, SRS IDs, SDD sections and screens | `plan` or `analyze` |
 | [Pull request](types/pr.md) | What does this diff change, and is it ready to merge? | The ECR and issue | `implement` or `fix` through `git-contributions` |
 | [Release note](types/release-note.md) | What shipped, to which target, and how do I adopt or recover? | The changes and the evidence behind them | `release` |
+
+### Records by work type
+
+The [work type](../../system/references/work-types.md) a request is classified as decides which records its route creates and which standing documents it edits in place. The table is generated from the work-type data.
+
+<!-- BEGIN GENERATED: work-type-records -->
+<!-- Generated by python scripts/work_types.py --write; do not edit by hand. -->
+
+| Record | Created by | Updated by |
+| --- | --- | --- |
+| [Product requirements document (PRD)](types/prd.md) | `epic` | `epic` |
+| [Software requirements specification (SRS)](types/srs.md) | `epic` | `epic`, `feature` |
+| [Engineering change record (ECR)](types/ecr.md) | `epic`, `feature`, `improvement`, `bug`, `emergency-fix` | – |
+| [Research report](types/research-report.md) | `spike` | – |
+| [UX/UI design specification](types/design-spec.md) | `epic` | `epic`, `feature` |
+| [Issue](types/issue.md) | `epic`, `standard-change`, `spike`, `incident` | – |
+| [Pull request](types/pr.md) | `feature`, `improvement`, `bug`, `standard-change`, `emergency-fix` | – |
+| [Test plan](types/test-plan.md) | `epic` | `epic` |
+| [Project plan](types/project-plan.md) | `epic` | `epic` |
+| [Software design description (SDD)](types/sdd.md) | `epic` | `epic`, `feature`, `improvement`, `spike` |
+| [API specification](types/api-spec.md) | `epic` | `epic`, `feature` |
+| [Security and privacy design](types/security-and-privacy.md) | `epic` | `epic`, `improvement` |
+| [Architecture decision record (ADR)](types/adr.md) | `epic`, `feature`, `improvement`, `spike` | – |
+| [Work product](types/work-product.md) | `bug` | – |
+| [Release note](types/release-note.md) | `feature`, `emergency-fix` | – |
+| [Incident record](types/incident-record.md) | `incident` | – |
+| [Postmortem](types/postmortem.md) | `emergency-fix`, `incident` | – |
+
+<!-- END GENERATED: work-type-records -->
 
 ### Topic-to-document routing
 

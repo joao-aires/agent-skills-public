@@ -3,8 +3,9 @@ name: run-dependency-maintenance
 description: >-
   Activity that updates supported dependencies and runtimes within authority and stops at a
   verified change or a reported blocker, including dependency-update pull requests with CI
-  evidence. Applies when updates are pending, a dependency or runtime reaches end of support,
-  a scheduled maintenance job runs, or someone asks to bump versions.
+  evidence. Applies when updates are pending, an advisory affects a dependency, a dependency or
+  runtime reaches end of support, a scheduled maintenance job runs, or someone asks to bump
+  versions.
 user-invocable: true
 disable-model-invocation: true
 metadata:
@@ -21,6 +22,8 @@ Update supported dependencies and runtimes within authority, and stop at a verif
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [project-conventions](../project-conventions/SKILL.md) for supported dependencies and [git-contributions](../git-contributions/SKILL.md) for authorized update changes.
 
+**Signals.** Dependency maintenance processes dependency advisories, pending updates and end-of-life notices. A routine update is a standard change; an exploited vulnerability is an emergency fix. Record each through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+
 ## Review the proposed update
 
 Resolve the named repository/update PRs and any trusted maintenance policy. Use project/delivery guidance for routine supported-version upgrades. Hand security findings to their owners.
@@ -34,7 +37,7 @@ Resolve the named repository/update PRs and any trusted maintenance policy. Use 
 
 | Concern | Owner |
 | --- | --- |
-| Vulnerability prioritization, patching and remediation | [run-security-maintenance](../run-security-maintenance/SKILL.md) or [harden](../harden/SKILL.md) |
+| Vulnerability prioritization, patching and remediation | [run-security-maintenance](../run-security-maintenance/SKILL.md) |
 | Supply-chain risk audit and lockfile coverage | Supply-chain auditing expertise (see Composition) |
 | Package-manager, build-tool or runtime adoption | Stack and tooling expertise (see Composition) and the accepted stack decision |
 | Release authorization and deployment | [release](../release/SKILL.md) |
