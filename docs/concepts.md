@@ -20,6 +20,32 @@ A **plugin** is an install and update boundary, not an order of execution, and n
 
 > One-liner: a request goes in, a stated outcome comes out, and the work stops where it said it would.
 
+## Why build on software engineering standards?
+
+Software engineering has standardized its own practice for decades. Life-cycle processes, requirements and design documents, change control, testing and incident handling each have a standard, and teams that follow them get work that is predictable, reviewable and easy to hand over. Those standards were written for people, and applied in full they bring more ceremony than most teams want.
+
+Coding agents change the economics but not the need. An agent can write requirements, a design and tests in minutes, but left alone it improvises a different process in every session and leaves its reasoning in the chat. Conditor is the light layer in between: it gives the agent the vocabulary, steps and document shapes the standards established, at the depth each piece of work needs, and leaves out the paperwork.
+
+| Standard | What it established | Where Conditor uses it |
+| --- | --- | --- |
+| ISO/IEC/IEEE 12207 and 15288 | Life-cycle processes, applied at every level and tailored to the work | The phases and activities; work types tailor which ones run and how deeply |
+| ISO/IEC/IEEE 29148 | Stakeholder and software requirements, each testable and identified | The PRD from `define` and the SRS from `analyze` |
+| IEEE 1016, arc42 and C4 | A design description organized in views | The SDD from `design` |
+| ISO/IEC 14764 and IEEE 828 | Kinds of change, impact analysis and change control | Feature, improvement and bug work types; change mode; the ECR |
+| ISO/IEC/IEEE 29119-3 | Test documentation | The test plan and test evidence |
+| ITIL | Incident, problem and change management, and continual improvement | Incident, emergency fix and standard change work types; maintenance signals |
+| ISO/IEC 25010, NIST SSDF, STRIDE, LINDDUN and ISO/IEC 27001 | Quality characteristics, secure development, threat and privacy analysis, vulnerability management | Quality and security reviews; the security and privacy design |
+| Nygard ADRs, XP spikes and rolling-wave planning | Lightweight decision records, time-boxed exploration and planning one wave at a time | ADRs, spikes and `plan` |
+
+"Light" has a precise meaning here:
+
+- **Names and shapes, not ceremony.** A document keeps the sections its standard defines, and a small product may fold one document into another.
+- **Depth follows the work.** The work type and risk tier decide which steps run fully, which get a recorded check, and which are skipped.
+- **Edit, don't duplicate.** Standing documents are edited in place, and a change record points at them instead of copying them.
+- **Honest gaps.** Where no standard exists, such as for the PRD or the project plan, the [catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) says so and names the common practice it follows.
+
+> One-liner: decades of proven practice, applied lightly enough for an agent to follow every time.
+
 ## Why activities, and what kinds of skill are there?
 
 People ask for outcomes, such as "fix this defect", not for phases. So the unit of work is the **activity**: an engagement with an outcome, a stopping point and a handoff. Other skills support activities without starting work of their own.
