@@ -4,9 +4,9 @@ This page answers the design questions one at a time, each with a one-liner. [Us
 
 ## What is Conditor?
 
-Conditor is a methodology for coding agents, packaged as agent skills. It covers business strategy, product definition, delivery and operation. A person or a software factory asks for a piece of work. A skill does it within a stated scope, writes the result where the project keeps it, and stops at a defined point.
+Conditor makes your coding agent work the way good software teams work: the same proven process every time, at the depth each job needs, with a record your team can read. The premise: the model and harness are already capable, and what an agent alone lacks is a method. Conditor supplies one as agent skills, from business strategy to operation. A person or a software factory asks for a piece of work. A skill does it within a stated scope, writes the result where the project keeps it, and stops at a defined point.
 
-![Conditor in one picture: strategy, product, delivery and operations; the strategy and sdlc plugins; the core and stacks lines; and the activity, artifact and evidence spine](images/conditor-overview.svg)
+![Same model, same harness: alone, the agent improvises and leaves code you must re-check; with Conditor, it follows the same route, asks at set points and leaves the code, the why and the proof](images/conditor-contrast.svg)
 
 <a id="the-core-plugins"></a>
 A **plugin** is an install and update boundary, not an order of execution, and no plugin requires another:
@@ -16,7 +16,7 @@ A **plugin** is an install and update boundary, not an order of execution, and n
 | Core | `sdlc`, `strategy`, `documentation`, `visualization` and the stack-neutral discipline packs | The method: what to do, in what scope, with what evidence |
 | Stacks | Frontend, backend, database, AI, language, tooling and platform packs | Expertise for a technology the project has chosen |
 
-`sdlc` is the default install. `strategy` is a separate plugin because founders and delivery teams are different audiences. Core never names a stacks skill, so each line builds on its own. Each built plugin carries every file its skills need, including licenses and pinned, unedited upstream skills.
+`sdlc` is the default install. Core never names a stacks skill, so each line builds on its own. Each built plugin is self-contained, with licenses and pinned, unedited upstream skills.
 
 > One-liner: a request goes in, a stated outcome comes out, and the work stops where it said it would.
 
@@ -45,6 +45,32 @@ Coding agents change the economics but not the need. An agent can write requirem
 - **Honest gaps.** Where no standard exists, such as for the PRD or the project plan, the [catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) says so and names the common practice it follows.
 
 > One-liner: decades of proven practice, applied lightly enough for an agent to follow every time.
+
+## What does it bring, and to whom?
+
+Seven strengths follow from the design:
+
+- **A proven process every time,** grounded in the standards above.
+- **Fits the work:** the work type sets which steps run and how deeply.
+- **Output people can understand:** the code, the reasons for it and the proof.
+- **Verification built in:** the change is run and tested, independently reviewed and backed by evidence, and the agent asks before moving on.
+- **Expertise on hand:** method skills and stack plugins deepen each activity.
+- **A thin layer:** your model, harness, client, repository and tracker, ready for a software factory.
+- **The whole lifecycle:** strategy to operations, with signals returning as new work.
+
+| Role | What it brings |
+| --- | --- |
+| Developer | Less babysitting: the right questions up front, a summary with evidence to review, sessions that resume, and documents written as part of the work |
+| Tech lead or architect | Design reviewed before code, ADRs, traceability from requirement to test, and consistency across everyone's agents |
+| Product manager | Vague requests clarified at intake, the PRD and requirements captured, and signals from users and operation turned into work |
+| QA | Acceptance criteria, a test plan and evidence for every change |
+| SRE or security | Risk tiers that set the review depth, incidents followed by a postmortem and follow-ups, and security reviews and advisories routed as work |
+| Engineering manager | One way of working across agents, onboarding through documents, an audit trail, and a fit with software factories |
+| Business | A method built so that more of the agents' speed reaches production, with less rework and key-person risk, compliance evidence as a by-product and no lock-in |
+
+These are design properties, not measured results. The [evaluation suite](../evals/README.md) compares runs with and without Conditor, and those results are not yet published.
+
+> One-liner: every agent follows the same method, at the right depth, and leaves a record people can check.
 
 ## Why activities, and what kinds of skill are there?
 
@@ -89,11 +115,11 @@ request → intake: work type, mode, risk tier → route → activities → crea
 
 ![The seven phases as a ring around intake, with each work type as a colored ring of full and light stops and dashed returns to planning](images/work-type-cycle.svg)
 
-Maintenance activities notice problems and raise work, and delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, which `intake` routes as improvements to `implement`. `fix` builds bugs and emergency fixes. Strategy runs its own cycle (understand, choose, commit, review) and sends each accepted bet to `intake` as an epic.
+Maintenance activities notice problems and raise work items, and delivery activities carry them out. Strategy runs its own cycle (understand, choose, commit, review) and sends each accepted bet to `intake` as an epic.
 
 ![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
 
-The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns the routes, depths, records and the standards they follow. They are data in [`work-types.json`](../plugins/sdlc/skills/system/references/work-types.json), checked by `python scripts/work_types.py --check`.
+The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns the routes, which are data in [`work-types.json`](../plugins/sdlc/skills/system/references/work-types.json), checked by `python scripts/work_types.py --check`.
 
 > One-liner: the work type picks the route; the mode and risk tier set the depth.
 
@@ -122,7 +148,7 @@ A signal from operation, users, suppliers or the business. The activity that pro
 
 ## Why stopping points, and why ask before moving on?
 
-An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point: `design` at a decision with no code, `implement` at a pushed change with green checks. When it stops, it shows what it wrote and where, and asks whether to continue to the named next activity. The implement, test and review loop asks once, when the change is verified.
+An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. The implement, test and review loop asks once, when the change is verified.
 
 Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time, and evidence can reopen an earlier decision. The [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, open threads and reopens, so a new session resumes where the work stands.
 
@@ -145,17 +171,17 @@ Inside a plugin, a skill links another directly. Across plugins, it names the ki
 
 ## How does Conditor fit a software factory?
 
-A software factory is a setup where agents pick up queued work and return changes for people to approve. Conditor does not run agents or enforce controls. It defines the records that travel with the work, the JSON Schema [ports](../plugins/sdlc/skills/system/references/ports/README.md): work order, return record, evidence block, decision request, outcomes and risk tiers. The host enforces: queue leases, isolated workspaces, scoped credentials, an independent reviewer and approval pinned to the commit. A missing capability changes the evidence, not the standard.
+A software factory is a setup where agents pick up queued work and return changes for people to approve. Conditor does not run agents or enforce controls. It defines the records that travel with the work, the JSON Schema [ports](../plugins/sdlc/skills/system/references/ports/README.md), and the host enforces leases, isolation, scoped credentials, an independent reviewer and approval pinned to the commit. A missing capability changes the evidence, not the standard.
 
 ![One ticket in eight numbered steps across three lanes: your product team, Conditor and your factory software, with the ports they exchange](images/factory-fit.svg)
 
-The [reference](reference.md#software-factory) lists who owns each job, the transports and the claims to verify rather than trust.
+The [reference](reference.md#software-factory) has the ownership and transport detail.
 
 > One-liner: Conditor says what must be true; the host makes it hard to skip.
 
 ## Who does what?
 
-Roles map onto phases. A product manager and an architect lead requirements together, an engineer and QA lead testing, and an SRE leads maintenance, with a security engineer for security reviews and security maintenance. In a small team, one person covers several roles. The [roles table](reference.md#roles-across-the-phases) has the detail.
+Roles map onto phases: a product manager and an architect lead requirements, an engineer and QA lead testing, and an SRE and a security engineer lead maintenance. One person can cover several roles. The [roles table](reference.md#roles-across-the-phases) has the detail.
 
 ![Roles against the strategy step and the seven phases: which role leads and which contributes in each](images/roles-lifecycle.svg)
 
@@ -163,6 +189,6 @@ Roles map onto phases. A product manager and an architect lead requirements toge
 
 ## What do the checks prove?
 
-Repository checks confirm structure: manifests, metadata, links, packaging and generated tables. They do not prove that an agent picks the right skill or builds a working application. The [evaluation suite](../evals/README.md) measures behavior on fixture-scale work and records its limits. The [maintainer guide](maintainer-reference.md) covers extending the collection.
+Repository checks confirm structure: manifests, metadata, links, packaging and generated tables. They do not prove that an agent picks the right skill or builds a working application. The [evaluation suite](../evals/README.md) measures behavior on fixture-scale work and records its limits.
 
 > One-liner: a passing check describes its revision, not the application.
