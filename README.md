@@ -1,13 +1,48 @@
 # Conditor
 
-> **The method your agents build products with.**
+> **Your coding agent, working the way good software teams work.**
 
-Conditor is a product-development methodology for coding agents, packaged as agent skills. You ask for a piece of work in plain language. The agent classifies it, runs the activities its route needs, writes the standard documents where your project keeps them, and stops to ask before each next step.
+Conditor gives your coding agent the same proven process every time, at the depth each job needs, with a record your team can read. It is a set of agent skills, so it runs on the model, harness and client you already use.
 
 [![CI / Plugins](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml/badge.svg)](https://github.com/joao-aires/agent-skills-public/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/github/license/joao-aires/agent-skills-public.svg)](LICENSE)
 
-![Conditor in one picture: strategy, product, delivery and operations; the strategy and sdlc plugins; the core and stacks lines; and the activity, artifact and evidence spine](docs/images/conditor-overview.svg)
+![Same model, same harness: alone, the agent improvises and leaves code you must re-check; with Conditor, it follows the same route, asks at set points and leaves the code, the why and the proof](docs/images/conditor-contrast.svg)
+
+<details>
+<summary>See the full lifecycle</summary>
+
+![The seven phases as a ring around intake, with the epic, feature, bug and incident routes, each phase's main document, the stops where the agent asks, and the expertise around every phase](docs/images/lifecycle-ring.svg)
+
+Every request enters at `intake`, and its work type decides which phases run fully, which get a recorded check and which are skipped.
+
+</details>
+
+<details>
+<summary>See it on a real request</summary>
+
+![Feature: intake, analyze and design edit the SRS and SDD in place under the ECR, then implement, test, review and release](docs/images/scenario-feature.svg)
+
+A feature edits the requirements and design in place, then is built, tested, reviewed and released. [Usage](docs/usage.md) walks through all eight scenarios.
+
+</details>
+
+## Why use it
+
+- **A proven process every time.** The phases, documents and change control come from software engineering standards, not from whatever the agent improvises in a session.
+- **The right depth for the work.** `intake` classifies each request as one of eight work types, so a small bug takes a short route and a new product the full one.
+- **Output your team can read and trust.** Each change arrives with standard documents, tests, an independent review and evidence, and merging waits for your go-ahead.
+
+| Role | What it brings |
+| --- | --- |
+| Developer | Less babysitting: the right questions up front, a summary with evidence to review, and documents written as part of the work |
+| Tech lead or architect | Design reviewed before code, decision records, and the same approach across everyone's agents |
+| Product manager | Vague requests clarified at intake, and production signals turned into new work |
+| QA | Acceptance criteria, a test plan and evidence for every change |
+| SRE or security | Review depth set by risk, and incidents followed by postmortems and follow-ups |
+| Engineering manager | One way of working across agents, and an audit trail as a by-product |
+
+For the business, the method is built so that more of the agents' speed reaches production, with less rework and no lock-in.
 
 ## Install
 
@@ -41,18 +76,11 @@ The collection has 21 plugins: 9 generic plugins and 12 technical ones. Each ins
 
 ## Read more
 
-| Page | Answers |
-| --- | --- |
-| [Concepts](docs/concepts.md) | Why is it designed this way? |
-| [Usage](docs/usage.md) | What happens when I ask for something? |
-| [Reference](docs/reference.md) | Which activity, route, document or home? |
-| [Installation](docs/installation.md) | How do I install it in my client? |
-| [Evaluation suite](evals/README.md) | What has been tested, and what has not? |
-| [Maintainer guide](docs/maintainer-reference.md) | How do I change, check and release the collection? |
+[Concepts](docs/concepts.md) explains the design, [usage](docs/usage.md) walks through scenarios, the [reference](docs/reference.md) holds the lookup tables and [installation](docs/installation.md) covers every client. The [evaluation suite](evals/README.md) records what has been tested, and the [maintainer guide](docs/maintainer-reference.md) covers changing and releasing the collection.
 
 ## Status and limits
 
-This is a personal collection, published as is. It holds instructions and resources only: no applications, credentials, connected services or deployment automation. CI checks manifests, links and packaging. Behavioral evaluation is partial: the [evaluation suite](evals/README.md) records what ran and what remains unverified.
+This is a personal collection, published as is. It holds instructions and resources only: no applications, credentials, connected services or deployment automation. CI checks manifests, links and packaging. The evaluation suite compares runs with and without Conditor, and those results are not yet published.
 
 Issues are welcome; open one before a pull request. Report security problems through [private vulnerability reporting](https://github.com/joao-aires/agent-skills-public/security/advisories/new). See [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md) and the [CHANGELOG](CHANGELOG.md).
 
