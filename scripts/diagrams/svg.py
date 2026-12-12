@@ -38,6 +38,18 @@ RULES = {
     'zact': ("fill:#f1f7ff;stroke:#2563c7", "fill:#0f1a30;stroke:#6aa0f5"),
     'zfill': ("fill:#f6f8fa", "fill:#12171e"),
     'zs': ("stroke:#f6f8fa", "stroke:#12171e"),
+    # the README heroes: a red "agent alone" row, a green "with Conditor" row, ask stops, expertise
+    'rbg': ("fill:#fbf1ef", "fill:#241513"),
+    'okbg': ("fill:#eef8f3", "fill:#11261f"),
+    'okf': ("fill:#1a8062", "fill:#4fc29c"),
+    'okt': ("fill:#135e48", "fill:#8fe0c2"),
+    'icon': ("fill:#ffffff;stroke:#59636e", "fill:#0d1117;stroke:#9198a1"),
+    'iconok': ("fill:#ffffff;stroke:#1a8062", "fill:#0d1117;stroke:#4fc29c"),
+    'iconrf': ("fill:#ffffff;stroke:#c0392b", "fill:#0d1117;stroke:#ff8a7a"),
+    'dot': ("fill:#d0d7de", "fill:#30363d"),
+    'ask': ("fill:#fbe9c3;stroke:#a86d12", "fill:#3b2f15;stroke:#e0a84a"),
+    'askt': ("fill:#7a4f0c", "fill:#f0c77a"),
+    'metb': ("stroke:#cdb8ee", "stroke:#4a3a6b"),
 }
 # One color per work type, in the order of the work-type data: (light, dark).
 WORK_TYPE_COLORS = (('#7a4fd6', '#a98bf0'), ('#2f6fe4', '#7ea6ff'), ('#11808c', '#3fc1cf'),

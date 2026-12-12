@@ -122,6 +122,17 @@ class ScenarioTests(unittest.TestCase):
         for work_type in Model().work_types()['work_types']:
             self.assertIn(f'>{work_type["name"]}<', cycle)
 
+    def test_lifecycle_ring_follows_the_work_type_data(self):
+        model = Model()
+        data = model.work_types()
+        ring = DIAGRAMS['lifecycle-ring'].render()
+        self.assertIn(f'>Work types (4 of {len(data["work_types"])})<', ring)
+        for work_type in ('epic', 'feature', 'bug', 'incident'):
+            self.assertIn(f'>{work_type}<', ring)
+        for phase in data['phases']:
+            self.assertIn(f'>{phase.capitalize()}<', ring)
+            self.assertIn(f'>{model.phase_document(phase)}<', ring)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -874,7 +874,180 @@ def scenario(m, name):
     return d
 
 
+# ----------------------------------------------------------------------------------------------
+# The README heroes: what Conditor adds, and the lifecycle condensed to four example work types.
+def ask_stop(d, x, y, r=9):
+    """The '?' stop where the agent shows what it wrote and asks before going on."""
+    d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" class="ask" stroke-width="1.2"/>')
+    d.text(x, y + 4.5, '?', 13, 'askt', 'middle', 800)
+
+
+def tick(d, x, y, r=8):
+    d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" class="okf"/>')
+    d.raw(f'<path d="M{x - 4:.1f} {y:.1f}l3 3l5 -6" fill="none" class="halo" stroke-width="2"/>')
+
+
+def code_icon(d, x, y, label, cls, ask=False):
+    d.rect(x, y, 34, 42, cls, r=4, stroke=1.6)
+    d.text(x + 17, y + 27, '</>', 13, 'mu', 'middle', 700)
+    d.text(x + 17, y + 60, label, 13, 'tx', 'middle', 600)
+    if ask:
+        ask_stop(d, x + 34, y + 4)
+
+
+def doc_icon(d, x, y, label):
+    w, h = 34, 42
+    d.raw(f'<path d="M{x} {y}h{w - 10}l10 10v{h - 10}h-{w}z" class="iconok" stroke-width="1.6"/>')
+    d.raw(f'<path d="M{x + w - 10} {y}v10h10" fill="none" class="iconok" stroke-width="1.4"/>')
+    for k in range(3):
+        d.raw(f'<line x1="{x + 7}" y1="{y + 18 + k * 7}" x2="{x + w - 8 - (k % 2) * 6}" y2="{y + 18 + k * 7}" '
+              f'class="ok" stroke-width="1.6"/>')
+    d.text(x + w / 2, y + h + 18, label, 13, 'tx', 'middle', 600)
+
+
+def proof_icon(d, x, y, label):
+    d.raw(f'<circle cx="{x + 17}" cy="{y + 21}" r="19" class="iconok" stroke-width="1.8"/>')
+    d.raw(f'<path d="M{x + 8} {y + 21}l6 6l12 -13" fill="none" class="ok" stroke-width="2.6"/>')
+    d.text(x + 17, y + 60, label, 13, 'tx', 'middle', 600)
+
+
+def conditor_contrast(m):
+    d = Diagram('conditor-contrast', W, 366, 'Same model, same harness: Conditor adds the method',
+                'Two rows compare a coding agent alone with the same agent and Conditor. Alone, the process is '
+                'improvised and skips steps; you are left with code and open questions about why it changed and '
+                'what else it touched, so you re-check everything yourself or hope. With Conditor, the agent '
+                'follows the same proven route every time and stops to ask at set points; you are left with the '
+                'code, the why and the proof: tested, independently reviewed and waiting for your go-ahead to '
+                'merge, with evidence on every change.')
+    d.text(20, 26, 'Same model. Same harness. Conditor adds the method.', 16, 'tx', 'start', 700)
+    for x, label in ((150, 'The process'), (450, "What you're left with"), (670, 'Can you trust it?')):
+        d.text(x, 62, label, 13.5, 'mu', 'start', 700)
+    y1, y2, rh = 76, 220, 132
+    stops = [160 + k * 46 for k in range(6)]
+
+    # agent alone: an improvised path that wobbles, skips stops and doubles back
+    d.rect(20, y1, 840, rh, 'rbg', r=12, stroke=0)
+    d.lines(36, y1 + 60, ['Agent', 'alone'], 15, 'rtx', weight=700, step=20)
+    py = y1 + 52
+    for x in stops:
+        d.raw(f'<circle cx="{x:.1f}" cy="{py}" r="5" class="dot"/>')
+    d.line([(150, py), (stops[1] - 10, py - 18), (stops[3] + 4, py + 16), (stops[2], py - 10),
+            (stops[3] + 20, py - 22), (stops[5] - 4, py + 12)], 'rf', width=2.2)
+    d.text(150, y1 + 108, 'improvised, steps skipped', 13, 'rtx', 'start', 500)
+    code_icon(d, 470, y1 + 26, 'code', 'iconrf', ask=True)
+    d.lines(530, y1 + 52, ['why? what else', 'did it touch?'], 13, 'mu', step=18)
+    d.text(670, y1 + 40, 'you re-check', 13, 'rtx', 'start', 600)
+    d.lines(670, y1 + 58, ['everything yourself,', 'or you hope'], 13, 'mu', step=18)
+    d.raw(f'<circle cx="830" cy="{y1 + 52}" r="14" class="iconrf" stroke-width="1.8"/>')
+    d.text(830, y1 + 57, '?', 15, 'rtx', 'middle', 800)
+
+    # agent + Conditor: the same proven route, with ? stops where it asks
+    d.rect(20, y2, 840, rh, 'okbg', r=12, stroke=0)
+    d.lines(36, y2 + 60, ['Agent +', 'Conditor'], 15, 'okt', weight=700, step=20)
+    py = y2 + 58
+    d.raw(f'<line x1="150" y1="{py}" x2="{stops[-1] + 4:.1f}" y2="{py}" class="ok" stroke-width="2.6"/>')
+    for x in stops:
+        d.raw(f'<circle cx="{x:.1f}" cy="{py}" r="6.5" class="okf"/>')
+    for k in (1, 2, 4):
+        ask_stop(d, stops[k], py - 20)
+    d.text(150, y2 + 108, 'the same proven route, every time', 13, 'okt', 'start', 600)
+    code_icon(d, 450, y2 + 26, 'code', 'iconok')
+    doc_icon(d, 512, y2 + 26, 'the why')
+    proof_icon(d, 576, y2 + 26, 'the proof')
+    for k, label in enumerate(('tested', 'independently reviewed', 'your go-ahead to merge')):
+        yy = y2 + 32 + k * 26
+        tick(d, 678, yy - 4)
+        d.text(692, yy + 1, label, 13, 'okt', 'start', 600, limit=R + 4 - 692)
+    d.text(670, y2 + 112, 'evidence on every change', 13, 'mu')
+    return d
+
+
+def lifecycle_ring(m):
+    """The work-type cycle condensed: four example work types, each phase's main document, ? gates."""
+    data = m.work_types()
+    shown = ('epic', 'feature', 'bug', 'incident')
+    order = [w['id'] for w in data['work_types']]
+    types = [(order.index(t), data['work_types'][order.index(t)]) for t in shown]
+    docs = [m.phase_document(p) for p in PHASES]
+    d = Diagram('lifecycle-ring', W, 640, 'One lifecycle; each kind of work takes its own route',
+                'The seven SDLC phases form a ring around intake, each labelled with its main document. Four of '
+                'the eight work types are drawn as colored rings: ' + '; '.join(
+                    f'{w["name"].lower()}, {w["summary"]}' for _, w in types) + '. A filled stop runs a phase '
+                'fully and a hollow stop checks it and records the result. A question mark between phases is '
+                'where the agent asks before going on, and an expertise band of methods and stack plugins runs '
+                'along the middle phases. Signals from operation come back through intake.')
+    d.text(20, 28, 'One lifecycle. Each kind of work takes its own route.', 16, 'tx', 'start', 700)
+    cx, cy, zone = 318, 340, 190
+    n = len(PHASES)
+    angle = [-90 + i * 360 / n for i in range(n)]
+    d.raw(f'<circle cx="{cx}" cy="{cy}" r="{zone}" class="zfill"/>')
+    d.raw(f'<path d="{arc_path(cx, cy, zone + 8, angle[1] - 18, angle[4] + 18)}" fill="none" class="metb" '
+          f'stroke-width="10"/>')
+    for k, (color, work_type) in enumerate(types):
+        r = 160 - k * 22
+        depth = m.depth(work_type)
+        stops = [i for i, phase in enumerate(PHASES) if depth[phase]]
+        if len(stops) > 1:
+            d.raw(f'<path d="{arc_path(cx, cy, r, angle[stops[0]], angle[stops[-1]])}" fill="none" '
+                  f'class="w{color}" stroke-width="5" stroke-linecap="round"/>')
+        for i in stops:
+            x, y = cx + r * math.cos(math.radians(angle[i])), cy + r * math.sin(math.radians(angle[i]))
+            if depth[PHASES[i]] == 'full':
+                d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" class="w{color}f zs" stroke-width="2.5"/>')
+            else:
+                d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" class="zfill w{color}" stroke-width="3"/>')
+    intake = m.skill('intake', 'activity', 'sdlc')
+    d.raw(f'<circle cx="{cx}" cy="{cy}" r="56" class="act" stroke-width="2"/>')
+    d.text(cx, cy - 2, intake, 15, 'tx', 'middle', 700)
+    d.text(cx, cy + 16, 'every request', 13, 'mu', 'middle', 500)
+    for i, phase in enumerate(PHASES):
+        a = math.radians(angle[i])
+        c, s = math.cos(a), math.sin(a)
+        x, y = cx + (zone + 26) * c, cy + (zone + 26) * s
+        anchor = 'middle' if abs(c) < 0.3 else ('start' if c > 0 else 'end')
+        dy = -18 if s < -0.9 else (6 if s > 0.5 else -4)
+        d.text(x, y + dy, phase.capitalize(), 14, 'tx', anchor, 700)
+        d.text(x, y + dy + 17, docs[i], 13, 'okt', anchor, 600)
+    for i in range(n - 1):
+        a = math.radians((angle[i] + angle[i + 1]) / 2)
+        ask_stop(d, cx + zone * math.cos(a), cy + zone * math.sin(a))
+
+    x, width = 600, R - 634
+    d.text(x, 90, f'Work types ({len(types)} of {len(order)})', 13.5, 'mu', 'start', 700)
+    y = 116
+    for color, work_type in types:
+        d.raw(f'<line x1="{x}" y1="{y}" x2="{x + 24}" y2="{y}" class="w{color}" stroke-width="5" '
+              f'stroke-linecap="round"/>')
+        d.text(x + 34, y + 5, work_type['id'], 14, f'w{color}f', 'start', 700)
+        y = d.lines(x + 34, y + 22, wrap(work_type['summary'], 13, width), 13, 'mu', step=17, limit=width) + 10
+    y += 14
+    d.text(x, y, 'Around every phase', 13.5, 'mu', 'start', 700)
+    items = (('doc', 'Standard documents', 'edited in place, in known homes'),
+             ('ask', 'Quality gates', 'asks you; independent review'),
+             ('expertise', 'Expertise', 'methods and your stack’s plugins'))
+    for k, (kind, title, sub) in enumerate(items):
+        yy = y + 26 + k * 46
+        if kind == 'expertise':
+            d.raw(f'<line x1="{x}" y1="{yy - 6}" x2="{x + 24}" y2="{yy - 6}" class="metb" stroke-width="10" '
+                  f'stroke-linecap="round"/>')
+        elif kind == 'ask':
+            ask_stop(d, x + 12, yy - 6)
+        else:
+            d.rect(x + 3, yy - 16, 18, 20, 'met', r=3, stroke=1.2)
+        d.text(x + 34, yy - 1, title, 14, 'tx', 'start', 700)
+        d.text(x + 34, yy + 16, sub, 13, 'mu', limit=R - x - 34)
+    y = 620
+    d.raw(f'<circle cx="{L + 3}" cy="{y - 5}" r="6.5" class="lnf"/>')
+    d.text(L + 16, y, 'runs fully', 13, 'mu')
+    d.raw(f'<circle cx="{L + 107}" cy="{y - 5}" r="5.5" class="bg ln" stroke-width="2.5"/>')
+    d.text(L + 120, y, 'checked and recorded', 13, 'mu')
+    d.text(310, y, 'Signals from operation come back through intake.', 13, 'mu')
+    return d
+
+
 FIGURES = {
+    'conditor-contrast': conditor_contrast,
+    'lifecycle-ring': lifecycle_ring,
     'conditor-overview': conditor_overview,
     'lifecycle-threads': lifecycle_threads,
     'strategy-cycle': strategy_cycle,

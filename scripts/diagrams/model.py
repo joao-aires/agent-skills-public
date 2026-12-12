@@ -166,6 +166,11 @@ class Model:
                 self.used.add(step['activity'])
         return data
 
+    def phase_document(self, phase):
+        """The short label of the first artifact type the work-type data lists for `phase`."""
+        names = {entry['type']: entry['name'] for entry in artifact_registry.load()}
+        return short_label(names[work_type_data.load()['phases'][phase]['artifacts'][0]])
+
     def route_phase(self, step):
         """The phase a route step runs in: its own override, else the activity's metadata phase."""
         return step.get('phase') or self.skills[step['activity']]['phase']
