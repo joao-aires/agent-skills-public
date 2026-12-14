@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" width="880" height="434" role="img" aria-labelledby="deliver-steps-title deliver-steps-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="deliver-steps-title">Plan's step table: each ticket at the earliest step it can start</title>
+<desc id="deliver-steps-desc">An illustrative milestone of eight tickets in three lanes and four steps. Each ticket sits at the earliest step its dependencies allow, and its chip shows its capability tier: deep tickets are filled, standard outlined and light grey. R2 and R3 tickets have an orange ring because a grader checks them besides CI. A row counts how many tickets each step runs at once. T1 Repo, DB and CI: step 1, standard. T2 Starter fixtures: step 1, light. T3 Accounts schema: step 2, deep, graded. T4 Chart component: step 1, standard. T5 Invite and connect: step 3, deep, graded. T6 Roster list: step 3, standard. T7 Message thread: step 4, deep. T8 Client timeline: step 4, standard.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}.zs{stroke:#f6f8fa}.rbg{fill:#fbf1ef}.okbg{fill:#eef8f3}.okf{fill:#1a8062}.okt{fill:#135e48}.icon{fill:#ffffff;stroke:#59636e}.iconok{fill:#ffffff;stroke:#1a8062}.iconrf{fill:#ffffff;stroke:#c0392b}.dot{fill:#d0d7de}.ask{fill:#fbe9c3;stroke:#a86d12}.askt{fill:#7a4f0c}.metb{stroke:#cdb8ee}.tdeep{fill:#7a4fd6;stroke:#7a4fd6}.tstd{fill:#ffffff;stroke:#2563c7}.tlite{fill:#eaeef2;stroke:#8c959f}.grd{fill:none;stroke:#c4440f}.grdbg{fill:#fdf0e8;stroke:#c4440f}.grdt{fill:#a8390c}.w0{stroke:#7a4fd6}.w0f{fill:#7a4fd6}.w1{stroke:#2f6fe4}.w1f{fill:#2f6fe4}.w2{stroke:#11808c}.w2f{fill:#11808c}.w3{stroke:#c4440f}.w3f{fill:#c4440f}.w4{stroke:#2b8a3e}.w4f{fill:#2b8a3e}.w5{stroke:#9a6400}.w5f{fill:#9a6400}.w6{stroke:#cc2a52}.w6f{fill:#cc2a52}.w7{stroke:#8a5a44}.w7f{fill:#8a5a44}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}.zs{stroke:#12171e}.rbg{fill:#241513}.okbg{fill:#11261f}.okf{fill:#4fc29c}.okt{fill:#8fe0c2}.icon{fill:#0d1117;stroke:#9198a1}.iconok{fill:#0d1117;stroke:#4fc29c}.iconrf{fill:#0d1117;stroke:#ff8a7a}.dot{fill:#30363d}.ask{fill:#3b2f15;stroke:#e0a84a}.askt{fill:#f0c77a}.metb{stroke:#4a3a6b}.tdeep{fill:#a98bf0;stroke:#a98bf0}.tstd{fill:#0d1117;stroke:#6aa0f5}.tlite{fill:#21262d;stroke:#6e7681}.grd{fill:none;stroke:#ff8a5c}.grdbg{fill:#2e1b12;stroke:#ff8a5c}.grdt{fill:#ffa27e}.w0{stroke:#a98bf0}.w0f{fill:#a98bf0}.w1{stroke:#7ea6ff}.w1f{fill:#7ea6ff}.w2{stroke:#3fc1cf}.w2f{fill:#3fc1cf}.w3{stroke:#ff8a5c}.w3f{fill:#ff8a5c}.w4{stroke:#5cc777}.w4f{fill:#5cc777}.w5{stroke:#e0a84a}.w5f{fill:#e0a84a}.w6{stroke:#ff7a98}.w6f{fill:#ff7a98}.w7{stroke:#c99a82}.w7f{fill:#c99a82}}</style>
+<defs><marker id="deliver-steps-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="deliver-steps-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="deliver-steps-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="434" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">Plan's step table: each ticket at the earliest step it can start</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">An illustrative milestone. deliver runs the tickets of each step together.</text>
+<text x="136" y="84" class="mu" font-size="13" font-weight="700" text-anchor="start">Step 1</text>
+<text x="318" y="84" class="mu" font-size="13" font-weight="700" text-anchor="start">Step 2</text>
+<text x="500" y="84" class="mu" font-size="13" font-weight="700" text-anchor="start">Step 3</text>
+<text x="682" y="84" class="mu" font-size="13" font-weight="700" text-anchor="start">Step 4</text>
+<line x1="24" y1="96" x2="856" y2="96" class="ln" stroke-width="1" opacity="0.5"/>
+<rect x="24" y="104" width="832" height="116" rx="0" class="zfill" stroke-width="0"/>
+<text x="36" y="134" class="tx" font-size="14" font-weight="700" text-anchor="start">Foundation</text>
+<rect x="136" y="114" width="162" height="40" rx="6" class="tstd" stroke-width="1.6"/>
+<text x="144" y="131" class="tx" font-size="13" font-weight="700" text-anchor="start">T1 Repo, DB and CI</text>
+<text x="144" y="147" class="tx" font-size="13" font-weight="400" text-anchor="start">standard · R1</text>
+<rect x="136" y="164" width="162" height="40" rx="6" class="tlite" stroke-width="1.6"/>
+<text x="144" y="181" class="tx" font-size="13" font-weight="700" text-anchor="start">T2 Starter fixtures</text>
+<text x="144" y="197" class="tx" font-size="13" font-weight="400" text-anchor="start">light · R0</text>
+<rect x="314" y="110" width="170" height="48" rx="9" class="grd" stroke-width="2"/>
+<rect x="318" y="114" width="162" height="40" rx="6" class="tdeep" stroke-width="1.6"/>
+<text x="326" y="131" class="bg" font-size="13" font-weight="700" text-anchor="start">T3 Accounts schema</text>
+<text x="326" y="147" class="bg" font-size="13" font-weight="400" text-anchor="start">deep · R2 · grader</text>
+<text x="36" y="250" class="tx" font-size="14" font-weight="700" text-anchor="start">See</text>
+<rect x="136" y="230" width="162" height="40" rx="6" class="tstd" stroke-width="1.6"/>
+<text x="144" y="247" class="tx" font-size="13" font-weight="700" text-anchor="start">T4 Chart component</text>
+<text x="144" y="263" class="tx" font-size="13" font-weight="400" text-anchor="start">standard · R1</text>
+<rect x="500" y="230" width="162" height="40" rx="6" class="tstd" stroke-width="1.6"/>
+<text x="508" y="247" class="tx" font-size="13" font-weight="700" text-anchor="start">T6 Roster list</text>
+<text x="508" y="263" class="tx" font-size="13" font-weight="400" text-anchor="start">standard · R1</text>
+<rect x="682" y="230" width="162" height="40" rx="6" class="tstd" stroke-width="1.6"/>
+<text x="690" y="247" class="tx" font-size="13" font-weight="700" text-anchor="start">T8 Client timeline</text>
+<text x="690" y="263" class="tx" font-size="13" font-weight="400" text-anchor="start">standard · R1</text>
+<rect x="24" y="286" width="832" height="66" rx="0" class="zfill" stroke-width="0"/>
+<text x="36" y="316" class="tx" font-size="14" font-weight="700" text-anchor="start">Connect</text>
+<rect x="496" y="292" width="170" height="48" rx="9" class="grd" stroke-width="2"/>
+<rect x="500" y="296" width="162" height="40" rx="6" class="tdeep" stroke-width="1.6"/>
+<text x="508" y="313" class="bg" font-size="13" font-weight="700" text-anchor="start">T5 Invite and connect</text>
+<text x="508" y="329" class="bg" font-size="13" font-weight="400" text-anchor="start">deep · R3 · grader</text>
+<rect x="682" y="296" width="162" height="40" rx="6" class="tdeep" stroke-width="1.6"/>
+<text x="690" y="313" class="bg" font-size="13" font-weight="700" text-anchor="start">T7 Message thread</text>
+<text x="690" y="329" class="bg" font-size="13" font-weight="400" text-anchor="start">deep · R1</text>
+<text x="36" y="378" class="mu" font-size="13" font-weight="700" text-anchor="start">At once</text>
+<rect x="136" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<rect x="152" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<rect x="168" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<text x="190" y="378" class="tx" font-size="13" font-weight="600" text-anchor="start">3 tickets</text>
+<rect x="318" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<text x="340" y="378" class="tx" font-size="13" font-weight="600" text-anchor="start">1 ticket</text>
+<rect x="500" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<rect x="516" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<text x="538" y="378" class="tx" font-size="13" font-weight="600" text-anchor="start">2 tickets</text>
+<rect x="682" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<rect x="698" y="367" width="12" height="12" rx="2" class="tlite" stroke-width="1.2"/>
+<text x="720" y="378" class="tx" font-size="13" font-weight="600" text-anchor="start">2 tickets</text>
+<rect x="36" y="397" width="51.2" height="22" rx="11.0" class="tdeep" stroke-width="1.4"/>
+<text x="61.6" y="412.5" class="bg" font-size="13" font-weight="600" text-anchor="middle">deep</text>
+<text x="95.2" y="412" class="mu" font-size="13" font-weight="400" text-anchor="start">judgement, high risk</text>
+<rect x="246.29" y="397" width="82.4" height="22" rx="11.0" class="tstd" stroke-width="1.4"/>
+<text x="287.49" y="412.5" class="tx" font-size="13" font-weight="600" text-anchor="middle">standard</text>
+<text x="336.69" y="412" class="mu" font-size="13" font-weight="400" text-anchor="start">exact, well specified</text>
+<rect x="491.68" y="397" width="51.2" height="22" rx="11.0" class="tlite" stroke-width="1.4"/>
+<text x="517.28" y="412.5" class="tx" font-size="13" font-weight="600" text-anchor="middle">light</text>
+<text x="550.88" y="412" class="mu" font-size="13" font-weight="400" text-anchor="start">lookups, mechanical</text>
+<rect x="698.07" y="396" width="28" height="22" rx="8" class="grd" stroke-width="2"/>
+<text x="734.07" y="412" class="mu" font-size="13" font-weight="400" text-anchor="start">graded (R2–R3)</text>
+</svg>

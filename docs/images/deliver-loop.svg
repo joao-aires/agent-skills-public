@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 608" width="880" height="608" role="img" aria-labelledby="deliver-loop-title deliver-loop-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="deliver-loop-title">deliver: one coordinator, a worker per ticket</title>
+<desc id="deliver-loop-desc">Plan hands over tickets as work orders with their dependencies, write paths, tier, check and verify commands. The deliver coordinator takes the ready tickets, runs them apart or in order, briefs each, records the result and updates the next tickets, and asks you before the first batch. Each ticket runs in its own worktree and branch with a capability tier and its own route, such as intake, implement, test and its check, or one with a design step. CI checks every ticket and a grader checks R2 and R3 tickets; a failure goes back to its worker. Passing tickets merge into the integration branch, results update the next tickets, and one review of the whole milestone is followed by a question before release. A ticket that needs a design decision is blocked and goes to design or to you. Deliver keeps its state in the tracker, the pull request, the project plan and the engagement state.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}.zs{stroke:#f6f8fa}.rbg{fill:#fbf1ef}.okbg{fill:#eef8f3}.okf{fill:#1a8062}.okt{fill:#135e48}.icon{fill:#ffffff;stroke:#59636e}.iconok{fill:#ffffff;stroke:#1a8062}.iconrf{fill:#ffffff;stroke:#c0392b}.dot{fill:#d0d7de}.ask{fill:#fbe9c3;stroke:#a86d12}.askt{fill:#7a4f0c}.metb{stroke:#cdb8ee}.tdeep{fill:#7a4fd6;stroke:#7a4fd6}.tstd{fill:#ffffff;stroke:#2563c7}.tlite{fill:#eaeef2;stroke:#8c959f}.grd{fill:none;stroke:#c4440f}.grdbg{fill:#fdf0e8;stroke:#c4440f}.grdt{fill:#a8390c}.w0{stroke:#7a4fd6}.w0f{fill:#7a4fd6}.w1{stroke:#2f6fe4}.w1f{fill:#2f6fe4}.w2{stroke:#11808c}.w2f{fill:#11808c}.w3{stroke:#c4440f}.w3f{fill:#c4440f}.w4{stroke:#2b8a3e}.w4f{fill:#2b8a3e}.w5{stroke:#9a6400}.w5f{fill:#9a6400}.w6{stroke:#cc2a52}.w6f{fill:#cc2a52}.w7{stroke:#8a5a44}.w7f{fill:#8a5a44}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}.zs{stroke:#12171e}.rbg{fill:#241513}.okbg{fill:#11261f}.okf{fill:#4fc29c}.okt{fill:#8fe0c2}.icon{fill:#0d1117;stroke:#9198a1}.iconok{fill:#0d1117;stroke:#4fc29c}.iconrf{fill:#0d1117;stroke:#ff8a7a}.dot{fill:#30363d}.ask{fill:#3b2f15;stroke:#e0a84a}.askt{fill:#f0c77a}.metb{stroke:#4a3a6b}.tdeep{fill:#a98bf0;stroke:#a98bf0}.tstd{fill:#0d1117;stroke:#6aa0f5}.tlite{fill:#21262d;stroke:#6e7681}.grd{fill:none;stroke:#ff8a5c}.grdbg{fill:#2e1b12;stroke:#ff8a5c}.grdt{fill:#ffa27e}.w0{stroke:#a98bf0}.w0f{fill:#a98bf0}.w1{stroke:#7ea6ff}.w1f{fill:#7ea6ff}.w2{stroke:#3fc1cf}.w2f{fill:#3fc1cf}.w3{stroke:#ff8a5c}.w3f{fill:#ff8a5c}.w4{stroke:#5cc777}.w4f{fill:#5cc777}.w5{stroke:#e0a84a}.w5f{fill:#e0a84a}.w6{stroke:#ff7a98}.w6f{fill:#ff7a98}.w7{stroke:#c99a82}.w7f{fill:#c99a82}}</style>
+<defs><marker id="deliver-loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="deliver-loop-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="deliver-loop-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="608" class="bg"/>
+<text x="24" y="34" class="tx" font-size="21" font-weight="700" text-anchor="start">deliver: one coordinator, a worker per ticket</text>
+<text x="24" y="58" class="mu" font-size="14" font-weight="400" text-anchor="start">Runs a milestone's ready tickets. Each ticket keeps its own route, and CI is the referee.</text>
+<rect x="24" y="86" width="150" height="200" rx="8" class="card" stroke-width="1.5"/>
+<text x="38" y="112" class="tx" font-size="14" font-weight="700" text-anchor="start">From plan</text>
+<text x="38" y="140" class="mu" font-size="13" font-weight="400" text-anchor="start">· work orders</text>
+<text x="38" y="166" class="mu" font-size="13" font-weight="400" text-anchor="start">· depends on</text>
+<text x="38" y="192" class="mu" font-size="13" font-weight="400" text-anchor="start">· write paths</text>
+<text x="38" y="218" class="mu" font-size="13" font-weight="400" text-anchor="start">· tier and check</text>
+<text x="38" y="244" class="mu" font-size="13" font-weight="400" text-anchor="start">· verify</text>
+<path d="M176 186 L206 186" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<rect x="208" y="86" width="196" height="200" rx="8" class="wf" stroke-width="2"/>
+<text x="222" y="112" class="tx" font-size="16" font-weight="700" text-anchor="start">deliver</text>
+<text x="222" y="131" class="mu" font-size="13" font-weight="400" text-anchor="start">the coordinator</text>
+<text x="222" y="162" class="mu" font-size="13" font-weight="700" text-anchor="start">1</text>
+<text x="238" y="162" class="tx" font-size="13" font-weight="400" text-anchor="start">take the ready tickets</text>
+<text x="222" y="186" class="mu" font-size="13" font-weight="700" text-anchor="start">2</text>
+<text x="238" y="186" class="tx" font-size="13" font-weight="400" text-anchor="start">run apart or in order</text>
+<text x="222" y="210" class="mu" font-size="13" font-weight="700" text-anchor="start">3</text>
+<text x="238" y="210" class="tx" font-size="13" font-weight="400" text-anchor="start">brief each one</text>
+<text x="222" y="234" class="mu" font-size="13" font-weight="700" text-anchor="start">4</text>
+<text x="238" y="234" class="tx" font-size="13" font-weight="400" text-anchor="start">record the result</text>
+<text x="222" y="258" class="mu" font-size="13" font-weight="700" text-anchor="start">5</text>
+<text x="238" y="258" class="tx" font-size="13" font-weight="400" text-anchor="start">update what is next</text>
+<rect x="208" y="296" width="196" height="28" rx="14" class="ask" stroke-width="1.4"/>
+<text x="306" y="315" class="askt" font-size="13" font-weight="700" text-anchor="middle">? first batch: asks you</text>
+<rect x="440" y="80" width="284" height="70" rx="8" class="card" stroke-width="1.5"/>
+<text x="452" y="101" class="tx" font-size="14" font-weight="600" text-anchor="start">T3 connect client</text>
+<rect x="662.8" y="87" width="51.2" height="22" rx="11.0" class="tdeep" stroke-width="1.4"/>
+<text x="688.4" y="102.5" class="bg" font-size="13" font-weight="600" text-anchor="middle">deep</text>
+<text x="452" y="120" class="mu" font-size="13" font-weight="400" text-anchor="start">own worktree and branch</text>
+<text x="452" y="139" class="tx" font-size="13" font-weight="600" text-anchor="start">intake ✓ → implement → test → check</text>
+<path d="M405 126 C426 126 418 115.0 437 115.0" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)"/>
+<rect x="440" y="162" width="284" height="70" rx="8" class="card" stroke-width="1.5"/>
+<text x="452" y="183" class="tx" font-size="14" font-weight="600" text-anchor="start">T4 roster list</text>
+<rect x="631.6" y="169" width="82.4" height="22" rx="11.0" class="tstd" stroke-width="1.4"/>
+<text x="672.8" y="184.5" class="tx" font-size="13" font-weight="600" text-anchor="middle">standard</text>
+<text x="452" y="202" class="mu" font-size="13" font-weight="400" text-anchor="start">own worktree and branch</text>
+<text x="452" y="221" class="tx" font-size="13" font-weight="600" text-anchor="start">intake ✓ → implement → test → check</text>
+<path d="M405 156 C426 156 418 197.0 437 197.0" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)"/>
+<rect x="440" y="244" width="284" height="70" rx="8" class="card" stroke-width="1.5"/>
+<text x="452" y="265" class="tx" font-size="14" font-weight="600" text-anchor="start">T5 client record</text>
+<rect x="631.6" y="251" width="82.4" height="22" rx="11.0" class="tstd" stroke-width="1.4"/>
+<text x="672.8" y="266.5" class="tx" font-size="13" font-weight="600" text-anchor="middle">standard</text>
+<text x="452" y="284" class="mu" font-size="13" font-weight="400" text-anchor="start">own worktree and branch</text>
+<text x="452" y="303" class="tx" font-size="13" font-weight="600" text-anchor="start">intake ✓ → design → implement → test</text>
+<path d="M405 186 C426 186 418 279.0 437 279.0" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)"/>
+<text x="582" y="336" class="mu" font-size="13" font-weight="400" text-anchor="middle">+ light subagents for lookups</text>
+<rect x="748" y="80" width="108" height="66" rx="8" class="met" stroke-width="1.5"/>
+<text x="802" y="106.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">CI</text>
+<text x="802" y="123.9" class="mu" font-size="13" font-weight="400" text-anchor="middle">every ticket</text>
+<rect x="748" y="170" width="108" height="66" rx="8" class="grdbg" stroke-width="1.5"/>
+<text x="802" y="196.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">grader</text>
+<text x="802" y="213.9" class="mu" font-size="13" font-weight="400" text-anchor="middle">R2–R3 tickets</text>
+<path d="M725 115 L745 113" class="ln" fill="none" stroke-width="1.4" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<path d="M725 197 L745 113" class="ln" fill="none" stroke-width="1.4" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<path d="M725 279 L745 113" class="ln" fill="none" stroke-width="1.4" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<path d="M802 147 L802 167" class="ln" fill="none" stroke-width="1.4" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<text x="802" y="258" class="rtx" font-size="13" font-weight="600" text-anchor="middle">fail: back to</text>
+<text x="802" y="275" class="rtx" font-size="13" font-weight="600" text-anchor="middle">its worker</text>
+<rect x="548" y="356" width="308" height="46" rx="8" class="card" stroke-width="1.5"/>
+<text x="562" y="384" class="tx" font-size="14" font-weight="700" text-anchor="start">integration branch</text>
+<text x="842" y="384" class="mu" font-size="13" font-weight="400" text-anchor="end">merged tickets</text>
+<path d="M802 282 L802 353" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<rect x="548" y="426" width="160" height="50" rx="8" class="act" stroke-width="1.5"/>
+<text x="628" y="444.5" class="tx" font-size="15" font-weight="600" text-anchor="middle">review</text>
+<text x="628" y="461.9" class="mu" font-size="13" font-weight="400" text-anchor="middle">the whole milestone</text>
+<path d="M628 403 L628 423" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<rect x="738" y="426" width="118" height="50" rx="8" class="ask" stroke-width="1.4"/>
+<text x="797" y="447" class="askt" font-size="15" font-weight="700" text-anchor="middle">? release</text>
+<text x="797" y="465" class="mu" font-size="13" font-weight="400" text-anchor="middle">asks you</text>
+<path d="M709 451 L735 451" class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<path d="M547 379 L422 379 L422 236 L407 236" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#deliver-loop-arrow)" stroke-linejoin="round"/>
+<text x="432" y="400" class="tx" font-size="13" font-weight="600" text-anchor="start">results update</text>
+<text x="432" y="417" class="tx" font-size="13" font-weight="600" text-anchor="start">the next tickets</text>
+<rect x="24" y="404" width="250" height="58" rx="8" class="rbg rf" stroke-width="1.6"/>
+<text x="38" y="428" class="rtx" font-size="14" font-weight="700" text-anchor="start">design decision needed</text>
+<text x="38" y="448" class="mu" font-size="13" font-weight="400" text-anchor="start">ticket blocked → design or you</text>
+<path d="M438 306 L276 433" class="rf" fill="none" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#deliver-loop-red)" stroke-linejoin="round"/>
+<rect x="24" y="500" width="832" height="96" rx="10" class="zfill zone" stroke-width="1.2"/>
+<text x="38" y="526" class="tx" font-size="14" font-weight="700" text-anchor="start">Where deliver keeps state: homes the project already has, no new document</text>
+<text x="38" y="552" class="okt" font-size="14" font-weight="700" text-anchor="start">Tracker</text>
+<text x="38" y="570" class="mu" font-size="13" font-weight="400" text-anchor="start">each ticket's status, rulings,</text>
+<text x="38" y="587" class="mu" font-size="13" font-weight="400" text-anchor="start">blocked decisions</text>
+<text x="239" y="552" class="okt" font-size="14" font-weight="700" text-anchor="start">Pull request</text>
+<text x="239" y="570" class="mu" font-size="13" font-weight="400" text-anchor="start">branch, evidence,</text>
+<text x="239" y="587" class="mu" font-size="13" font-weight="400" text-anchor="start">deviations</text>
+<text x="440" y="552" class="okt" font-size="14" font-weight="700" text-anchor="start">Project plan</text>
+<text x="440" y="570" class="mu" font-size="13" font-weight="400" text-anchor="start">milestone status,</text>
+<text x="440" y="587" class="mu" font-size="13" font-weight="400" text-anchor="start">step table, ticket index</text>
+<text x="641" y="552" class="okt" font-size="14" font-weight="700" text-anchor="start">Engagement state</text>
+<text x="641" y="570" class="mu" font-size="13" font-weight="400" text-anchor="start">current focus: "M1, step 3,</text>
+<text x="641" y="587" class="mu" font-size="13" font-weight="400" text-anchor="start">waiting on T7"</text>
+</svg>

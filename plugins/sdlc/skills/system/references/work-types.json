@@ -14,7 +14,7 @@
       "id": "epic",
       "name": "Epic",
       "standard_term": "Initiative or epic; a new baseline area",
-      "summary": "define, analyze, design, then plan cuts tickets",
+      "summary": "define, analyze, design, then plan cuts tickets and deliver runs them",
       "default_risk_tier": null,
       "risk_note": "per ticket",
       "route": [
