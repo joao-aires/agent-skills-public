@@ -12,7 +12,7 @@ Treat them as constraints on the design when the change affects a long-lived sys
 - Keep interfaces small and honest about invariants, errors, ordering and configuration. A wide interface with pass-through behavior is cost without leverage.
 - Decide what may be removed. Designs that can only accrete accumulate dead paths; name the replacement and deprecation boundary for the old one.
 
-For a deliberate architecture improvement, use [architecture scan](../../improve/references/architecture-scan.md) to find deepening opportunities and [improve](../../improve/SKILL.md) to act on an accepted objective; use this design phase to decide the target shape and its obligations.
+For a deliberate architecture improvement, use the [architecture scan](../../run-quality-review/references/architecture-scan.md) of a [quality review](../../run-quality-review/SKILL.md) to find deepening opportunities, and `implement` to carry out an accepted improvement; use this design phase to decide the target shape and its obligations.
 
 ## Testability
 

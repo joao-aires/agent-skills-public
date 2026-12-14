@@ -20,4 +20,4 @@ Use this package when the work depends on native client mechanics: platform life
 
 ## Maintenance
 
-Bump `plugin.json` when packaged content changes. Keep the skill descriptions as the selection surface: a new capability needs a description that says when to use it and when not to, not a route from another skill. Acquired skills stay pinned in `agent-depot.json`; update them through [upstream maintenance](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainers/upstreams.md) and never edit the upstream body.
+Bump the version in `plugin.json` when packaged content changes. Skill descriptions are the selection surface: a new capability needs a description that says when to use it and when not to, not a route from another skill. Edit the owning `SKILL.md` and its references; the [maintainer reference](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainer-reference.md) covers checks and builds.

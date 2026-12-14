@@ -1,6 +1,7 @@
 {
   "id": "WO-T2-impl",
   "source": "tracker:PROJ-142",
+  "type": "feature",
   "depends_on": ["WO-T1-impl"],
   "thread": {"item": "T2 export panel", "phase": "implementation"},
   "activity": "implement",

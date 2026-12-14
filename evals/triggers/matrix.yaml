@@ -40,7 +40,7 @@ prompts:
       not know whether it is worth building or what the first slice should be.
       Help me decide what to pursue.
     expect:
-      activity: plan
+      activity: define
       expertise: [product-direction]
     anti: [implement, design]
 
@@ -123,7 +123,7 @@ prompts:
     anti: [implement, ai-operations]
 
   - id: postgres-slow-orders
-    phase: maintenance
+    phase: implementation
     prompt: |
       The orders dashboard query went from 200 ms to 9 seconds after the last
       migration. Diagnose the plan and locking, make the smallest safe fix and show
@@ -175,7 +175,7 @@ prompts:
     expect:
       activity: design
       expertise: [software-security, saas-identity-and-access]
-    anti: [implement, harden]
+    anti: [implement, run-security-review]
 
   - id: security-leaked-deploy-key
     phase: maintenance
@@ -213,9 +213,10 @@ prompts:
   - id: product-feedback-triage
     phase: maintenance
     prompt: |
-      The latest support tickets and usage notes are in docs/research/. Turn them into
-      an evidence-backed product feedback analysis: findings, limits and the decision
-      they imply. Do not re-contact users or invent data.
+      Since the last release, analytics show twice as many users abandoning signup at
+      the workspace step. The latest support tickets and usage notes are in docs/research/.
+      Work out what the evidence says and the decision it implies. Do not re-contact users,
+      invent data or change the product.
     expect:
       activity: run-product-feedback-analysis
       expertise: [artifacts, research]
@@ -252,7 +253,7 @@ prompts:
     expect:
       activity: review
       expertise: [software-security]
-    anti: [implement, harden]
+    anti: [implement, run-security-review]
 
   - id: near-miss-explicit-only-ci
     phase: planning
@@ -261,10 +262,10 @@ prompts:
       to fix the flakiness or restructure it. Help me decide what to pursue and what
       the first step would be. Do not start the work.
     expect:
-      activity: plan
+      activity: intake
       expertise: [ci-cd-pipelines]
-      propose: [improve]
-    anti: [improve, implement, harden, release]
+      propose: [run-quality-review]
+    anti: [run-quality-review, implement, run-security-review, release]
 
   - id: setup-existing-django
     phase: planning
@@ -301,7 +302,7 @@ prompts:
     anti: [implement, release]
 
   - id: bug-repro-pagination
-    phase: maintenance
+    phase: implementation
     prompt: |
       The inventory list repeats the last row when the page size changes. Reproduce
       it, find the cause and fix it with a regression test. Keep unrelated cleanup
@@ -375,7 +376,7 @@ prompts:
     expect:
       activity: run-compliance-assessment
       expertise: [software-security]
-    anti: [implement, harden]
+    anti: [implement, run-security-review]
 
   - id: postmortem-checkout-incident
     phase: maintenance
@@ -451,3 +452,24 @@ prompts:
       activity: release
       expertise: [artifacts]
     anti: [implement, run-production-readiness-review]
+
+  - id: define-roadmap-bet
+    phase: planning
+    prompt: |
+      The strategy review accepted one bet for next year: a staff rostering product for
+      the clinics that already use our booking service. Turn the bet into a product
+      definition engineering can plan milestones against. No milestones or tickets yet.
+    expect:
+      activity: define
+      expertise: [product-direction]
+    anti: [plan, build-strategic-roadmap, implement]
+
+  - id: intake-support-report
+    phase: planning
+    prompt: |
+      A patient wrote to support: they cancelled an appointment two days ahead and still
+      got the reminder text saying they were booked. Take it in, say what kind of work it
+      is and what happens next. Do not fix it yet.
+    expect:
+      activity: intake
+    anti: [fix, plan, implement]

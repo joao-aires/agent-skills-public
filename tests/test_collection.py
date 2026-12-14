@@ -17,7 +17,8 @@ class CollectionTests(unittest.TestCase):
         (root / "README.md").write_text("[Start](docs/usage.md#start)\n")
         (root / "AGENTS.md").write_text("Instructions\n")
         (root / "docs/usage.md").write_text("# Start\n")
-        (root / "docs/migration.md").write_text("| `old-name` | `new-name` |\n")
+        (root / "scripts").mkdir()
+        (root / "scripts/retired-skill-names.txt").write_text("# retired\nold-name\n")
 
     def test_broken_heading_and_stale_name_fail_but_fenced_examples_do_not(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -35,6 +36,11 @@ class CollectionTests(unittest.TestCase):
             (nested / "sources.md").write_text("[Missing](absent.md)\n")
             errors, _ = collection.check_links(root)
             self.assertTrue(any("maintainers/sources.md: missing absent.md" in error for error in errors))
+
+    def test_retired_names_are_not_current_skills(self):
+        root = Path(__file__).resolve().parents[1]
+        current = {path.parent.name for path in root.glob("plugins/*/skills/*/SKILL.md")}
+        self.assertFalse(collection.retired_names(root) & current)
 
     def test_svg_sources_must_parse_as_svg_xml(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,9 +69,6 @@ class CollectionTests(unittest.TestCase):
             current = root / 'plugins/example/skills/new-name'
             current.mkdir(parents=True)
             (current / 'SKILL.md').write_text('# New method\n')
-            (root / 'docs/migration.md').write_text(
-                '| `old-name` | `new-name` |\n'
-            )
             (root / 'docs/usage.md').write_text(
                 '# Start\nOld-name is available.\n'
                 '[Old name](../plugins/example/skills/new-name/SKILL.md)\n'
@@ -74,12 +77,10 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue(any('obsolete skill name old-name' in x for x in errors))
             self.assertTrue(any('obsolete skill link label Old name' in x for x in errors))
 
-            # Decision records and the changelog record history and stay exempt.
-            (root / 'docs/decisions').mkdir()
-            (root / 'docs/decisions/0001-x.md').write_text('# Decision\n`old-name` became `new-name`.\n')
+            # The changelog records history and stays exempt.
             (root / 'CHANGELOG.md').write_text('# Changelog\n- `old-name` merged into `new-name`.\n')
             errors, _ = collection.check_links(root)
-            self.assertFalse(any('0001-x.md' in x or 'CHANGELOG.md' in x for x in errors))
+            self.assertFalse(any('CHANGELOG.md' in x for x in errors))
 
             # Historical migration mappings remain intentionally exempt.
             (root / 'docs/usage.md').write_text(
@@ -233,7 +234,7 @@ class CollectionTests(unittest.TestCase):
             current = root / 'plugins/example/skills/implement'
             current.mkdir(parents=True)
             (current / 'SKILL.md').write_text('# Implement\n')
-            (root / 'docs/migration.md').write_text('| `develop` | `implement` |\n')
+            (root / 'scripts/retired-skill-names.txt').write_text('develop\n')
             # A git branch or a mode named develop is not a skill reference.
             (root / 'docs/usage.md').write_text('# Start\nThe `develop` branch integrates work. The `develop` mode revises a thesis.\n')
             self.assertFalse([e for e in collection.check_links(root)[0] if 'develop' in e])
@@ -247,7 +248,6 @@ class CollectionTests(unittest.TestCase):
             write_depot(root)
             self.fixture(root)
             (root / 'docs/images').mkdir()
-            (root / 'docs/migration.md').write_text('| `old-name` | `new-name` |\n')
             (root / 'docs/images/flow.svg').write_text('<svg><text>new-name</text></svg>\n')
             self.assertFalse(collection.check_links(root)[0])
             (root / 'docs/images/flow.svg').write_text('<svg><text>old-name</text></svg>\n')

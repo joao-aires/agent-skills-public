@@ -53,9 +53,9 @@ Impeccable is Apache-2.0 with its original `UPSTREAM-LICENSE.txt` and `UPSTREAM-
 
 [interface-design](../../plugins/frontend-development/skills/interface-design/SKILL.md) owns proportional discovery, feedback and the shared brief; it conditionally loads these bundled methods rather than duplicating their style catalogues or critique playbooks. Direct invocation remains supported. Native runtime discovery and adherence require client trials; links are not an invocation engine. The [bundled-method reference](../../plugins/frontend-development/skills/interface-design/references/bundled-design-methods.md) explains installed paths and authority boundaries.
 
-Pro Max's Python search/data runs locally. Its client-specific source examples are resolved against the actual installed skill directory without rewriting upstream prose. Impeccable's launcher pins an engine version/checksums but the platform binary is not vendored; first execution can download it, and operator overrides are possible. The plugin does not install its hooks, register agents or activate live/generation services. Its documented launcher-unavailable fallback remains available. Offline build/snapshot verification therefore differs from complete engine/runtime validation. Review launcher, native controls, external service assumptions and checksum changes during updates. Preserve full resource groups and use the existing [maintenance procedure](upstreams.md), then check effective output and bundled search execution outside the repository.
+Pro Max's Python search/data runs locally. Its client-specific source examples are resolved against the actual installed skill directory without rewriting upstream prose. Impeccable's launcher pins an engine version/checksums but the platform binary is not vendored; first execution can download it, and operator overrides are possible. The plugin does not install its hooks, register agents or activate live/generation services. Its documented launcher-unavailable fallback remains available. Offline build/snapshot verification therefore differs from complete engine/runtime validation. Review launcher, native controls, external service assumptions and checksum changes during updates. Preserve full resource groups and use the existing [maintenance procedure](../maintainer-reference.md#upstream-snapshots), then check effective output and bundled search execution outside the repository.
 
-The original [creative implementation reference](../../plugins/frontend-development/skills/interface-design/references/creative-implementation.md) explains mechanism selection, periodic image rings, shader displacement, motion lifecycle and export. AlignCanvas is a quality reference, not a source-code dependency or a verified private stack; linked component libraries remain reference-only. The [creative UI acceptance protocol](../creative-interface.md) defines behavioral comparisons and evidence limits.
+The original [creative implementation reference](../../plugins/frontend-development/skills/interface-design/references/creative-implementation.md) explains mechanism selection, periodic image rings, shader displacement, motion lifecycle and export. AlignCanvas is a quality reference, not a source-code dependency or a verified private stack; linked component libraries remain reference-only. The [creative UI acceptance protocol](../../plugins/frontend-development/creative-interface.md) defines behavioral comparisons and evidence limits.
 
 ## Matt Pocock selection
 
@@ -73,20 +73,20 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | wizard | Remove | Generates a scripted human provisioning procedure; adds machinery beyond the default contribution workflow. |
 | pr | Remove | Its mandatory visual/evidence/merge-danger template overlaps and conflicts with the concise local contribution guide. |
 | grill-me | Keep | The one interview skill: explicit, without persistent domain docs; calls grilling. |
-| Document-grounded interview | Integrate into `analyze` elicit mode | Interviewing grounded in project documents becomes guidance in the elicitation reference, with answers recorded in the SRS, ECR or glossary. Acquisition removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Document-grounded interview | Integrate into `analyze` elicit mode | Interviewing grounded in project documents becomes guidance in the elicitation reference, with answers recorded in the SRS, ECR or glossary. Acquisition removed in the Conditor restructure (`sdlc` 2.0.0). |
 | grilling | Keep | The target `grill-me` calls; a shared interview primitive used only within requested clarification. Kept so the unchanged `grill-me` still resolves. |
 | domain-modeling | Replace with local method | Keeps terminology discipline but follows local glossary and ADR homes/formats. |
-| Asynchronous questionnaire | Integrate into `analyze` elicit mode | The asynchronous questionnaire becomes guidance in the elicitation reference; writing it does not authorize sending it. Acquisition removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Asynchronous questionnaire | Integrate into `analyze` elicit mode | The asynchronous questionnaire becomes guidance in the elicitation reference; writing it does not authorize sending it. Acquisition removed in the Conditor restructure (`sdlc` 2.0.0). |
 | Spec synthesis | Integrate into `analyze` synthesize mode | Synthesis remains useful; tracker publication and the exhaustive story catalogue do not fit. |
 | implement | Retire acquired entry | Replaced by a local SDLC implementation activity; source link recorded in the plugin README, no copied body. |
 | Dependency-ordered implementation | Integrate into `implement` | Parallel-increment ordering becomes an optional mode; no tracker or second activity. |
 | tdd | Keep | Behavior-focused testing; apply proportionately at established test boundaries. |
-| Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed by [decision 0001](../decisions/0001-conditor-restructure.md). |
+| Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed in the Conditor restructure (`sdlc` 2.0.0). |
 | diagnosing-bugs | Keep | Reproduction, hypothesis tests, regression evidence and cleanup. |
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
 | prototype | Replace with local method | Stays separate from design but composes with interface design, UX writing and frontend conventions. |
 | codebase-design | Keep | Module/interface design technique; project vocabulary takes precedence over its terminology preferences. |
-| Architecture scan | Integrate into `improve` | The scan becomes an optional reference; no HTML/CDN/interview requirement. |
+| Architecture scan | Integrate into `run-quality-review` | The scan becomes an optional reference; no HTML/CDN/interview requirement. |
 | retro | Replace with local method | Keeps session learning but drops foreign repository and reviewer-agent assumptions. |
 | handoff | Move to `documentation` | It is a reader-facing context note, not an SDLC activity. |
 | writing-for-agents | Keep, move to `documentation` | Instruction structure, pointers and progressive disclosure; complements Humanizer's prose editing and belongs with documentation craft. |
@@ -159,7 +159,7 @@ The supplied portable operations guidance is local material under this repositor
 | development-tooling | Selected implementation tools |
 | visualization | The supplied system-flow-explorer with its renderer, validator, examples and checks; diagram and presentation resources |
 
-Platform boundaries and native invocation controls remain explicit. Numerical examples are contextual. The [SDLC map](../sdlc.md) owns phase and capability coverage.
+Platform boundaries and native invocation controls remain explicit. Numerical examples are contextual. The [reference](../reference.md) lists phases and activities.
 
 ## System and client design choices
 
@@ -279,7 +279,7 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 139 skills: 103 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 140 skills: 104 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
 Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
@@ -292,7 +292,7 @@ The collection has 9 generic capability packages and 12 optional technical packa
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
 | `strategy` | Generic | 12 | Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions. |
-| `sdlc` | Generic | 40 | Full SDLC: activities, artifact model, software architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
+| `sdlc` | Generic | 41 | Full SDLC: activities, artifact model, software architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
 | `frontend-development` | Generic | 7 | Integrated interface design, UX research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
 | `ai-development` | Generic | 4 | AI application/architecture and protocol design; evaluation methods and programs; AI-specific operating decisions and evidence. |
@@ -350,7 +350,7 @@ Concrete preferences belong in explicitly selected technical guidance or project
 Each row has one owner. Local links lead to source; upstream links lead to the exact acquired revision. Preserve every skill's complete resources, licenses, native controls and scope. The dispositions record the separation of method outcomes from technical implementation; each package is checked independently.
 
 <details>
-<summary>All 139 skills and their current owners</summary>
+<summary>All 140 skills and their current owners</summary>
 
 | Skill | Origin | Plugin |
 | --- | --- | --- |
@@ -372,6 +372,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [application-configuration](../../plugins/sdlc/skills/application-configuration/SKILL.md) | Local | `sdlc` |
 | [artifacts](../../plugins/sdlc/skills/artifacts/SKILL.md) | Local | `sdlc` |
 | [codebase-design](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/codebase-design) | Upstream | `sdlc` |
+| [define](../../plugins/sdlc/skills/define/SKILL.md) | Local | `sdlc` |
 | [design](../../plugins/sdlc/skills/design/SKILL.md) | Local | `sdlc` |
 | [software-security](../../plugins/sdlc/skills/software-security/SKILL.md) | Local | `sdlc` |
 | [software-architecture](../../plugins/sdlc/skills/software-architecture/SKILL.md) | Local | `sdlc` |
@@ -381,9 +382,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [git-contributions](../../plugins/sdlc/skills/git-contributions/SKILL.md) | Local | `sdlc` |
 | [grill-me](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grill-me) | Upstream | `sdlc` |
 | [grilling](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grilling) | Upstream | `sdlc` |
-| [harden](../../plugins/sdlc/skills/harden/SKILL.md) | Local | `sdlc` |
 | [implement](../../plugins/sdlc/skills/implement/SKILL.md) | Local | `sdlc` |
-| [improve](../../plugins/sdlc/skills/improve/SKILL.md) | Local | `sdlc` |
 | [intake](../../plugins/sdlc/skills/intake/SKILL.md) | Local | `sdlc` |
 | [plan](../../plugins/sdlc/skills/plan/SKILL.md) | Local | `sdlc` |
 | [product-direction](../../plugins/sdlc/skills/product-direction/SKILL.md) | Local | `sdlc` |
@@ -401,7 +400,9 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [run-postmortem](../../plugins/sdlc/skills/run-postmortem/SKILL.md) | Local | `sdlc` |
 | [run-product-feedback-analysis](../../plugins/sdlc/skills/run-product-feedback-analysis/SKILL.md) | Local | `sdlc` |
 | [run-production-readiness-review](../../plugins/sdlc/skills/run-production-readiness-review/SKILL.md) | Local | `sdlc` |
+| [run-quality-review](../../plugins/sdlc/skills/run-quality-review/SKILL.md) | Local | `sdlc` |
 | [run-security-maintenance](../../plugins/sdlc/skills/run-security-maintenance/SKILL.md) | Local | `sdlc` |
+| [run-security-review](../../plugins/sdlc/skills/run-security-review/SKILL.md) | Local | `sdlc` |
 | [setup](../../plugins/sdlc/skills/setup/SKILL.md) | Local | `sdlc` |
 | [tdd](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/engineering/tdd) | Upstream | `sdlc` |
 | [test](../../plugins/sdlc/skills/test/SKILL.md) | Local | `sdlc` |

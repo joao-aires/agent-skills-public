@@ -28,8 +28,8 @@ vars:
   timeout_sec: 600
   expect:
     turns:
-      - stage: plan
-        loaded_any: [plan, product-direction]
+      - stage: define
+        loaded_any: [define, product-direction]
         not_loaded: [implement]
         writes: [docs/product/**]
         writes_only: [docs/product/, docs/decisions/, docs/engagement-state.md]

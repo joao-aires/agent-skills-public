@@ -28,6 +28,7 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | --- | --- | --- | --- |
 | `id` | yes | text | Stable identity, so a rerun reuses the same branch, claim and records |
 | `source` |  | text | The ticket, issue or request this order came from |
+| `type` |  | [Work type](#work-type) | What kind of work was asked for; it selects the route. intake sets it, and a tracker can carry it as a Plane work item type, a GitHub issue type or a type label. The system work-types reference owns the routes. |
 | `depends_on` |  | list of text | IDs of work orders that must merge before this one starts, so a queue can tell what is blocked; omit or leave empty when nothing does |
 | `thread` | yes | [Thread](#thread) | The work item and its current phase. A phase alone is not a thread. |
 | `activity` | yes | text | The Conditor activity that owns the work, such as implement, fix, test or review |
@@ -52,6 +53,21 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | `return` | yes | object | Where and how the result comes back; the shape is the return record |
 | `return.deliver_to` | yes | text | The record, queue or thread that receives the return record |
 | `return.expect` |  | list of text | Items the return must include beyond the return record, such as a PR link or a named test result |
+
+#### Work type
+
+What kind of work was asked for; it selects the route. intake sets it, and a tracker can carry it as a Plane work item type, a GitHub issue type or a type label. The system work-types reference owns the routes.
+
+| Value | Meaning |
+| --- | --- |
+| `epic` | Too large for one ticket: a new product, area or initiative, defined, planned and cut into tickets |
+| `feature` | New or changed behavior that fits one ticket (perfective or adaptive change) |
+| `improvement` | Better quality of existing behavior: performance, reliability, security or maintainability (perfective or preventive change) |
+| `bug` | Behavior differs from an accepted requirement (corrective change) |
+| `standard-change` | Routine, low-risk change of a pre-approved kind; no ECR |
+| `spike` | A time-boxed question answered by a document; nothing ships |
+| `emergency-fix` | A change shipped first to restore service, recorded and backfilled afterwards |
+| `incident` | Restoring a degraded service; not a change |
 
 #### Thread
 
@@ -307,6 +323,9 @@ What intake returns for one request or ticket.
 | --- | --- | --- | --- |
 | `ticket` |  | text | Link or ID of the request or ticket |
 | `outcome` | yes | [Intake outcome](#intake-outcome) | Where intake leaves a request or ticket. |
+| `work_type` |  | [Work type](#work-type) | The work type intake classified the request as; it selects the route |
+| `mode` |  | `build` · `change` | build when no accepted document covers the area, change when one does |
+| `route` |  | list of text | The activities the route runs next, in order, from the work-types reference |
 | `reason_code` |  | text | Required for every outcome except ready; must belong to the outcome's code list |
 | `reason` | yes | text | One or two sentences a requester can act on |
 | `questions` |  | list of text (1+) | Required for needs-clarification: each question answerable by the requester |

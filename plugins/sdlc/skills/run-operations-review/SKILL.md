@@ -21,6 +21,8 @@ Review the operating conditions that drift between feature changes, and stop at 
 
 Read [system](../system/SKILL.md) for scope and stopping point. Cover capacity, retention, expiry, ownership and procedures. For each check, establish which decision its result can trigger and the evidence needed to make that decision. A check with no useful response creates recurring reporting work without improving the system.
 
+**Signals.** An operations review processes recurring causes and drift: trends across incidents, capacity, expiry and ownership. Its findings become bugs or improvements through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+
 Compare the current observation with the previous finding and local policy. Preserve unresolved age, exceptions and ownership so a repeated run follows work through rather than rediscovering it as new. Keep the review finite and return accountable findings. Deeper remediation can be a separate scoped action.
 
 ## Modes and general purpose

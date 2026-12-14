@@ -41,7 +41,7 @@ When review takes over, say so: name the diff range as the focus, where the find
 | --- | --- |
 | R0 | Standards axis on the diff; a self-review is acceptable if no other context is available, and is labelled as such |
 | R1 | Both axes, from an independent context |
-| R2 | Both axes, independent, with callers and consumers of changed contracts traced and the [security diff review](../harden/references/security-diff-review.md) when the change touches access, data or trust |
+| R2 | Both axes, independent, with callers and consumers of changed contracts traced and the [security diff review](../run-security-review/references/security-diff-review.md) when the change touches access, data or trust |
 | R3 | Everything for R2, the security diff review always, and an explicit note that merge needs human approval pinned to this head revision |
 
 ## Keep the review independent

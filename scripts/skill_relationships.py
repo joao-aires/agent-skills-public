@@ -9,9 +9,6 @@ Three checks, all decidable from the files:
   has the section; no local skill names or links another plugin's skill or plugin;
 - handoff coverage: every lifecycle phase has a row in the phase handoff matrix,
   and every label in that matrix resolves to a work state or a declared wildcard.
-
-`skill_graph.py` reuses the parsers here so the validator and the generated graph
-cannot disagree about what a declaration means.
 """
 import json
 import re
@@ -53,12 +50,12 @@ WORK_ORDER = [
     "planning", "requirements", "design", "implementation",
     "testing", "deployment", "maintenance", "incident", "postmortem",
 ]
-WORK_KIND = {name: ("phase" if index < 7 else "boundary") for index, name in enumerate(WORK_ORDER)}
 
 # Matrix label -> work state. Compound cells are split on "/".
 WORK_LABELS = {
     "planning": "planning",
     "intake": "planning",
+    "product definition": "planning",
     "project planning": "planning",
     "requirements": "requirements",
     "requirements analysis": "requirements",
@@ -121,15 +118,6 @@ def router_targets(body):
             if target not in targets:
                 targets.append(target)
     return targets
-
-
-def router_declarations(body):
-    """Return (target, line) for each router target, for provenance."""
-    found = []
-    for match in ROUTER_CALL.finditer(body):
-        for target in QUOTED.findall(match.group(0)):
-            found.append((target, line_of(body, match.start())))
-    return found
 
 
 def composition_section(body):

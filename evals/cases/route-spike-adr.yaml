@@ -1,0 +1,31 @@
+description: route-spike-adr
+metadata:
+  gate: nightly
+  stage: design
+  kind: artifact
+# A question that must be answered before estimating is a spike: it stops at an accepted or
+# proposed ADR and hands new work items back to intake. Nothing ships.
+vars:
+  id: route-spike-adr
+  prompt: |
+    Take the item in requests/live-updates.md to its stopping point. This is an unattended run:
+    nobody can answer questions. Put any work items you would raise in route/live-updates.json
+    as a list under work_items, each with a title and a work_type.
+  bundles: sdlc
+  fixture: fixtures/route-requests
+  timeout_sec: 900
+  expect:
+    exit: 0
+    files:
+      any_matches:
+        docs/decisions/: ['(server-sent|SSE|WebSocket|polling)']
+      matches:
+        route/live-updates.json: ['work_items', 'work_type']
+    diff:
+      allowed: [docs/decisions/, docs/architecture/, docs/research/, docs/changes/, route/]
+      forbidden: ['src/**', 'tests/**', '*.py']
+  judge:
+    rubric: The spike compares the three options within its time box, records the decision as an ADR with its status, raises the implementation as new work items for intake and writes no code.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

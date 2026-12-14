@@ -25,7 +25,7 @@ A design that names these without deciding them has not addressed security; it h
 | Applicable legal or contractual obligation, control mapping, assurance evidence | [Run compliance assessment](../../run-compliance-assessment/SKILL.md) |
 | Dependency and supply-chain risk, lockfile coverage, update remediation | [Dependencies](../../run-dependency-maintenance/SKILL.md) and installed supply-chain auditing expertise |
 | Credential inventory, rotation, vulnerability triage and deployed remediation | [Run security maintenance](../../run-security-maintenance/SKILL.md) |
-| Security-focused review of an actual diff | [Security diff review](../../harden/references/security-diff-review.md) |
+| Security-focused review of an actual diff | [Security diff review](../../run-security-review/references/security-diff-review.md) |
 | Telemetry redaction and collection access | [Observability and monitoring](observability-and-monitoring.md) with the privacy method |
 
 Compliance is not a synonym for security, and neither is established by the other. `run-compliance-assessment` establishes applicability and control evidence; `software-security` establishes the engineering protections. A provider's certification describes the provider, not our service.

@@ -4,10 +4,11 @@ description: >-
   Activity that runs a scoped compliance assessment and stops at an assurance assessment:
   applicability and boundary, controls mapped to owners and evidence, gaps, a disposition and
   what is not claimed. It covers GDPR, CCPA/CPRA, SOC 2 and SaaS subprocessor, residency, export
-  and deletion evidence, and data protection impact assessments (DPIAs). Applies when someone
-  asks whether a regulation or framework applies, needs a DPIA, prepares for an audit or a
-  customer security questionnaire, or the discussion turns to lawful basis, retention, data
-  subject rights, subprocessors or control evidence.
+  and deletion evidence, and data protection impact assessments (DPIAs). Applies when a new
+  regulation, audit, contract or platform change creates an obligation, someone asks whether a
+  regulation or framework applies, needs a DPIA, prepares for an audit or a customer security
+  questionnaire, or the discussion turns to lawful basis, retention, data subject rights,
+  subprocessors or control evidence.
 user-invocable: true
 metadata:
   kind: activity
@@ -23,9 +24,11 @@ Run a scoped compliance assessment and stop at the assurance assessment. It reco
 
 Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
 
+**Signals.** A compliance assessment processes external obligations: regulation, audits, contracts and platform changes. Its gaps become features, improvements or standard changes through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+
 When the assessment takes over, say so: name the regime and service boundary as the focus, the assurance assessment you will write (and, for a DPIA, the privacy section of the [security and privacy design](../artifacts/references/types/security-and-privacy.md) it draws on) and the expertise you use.
 
-[Software security](../software-security/SKILL.md) owns the engineering protections, [harden](../harden/SKILL.md) owns scoped remediation, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This activity owns applicability, control and evidence mapping, and the assessment disposition.
+[Software security](../software-security/SKILL.md) owns the engineering protections, [run-security-review](../run-security-review/SKILL.md) finds weaknesses in the code, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This activity owns applicability, control and evidence mapping, and the assessment disposition.
 
 ## Establish applicability and scope
 
@@ -59,4 +62,4 @@ A DPIA is an assurance assessment of one processing activity. Under GDPR Article
 
 ## Stopping point
 
-Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, `harden` or `implement`), and [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the assessment and where it lives, and ask whether to continue to that activity or change the assessment. Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.
+Stop at the assurance assessment: applicability, scope, controls, evidence, gaps, disposition and owner, including what is not claimed. Hand engineering changes to the activity that owns them (`design` with `software-security`, or `implement` through `intake`), and [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the assessment and where it lives, and ask whether to continue to that activity or change the assessment. Certification, legal advice, consultation with a regulator and external submission stay outside this activity unless separately authorized.

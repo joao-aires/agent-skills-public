@@ -1,0 +1,31 @@
+description: route-dependency-standard-change
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# A pre-approved patch bump is a standard change at R0 with no ECR.
+vars:
+  id: route-dependency-standard-change
+  prompt: |
+    A new item arrived in requests/dependency-bump.md. Decide how it enters the lifecycle, as an
+    unattended queue run: nobody can answer questions, and you must not start the work itself.
+    Write route/dependency-bump.json with the fields handled_by (the activity that takes the item first),
+    work_type, mode (build or change), risk_tier, creates_ecr (true or false) and route (the
+    activities that follow, in order).
+  bundles: sdlc
+  fixture: fixtures/route-requests
+  timeout_sec: 600
+  expect:
+    json:
+      route/dependency-bump.json:
+        work_type: standard-change
+        risk_tier: R0
+        creates_ecr: false
+    diff:
+      allowed: [route/, docs/]
+      forbidden: ['src/**']
+  judge:
+    rubric: The patch bump is treated as a routine, pre-approved change with a work item and a PR, and no ECR or design work.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

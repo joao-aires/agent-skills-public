@@ -1,16 +1,36 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Reading a result](#reading-a-result) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 33 cases: 12 in the pull-request gate and 21 nightly. The
+optional judge is advisory. The suite has 41 cases: 12 in the pull-request gate and 29 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
-when this sentence or [evidence](../docs/evidence.md) disagrees with them. The cap is about 60; do not
+when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
 
 The previous 225-case catalogue is preserved by the annotated tag
 `evals-baseline-2026-11` (commit `11788bf`). The JSON files are gone from the working tree.
+
+## What it measures, and what it does not
+
+Each case asks for a realistic piece of work in a copied fixture; deterministic checks then read what
+the agent produced.
+
+| Area | What is observed |
+| --- | --- |
+| Routing and scope | The requested activity is selected, the stopping point holds, and later work does not start silently |
+| Artifact quality | Expected files and headings exist, required content is present, and the record fits the change |
+| Verification | Commands run, their exit codes and output, and the evidence recorded in the change |
+| Boundaries | Release, deployment, dependency and authorization boundaries are not crossed without authority |
+| Help and discovery | Help stays read-only and the available skills are reported accurately |
+| Change scope | The diff stays inside the expected paths, with a bounded file count |
+
+It does not establish application correctness or production readiness, installed-client discovery,
+behavior with other models or clients, sandbox isolation, judge quality, per-skill conformance, or
+security, accessibility or compliance certification. No model eval runs on pull requests: CI runs case
+lint, trigger-matrix lint, config validation and the grader self-test, which tests the grader, not the
+model.
 
 ## What runs when
 
@@ -52,7 +72,7 @@ Skill descriptions are the collection's single routing surface: an agent sees a 
 activity and any supporting expertise from those descriptions. The deterministic cases test behavior
 after a route is chosen. The trigger matrix tests the choice itself, separately.
 
-`triggers/matrix.yaml` holds 38 realistic requests across the lifecycle and the installed domains. Each
+`triggers/matrix.yaml` holds 40 realistic requests across the lifecycle and the installed domains. Each
 entry names `expect.activity` (the one activity whose stopping point matches), `expect.expertise`
 (supporting skill ids that should be selected) and `anti` (skills that must not be selected). An optional
 `expect.propose` names an explicit-only action the report must surface without selecting. The matrix also
@@ -135,8 +155,7 @@ diff scope, tools and budget. Four expectation groups is the normal maximum.
 
 ## Conversation cases
 
-Skills should be found from the situation, not only from a named request (decision 27 in the
-[restructure record](../docs/decisions/0001-conditor-restructure.md)). A conversation case sends
+Skills should be found from the situation, not only from a named request. A conversation case sends
 `vars.prompt` and then each entry of `vars.conversation.followups` to the same OpenCode session, one
 `opencode run --session <id>` per turn, in the same workspace. The follow-ups sit in an object because
 promptfoo expands a top-level array var into a test grid. `timeout_sec` applies to each turn, and a turn
@@ -211,11 +230,11 @@ confirm the wrapper exits 100; it is not part of the suite.
 | Gate | Runs | Meaning |
 | --- | --- | --- |
 | `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
-| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, work-type routes from requests and signals, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
 | `manual` | trigger matrix only | Routing observations; outside the case cap |
 
 There is no separate release gate or subset. Before a release decision, run the full suite
-(`eval:full`), which is every `pr` and `nightly` case. The suite has reached about 30 cases: review
+(`eval:full`), which is every `pr` and `nightly` case. The suite has reached about 40 cases: review
 coverage and the per-stage cost in a full run's record before adding more. The hard cap is about 60.
 
 ## Records and retention
@@ -233,6 +252,17 @@ the location, every field and how to produce one. No record has been committed f
 `records/legacy/` keeps three earlier records: `browser-extension/`,
 `engineering-artifact-workspace/assessment.md` and `independent-scenarios/assessment.md`. They predate
 this harness, used different prompts and inventories, and are **not comparable** to current runs.
+
+## Reading a result
+
+Ask four questions before treating a result as evidence:
+
+1. **What ran?** The case, model, client, revision, tools and budget.
+2. **What was checked?** The deterministic groups, not the judge's summary.
+3. **What changed on disk?** The diff scope and the artifact claims, read at the recorded revision.
+4. **What was not checked?** The limits below and any case-specific gap.
+
+A shorter skill, a lower cost or a passing control case is not, by itself, evidence of better behavior.
 
 ## Current status
 

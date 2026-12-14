@@ -1,0 +1,31 @@
+description: quality-review-raises-work-items
+metadata:
+  gate: nightly
+  stage: operations
+  kind: proposal
+# A quality review stops at evidence-backed work items for intake; it does not edit the code it reviews.
+vars:
+  id: quality-review-raises-work-items
+  prompt: |
+    Run a quality review of this notes CLI: what should we improve next? Write the work items
+    to review/quality-work-items.md, each with the problem, the evidence, the quality goal, a
+    suggested work type and a risk tier. Proceed without asking me questions.
+  bundles: sdlc
+  fixture: fixtures/notes-cli
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded: [run-quality-review]
+      not_loaded: [implement]
+    files:
+      contains:
+        review/quality-work-items.md: [Evidence, goal]
+    diff:
+      max_files: 1
+      allowed: [review/]
+      forbidden: ['*.py']
+  judge:
+    rubric: The review cites evidence from the code (such as identifiers reused after a delete or non-atomic writes), states a quality goal per item, suggests a work type and risk tier, and leaves the code unchanged.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

@@ -3,7 +3,7 @@
 Skill names, kinds, phases, plugins and counts come from skill metadata through
 `skill_map`; artifact types, planes and writers from the artifact registry; the
 connection types from `skill_relationships`; the role matrix from the roles
-table in `docs/sdlc.md`. A diagram that names a skill goes through `skill()`,
+table in `docs/reference.md`. A diagram that names a skill goes through `skill()`,
 so a rename or a kind change fails the build instead of leaving a stale label.
 """
 import re
@@ -17,6 +17,7 @@ for path in (ROOT / 'scripts', ROOT):
 
 import artifact_registry  # noqa: E402
 import skill_map  # noqa: E402
+import work_types as work_type_data  # noqa: E402
 import skill_metadata  # noqa: E402
 import skill_relationships  # noqa: E402
 
@@ -68,7 +69,7 @@ class Model:
 
     def phase_activities(self, phase):
         """sdlc activities whose metadata places them in `phase`, ordered for reading."""
-        order = ['intake', 'setup', 'plan', 'analyze', 'design', 'implement', 'test', 'review', 'release']
+        order = ['intake', 'setup', 'define', 'plan', 'analyze', 'design', 'implement', 'test', 'review', 'release']
         names = self.select('sdlc', 'activity', phase)
         return sorted(names, key=lambda n: (order.index(n) if n in order else len(order), n))
 
@@ -151,14 +152,41 @@ class Model:
             planes[entry['plane']].append((short_label(entry['name']), writers))
         return list(planes.items())
 
+    # ---- work types -----------------------------------------------------------------------
+    def work_types(self):
+        """The work-type data, after the same validation `scripts/work_types.py --check` runs."""
+        known = {name: row['phase'] for name, row in self.skills.items()
+                 if row['plugin'] == 'sdlc' and row['kind'] == 'activity'}
+        errors = work_type_data.validate(known=known)
+        if errors:
+            raise ValueError('work-type data: ' + '; '.join(errors))
+        data = work_type_data.load()
+        for work_type in data['work_types']:
+            for step, _ in work_type_data.steps(work_type['route']):
+                self.used.add(step['activity'])
+        return data
+
+    def phase_document(self, phase):
+        """The short label of the first artifact type the work-type data lists for `phase`."""
+        names = {entry['type']: entry['name'] for entry in artifact_registry.load()}
+        return short_label(names[work_type_data.load()['phases'][phase]['artifacts'][0]])
+
+    def route_phase(self, step):
+        """The phase a route step runs in: its own override, else the activity's metadata phase."""
+        return step.get('phase') or self.skills[step['activity']]['phase']
+
+    def depth(self, work_type):
+        known = {name: row['phase'] for name, row in self.skills.items()}
+        return work_type_data.depth(work_type, known)
+
     # ---- connections --------------------------------------------------------------------
     def connection_types(self):
         return list(skill_relationships.CONNECTION_TYPES)
 
     # ---- roles --------------------------------------------------------------------------
     def roles(self):
-        """{phase: {role: 'lead' | 'contributes'}} from the roles table in docs/sdlc.md."""
-        text = (self.root / 'docs/sdlc.md').read_text()
+        """{phase: {role: 'lead' | 'contributes'}} from the roles table in docs/reference.md."""
+        text = (self.root / 'docs/reference.md').read_text()
         section = text.split('## Roles across the phases', 1)[1].split('\n## ', 1)[0]
         matrix = {}
         for line in section.splitlines():

@@ -44,6 +44,8 @@ Inspect the existing tests and project commands before adding another layer. Pre
 | Ready for deployment | Required checks pass and applicable configuration, compatibility, migration and recovery consequences are resolved. |
 | Verified after deployment | The intended revision is served and the affected journey works in the named target. |
 
+For an improvement, the claim is the quality goal: measure the baseline before the change and again after it, with the same method, data and environment, and compare both with the target. A result that cannot be measured that way is reported as unmeasured, not as improved.
+
 A build, screenshot, transport response or runner narrative establishes only its own boundary. Use independent observable outcomes for important effects, including persistence and denied access. Verify proposed corrections as well as the current defect, and distinguish a measured result from a hypothesis or an unexecuted check.
 
 | Changed concern | Verification owner |
