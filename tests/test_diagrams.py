@@ -57,7 +57,7 @@ class DiagramTests(unittest.TestCase):
 
     def test_overview_lines_follow_package_applicability(self):
         # The core line is every generic package and the stacks line every technical one,
-        # as the source catalogue's package table and the README count them.
+        # as the source catalogue's package table and the reference page count them.
         table = (ROOT / 'docs/maintainers/sources.md').read_text()
         applicability = re.findall(r'^\| `[^`]+` \| (Generic(?: support)?|Technical) \| \d+ \|', table, re.M)
         generic = sum(a.startswith('Generic') for a in applicability)
@@ -65,7 +65,7 @@ class DiagramTests(unittest.TestCase):
         overview = DIAGRAMS['conditor-overview'].render()
         self.assertIn(f'>{generic} stack-neutral plugins<', overview)
         self.assertIn(f'>{technical} technical plugins<', overview)
-        readme = re.search(r'(\d+) generic plugins and (\d+) technical ones', (ROOT / 'README.md').read_text())
+        readme = re.search(r'(\d+) generic plugins and (\d+) technical ones', (ROOT / 'docs/reference.md').read_text())
         self.assertEqual((int(readme.group(1)), int(readme.group(2))), (generic, technical))
         core, disciplines = Model().core_plugins()
         self.assertEqual(len(core) + len(disciplines), generic)

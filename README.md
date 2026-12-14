@@ -35,14 +35,14 @@ A feature edits the requirements and design in place, then is built, tested, rev
 
 | Role | What it brings |
 | --- | --- |
-| Developer | Less babysitting: the right questions up front, a summary with evidence to review, and documents written as part of the work |
-| Tech lead or architect | Design reviewed before code, decision records, and the same approach across everyone's agents |
-| Product manager | Vague requests clarified at intake, and production signals turned into new work |
+| Developer | Less babysitting, and a summary with evidence to review |
+| Tech lead or architect | Design reviewed before code, and decision records |
+| Product manager | Vague requests clarified at intake; production signals become new work |
 | QA | Acceptance criteria, a test plan and evidence for every change |
-| SRE or security | Review depth set by risk, and incidents followed by postmortems and follow-ups |
-| Engineering manager | One way of working across agents, and an audit trail as a by-product |
+| SRE or security | Review depth set by risk; postmortems after incidents |
+| Engineering manager | One way of working across agents, with an audit trail |
 
-For the business, the method is built so that more of the agents' speed reaches production, with less rework and no lock-in.
+[Concepts](docs/concepts.md#what-does-it-bring-and-to-whom) has the longer case.
 
 ## Install
 
@@ -63,24 +63,17 @@ Open your repository, start a new session and say what you want:
 Users want to share a saved search with a colleague, read-only.
 ```
 
-`intake` classifies it as a feature, edits the requirements and design in place, then builds, tests and reviews the change. At each step the agent shows what it wrote and where, and asks before going on. Merging and deploying need your go-ahead. [Usage](docs/usage.md) walks through eight scenarios, from a new application to an incident.
+`intake` classifies it as a feature; the agent updates the requirements and design, then builds, tests and reviews the change, asking before each new phase. Merging needs your go-ahead. [Usage](docs/usage.md) walks through eight scenarios.
 
-## What you get
+## What you get and read more
 
-The collection has 21 plugins: 9 generic plugins and 12 technical ones. Each installs on its own, and none requires another.
+`sdlc` is the method; add `strategy` for the business side and a technical plugin for your stack. The [reference](docs/reference.md#plugins) lists all 21 plugins.
 
-| Line | Plugins | Use them for |
-| --- | --- | --- |
-| Core | [sdlc](plugins/sdlc/) (the default), [strategy](plugins/strategy/), [documentation](plugins/documentation/), [visualization](plugins/visualization/), and the discipline packs [frontend-development](plugins/frontend-development/), [backend-development](plugins/backend-development/), [database-development](plugins/database-development/), [ai-development](plugins/ai-development/), [saas-development](plugins/saas-development/) | The method from strategy to operation, plus writing, diagrams and stack-neutral design depth |
-| Stacks | [frontend-reactjs-development](plugins/frontend-reactjs-development/), [frontend-native-development](plugins/frontend-native-development/), [backend-python-development](plugins/backend-python-development/), [database-postgresql-development](plugins/database-postgresql-development/), [ai-python-development](plugins/ai-python-development/), [ai-adk-development](plugins/ai-adk-development/), [ai-langchain-development](plugins/ai-langchain-development/), [browser-extension-development](plugins/browser-extension-development/), [typescript-development](plugins/typescript-development/), [go-development](plugins/go-development/), [operations-platforms](plugins/operations-platforms/), [development-tooling](plugins/development-tooling/) | Expertise for a technology your project has chosen |
-
-## Read more
-
-[Concepts](docs/concepts.md) explains the design, [usage](docs/usage.md) walks through scenarios, the [reference](docs/reference.md) holds the lookup tables and [installation](docs/installation.md) covers every client. The [evaluation suite](evals/README.md) records what has been tested, and the [maintainer guide](docs/maintainer-reference.md) covers changing and releasing the collection.
+[Concepts](docs/concepts.md) explains the design, [usage](docs/usage.md) the scenarios, the [reference](docs/reference.md) the lookup tables, and the [maintainer guide](docs/maintainer-reference.md) how to change the collection. The [evaluation suite](evals/README.md) records what has been tested.
 
 ## Status and limits
 
-This is a personal collection, published as is. It holds instructions and resources only: no applications, credentials, connected services or deployment automation. CI checks manifests, links and packaging. The evaluation suite compares runs with and without Conditor, and those results are not yet published.
+A personal collection, published as is: instructions and resources only, with no applications, credentials or deployment automation. CI checks structure; agent behaviour has not yet been measured.
 
 Issues are welcome; open one before a pull request. Report security problems through [private vulnerability reporting](https://github.com/joao-aires/agent-skills-public/security/advisories/new). See [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md) and the [CHANGELOG](CHANGELOG.md).
 

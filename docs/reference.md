@@ -230,6 +230,15 @@ The [dispatch](../plugins/sdlc/skills/system/references/dispatch.md) reference h
 | The risk tier is right | The factors listed against the changed paths; any data, money, security, privacy, production or irreversible factor means R3 |
 | A decision was a person's | The decision request and the named owner's answer in the record |
 
+## Plugins
+
+The collection has 21 plugins: 9 generic plugins and 12 technical ones. Each installs on its own, and none requires another.
+
+| Line | Plugins | Use them for |
+| --- | --- | --- |
+| Core | [sdlc](../plugins/sdlc/) (the default), [strategy](../plugins/strategy/), [documentation](../plugins/documentation/), [visualization](../plugins/visualization/), and the discipline packs [frontend-development](../plugins/frontend-development/), [backend-development](../plugins/backend-development/), [database-development](../plugins/database-development/), [ai-development](../plugins/ai-development/), [saas-development](../plugins/saas-development/) | The method from strategy to operation, plus writing, diagrams and stack-neutral design depth |
+| Stacks | [frontend-reactjs-development](../plugins/frontend-reactjs-development/), [frontend-native-development](../plugins/frontend-native-development/), [backend-python-development](../plugins/backend-python-development/), [database-postgresql-development](../plugins/database-postgresql-development/), [ai-python-development](../plugins/ai-python-development/), [ai-adk-development](../plugins/ai-adk-development/), [ai-langchain-development](../plugins/ai-langchain-development/), [browser-extension-development](../plugins/browser-extension-development/), [typescript-development](../plugins/typescript-development/), [go-development](../plugins/go-development/), [operations-platforms](../plugins/operations-platforms/), [development-tooling](../plugins/development-tooling/) | Expertise for a technology your project has chosen |
+
 ## Skills
 
 ![Conditor in one picture: strategy, product, delivery and operations; the strategy and sdlc plugins; the core and stacks lines; and the activity, artifact and evidence spine](images/conditor-overview.svg)
