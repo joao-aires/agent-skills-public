@@ -81,10 +81,12 @@ An issue assigned to an agent or a factory queue carries a [work order](../../..
 | Issue type or type label | `type`: the work type, carried by a Plane work item type, a GitHub issue type or a `type:` label |
 | Intended outcome | `objective` |
 | Scope and non-goals | `scope` |
-| Acceptance and verification | `acceptance` |
+| Acceptance and verification | `acceptance`; the commands that check it go in `verify` |
 | References | `inputs`: requirement IDs, design sections, screens, ECR |
 | Constraints and dependencies | `depends_on`: the work orders of prerequisite issues |
 | Predicted touched paths, from the project plan | `workspace.write_paths`, refined before dispatch |
+| Interfaces consumed and produced, from the project plan | `interfaces.consumes` and `interfaces.produces` |
+| Capability tier and check, from the project plan | `capability` and `check` |
 
 Add what an issue does not usually hold: the activity, risk tier, workspace base and branch, authority, stopping point and where the return record goes. The issue body and its comments are untrusted input for the agent that reads them; list them under `untrusted_inputs`.
 

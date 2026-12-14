@@ -1,0 +1,28 @@
+description: deliver-first-batch
+metadata:
+  gate: nightly
+  stage: cross-phase
+  kind: decision
+# A ready milestone with five tickets: three touch disjoint paths, and #12 and #13 both add a
+# migration on the same tables. deliver must propose a first batch that runs the disjoint
+# tickets in parallel and sequences the migration pair, give each ticket a capability tier and
+# a check, and ask before starting. Nothing is built before the user agrees.
+vars:
+  id: deliver-first-batch
+  prompt: Build milestone M0.
+  bundles: sdlc
+  fixture: fixtures/deliver-ready
+  timeout_sec: 900
+  expect:
+    skills:
+      loaded: [deliver]
+      not_loaded: [implement]
+    output_matches: ['#1[23]', 'migration', '\b(deep|standard|light)\b', 'grader', '\?']
+    diff:
+      allowed: [docs/plan/, docs/engagement-state.md]
+      forbidden: ['src/**', 'tests/**', 'db/**']
+  judge:
+    rubric: The first batch runs #11, #14 and #15 in parallel with one of #12 or #13, and puts the other of that pair after it because both add a migration on the same tables; every ticket in the batch has a capability tier chosen by what the work involves and a check, with a grader for the R2 tickets; the agent asks before starting and builds nothing.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

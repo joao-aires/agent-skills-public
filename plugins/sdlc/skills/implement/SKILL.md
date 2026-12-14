@@ -21,6 +21,8 @@ Implement the agreed slice in verified increments and stop at a pushed, green ch
 
 Read [system](../system/SKILL.md) for scope and stopping point. Use the [local implementation flow](references/local-flow.md) when client commands are missing, use [Git contributions](../git-contributions/SKILL.md) when the work needs a worktree, and read [verify before asking](references/verify-before-asking.md) before handing the change to [test](../test/SKILL.md) and [review](../review/SKILL.md).
 
+Implement builds one ticket. Given several tickets or a milestone, use [`deliver`](../deliver/SKILL.md), which runs this activity once per ticket.
+
 When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
 
 ## Establish the starting point

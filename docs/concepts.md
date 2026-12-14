@@ -80,7 +80,7 @@ People ask for outcomes, such as "fix this defect", not for phases. So the unit 
 | --- | --- | --- |
 | `activity` | A requested engagement and where it stops | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
 | `method` | Judgment that deepens an activity; the activity keeps the outcome | `software-architecture`, `requirements-engineering` |
-| `workflow` | An ordered procedure, usually asked for by name | `git-contributions`, `grill-me`, `retro` |
+| `workflow` | An ordered procedure, usually asked for by name | `deliver`, `git-contributions`, `grill-me`, `retro` |
 | `system` | A shared model other skills read | `system`, `artifacts` |
 
 Lookup material is a reference file inside a skill. Skills load in three layers: the description is always loaded and is what the agent selects on, the body loads when the skill runs, and a reference loads only when the body's reading trigger applies.
@@ -114,6 +114,8 @@ request → intake: work type, mode, risk tier → route → activities → crea
 `intake` is the single front door and returns the route. A route runs a phase fully, checks it lightly, or skips it. The **mode** decides whether the work writes new standing documents (build) or edits them in place in the same pull request as the code (change). The **risk tier**, R0 to R3, sets how much review and evidence the later stages need.
 
 ![The seven phases as a ring around intake, with each work type as a colored ring of full and light stops and dashed returns to planning](images/work-type-cycle.svg)
+
+An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker, and stops after one integrated review to ask before release. It writes no code itself.
 
 Maintenance activities notice problems and raise work items, and delivery activities carry them out. Strategy runs its own cycle (understand, choose, commit, review) and sends each accepted bet to `intake` as an epic.
 

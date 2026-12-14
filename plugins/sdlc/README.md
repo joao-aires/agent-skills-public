@@ -15,12 +15,12 @@ Two shared skills hold the models. [system](skills/system/SKILL.md) owns how wor
 
 The [activity catalog](skills/system/references/catalog.md) owns each activity's result and stopping point.
 
-Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `git-contributions` and `retro`.
+Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
 
 ## Reading paths
 
 1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks and goes to `fix`; an improvement sets its quality goal, gets a real design and goes to `implement`.
-2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets.
+2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
 3. **A design decision:** read software types, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
 4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).
 

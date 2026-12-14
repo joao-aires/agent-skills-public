@@ -2,13 +2,15 @@
 
 Dispatch is the execution half of [delegation](delegation.md). Delegation owns when work leaves the current context, what context the delegate needs, how independence is judged and how the contract degrades. The [ports](ports/README.md) own the fields of the work order and the return record. This reference owns the mechanics: what to send, how to review it per task, how to run the final pass and what the orchestrator keeps.
 
+When the orchestrator runs a set of ready tickets, such as a milestone, its lead loop is the [`deliver`](../../deliver/SKILL.md) workflow: frontier, batch, dispatch, check, record and the integrated review. This reference owns the mechanics each of those steps uses.
+
 ## One implementing delegate per thread per phase
 
 Dispatch one implementing delegate per thread per phase. The thread is the **work item** — an endpoint, a migration, a screen, a document — not the activity inside it. The implementer for that item writes the code and its tests, runs the checks and repairs its own red pipeline. Splitting code, tests and checks into separate delegates for the same item creates contexts that each rebuild the others' state. The rule bounds implementers, not passes: a per-task review, an integrated review and a verification are additional bounded passes on the same artifact, and they read the artifact rather than the implementer's work.
 
 A new phase is a new delegate with a new context. `T1 · implementation` and `T1 · testing` are separate dispatches, even when the same person or host starts both. Reusing the implementation context for testing hides whether the handoff was complete.
 
-Split by work item, not by activity inside it, and only where items are independent. Items that share a file set, a contract or an unsettled decision run sequentially or wait for the frontier. [Parallel increments](implementation-preparation.md#parallel-increments-optional) owns the dependency graph and merge rule.
+Split by work item, not by activity inside it, and only where items are independent. Items that change the same shared state or an unsettled decision run sequentially or wait for the frontier; the [conflict rule](#isolation-and-duplicate-work) says what counts as shared. [Parallel increments](implementation-preparation.md#parallel-increments-optional) owns the dependency graph and merge rule.
 
 ## Roles and review points
 
@@ -20,11 +22,25 @@ Split by work item, not by activity inside it, and only where items are independ
 
 Review each task when its slice reaches a reviewable revision, then run one final review over the integrated diff before handing the change to testing. A review per task catches local defects while the implementer still holds the state; the final review catches seams between slices. The orchestrator judges which findings are valid, the implementer fixes accepted ones, and a fix that changes production behavior gets a fresh review and verification of the changed surface.
 
+Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier); the integrated review over a milestone or other multi-ticket diff runs on the strongest available model.
+
 Never self-certify. The delegate that wrote the change is not its reviewer or verifier, and a second pass in the same context is a re-read rather than assurance. Say which kind of pass happened where the result is recorded.
 
 ## The envelope in practice
 
 The envelope is the [work order](ports/README.md#work-order) port, and the result comes back as a [return record](ports/README.md#return-record). The schemas own the fields; this section gives their plain-text form for a prompt. Fill every field with concrete values. A field that says "see the task" or "the latest artifact" is missing. If a required field cannot be filled, the work is not ready to dispatch: return the missing decision instead of sending a delegate to discover it.
+
+## Choose the capability tier
+
+Before dispatch, assign each work order a capability tier according to what the work involves. Choose by the likely total cost of finishing the work, including retries and review rounds, not by price per token. A cheap model that needs three attempts can cost more than a stronger one that gets it right the first time.
+
+| Tier | Work | Model |
+| --- | --- | --- |
+| `deep` | Judgement, gate-deciding or high-risk work | The strongest model, at high effort |
+| `standard` | Exact, well-specified work | A mid-tier model |
+| `light` | Lookups, searches, mechanical edits | A small model, usually as a subagent |
+
+Name the model explicitly in the dispatch; a delegate that names none usually inherits the orchestrator's model, which is the expensive one. The tiers are host-neutral. As an example, Claude Code maps them to Opus, Sonnet and Haiku. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
 
 ## Dispatch prompt
 
@@ -40,6 +56,8 @@ Inputs: <artifact paths @ revision>; <requirement IDs>; <design sections and scr
 Read: <short index of accepted decisions and evidence>
 Acceptance: <commands and observable checks>
 Risk tier: <R0–R3>
+Capability: <deep, standard or light> on <named model>; check: <ci or ci+grader>
+Interfaces: consumes <contracts, types or endpoints>; produces <the same>
 Workspace: <worktree> on <branch> from <base revision>; write <paths>; leave <paths> untouched
 Authority: <read-only, local-change, commit, push>; no merge, deploy or publish
 Stopping point: <where the work stops>
@@ -70,11 +88,23 @@ The result is a result, not a transcript. The [stage outcomes](ports/README.md#s
 
 ## Isolation and duplicate work
 
-Give every parallel work item its own branch and worktree from the integration base. Do not share a working tree, and do not let two delegates write the same file set. When a shared file such as a router, schema or lockfile must change, one named writer owns it for that period and the others request the change instead of editing it. Merge remains separately authorized.
+Give every parallel work item its own branch and worktree from the integration base. Do not share a working tree. Merge remains separately authorized.
+
+The conflict rule separates shared state from ordinary overlap:
+
+- **Shared state has one owner at a time.** Migrations, contracts (API, schema, event, interface), lockfiles, generated files and standing documents change through one named writer for that period; the others request their change instead of editing it. Work orders whose write sets overlap on shared state run in sequence.
+- **Ordinary overlaps run in parallel.** When two items touch the same ordinary source file, ownership guides where each change goes, and whichever item merges second rebases onto the integration branch and fixes the conflict, then re-runs its checks.
 
 Keep a [claim record](ports/README.md#claim-record) in the engagement state's delegated-execution section or the change record (the ECR work section or the PR description). Update it on dispatch and on return. Before starting another item, check the claim against the ready frontier, blocked items and the files the item will touch. Two delegates may read the same source. Repeating an investigation is duplicate work, while re-running an acceptance check is verification.
 
 Background work is still an explicit dispatch. Start it only when its result is not needed for the orchestrator's next step, record what continues, and collect the return when it arrives rather than polling the transcript. A background delegate holds its file set until it returns or is stopped.
+
+### Parallel work in worktrees
+
+1. Create each item's worktree and branch from the current integration head, and name both in the work order's `workspace`.
+2. The delegate writes only inside its worktree and pushes only its branch.
+3. When the item's checks pass, merge it into the integration branch under the granted authority. The next item to merge rebases first, and generated files are regenerated on the integration branch rather than merged by hand ([parallel increments](implementation-preparation.md#parallel-increments-optional)).
+4. Recompute the frontier after each merge, and remove merged worktrees.
 
 ## Failure, retry and stop
 

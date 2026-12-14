@@ -38,7 +38,7 @@ flows:
       - product-feedback-consumed-by-define
       - strategy-to-product-handoff
   - id: cross-phase-delivery
-    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases, and implementation runs and tests the change, repairing test findings before review.
+    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases, and implementation runs and tests the change, repairing test findings before review; a milestone's ready tickets start in a batch that keeps shared state in sequence.
     cases:
       - implement-runs-and-tests
       - test-finding-returns-to-implement
@@ -48,6 +48,7 @@ flows:
       - activity-entry-settled-design
       - activity-entry-implement-defined
       - drift-greenfield-prd-to-milestone
+      - deliver-first-batch
   - id: stack-and-runtime
     outcome: An installed pack that does not match the project stack is not applied, and test evidence covers the authentication boundary.
     cases:

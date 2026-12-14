@@ -27,7 +27,7 @@
           {"activity": "plan", "depth": "full", "does": "readiness and tickets"}
         ]}
       ],
-      "returns_to": {"activity": "intake", "with": "each ticket, which then follows its own route"},
+      "returns_to": {"activity": "intake", "with": "each ticket, which then follows its own route; the `deliver` workflow runs a milestone's ready tickets"},
       "records": [
         {"artifact": "prd", "action": "create or update", "note": "a feature PRD or section on an existing product"},
         {"artifact": "srs", "action": "create or update"},

@@ -17,7 +17,7 @@ Split by thread and phase. A delegate is one thread in one phase: the phase owns
 
 Fresh context per phase is also the test of the handoff. If testing can only proceed by asking the implementer what it meant, the artifacts are incomplete; fix the handoff rather than the delegate.
 
-Do not delegate an acceptance, a scope change, the authorization for a merge or release, work that writes the same files as an active writer, or a task whose only output would be a transcript.
+Do not delegate an acceptance, a scope change, the authorization for a merge or release, work that changes shared state an active writer owns, or a task whose only output would be a transcript.
 
 ## The envelope
 
@@ -75,4 +75,4 @@ A missing capability changes the evidence, not the acceptance standard. Record t
 
 ## Limits
 
-Delegation does not create authority. The delegate inherits the delegator's scope and cannot accept a decision, widen scope, or decide to merge, deploy or publish. Commit and push happen only when the envelope grants them; executing an authorized release can be delegated, authorizing it cannot. One writer per file set. The delegator stays accountable for the result.
+Delegation does not create authority. The delegate inherits the delegator's scope and cannot accept a decision, widen scope, or decide to merge, deploy or publish. Commit and push happen only when the envelope grants them; executing an authorized release can be delegated, authorizing it cannot. Shared state has one writer at a time; [dispatch](dispatch.md#isolation-and-duplicate-work) owns the conflict rule. The delegator stays accountable for the result.

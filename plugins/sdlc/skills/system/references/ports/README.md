@@ -41,6 +41,12 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | `read` |  | list of text | A short index of the accepted decisions and evidence to open first: a map, not a summary |
 | `acceptance` | yes | list of text (1+) | The commands, checks and observable criteria that will judge the result |
 | `risk_tier` | yes | [Tier](#tier) | How consequential the change is. The tier sets the minimum review and evidence; project policy may ask for more. |
+| `capability` |  | [Capability tier](#capability-tier) | The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching. |
+| `check` |  | [Check](#check) | What judges the result before it merges |
+| `verify` |  | list of text | The commands that check the result, such as the project's test, lint and build commands, run by CI and by the delegate |
+| `interfaces` |  | object | The contracts the work relies on and the ones it delivers, so parallel work orders can be checked against each other |
+| `interfaces.consumes` |  | list of text | APIs, schemas, events, types or endpoints the work uses, with the source that defines each |
+| `interfaces.produces` |  | list of text | APIs, schemas, events, types or endpoints the work creates or changes |
 | `workspace` | yes | [Workspace](#workspace) | Where the work may write. One writer per file set. |
 | `authority` | yes | list of [Authority level](#authority-level) (1+) | The levels granted, each named; one level does not imply another |
 | `stopping_point` | yes | text | Where the work stops, in the activity's words; crossing it needs a new order |
@@ -68,6 +74,25 @@ What kind of work was asked for; it selects the route. intake sets it, and a tra
 | `spike` | A time-boxed question answered by a document; nothing ships |
 | `emergency-fix` | A change shipped first to restore service, recorded and backfilled afterwards |
 | `incident` | Restoring a degraded service; not a change |
+
+#### Capability tier
+
+The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching.
+
+| Value | Meaning |
+| --- | --- |
+| `deep` | Judgement, gate-deciding or high-risk work: the strongest model, at high effort |
+| `standard` | Exact, well-specified work: a mid-tier model |
+| `light` | Lookups, searches and mechanical edits: a small model, usually as a subagent |
+
+#### Check
+
+What judges the result before it merges
+
+| Value | Meaning |
+| --- | --- |
+| `ci` | CI and the project's checks |
+| `ci+grader` | CI plus an independent read-only grader that checks each acceptance criterion; for R2 and R3 and gate-deciding work |
 
 #### Thread
 
