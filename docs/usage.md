@@ -25,7 +25,7 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
 **Work type:** epic, build mode. A new product goes from a strategy bet to tickets: `plan` breaks each milestone into tickets and `deliver` runs them, in parallel where they do not collide.
 
-![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets that run in parallel](images/scenario-new-application.svg)
+![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets; deliver runs each ticket's implement and test in its own worktree, then one review covers the milestone before release](images/scenario-new-application.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
@@ -37,6 +37,10 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 | 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker | Ready, ready with limits or not ready |
 | 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A batch plan to approve, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before release |
 | 8 | "Release it" | `release` | Release note | The release you authorized |
+
+`plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check, and `deliver` runs each step's tickets together:
+
+![Plan's step table: an illustrative milestone of eight tickets in three lanes and four steps, each chip coloured by capability tier, with an orange ring on the R2 and R3 tickets a grader checks and a count of tickets running at once per step](images/deliver-steps.svg)
 
 Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
@@ -65,7 +69,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 **Work type:** epic, change mode. A big feature lands on a product whose documents are already accepted. One feature-level ECR tracks the whole feature.
 
-![Large feature: intake classifies an epic in change mode; define writes the feature PRD; analyze and design edit the standing documents under one feature ECR; plan cuts tickets that each run their own route](images/scenario-large-feature.svg)
+![Large feature: intake classifies an epic in change mode; define writes the feature PRD; analyze and design edit the standing documents under one feature ECR; plan cuts tickets; deliver runs each on its own route, and one review covers the milestone before release](images/scenario-large-feature.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |

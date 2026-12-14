@@ -115,8 +115,6 @@ request → intake: work type, mode, risk tier → route → activities → crea
 
 ![The seven phases as a ring around intake, with each work type as a colored ring of full and light stops and dashed returns to planning](images/work-type-cycle.svg)
 
-An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker, and stops after one integrated review to ask before release. It writes no code itself.
-
 Maintenance activities notice problems and raise work items, and delivery activities carry them out. Strategy runs its own cycle (understand, choose, commit, review) and sends each accepted bet to `intake` as an epic.
 
 ![The strategy cycle: understand, choose, commit and review, with review reopening understand and choose, and commit handing accepted bets to product definition in the SDLC](images/strategy-cycle.svg)
@@ -124,6 +122,14 @@ Maintenance activities notice problems and raise work items, and delivery activi
 The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns the routes, which are data in [`work-types.json`](../plugins/sdlc/skills/system/references/work-types.json), checked by `python scripts/work_types.py --check`.
 
 > One-liner: the work type picks the route; the mode and risk tier set the depth.
+
+## How do planned tickets get built?
+
+An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker, and stops after one integrated review to ask before release. It writes no code itself.
+
+![The deliver loop: plan hands over work orders; the deliver coordinator takes the ready tickets, asks before the first batch, and runs each ticket in its own worktree with a capability tier and its own route; CI checks every ticket and a grader the R2 and R3 ones; merged tickets reach the integration branch, one review covers the whole milestone and release asks you; a ticket that needs a design decision is blocked; state lives in the tracker, pull request, project plan and engagement state](images/deliver-loop.svg)
+
+> One-liner: `plan` cuts the tickets; `deliver` runs each on its own route and asks before release.
 
 ## What starts maintenance work?
 
