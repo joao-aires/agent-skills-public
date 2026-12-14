@@ -1,6 +1,6 @@
 ---
 name: system
-description: Shared model of how work moves in Conditor. Covers the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), run review, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.
+description: Shared model of how work moves in Conditor. Covers work types and their routes (epic, feature, improvement, bug, standard change, spike, emergency fix, incident) and the signals that start maintenance work, the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), run review, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.
 user-invocable: true
 metadata:
   kind: system
@@ -23,6 +23,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 
 | Need | Read |
 | --- | --- |
+| Classify a request, find its route and depth, or turn a signal into work | [Work types](references/work-types.md) |
 | Choose an activity and see its default result | [Activity catalog](references/catalog.md) |
 | Understand transitions, stopping points and asking before moving on | [Transitions](references/transitions.md) |
 | Know what the next phase needs at a boundary | [Phase handoff](references/handoff.md) |
@@ -41,6 +42,12 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Record a deliberate shortcut and when to revisit it | [Deferral ledger](references/deferral-ledger.md) |
 | Understand an artifact type, home or contract | [artifacts](../artifacts/SKILL.md) |
 | Persist a coordination artifact | [Coordination storage](../artifacts/references/storage/coordination.md) |
+
+## Work types
+
+Three concepts describe any piece of work: the **activity** (what is done), the **artifact** (what is written, and where) and the **work type** (what kind of work was asked for). The work type selects the route: which activities run, at what depth, and which artifacts they create or update. The **mode** (build a baseline, or change one that accepted documents already cover) and the **risk tier** set the depth inside the route.
+
+`intake` is the front door: it classifies every request and returns its route. Read [work types](references/work-types.md) for the eight types, their routes and depth per phase, the build, change and light-check modes, and the signals that raise maintenance work. Activities point at that reference instead of restating routes.
 
 ## Activity model
 
@@ -61,7 +68,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 ## Route the work
 
 1. **Read the requested outcome**, project instructions and accepted decisions. Treat the request as the scope; do not infer a larger engagement.
-2. **Choose the activity** whose stopping point matches the request. Use the [catalog](references/catalog.md). Distinguish an activity from a supporting method.
+2. **Choose the activity** whose stopping point matches the request. Use the [catalog](references/catalog.md). Distinguish an activity from a supporting method. A request that names no activity enters through `intake`, which returns its [route](references/work-types.md).
 3. **Check entry conditions.** If a consequential decision, source or authorization is missing, resolve what can be investigated and return the precise decision or blocker. Do not start dependent work on a guess.
 4. **State the stopping point.** A planning request stops at planning; a design request stops at design; an implementation request includes the code, checks and commits within the authorized flow. Do not silently invoke explicit-only activities.
 5. **Select supporting methods by capability**, not by a hardcoded list. Read the relevant guidance, check its fit and carry useful conclusions into the work. Missing optional guidance does not lower the acceptance standard.

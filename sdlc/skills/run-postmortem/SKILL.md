@@ -1,10 +1,10 @@
 ---
 name: run-postmortem
 description: >-
-  Activity that runs an incident postmortem and stops at supported learning actions with
-  owners and verification criteria: evidence reconstructed, causes and response analysed, and
-  controls checked on the real target. Applies after an incident is mitigated, when someone
-  asks what went wrong or how to prevent it, or postmortem actions need follow-up.
+  Activity that runs an incident postmortem and stops at supported learning actions with owners
+  and verification criteria: evidence reconstructed, causes and response analysed, and controls
+  checked on the real target. Applies after an incident is mitigated, when incidents repeat,
+  when someone asks what went wrong or how to prevent it, or postmortem actions need follow-up.
 metadata:
   kind: activity
   scope: generic
@@ -18,6 +18,8 @@ metadata:
 Run one learning loop for facilitation and follow-up, and stop at supported actions with owners and verification criteria.
 
 Read [system](../system/SKILL.md) for scope and stopping point. Reconstruct what happened from evidence, explain the conditions that allowed impact, derive specific actions, and verify them on the real target. The review can establish recovery while leaving part of the cause unknown.
+
+**Signals.** A postmortem processes recurring causes: repeat incidents and postmortem findings. Its actions become bugs or improvements through `intake`, which also backfills the ECR of an emergency fix. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 For writing the artifact this activity produces, read [postmortem reference](../artifacts/references/types/postmortem.md) for structure, conventions and review.
 
@@ -39,7 +41,7 @@ For writing the artifact this activity produces, read [postmortem reference](../
 
 ## Completion evidence
 
-Deliver the postmortem, evidence ledger, unanswered questions, action register, owner states and verification results. Link the source incident and preserve original action age when work moves between tickets. A written or merged action is not proof that the failure mode is controlled. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the postmortem and where it lives, and ask whether to continue to the next activity, such as `plan` or `design` for a learning action, or change the postmortem.
+Deliver the postmortem, evidence ledger, unanswered questions, action register, owner states and verification results. Link the source incident and preserve original action age when work moves between tickets. A written or merged action is not proof that the failure mode is controlled. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the postmortem and where it lives, and ask whether to continue to the next activity, usually `intake` for each learning action, or change the postmortem.
 
 ## Composition
 

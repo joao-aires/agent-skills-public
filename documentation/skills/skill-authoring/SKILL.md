@@ -144,7 +144,7 @@ Use the repository evaluation guide for scenario definitions and evidence limits
 - Add the skill under `plugins/<bundle>/skills/<name>/` with matching folder and frontmatter name.
 - Declare the required metadata and native invocation controls.
 - Update the owning plugin version when packaged content changes.
-- Update the source catalogue, counts, generated skills map and migration notes when the inventory changes.
+- Update the source catalogue, counts, generated reference tables and migration notes when the inventory changes.
 - Add or update evaluation cases.
 - Run the validation, link, registry, build and test commands in the repository maintainer guide.
 - For an upstream acquisition, follow the the repository upstream-maintenance policy; never edit acquired bytes.

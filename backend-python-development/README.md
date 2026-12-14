@@ -22,10 +22,12 @@ Use this package when the decision depends on Python mechanics: how to shape a F
 
 ### Acquired sources
 
-| Skill | Source | Pin |
-| --- | --- | --- |
-| modern-python | trailofbits-skills | `82fe822` |
+Each packaged skill keeps its upstream license file; `UPSTREAM-NOTICES.json` in the built package records adaptations.
+
+| Skill | Source | Pin | License |
+| --- | --- | --- | --- |
+| modern-python | trailofbits-skills | `82fe822` | CC-BY-SA-4.0 |
 
 ## Maintenance
 
-Bump `plugin.json` when packaged content changes. Keep the skill descriptions as the selection surface: a new capability needs a description that says when to use it and when not to, not a route from another skill. Acquired skills stay pinned in `agent-depot.json`; update them through [upstream maintenance](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainers/upstreams.md) and never edit the upstream body.
+Bump the version in `plugin.json` when packaged content changes. Skill descriptions are the selection surface: a new capability needs a description that says when to use it and when not to, not a route from another skill. Acquired skills stay pinned in `agent-depot.json`; update them through [upstream snapshots](https://github.com/joao-aires/agent-skills-public/blob/main/docs/maintainer-reference.md#upstream-snapshots) and never edit the upstream body.

@@ -30,7 +30,7 @@ Research reduces the uncertainty that blocks a decision. The result is a defensi
 | How should it be written and reviewed? | [research report reference](../artifacts/references/types/research-report.md) |
 | Source hierarchy, claim table and stopping test | [Investigation notes](references/investigation.md) |
 | Where does the record live? | [Artifact homes](../artifacts/references/homes.md) |
-| What happens to the findings? | [plan](../plan/SKILL.md), [analyze](../analyze/SKILL.md), [design](../design/SKILL.md) |
+| What happens to the findings? | [define](../define/SKILL.md), [plan](../plan/SKILL.md), [analyze](../analyze/SKILL.md), [design](../design/SKILL.md) |
 
 ## Frame the decision-changing question
 
@@ -84,4 +84,4 @@ Return:
 - the credible alternatives and why they lost;
 - the unresolved question, its owner and the next evidence that would settle it.
 
-Do not record an accepted design, implementation plan or verification claim. Hand the findings to [plan](../plan/SKILL.md), [analyze](../analyze/SKILL.md) or [design](../design/SKILL.md) and let that activity own its decision. Stop when further work would improve phrasing or confidence without changing the decision. If the evidence is insufficient, say so and name what would settle it; do not fill the gap with a recommendation the evidence cannot carry.
+Do not record an accepted design, implementation plan or verification claim. Hand the findings to [define](../define/SKILL.md), [plan](../plan/SKILL.md), [analyze](../analyze/SKILL.md) or [design](../design/SKILL.md) and let that activity own its decision. Stop when further work would improve phrasing or confidence without changing the decision. If the evidence is insufficient, say so and name what would settle it; do not fill the gap with a recommendation the evidence cannot carry.

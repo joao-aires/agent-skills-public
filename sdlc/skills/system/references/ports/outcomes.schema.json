@@ -138,6 +138,31 @@
         "outcome": {
           "$ref": "#/$defs/intake-outcome"
         },
+        "work_type": {
+          "$ref": "work-order.schema.json#/$defs/work-type",
+          "description": "The work type intake classified the request as; it selects the route"
+        },
+        "mode": {
+          "description": "build when no accepted document covers the area, change when one does",
+          "oneOf": [
+            {
+              "const": "build",
+              "description": "Write or extend the standing documents"
+            },
+            {
+              "const": "change",
+              "description": "Edit the standing documents in place and list the edits in the ECR"
+            }
+          ]
+        },
+        "route": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The activities the route runs next, in order, from the work-types reference"
+        },
         "reason_code": {
           "type": "string",
           "description": "Required for every outcome except ready; must belong to the outcome's code list"

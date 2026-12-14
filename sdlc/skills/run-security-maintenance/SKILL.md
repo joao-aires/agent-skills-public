@@ -1,9 +1,9 @@
 ---
 name: run-security-maintenance
 description: >-
-  Activity that maintains credentials and vulnerabilities between feature releases and stops
-  at verified remediation or retained residual risk: inventory, issue, rotate, revoke and
-  retire credentials, and triage, remediate and verify findings. Applies when a scanner
+  Activity that maintains credentials and vulnerabilities between feature releases and stops at
+  verified remediation or retained residual risk: inventory, issue, rotate, revoke and retire
+  credentials, and triage, remediate and verify findings. Applies when a scanner or a CVE alert
   reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about
   security debt in dependencies, images or infrastructure.
 metadata:
@@ -18,7 +18,9 @@ metadata:
 
 Maintain the two security surfaces that change without a feature release: credentials and vulnerabilities. Stop at verified remediation or retained residual risk.
 
-Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [software-security](../software-security/SKILL.md), scoped code fixes to [harden](../harden/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
+Read [system](../system/SKILL.md) for scope and stopping point. This is an operations activity, not a security design or compliance assessment. Design decisions belong to [software-security](../software-security/SKILL.md), weaknesses found in the code itself to [run-security-review](../run-security-review/SKILL.md), and applicability and evidence to [run-compliance-assessment](../run-compliance-assessment/SKILL.md).
+
+**Signals.** Security maintenance processes security advisories: CVE alerts, scanner findings, leaked or expiring credentials. It assesses exposure first; a routine remediation becomes a standard change and an exploited one an emergency fix, recorded through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 Both surfaces follow the same operating loop: establish the authoritative inventory, connect each item to the actual consumer or deployed artifact, remediate within authority, verify the real target, and retain the residual risk.
 
