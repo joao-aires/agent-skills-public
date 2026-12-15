@@ -38,9 +38,9 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 | 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A batch plan to approve, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before release |
 | 8 | "Release it" | `release` | Release note | The release you authorized |
 
-`plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check, and `deliver` runs each step's tickets together:
+`plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check. `deliver` runs each step's tickets together, each on its own route:
 
-![Plan's step table: an illustrative milestone of eight tickets in three lanes and four steps, each chip coloured by capability tier, with an orange ring on the R2 and R3 tickets a grader checks and a count of tickets running at once per step](images/deliver-steps.svg)
+![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver shows the first batch and asks, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and release asks you](images/deliver-milestone.svg)
 
 Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 

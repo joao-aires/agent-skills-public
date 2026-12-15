@@ -1063,7 +1063,7 @@ def lifecycle_ring(m):
 
 
 # ----------------------------------------------------------------------------------------------
-# deliver: the coordinator loop and plan's step-by-lane table.
+# deliver: a milestone's tickets on the phase lanes, in the scenario idiom.
 TIER_CLASS = {'deep': ('tdeep', 'bg'), 'standard': ('tstd', 'tx'), 'light': ('tlite', 'tx')}
 
 
@@ -1076,201 +1076,148 @@ def capability_tiers():
     return tiers
 
 
-def tier_chip(d, x, y, tier, h=22):
-    cls, text_cls = TIER_CLASS[tier]
-    w = text_width(tier, 13, 600) + 20
-    d.rect(x, y, w, h, cls, r=h / 2, stroke=1.4)
-    d.text(x + w / 2, y + h / 2 + 4.5, tier, 13, text_cls, 'middle', 600)
-    return w
-
-
-def deliver_loop(m):
+def deliver_milestone(m):
+    """deliver in the scenario idiom: phase lanes, numbered stops, the tickets of each step as short routes."""
     deliver = m.skill('deliver', 'workflow', 'sdlc')
     for name in ('plan', 'intake', 'design', 'implement', 'test', 'review', 'release'):
         m.skill(name, 'activity', 'sdlc')
-    capability_tiers()
-    d = Diagram('deliver-loop', W, 660, 'deliver: one coordinator, a worker per ticket',
-                'Plan hands over tickets as work orders with their dependencies, write paths, tier, check and verify '
-                'commands. The deliver coordinator takes the ready tickets, runs them apart or in order, briefs each, '
-                'records the result and updates the next tickets, and asks you before the first batch. Each ticket '
-                'runs in its own worktree and branch with a capability tier and its own route, such as intake, '
-                'implement, test and its check, or one with a design step. CI checks every ticket and a grader '
-                'checks R2 and R3 tickets; a failure goes back to its worker. Passing tickets merge into the '
-                'integration branch, results update the next tickets, and one review of the whole milestone is '
-                'followed by a question before release. A ticket that needs a design decision is blocked and goes '
-                'to design or to you. Deliver keeps its state in the tracker, the pull request, the project plan '
-                'and the engagement state.')
-    d.heading(f'{deliver}: one coordinator, a worker per ticket',
-              "Runs a milestone's ready tickets. Each ticket keeps its own route, and CI is the referee.")
-    top = 86
-    # from plan
-    d.rect(L, top, 150, 200, 'card')
-    d.text(L + 14, top + 26, 'From plan', 14, 'tx', 'start', 700)
-    for i, item in enumerate(('work orders', 'depends on', 'write paths', 'tier and check', 'verify')):
-        d.text(L + 14, top + 54 + i * 26, '· ' + item, 13, 'mu', limit=122)
-    d.line([(L + 152, top + 100), (206, top + 100)])
-    # the coordinator
-    cx0, cw = 208, 196
-    d.rect(cx0, top, cw, 200, 'wf', stroke=2)
-    d.text(cx0 + 14, top + 26, deliver, 16, 'tx', 'start', 700)
-    d.text(cx0 + 14, top + 45, 'the coordinator', 13, 'mu')
-    for i, item in enumerate(('take the ready tickets', 'run apart or in order', 'brief each one',
-                              'record the result', 'update what is next')):
-        d.text(cx0 + 14, top + 76 + i * 24, f'{i + 1}', 13, 'mu', 'start', 700)
-        d.text(cx0 + 30, top + 76 + i * 24, item, 13, 'tx', limit=cw - 40)
-    d.rect(cx0, top + 210, cw, 28, 'ask', r=14, stroke=1.4)
-    d.text(cx0 + cw / 2, top + 229, '? first batch: asks you', 13, 'askt', 'middle', 700)
-    # workers
-    wx, ww, wh = 440, 284, 70
-    workers = [('T3 connect client', 'deep', ['intake ✓', 'implement', 'test', 'check']),
-               ('T4 roster list', 'standard', ['intake ✓', 'implement', 'test', 'check']),
-               ('T5 client record', 'standard', ['intake ✓', 'design', 'implement', 'test'])]
-    wy = []
-    for i, (title, tier, chain) in enumerate(workers):
-        y = top - 6 + i * 82
-        wy.append(y)
-        d.rect(wx, y, ww, wh, 'card')
-        d.text(wx + 12, y + 21, title, 14, 'tx', 'start', 600, limit=ww - 110)
-        chip = text_width(tier, 13, 600) + 20
-        tier_chip(d, wx + ww - 10 - chip, y + 7, tier)
-        d.text(wx + 12, y + 40, 'own worktree and branch', 13, 'mu')
-        d.text(wx + 12, y + 59, ' → '.join(chain), 13, 'tx', 'start', 600, limit=ww - 20)
-        sy = top + 70 + (i - 1) * 30
-        d.raw(f'<path d="M{cx0 + cw + 1} {sy} C{cx0 + cw + 22} {sy} {wx - 22} {y + wh / 2} {wx - 3} {y + wh / 2}" '
-              f'class="ln" fill="none" stroke-width="1.6" marker-end="url(#deliver-loop-arrow)"/>')
-    d.text(wx + ww / 2, wy[-1] + wh + 22, '+ light subagents for lookups', 13, 'mu', 'middle')
-    # checks
-    kx, kw = 748, R - 748
-    d.box(kx, top - 6, kw, 66, 'met', 'CI', 'every ticket', size=15)
-    d.box(kx, top + 84, kw, 66, 'grdbg', 'grader', 'R2–R3 tickets', size=15)
-    for y in wy:
-        d.line([(wx + ww + 1, y + wh / 2), (kx - 3, top + 27)], width=1.4)
-    d.line([(kx + kw / 2, top + 61), (kx + kw / 2, top + 81)], width=1.4)
-    d.text(kx + kw / 2, top + 172, 'fail: back to', 13, 'rtx', 'middle', 600)
-    d.text(kx + kw / 2, top + 189, 'its worker', 13, 'rtx', 'middle', 600)
-    # integration, review and release
-    iy = top + 270
-    ix = 548
-    d.rect(ix, iy, R - ix, 46, 'card')
-    d.text(ix + 14, iy + 28, 'integration branch', 14, 'tx', 'start', 700)
-    d.text(R - 14, iy + 28, 'merged tickets', 13, 'mu', 'end')
-    d.line([(kx + kw / 2, top + 196), (kx + kw / 2, iy - 3)], width=1.6)
-    ry = iy + 70
-    d.box(ix, ry, 160, 50, 'act', m.skill('review'), 'the whole milestone', size=15)
-    d.line([(ix + 80, iy + 47), (ix + 80, ry - 3)])
-    d.rect(ix + 190, ry, R - ix - 190, 50, 'ask', stroke=1.4)
-    d.text(ix + 190 + (R - ix - 190) / 2, ry + 21, f'? {m.skill("release")}', 15, 'askt', 'middle', 700)
-    d.text(ix + 190 + (R - ix - 190) / 2, ry + 39, 'asks you', 13, 'mu', 'middle')
-    d.line([(ix + 161, ry + 25), (ix + 187, ry + 25)])
-    # results update the next tickets
-    vx = (cx0 + cw + wx) / 2
-    d.line([(ix - 1, iy + 23), (vx, iy + 23), (vx, top + 150), (cx0 + cw + 3, top + 150)], dash='5 4')
-    d.text(vx + 10, iy + 44, 'results update', 13, 'tx', 'start', 600)
-    d.text(vx + 10, iy + 61, 'the next tickets', 13, 'tx', 'start', 600)
-    # a design decision blocks one ticket
-    by = top + 318
-    d.rect(L, by, 250, 58, 'rbg rf', stroke=1.6)
-    d.text(L + 14, by + 24, 'design decision needed', 14, 'rtx', 'start', 700)
-    d.text(L + 14, by + 44, 'ticket blocked → design or you', 13, 'mu')
-    d.line([(wx - 2, wy[-1] + wh - 8), (L + 252, by + 29)], 'rf', dash='5 4', width=1.5)
-    # where state lives
-    sy = by + 96
-    d.rect(L, sy, R - L, 96, 'zfill zone', r=10, stroke=1.2)
-    d.text(L + 14, sy + 26, 'Where deliver keeps state: homes the project already has, no new document', 14, 'tx',
-           'start', 700, limit=R - L - 28)
-    homes = (('Tracker', "each ticket's status, rulings,", 'blocked decisions'),
-             ('Pull request', 'branch, evidence,', 'deviations'),
-             ('Project plan', 'milestone status,', 'step table, ticket index'),
-             ('Engagement state', 'current focus: "M1, step 3,', 'waiting on T7"'))
-    colw = (R - L - 28) / 4
-    for i, (title, a, b) in enumerate(homes):
-        x = L + 14 + i * colw
-        d.text(x, sy + 52, title, 14, 'okt', 'start', 700)
-        d.text(x, sy + 70, a, 13, 'mu', limit=colw - 8)
-        d.text(x, sy + 87, b, 13, 'mu', limit=colw - 8)
-    d.h = sy + 108
-    return d
-
-
-# An illustrative milestone: (id, title, lane, tier, risk tier, depends on). The step is computed.
-STEP_TICKETS = (
-    ('T1', 'Repo, DB and CI', 'Foundation', 'standard', 'R1', ()),
-    ('T2', 'Starter fixtures', 'Foundation', 'light', 'R0', ()),
-    ('T3', 'Accounts schema', 'Foundation', 'deep', 'R2', ('T1',)),
-    ('T4', 'Chart component', 'See', 'standard', 'R1', ()),
-    ('T5', 'Invite and connect', 'Connect', 'deep', 'R3', ('T3',)),
-    ('T6', 'Roster list', 'See', 'standard', 'R1', ('T3', 'T2')),
-    ('T7', 'Message thread', 'Connect', 'deep', 'R1', ('T5',)),
-    ('T8', 'Client timeline', 'See', 'standard', 'R1', ('T4', 'T6')),
-)
-
-
-def deliver_steps(m):
-    m.skill('plan', 'activity', 'sdlc')
-    deliver = m.skill('deliver', 'workflow', 'sdlc')
     tiers = capability_tiers()
-    step = {}
-    for tid, _, _, _, _, deps in STEP_TICKETS:   # listed after their dependencies
-        step[tid] = 1 + max((step[dep] for dep in deps), default=0)
-    steps = max(step.values())
-    lanes = list(dict.fromkeys(t[2] for t in STEP_TICKETS))
-    d = Diagram('deliver-steps', W, 520, "Plan's step table: each ticket at the earliest step it can start",
-                'An illustrative milestone of eight tickets in three lanes and four steps. Each ticket sits at the '
-                'earliest step its dependencies allow, and its chip shows its capability tier: deep tickets are '
-                'filled, standard outlined and light grey. R2 and R3 tickets have an orange ring because a grader '
-                'checks them besides CI. A row counts how many tickets each step runs at once. ' + ' '.join(
-                    f'{t[0]} {t[1]}: step {step[t[0]]}, {t[3]}' + (', graded' if t[4] in ('R2', 'R3') else '') + '.'
-                    for t in STEP_TICKETS))
-    d.heading("Plan's step table: each ticket at the earliest step it can start",
-              f'An illustrative milestone. {deliver} runs the tickets of each step together.')
-    x0, y0 = 128, 84
-    cw = (R - x0) / steps
-    for i in range(steps):
-        d.text(x0 + i * cw + 8, y0, f'Step {i + 1}', 13, 'mu', 'start', 700)
-    d.raw(f'<line x1="{L}" y1="{y0 + 12}" x2="{R}" y2="{y0 + 12}" class="ln" stroke-width="1" opacity="0.5"/>')
-    y = y0 + 20
-    chip_h, gap = 40, 10
-    for li, lane in enumerate(lanes):
-        cells = {}
-        for t in STEP_TICKETS:
-            if t[2] == lane:
-                cells.setdefault(step[t[0]], []).append(t)
-        rows = max(len(v) for v in cells.values())
-        lh = 16 + rows * (chip_h + gap)
-        if li % 2 == 0:
-            d.rect(L, y, R - L, lh, 'zfill', r=0, stroke=0)
-        d.text(L + 12, y + 30, lane, 14, 'tx', 'start', 700)
-        for s, tickets in cells.items():
-            for k, (tid, title, _, tier, risk, _) in enumerate(tickets):
-                x, yy = x0 + (s - 1) * cw + 8, y + 10 + k * (chip_h + gap)
-                w = cw - 20
-                cls, text_cls = TIER_CLASS[tier]
-                if risk in ('R2', 'R3'):
-                    d.rect(x - 4, yy - 4, w + 8, chip_h + 8, 'grd', r=9, stroke=2)
-                d.rect(x, yy, w, chip_h, cls, r=6, stroke=1.6)
-                d.text(x + 8, yy + 17, f'{tid} {title}', 13, text_cls, 'start', 700, limit=w - 12)
-                d.text(x + 8, yy + 33, f'{tier} · {risk}' + (' · grader' if risk in ('R2', 'R3') else ''), 13,
-                       text_cls, limit=w - 12)
-        y += lh
-    # how many run at once
-    y += 26
-    d.text(L + 12, y, 'At once', 13, 'mu', 'start', 700)
-    for i in range(steps):
-        n = sum(1 for v in step.values() if v == i + 1)
-        for k in range(n):
-            d.rect(x0 + i * cw + 8 + k * 16, y - 11, 12, 12, 'tlite', r=2, stroke=1.2)
-        d.text(x0 + i * cw + 14 + n * 16, y, f'{n} ticket{"s" if n > 1 else ""}', 13, 'tx', 'start', 600)
+    data = m.work_types()
+    ids = [w['id'] for w in data['work_types']]
+    epic, feature = ids.index('epic'), ids.index('feature')
+    lanes = ('planning', 'requirements', 'design', 'implementation', 'testing', 'deployment')
+    d = Diagram('deliver-milestone', W, 640, f'{deliver}: a milestone\'s tickets, each on its own route',
+                f'Lanes are the SDLC phases from planning to deployment, and time runs left to right. plan cuts the '
+                f'milestone into tickets; {deliver} shows the first batch and asks, then runs the tickets of each step '
+                f'together. Each ticket is checked at intake and runs implement and test in its own worktree, with a '
+                f'capability tier: deep, standard or light. A grader also checks the R2 and R3 tickets. Two tickets '
+                f'that change the same migration run one after another. A ticket that needs a design decision is '
+                f'blocked and goes back to design or to you. After the last step, one review covers the whole '
+                f'milestone, and release asks you.')
+    d.heading(f'{deliver}: a milestone\'s tickets, each on its own route',
+              'The epic\'s build phases, run once per ticket and in parallel where tickets do not collide')
+    lw, top, rh = 132, 92, 42
+    for i, lane in enumerate(lanes):
+        y = top + i * rh
+        if i % 2 == 0:
+            d.rect(L, y, R - L, rh, 'zfill', r=0, stroke=0)
+        d.text(L + 10, y + rh / 2 + 5, lane.capitalize(), 14, 'tx', 'start', 600)
+    bottom = top + len(lanes) * rh
+
+    def Y(lane):
+        return top + lanes.index(lane) * rh + rh / 2
+
+    def stop(x, y, n, color):
+        d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" class="w{color}f"/>')
+        d.text(x, y + 4.5, str(n), 13, 'bg', 'middle', 700)
+
+    def tier_dot(x, y, tier, graded):
+        cls = TIER_CLASS[tier][0]
+        if graded:
+            d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" class="grd" stroke-width="2.2"/>')
+        d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" class="{cls}" stroke-width="1.6"/>')
+
+    def hollow(x, y, color):
+        d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" class="bg ln" stroke-width="2.5"/>')
+
+    # steps of the milestone, as in plan's step table
+    s0, sw = 292, 150
+    steps = [
+        [('T1', 'standard', False), ('T2', 'light', False), ('T3', 'deep', True)],
+        [('T4', 'standard', False), ('T5', 'deep', True), ('T6', 'standard', None)],
+        [('T6', 'standard', False), ('T7', 'standard', False)],
+    ]
+    coord_y = Y('planning')
+    x_plan, x_deliver, x_review, x_release = 190, 246, 792, 834
+    end_x = s0 + len(steps) * sw
+    for k in range(len(steps)):
+        x1 = s0 + k * sw
+        d.text(x1 + sw / 2, top - 8, f'step {k + 1}', 13, 'mu', 'middle', 700)
+        if k:
+            d.raw(f'<line x1="{x1}" y1="{top}" x2="{x1}" y2="{bottom}" class="ln" stroke-width="1" '
+                  'stroke-dasharray="2 4"/>')
+    # the coordinator: plan, deliver, then the loop along the planning lane, review and release
+    d.raw(f'<path d="M{x_plan} {coord_y} L{x_deliver} {coord_y}" class="w{epic}" fill="none" stroke-width="3.5"/>')
+    d.raw(f'<path d="M{x_deliver} {coord_y} L{end_x} {coord_y}" class="w{epic}" fill="none" stroke-width="3.5" '
+          'stroke-dasharray="8 6"/>')
+    d.raw(f'<path d="M{end_x} {coord_y} L{x_review} {Y("implementation")} L{x_release} {Y("deployment")}" '
+          f'class="w{epic}" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
+    positions = {}
+    for k, tickets in enumerate(steps):
+        for j, (tid, tier, graded) in enumerate(tickets):
+            x = s0 + k * sw + 34 + j * 42
+            blocked = graded is None
+            last = 'design' if blocked else 'testing'
+            route = [('planning', x)] + ([('design', x)] if blocked else
+                                         [('implementation', x), ('testing', x)])
+            path = ' L'.join(f'{px:.1f} {Y(lane):.1f}' for lane, px in route)
+            cls = 'rf' if blocked else f'w{feature}'
+            dash = ' stroke-dasharray="5 4"' if blocked else ''
+            d.raw(f'<path d="M{path}" class="{cls}" fill="none" stroke-width="2.2"{dash}/>')
+            hollow(x, coord_y, feature)
+            if blocked:
+                d.raw(f'<circle cx="{x:.1f}" cy="{Y("design"):.1f}" r="6.5" class="iconrf" stroke-width="2.2"/>')
+                d.rect(x + 9, Y('design') - 22, text_width('design decision', 13, 700) + 8, 36, 'zfill', r=4, stroke=0)
+                d.text(x + 13, Y('design') - 8, 'T6 blocked:', 13, 'rtx', 'start', 700)
+                d.text(x + 13, Y('design') + 9, 'design decision', 13, 'rtx', 'start', 600)
+            else:
+                tier_dot(x, Y('implementation'), tier, False)
+                tier_dot(x, Y('testing'), tier, graded)
+                d.text(x, Y('deployment') + 5, tid, 13, 'tx', 'middle', 700)
+            positions.setdefault(tid, []).append(x)
+    # shared state runs in order: T3 then T5 change the same migration
+    xa, xb = positions['T3'][0], positions['T5'][0]
+    yi = Y('implementation')
+    apex = Y('requirements') + 4
+    d.raw(f'<path d="M{xa} {yi - 10} C{xa} {apex} {xb} {apex} {xb} {yi - 10}" class="ln" fill="none" '
+          f'stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#deliver-milestone-arrow)"/>')
+    label = 'same migration: in order'
+    lw_ = text_width(label, 13, 600) + 10
+    d.rect((xa + xb) / 2 - lw_ / 2, apex - 18, lw_, 20, 'bg', r=4, stroke=0)
+    d.text((xa + xb) / 2, apex - 4, label, 13, 'mu', 'middle', 600)
+    # numbered stops
+    stop(x_plan, coord_y, 1, epic)
+    stop(x_deliver, coord_y, 2, epic)
+    ask_stop(d, x_deliver + 20, coord_y - 20, r=8)
+    stop(x_review, Y('implementation'), 4, epic)
+    stop(x_release, Y('deployment'), 5, epic)
+    ask_stop(d, x_release, Y('deployment') - 24, r=8)
+    stop(s0 + 2, coord_y, 3, epic)
+
+    # numbered list, as in the scenarios
+    y = bottom + 30
+    rows = [(1, 'plan', 'tickets, step table, a tier and check for each'),
+            (2, deliver, 'shows the first batch and asks you'),
+            (3, 'each ticket', f'{"intake"} check, then implement and test in its own worktree'),
+            (4, 'review', 'the whole milestone, once, on the strongest model'),
+            (5, 'release', 'asks you')]
+    name_w = max(text_width(r[1], 13, 700) for r in rows) + 12
+    for i, (n, label, out) in enumerate(rows):
+        yy = y + i * 22
+        d.text(L + 10, yy, str(n), 13, 'mu', 'middle', 700)
+        d.text(L + 26, yy, label, 13, 'tx', 'start', 700)
+        d.text(L + 26 + name_w, yy, out, 13, 'mu', limit=R - L - 40 - name_w)
+    y += len(rows) * 22 + 10
     # legend
-    y += 34
-    x = L + 12
-    meaning = {'deep': 'judgement, high risk', 'standard': 'exact, well specified', 'light': 'lookups, mechanical'}
+    x = L
     for tier in tiers:
-        x += tier_chip(d, x, y - 15, tier) + 8
-        d.text(x, y, meaning[tier], 13, 'mu')
-        x += text_width(meaning[tier], 13) + 22
-    d.rect(x, y - 16, 28, 22, 'grd', r=8, stroke=2)
-    d.text(x + 36, y, 'graded (R2–R3)', 13, 'mu')
-    d.h = int(y + 22)
+        d.raw(f'<circle cx="{x + 7}" cy="{y - 4}" r="6.5" class="{TIER_CLASS[tier][0]}" stroke-width="1.6"/>')
+        d.text(x + 20, y + 1, tier, 13, 'mu')
+        x += 20 + text_width(tier, 13) + 18
+    d.raw(f'<circle cx="{x + 9}" cy="{y - 4}" r="9" class="grd" stroke-width="2.2"/>')
+    d.text(x + 24, y + 1, 'graded (R2–R3)', 13, 'mu')
+    x += 24 + text_width('graded (R2–R3)', 13) + 18
+    d.raw(f'<circle cx="{x + 7}" cy="{y - 4}" r="5.5" class="bg ln" stroke-width="2.5"/>')
+    d.text(x + 20, y + 1, 'intake check', 13, 'mu')
+    x += 20 + text_width('intake check', 13) + 18
+    ask_stop(d, x + 8, y - 4, r=8)
+    d.text(x + 22, y + 1, 'asks you', 13, 'mu')
+    y += 26
+    note = (f'Dashed purple is {deliver} taking the ready tickets, recording each result and starting the next step. '
+            'State stays where the project already keeps it: ticket status and rulings in the tracker, evidence in '
+            'the pull request, the step table in the project plan, the current focus in the engagement state.')
+    d.lines(L, y, wrap(note, 13, R - L), 13, 'mu', step=18)
+    d.h = int(y + 18 * len(wrap(note, 13, R - L)) + 4)
     return d
 
 
@@ -1287,8 +1234,7 @@ FIGURES = {
     'factory-fit': factory_fit,
     'repo-map': repo_map,
     'work-type-cycle': work_type_cycle,
-    'deliver-loop': deliver_loop,
-    'deliver-steps': deliver_steps,
+    'deliver-milestone': deliver_milestone,
     'scenario-new-application': lambda m: scenario(m, 'scenario-new-application'),
     'scenario-large-feature': lambda m: scenario(m, 'scenario-large-feature'),
     'scenario-feature': lambda m: scenario(m, 'scenario-feature'),

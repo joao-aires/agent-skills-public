@@ -127,7 +127,7 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 
 An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker, and stops after one integrated review to ask before release. It writes no code itself.
 
-![The deliver loop: plan hands over work orders; the deliver coordinator takes the ready tickets, asks before the first batch, and runs each ticket in its own worktree with a capability tier and its own route; CI checks every ticket and a grader the R2 and R3 ones; merged tickets reach the integration branch, one review covers the whole milestone and release asks you; a ticket that needs a design decision is blocked; state lives in the tracker, pull request, project plan and engagement state](images/deliver-loop.svg)
+![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver shows the first batch and asks, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and release asks you](images/deliver-milestone.svg)
 
 > One-liner: `plan` cuts the tickets; `deliver` runs each on its own route and asks before release.
 
