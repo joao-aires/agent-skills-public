@@ -109,6 +109,10 @@ When an activity finishes its job, it:
 
 When the next activity is one only the user can start, such as `release` and the `run-*` activities that are user-only in the client, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
 
+### When the question tool is unavailable
+
+Use the client's question tool when it has one. When the tool is missing, fails or comes back cancelled (some clients cancel it in non-interactive runs), ask the same question in plain text at the end of the reply, with the options and your recommendation, and stop there. A cancelled question is not an answer: do not take the recommended option, choose for the user or continue into work that depends on the answer.
+
 ### Ask the user to check the work
 
 After `define`, `analyze` and `design`, the stop is where the user checks the work, so it must give them something to judge:
