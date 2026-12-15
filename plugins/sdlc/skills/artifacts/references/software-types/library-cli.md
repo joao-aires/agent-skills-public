@@ -51,7 +51,7 @@ These are constraints on the library/CLI baseline, not separate software types.
 
 ## Optional specialists
 
-The expertise for the language in use, development tooling and the relevant packaging guidance. If absent, retain the public-surface, compatibility and packaging reasoning.
+The expertise for the language in use, development tooling and the relevant packaging guidance. If absent, retain the public-surface, compatibility and packaging reasoning. Find them for each section with the [expertise rule](../../../system/references/composition.md#search-expertise-per-section).
 
 ## Not required
 

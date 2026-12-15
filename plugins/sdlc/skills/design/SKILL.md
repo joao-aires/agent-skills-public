@@ -56,7 +56,7 @@ The request's [work type](../system/references/work-types.md) sets how deep desi
 
 Design is one activity with several modes; the [catalog](../system/references/catalog.md#design-modes) lists them: frame, explore options, represent, decide, validate, and review and hand off. Use only the modes the decision needs, and say which one you are in.
 
-When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and the expertise you draw on.
+When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
 **Decide from a settled conversation.** When a discussion already reached a technical decision, record it instead of reopening it. Write down the question, the options that were actually considered, the reasons, the decision owner and the status, then check the record against the accepted requirements. Generate new options only when a consequential alternative was never compared, and say so.
 
@@ -86,7 +86,7 @@ Link the artifacts that let a reviewer judge each option at comparable fidelity:
 | --- | --- |
 | Frontend | [Design specification](../artifacts/references/types/design-spec.md) |
 | Backend | [Data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md) |
-| AI | Use the available AI testing method for the evaluation plan |
+| AI | The evaluation plan, with AI testing expertise found by the expertise rule |
 | Library/CLI | [Compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 
 Read [software types](../artifacts/references/software-types.md) for the typical artifacts and evidence for each component type. A text description alone is not enough when layout, interaction, contract shape, failure behavior or model quality is the question. Link the artifacts the decision needs. The guide owns structure, notation, fidelity and common failures. Use realistic content and the states that matter: empty, loading, busy, error, denied, stale, conflict.
@@ -101,7 +101,7 @@ Choose the supporting method that matches the component. Do not force one discip
 
 Work through the main user task before polishing a screen. Determine what the user must understand, which action should be easiest to find and what feedback explains the result. Cover the important empty, busy, error, denied and stale states.
 
-Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Seek available interface-design, UX-writing and usability-research capability by description. If a specialist is absent, use the generic method, project evidence and primary sources. Do not lower the evidence standard.
+Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Find interface, writing and usability expertise for each section of the design specification with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Without it, use the generic method, project evidence and primary sources at the same evidence standard.
 
 Develop a representative part far enough to judge the direction. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
 

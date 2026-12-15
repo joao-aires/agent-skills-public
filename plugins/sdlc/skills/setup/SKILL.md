@@ -20,7 +20,7 @@ metadata:
 
 Establish or repair the technical foundations a project needs, and stop at the requested foundation change with its evidence.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Seek available delivery expertise for CI, artifact and recovery decisions. Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Find delivery expertise for CI, artifact and recovery decisions, and for each section of the README and instructions you write, with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 

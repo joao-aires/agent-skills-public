@@ -56,7 +56,7 @@ These are constraints on the AI baseline, not separate software types.
 
 ## Optional specialists
 
-AI application design, testing and operations expertise and the expertise for the AI framework in use, plus security/privacy and backend expertise when authority or data boundaries change. If absent, retain the task, evaluation, failure and human-control reasoning.
+AI application design, testing and operations expertise and the expertise for the AI framework in use, plus security/privacy and backend expertise when authority or data boundaries change. If absent, retain the task, evaluation, failure and human-control reasoning. Find them for each section with the [expertise rule](../../../system/references/composition.md#search-expertise-per-section).
 
 ## Not required
 

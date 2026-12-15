@@ -2,6 +2,21 @@
 
 The requested activity owns its outcome, scope and stopping point. Supporting methods deepen the work; they do not replace the activity or become prerequisites.
 
+## Search expertise per section
+
+This is the expertise rule every activity that writes a document follows. A phase's subjects are the sections of the documents its activity writes, for the software types of the components in scope. The [documents by phase and software type](../../artifacts/references/catalog.md#documents-by-phase-and-software-type) table lists them: what every product needs, plus what each type adds. Each section answers a reader question, and that question is the subject to find expertise for.
+
+For each section the activity writes:
+
+1. **Search the available skills.** Read the descriptions of the skills the client lists, whatever they are named and whichever package they come from, and pick those whose description covers the section's subject. A design-specification section on accessibility looks for interface or accessibility expertise; an SDD deployment view looks for the platform in use. Search by the subject in plain words, not by a fixed category list.
+2. **Load what applies.** Read the matching skill, check that it fits the project and the request, and carry its conclusions into the section.
+3. **Without a matching skill, research.** Use current primary sources: the standard, the official documentation of the technology in use, or the project's own accepted decisions. The [research](../../research/SKILL.md) method covers source quality.
+4. **Record it.** Every document ends with `## Sources and expertise`, a table with one row per section naming the skill or source consulted, or "not applicable" and why. The [quality bar](../../artifacts/references/quality-bar.md#7-sources-and-expertise) owns the table.
+
+Never skip a section silently. A section the activity writes from general knowledge alone still gets a row that says so, which tells the reader where to look for depth. Keep the search to this run: do not write the skills you found into `AGENTS.md`, `CLAUDE.md` or other project instruction files, because the installed set changes and the descriptions already do the selection.
+
+Scale the search to the work. A light check that records "no design impact" consults nothing new. A milestone that builds a new frontend and backend searches every section the two types require.
+
 ## Select by capability
 
 Use the client's observed skill inventory or supported discovery. Match the **capability described** to the need; do not maintain a hardcoded list of specialist names, plugin identifiers or filesystem paths. A description is the portable selection surface. Metadata can help where the client exposes it.

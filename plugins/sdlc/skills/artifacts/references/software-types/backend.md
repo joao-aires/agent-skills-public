@@ -62,7 +62,7 @@ These are constraints, not separate software types.
 
 ## Optional specialists
 
-Service-contract design, the backend language, database and operations platform expertise in use, [software security](../../../software-security/SKILL.md), the [observability](../../../software-architecture/references/observability-and-monitoring.md) and [recovery](../../../software-architecture/references/reliability-disaster-recovery.md) design references and the [runbook reference](../types/runbook.md), as applicable. If absent, retain the contract, ownership, failure and evidence reasoning.
+Service-contract design, the backend language, database and operations platform expertise in use, [software security](../../../software-security/SKILL.md), the [observability](../../../software-architecture/references/observability-and-monitoring.md) and [recovery](../../../software-architecture/references/reliability-disaster-recovery.md) design references and the [runbook reference](../types/runbook.md), as applicable. If absent, retain the contract, ownership, failure and evidence reasoning. Find them for each section with the [expertise rule](../../../system/references/composition.md#search-expertise-per-section).
 
 ## Not required
 

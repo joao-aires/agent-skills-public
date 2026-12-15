@@ -24,7 +24,7 @@ Turn a request into agreed behavior, constraints and observable acceptance, and 
 
 Read [system](../system/SKILL.md) for scope and stopping point. Apply [requirements-engineering](../requirements-engineering/SKILL.md) for the analysis method and [domain-modeling](../domain-modeling/SKILL.md) when acceptance depends on a term or a boundary.
 
-When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and the expertise you draw on.
+When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
 ## Choose the document
 
@@ -71,7 +71,7 @@ Use [minimal change](../system/references/minimal-change.md) to prefer existing 
 
 For a consequential failure, establish what the consumer observes, whether effects may already have occurred and what recovery is allowed. These can produce both functional behavior and quality constraints. Use a matrix only when it makes several outcomes easier to compare.
 
-For UI work, identify interaction decisions with available interface design expertise. For backend work, use available service-contract expertise for state, ownership and recovery. When implementation follows, agree the test seam as [synthesis](references/synthesis.md#agree-the-test-seam) describes.
+For UI work, identify the interaction decisions; for backend work, the state, ownership and recovery. Find the expertise for each with the [expertise rule](../system/references/composition.md#search-expertise-per-section). When implementation follows, agree the test seam as [synthesis](references/synthesis.md#agree-the-test-seam) describes.
 
 Keep unresolved design choices visible. Requirements can be ready for design while still needing an architecture decision; they are not ready for implementation if that decision changes the promised behavior.
 

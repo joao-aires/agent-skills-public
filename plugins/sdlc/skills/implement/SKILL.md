@@ -23,7 +23,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use the [local i
 
 Implement builds one ticket. Given several tickets or a milestone, use [`deliver`](../deliver/SKILL.md), which runs this activity once per ticket.
 
-When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
+When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
 ## Establish the starting point
 

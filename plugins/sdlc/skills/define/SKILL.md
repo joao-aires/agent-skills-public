@@ -23,7 +23,7 @@ Define a product or a large initiative, and stop at an accepted [PRD](../artifac
 
 Read [system](../system/SKILL.md) for scope and stopping point. Requests reach define through `intake`, which classifies a request too large for one ticket as an epic and routes it here; an accepted roadmap bet from strategy arrives the same way. Define is the second step of the [epic route](../system/references/work-types.md#routes).
 
-When define takes over, say so: name the product or initiative as the focus, the PRD and section you will write, the mode and the expertise you draw on. The mode follows the documents, not the size of the idea:
+When define takes over, say so: name the product or initiative as the focus, the PRD and section you will write, the mode and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found. The mode follows the documents, not the size of the idea:
 
 - **Build.** No accepted PRD covers the area. Write a new PRD, `proposed` until its owner accepts it.
 - **Change.** An accepted PRD covers the product. Add or edit the section for this initiative in place, or write a feature PRD that links the product PRD when the initiative has its own audience.

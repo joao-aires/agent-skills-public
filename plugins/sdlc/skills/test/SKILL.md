@@ -19,7 +19,7 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow.
+Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow. For each section of the test plan or verification record you write, find the expertise with the [expertise rule](../system/references/composition.md#search-expertise-per-section).
 
 ## Design the tests with the requirements
 
@@ -83,7 +83,7 @@ A verifier that repairs what it just certified removes the independence it was c
 
 ## Carry delivery consequences forward
 
-Keep local and CI checks aligned, permissions and secrets protected and dependencies reproducible. Seek available delivery expertise for artifact and configuration compatibility, promotion and recovery. For changed critical journeys, keep accepted outcome and latency definitions, observation boundaries and runbook links aligned.
+Keep local and CI checks aligned, permissions and secrets protected and dependencies reproducible. Find delivery expertise for artifact and configuration compatibility, promotion and recovery with the expertise rule. For changed critical journeys, keep accepted outcome and latency definitions, observation boundaries and runbook links aligned.
 
 - Distinguish admission, durable effects, acknowledgement and completion so retries preserve the business invariant.
 - Use the [reliability](../software-architecture/references/reliability.md) and [observability](../software-architecture/references/observability-and-monitoring.md) references for operational targets; report unmeasured targets as such.
@@ -91,7 +91,7 @@ Keep local and CI checks aligned, permissions and secrets protected and dependen
 
 ## Maintain trustworthy coverage
 
-Diagnose flaky checks before changing waits or retries. A necessary quarantine records owner, reason, replacement evidence and repair condition as an explicit coverage gap. Remove redundant tests only after equivalent coverage exists. Choose tests by behavior and risk rather than a coverage percentage. Keep affected knowledge current, seeking available knowledge-upkeep expertise when useful. For deprecation or removal, read [retiring behavior](references/retiring-behavior.md) before removing consumers, data or operating resources.
+Diagnose flaky checks before changing waits or retries. A necessary quarantine records owner, reason, replacement evidence and repair condition as an explicit coverage gap. Remove redundant tests only after equivalent coverage exists. Choose tests by behavior and risk rather than a coverage percentage. Keep affected knowledge current. For deprecation or removal, read [retiring behavior](references/retiring-behavior.md) before removing consumers, data or operating resources.
 
 ## Record the verification result
 

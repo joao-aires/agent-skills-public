@@ -55,7 +55,7 @@ These are constraints on the frontend baseline, not separate software types.
 
 ## Optional specialists
 
-Interface design expertise for structure, interaction and visual craft; UX writing expertise for consequential copy; usability research expertise for participant evidence; the matching frontend framework expertise for implementation constraints. If a specialist is absent, use the generic method, project evidence and primary sources; do not lower the evidence standard.
+Interface design expertise for structure, interaction and visual craft; UX writing expertise for consequential copy; usability research expertise for participant evidence; the matching frontend framework expertise for implementation constraints. If a specialist is absent, use the generic method, project evidence and primary sources; do not lower the evidence standard. Find them for each section with the [expertise rule](../../../system/references/composition.md#search-expertise-per-section).
 
 ## Not required
 
