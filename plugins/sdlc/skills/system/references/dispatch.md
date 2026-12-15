@@ -60,7 +60,7 @@ Depends on: <work orders merged first, or none>
 Objective: <what is true when done, including the denial or failure path>
 Scope: <in>; out: <excluded work>; protected: <behavior that must not change>
 Inputs: <artifact paths @ revision>; <requirement IDs>; <design sections and screens>; <standards and project commands>
-Read: <short index of accepted decisions and evidence>; expertise search: <subjects (stack, sections)> → <skills found, or none found>; search your own skill list and load what applies before writing
+Read: <short index of accepted decisions and evidence>; expertise search: <subjects (stack, sections)> → <skills found, or none found>; search your own skill list, load what applies before writing and name what you loaded in the return
 Acceptance: <commands and observable checks>
 Risk tier: <R0–R3>
 Capability: <deep, standard or light>; model: <the accepted mapping for this tier, or the host default>; check: <ci or ci+grader>
@@ -84,7 +84,7 @@ Outcome: <done, done-with-limits, blocked or no-change>
 Stopping point: <the stopping point reached, or where it stopped short>
 Limits: <checks not run and coverage gaps, for done-with-limits>
 Blockers: <what stopped the work and who can remove it, for blocked>
-Evidence: <revision and environment>; <checks with results>; <paths to logs or tests>; <what was not checked>
+Evidence: <revision and environment>; <checks with results>; <paths to logs or tests>; <skills loaded, or none>; <what was not checked>
 Deviations: <departures from the work order, or "none">
 Unrelated findings: <problems seen outside the scope, left unfixed>
 Open questions: <question and owner>

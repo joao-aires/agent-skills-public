@@ -22,7 +22,7 @@ Run the search as a step of the activity, before writing, and show its result, s
 
 4. **Load what applies.** Read each matching skill, check that it fits the project and the request, and carry its conclusions into the section. A skill found and not loaded needs a reason in the list.
 5. **Without a matching skill, research.** Use current primary sources: the standard, the official documentation of the technology in use, or the project's own accepted decisions. The [research](../../research/SKILL.md) method covers source quality.
-6. **Record it.** Every document ends with `## Sources and expertise`, a table with one row per section naming the skill or source consulted, or "not applicable" and why. The [quality bar](../../artifacts/references/quality-bar.md#7-sources-and-expertise) owns the table, and a document without it is not done: the activity's completion check fails.
+6. **Record it.** Every document ends with `## Sources and expertise`, a table with one row per section naming the skill or source consulted, or "not applicable" and why. A one-line "expertise consulted" note is not the table. The rows include the skills delegates loaded for the work behind a section, which their returns name. The [quality bar](../../artifacts/references/quality-bar.md#7-sources-and-expertise) owns the table, and a document without it is not done: the activity's completion check fails.
 
 Say "none found" or "none installed" only after reading this session's skill list for that subject. Skills from every installed package count, not only this one. A delegate that writes code or a document runs the same search in its own context: the brief names the subjects and the skills the coordinator found, and the delegate checks its own list as well.
 
