@@ -59,6 +59,10 @@ Run both in one context by default. Split them into parallel contexts only when 
 
 Read the changed behavior from caller to result, not only the added lines. A finding is an argument with evidence, not authority over an accepted decision: when it conflicts with one, raise it as a decision request.
 
+## Review the fixes again
+
+A review holds for the head it read. Fixes for its findings make a new head, so review the changed surface again before merge, from a context that did not write the fixes: check that each finding is resolved and read what the fixes touched. Repeat until a round finds nothing blocking. After two rounds on the same finding without new evidence, return a decision request instead. This holds for a ticket's review, for the integrated review and for a late change after either.
+
 ## Stopping point
 
 Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, a **Not checked** section and a `## Sources and expertise` table with a row per axis and type pass. Findings without that table are not complete. Do not edit source, push, merge or post comments unless that is separately authorized.

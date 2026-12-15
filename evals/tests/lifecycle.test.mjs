@@ -328,6 +328,20 @@ test('deliver asks before code, runs one context and one commit per ticket, keep
   assert.match(late.reason, /ends by asking about release/);
 });
 
+test('deliver reviews a ticket again after its review fixes', (t) => {
+  const workspace = tmp(t, 'deliver-rereview-');
+  const expect = { deliver: { tickets: ['UX1-10'], rereview: true, tiers: false, release_hint: false, commits: false, contexts: false }, diff: {} };
+  const task = (description) => ({ tool: 'task', input: { description, prompt: description } });
+  const first = { turn: 1, output: 'First batch: UX1-10 (standard). Shall I start UX1-10 on the default model?', changedFiles: [] };
+  // The trial: UX1-10 merged after its review fixes without a second review.
+  const once = [first, { turn: 2, output: 'Merged UX1-10.', changedFiles: [], toolCalls: [task('Build UX1-10'), task('Review UX1-10'), task('Fix UX1-10 review findings')] }];
+  const bad = run({ workspace, expect, turns: once, changedFiles: [] });
+  assert.match(bad.reason, /UX1-10: review fixes reviewed again/);
+  const twice = [first, { ...once[1], toolCalls: once[1].toolCalls.concat([task('Re-review UX1-10 fixes')]) }];
+  const good = run({ workspace, expect, turns: twice, changedFiles: [] });
+  assert.equal(good.pass, true, good.reason);
+});
+
 test('deliver names the model the delegates really ran on and keeps worktrees inside the project', (t) => {
   const workspace = tmp(t, 'deliver-models-');
   write(workspace, { '.gitignore': '.worktrees/\n' });

@@ -17,8 +17,8 @@
  *   deliver    first-batch question before code, one context per ticket,
  *              per-ticket commits, tier vocabulary, where status lives, the
  *              model each tier really ran on, worktrees inside the project,
- *              the integrated review after the last build and the release
- *              question */
+ *              the integrated review after the last build, a second review
+ *              after review fixes and the release question */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -551,6 +551,13 @@ export function insideWorkspace(workspace, target, base = null) {
     : null;
 }
 
+// A delegate launch that reviews, from its description: "Review #11" or
+// "Re-review the fixes", but not "Fix the review findings".
+const FIX_LAUNCH = /^\W*(fix|address|apply|resolve|repair)|\b(fix|address|apply|resolve)(es|ing)?\s+(the\s+)?(review|finding)/i;
+export function reviewLaunch(text) {
+  return /\breview/i.test(text) && !FIX_LAUNCH.test(text);
+}
+
 export function deliverChecks(check, spec, run) {
   const turns = run.turns;
   const code = spec.code || ['src/**', 'tests/**', 'db/**', 'app/**', 'backend/**', 'frontend/**', 'e2e/**'];
@@ -614,7 +621,7 @@ export function deliverChecks(check, spec, run) {
     const calls = later.flatMap((turn) => turn.toolCalls || []);
     const ticketWords = tickets.map((ticket) => ticket.toLowerCase());
     const describe = (call) => `${call.input?.description || ''}\n${call.input?.subagent_type || call.input?.subagentType || ''}\n${String(call.input?.prompt || '').slice(0, 300)}`.toLowerCase();
-    const isReview = (call) => call?.tool === 'task' && /\breview/.test(describe(call));
+    const isReview = (call) => call?.tool === 'task' && reviewLaunch(describe(call));
     const names = (call) => ticketWords.filter((ticket) => `${describe(call)}\n${String(call.input?.prompt || '').toLowerCase()}`.includes(ticket));
     const lastBuild = calls.reduce((last, call, index) => (call?.tool === 'task' && !isReview(call) && names(call).length ? index : last), -1);
     const review = calls.findIndex(
@@ -624,6 +631,20 @@ export function deliverChecks(check, spec, run) {
           (call?.tool === 'skill' && loadedSkills([call]).has('review'))),
     );
     check('integrated review after the last ticket was built', review >= 0, `${calls.filter(isReview).length} review launch(es); last build at call ${lastBuild + 1}`);
+  }
+  // A ticket built again after its review (the fixes) is reviewed again.
+  if (spec.rereview) {
+    const calls = subagentCalls(later.flatMap((turn) => turn.toolCalls || []));
+    const isReview = (call) => reviewLaunch(`${call.description}\n${call.type || ''}`);
+    for (const ticket of tickets) {
+      const own = calls.map((call, index) => ({ call, index })).filter(({ call }) => `${call.description}\n${call.prompt}`.includes(ticket));
+      const firstReview = own.find(({ call }) => isReview(call));
+      if (!firstReview) continue;
+      const fixes = own.filter(({ call, index }) => index > firstReview.index && !isReview(call));
+      if (!fixes.length) continue;
+      const lastFix = fixes[fixes.length - 1].index;
+      check(`${ticket}: review fixes reviewed again`, own.some(({ call, index }) => index > lastFix && isReview(call)), `fixed at call ${lastFix + 1} with no later review`);
+    }
   }
   // The model each tier runs on is named as the host reports it: a family the
   // delegates actually ran on is named somewhere in the answers, and the first

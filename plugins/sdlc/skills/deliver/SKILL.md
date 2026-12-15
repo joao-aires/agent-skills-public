@@ -75,6 +75,7 @@ Use only these three names. A tier is not a model: every tier runs on the host's
 - **`test` on every ticket.** The ticket's result names the tests it added or changed for its behavior and the verification result at its head revision.
 - **A light-check line in each ticket's PR description.** One line per light check the route ran, such as "analyze (light): FR-booking-002 still holds; no requirement impact" and "design (light): SDD §5.2 holds; no design impact".
 - **An independent grader for R2 and R3 tickets and gate-deciding tickets.** It runs read-only in a fresh context and checks each acceptance criterion against the ticket's head revision. It reports and does not fix.
+- **Fixes reviewed again before merge.** A ticket whose review findings were fixed merges only after the fixes pass [review again](../review/SKILL.md#review-the-fixes-again); so does a late change, and the fixes for the integrated review's findings.
 - **[Review](../review/SKILL.md) stays the gate.** The integrated review at the end covers the seams between tickets that no single check sees.
 
 ## Settle rulings, stop for decisions
@@ -97,6 +98,7 @@ Build inline only as a named fallback, when the host has no separate contexts at
 
 - **Building in the coordinator.** Writing a ticket's code here when separate contexts exist, or without declaring the inline fallback.
 - **Loaded, then not followed.** Loading deliver and then building without the first-batch question, a ticket without `test`, a milestone without the integrated review, or an end without the release question.
+- **Fixes merged unreviewed.** Merging a ticket or a late change whose review fixes no second review has read.
 - **Plan's go-ahead taken for the first batch.** Starting code on the answer to `plan`'s question.
 - **Parallel by worker count.** Splitting work that is not independent because workers are available. Parallel work saves time, not tokens.
 - **Models chosen for the user.** Mapping tiers to models the user did not choose, or inventing tier names beyond `deep`, `standard` and `light`.

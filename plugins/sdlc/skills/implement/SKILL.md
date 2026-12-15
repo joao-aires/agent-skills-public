@@ -63,7 +63,7 @@ When this activity runs as a delegated context, it is the implementation delegat
 
 Run [review](../review/SKILL.md) on the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
 
-Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing for the changed surface.
+Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing, then through [review again](../review/SKILL.md#review-the-fixes-again) for the changed surface before it merges.
 
 ## Ask once, when the change is verified
 

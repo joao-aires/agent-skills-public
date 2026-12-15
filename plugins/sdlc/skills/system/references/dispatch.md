@@ -20,7 +20,7 @@ Split by work item, not by activity inside it, and only where items are independ
 | Reviewer | Findings on one slice or the integrated diff | Severity, location, impact and fix, without editing | Rewrite the change, decide validity, merge |
 | Verifier | Acceptance evidence at a named revision | Checks run, failures, gaps, verified or not | Repair production behavior it certifies, accept the outcome |
 
-Review each task when its slice reaches a reviewable revision, then run one final review over the integrated diff before handing the change to testing. A review per task catches local defects while the implementer still holds the state; the final review catches seams between slices. The orchestrator judges which findings are valid, the implementer fixes accepted ones, and a fix that changes production behavior gets a fresh review and verification of the changed surface.
+Review each task when its slice reaches a reviewable revision, then run one final review over the integrated diff before handing the change to testing. A review per task catches local defects while the implementer still holds the state; the final review catches seams between slices. The orchestrator judges which findings are valid and the implementer fixes accepted ones. Every fix gets a fresh [review of the changed surface](../../review/SKILL.md#review-the-fixes-again) before merge, and a fix that changes production behavior gets a fresh verification too.
 
 Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier); the integrated review over a milestone or other multi-ticket diff runs at `deep`.
 
