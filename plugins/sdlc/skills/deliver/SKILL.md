@@ -55,23 +55,24 @@ Without a tracker, the project plan's ticket index carries a status column, foll
 6. **Record the result** in the homes above. When a result changes something a dependent ticket relies on, such as an interface, a path or an accepted assumption, update that ticket before it starts.
 7. **Repeat** from the new frontier until every ticket is merged or blocked.
 
-**First batch.** Before starting, show the first batch: each ticket, whether it runs in parallel or sequentially and why, its tier and its check. Ask before starting. After the user agrees, continue on your own and report at the end, or sooner on a stop.
+**First batch.** Before any code is written, show the first batch: each ticket, whether it runs in parallel or sequentially and why, its tier, the model each tier will use and its check. Ask two things only: whether to start, and whether the model use is right. `plan` already asked whether the plan is right; a change to the tickets, their order or their scope goes back to `plan`, not into this question. After the user agrees, continue on your own and report at the end, or sooner on a stop.
 
 ## Choose the tier before dispatch
 
 Before dispatch, assign each ticket a capability tier according to what the work involves. Choose by the likely total cost of finishing the ticket, including retries and review rounds, not by price per token. A cheap model that needs three attempts can cost more than a stronger one that gets it right the first time.
 
-- `deep`: judgement, gate-deciding or high-risk work. Use the strongest model at high effort.
-- `standard`: exact, well-specified work. Use a mid-tier model.
-- `light`: lookups, searches and mechanical edits. Use a small model, usually as a subagent.
+- `deep`: judgement, gate-deciding or high-risk work.
+- `standard`: exact, well-specified work.
+- `light`: lookups, searches and mechanical edits.
 
-Name the model explicitly when dispatching. A delegate dispatched without one usually inherits the coordinator's model, which is the expensive one. Reviewers run at least at the mid tier. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns the tiers for every delegate.
+Use only these three names. A tier is not a model: every tier runs on the host's default subagent model unless the user has mapped tiers to models. Show the model for each tier in the first-batch question. Reviewers run at least at `standard`. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns the tiers for every delegate.
 
 **Calibrate.** For the first few tickets, record tokens and rework rounds in the result comment. Move similar later tickets up or down a tier when the record shows the estimate was wrong. Calibration corrects the heuristic for the tickets still to run. It is not a way to pick a ticket's tier after it has run.
 
 ## Check each ticket
 
 - **CI and the project's checks on every ticket.** They are the referee. A worker's report that the change works is not enough.
+- **A light-check line in each ticket's PR description.** One line per light check the route ran, such as "analyze (light): FR-booking-002 still holds; no requirement impact" and "design (light): SDD §5.2 holds; no design impact".
 - **An independent grader for R2 and R3 tickets and gate-deciding tickets.** It runs read-only in a fresh context and checks each acceptance criterion against the ticket's head revision. It reports and does not fix.
 - **[Review](../review/SKILL.md) stays the gate.** The integrated review at the end covers the seams between tickets that no single check sees.
 
@@ -83,19 +84,19 @@ Stop and ask for scope changes, design decisions, anything irreversible, anythin
 
 ## Finish the milestone
 
-When every ticket is merged or blocked, run one integrated [review](../review/SKILL.md) over the milestone's diff on the integration branch, using the strongest available model in a context that built none of it. Route accepted findings back to the owning ticket's route.
+When every ticket is merged or blocked, run one integrated [review](../review/SKILL.md) over the milestone's diff on the integration branch, at the `deep` tier in a context that built none of it. Route accepted findings back to the owning ticket's route.
 
-Then stop. Report what merged, what is blocked and on which decision, the rulings made, the calibration record and the evidence at the integration head. Update the project plan's milestone status and the engagement state. [Ask before moving on](../system/references/transitions.md#ask-before-moving-on) to `release`. Deliver does not release, deploy or merge to the main branch on its own.
+Then stop. Report what merged, what is blocked and on which decision, the rulings made, the calibration record and the evidence at the integration head. Update the project plan's milestone status and the engagement state. End by telling the user to run `/release` when they want to release the milestone: `release` runs only when the user starts it. Deliver does not release, deploy or merge to the main branch on its own.
 
 ## When the host is limited
 
-Without separate contexts, run the tickets one at a time in the current context and record that they shared context. Without worktrees, serialize writers. [Dispatch](../system/references/dispatch.md#when-the-host-is-limited) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
+Build inline only as a named fallback, when the host has no separate contexts at all. Say so before the first batch ("inline fallback: no subagents available") and record it on each ticket. Run the tickets one at a time, each still on its own branch with its own commits, its light checks and its light-check line in the PR description. Without worktrees, serialize writers. [Dispatch](../system/references/dispatch.md#when-the-host-is-limited) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
 
 ## Anti-patterns
 
-- **Building in the coordinator.** Writing a ticket's code here instead of in its own context.
+- **Building in the coordinator.** Writing a ticket's code here when separate contexts exist, or without declaring the inline fallback.
 - **Parallel by worker count.** Splitting work that is not independent because workers are available. Parallel work saves time, not tokens.
-- **Unnamed model.** Dispatching without naming the tier's model, so every delegate runs on the most expensive one.
+- **Models chosen for the user.** Mapping tiers to models the user did not choose, or inventing tier names beyond `deep`, `standard` and `light`.
 - **A ledger beside the tracker.** Keeping status in a new file that drifts from the tracker.
 - **Pasted history.** Briefing a ticket with the conversation instead of pointers at a revision.
 - **Silent design choice.** Settling a design decision as a "ruling" instead of returning a decision request.

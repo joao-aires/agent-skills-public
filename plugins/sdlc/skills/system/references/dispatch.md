@@ -22,7 +22,7 @@ Split by work item, not by activity inside it, and only where items are independ
 
 Review each task when its slice reaches a reviewable revision, then run one final review over the integrated diff before handing the change to testing. A review per task catches local defects while the implementer still holds the state; the final review catches seams between slices. The orchestrator judges which findings are valid, the implementer fixes accepted ones, and a fix that changes production behavior gets a fresh review and verification of the changed surface.
 
-Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier); the integrated review over a milestone or other multi-ticket diff runs on the strongest available model.
+Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier); the integrated review over a milestone or other multi-ticket diff runs at `deep`.
 
 Never self-certify. The delegate that wrote the change is not its reviewer or verifier, and a second pass in the same context is a re-read rather than assurance. Say which kind of pass happened where the result is recorded.
 
@@ -34,13 +34,13 @@ The envelope is the [work order](ports/README.md#work-order) port, and the resul
 
 Before dispatch, assign each work order a capability tier according to what the work involves. Choose by the likely total cost of finishing the work, including retries and review rounds, not by price per token. A cheap model that needs three attempts can cost more than a stronger one that gets it right the first time.
 
-| Tier | Work | Model |
-| --- | --- | --- |
-| `deep` | Judgement, gate-deciding or high-risk work | The strongest model, at high effort |
-| `standard` | Exact, well-specified work | A mid-tier model |
-| `light` | Lookups, searches, mechanical edits | A small model, usually as a subagent |
+| Tier | Work |
+| --- | --- |
+| `deep` | Judgement, gate-deciding or high-risk work |
+| `standard` | Exact, well-specified work |
+| `light` | Lookups, searches, mechanical edits |
 
-Name the model explicitly in the dispatch; a delegate that names none usually inherits the orchestrator's model, which is the expensive one. The tiers are host-neutral. As an example, Claude Code maps them to Opus, Sonnet and Haiku. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
+Use only these three names. A tier describes the work, not a model. Every tier runs on the host's default subagent model unless the user has mapped tiers to models, for example `deep` to the strongest model they have and `light` to a small one. Show the model each tier will use, the default or the user's mapping, before the first dispatch, and record it with the result. Do not pick models for the user. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
 
 ## Dispatch prompt
 
@@ -56,7 +56,7 @@ Inputs: <artifact paths @ revision>; <requirement IDs>; <design sections and scr
 Read: <short index of accepted decisions and evidence>
 Acceptance: <commands and observable checks>
 Risk tier: <R0–R3>
-Capability: <deep, standard or light> on <named model>; check: <ci or ci+grader>
+Capability: <deep, standard or light>; model: <the user's mapping for this tier, or the host default>; check: <ci or ci+grader>
 Interfaces: consumes <contracts, types or endpoints>; produces <the same>
 Workspace: <worktree> on <branch> from <base revision>; write <paths>; leave <paths> untouched
 Authority: <read-only, local-change, commit, push>; no merge, deploy or publish
