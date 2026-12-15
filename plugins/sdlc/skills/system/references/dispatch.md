@@ -40,7 +40,9 @@ Before dispatch, assign each work order a capability tier according to what the 
 | `standard` | Exact, well-specified work |
 | `light` | Lookups, searches, mechanical edits |
 
-Use only these three names. A tier describes the work, not a model. Every tier runs on the host's default subagent model unless the user has mapped tiers to models, for example `deep` to the strongest model they have and `light` to a small one. Show the model each tier will use, the default or the user's mapping, before the first dispatch, and record it with the result. Do not pick models for the user. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
+Use only these three names. A tier describes the work, not a model. Every tier runs on the host's default subagent model unless the user has mapped tiers to models, for example `deep` to the strongest model they have and `light` to a small one. Show the model each tier will use, the default or the user's mapping, before the first dispatch, and record it with the result.
+
+Name the model as the host reports it. The default subagent model is a host setting and can differ from the model of the session you are in, so "the model this session uses" is a claim to check, not an assumption. Read it from the host's configuration or its report of a delegate run, or set the model explicitly in the dispatch when the host lets you. When you cannot tell, say "the host's default subagent model; this host does not report which" instead of naming one. After the first delegates return, compare the model the host reports with what you told the user, and correct the statement if it differs. Do not pick models for the user. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
 
 ## Dispatch prompt
 
@@ -98,11 +100,11 @@ The conflict rule separates shared state from ordinary overlap:
 
 Keep a [claim record](ports/README.md#claim-record) in the engagement state's delegated-execution section or the change record (the ECR work section or the PR description). Update it on dispatch and on return. Before starting another item, check the claim against the ready frontier, blocked items and the files the item will touch. Two delegates may read the same source. Repeating an investigation is duplicate work, while re-running an acceptance check is verification.
 
-Background work is still an explicit dispatch. Start it only when its result is not needed for the orchestrator's next step, record what continues, and collect the return when it arrives rather than polling the transcript. A background delegate holds its file set until it returns or is stopped.
+Background work is still an explicit dispatch. Start it only when its result is not needed for the orchestrator's next step, record what continues, and collect the return when it arrives rather than polling the transcript. While background delegates are running, keep the turn open and wait for their returns with the host's wait or notification mechanism, or by checking their status. Do not end the turn with "building now, I'll report back": on some hosts, such as a non-interactive run, ending the turn ends the run and leaves the delegates' results uncollected. End the turn only at a stop: the work is finished, a decision only the user can make is needed, or the work is blocked. A background delegate holds its file set until it returns or is stopped.
 
 ### Parallel work in worktrees
 
-1. Create each item's worktree and branch from the current integration head, and name both in the work order's `workspace`.
+1. Create each item's worktree and branch from the current integration head, inside the project workspace in an ignored folder such as `.worktrees/<item>` (listed in `.gitignore`), and name both in the work order's `workspace`. Do not create worktrees in a sibling directory or a system temporary folder; the [workspace rule](authority.md#working-boundaries) applies.
 2. The delegate writes only inside its worktree and pushes only its branch.
 3. When the item's checks pass, merge it into the integration branch under the granted authority. The next item to merge rebases first, and generated files are regenerated on the integration branch rather than merged by hand ([parallel increments](implementation-preparation.md#parallel-increments-optional)).
 4. Recompute the frontier after each merge, and remove merged worktrees.

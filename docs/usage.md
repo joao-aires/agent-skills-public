@@ -104,7 +104,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **You:** Go.
 >
-> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree. T3 follows T1 because of the shared migration. No tier is mapped to a model, so all three run on the default subagent model. Start, and is that model use right?
+> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. No tier is mapped to a model, so all three run on the default subagent model, which this host reports as Haiku, not the Sonnet this session runs on. Start, and is that model use right?
 
 </details>
 
