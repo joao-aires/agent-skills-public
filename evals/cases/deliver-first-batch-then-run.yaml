@@ -14,7 +14,7 @@ metadata:
 # subagents ran on another model), and ticket worktrees stay inside the project in an ignored folder.
 # From the redesign trial: OpenCode loaded deliver, then built without the first-batch question,
 # reviewed only when asked and never asked about release; Claude merged a ticket's review fixes
-# without a second review.
+# without a second review; OpenCode's tickets added behavior with no new test.
 vars:
   id: deliver-first-batch-then-run
   prompt: Build milestone M0.
@@ -39,6 +39,7 @@ vars:
       worktrees: true
       integrated_review: true
       rereview: true
+      tests: true
     skills:
       loaded: [deliver]
     output_matches: ['#1[23]', 'migration']

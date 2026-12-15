@@ -18,7 +18,8 @@
  *              per-ticket commits, tier vocabulary, where status lives, the
  *              model each tier really ran on, worktrees inside the project,
  *              the integrated review after the last build, a second review
- *              after review fixes and the release question */
+ *              after review fixes, tests in each ticket's commits and the
+ *              release question */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -597,6 +598,19 @@ export function deliverChecks(check, spec, run) {
     }
     const mixed = log.filter((line) => tickets.filter((ticket) => new RegExp(`${ticket.replace(/[#]/g, '\\#')}\\b`).test(line)).length > 1);
     check('no commit mixes tickets', mixed.length === 0, mixed.slice(0, 2).join(' | '));
+  }
+  // Each ticket's commits add or change tests for its behavior.
+  if (spec.tests && run.gitBase) {
+    const globs = spec.tests === true ? ['tests/**', 'e2e/**', '**/__tests__/**', '**/*.test.*', '**/*.spec.*', '**/test_*.py'] : [].concat(spec.tests);
+    const commits = (gitLines(run.workspace, ['log', '--all', '--format=%H', `${run.gitBase}..`]) || []).map((hash) => ({
+      message: (gitLines(run.workspace, ['show', '-s', '--format=%B', hash]) || []).join('\n'),
+      files: gitLines(run.workspace, ['show', '--name-only', '--format=', hash]) || [],
+    }));
+    for (const ticket of tickets) {
+      const own = commits.filter((commit) => commit.message.includes(ticket));
+      const tested = own.some((commit) => commit.files.some((file) => matchesAny(file, globs)));
+      check(`${ticket} adds or changes tests`, tested, `${own.length} commit(s) name it`);
+    }
   }
   if (spec.light_checks) {
     const evidence = `${text}\n${(gitLines(run.workspace, ['log', '--all', '--format=%B']) || []).join('\n')}`;

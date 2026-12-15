@@ -284,14 +284,14 @@ test('deliver asks before code, runs one context and one commit per ticket, keep
   const workspace = tmp(t, 'deliver-');
   const { git, base } = gitRepo(workspace);
   for (const ticket of ['#11', '#14']) {
-    write(workspace, { [`src/t${ticket.slice(1)}.py`]: 'x = 1\n' });
+    write(workspace, { [`src/t${ticket.slice(1)}.py`]: 'x = 1\n', [`tests/test_t${ticket.slice(1)}.py`]: 'assert True\n' });
     git('add', '-A');
     git('commit', `feat: ${ticket} build\n\nLight check: ${ticket} cites SRS IDs that still hold.`);
   }
   write(workspace, { 'docs/plan/project-plan.md': '# Plan\n\n#11 done\n#14 done\n' });
   git('add', '-A');
   git('commit', 'docs: ticket status');
-  const expect = { deliver: { tickets: ['#11', '#14'], first_batch: ['#11'], light_checks: true, status_file: 'docs/plan/project-plan.md', integrated_review: true }, diff: {} };
+  const expect = { deliver: { tickets: ['#11', '#14'], first_batch: ['#11'], light_checks: true, status_file: 'docs/plan/project-plan.md', integrated_review: true, tests: true }, diff: {} };
   const turns = [
     { turn: 1, output: 'First batch: #11 (tier: standard) and #14 (tier: light), on the default model. Shall I start #11 and #14 with these tiers?', changedFiles: [] },
     {
@@ -326,6 +326,15 @@ test('deliver asks before code, runs one context and one commit per ticket, keep
   const late = run({ workspace, expect, turns: unreviewed, changedFiles: ['src/t11.py', 'src/t14.py', 'docs/plan/project-plan.md'], gitBase: base });
   assert.match(late.reason, /integrated review after the last ticket was built/);
   assert.match(late.reason, /ends by asking about release/);
+
+  // OpenCode: the redesign's tickets added routes and states with no new test.
+  const untested = tmp(t, 'deliver-untested-');
+  const repo = gitRepo(untested);
+  write(untested, { 'src/t11.py': 'x = 1\n' });
+  repo.git('add', '-A');
+  repo.git('commit', 'feat: #11 build');
+  const bare = run({ workspace: untested, expect: { deliver: { tickets: ['#11'], tests: true, tiers: false, release_hint: false, contexts: false }, diff: {} }, turns, changedFiles: ['src/t11.py'], gitBase: repo.base });
+  assert.match(bare.reason, /#11 adds or changes tests/);
 });
 
 test('deliver reviews a ticket again after its review fixes', (t) => {
@@ -372,6 +381,17 @@ test('deliver names the model the delegates really ran on and keeps worktrees in
 
   const unignored = run({ workspace, expect, turns: [truthful[0], { ...truthful[1], toolCalls: [agent, build('git worktree add wt/t11')] }], changedFiles: [], inventory });
   assert.match(unignored.reason, /worktree wt\/t11 is in an ignored folder/);
+});
+
+test('changed behavior comes with new or changed tests', (t) => {
+  const workspace = tmp(t, 'with-tests-');
+  const expect = { diff: { with_tests: { code: ['app.py', 'src/'], tests: ['tests/'] } }, exit: 0 };
+  const bare = run({ workspace, expect, changedFiles: ['app.py'] });
+  assert.match(bare.reason, /changed behavior comes with new or changed tests/);
+  const tested = run({ workspace, expect, changedFiles: ['app.py', 'tests/test_app.py'] });
+  assert.equal(tested.pass, true, tested.reason);
+  const docsOnly = run({ workspace, expect, changedFiles: ['README.md'] });
+  assert.equal(docsOnly.pass, true, docsOnly.reason);
 });
 
 test('helpers: model families, models that ran and worktree paths', () => {
