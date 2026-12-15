@@ -6,6 +6,7 @@ Authority comes in levels — read-only, local change, commit, push, merge, depl
 
 ## Working boundaries
 
+- Keep everything a task creates — data, logs, build output, test artifacts — inside the project workspace, in ignored folders, never in system or shared locations.
 - Keep outputs and discovery inside the supplied scope, including during read-only assessment.
 - Use the permitted destination for authored scripts, screenshots and reports. Disclose a host-enforced conflict before substituting another location.
 - Client-managed caches are distinct from outputs the agent chooses to write.

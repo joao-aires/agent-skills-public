@@ -7,13 +7,12 @@ description: >-
   repository is started, an existing one is adopted, commands do not work from a clean
   checkout, or foundations need repair.
 user-invocable: true
-disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
   phase: planning
   scope: generic
-  invocation: user
+  invocation: both
 ---
 
 # Setup

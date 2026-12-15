@@ -144,19 +144,19 @@
       "id": "spike",
       "name": "Spike",
       "standard_term": "Spike (XP); exploration or architecture enabler (SAFe)",
-      "summary": "stops at a decision; returns new work items",
+      "summary": "stops at an ADR; returns new work items",
       "default_risk_tier": "R0",
       "route": [
         {"activity": "intake", "depth": "light", "does": "set the question and time box"},
         {"activity": "analyze", "depth": "light", "does": "question and options"},
-        {"activity": "design", "depth": "full", "does": "ADR, design section or prototype"}
+        {"activity": "design", "depth": "full", "does": "always an ADR, plus a design section or prototype when the answer needs one"}
       ],
-      "returns_to": {"activity": "intake", "with": "new work items; nothing ships"},
+      "returns_to": {"activity": "intake", "with": "the ADR and the new work items it implies; nothing ships"},
       "records": [
-        {"artifact": "adr", "action": "create"},
-        {"artifact": "sdd", "action": "update", "note": "a design section"},
-        {"artifact": "research-report", "action": "create", "note": "or a prototype"},
-        {"artifact": "issue", "action": "create", "note": "the new work items"}
+        {"artifact": "adr", "action": "create", "note": "always"},
+        {"artifact": "sdd", "action": "update", "note": "a design section, when the answer changes the design"},
+        {"artifact": "research-report", "action": "create", "note": "or a prototype, when the question needs one"},
+        {"artifact": "issue", "action": "create", "note": "the new work items, always"}
       ]
     },
     {

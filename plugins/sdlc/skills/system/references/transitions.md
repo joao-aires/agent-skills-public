@@ -28,7 +28,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Maintenance | Incident or improvement | A signal, user impact or review finding warrants action | Incident record, operations review, change proposal |
 | Incident | Recovery and postmortem | Impact is stabilized and evidence is preserved | Recovery evidence, incident record, postmortem draft |
 | Postmortem | Intake | Learning actions change a requirement, design, control or runbook; an emergency fix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
-| Design (spike) | Intake | The spike's question is answered in an accepted ADR, design section or research note | The document and the new work items it implies; nothing ships |
+| Design (spike) | Intake | The spike's question is answered in an accepted ADR, with a design section or research note when needed | The ADR and the new work items it implies, always; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
 Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
@@ -106,7 +106,7 @@ When an activity finishes its job, it:
 2. names the next activity that fits the result, and why;
 3. asks the user whether to continue to that activity or change something in what was just done.
 
-Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+When the next activity is one only the user can start, such as `release` and the `run-*` activities that are user-only in the client, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
 
 ### Ask the user to check the work
 

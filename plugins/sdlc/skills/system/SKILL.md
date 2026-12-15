@@ -98,6 +98,8 @@ When the request is for help, command discovery or “what should I do next,” 
 
 `system` does not grant permission to create issues, publish documents, send messages, merge, deploy or access providers. The requested activity, existing policy and host controls own authorization. Planning, design, review and assessment do not silently authorize implementation.
 
+Keep everything a task creates — data, logs, build output, test artifacts — inside the project workspace, in ignored folders, never in system or shared locations. [Authority](references/authority.md#working-boundaries) owns the other working boundaries.
+
 Explicit-only upstream workflows remain explicit. Selecting a supporting discipline does not start a full lifecycle. Read [authority](references/authority.md) for unattended execution, consequential findings and working boundaries.
 
 Use [composition](references/composition.md) to search expertise for each section, write a skill's `## Composition` section and preserve the outcome when a specialist is absent. Use [project fit](references/project-fit.md) to scale the work to the project and the requested change. The entry point and [Git contributions](../git-contributions/SKILL.md) own authorized publishing; the artifact system owns contracts, quality and assurance.

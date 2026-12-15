@@ -92,7 +92,7 @@ Give every parallel work item its own branch and worktree from the integration b
 
 The conflict rule separates shared state from ordinary overlap:
 
-- **Shared state has one owner at a time.** Migrations, contracts (API, schema, event, interface), lockfiles, generated files and standing documents change through one named writer for that period; the others request their change instead of editing it. Work orders whose write sets overlap on shared state run in sequence.
+- **Shared state has one owner at a time.** Migrations, contracts (API, schema, event, interface), lockfiles, generated files and standing documents change through one named writer while that writer's ticket is in progress; the others request their change instead of editing it. Work orders whose write sets overlap on shared state run in sequence.
 - **Ordinary overlaps run in parallel.** When two items touch the same ordinary source file, ownership guides where each change goes, and whichever item merges second rebases onto the integration branch and fixes the conflict, then re-runs its checks.
 
 Keep a [claim record](ports/README.md#claim-record) in the engagement state's delegated-execution section or the change record (the ECR work section or the PR description). Update it on dispatch and on return. Before starting another item, check the claim against the ready frontier, blocked items and the files the item will touch. Two delegates may read the same source. Repeating an investigation is duplicate work, while re-running an acceptance check is verification.

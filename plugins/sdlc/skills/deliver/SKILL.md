@@ -32,7 +32,7 @@ Confirm the integration target and the authority before the first batch: which b
 
 ## Where state lives
 
-Deliver adds no artifact of its own. Its state lives in the homes the project already has:
+Deliver adds no artifact of its own. Its state lives in the homes the project already has. Status goes to the tracker or to the default branch, where anyone can read it; only code, with the standing-document edits each ticket makes, waits on the integration branch for release.
 
 | What deliver keeps | Home |
 | --- | --- |
@@ -40,10 +40,10 @@ Deliver adds no artifact of its own. Its state lives in the homes the project al
 | Branch, PR, evidence, deviations | The PR description, plus a short result comment on the issue |
 | Rulings | A comment on the ticket; the ECR if it changes a standing document |
 | Decisions handed to the user | A decision request on the ticket, ticket marked blocked |
-| Milestone view (step, what's next, what's done) | The project plan's milestone status and ticket index, which link the tracker rather than copy its status |
-| Current focus ("delivering M1, step 3, waiting on T7") | The [engagement-state](../system/references/engagement-state.md) file |
+| Milestone view (step, what's next, what's done) | The project plan's milestone status and ticket index on the default branch, which link the tracker rather than copy its status |
+| Current focus ("delivering M1, step 3, waiting on T7") | The [engagement-state](../system/references/engagement-state.md) file on the default branch |
 
-Without a tracker, the project plan's ticket index carries a status column, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, `git log` on the integration branch and the engagement state, and resume from them. Do not resume from memory of the conversation.
+Without a tracker, the project plan's ticket index carries a status column, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, the project plan and engagement state on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
 
 ## Run the loop
 

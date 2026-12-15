@@ -76,7 +76,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 | 1 | "Add team workspaces with shared billing" | `intake` | Classification: epic, change mode | The route |
 | 2 | "Go on" | `define` | A feature PRD, or a section of the PRD | An accepted feature PRD |
 | 3 | "Plan it" | `plan` | Rough milestones in the project plan | Milestones |
-| 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in the engineering workspace lists them | Accepted requirement changes |
+| 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in `docs/changes/` lists them | Accepted requirement changes |
 | 5 | "Design it" | `design` | Edits to the SDD and API spec in place; an ADR for each real decision | An accepted design |
 | 6 | "Cut the tickets" | `plan` | Tickets that cite SRS IDs and SDD sections | A readiness answer and tickets |
 | 7 | "Build them" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before `release` |
@@ -94,7 +94,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **You:** Skip ahead. Analyze and design it.
 >
-> **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `../engineering/changes/team-workspaces/ecr.md` lists each edit. Continue to `design`?
+> **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `docs/changes/0042-team-workspaces.md` lists each edit. Continue to `design`?
 >
 > **Agent (design):** I edited SDD §5.2 (added WorkspaceService) and the billing API spec, and wrote ADR 0012 on who owns the subscription. Continue to `plan` to cut the tickets?
 >
@@ -292,7 +292,7 @@ These are the default homes. `setup` writes your project's own map, and that map
 | Security and privacy design | `docs/security/` |
 | Test plan | `docs/testing/test-plan.md` |
 | Project plan | Engineering workspace or `docs/plan/`; tickets live in the tracker |
-| ECR | Engineering workspace, `../engineering/changes/<name>/ecr.md` |
+| ECR | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the home map says so |
 | Issues and pull requests | The tracker and the Git provider |
 | Incident record and postmortem | The incident tool or the operations home |
 | Runbooks | `ops/<application>/runbooks/` |

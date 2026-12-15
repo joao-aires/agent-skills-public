@@ -1,6 +1,6 @@
 # C4, user journeys and sequence diagrams across SDLC phases
 
-Diagrams are **source-controlled knowledge and proposed designs**, not decorations automatically reproduced in every handoff. A current implemented-state baseline belongs in the application's established documentation on a stable branch. Target/future diagrams and draft sequence/journey views belong in the engineering workspace's ECR or linked RFC until actual implementation is reconciled.
+Diagrams are **source-controlled knowledge and proposed designs**, not decorations automatically reproduced in every handoff. A current implemented-state baseline belongs in the application's established documentation on a stable branch. Target/future diagrams and draft sequence/journey views belong in the ECR or linked RFC until actual implementation is reconciled.
 
 ## Who owns what
 

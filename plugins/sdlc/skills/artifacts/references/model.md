@@ -43,7 +43,7 @@ A plane describes the artifact's primary role. It does not describe where the ar
 | Delivery and operations | Release and operate | Release notes, changelog, deployment records, incidents, postmortems | Operators, maintainers |
 | Entry and knowledge | Help someone start or learn | README, guides, tutorials, glossary, contributor guide | New users, contributors |
 
-Storage is a separate attribute. An architecture view usually lives in the application repository under `docs/architecture/`; a runbook may live in an operations repository; an ECR lives in the engineering workspace. The same artifact type can move homes without changing its plane or contract. Read [artifact homes](homes.md) for the resolution method and the repository map.
+Storage is a separate attribute. An architecture view usually lives in the application repository under `docs/architecture/`; a runbook may live in an operations repository; an ECR lives in `docs/changes/` unless the home map names an engineering workspace. The same artifact type can move homes without changing its plane or contract. Read [artifact homes](homes.md) for the resolution method and the repository map.
 
 Planes are a navigation view, not an exclusive taxonomy. An artifact has a **primary plane** and may have secondary relations:
 

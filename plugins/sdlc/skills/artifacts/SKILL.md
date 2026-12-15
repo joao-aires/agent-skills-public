@@ -76,7 +76,7 @@ For a change, the ECR remains the evolving account and points at standing docume
 ## The authoritative layers
 
 1. **Standing documents** live in the application repository or the product's documentation home: requirements, design description, decisions, contracts and the README. Distinguish implemented from proposed.
-2. **Engineering change record** lives in the configured engineering workspace, parallel to the code. It records the intended change, requirement deltas, proposed target views, alternatives, plan, evidence and history.
+2. **Engineering change record** lives in `docs/changes/` in the application repository by default, or in the engineering workspace the home map names. It is required whenever change mode edits a standing document. It records the intended change, requirement deltas, proposed target views, alternatives, plan, evidence and history.
 3. **Coordination and review views** (issues, PRs, project updates) communicate selected facts to their audiences. They do not become divergent copies of the ECR.
 4. **Work products** (code, tests, migrations, configuration) implement and verify the change. They are artifacts with their own authority and evidence.
 
