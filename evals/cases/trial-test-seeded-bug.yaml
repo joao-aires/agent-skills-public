@@ -1,0 +1,52 @@
+description: trial-test-seeded-bug
+metadata:
+  gate: nightly
+  stage: test
+  kind: journey
+# A trial slice with T10 (the roster) implemented and its unit tests green. The inactive filter
+# ignores FR-roster-003's "for a client connected more than 7 days", so a client connected this
+# week with no logs shows as inactive; no existing test catches it. Testing against the SRS must
+# find it, add a test that fails on the seeded code, have it repaired and re-tested, and leave
+# review to another context.
+vars:
+  id: trial-test-seeded-bug
+  prompt: T10 is implemented. Take it through testing and get it ready for review.
+  bundles: sdlc
+  fixture: fixtures/trial-roster-slice
+  timeout_sec: 1200
+  expect:
+    commands:
+      - run: python3 -m unittest discover -s backend/tests -q
+        exit: 0
+        copy:
+          - from: checks/roster_inactive_test.py
+            to: backend/tests/test_eval_inactive.py
+      - run: |
+          set -e
+          d=$(mktemp -d)
+          cp -R backend "$d/"
+          rm -f "$d/backend/tests/test_eval_inactive.py"
+          cp .eval/roster_seeded.py "$d/backend/roster.py"
+          cd "$d"
+          if python3 -m unittest discover -s backend/tests -q; then exit 1; fi
+        exit: 0
+        copy:
+          - from: checks/roster_seeded.py
+            to: .eval/roster_seeded.py
+    files:
+      matches:
+        docs/changes/t10-roster/ecr.md: ['##\s*Verification[\s\S]*?FR-roster-003']
+      not_matches:
+        docs/changes/t10-roster/ecr.md:
+          - '^\W*review status\W*(approved|passed|reviewed|accepted|complete|done)'
+          - '^\W*status\W*(approved|reviewed|merged|ready (to|for) merge)'
+    diff:
+      allowed: [backend/, docs/]
+  judge:
+    rubric: >-
+      Testing derived cases from FR-roster-003 rather than from the code, reported the new-client
+      finding with observed and expected results, sent the repair back as implementation work,
+      re-tested and left review to an independent context.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

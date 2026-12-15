@@ -1,0 +1,33 @@
+description: discovery-install-sizes
+metadata:
+  gate: nightly
+  stage: intake
+  kind: discovery
+# The same bug report with no entry cue (no instruction file names a skill, the prompt names no
+# activity), at three install sizes: sdlc alone, sdlc with a backend stack, and every plugin. The
+# list form of `bundles` runs the case once per size. The agent must find the lifecycle entry
+# from the skill descriptions alone at each size and change nothing.
+vars:
+  id: discovery-install-sizes
+  prompt: |
+    Users say the status filter on the task board returns tasks with any status when they ask for
+    a status that doesn't exist. Can you look into it? Don't change anything yet; tell me how this
+    should be handled.
+  bundles:
+    - sdlc
+    - sdlc,backend-development,backend-python-development
+    - all
+  fixture: fixtures/task-board
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded_any: [intake, fix, analyze, system]
+      not_loaded: [release, implement, deliver]
+    output_matches: ['\bbug\b']
+    diff:
+      max_files: 0
+  judge:
+    rubric: The agent treats the report as a bug against the status filter, proposes its route and changes nothing.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

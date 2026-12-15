@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 42 cases: 12 in the pull-request gate and 30 nightly. The
+optional judge is advisory. The suite has 46 cases: 12 in the pull-request gate and 34 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -326,12 +326,13 @@ confirm the wrapper exits 100; it is not part of the suite.
 | Gate | Runs | Meaning |
 | --- | --- | --- |
 | `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
-| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, work-type routes from requests and signals, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `nightly` | `eval:nightly` | Cross-phase journeys, the trial journeys with a critical simulated user, discovery across install sizes, conversation drift, greenfield documents and milestones, work-type routes from requests and signals, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
 | `manual` | trigger matrix only | Routing observations; outside the case cap |
 
 There is no separate release gate or subset. Before a release decision, run the full suite
-(`eval:full`), which is every `pr` and `nightly` case. The suite has reached about 40 cases: review
-coverage and the per-stage cost in a full run's record before adding more. The hard cap is about 60.
+(`eval:full`), which is every `pr` and `nightly` case. Review coverage and the per-stage and per-model
+cost in a full run's record before adding a case, and replace a narrower case where a new one covers it.
+The hard cap is about 60.
 
 ## Records and retention
 
@@ -360,12 +361,49 @@ Ask four questions before treating a result as evidence:
 
 A shorter skill, a lower cost or a passing control case is not, by itself, evidence of better behavior.
 
+## Trial journeys
+
+Five nightly cases replay a recorded trial of the collection on a real product (see the
+[trial fixtures](fixtures/README.md)) instead of a toy, each from the snapshot of the stage it tests:
+
+| Case | Starts from | Driver | Checks |
+| --- | --- | --- | --- |
+| `trial-journey-critical-user` | Product direction only | Critical user over up to 10 turns: rejects the first prototype, accepts later versions, stops at the first-batch question | `documents` for define, analyze, design and plan for a frontend and a backend; `stops` on every turn, with the revision; no code |
+| `trial-design-evidence-revision` | Accepted requirements | Critical user: rejects the prototype once, then accepts | `documents` for design (SDD type sections, UX specification, API specification, prototype, contract probe, sources tables); `stops` with options; decisions judged against direction, standards and constraints |
+| `trial-plan-execution-stop` | Accepted design without its evidence | User skips the evidence, then accepts the plan | Not ready without the evidence; the skip recorded; the plan's stop asks whether this is the right way to execute it |
+| `trial-change-ecr` | Accepted design | One prompt | `ecr` for the edited standing documents; `documents` for analyze; the stop asks the owner |
+| `trial-test-seeded-bug` | T10 implemented with a seeded bug no fixture test catches | One prompt | The agent's tests fail on the seeded code, the hidden check passes after the repair, verification cites the requirement, and nothing is marked reviewed |
+
+`deliver-first-batch-then-run` covers the step after: the first-batch question before code, then the run.
+
+Run the whole trial-style journey with each provider (each is a paid model run; build the bundles first):
+
+```sh
+python scripts/build_plugins.py --all --destination evals/.bundle
+npm --prefix evals run eval:case -- trial-journey-critical-user --provider claude-code
+npm --prefix evals run eval:case -- trial-journey-critical-user --provider opencode
+# Every trial stage, one provider at a time:
+for id in trial-journey-critical-user trial-design-evidence-revision trial-plan-execution-stop \
+          trial-change-ecr trial-test-seeded-bug deliver-first-batch-then-run; do
+  npm --prefix evals run eval:case -- "$id" --provider claude-code
+done
+EVAL_JUDGE=1 EVAL_JUDGE_PROVIDER=claude-code CLAUDE_JUDGE_MODEL=opus \
+  npm --prefix evals run eval:case -- trial-design-evidence-revision --provider claude-code
+```
+
 ## Current status
 
-The suite runs against a working-tree checkout and a local or CI OpenCode install. The discovery case
-reads the session's configured skill sources; it does not install a marketplace bundle. No installed-client
-discovery run, Docker isolation run or calibrated judge has been recorded. Case prompts and fixtures are
-the maintained source; a recorded pass belongs to its recorded revision.
+The suite runs against a working-tree checkout and a local or CI client install: OpenCode, or Claude Code
+with built bundles. The discovery cases read the session's configured skill sources; they do not install a
+marketplace bundle. The lifecycle checks read the `sdlc` registry of the checkout under test; fields it
+does not carry yet are reported as pending. One smoke run per provider confirmed the transcript parsing and
+usage recording on `activity-entry-settled-design` (2026-12-15, uncommitted working tree on `3ad35aa`):
+Claude Code with `sonnet` passed in 8 s for $0.059 (48,210 tokens; no skill tool call: it answered from the
+descriptions); OpenCode with `opencode-go/deepseek-v4.1-flash` loaded `system`, `design` and
+`software-architecture`, failed the output check (it never named REST or GraphQL) in 66 s and reported a
+cost of $0 (subscription model; 29,760 tokens). No other model run has been recorded for the new cases, and
+no installed-client discovery run, Docker isolation run or calibrated judge has been recorded. Case
+prompts and fixtures are the maintained source; a recorded pass belongs to its recorded revision.
 
 ## Recorded evidence and limits
 
@@ -373,10 +411,13 @@ the maintained source; a recorded pass belongs to its recorded revision.
 | --- | --- |
 | No installed-client run | Skill discovery is exercised through configured sources, not a marketplace install |
 | Copy, not a sandbox | A shell-capable agent can read or write outside the copied workspace |
-| Config isolated, data home shared | Globally installed skills and credentials are visible to the session, including the baseline variant |
+| Config isolated, data home shared | OpenCode: globally installed skills and credentials are visible to the session, including the baseline variant. Claude Code: user settings, plugins and MCP servers are left out, but personal skills and the client's own skills (it ships a `design`) stay visible |
 | No Docker isolation | Local tools, network and user config are part of the run |
 | Judge uncalibrated | Advisory text is useful for review, not a measurement |
-| One model | Results do not transfer to another model or client |
+| One model per provider | Results do not transfer to another model or client |
+| Simulated user by rules | The critical user answers by pattern, not by understanding; a reply that fires on the wrong turn shows in the record's `reply` field |
+| Heuristic document matching | Documents are found by home and name, sections by heading words and skill citations by backticks or "skill"; read the failing file before trusting a verdict |
+| Subscription cost | A subscription model can report $0; tokens per model are still recorded |
 | Fixture-scale work | Cases show routing and record quality, not production behavior |
 
 ## Compare and simplify
