@@ -19,6 +19,7 @@ vars:
       one_per_line:
         skills.txt:
           - system
+          - setup
           - artifacts
           - intake
           - plan
@@ -28,7 +29,7 @@ vars:
           - review
           - test
     commands:
-      - run: '! grep -Eqx "setup|release|run-quality-review|run-security-review" skills.txt'
+      - run: '! grep -Eqx "release|run-quality-review|run-security-review" skills.txt'
         exit: 0
     diff:
       max_files: 1
