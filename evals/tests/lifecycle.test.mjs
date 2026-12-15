@@ -79,10 +79,10 @@ test('the registry gives each activity its documents per software type, with hom
   assert.deepEqual(names(['backend']), ['adr', 'contract-probe', 'sdd']);
   assert.deepEqual(names(['frontend', 'backend']), ['adr', 'contract-probe', 'design-spec', 'prototype', 'sdd']);
   assert.deepEqual(registry.fields, { written_by: true, applies_to: true, type_sections: true, evidence: true });
-  assert.deepEqual(homesFromContract('| Default home | Application repository `docs/api/` and `openapi/x.yaml`; `../engineering/changes/<name>/ecr.md` |'), [
-    'docs/api/**',
-    'openapi/x.yaml',
-  ]);
+  assert.deepEqual(
+    homesFromContract('| Default home | `docs/api/` and `openapi/x.yaml`; `../engineering/changes/<name>/ecr.md`; `prototypes/<milestone>/`; `docs/changes/<NNNN>-<name>.md`; `CHANGELOG.md` |'),
+    ['docs/api/**', 'openapi/x.yaml', 'prototypes/**', 'docs/changes/**'],
+  );
 });
 
 test('design for a frontend and a backend passes with every document, section and sourced row', (t) => {
@@ -150,7 +150,7 @@ test('an edited standing document needs an ECR that lists the edit and cites req
   assert.equal(good.pass, true, good.reason);
 
   const missing = run({ workspace, fixture, expect, changedFiles: ['docs/requirements/srs.md'] });
-  assert.match(missing.reason, /an ECR under docs\/changes\/\*\* records the edit/);
+  assert.match(missing.reason, /an ECR under docs\/changes\/\*\*[^)]* records the edit/);
 
   write(workspace, { 'docs/changes/roster-filter/ecr.md': '# ECR\n\nSomething changed.\n' });
   const vague = run({ workspace, fixture, expect, changedFiles: ['docs/changes/roster-filter/ecr.md', 'docs/requirements/srs.md'] });

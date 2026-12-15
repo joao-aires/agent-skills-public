@@ -223,14 +223,16 @@ types or the work type; the documents, sections, homes and routes come from the 
 
 | Group | Source | Measures |
 | --- | --- | --- |
-| `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run wrote ends with `## Sources and expertise`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
+| `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run created under `docs/` (and an edited one, with `sources_on_edits: true`) ends with `## Sources and expertise`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
 | `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs; `required: false` asserts that no ECR was written (a standard change) |
 | `stops` | The turns and the simulated user | Each stopping point names a document or evidence in the workspace, gives options with a recommendation (`options: true`) and asks a specific question, not "shall I continue?"; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question |
 | `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records | The written route stays on the work type's route (a bug never passes through `plan`); `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create |
 | `deliver` | The turns, the transcript's subagent launches and the workspace's Git history (`vars.git: true`) | The first turn writes no code and asks for the go-ahead, naming tiers or models and the first batch; tiers are only `deep`, `standard` or `light`; each ticket ran in its own context (a subagent whose prompt names it) or a declared inline fallback; each ticket has its own commit and none mixes tickets; `light_checks` finds a light-check line per ticket; `status_file` changed on `main`; the last answer suggests `/release` |
 
 Documents are found by home and by name: a file in one of the type's homes whose path or title names the
-type (`ux-spec`, `SDD`, `openapi`), or any file in a home that only one type uses. `homes` in the group
+type (`ux-spec`, `SDD`, `openapi`), or any file in a home that only one type uses. A type's homes are the
+paths its contract's "Default home" row names (a placeholder such as `prototypes/<milestone>/` keeps its
+parent folder) followed by the conventional folders projects use for it. `homes` in the group
 overrides a type's homes with the fixture's own map. `except` drops a type the case does not need (an ADR
 when no decision is due) and `require` adds one outside the required sets.
 

@@ -194,12 +194,14 @@ export function documentChecks(check, pending, spec, run) {
     if (!registry.fields.type_sections && softwareTypes.length) pending('required sections by type', 'the registry has no type_sections');
   }
 
-  // Every Markdown document the run wrote ends with the sources table.
-  const written = [...new Set([...docs, ...run.changedFiles.filter((file) => /^docs\/.*\.md$/.test(file) && matchesAny(file, spec.sources_in || ['docs/**']))])]
+  // Every Markdown document the run created ends with the sources table. A
+  // document that predates the run is checked only with `sources_on_edits`.
+  const written = [...new Set([...docs, ...run.changedFiles.filter((file) => matchesAny(file, spec.sources_in || ['docs/**']))])]
     .filter((file) => file.endsWith('.md') && read(run.workspace, file) !== null)
+    .filter((file) => spec.sources_on_edits || !run.existedBefore(file))
     .filter((file) => !matchesAny(file, spec.sources_except || ['docs/engagement-state.md', 'docs/README.md']));
   if (spec.sources !== false) {
-    check('the run wrote documents to check', written.length > 0, 'no Markdown documents under docs/ written');
+    check('the run created documents to check', written.length > 0, 'no new Markdown documents under docs/');
     for (const file of written) {
       const body = read(run.workspace, file);
       const h2 = headingsOf(body, 2);

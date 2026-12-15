@@ -33,15 +33,23 @@ export function homesFromContract(text) {
     .split('\n')
     .find((line) => /^\|\s*Default home\s*\|/.test(line));
   if (!row) return [];
-  return [...row.matchAll(/`([^`]+)`/g)]
-    .map((match) => match[1].trim())
-    .filter((entry) => !entry.startsWith('../') && !entry.includes('<') && /^[a-z0-9._-]+(\/|$)/i.test(entry) && /\//.test(entry))
-    .map((entry) => (entry.endsWith('/') ? `${entry}**` : entry));
+  return [
+    ...new Set(
+      [...row.matchAll(/`([^`]+)`/g)]
+        .map((match) => match[1].trim())
+        .filter((entry) => !entry.startsWith('../') && /^[a-z0-9._-]+\//i.test(entry))
+        // A placeholder segment (`prototypes/<milestone>/`) leaves its parent folder.
+        .map((entry) => (entry.includes('<') ? entry.slice(0, entry.indexOf('<')).replace(/[^/]*$/, '') : entry))
+        .filter(Boolean)
+        .map((entry) => (entry.endsWith('/') ? `${entry}**` : entry)),
+    ),
+  ];
 }
 
-// Homes the contracts leave to the project ("the design workspace", "the
-// engineering workspace") get the conventional repository folder. A case's
-// `homes` overrides any of these with the fixture's own home map.
+// Conventional repository folders for documents whose contract leaves the home
+// to the project ("the design workspace", "the engineering workspace") or names
+// a different default. A case's `homes` overrides any of these with the
+// fixture's own home map.
 const FALLBACK_HOMES = {
   'design-spec': ['docs/design/**', 'docs/ux/**'],
   ecr: ['docs/changes/**', 'docs/ecr/**'],
@@ -92,8 +100,9 @@ export function loadRegistry({ references = process.env.EVAL_SDLC_REFERENCES || 
     } catch {
       /* a missing contract leaves the fallback home */
     }
-    const homes = homesFromContract(contract);
-    entry.homes = homes.length ? homes : FALLBACK_HOMES[entry.type] || [];
+    // The contract's homes first, then the conventional folders a project's
+    // home map commonly uses for the same document.
+    entry.homes = [...new Set([...homesFromContract(contract), ...(FALLBACK_HOMES[entry.type] || [])])];
     entry.pattern = namePattern(entry);
   }
   const has = (field) => artifacts.some((entry) => field in entry);
