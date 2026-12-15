@@ -10,7 +10,7 @@ A **guide** is a how-to that helps a reader complete a bounded task, or a tutori
 | Absorbs | Setup walkthroughs, task procedures for developers or users, onboarding tutorials and troubleshooting for the guided task |
 | Default home | `docs/guides/`; a docs site when that is established |
 | Status | `draft`, `current` or `retired` |
-| Written by | Any activity that changes a guided task, with available technical-writing expertise |
+| Written by | `implement`, or any other activity that changes a guided task |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 

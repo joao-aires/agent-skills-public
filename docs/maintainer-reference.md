@@ -45,7 +45,7 @@ For a selected build, repeat the checker's `--plugin` arguments. The built-outpu
 | `docs/images/*.svg` | `scripts/diagrams/build.py` | Skill metadata, the artifact registry, the work-type data, the package table in the source catalogue and the [roles table](reference.md#roles-across-the-phases). Layout and labels live in `scripts/diagrams/figures.py` |
 | Tables in `docs/reference.md`, including the skills table | `scripts/reference.py` | Skill metadata and `agent-depot.json` labels (through `scripts/skill_map.py`), the artifact registry, the port schemas and `work-types.json` |
 | Route and signal tables in the work-types reference, the artifact catalog and concepts | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
-| Artifact catalog tables | `scripts/artifact_registry.py --write` | `artifact-registry.json` and each type reference's field table |
+| Artifact catalog tables, the documents-by-phase table and the software-type section table | `scripts/artifact_registry.py --write` | `artifact-registry.json` (`written_by`, `applies_to`, `type_sections`), each type reference's field table and the writing skill's `metadata.phase`. The check fails when a reference's `Written by` row does not name a registry writer or a type section is not a contract heading |
 | Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
 | `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
 

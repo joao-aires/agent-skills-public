@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 import unittest
+import unittest.mock
 
 import yaml
 
@@ -72,6 +73,39 @@ class ArtifactConsistencyTests(unittest.TestCase):
                           module.validate())
         finally:
             stray.unlink()
+
+    def test_validator_checks_writers_types_and_sections_against_the_registry(self):
+        module = load_registry_module()
+        entries = module.load()
+        srs = next(e for e in entries if e['type'] == 'srs')
+        cases = (
+            ({'written_by': ['design']}, 'Written by field does not name `design`'),
+            ({'written_by': ['no-such-skill']}, "'no-such-skill', which is not an sdlc skill"),
+            ({'applies_to': ['mobile']}, 'applies_to must be "all" or a list'),
+            ({'applies_to': ['backend'], 'type_sections': {'frontend': ['Quality requirements']}},
+             "type_sections names 'frontend', which applies_to does not include"),
+            ({'type_sections': {'ai': ['No such section']}}, "'No such section', not a contract heading"),
+        )
+        for change, message in cases:
+            with self.subTest(change=change):
+                patched = [dict(e, **change) if e is srs else e for e in entries]
+                with unittest.mock.patch.object(module, 'load', return_value=patched):
+                    self.assertTrue(any(message in error for error in module.validate()), module.validate())
+
+    def test_every_software_type_has_written_validation_evidence(self):
+        module = load_registry_module()
+        evidence = {e['applies_to'][0]: e for e in module.load() if e['set'] == 'evidence'}
+        self.assertEqual(set(evidence), set(module.SOFTWARE_TYPES))
+        self.assertEqual({e['type'] for e in evidence.values()},
+                         {'prototype', 'contract-probe', 'evaluation-set', 'usage-examples'})
+        table = module.phase_table()
+        design_row = next(line for line in table.splitlines() if line.startswith('| `design`'))
+        for entry in evidence.values():
+            self.assertIn(f'({entry["reference"]})', design_row)
+
+    def test_software_type_sections_are_generated(self):
+        module = load_registry_module()
+        self.assertEqual(module.SOFTWARE_TYPES_PAGE.read_text(), module.pages()[module.SOFTWARE_TYPES_PAGE])
 
     def test_catalog_shows_the_standing_set_and_topic_routing(self):
         module = load_registry_module()

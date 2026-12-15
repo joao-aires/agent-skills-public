@@ -144,9 +144,7 @@ class Model:
         """[(plane, [(short label, [writing activities])])] in registry order."""
         planes = {plane: [] for plane in artifact_registry.PLANES}
         for entry in artifact_registry.load():
-            reference = artifact_registry.ARTIFACTS / entry['reference'] if entry.get('reference') else None
-            fields = artifact_registry.fields(reference) if reference and reference.exists() else {}
-            writers = [name for name in re.findall(r'`([a-z0-9-]+)`', fields.get('Written by', ''))
+            writers = [name for name in entry.get('written_by', [])
                        if self.skills.get(name, {}).get('kind') == 'activity']
             self.used.update(writers)
             planes[entry['plane']].append((short_label(entry['name']), writers))

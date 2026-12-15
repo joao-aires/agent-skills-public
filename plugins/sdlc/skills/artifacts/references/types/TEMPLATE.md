@@ -9,13 +9,13 @@ Each artifact type has one reference. It holds the type's contract, its writing 
 
 | Field | Value |
 | --- | --- |
-| Set | Standing document, change record, part of <standing document>, supporting record or operations record |
+| Set | Standing document, change record, part of <standing document>, supporting record, operations record or validation evidence |
 | Standard | <The external standard or established structure it follows, or "None; this reference is the shape"> |
 | Answers | <The owner question: the one question this document exists to answer> |
 | Absorbs | <Topics that are sections of this document rather than files of their own> |
 | Default home | <Default location; the project's artifact home map overrides it> |
 | Status | <Lifecycle states. Standing documents start `proposed` and become `accepted`.> |
-| Written by | <The activity that writes it, and who updates it later> |
+| Written by | <The activity that writes it, and who updates it later; name each `written_by` skill from the registry> |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 
@@ -61,4 +61,4 @@ Rules:
 - `## Write it well`, `## Readiness checks` and `## Example` are guidance. Readiness checks are what an owning activity uses to accept the document.
 - One reference per artifact type. Do not create a reference per software type or per tool. A topic such as a permission model or an ontology is a section of a standard type, not a new type; the [catalog](../catalog.md) routes topics to documents.
 - A type may keep a companion reference for a long technique, named `<type>-<topic>.md` and linked from its type reference with a reading trigger.
-- Register each type in `../artifact-registry.json`. `python scripts/artifact_registry.py --check` fails when a type reference has no entry or an entry has no reference.
+- Register each type in `../artifact-registry.json` with `written_by`, `applies_to` and, when a software type needs particular sections, `type_sections`. `python scripts/artifact_registry.py --check` fails when a type reference has no entry, an entry has no reference, the `Written by` row misses a registry writer or a type section is not a contract heading.

@@ -27,7 +27,7 @@ metadata:
 
 An **engineering artifact** is a durable, addressable unit of engineering intent, knowledge, implementation or evidence. PRDs, requirements specifications, design descriptions, API specifications, ADRs, ECRs, issues, PRs, runbooks, READMEs, code and tests are all artifacts.
 
-Artifacts fall into two sets. **Standing documents** describe the product as a whole and stay current. **Change records** describe one change; the ECR is the working record of a change, and a change updates the standing documents it affects. Supporting and operations records sit beside them.
+Artifacts fall into two sets. **Standing documents** describe the product as a whole and stay current. **Change records** describe one change; the ECR is the working record of a change, and a change updates the standing documents it affects. Supporting and operations records sit beside them, and **validation evidence** (a prototype, contract probe, evaluation set or usage examples, one per software type) lets the user judge a design before it is built.
 
 Use [system](../system/SKILL.md) for activity selection. The requested activity sets the stopping point and write authority; this skill decides the artifact's type, content, home and evidence.
 
@@ -51,7 +51,7 @@ Read the type reference before authoring. Resolve the home before creating or mo
 ## The core model
 
 - **Artifact type** determines the reference: its contract, guide and example.
-- **Set** says whether it is a standing document, a change record, part of a standing document, a supporting record or an operations record.
+- **Set** says whether it is a standing document, a change record, part of a standing document, a supporting record, an operations record or validation evidence.
 - **Plane** describes the primary role: intent, coordination, system knowledge, implementation, delivery or entry. It is not a storage location.
 - **Software type** describes the component, not the artifact: frontend, backend, AI or library/CLI. It decides which sections and evidence a design needs. Read [software types](references/software-types.md).
 - **Home** is where the authoritative copy lives: engineering workspace, application repository, tracker, git provider or operations repository. A type can move homes without changing its reference.
