@@ -20,6 +20,8 @@ Read [system](../system/SKILL.md) for scope and stopping point. Apply [requireme
 
 When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
+**Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections you will write and the stack in use are the subjects; for each, list the skills this session offers or "none found", then load what applies. Claim that nothing is installed only after reading the skill list.
+
 ## Choose the document
 
 - **SRS.** Write to the [software requirements specification](../artifacts/references/types/srs.md) when the product has one, or when it is warranted: a new product, a requirement other changes will cite, or a set of quality targets that outlives one change. The ECR then cites the SRS IDs and records only the deltas.
@@ -71,7 +73,7 @@ Keep unresolved design choices visible. Requirements can be ready for design whi
 
 ## Readiness and stopping point
 
-Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement.
+Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement. Each document you wrote ends with its `## Sources and expertise` table, a row per section; without it the requirements are not ready.
 
 Return one disposition:
 

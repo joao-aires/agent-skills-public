@@ -50,6 +50,8 @@ Design is one activity with several modes; the [catalog](../system/references/ca
 
 When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
+**Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections of each document and evidence you will write, for each software type in scope, and the stack in use are the subjects; for each, list the skills this session offers or "none found", then load what applies. A design for a frontend searches for interface, accessibility and the frontend framework; a backend for its framework, its database and service contracts. Claim that nothing is installed only after reading the skill list.
+
 **Decide from a settled conversation.** When a discussion already reached a technical decision, record it instead of reopening it. Write down the question, the options that were actually considered, the reasons, the decision owner and the status, then check the record against the accepted requirements. Generate new options only when a consequential alternative was never compared, and say so.
 
 ## Frame the decision
@@ -149,7 +151,10 @@ Before handing the design to implementation, apply [design review](references/de
 - are error, denial, concurrency, migration and recovery paths covered;
 - is the seam consistent across the type sections;
 - are reuse, changed responsibilities and integration points named;
-- are open decisions and owners explicit.
+- are open decisions and owners explicit;
+- does each document and evidence record end with its `## Sources and expertise` table, a row per section, matching the expertise search you showed.
+
+A design document without that table is not ready to hand off or to show for acceptance.
 
 Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the design documents and where they live, the validation evidence for each type (the prototype to click through, the contract probe to call, the evaluation scores, the usage examples to run) and each open decision as options with a recommendation, and ask specific questions. The design and its evidence become `accepted` only on the user's answer; feedback revises them and you show them again. Then ask whether to continue to the next activity. The next activity is `plan` for the milestone's readiness and tickets when the design serves a milestone, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
 

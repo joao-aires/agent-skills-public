@@ -107,7 +107,7 @@ Every document ends with a section headed exactly `## Sources and expertise`. It
 | Glossary | Not applicable; terms come from the accepted SRS |
 ```
 
-Name the skill as the client lists it, and a source by link and version. "General knowledge" is an honest row; a missing row is not. The [expertise rule](../../system/references/composition.md#search-expertise-per-section) says how the activity searches for each section. A contract may omit the section from its template; the quality bar adds it to every document.
+Name the skill as the client lists it, and a source by link and version. "General knowledge" is an honest row; a missing row is not. The table records the expertise search the activity showed before writing, so a row that says nothing was installed holds only when that search read the session's skill list. The [expertise rule](../../system/references/composition.md#search-expertise-per-section) says how the activity searches for each section. A contract may omit the section from its template; the quality bar adds it to every document.
 
 ## Hard failures
 

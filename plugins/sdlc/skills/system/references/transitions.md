@@ -112,7 +112,7 @@ When the next activity is one only the user can start, such as `release` and the
 
 After `define`, `analyze` and `design`, the stop is where the user checks the work, so it must give them something to judge:
 
-- **Show it.** The documents or sections written, with paths or links, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
+- **Show it.** The documents or sections written, with paths or links, each ending with its `## Sources and expertise` table, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
 - **Put decisions as options.** Each open decision with its options, their trade-offs and a recommendation.
 - **Ask specific questions.** "Should a viewer be able to export, or only the owner?" lets the user answer; "Any feedback?" does not.
 - **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
