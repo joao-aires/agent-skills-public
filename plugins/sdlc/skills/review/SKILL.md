@@ -55,13 +55,15 @@ Give the reviewer the diff range, the spec or its absence, the standards files, 
 - **Standards.** Where the diff breaks a documented rule (cite the file and the rule), and which baseline smells appear (name the smell and quote the hunk). Documented breaches can be hard findings; baseline smells are always judgement calls.
 - **Spec.** Requirements missing or partly done; behavior nobody asked for; requirements that look implemented but behave wrongly. Quote the requirement ID or spec line for each.
 
+For each software type the change touches, add a pass with that type's concerns, using expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) finds for it: for a frontend, the user experience against the design specification and prototype (states, accessibility, content, consistency with the design system); for a backend, the contract, authority, data and failure paths against the API specification; for an AI component, prompts, tool authority and evaluation coverage; for a library or CLI, the public surface, compatibility and error behavior. Report each type pass under the axis it belongs to.
+
 Run both in one context by default. Split them into parallel contexts only when the client supports it and the diff is large enough to justify it, and say which happened. Report the axes separately and do not merge or rerank across them: code can follow every standard and do the wrong thing, or do exactly what was asked and break the project's conventions.
 
 Read the changed behavior from caller to result, not only the added lines. A finding is an argument with evidence, not authority over an accepted decision: when it conflicts with one, raise it as a decision request.
 
 ## Stopping point
 
-Stop at the findings: one section per axis, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, and a **Not checked** section. Do not edit source, push, merge or post comments unless that is separately authorized.
+Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, and a **Not checked** section. Do not edit source, push, merge or post comments unless that is separately authorized.
 
 Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue to the next activity or change the review. The next activity is `implement` or `fix` to resolve the findings, `test` when the gaps are in evidence rather than code, or `release` when nothing blocks.
 

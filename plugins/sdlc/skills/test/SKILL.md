@@ -57,6 +57,19 @@ A build, screenshot, transport response or runner narrative establishes only its
 | Delivery or data migration | Delivery expertise, compatibility and recoverability |
 | Latency/load or controlled failures | Implementation expertise matching the selected load-test tool or [testing-resilience](../testing-resilience/SKILL.md), selected by the claim |
 
+## Check against the validation evidence
+
+When the design produced [validation evidence](../artifacts/references/software-types.md#validation-evidence) for a component, the accepted evidence is part of acceptance. Check the implemented result against it:
+
+| Type | Check |
+| --- | --- |
+| Frontend | The running screens and states against the accepted prototype, journey by journey |
+| Backend | The real service's responses against the contract-probe calls, including the failure paths |
+| AI | The evaluation set's scores against its thresholds, at the shipped model, prompt and context revision |
+| Library/CLI | The usage examples run against the real interface, with the recorded output and exit codes |
+
+A difference is a test finding, unless the evidence was wrong and the design is reopened to change it.
+
 ## Write and run the tests
 
 Read [writing and running tests](references/writing-tests.md) before writing integration, contract or automated UI tests, or running checks against the running application. Read [exploratory UI verification](references/exploratory-ui.md) when a change affects what a user sees or does: open the running application with the browser or computer-use tools you actually have, walk the journey, compare it with acceptance and capture screenshots and console or network errors.
