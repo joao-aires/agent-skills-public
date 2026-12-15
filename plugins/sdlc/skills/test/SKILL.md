@@ -1,11 +1,8 @@
 ---
 name: test
 description: >-
-  Activity that connects a requested outcome to observable acceptance, selects and runs checks
-  that can observe it, and stops at a verification result stating what was established and the
-  remaining gaps. Applies when a change needs tests or completion evidence, someone asks
-  whether something works or is covered, checks fail or flake, or an implementation reaches
-  verification.
+  Connects an outcome to observable acceptance, runs the checks and stops at a verification
+  result with gaps. Use when a change needs tests or evidence, or checks fail or flake.
 user-invocable: true
 metadata:
   kind: activity
@@ -19,7 +16,7 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow.
+Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow. For each section of the test plan or verification record you write, find the expertise with the [expertise rule](../system/references/composition.md#search-expertise-per-section).
 
 ## Design the tests with the requirements
 
@@ -27,7 +24,7 @@ Test design starts when acceptance is written, not after the code. Read accepted
 
 Describe what will be different when the work succeeds: the starting condition, the action and the result a user or another consumer can observe. Include stored changes and denied actions where they matter, so a check can catch an implementation that looks successful while leaving the application in the wrong state. For a defect, reproduce the failure before repairing it; use [diagnosing-bugs](../diagnosing-bugs/SKILL.md) or [tdd](../tdd/SKILL.md) where their method fits.
 
-For each acceptance case, decide which test shows it, at which level, through which journey, with which data and in which environment. Record that plan with the acceptance cases in the change record, and in the test plan for larger work. Read [test design](references/test-design.md) when choosing levels (unit, integration, contract, end-to-end, exploratory), deriving cases from acceptance criteria, or planning data and environments.
+Use the testing row of the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table for what each component type adds, such as the evaluation sets of an AI component or the compatibility matrix of a library. For each acceptance case, decide which test shows it, at which level, through which journey, with which data and in which environment. Record that plan with the acceptance cases in the change record, and in the test plan for larger work. Read [test design](references/test-design.md) when choosing levels (unit, integration, contract, end-to-end, exploratory), deriving cases from acceptance criteria, or planning data and environments.
 
 Keep material criteria stable: change them only when the requirement has changed for a reason, and investigate a mismatch before adjusting the expected result. Record consequential assumptions and unavailable capabilities, so a later report cannot turn an unexecuted check into a success claim.
 
@@ -57,6 +54,19 @@ A build, screenshot, transport response or runner narrative establishes only its
 | Delivery or data migration | Delivery expertise, compatibility and recoverability |
 | Latency/load or controlled failures | Implementation expertise matching the selected load-test tool or [testing-resilience](../testing-resilience/SKILL.md), selected by the claim |
 
+## Check against the validation evidence
+
+When the design produced [validation evidence](../artifacts/references/software-types.md#validation-evidence) for a component, the accepted evidence is part of acceptance. Check the implemented result against it:
+
+| Type | Check |
+| --- | --- |
+| Frontend | The running screens and states against the accepted prototype, journey by journey |
+| Backend | The real service's responses against the contract-probe calls, including the failure paths |
+| AI | The evaluation set's scores against its thresholds, at the shipped model, prompt and context revision |
+| Library/CLI | The usage examples run against the real interface, with the recorded output and exit codes |
+
+A difference is a test finding, unless the evidence was wrong and the design is reopened to change it.
+
 ## Write and run the tests
 
 Read [writing and running tests](references/writing-tests.md) before writing integration, contract or automated UI tests, or running checks against the running application. Read [exploratory UI verification](references/exploratory-ui.md) when a change affects what a user sees or does: open the running application with the browser or computer-use tools you actually have, walk the journey, compare it with acceptance and capture screenshots and console or network errors.
@@ -83,7 +93,7 @@ A verifier that repairs what it just certified removes the independence it was c
 
 ## Carry delivery consequences forward
 
-Keep local and CI checks aligned, permissions and secrets protected and dependencies reproducible. Seek available delivery expertise for artifact and configuration compatibility, promotion and recovery. For changed critical journeys, keep accepted outcome and latency definitions, observation boundaries and runbook links aligned.
+Keep local and CI checks aligned, permissions and secrets protected and dependencies reproducible. Find delivery expertise for artifact and configuration compatibility, promotion and recovery with the expertise rule. For changed critical journeys, keep accepted outcome and latency definitions, observation boundaries and runbook links aligned.
 
 - Distinguish admission, durable effects, acknowledgement and completion so retries preserve the business invariant.
 - Use the [reliability](../software-architecture/references/reliability.md) and [observability](../software-architecture/references/observability-and-monitoring.md) references for operational targets; report unmeasured targets as such.
@@ -91,7 +101,7 @@ Keep local and CI checks aligned, permissions and secrets protected and dependen
 
 ## Maintain trustworthy coverage
 
-Diagnose flaky checks before changing waits or retries. A necessary quarantine records owner, reason, replacement evidence and repair condition as an explicit coverage gap. Remove redundant tests only after equivalent coverage exists. Choose tests by behavior and risk rather than a coverage percentage. Keep affected knowledge current, seeking available knowledge-upkeep expertise when useful. For deprecation or removal, read [retiring behavior](references/retiring-behavior.md) before removing consumers, data or operating resources.
+Diagnose flaky checks before changing waits or retries. A necessary quarantine records owner, reason, replacement evidence and repair condition as an explicit coverage gap. Remove redundant tests only after equivalent coverage exists. Choose tests by behavior and risk rather than a coverage percentage. Keep affected knowledge current. For deprecation or removal, read [retiring behavior](references/retiring-behavior.md) before removing consumers, data or operating resources.
 
 ## Record the verification result
 

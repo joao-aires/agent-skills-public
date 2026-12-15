@@ -1,11 +1,8 @@
 ---
 name: testing-resilience
 description: >-
-  Method for resilience testing: controlled failure tests for dependency outages, delays,
-  worker loss and resource exhaustion, and verification of bounded failure handling and
-  recovery in an authorized target. Applies when the discussion turns to what happens if a
-  dependency fails, a timeout or retry policy needs evidence, or recovery behavior has never
-  been exercised.
+  Controlled failure tests for outages, delays and exhaustion, and recovery checks. Use when
+  asking what happens if a dependency fails or a retry policy needs evidence.
 metadata:
   kind: method
   domain: development

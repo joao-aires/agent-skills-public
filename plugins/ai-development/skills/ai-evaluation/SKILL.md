@@ -1,11 +1,8 @@
 ---
 name: ai-evaluation
 description: >-
-  Method for AI evaluation programs: claims, acceptance, datasets and slices, graders,
-  baselines, gates, production sampling, regression and red-teaming, and what the results
-  allow. Applies when a model, RAG pipeline or agent needs evaluation evidence for testing,
-  design or release, or the discussion turns to eval suites, quality gates or regressions in
-  AI output.
+  AI evaluation programs: datasets, graders, baselines, gates, regression and red-teaming. Use
+  when a model, RAG pipeline or agent needs evaluation evidence, eval suites or quality gates.
 user-invocable: true
 metadata:
   kind: method

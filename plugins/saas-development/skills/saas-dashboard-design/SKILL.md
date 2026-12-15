@@ -1,10 +1,8 @@
 ---
 name: saas-dashboard-design
 description: >-
-  Method for SaaS dashboard design: customer and operator dashboards built around decisions,
-  tenant context and actionable workflows, covering information architecture, metrics, tables,
-  administration and realistic states. Applies when a SaaS dashboard or admin console is
-  designed or improved.
+  SaaS customer and operator dashboards built around decisions and tenant context. Use when a
+  SaaS dashboard or admin console is designed or improved.
 license: MIT
 metadata:
   kind: method

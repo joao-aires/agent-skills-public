@@ -1,10 +1,8 @@
 ---
 name: browser-extension-ui
 description: >-
-  Method for Chrome extension interface design: matching user tasks to UI patterns and browser
-  surfaces, covering information architecture, surface lifecycle, injected UI, permission
-  states and assets within the product's design system. Applies when an extension needs a
-  popup, side panel, options page or injected UI, or its experience is reviewed.
+  Chrome extension interfaces: popup, side panel, options page and injected UI within the design
+  system. Use when an extension needs an interface or its experience is reviewed.
 user-invocable: false
 metadata:
   kind: method

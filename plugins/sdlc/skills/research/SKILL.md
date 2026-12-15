@@ -1,10 +1,8 @@
 ---
 name: research
 description: >-
-  Method for research: investigating a question against primary sources and returning
-  traceable findings with what they establish and what they do not. Applies when facts or
-  behavior must be verified before a planning, requirements or design decision, sources
-  disagree, or reading work is delegated to a background agent.
+  Investigates a question against primary sources and returns traceable findings. Use when facts
+  must be verified before a decision or sources disagree.
 user-invocable: true
 metadata:
   kind: method

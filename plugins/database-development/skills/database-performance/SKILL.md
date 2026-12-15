@@ -1,10 +1,8 @@
 ---
 name: database-performance
 description: >-
-  Method for database performance: workload latency, throughput, contention, connections and
-  resources, and comparing improvements while preserving correctness and operating budgets.
-  Applies when queries are slow, the database is saturated, or someone asks whether an index,
-  cache or schema change would help.
+  Database performance: latency, throughput, contention, connections and resources. Use when
+  queries are slow, the database is saturated, or an index or cache change is considered.
 license: MIT
 metadata:
   kind: method

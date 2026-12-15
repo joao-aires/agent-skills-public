@@ -1,10 +1,8 @@
 ---
 name: saas-supporting-services
 description: >-
-  Method for SaaS supporting services: build, buy, adopt or defer decisions and integration
-  contracts for analytics, email, observability, hosting and edge, marketing automation,
-  search, queues, notifications and support. Applies when a hosted product needs one of these
-  services, or the discussion turns to choosing or replacing a vendor.
+  Build, buy or defer decisions for analytics, email, observability, search, queues,
+  notifications and support. Use when a hosted product needs or replaces one of these services.
 license: MIT
 metadata:
   kind: method

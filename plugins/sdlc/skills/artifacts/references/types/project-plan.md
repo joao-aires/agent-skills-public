@@ -41,7 +41,7 @@ For each milestone: outcome, slices, status, entry criteria, exit criteria, read
 ### <Milestone ID and name>
 - **Outcome:** what can be demonstrated when it is done
 - **Status:** planned | in progress | done | dropped
-- **Entry criteria:** documents accepted, decisions closed, accounts and access ready
+- **Entry criteria:** documents accepted, validation evidence accepted for each component type, decisions closed, accounts and access ready
 - **Exit criteria:** acceptance criteria (AC IDs) and the test plan's gates for this milestone
 - **Readiness:** ready | ready with limits | not ready; what is missing, loose ends, recommendation
 
@@ -87,7 +87,7 @@ Common failures:
 ## Readiness checks
 
 - Does each milestone state a demonstrable outcome?
-- Does each milestone have entry criteria naming documents, decisions, and accounts and access?
+- Does each milestone have entry criteria naming documents, the validation evidence for each component type, decisions, and accounts and access?
 - Do the exit criteria cite acceptance criteria and the test plan's gates for that milestone?
 - Is the next milestone broken into slices and tickets?
 - Does every ticket in the next milestone cite SRS IDs, and where relevant design description sections and screens?

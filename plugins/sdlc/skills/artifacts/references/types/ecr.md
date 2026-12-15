@@ -1,6 +1,6 @@
 # Engineering change record (ECR): the working record of one change
 
-An ECR is the reader-oriented account of one coherent engineering change: why it exists, what it must do, how it is designed and built, and what evidence supports each claim. It is not a commit log, a ticket dump or the current architecture of the application. The standing documents describe the product as a whole; the ECR describes one change and updates the standing documents it affects instead of forking them. The engineering workspace owns the ECR's location; the application repository owns the implementation and the canonical current-state documentation.
+An ECR is the reader-oriented account of one coherent engineering change: why it exists, what it must do, how it is designed and built, and what evidence supports each claim. It is not a commit log, a ticket dump or the current architecture of the application. The standing documents describe the product as a whole; the ECR describes one change and updates the standing documents it affects instead of forking them. By default the ECR lives in the application repository under `docs/changes/`, so it travels in the same pull request as the code and the standing-document edits it lists. A project that keeps a separate engineering workspace records that choice in its artifact home map.
 
 | Field | Value |
 | --- | --- |
@@ -8,9 +8,9 @@ An ECR is the reader-oriented account of one coherent engineering change: why it
 | Standard | None; this reference is the shape (seven sections) |
 | Answers | What is this change, what must it do, how is it built, and what evidence supports each claim? |
 | Absorbs | Change-specific requirements, target design summary, implementation plan, verification evidence, history |
-| Default home | Engineering workspace, `../engineering/changes/<name>/ecr.md` |
+| Default home | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the project's home map says so |
 | Status | Per claim: proposed, accepted, implemented, verified, released, superseded |
-| Written by | Opened by `plan` or `analyze` at the first buildable slice of a change; every activity that works on the change updates its section |
+| Written by | Opened by `plan` or `analyze` at the first buildable slice of a change, and always when change mode edits a standing document; every activity that works on the change updates its section |
 
 Apply the [quality bar](../quality-bar.md), the shared [presentation guidance](../../SKILL.md#present-outcomes) and resolve the home with [artifact homes](../homes.md). The format is Markdown-like prose with stable headings. No YAML or JSON manifest and no prescribed file tree is required.
 

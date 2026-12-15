@@ -1,12 +1,8 @@
 ---
 name: software-architecture
 description: >-
-  Method for software architecture: strategic structure and tactical system design derived
-  from product outcomes, existing system evidence and operating constraints, covering
-  boundaries, components, data ownership, runtime shape, quality attributes, reliability,
-  observability and decisions that are expensive to reverse. Applies when the discussion turns
-  to boundaries, services or data ownership, monolith or services, integrations, scaling or
-  failure behavior, or a new system needs its first structure.
+  System structure: boundaries, components, data ownership, runtime, reliability and
+  observability. Use for services, integrations, scaling or a new system's first structure.
 user-invocable: false
 metadata:
   kind: method
@@ -102,7 +98,7 @@ At architecture depth, state the macro boundary, the major components and their 
 
 When the boundary joins more than one software type, decide the seam once: contract or data shape, error and denial mapping, auth/tenant boundaries, retry/idempotency, versioning and compatibility. Do not duplicate the seam in each component's design.
 
-Use the matching stack and platform expertise. For new apps/services and boundary-changing work, inspect the canonical implemented-state C4 and critical sequences and produce affected **proposed target** C4 and sequence views in the ECR/RFC engineering workspace. An unchanged local boundary warrants an explicit non-impact disposition. Reconcile application current-state docs after verified implementation, not upon design acceptance. A drawing alone is not a design.
+Use the matching stack and platform expertise. For new apps/services and boundary-changing work, inspect the canonical implemented-state C4 and critical sequences and produce affected **proposed target** C4 and sequence views in the ECR or RFC. An unchanged local boundary warrants an explicit non-impact disposition. Reconcile application current-state docs after verified implementation, not upon design acceptance. A drawing alone is not a design.
 
 ### Account for changes between observation and effect
 

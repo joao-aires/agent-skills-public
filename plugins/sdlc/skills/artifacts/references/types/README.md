@@ -6,7 +6,7 @@ Each file in this directory is the one reference for an artifact type. It holds 
 
 | Part | Question | Status |
 | --- | --- | --- |
-| Field table | Which set is it in, which standard does it follow, which question does it answer, what does it absorb, where does it live, which states can it take and which activity writes it? | Normative |
+| Field table | Which set is it in, which standard does it follow, which question does it answer, what does it absorb, where does it live, which states can it take and which activity writes it? The registry's `written_by` owns the writers, and the `Written by` row must name each of them. | Normative |
 | Reader questions and contract | What must the artifact contain and what may it claim? | Normative |
 | Handoff | What does the next phase need from it? The phase matrix is in [handoff](../../../system/references/handoff.md). | Normative |
 | Write it well | How do I structure it, when do I create one and what goes wrong? | Guidance |
@@ -17,7 +17,7 @@ Each file in this directory is the one reference for an artifact type. It holds 
 
 ## One reference per artifact type
 
-There is one reference per artifact **type**, not one per software type or per tool. A software type changes which sections and evidence an artifact needs; it does not create a parallel reference. Read [software types](../software-types.md) for the four supported types. Create a new type only when the reader, authority, lifecycle or home differs. A topic such as a permission model or an ontology is a section of a standard type, not a new type.
+There is one reference per artifact **type**, not one per software type or per tool. A software type changes which sections and evidence an artifact needs; it does not create a parallel reference. The exception is validation evidence, where each software type's evidence is a different artifact: a [prototype](prototype.md), a [contract probe](contract-probe.md), an [evaluation set](evaluation-set.md) or [usage examples](usage-examples.md). Read [software types](../software-types.md) for the four supported types. Create a new type only when the reader, authority, lifecycle or home differs. A topic such as a permission model or an ontology is a section of a standard type, not a new type.
 
 A reference may keep a companion for a long technique, named `<type>-<topic>.md` and linked from the reference with a reading trigger:
 

@@ -1,11 +1,8 @@
 ---
 name: run-security-maintenance
 description: >-
-  Activity that maintains credentials and vulnerabilities between feature releases and stops at
-  verified remediation or retained residual risk: inventory, issue, rotate, revoke and retire
-  credentials, and triage, remediate and verify findings. Applies when a scanner or a CVE alert
-  reports a vulnerability, a secret leaks or expires, a rotation is due, or someone asks about
-  security debt in dependencies, images or infrastructure.
+  Rotates and revokes credentials and fixes vulnerabilities between releases. Use when a CVE
+  alert fires, a secret leaks or expires, or a rotation is due.
 metadata:
   kind: activity
   scope: generic

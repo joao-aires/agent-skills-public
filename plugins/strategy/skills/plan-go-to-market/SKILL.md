@@ -1,10 +1,8 @@
 ---
 name: plan-go-to-market
 description: >-
-  Strategy activity that designs a repeatable route to the chosen customer: motion, channels,
-  launch sequence, growth loop, funnel metrics and a bounded first plan. Applies when the
-  conversation turns to launch, channels, a sales-led or self-serve motion, acquisition, or
-  how buyers will find and adopt the offer.
+  Designs a route to the chosen customer: motion, channels, launch, growth loop and funnel
+  metrics. Use for launch, channels, sales-led or self-serve, or acquisition.
 user-invocable: true
 metadata:
   kind: activity

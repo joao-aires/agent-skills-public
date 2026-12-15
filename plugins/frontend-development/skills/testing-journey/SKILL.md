@@ -1,10 +1,8 @@
 ---
 name: testing-journey
 description: >-
-  Method for user-journey testing: defining, automating, exploring and evaluating journeys
-  across web, desktop, mobile and browser-extension applications. Applies when a UI, API or
-  persistence change affects what a user does, authentication, authorization or lifecycle
-  behavior needs checking, or a journey check fails.
+  User-journey tests across web, desktop, mobile and extensions: define, automate and explore.
+  Use when a change affects what a user does, or a journey check fails.
 metadata:
   kind: method
   domain: frontend

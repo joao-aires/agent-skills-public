@@ -1,10 +1,8 @@
 ---
 name: typescript-conventions
 description: >-
-  Method for TypeScript implementation: libraries, services and clients on the accepted
-  runtime and toolchain, covering module and compiler configuration, public types, runtime
-  boundaries, package compatibility and verification. Applies when TypeScript code is written,
-  extended or reviewed, or a type, build or packaging problem appears.
+  TypeScript libraries, services and clients: module and compiler configuration, public types,
+  runtime boundaries and packaging. Use when TypeScript is written or a type or build fails.
 license: MIT
 metadata:
   kind: method

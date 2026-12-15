@@ -1,10 +1,8 @@
 ---
 name: review-strategy
 description: >-
-  Strategy activity that re-tests an existing strategy against new evidence and records a
-  continue, narrow, park, pivot or kill verdict. Applies at a scheduled strategy review, when
-  a tripwire fires, when results diverge from the plan, or when someone asks whether the
-  strategy still holds or wants it challenged.
+  Re-tests a strategy against new evidence and records continue, narrow, park, pivot or kill.
+  Use at a strategy review, when a tripwire fires or results diverge from the plan.
 user-invocable: true
 metadata:
   kind: activity

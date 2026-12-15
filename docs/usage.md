@@ -33,14 +33,14 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 | 2 | "Yes" | `define` | PRD in `docs/product/` | An accepted PRD |
 | 3 | "Plan it" | `plan` | Rough milestones in the project plan, `docs/plan/` | Milestones with entry and exit criteria |
 | 4 | "Start milestone 1" | `analyze` | SRS in `docs/requirements/srs.md` | Accepted requirements for the milestone |
-| 5 | "Design it" | `design` | SDD in `docs/architecture/`, ADRs in `docs/decisions/`, API spec in `openapi/` and `docs/api/` | An accepted design |
-| 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker | Ready, ready with limits or not ready |
-| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A batch plan to approve, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before release |
-| 8 | "Release it" | `release` | Release note | The release you authorized |
+| 5 | "Design it" | `design` | SDD in `docs/architecture/`, ADRs in `docs/decisions/`, API spec in `openapi/` and `docs/api/`, a clickable prototype of the web journeys and a contract probe of the API | A design and evidence you checked and accepted |
+| 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker, with dependencies, parallel steps, tiers, checks and a rough cost | "Is this the right way to execute it?" |
+| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A first batch to start, with the model each tier uses, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a pointer to `/release` |
+| 8 | `/release` | `release` | Release note | The release you authorized |
 
 `plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check. `deliver` runs each step's tickets together, each on its own route:
 
-![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver shows the first batch and asks, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and release asks you](images/deliver-milestone.svg)
+![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver asks before any code, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and you start release with /release](images/deliver-milestone.svg)
 
 Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
@@ -76,7 +76,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 | 1 | "Add team workspaces with shared billing" | `intake` | Classification: epic, change mode | The route |
 | 2 | "Go on" | `define` | A feature PRD, or a section of the PRD | An accepted feature PRD |
 | 3 | "Plan it" | `plan` | Rough milestones in the project plan | Milestones |
-| 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in the engineering workspace lists them | Accepted requirement changes |
+| 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in `docs/changes/` lists them | Accepted requirement changes |
 | 5 | "Design it" | `design` | Edits to the SDD and API spec in place; an ADR for each real decision | An accepted design |
 | 6 | "Cut the tickets" | `plan` | Tickets that cite SRS IDs and SDD sections | A readiness answer and tickets |
 | 7 | "Build them" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before `release` |
@@ -94,17 +94,17 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **You:** Skip ahead. Analyze and design it.
 >
-> **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `../engineering/changes/team-workspaces/ecr.md` lists each edit. Continue to `design`?
+> **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `docs/changes/0042-team-workspaces.md` lists each edit. Continue to `design`?
 >
-> **Agent (design):** I edited SDD §5.2 (added WorkspaceService) and the billing API spec, and wrote ADR 0012 on who owns the subscription. Continue to `plan` to cut the tickets?
+> **Agent (design):** I edited SDD §5.2 (added WorkspaceService) and the billing API spec, wrote ADR 0012 on who owns the subscription, and updated the prototype at `prototypes/team-workspaces/` with the invite flow. Click through it: should an invited user land in the workspace or on a welcome page? I recommend the workspace. Once you accept, continue to `plan` to cut the tickets?
 >
 > **You:** Yes, and then build them.
 >
-> **Agent (plan):** Five tickets are in the tracker and the project plan, each with a capability tier and a check. T1 and T3 both add migrations, so T3 waits for T1. Continue to `deliver`?
+> **Agent (plan):** Five tickets are in the tracker and the project plan, each with a capability tier and a check. T1 and T3 both add migrations, so T3 waits for T1; the rest run in two parallel steps, roughly half a day of agent time. Is this the right way to execute it?
 >
 > **You:** Go.
 >
-> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree. T3 follows T1 because of the shared migration. Start?
+> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree. T3 follows T1 because of the shared migration. No tier is mapped to a model, so all three run on the default subagent model. Start, and is that model use right?
 
 </details>
 
@@ -153,8 +153,8 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 | --- | --- | --- | --- | --- |
 | 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
 | 2 | "Go on" | `analyze` (light) | The question and the options | Options worth testing |
-| 3 | "Go on" | `design` | An ADR in `docs/decisions/`, a design section or a prototype | An accepted answer |
-| 4 | — | `intake` | New work items from the answer | Each item's own route |
+| 3 | "Go on" | `design` | An ADR in `docs/decisions/`, with a design section or prototype when the answer needs one | An accepted ADR |
+| 4 | — | `intake` | New work items from the ADR, always | Each item's own route |
 
 <details>
 <summary>Example conversation</summary>
@@ -292,7 +292,7 @@ These are the default homes. `setup` writes your project's own map, and that map
 | Security and privacy design | `docs/security/` |
 | Test plan | `docs/testing/test-plan.md` |
 | Project plan | Engineering workspace or `docs/plan/`; tickets live in the tracker |
-| ECR | Engineering workspace, `../engineering/changes/<name>/ecr.md` |
+| ECR | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the home map says so |
 | Issues and pull requests | The tracker and the Git provider |
 | Incident record and postmortem | The incident tool or the operations home |
 | Runbooks | `ops/<application>/runbooks/` |

@@ -1,10 +1,8 @@
 ---
 name: python-ai-observability
 description: >-
-  Method for Python AI observability: OpenTelemetry and model or framework instrumentation for
-  AI task, tool and retrieval traces, usage and latency signals, and export and privacy
-  configuration. Applies when a Python AI feature needs tracing or metrics, AI behavior must
-  be diagnosed from telemetry, or the discussion turns to what an agent did and what it cost.
+  OpenTelemetry tracing and metrics for Python AI tasks, tools and retrieval, with usage,
+  latency and privacy settings. Use when an agent's actions or cost must be seen in telemetry.
 user-invocable: false
 metadata:
   kind: method

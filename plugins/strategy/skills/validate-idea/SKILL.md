@@ -1,12 +1,8 @@
 ---
 name: validate-idea
 description: >-
-  Strategy activity that decides whether a business idea or live thesis deserves more
-  investment. Triage mode challenges the premise and returns go, investigate or stop with an
-  assumption map; experiment mode designs, runs and interprets a test with precommitted bars.
-  Applies when someone asks whether an idea is worth pursuing, the conversation questions a
-  premise or its evidence, or a decisive assumption needs a pilot, interview round or live
-  test.
+  Decides whether a business idea deserves more investment, by premise triage or a designed
+  experiment. Use when someone asks if an idea is worth pursuing or an assumption needs a test.
 user-invocable: true
 metadata:
   kind: activity

@@ -1,10 +1,8 @@
 ---
 name: system-flow-explorer
 description: >-
-  Workflow that builds an explorable, standalone HTML architecture and message-flow explorer
-  from repository evidence or a proposed design, with C4 views, sequence messages and request
-  lifecycles kept tied to user scenarios. Applies when someone wants to explore how a service
-  or repository works end to end, or to refine a proposed system design through these views.
+  Builds an explorable HTML architecture and message-flow explorer with C4 views and request
+  lifecycles. Use to explore how a service works end to end or refine a proposed design.
 metadata:
   kind: workflow
   domain: visualization

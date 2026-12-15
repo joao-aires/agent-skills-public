@@ -1,16 +1,8 @@
 ---
 name: design
 description: >-
-  Activity that settles a consequential solution before implementation and stops at a recorded
-  design decision: the question, affected components, materially different options, linked
-  artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen
-  direction. It covers UI interactions, backend contracts, AI behavior and architecture, and
-  records a design that a conversation already settled. It builds the software design
-  description, API specification and ADRs for a new area, runs an impact analysis that edits
-  them in place for a change, or records "no design impact" after a light check. Applies when
-  the discussion turns to how something should work, boundaries, components or data ownership,
-  comparing directions, reviewing a proposal, a milestone needs its design, or an exploratory
-  conversation reaching a technical decision.
+  Settles how something should work before code: options, trade-offs, a decision, the SDD, API
+  spec, ADRs and evidence such as a prototype. Use for boundaries, contracts or UI choices.
 user-invocable: true
 metadata:
   kind: activity
@@ -32,7 +24,7 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact
 
 | Need | Read |
 | --- | --- |
-| What evidence does this kind of component need? | [Software types](../artifacts/references/software-types.md) |
+| What evidence does this kind of component need? | [Software types](../artifacts/references/software-types.md) and the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) |
 | Which guide applies to this artifact? | [Design specification](../artifacts/references/types/design-spec.md), [data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md), [compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 | How to generate and compare directions | [Option set](references/option-set.md) |
 | How to test the direction before building | [Design validation](references/design-validation.md) |
@@ -48,7 +40,7 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact
 
 The request's [work type](../system/references/work-types.md) sets how deep design goes, and the accepted documents set the mode:
 
-- **Build.** No accepted design covers the area, as for an epic's milestone or a spike. Write or extend the [software design description](../artifacts/references/types/sdd.md) with its C4 views, the [API specification](../artifacts/references/types/api-spec.md), [ADRs](../artifacts/references/types/adr.md) and the [security and privacy design](../artifacts/references/types/security-and-privacy.md). They start proposed and are accepted milestone by milestone.
+- **Build.** No accepted design covers the area, as for an epic's milestone or a spike. Write or extend the [software design description](../artifacts/references/types/sdd.md) with its C4 views, the [API specification](../artifacts/references/types/api-spec.md), [ADRs](../artifacts/references/types/adr.md) and the [security and privacy design](../artifacts/references/types/security-and-privacy.md). They start proposed and are accepted milestone by milestone. Add the documents and sections each affected component's software type requires, from the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table, and produce the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for each type: a prototype for a frontend, a contract probe for a backend, an evaluation set for an AI component, usage examples for a library or CLI.
 - **Change.** Accepted documents cover the area. Run an impact analysis: find which views, interfaces and decisions are added or changed, edit them in place in the same pull request as the code, and list each edit in the ECR, for example "SDD §5.2: added NotificationService between Booking and Email". Create a document only for something genuinely new: an ADR for a real decision, a UI prototype, an API specification for a new service. Do not write a separate architecture diff; the Git diff is exact and the ECR summarizes it.
 - **Light check.** The route asks only for confirmation, as for a bug or a ticket that `plan` cut from accepted milestone documents. Check the affected views and interfaces and record "no design impact" in the ECR. For a planned ticket, confirm that the design sections it cites still hold. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
 
@@ -56,7 +48,7 @@ The request's [work type](../system/references/work-types.md) sets how deep desi
 
 Design is one activity with several modes; the [catalog](../system/references/catalog.md#design-modes) lists them: frame, explore options, represent, decide, validate, and review and hand off. Use only the modes the decision needs, and say which one you are in.
 
-When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and the expertise you draw on.
+When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
 **Decide from a settled conversation.** When a discussion already reached a technical decision, record it instead of reopening it. Write down the question, the options that were actually considered, the reasons, the decision owner and the status, then check the record against the accepted requirements. Generate new options only when a consequential alternative was never compared, and say so.
 
@@ -82,12 +74,12 @@ Consequential means the choice affects responsibility, behavior, ownership, fail
 
 Link the artifacts that let a reviewer judge each option at comparable fidelity:
 
-| Type | Guide |
-| --- | --- |
-| Frontend | [Design specification](../artifacts/references/types/design-spec.md) |
-| Backend | [Data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md) |
-| AI | Use the available AI testing method for the evaluation plan |
-| Library/CLI | [Compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
+| Type | Guide | Validation evidence |
+| --- | --- | --- |
+| Frontend | [Design specification](../artifacts/references/types/design-spec.md) | [Prototype](../artifacts/references/types/prototype.md) |
+| Backend | [Data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/sequence-view.md), [state machine](../artifacts/references/types/state-machine.md) | [Contract probe](../artifacts/references/types/contract-probe.md) |
+| AI | The evaluation plan in the [test plan](../artifacts/references/types/test-plan.md) | [Evaluation set](../artifacts/references/types/evaluation-set.md) |
+| Library/CLI | [Compatibility matrix](../artifacts/references/types/compatibility-matrix.md) | [Usage examples](../artifacts/references/types/usage-examples.md) |
 
 Read [software types](../artifacts/references/software-types.md) for the typical artifacts and evidence for each component type. A text description alone is not enough when layout, interaction, contract shape, failure behavior or model quality is the question. Link the artifacts the decision needs. The guide owns structure, notation, fidelity and common failures. Use realistic content and the states that matter: empty, loading, busy, error, denied, stale, conflict.
 
@@ -101,7 +93,7 @@ Choose the supporting method that matches the component. Do not force one discip
 
 Work through the main user task before polishing a screen. Determine what the user must understand, which action should be easiest to find and what feedback explains the result. Cover the important empty, busy, error, denied and stale states.
 
-Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Seek available interface-design, UX-writing and usability-research capability by description. If a specialist is absent, use the generic method, project evidence and primary sources. Do not lower the evidence standard.
+Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Find interface, writing and usability expertise for each section of the design specification with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Without it, use the generic method, project evidence and primary sources at the same evidence standard.
 
 Develop a representative part far enough to judge the direction. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
 
@@ -139,6 +131,10 @@ Record:
 
 Do not create one proposal per software type. Create one record with a section per affected type and one seam.
 
+## Produce the evidence for each type
+
+For a milestone, the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for every component type it touches is required, not optional: `plan` does not call the milestone ready without it. Build it from the draft documents, show it to the user and revise it on their feedback until they accept it. Skipping it needs the user's explicit decision, recorded as such in the design record and carried into the milestone's readiness answer. A change that alters a journey, contract, AI behavior or public interface updates the matching evidence.
+
 ## Validate when uncertainty is material
 
 Read [design validation](references/design-validation.md). Use the mode that matches the question: expert critique, rendered slice, prototype, usability observation, contract probe, bench/device observation, consumer test or AI evaluation set.
@@ -155,7 +151,7 @@ Before handing the design to implementation, apply [design review](references/de
 - are reuse, changed responsibilities and integration points named;
 - are open decisions and owners explicit.
 
-Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the design and where it lives, and ask whether to continue to the next activity or change the design. The next activity is `plan` for the milestone's readiness and tickets when the design serves a milestone, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
+Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the design documents and where they live, the validation evidence for each type (the prototype to click through, the contract probe to call, the evaluation scores, the usage examples to run) and each open decision as options with a recommendation, and ask specific questions. The design and its evidence become `accepted` only on the user's answer; feedback revises them and you show them again. Then ask whether to continue to the next activity. The next activity is `plan` for the milestone's readiness and tickets when the design serves a milestone, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
 
 ## Proportionality
 

@@ -1,10 +1,8 @@
 ---
 name: ai-operations
 description: >-
-  Method for AI operations: task observability, quality monitoring, latency and cost, provider
-  limits, drift, rollout and recovery of AI features in production, independent of language or
-  monitoring backend. Applies when an AI feature approaches production, live AI behavior
-  degrades or costs rise, or the discussion turns to monitoring, drift or provider limits.
+  AI in production: task observability, quality monitoring, latency and cost, provider limits,
+  drift and rollout. Use when an AI feature nears production, degrades or costs rise.
 metadata:
   kind: method
   domain: ai

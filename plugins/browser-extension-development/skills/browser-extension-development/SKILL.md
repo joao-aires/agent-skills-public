@@ -1,10 +1,8 @@
 ---
 name: browser-extension-development
 description: >-
-  Method for Chrome Manifest V3 extensions (MV3, content scripts, service workers, WXT,
-  CRXJS): entrypoints, background lifecycle, messaging, persistence, debugging and migration.
-  Applies when design, implementation, testing or delivery involves a browser extension, or
-  the discussion turns to extension architecture or migration from MV2.
+  Chrome Manifest V3 extensions (MV3, content scripts, service workers, WXT, CRXJS): lifecycle,
+  messaging, storage and migration. Use for any browser extension work.
 user-invocable: false
 metadata:
   kind: method

@@ -1,11 +1,8 @@
 ---
 name: run-incident-response
 description: >-
-  Activity that coordinates an active service incident and stops at a supported mitigation or an
-  explicit handoff: impact-led triage, reversible stabilization, causal evidence, escalation,
-  communication and recovery verification. Applies when a service is down or degraded, users
-  report failures in production, alerts fire, an SLO burns or errors spike, or someone asks for
-  help with an outage.
+  Coordinates an active incident to a supported mitigation and recovery. Use when a service is
+  down or degraded, alerts fire, errors spike or an SLO burns.
 metadata:
   kind: activity
   domain: operations

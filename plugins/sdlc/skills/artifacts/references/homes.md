@@ -14,7 +14,7 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Software requirements specification | Application repository `docs/requirements/srs.md` | Product documentation home |
 | Test plan | Application repository `docs/testing/test-plan.md` | Engineering workspace while proposed |
 | Project plan | Engineering workspace or application repository `docs/plan/` | Tracker project with milestones; tickets stay in the tracker |
-| ECR | Engineering workspace | Connected document provider; authorized filesystem or Git-backed workspace |
+| ECR | Application repository `docs/changes/` | Engineering workspace, connected document provider or Git-backed workspace, when the project's home map says so |
 | Research report | Engineering workspace | Application repository only when the report is durable project knowledge and that home is authorized |
 | RFC | Engineering workspace | Application repository `docs/decisions/` or `docs/rfcs/` when the proposal is durable project knowledge |
 | Issue | Configured tracker | Application repository issue file only when explicitly agreed |
@@ -63,7 +63,7 @@ The repository should contain a small map that answers: where does each artifact
 | API reference | Generated from `openapi/`, linked from `docs/reference/` | Canonical contract | Backend lead | Contract changes |
 | Runbooks | `ops/<application>/runbooks/` | Canonical operations | SRE | Failure, recovery or escalation changes |
 | Guides / tutorials | `docs/guides/` | Canonical how-to | Docs owner | Workflow or command changes |
-| ECR | `../engineering/changes/<name>/ecr.md` | Canonical change record | Change owner | Each phase |
+| ECR | `docs/changes/<NNNN>-<name>.md` | Canonical change record | Change owner | Each phase |
 | Issue / PR | Tracker / Git provider | Views of the change | Change owner | Status or diff changes |
 | Code / tests | `src/`, `tests/` | Canonical implementation | Engineering | Every change |
 ```

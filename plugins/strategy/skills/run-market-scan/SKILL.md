@@ -1,10 +1,8 @@
 ---
 name: run-market-scan
 description: >-
-  Strategy activity that scans a market, segment, competitor set or trend to the depth a
-  decision needs, and returns the strategic implication, decision-relevant competitor profiles
-  and evidence gaps. Applies when the conversation turns to market size, entry, competitors,
-  substitutes, alternatives or what is changing in a market.
+  Scans a market, segment, competitors or trend to the depth a decision needs. Use for market
+  size, entry, competitors, substitutes or what is changing in a market.
 user-invocable: true
 metadata:
   kind: activity

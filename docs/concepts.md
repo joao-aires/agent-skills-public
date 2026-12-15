@@ -94,7 +94,9 @@ Lookup material is a reference file inside a skill. Skills load in three layers:
 Agents and people need one place to look for each fact, so Conditor uses the documents engineering standards already name:
 
 - **Standing documents describe the product:** PRD, SRS, SDD, API specification, security and privacy design, test plan, UX/UI design spec, ADRs, project plan and developer guide. There are no topic documents: a permission model becomes a section of one of these.
-- **Change records describe one change.** The engineering change record (ECR) points at requirement IDs and design sections instead of copying them. Pull requests and issues are views of it.
+- **Change records describe one change.** The engineering change record (ECR), in `docs/changes/`, points at requirement IDs and design sections instead of copying them, and is required whenever a change edits a standing document. Pull requests and issues are views of it.
+- **Validation evidence lets you judge a design before it is built:** a prototype for a frontend, a contract probe for a backend, an evaluation set for an AI component and usage examples for a library or CLI. `plan` does not call a milestone ready without the evidence for each type it touches.
+- **Each phase has its documents.** The [documents by phase and software type](reference.md#documents-by-phase-and-software-type) table lists what every product needs and what each software type adds.
 - **Homes are attributes.** `setup` writes the project's artifact home map, and `artifacts` resolves it.
 - **Evidence is stated as observed.** A check that did not run is reported as not run.
 
@@ -125,11 +127,11 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 
 ## How do planned tickets get built?
 
-An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker, and stops after one integrated review to ask before release. It writes no code itself.
+An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker or on the default branch, and stops after one integrated review. It asks once before any code, to start the first batch and confirm the model each tier uses, and ends by pointing you to `/release`. It writes no code itself.
 
-![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver shows the first batch and asks, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and release asks you](images/deliver-milestone.svg)
+![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver asks before any code, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and you start release with /release](images/deliver-milestone.svg)
 
-> One-liner: `plan` cuts the tickets; `deliver` runs each on its own route and asks before release.
+> One-liner: `plan` cuts the tickets; `deliver` runs each on its own route, and you start the release.
 
 ## What starts maintenance work?
 
@@ -156,7 +158,7 @@ A signal from operation, users, suppliers or the business. The activity that pro
 
 ## Why stopping points, and why ask before moving on?
 
-An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. The implement, test and review loop asks once, when the change is verified.
+An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. After `define`, `analyze` and `design` the stop is where you check the work: you see the documents and evidence such as the prototype, each open decision as options with a recommendation, and specific questions. A document becomes accepted only on your answer, and feedback is revised and shown again. `plan` asks whether its plan is the right way to execute the work. The implement, test and review loop asks once, when the change is verified.
 
 Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time, and evidence can reopen an earlier decision. The [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, open threads and reopens, so a new session resumes where the work stands.
 
@@ -171,7 +173,7 @@ Authority is separate from the activity: commit, push, merge, deploy and contact
 
 The agent **routes** to a skill from its description, or a person names it. An activity **composes** a method or outside expertise and keeps its own outcome, and **hands off** to the next activity at a phase boundary.
 
-Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section, and the agent picks a match from the installed skills. Without one, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
+Each section of a document an activity writes is a subject. For every section, the agent searches the installed skills by their descriptions for expertise on that subject and loads what applies, falls back to primary sources when nothing matches, and records what it consulted in the document's `## Sources and expertise` table. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
 
 ![Route, compose and hand off; an activity reaching other plugins through the six connection types; and the fallback when nothing is installed](images/capabilities-connect.svg)
 
