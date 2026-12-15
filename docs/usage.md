@@ -14,7 +14,7 @@ This page walks through eight common situations, from the largest piece of work 
    ```
 
    [Installation](installation.md) covers Codex, VS Code and other clients.
-2. **Run `/sdlc:setup`** once in your repository. It checks that the build and test commands work and writes the artifact home map: where each document lives in this project. Only you can start `setup`; the agent never runs it on its own.
+2. **Run `/sdlc:setup`** once in your repository, or ask the agent to set it up. It checks that the build and test commands work and writes the artifact home map, where each document lives in this project, into the project's docs. It writes no `AGENTS.md` or `CLAUDE.md`. Your next request, even in the same session, starts at `intake`, which states the route before any code.
 3. **Talk to your coding agent** in plain language. You do not need to name skills. `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
 
 In every scenario, each activity stops at its result, shows what it wrote and where, and asks before the next one starts. Merging, deploying and contacting people each need your explicit go-ahead.
@@ -147,13 +147,13 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 **Work type:** spike. A question needs an answer before the work can be decided or sized. Nothing ships.
 
-![Spike: intake sets the question and time box, a light analysis frames the options, design records an ADR, design section or prototype, and new work items go back to intake](images/scenario-spike.svg)
+![Spike: intake sets the question and time box, a light analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
-| 2 | "Go on" | `analyze` (light) | The question and the options | Options worth testing |
-| 3 | "Go on" | `design` | An ADR in `docs/decisions/`, with a design section or prototype when the answer needs one | An accepted ADR |
+| 2 | "Go on" | `analyze` (light) | The question, the options and the sources that decide | Options worth testing |
+| 3 | "Go on" | `design` | A research report with its sources, an ADR in `docs/decisions/` (proposed or accepted) and the work items, without being asked; a design section or prototype when the answer needs one | The ADR, accepted on your answer |
 | 4 | — | `intake` | New work items from the ADR, always | Each item's own route |
 
 <details>
@@ -163,7 +163,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? Continue to `analyze`?
 >
-> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres, and ran a local probe. ADR 0015 in `docs/decisions/` recommends a receipt table in Postgres. It proposes two work items: the receipt table and a retry test. Send them to `intake`?
+> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
 
 </details>
 

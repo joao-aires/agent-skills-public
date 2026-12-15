@@ -53,7 +53,7 @@ Connect the foundations into a usable development path. A contributor should be 
 
 Ask about consequential product/platform choices, then record the accepted choices and working commands in the README, `CONTRIBUTING.md` or the docs home map. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
-Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, and ask whether to continue to the next activity, usually `plan`, or change something.
+Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, say that the next piece of work, such as building the product, starts at [`intake`](../intake/SKILL.md), which states its route before any code, and ask whether to continue there or change something. A request that arrives in the same session after setup still goes through intake.
 
 ## Composition
 

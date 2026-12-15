@@ -792,10 +792,10 @@ SCENARIOS = {
          ('deployment', 'release', 'release note')], []),
     'scenario-spike': (
         'Spike', ('spike',),
-        'A question that needs research or a decision before the work can be sized. The spike stops at an '
-        'accepted ADR, design section or prototype and hands new work items back to intake; nothing ships.',
-        [('planning', 'intake', 'spike, question and time box'), ('requirements', 'analyze', 'light: question, options'),
-         ('design', 'design', 'ADR, design section or prototype'), ('planning', 'intake', 'new work items')], []),
+        'A question that needs research or a decision before the work can be sized. The spike always ends '
+        'with a research report, an ADR and new work items for intake, without being asked; nothing ships.',
+        [('planning', 'intake', 'spike, question and time box'), ('requirements', 'analyze', 'light: question, options, sources'),
+         ('design', 'design', 'research report and ADR'), ('planning', 'intake', 'new work items')], []),
 }
 
 

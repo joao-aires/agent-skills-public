@@ -28,7 +28,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Maintenance | Incident or improvement | A signal, user impact or review finding warrants action | Incident record, operations review, change proposal |
 | Incident | Recovery and postmortem | Impact is stabilized and evidence is preserved | Recovery evidence, incident record, postmortem draft |
 | Postmortem | Intake | Learning actions change a requirement, design, control or runbook; an emergency fix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
-| Design (spike) | Intake | The spike's question is answered in an accepted ADR, with a design section or research note when needed | The ADR and the new work items it implies, always; nothing ships |
+| Design (spike) | Intake | The spike's question is answered in an ADR, proposed or accepted, resting on a research report with its sources | The research report, the ADR and the new work items it implies, always and without being asked; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
 Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
@@ -77,6 +77,7 @@ When an interruption appears, classify it:
 | In-scope aside | Answer briefly and return to the current focus |
 | Blocking decision | Pause only dependent work; record the owner |
 | New activity | State the activity, its stopping point and whether it replaces or follows the current work |
+| New piece of work | Start it at `intake`, even in the same session as `setup` or a finished activity; state its route before any code |
 | Out of scope | Record it as parked or deferred; do not expand scope silently |
 
 Do not let an aside silently change the phase. If it changes a design premise, say so and reopen design explicitly.
