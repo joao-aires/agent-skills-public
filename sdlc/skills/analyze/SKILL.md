@@ -39,7 +39,7 @@ The request's [work type](../system/references/work-types.md) sets how deep anal
 
 - **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone.
 - **Change.** The SRS covers the area. Find the requirement IDs the change adds or alters, edit them in place in the same pull request as the code, and list each edit in the ECR.
-- **Light check.** The route asks only for confirmation, as for a bug or an improvement. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. Real impact goes back to `intake` to reclassify the request.
+- **Light check.** The route asks only for confirmation, as for a bug, an improvement or a ticket that `plan` cut from accepted milestone documents. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. For a planned ticket, confirm that the requirement IDs it cites still hold. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
 
 ## Choose the mode
 

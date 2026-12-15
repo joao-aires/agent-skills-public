@@ -1,0 +1,101 @@
+---
+name: deliver
+description: >-
+  Workflow that coordinates a set of ready tickets, usually a milestone: it runs each ticket's
+  own route in a separate context and worktree, in parallel where write paths and shared state
+  allow, records results in the tracker and stops after one integrated review to ask before
+  release. It writes no product code itself. Use when tickets are ready and you want them
+  built, such as "build milestone M1", "work through the ready tickets" or "run these in
+  parallel".
+user-invocable: true
+metadata:
+  kind: workflow
+  domain: delivery
+  phase: cross-phase
+  scope: generic
+  invocation: both
+---
+
+# Deliver: build a set of ready tickets
+
+Deliver coordinates ready tickets, usually one milestone, until each is merged or blocked, then runs one integrated review and stops to ask before release. It is the coordinator, not a builder: each ticket runs its own route in its own context, and deliver writes no product code, tests or standing documents.
+
+Read [system](../system/SKILL.md) for scope and authority. [Delegation](../system/references/delegation.md) owns when work leaves this context and what the envelope carries. [Dispatch](../system/references/dispatch.md) owns the dispatch prompt, per-task review, the return record, retries, capability tiers, the conflict rule and what changes when the host is limited. Deliver links them and does not repeat them. [Implement](../implement/SKILL.md) remains the executor for a single ticket.
+
+When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and the engagement-state file that holds the current focus.
+
+## Entry
+
+The tickets are ready when `plan` cut them in the [work-order](../system/references/ports/README.md#work-order) shape. Each one cites its sources (SRS IDs, design sections, screens, ADRs), and has acceptance, dependencies, predicted touched paths, a risk tier and, when `plan` assigned them, a capability tier and a check. A ticket without its sources goes back to `plan` or `intake`. Do not fill the gap with a guess.
+
+Confirm the integration target and the authority before the first batch: which branch tickets merge into (an integration branch or the project's normal flow), and which grants the user gives for commit, push and merge into that branch. Merging to the main branch, release, deployment and contacting people need their own grants.
+
+## Where state lives
+
+Deliver adds no artifact of its own. Its state lives in the homes the project already has:
+
+| What deliver keeps | Home |
+| --- | --- |
+| Each ticket's status (ready, in progress, in review, blocked, done) | The tracker issue's state |
+| Branch, PR, evidence, deviations | The PR description, plus a short result comment on the issue |
+| Rulings | A comment on the ticket; the ECR if it changes a standing document |
+| Decisions handed to the user | A decision request on the ticket, ticket marked blocked |
+| Milestone view (step, what's next, what's done) | The project plan's milestone status and ticket index, which link the tracker rather than copy its status |
+| Current focus ("delivering M1, step 3, waiting on T7") | The [engagement-state](../system/references/engagement-state.md) file |
+
+Without a tracker, the project plan's ticket index carries a status column, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, `git log` on the integration branch and the engagement state, and resume from them. Do not resume from memory of the conversation.
+
+## Run the loop
+
+1. **Take the frontier.** The frontier is the set of tickets whose `depends_on` have all merged.
+2. **Decide parallel or sequential** for each frontier ticket. Run it in parallel when its write paths are disjoint from the active tickets' paths and it changes no shared state that an active ticket also changes: migrations, contracts, lockfiles, generated files, standing documents. When write sets overlap on shared state, sequence it after the current owner. An overlap in ordinary source files may still run in parallel under the [conflict rule](../system/references/dispatch.md#isolation-and-duplicate-work): ownership guides where each change goes, and the ticket that merges second rebases and fixes the conflict.
+3. **Assign the tier and the check** before dispatch (below).
+4. **Brief the ticket** with its work order. Point at the PRD, SRS IDs, design sections and ADRs at a named revision, and list the interfaces it consumes and produces. Do not paste history or the conversation.
+5. **Run the ticket's own route** from the [work-type data](../system/references/work-types.md) in a separate context per ticket (a subagent or a worktree session), on its own branch and worktree. That means a quick `intake` check (tickets cut by `plan` arrive ready), light `analyze` and `design` checks that the SRS IDs and design sections the ticket cites still hold, then `implement`, `test` and the ticket's check. The epic's ticket route in the work-type data owns this sequence. The ticket merges into the integration branch or through the project's normal flow once its check passes.
+6. **Record the result** in the homes above. When a result changes something a dependent ticket relies on, such as an interface, a path or an accepted assumption, update that ticket before it starts.
+7. **Repeat** from the new frontier until every ticket is merged or blocked.
+
+**First batch.** Before starting, show the first batch: each ticket, whether it runs in parallel or sequentially and why, its tier and its check. Ask before starting. After the user agrees, continue on your own and report at the end, or sooner on a stop.
+
+## Choose the tier before dispatch
+
+Before dispatch, assign each ticket a capability tier according to what the work involves. Choose by the likely total cost of finishing the ticket, including retries and review rounds, not by price per token. A cheap model that needs three attempts can cost more than a stronger one that gets it right the first time.
+
+- `deep`: judgement, gate-deciding or high-risk work. Use the strongest model at high effort.
+- `standard`: exact, well-specified work. Use a mid-tier model.
+- `light`: lookups, searches and mechanical edits. Use a small model, usually as a subagent.
+
+Name the model explicitly when dispatching. A delegate dispatched without one usually inherits the coordinator's model, which is the expensive one. Reviewers run at least at the mid tier. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns the tiers for every delegate.
+
+**Calibrate.** For the first few tickets, record tokens and rework rounds in the result comment. Move similar later tickets up or down a tier when the record shows the estimate was wrong. Calibration corrects the heuristic for the tickets still to run. It is not a way to pick a ticket's tier after it has run.
+
+## Check each ticket
+
+- **CI and the project's checks on every ticket.** They are the referee. A worker's report that the change works is not enough.
+- **An independent grader for R2 and R3 tickets and gate-deciding tickets.** It runs read-only in a fresh context and checks each acceptance criterion against the ticket's head revision. It reports and does not fix.
+- **[Review](../review/SKILL.md) stays the gate.** The integrated review at the end covers the seams between tickets that no single check sees.
+
+## Settle rulings, stop for decisions
+
+Settle small ambiguities yourself, such as a field name the design left open or which of two equivalent test helpers to use. Record each ruling on the ticket: what you decided, why, and what it costs if it is wrong. When a ruling changes a standing document, record it in the ECR as well.
+
+Stop and ask for scope changes, design decisions, anything irreversible, anything security-sensitive and anything outside the worktree. When a ticket needs a real design decision, the delegate returns a [decision request](../system/references/ports/README.md#decision-request) for `design` or the user. Mark that ticket blocked, put the request on it and continue with the other frontier tickets. Tickets that depend on the blocked one wait.
+
+## Finish the milestone
+
+When every ticket is merged or blocked, run one integrated [review](../review/SKILL.md) over the milestone's diff on the integration branch, using the strongest available model in a context that built none of it. Route accepted findings back to the owning ticket's route.
+
+Then stop. Report what merged, what is blocked and on which decision, the rulings made, the calibration record and the evidence at the integration head. Update the project plan's milestone status and the engagement state. [Ask before moving on](../system/references/transitions.md#ask-before-moving-on) to `release`. Deliver does not release, deploy or merge to the main branch on its own.
+
+## When the host is limited
+
+Without separate contexts, run the tickets one at a time in the current context and record that they shared context. Without worktrees, serialize writers. [Dispatch](../system/references/dispatch.md#when-the-host-is-limited) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
+
+## Anti-patterns
+
+- **Building in the coordinator.** Writing a ticket's code here instead of in its own context.
+- **Parallel by worker count.** Splitting work that is not independent because workers are available. Parallel work saves time, not tokens.
+- **Unnamed model.** Dispatching without naming the tier's model, so every delegate runs on the most expensive one.
+- **A ledger beside the tracker.** Keeping status in a new file that drifts from the tracker.
+- **Pasted history.** Briefing a ticket with the conversation instead of pointers at a revision.
+- **Silent design choice.** Settling a design decision as a "ruling" instead of returning a decision request.

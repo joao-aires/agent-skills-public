@@ -27,6 +27,13 @@
     "typecheck and lint pass"
   ],
   "risk_tier": "R3",
+  "capability": "deep",
+  "check": "ci+grader",
+  "verify": ["npm run typecheck", "npm run lint", "npm test -- exports"],
+  "interfaces": {
+    "consumes": ["filtered result query from T1 (docs/design/sdd.md#8-exports)", "permission check API"],
+    "produces": ["GET /exports.csv (docs/api/openapi.yaml)"]
+  },
   "workspace": {
     "repository": "app",
     "base_revision": "a1b2c3d",

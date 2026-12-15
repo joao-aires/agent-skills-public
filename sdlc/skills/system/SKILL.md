@@ -30,6 +30,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Track focus, parallel threads and re-entry | [Engagement state](references/engagement-state.md) |
 | Decide whether to hand bounded work to another context | [Delegation](references/delegation.md) |
 | Start a delegate, review it per task and close it | [Dispatch](references/dispatch.md) |
+| Build a set of ready tickets or a milestone | [`deliver`](../deliver/SKILL.md) |
 | Write or read a work order, return record, evidence block, decision request, outcome or risk tier | [Factory ports](references/ports/README.md) |
 | Learn from an agent run that went wrong or stopped early, or decide what to watch when managing agents | [Run review](references/run-review.md) |
 | Order implementation work and its checks | [Implementation preparation](references/implementation-preparation.md) |
@@ -47,7 +48,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 
 Three concepts describe any piece of work: the **activity** (what is done), the **artifact** (what is written, and where) and the **work type** (what kind of work was asked for). The work type selects the route: which activities run, at what depth, and which artifacts they create or update. The **mode** (build a baseline, or change one that accepted documents already cover) and the **risk tier** set the depth inside the route.
 
-`intake` is the front door: it classifies every request and returns its route. Read [work types](references/work-types.md) for the eight types, their routes and depth per phase, the build, change and light-check modes, and the signals that raise maintenance work. Activities point at that reference instead of restating routes.
+`intake` is the front door: it classifies every request and returns its route. Once `plan` has cut an epic's milestone into ready tickets, the [`deliver`](../deliver/SKILL.md) workflow runs each ticket's own route. Read [work types](references/work-types.md) for the eight types, their routes and depth per phase, the build, change and light-check modes, and the signals that raise maintenance work. Activities point at that reference instead of restating routes.
 
 ## Activity model
 

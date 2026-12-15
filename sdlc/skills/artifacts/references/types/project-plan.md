@@ -46,8 +46,8 @@ For each milestone: outcome, slices, status, entry criteria, exit criteria, read
 - **Readiness:** ready | ready with limits | not ready; what is missing, loose ends, recommendation
 
 ## Work breakdown
-Milestone, then slices, then tickets. Each ticket: tracker link, SRS IDs, software design description sections, screens, predicted touched paths, dependencies.
-Parallel plan: critical path, first ready batch, frontier width, and a note when sequential work is cheaper.
+Milestone, then slices, then tickets. Each ticket: tracker link, SRS IDs, software design description sections, screens, predicted touched paths, interfaces consumed and produced, dependencies, capability tier and check. Without a tracker, the ticket index also carries each ticket's status.
+Parallel plan: critical path, first ready batch, frontier width, a step-by-lane table, the trade-off chosen, and a note when sequential work is cheaper.
 
 ## Dependencies
 Internal and external dependencies, with owner and needed-by milestone.
