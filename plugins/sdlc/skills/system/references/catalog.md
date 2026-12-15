@@ -78,6 +78,14 @@ Security design is a **method**, not a phase: it attaches to the activity that o
 | --- | --- | --- |
 | [software-security](../../software-security/SKILL.md) | Trust boundaries, data flow, privacy, authority placement, authentication, authorization, sessions, federation or machine identity | Security/privacy decisions in ADR/ECR, verification evidence and residual risk |
 
+## Deliver ready tickets
+
+[deliver](../../deliver/SKILL.md) is the workflow that builds a set of ready tickets, usually a milestone `plan` has broken down. It writes no code itself: each ticket runs its own route in a separate context.
+
+| Workflow | Use when | Default result | Stopping point |
+| --- | --- | --- | --- |
+| [deliver](../../deliver/SKILL.md) | Tickets are ready and someone wants them built: "build milestone M1", "work through the ready tickets" | Each ticket merged into the integration branch or blocked on a recorded decision, with status in the tracker | One integrated review over the milestone's diff, then a question before `release` |
+
 ## Explicit workflows
 
 These are named workflows, not default activities. They require an explicit request or a deliberate selection by the user. Upstream names, bodies and native controls are preserved where applicable.

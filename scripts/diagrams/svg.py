@@ -50,6 +50,13 @@ RULES = {
     'ask': ("fill:#fbe9c3;stroke:#a86d12", "fill:#3b2f15;stroke:#e0a84a"),
     'askt': ("fill:#7a4f0c", "fill:#f0c77a"),
     'metb': ("stroke:#cdb8ee", "stroke:#4a3a6b"),
+    # capability tiers: deep is filled, standard outlined, light grey; a graded ticket has an orange ring
+    'tdeep': ("fill:#7a4fd6;stroke:#7a4fd6", "fill:#a98bf0;stroke:#a98bf0"),
+    'tstd': ("fill:#ffffff;stroke:#2563c7", "fill:#0d1117;stroke:#6aa0f5"),
+    'tlite': ("fill:#eaeef2;stroke:#8c959f", "fill:#21262d;stroke:#6e7681"),
+    'grd': ("fill:none;stroke:#c4440f", "fill:none;stroke:#ff8a5c"),
+    'grdbg': ("fill:#fdf0e8;stroke:#c4440f", "fill:#2e1b12;stroke:#ff8a5c"),
+    'grdt': ("fill:#a8390c", "fill:#ffa27e"),
 }
 # One color per work type, in the order of the work-type data: (light, dark).
 WORK_TYPE_COLORS = (('#7a4fd6', '#a98bf0'), ('#2f6fe4', '#7ea6ff'), ('#11808c', '#3fc1cf'),

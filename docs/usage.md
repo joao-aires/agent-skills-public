@@ -23,9 +23,9 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
 ## New application
 
-**Work type:** epic, build mode. A new product goes from a strategy bet to tickets that run in parallel.
+**Work type:** epic, build mode. A new product goes from a strategy bet to tickets: `plan` breaks each milestone into tickets and `deliver` runs them, in parallel where they do not collide.
 
-![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets that run in parallel](images/scenario-new-application.svg)
+![New application: strategy hands an epic to intake; define and plan set scope and milestones; each milestone is analyzed, designed and cut into tickets; deliver runs each ticket's implement and test in its own worktree, then one review covers the milestone before release](images/scenario-new-application.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
@@ -35,8 +35,12 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 | 4 | "Start milestone 1" | `analyze` | SRS in `docs/requirements/srs.md` | Accepted requirements for the milestone |
 | 5 | "Design it" | `design` | SDD in `docs/architecture/`, ADRs in `docs/decisions/`, API spec in `openapi/` and `docs/api/` | An accepted design |
 | 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker | Ready, ready with limits or not ready |
-| 7 | "Build ticket 3" | `intake`, then `implement`, `test`, `review` | The first ECR, code, tests and a pull request | A pushed change with green checks |
+| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A batch plan to approve, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before release |
 | 8 | "Release it" | `release` | Release note | The release you authorized |
+
+`plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check. `deliver` runs each step's tickets together, each on its own route:
+
+![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver shows the first batch and asks, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and release asks you](images/deliver-milestone.svg)
 
 Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
@@ -65,7 +69,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 **Work type:** epic, change mode. A big feature lands on a product whose documents are already accepted. One feature-level ECR tracks the whole feature.
 
-![Large feature: intake classifies an epic in change mode; define writes the feature PRD; analyze and design edit the standing documents under one feature ECR; plan cuts tickets that each run their own route](images/scenario-large-feature.svg)
+![Large feature: intake classifies an epic in change mode; define writes the feature PRD; analyze and design edit the standing documents under one feature ECR; plan cuts tickets; deliver runs each on its own route, and one review covers the milestone before release](images/scenario-large-feature.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
@@ -75,7 +79,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 | 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in the engineering workspace lists them | Accepted requirement changes |
 | 5 | "Design it" | `design` | Edits to the SDD and API spec in place; an ADR for each real decision | An accepted design |
 | 6 | "Cut the tickets" | `plan` | Tickets that cite SRS IDs and SDD sections | A readiness answer and tickets |
-| 7 | "Build them" | per ticket: `intake`, `implement`, `test`, `review`, `release` | A pull request per ticket | Each ticket's pushed, verified change |
+| 7 | "Build them" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before `release` |
 
 <details>
 <summary>Example conversation</summary>
@@ -93,6 +97,14 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 > **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `../engineering/changes/team-workspaces/ecr.md` lists each edit. Continue to `design`?
 >
 > **Agent (design):** I edited SDD §5.2 (added WorkspaceService) and the billing API spec, and wrote ADR 0012 on who owns the subscription. Continue to `plan` to cut the tickets?
+>
+> **You:** Yes, and then build them.
+>
+> **Agent (plan):** Five tickets are in the tracker and the project plan, each with a capability tier and a check. T1 and T3 both add migrations, so T3 waits for T1. Continue to `deliver`?
+>
+> **You:** Go.
+>
+> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree. T3 follows T1 because of the shared migration. Start?
 
 </details>
 

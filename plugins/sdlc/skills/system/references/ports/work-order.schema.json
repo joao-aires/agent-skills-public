@@ -41,6 +41,22 @@
       "description": "The commands, checks and observable criteria that will judge the result"
     },
     "risk_tier": {"$ref": "risk-tier.schema.json#/$defs/tier"},
+    "capability": {"$ref": "#/$defs/capability"},
+    "check": {"$ref": "#/$defs/check"},
+    "verify": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "The commands that check the result, such as the project's test, lint and build commands, run by CI and by the delegate"
+    },
+    "interfaces": {
+      "type": "object",
+      "description": "The contracts the work relies on and the ones it delivers, so parallel work orders can be checked against each other",
+      "properties": {
+        "consumes": {"type": "array", "items": {"type": "string"}, "description": "APIs, schemas, events, types or endpoints the work uses, with the source that defines each"},
+        "produces": {"type": "array", "items": {"type": "string"}, "description": "APIs, schemas, events, types or endpoints the work creates or changes"}
+      },
+      "additionalProperties": false
+    },
     "workspace": {"$ref": "#/$defs/workspace"},
     "authority": {
       "type": "array",
@@ -102,6 +118,23 @@
         {"const": "spike", "description": "A time-boxed question answered by a document; nothing ships"},
         {"const": "emergency-fix", "description": "A change shipped first to restore service, recorded and backfilled afterwards"},
         {"const": "incident", "description": "Restoring a degraded service; not a change"}
+      ]
+    },
+    "capability": {
+      "title": "Capability tier",
+      "description": "The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching.",
+      "oneOf": [
+        {"const": "deep", "description": "Judgement, gate-deciding or high-risk work: the strongest model, at high effort"},
+        {"const": "standard", "description": "Exact, well-specified work: a mid-tier model"},
+        {"const": "light", "description": "Lookups, searches and mechanical edits: a small model, usually as a subagent"}
+      ]
+    },
+    "check": {
+      "title": "Check",
+      "description": "What judges the result before it merges",
+      "oneOf": [
+        {"const": "ci", "description": "CI and the project's checks"},
+        {"const": "ci+grader", "description": "CI plus an independent read-only grader that checks each acceptance criterion; for R2 and R3 and gate-deciding work"}
       ]
     },
     "thread": {

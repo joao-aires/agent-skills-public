@@ -1,0 +1,83 @@
+openapi: 3.1.0
+info:
+  title: Clinic booking API
+  version: 0.1.0
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Slot:
+      type: object
+      required: [id, clinicianId, start, end]
+      properties:
+        id: { type: string }
+        clinicianId: { type: string }
+        start: { type: string, format: date-time }
+        end: { type: string, format: date-time }
+    Hold:
+      type: object
+      required: [id, slotId, expiresAt]
+      properties:
+        id: { type: string }
+        slotId: { type: string }
+        expiresAt: { type: string, format: date-time }
+    Booking:
+      type: object
+      required: [id, slotId, patientId, status]
+      properties:
+        id: { type: string }
+        slotId: { type: string }
+        patientId: { type: string }
+        status: { type: string, enum: [confirmed, cancelled] }
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+paths:
+  /clinics/{clinicId}/slots:
+    get:
+      summary: Open slots for the next 14 days (REQ-BK-01)
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Open slots, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Slot' } } } } }
+        '404': { description: Unknown clinic, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /slots/{slotId}/holds:
+    post:
+      summary: Hold a slot for 5 minutes (REQ-BK-02)
+      parameters:
+        - { name: slotId, in: path, required: true, schema: { type: string } }
+      responses:
+        '201': { description: Hold created, content: { application/json: { schema: { $ref: '#/components/schemas/Hold' } } } }
+        '409': { description: Slot already held or booked, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /bookings:
+    post:
+      summary: Confirm a booking from an active hold (REQ-BK-03, REQ-BK-05)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [holdId], properties: { holdId: { type: string }, patientId: { type: string, description: Front desk and clinic admin only } } }
+      responses:
+        '201': { description: Booked, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '403': { description: Caller may not book for this patient, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+        '409': { description: Slot is gone or the hold expired, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+  /bookings/{bookingId}:
+    delete:
+      summary: Cancel a booking (REQ-BK-04, REQ-BK-05)
+      parameters:
+        - { name: bookingId, in: path, required: true, schema: { type: string } }
+      responses:
+        '204': { description: Cancelled }
+        '403': { description: Not the caller's booking }
+        '422': { description: Inside 24 hours; the patient must call the clinic }
+  /patients/me/bookings:
+    get:
+      summary: The caller's upcoming bookings (REQ-BK-06)
+      responses:
+        '200': { description: Bookings, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Booking' } } } } }

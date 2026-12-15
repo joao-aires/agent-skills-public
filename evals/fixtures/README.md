@@ -23,6 +23,7 @@ an `AGENTS.md` with an artifact home map, so cases can assert where documents la
 | `greenfield-notes` | Topic notes in `docs/notes/` (vision, permission mapping, ontology, endpoint list, call notes); no standard documents |
 | `greenfield-product` | Accepted PRD and SRS chapter 3.1, SDD with chapter 8.1 proposed, an endpoint-only API list, ADR-0002 and ADR-0003 proposed, M0 entry criteria, no test plan, staging not provisioned |
 | `greenfield-ready` | The same product with M0's entry criteria met; the project plan names no requirement IDs or risk tiers and has no work breakdown |
+| `deliver-ready` | The same product with the service skeleton and initial schema merged and M0 broken into five ready tickets; #12 and #13 both add a migration on the same tables |
 
 `task-board` is a local JSON service with a documented start command that logs each request to
 `logs/access.log`, and an accepted status-filter ECR with planned verification. `task-board-implemented`

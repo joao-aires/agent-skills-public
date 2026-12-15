@@ -121,6 +121,11 @@ def validate(data=None, known=None):
                 errors.append(f'{where}: for_each {item["for_each"]} has no steps')
         if work_type.get('returns_to'):
             check_activity(where, work_type['returns_to'].get('activity'))
+            for step in work_type['returns_to'].get('ticket_route', []):
+                check_activity(f'{where} ticket route', step.get('activity'))
+                if step.get('depth') not in DEPTHS:
+                    errors.append(f'{where} ticket route: {step.get("activity")} has unknown depth '
+                                  f'{step.get("depth")!r}')
         for record in work_type.get('records', []):
             if record.get('artifact') not in artifact_types:
                 errors.append(f'{where}: unknown artifact type {record.get("artifact")!r}')
@@ -187,6 +192,8 @@ def route_text(work_type):
     if work_type.get('returns_to'):
         back = work_type['returns_to']
         text += f'; returns to {code(back["activity"])} with {back["with"]}'
+        if back.get('ticket_route'):
+            text += ', each as ' + ' → '.join(step_text(s) for s in back['ticket_route'])
     return text
 
 

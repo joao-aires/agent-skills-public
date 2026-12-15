@@ -80,7 +80,7 @@ People ask for outcomes, such as "fix this defect", not for phases. So the unit 
 | --- | --- | --- |
 | `activity` | A requested engagement and where it stops | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
 | `method` | Judgment that deepens an activity; the activity keeps the outcome | `software-architecture`, `requirements-engineering` |
-| `workflow` | An ordered procedure, usually asked for by name | `git-contributions`, `grill-me`, `retro` |
+| `workflow` | An ordered procedure, usually asked for by name | `deliver`, `git-contributions`, `grill-me`, `retro` |
 | `system` | A shared model other skills read | `system`, `artifacts` |
 
 Lookup material is a reference file inside a skill. Skills load in three layers: the description is always loaded and is what the agent selects on, the body loads when the skill runs, and a reference loads only when the body's reading trigger applies.
@@ -122,6 +122,14 @@ Maintenance activities notice problems and raise work items, and delivery activi
 The [work-types reference](../plugins/sdlc/skills/system/references/work-types.md) owns the routes, which are data in [`work-types.json`](../plugins/sdlc/skills/system/references/work-types.json), checked by `python scripts/work_types.py --check`.
 
 > One-liner: the work type picks the route; the mode and risk tier set the depth.
+
+## How do planned tickets get built?
+
+An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker, and stops after one integrated review to ask before release. It writes no code itself.
+
+![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver shows the first batch and asks, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and release asks you](images/deliver-milestone.svg)
+
+> One-liner: `plan` cuts the tickets; `deliver` runs each on its own route and asks before release.
 
 ## What starts maintenance work?
 
