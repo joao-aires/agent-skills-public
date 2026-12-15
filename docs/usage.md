@@ -35,7 +35,7 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 | 4 | "Start milestone 1" | `analyze` | SRS in `docs/requirements/srs.md` | Accepted requirements for the milestone |
 | 5 | "Design it" | `design` | SDD in `docs/architecture/`, ADRs in `docs/decisions/`, API spec in `openapi/` and `docs/api/`, a clickable prototype of the web journeys and a contract probe of the API | A design and evidence you checked and accepted |
 | 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker, with dependencies, parallel steps, tiers, checks and a rough cost | "Is this the right way to execute it?" |
-| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A first batch to start, with the model each tier uses, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a pointer to `/release` |
+| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A first batch to start, with the model each tier uses, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and the question whether to release, with `/release` |
 | 8 | `/release` | `release` | Release note | The release you authorized |
 
 `plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check. `deliver` runs each step's tickets together, each on its own route:

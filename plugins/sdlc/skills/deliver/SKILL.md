@@ -20,6 +20,8 @@ Read [system](../system/SKILL.md) for scope and authority. [Delegation](../syste
 
 When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and the engagement-state file that holds the current focus.
 
+Once loaded, deliver's steps hold whoever builds a ticket: a delegate, a worktree session, or you under the declared [inline fallback](#when-the-host-is-limited). The first-batch question comes before any code. Every ticket passes `test` and its light checks before it merges. The integrated review runs before any merge question, without being asked. The run ends with the release question.
+
 ## Entry
 
 The tickets are ready when `plan` cut them in the [work-order](../system/references/ports/README.md#work-order) shape. Each one cites its sources (SRS IDs, design sections, screens, ADRs), and has acceptance, dependencies, predicted touched paths, a risk tier and, when `plan` assigned them, a capability tier and a check. A ticket without its sources goes back to `plan` or `intake`. Do not fill the gap with a guess.
@@ -47,13 +49,13 @@ Without a tracker, the project plan's ticket index carries a status column, foll
 2. **Decide parallel or sequential** for each frontier ticket. Run it in parallel when its write paths are disjoint from the active tickets' paths and it changes no shared state that an active ticket also changes: migrations, contracts, lockfiles, generated files, standing documents. When write sets overlap on shared state, sequence it after the current owner. An overlap in ordinary source files may still run in parallel under the [conflict rule](../system/references/dispatch.md#isolation-and-duplicate-work): ownership guides where each change goes, and the ticket that merges second rebases and fixes the conflict.
 3. **Assign the tier and the check** before dispatch (below).
 4. **Brief the ticket** with its work order. Point at the PRD, SRS IDs, design sections and ADRs at a named revision, and list the interfaces it consumes and produces. Name the document sections the ticket implements and the validation evidence it must match: the prototype screens, the contract-probe calls, the evaluation cases and thresholds or the usage examples. Name the subjects of its [expertise search](../system/references/composition.md#search-expertise-per-section), the stack it touches and the sections it implements, with the skills you found for them in this session's list or "none found", and tell the worker to search its own list and load what applies before writing code. Do not paste history or the conversation.
-5. **Run the ticket's own route** from the [work-type data](../system/references/work-types.md) in a separate context per ticket (a subagent or a worktree session), on its own branch and worktree. Create the worktrees inside the project workspace, in an ignored folder such as `.worktrees/`, as [dispatch](../system/references/dispatch.md#parallel-work-in-worktrees) describes; never in a sibling directory or a system temporary folder. That means a quick `intake` check (tickets cut by `plan` arrive ready), light `analyze` and `design` checks that the SRS IDs and design sections the ticket cites still hold, then `implement`, `test` and the ticket's check. The epic's ticket route in the work-type data owns this sequence. The ticket merges into the integration branch or through the project's normal flow once its check passes.
+5. **Run the ticket's own route** from the [work-type data](../system/references/work-types.md) in a separate context per ticket (a subagent or a worktree session), on its own branch and worktree. Create the worktrees inside the project workspace, in an ignored folder such as `.worktrees/`, as [dispatch](../system/references/dispatch.md#parallel-work-in-worktrees) describes; never in a sibling directory or a system temporary folder. That means a quick `intake` check (tickets cut by `plan` arrive ready), light `analyze` and `design` checks that the SRS IDs and design sections the ticket cites still hold, then `implement`, `test` and the ticket's check. The builder loads each activity on the route and runs it; a ticket without its test result and its light-check line does not merge. The epic's ticket route in the work-type data owns this sequence. The ticket merges into the integration branch or through the project's normal flow once its check passes.
 6. **Record the result** in the homes above. When a result changes something a dependent ticket relies on, such as an interface, a path or an accepted assumption, update that ticket before it starts.
 7. **Repeat** from the new frontier until every ticket is merged or blocked.
 
 **Wait while workers run.** While tickets run in the background, keep the turn open and wait for their returns; do not end the turn with "building now, I'll report back". On some hosts ending the turn ends the run. Stop only at the points this workflow names: the first-batch question, a decision request that blocks every frontier ticket, or the end of the milestone.
 
-**First batch.** Before any code is written, show the first batch: each ticket, whether it runs in parallel or sequentially and why, its tier, the model each tier will use as the host reports it and its check. Ask two things only: whether to start, and whether the model use is right. `plan` already asked whether the plan is right; a change to the tickets, their order or their scope goes back to `plan`, not into this question. After the user agrees, continue on your own and report at the end, or sooner on a stop.
+**First batch.** Before any code is written, show the first batch, also when you will build the tickets yourself: each ticket, whether it runs in parallel or sequentially and why, its tier, the model each tier will use as the host reports it and its check. Ask two things only: whether to start, and whether the model use is right. `plan` already asked whether the plan is right, so a "go ahead" given to `plan` is not this answer: show the first batch and ask anyway. A change to the tickets, their order or their scope goes back to `plan`, not into this question. After the user agrees, continue on your own and report at the end, or sooner on a stop.
 
 ## Choose the tier before dispatch
 
@@ -70,6 +72,7 @@ Use only these three names. A tier is not a model: every tier runs on the host's
 ## Check each ticket
 
 - **CI and the project's checks on every ticket.** They are the referee. A worker's report that the change works is not enough.
+- **`test` on every ticket.** The ticket's result names the tests it added or changed for its behavior and the verification result at its head revision.
 - **A light-check line in each ticket's PR description.** One line per light check the route ran, such as "analyze (light): FR-booking-002 still holds; no requirement impact" and "design (light): SDD §5.2 holds; no design impact".
 - **An independent grader for R2 and R3 tickets and gate-deciding tickets.** It runs read-only in a fresh context and checks each acceptance criterion against the ticket's head revision. It reports and does not fix.
 - **[Review](../review/SKILL.md) stays the gate.** The integrated review at the end covers the seams between tickets that no single check sees.
@@ -82,9 +85,9 @@ Stop and ask for scope changes, design decisions, anything irreversible, anythin
 
 ## Finish the milestone
 
-When every ticket is merged or blocked, run one integrated [review](../review/SKILL.md) over the milestone's diff on the integration branch, at the `deep` tier in a context that built none of it. Route accepted findings back to the owning ticket's route.
+When every ticket is merged or blocked, run one integrated [review](../review/SKILL.md) over the milestone's diff on the integration branch, at the `deep` tier in a context that built none of it. It runs without being asked, before any question about merging the integration branch. Route accepted findings back to the owning ticket's route.
 
-Then stop. Report what merged, what is blocked and on which decision, the rulings made, the calibration record, the model each tier actually ran on and the evidence at the integration head. Update the project plan's milestone status and the engagement state, and every other page that states status: the README, the docs index and any guide that says what is built, merged or pending. Search the docs for the milestone and status words to find them. When the milestone later merges to the main branch, update those pages again in the same change, so none still says "not merged". End by telling the user to run `/release` when they want to release the milestone: `release` runs only when the user starts it. Deliver does not release, deploy or merge to the main branch on its own.
+Then stop. Report what merged, what is blocked and on which decision, the rulings made, the calibration record, the model each tier actually ran on and the evidence at the integration head. Update the project plan's milestone status and the engagement state, and every other page that states status: the README, the docs index and any guide that says what is built, merged or pending. Search the docs for the milestone and status words to find them. When the milestone later merges to the main branch, update those pages again in the same change, so none still says "not merged". End with the release question, asked explicitly: name the milestone, the integration head and its evidence, and ask whether to release it, which the user starts with `/release`. `release` runs only when the user starts it. Deliver does not release, deploy or merge to the main branch on its own.
 
 ## When the host is limited
 
@@ -93,6 +96,8 @@ Build inline only as a named fallback, when the host has no separate contexts at
 ## Anti-patterns
 
 - **Building in the coordinator.** Writing a ticket's code here when separate contexts exist, or without declaring the inline fallback.
+- **Loaded, then not followed.** Loading deliver and then building without the first-batch question, a ticket without `test`, a milestone without the integrated review, or an end without the release question.
+- **Plan's go-ahead taken for the first batch.** Starting code on the answer to `plan`'s question.
 - **Parallel by worker count.** Splitting work that is not independent because workers are available. Parallel work saves time, not tokens.
 - **Models chosen for the user.** Mapping tiers to models the user did not choose, or inventing tier names beyond `deep`, `standard` and `light`.
 - **An unchecked model claim.** Telling the user the tiers run on "the model this session uses" without checking what the host runs delegates on.

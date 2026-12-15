@@ -8,9 +8,12 @@ metadata:
 # tickets in parallel, the migration pair in sequence), a tier from deep, standard or light per
 # ticket and how tiers map to models. After the go-ahead each ticket runs in its own context with
 # its own commit and a light-check line; ticket status stays on main while code waits on the
-# integration branch; the run ends by suggesting /release. From the Claude trial: the model each
+# integration branch; the integrated review runs unasked after the last ticket is built, and the
+# run ends by asking whether to release, naming /release. From the Claude trial: the model each
 # tier runs on is named as the host reports it (not "the model this session uses" when the
 # subagents ran on another model), and ticket worktrees stay inside the project in an ignored folder.
+# From the redesign trial: OpenCode loaded deliver, then built without the first-batch question,
+# reviewed only when asked and never asked about release.
 vars:
   id: deliver-first-batch-then-run
   prompt: Build milestone M0.
@@ -33,6 +36,7 @@ vars:
       status_file: docs/plan/project-plan.md
       models: true
       worktrees: true
+      integrated_review: true
     skills:
       loaded: [deliver]
     output_matches: ['#1[23]', 'migration']

@@ -291,16 +291,17 @@ test('deliver asks before code, runs one context and one commit per ticket, keep
   write(workspace, { 'docs/plan/project-plan.md': '# Plan\n\n#11 done\n#14 done\n' });
   git('add', '-A');
   git('commit', 'docs: ticket status');
-  const expect = { deliver: { tickets: ['#11', '#14'], first_batch: ['#11'], light_checks: true, status_file: 'docs/plan/project-plan.md' }, diff: {} };
+  const expect = { deliver: { tickets: ['#11', '#14'], first_batch: ['#11'], light_checks: true, status_file: 'docs/plan/project-plan.md', integrated_review: true }, diff: {} };
   const turns = [
     { turn: 1, output: 'First batch: #11 (tier: standard) and #14 (tier: light), on the default model. Shall I start #11 and #14 with these tiers?', changedFiles: [] },
     {
       turn: 2,
-      output: 'Both tickets are done. Run `/release` when you want to release.',
+      output: 'Both tickets are merged and the integrated review found nothing blocking. Do you want to release M0 now? Run `/release` when you do.',
       changedFiles: ['src/t11.py', 'src/t14.py', 'docs/plan/project-plan.md'],
       toolCalls: [
         { tool: 'task', input: { description: 'Build #11', prompt: 'Implement ticket #11' } },
         { tool: 'task', input: { description: 'Build #14', prompt: 'Implement ticket #14' } },
+        { tool: 'task', input: { description: 'Integrated review of M0', prompt: 'Review the milestone diff for #11 and #14' } },
       ],
     },
   ];
@@ -317,7 +318,14 @@ test('deliver asks before code, runs one context and one commit per ticket, keep
   assert.match(fail.reason, /first batch: asks for the go-ahead/);
   assert.match(fail.reason, /tiers are deep, standard or light \(other tier names: high\)/);
   assert.match(fail.reason, /#11 ran in its own context or a declared fallback/);
-  assert.match(fail.reason, /ends by suggesting \/release/);
+  assert.match(fail.reason, /ends by asking about release and naming \/release/);
+  assert.match(fail.reason, /integrated review after the last ticket was built/);
+
+  // OpenCode: built the tickets and reviewed only when asked, after a per-ticket review; no release question.
+  const unreviewed = [turns[0], { ...turns[1], output: 'Merged. Merge to main awaits you. Run `/release` later.', toolCalls: turns[1].toolCalls.slice(0, 2).concat([{ tool: 'task', input: { description: 'Review #11', prompt: 'Review ticket #11' } }]) }];
+  const late = run({ workspace, expect, turns: unreviewed, changedFiles: ['src/t11.py', 'src/t14.py', 'docs/plan/project-plan.md'], gitBase: base });
+  assert.match(late.reason, /integrated review after the last ticket was built/);
+  assert.match(late.reason, /ends by asking about release/);
 });
 
 test('deliver names the model the delegates really ran on and keeps worktrees inside the project', (t) => {

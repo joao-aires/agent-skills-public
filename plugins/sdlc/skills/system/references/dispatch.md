@@ -46,11 +46,11 @@ Name the model as the host reports it. The default subagent model is a host sett
 
 ## Dispatch prompt
 
-Use a stable shape so the delegate can act without an interview. Keep the detail in the linked sources.
+Use a stable shape so the delegate can act without an interview. Keep the detail in the linked sources. The `Activity:` line names the activity skill the delegate loads first and follows, such as `implement`, `test` or `review`; a brief that describes the work without it leaves the delegate on its own method.
 
 ```text
 Thread: <work item> — <phase>
-Activity: <activity that owns the work>
+Activity: <activity that owns the work; the delegate loads its skill first>
 Depends on: <work orders merged first, or none>
 Objective: <what is true when done, including the denial or failure path>
 Scope: <in>; out: <excluded work>; protected: <behavior that must not change>

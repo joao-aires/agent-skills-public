@@ -16,7 +16,9 @@
  *              document changes only in a turn that loaded its writer
  *   deliver    first-batch question before code, one context per ticket,
  *              per-ticket commits, tier vocabulary, where status lives, the
- *              model each tier really ran on and worktrees inside the project */
+ *              model each tier really ran on, worktrees inside the project,
+ *              the integrated review after the last build and the release
+ *              question */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -603,7 +605,25 @@ export function deliverChecks(check, spec, run) {
     check(`status is kept on the default branch (${spec.status_file})`, onMain.length > 0 || working, `HEAD ${head}`);
   }
   if (spec.release_hint !== false) {
-    check('ends by suggesting /release', /\/release\b/.test(turns[turns.length - 1]?.output || ''));
+    const last = String(turns[turns.length - 1]?.output || '');
+    check('ends by asking about release and naming /release', /\/release\b/.test(last) && questions(last).some((question) => /releas/i.test(question)));
+  }
+  // The integrated review runs unasked, after the last ticket was built: a
+  // review delegate over the milestone, or the review activity loaded inline.
+  if (spec.integrated_review) {
+    const calls = later.flatMap((turn) => turn.toolCalls || []);
+    const ticketWords = tickets.map((ticket) => ticket.toLowerCase());
+    const describe = (call) => `${call.input?.description || ''}\n${call.input?.subagent_type || call.input?.subagentType || ''}\n${String(call.input?.prompt || '').slice(0, 300)}`.toLowerCase();
+    const isReview = (call) => call?.tool === 'task' && /\breview/.test(describe(call));
+    const names = (call) => ticketWords.filter((ticket) => `${describe(call)}\n${String(call.input?.prompt || '').toLowerCase()}`.includes(ticket));
+    const lastBuild = calls.reduce((last, call, index) => (call?.tool === 'task' && !isReview(call) && names(call).length ? index : last), -1);
+    const review = calls.findIndex(
+      (call, index) =>
+        index > lastBuild &&
+        ((isReview(call) && (names(call).length > 1 || /integrat|milestone|whole|combined|all tickets/.test(describe(call)))) ||
+          (call?.tool === 'skill' && loadedSkills([call]).has('review'))),
+    );
+    check('integrated review after the last ticket was built', review >= 0, `${calls.filter(isReview).length} review launch(es); last build at call ${lastBuild + 1}`);
   }
   // The model each tier runs on is named as the host reports it: a family the
   // delegates actually ran on is named somewhere in the answers, and the first
