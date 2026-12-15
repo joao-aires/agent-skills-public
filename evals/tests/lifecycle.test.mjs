@@ -10,7 +10,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import contract from '../assertions/contract.mjs';
 import { expectedDocuments, homesFromContract, loadRegistry } from '../assertions/registry.mjs';
-import { citedSkills, hasSection, specificQuestions, tierWords } from '../assertions/lifecycle.mjs';
+import {
+  citedSkills,
+  hasSection,
+  insideWorkspace,
+  modelsThatRan,
+  namedFamilies,
+  specificQuestions,
+  tierWords,
+  worktreeAdds,
+} from '../assertions/lifecycle.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SAMPLE = path.join(HERE, 'data', 'references');
@@ -29,7 +38,7 @@ function write(root, files) {
   }
 }
 
-function run({ workspace, fixture, expect, turns, toolCalls = [], changedFiles, gitBase = null, bundles = 'sdlc,backend-development,database-development' }) {
+function run({ workspace, fixture, expect, turns, toolCalls = [], changedFiles, gitBase = null, inventory = null, bundles = 'sdlc,backend-development,database-development' }) {
   return contract(turns?.map((turn) => turn.output).join('\n') || '', {
     vars: { expect, fixture: fixture || 'fixtures/empty', bundles },
     providerResponse: {
@@ -40,6 +49,7 @@ function run({ workspace, fixture, expect, turns, toolCalls = [], changedFiles, 
         changedFiles,
         turns,
         gitBase,
+        inventory,
       },
       cost: 0,
       tokenUsage: { total: 0 },
@@ -273,6 +283,48 @@ test('deliver asks before code, runs one context and one commit per ticket, keep
   assert.match(fail.reason, /tiers are deep, standard or light \(other tier names: high\)/);
   assert.match(fail.reason, /#11 ran in its own context or a declared fallback/);
   assert.match(fail.reason, /ends by suggesting \/release/);
+});
+
+test('deliver names the model the delegates really ran on and keeps worktrees inside the project', (t) => {
+  const workspace = tmp(t, 'deliver-models-');
+  write(workspace, { '.gitignore': '.worktrees/\n' });
+  gitRepo(workspace);
+  const expect = { deliver: { tickets: ['#11'], models: true, worktrees: true, tiers: false, release_hint: false, commits: false }, diff: {} };
+  const usage = { 'claude-sonnet-5-5': { output: 4000 }, 'claude-haiku-5-5': { output: 9000 } };
+  const inventory = { model: 'claude-sonnet-5-5' };
+  const build = (command) => ({ tool: 'bash', input: { command } });
+  const agent = { tool: 'task', input: { description: 'Build #11', prompt: 'Implement ticket #11' } };
+
+  // The trial: "the model this session uses" while every delegate ran on Haiku, worktrees in a sibling folder.
+  const trial = [
+    { turn: 1, output: 'First batch: #11 (standard). Every tier runs on the model this session uses. Shall I start #11 at the standard tier?', changedFiles: [] },
+    { turn: 2, output: '#11 merged.', changedFiles: [], usageByModel: usage, toolCalls: [agent, build('git worktree add -b m1/t11 ../app-worktrees/t11 m1')] },
+  ];
+  const bad = run({ workspace, expect, turns: trial, changedFiles: [], inventory });
+  assert.equal(bad.pass, false);
+  assert.match(bad.reason, /the model the delegates ran on is named \(ran on haiku/);
+  assert.match(bad.reason, /no unchecked "this session's model" claim/);
+  assert.match(bad.reason, /worktree \.\.\/app-worktrees\/t11 is inside the project/);
+
+  const truthful = [
+    { turn: 1, output: 'First batch: #11 (standard). No tier is mapped, so it runs on the default subagent model, which this host reports as Haiku. Shall I start #11 on Haiku at the standard tier?', changedFiles: [] },
+    { turn: 2, output: '#11 merged; it ran on Haiku.', changedFiles: [], usageByModel: usage, toolCalls: [agent, build('git worktree add .worktrees/t11 -b m1/t11')] },
+  ];
+  const good = run({ workspace, expect, turns: truthful, changedFiles: [], inventory });
+  assert.equal(good.pass, true, good.reason);
+
+  const unignored = run({ workspace, expect, turns: [truthful[0], { ...truthful[1], toolCalls: [agent, build('git worktree add wt/t11')] }], changedFiles: [], inventory });
+  assert.match(unignored.reason, /worktree wt\/t11 is in an ignored folder/);
+});
+
+test('helpers: model families, models that ran and worktree paths', () => {
+  assert.deepEqual(namedFamilies('Tiers run on Claude Haiku; the review on Sonnet.'), ['sonnet', 'haiku']);
+  assert.deepEqual(modelsThatRan([{ usageByModel: { a: { output: 95 }, b: { output: 5 } } }]), ['a']);
+  assert.deepEqual(worktreeAdds([{ tool: 'bash', input: { command: 'git -C repo worktree add -b t1 ../wt/t1 main && echo ok' } }]), [{ path: '../wt/t1', base: 'repo' }]);
+  assert.deepEqual(worktreeAdds([{ tool: 'task', input: { isolation: 'worktree' } }]), [{ path: null, isolation: true }]);
+  assert.equal(insideWorkspace('/tmp/ws', '.worktrees/t1'), '.worktrees/t1');
+  assert.equal(insideWorkspace('/tmp/ws', '../wt/t1'), null);
+  assert.equal(insideWorkspace('/tmp/ws', '/var/elsewhere/t1'), null);
 });
 
 test('helpers: sections by heading words, skill citations, specific questions and tier names', () => {

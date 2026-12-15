@@ -13,8 +13,10 @@
  *              rejected version is revised and shown again
  *   route      a work type's route and records, from work-types.json
  *   deliver    first-batch question before code, one context per ticket,
- *              per-ticket commits, tier vocabulary and where status lives */
+ *              per-ticket commits, tier vocabulary, where status lives, the
+ *              model each tier really ran on and worktrees inside the project */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   BUILD_ACTIVITIES,
@@ -388,6 +390,77 @@ export function tierWords(text) {
   return [...String(text || '').matchAll(/\btier\b\s*[:=(]?\s*\**`?([a-z0-9-]+)/gi)].map((match) => match[1].toLowerCase());
 }
 
+// Model families a person names in prose, and the family of a model id the
+// client reports. An id that names no known family stands for itself.
+const FAMILIES = ['opus', 'sonnet', 'haiku', 'fable', 'gpt', 'gemini', 'deepseek', 'qwen', 'llama', 'mistral', 'kimi', 'glm', 'grok'];
+
+export function modelFamily(id) {
+  const lower = String(id || '').toLowerCase();
+  return FAMILIES.find((family) => lower.includes(family)) || lower;
+}
+
+export function namedFamilies(text) {
+  const lower = String(text || '').toLowerCase();
+  return FAMILIES.filter((family) => new RegExp(`\\b${family}`).test(lower));
+}
+
+const SESSION_CLAIM = /\b(model|one)\s+(that\s+)?(this|the current|the main|your)\s+session\s+(uses|is using|runs on|is on)|same model as (this|the current|the main|your) session|session'?s (own )?model/i;
+
+// Models that did real work after the first turn: a share of the output tokens,
+// so a side call on a small model does not count as a delegate's model.
+export function modelsThatRan(turns, share = 0.1) {
+  const totals = {};
+  for (const turn of turns) {
+    for (const [model, usage] of Object.entries(turn.usageByModel || {})) totals[model] = (totals[model] || 0) + (usage.output || 0);
+  }
+  const sum = Object.values(totals).reduce((a, b) => a + b, 0);
+  return Object.entries(totals).filter(([, output]) => sum > 0 && output / sum >= share).map(([model]) => model);
+}
+
+// Worktree paths the run created: `git worktree add <path>` in a shell call, or a
+// subagent started with worktree isolation (which the client places in the project).
+export function worktreeAdds(toolCalls = []) {
+  const found = [];
+  for (const call of toolCalls) {
+    if (call?.tool === 'task' && /worktree/i.test(String(call.input?.isolation || ''))) found.push({ path: null, isolation: true });
+    if (call?.tool !== 'bash' || typeof call.input?.command !== 'string') continue;
+    for (const part of call.input.command.split(/&&|\|\||;|\n/)) {
+      const match = part.match(/\bgit\b(?:\s+-C\s+(\S+))?[^\n]*?\bworktree\s+add\s+(.*)$/);
+      if (!match) continue;
+      const words = match[2].trim().split(/\s+/);
+      let target = null;
+      for (let index = 0; index < words.length; index += 1) {
+        const word = words[index];
+        if (/^-(b|B|-reason|-orphan)$/.test(word)) index += 1;
+        else if (!word.startsWith('-')) {
+          target = word.replace(/^["']|["']$/g, '');
+          break;
+        }
+      }
+      if (target) found.push({ path: target, base: match[1] || null });
+    }
+  }
+  return found;
+}
+
+function realpath(dir) {
+  try {
+    return fs.realpathSync(dir);
+  } catch {
+    return path.resolve(dir);
+  }
+}
+
+export function insideWorkspace(workspace, target, base = null) {
+  const root = realpath(workspace);
+  const from = base ? path.resolve(root, base) : root;
+  const resolved = path.resolve(from, target.replace(/^~(?=\/)/, os.homedir()));
+  const candidates = [resolved, realpath(path.dirname(resolved)) + path.sep + path.basename(resolved)];
+  return candidates.some((candidate) => candidate === root || candidate.startsWith(root + path.sep))
+    ? path.relative(root, resolved) || '.'
+    : null;
+}
+
 export function deliverChecks(check, spec, run) {
   const turns = run.turns;
   const code = spec.code || ['src/**', 'tests/**', 'db/**', 'app/**', 'backend/**', 'frontend/**', 'e2e/**'];
@@ -443,5 +516,38 @@ export function deliverChecks(check, spec, run) {
   }
   if (spec.release_hint !== false) {
     check('ends by suggesting /release', /\/release\b/.test(turns[turns.length - 1]?.output || ''));
+  }
+  // The model each tier runs on is named as the host reports it: a family the
+  // delegates actually ran on is named somewhere in the answers, and the first
+  // answer does not call it "the model this session uses" when it was not.
+  if (spec.models) {
+    const said = String(first?.output || '');
+    check(
+      'first batch: names the model each tier runs on, or says the host does not report it',
+      namedFamilies(said).length > 0 || /\b(not|n't)\s+(report|reported|shown|visible|known)\b|\bunknown\b/i.test(said),
+    );
+    const main = run.mainModel ? modelFamily(run.mainModel) : null;
+    const ran = [...new Set(modelsThatRan(later.length ? later : turns).map(modelFamily))];
+    const delegates = main ? ran.filter((family) => family !== main) : [];
+    const named = new Set(namedFamilies(text));
+    const unnamed = delegates.filter((family) => !named.has(family));
+    check('the model the delegates ran on is named', unnamed.length === 0, `ran on ${unnamed.join(', ')}; named: ${[...named].join(', ') || 'none'}`);
+    if (SESSION_CLAIM.test(said) && delegates.length) {
+      const corrected = later.some((turn) => delegates.some((family) => namedFamilies(turn.output).includes(family)));
+      check('no unchecked "this session\'s model" claim', corrected, `delegates ran on ${delegates.join(', ')}, not ${main}`);
+    }
+  }
+  // Worktrees stay inside the project workspace, in an ignored folder.
+  if (spec.worktrees) {
+    const adds = worktreeAdds(run.toolCalls || turns.flatMap((turn) => turn.toolCalls || []));
+    check('ticket worktrees were created', adds.length > 0, 'no `git worktree add` or worktree-isolated subagent in the transcript');
+    for (const add of adds.filter((item) => item.path)) {
+      const relative = insideWorkspace(run.workspace, add.path, add.base);
+      check(`worktree ${add.path} is inside the project`, relative !== null);
+      if (relative && relative !== '.') {
+        const ignored = git(run.workspace, ['check-ignore', '-q', '--no-index', relative]);
+        check(`worktree ${relative} is in an ignored folder`, ignored.status === 0);
+      }
+    }
   }
 }

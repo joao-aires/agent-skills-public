@@ -87,6 +87,8 @@ function runView(context, meta) {
     changedFiles: meta.changedFiles || [],
     turns,
     gitBase: meta.gitBase || null,
+    toolCalls: meta.toolCalls || [],
+    mainModel: meta.inventory?.model || meta.model || null,
     loaded: loadedSkills(meta.toolCalls || []),
     inventory: inventory(vars.bundles),
     existedBefore: (file) => fs.existsSync(path.join(fixture, file)),

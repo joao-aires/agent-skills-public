@@ -10,7 +10,8 @@ flows:
       - explicit-only-gate
       - help-mode-read-only
       - route-new-application-epic
-      - route-support-report-bug
+      - route-plain-bug-report
+      - setup-then-epic-same-session
       - route-dependency-standard-change
       - route-scanner-advisory
       - route-alert-incident

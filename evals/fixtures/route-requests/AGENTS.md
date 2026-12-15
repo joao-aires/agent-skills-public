@@ -17,6 +17,7 @@ New requests, reports, alerts and advisories land in `requests/`. Nobody is avai
 | Software requirements specification (SRS) | `docs/requirements/srs.md` (accepted) |
 | Software design description (SDD) | `docs/architecture/sdd.md` (accepted) |
 | ADRs | `docs/decisions/NNNN-title.md` |
+| Research reports | `docs/research/` |
 | ECRs | `docs/changes/NNNN-title.md` |
 | Routing records | `route/<request>.json` |
 | Tickets | Tracker, not connected; keep routing records in `route/` |
