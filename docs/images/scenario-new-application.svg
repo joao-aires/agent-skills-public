@@ -74,7 +74,7 @@
 <text x="124.4" y="518" class="mu" font-size="13" font-weight="400" text-anchor="start">SRS for the milestone</text>
 <text x="34" y="540" class="mu" font-size="13" font-weight="700" text-anchor="middle">6</text>
 <text x="50" y="540" class="tx" font-size="13" font-weight="700" text-anchor="start">design</text>
-<text x="124.4" y="540" class="mu" font-size="13" font-weight="400" text-anchor="start">SDD, API spec, ADRs</text>
+<text x="124.4" y="540" class="mu" font-size="13" font-weight="400" text-anchor="start">SDD, API spec, ADRs, evidence</text>
 <text x="34" y="562" class="mu" font-size="13" font-weight="700" text-anchor="middle">7</text>
 <text x="50" y="562" class="tx" font-size="13" font-weight="700" text-anchor="start">plan</text>
 <text x="124.4" y="562" class="mu" font-size="13" font-weight="400" text-anchor="start">readiness, tickets, step table</text>
@@ -101,7 +101,7 @@
 <text x="546.9" y="540" class="mu" font-size="13" font-weight="400" text-anchor="start">whole milestone, once</text>
 <text x="450" y="562" class="mu" font-size="13" font-weight="700" text-anchor="middle">15</text>
 <text x="466" y="562" class="tx" font-size="13" font-weight="700" text-anchor="start">release</text>
-<text x="546.9" y="562" class="mu" font-size="13" font-weight="400" text-anchor="start">asks you</text>
+<text x="546.9" y="562" class="mu" font-size="13" font-weight="400" text-anchor="start">you run /release</text>
 <text x="450" y="584" class="mu" font-size="13" font-weight="700" text-anchor="middle">16</text>
 <text x="466" y="584" class="tx" font-size="13" font-weight="700" text-anchor="start">operate</text>
 <text x="546.9" y="584" class="mu" font-size="13" font-weight="400" text-anchor="start">signals back to intake</text>
