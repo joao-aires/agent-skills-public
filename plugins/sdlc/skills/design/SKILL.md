@@ -98,7 +98,7 @@ Work through the main user task before polishing a screen. Determine what the us
 
 Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Find interface, writing and usability expertise for each section of the design specification with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Without it, use the generic method, project evidence and primary sources at the same evidence standard.
 
-Develop a representative part far enough to judge the direction. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
+Develop a representative part far enough to judge the direction, within the accepted scope: a screen for a feature outside it appears only as labelled exploration the user asked for, as the [prototype](../artifacts/references/types/prototype.md) reference describes. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
 
 ### Backend
 
