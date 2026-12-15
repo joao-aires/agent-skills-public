@@ -2,8 +2,9 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const usage = `usage: node scripts/run.mjs <case|pr|ci|nightly|full> [case-id] [--repeats N] [--variant conditor|baseline|both] [--yes]
+const usage = `usage: node scripts/run.mjs <case|pr|ci|nightly|full> [case-id] [--provider opencode|claude-code] [--repeats N] [--variant conditor|baseline|both] [--yes]
 
+  --provider P  client that runs the cases: opencode (default, EVAL_PROVIDER) or claude-code
   --repeats N   runs per case and variant (default EVAL_REPEATS, else 1 for case, pr and ci and 3 for nightly and full)
   --variant V   conditor (default), baseline (no Conditor skills) or both
   --yes         required with EVAL_FULL=1 for the full suite`;
@@ -35,6 +36,11 @@ if (!Number.isInteger(repeats) || repeats < 1) {
   console.error(`--repeats must be a positive integer, got ${repeats}`);
   process.exit(2);
 }
+const provider = option('--provider') ?? process.env.EVAL_PROVIDER ?? 'opencode';
+if (!['opencode', 'claude-code'].includes(provider)) {
+  console.error(`--provider must be opencode or claude-code, got ${provider}`);
+  process.exit(2);
+}
 const variantArg = option('--variant') ?? process.env.EVAL_VARIANTS ?? 'conditor';
 const variants = variantArg === 'both' ? ['conditor', 'baseline'] : [variantArg];
 if (!variants.every((variant) => ['conditor', 'baseline'].includes(variant))) {
@@ -46,7 +52,7 @@ const filter = [];
 if (mode === 'case') {
   const id = rest.find((arg) => !arg.startsWith('--'));
   if (!id) {
-    console.error('usage: npm run eval:case -- <case-id> [--repeats N] [--variant conditor|baseline|both]');
+    console.error('usage: npm run eval:case -- <case-id> [--provider opencode|claude-code] [--repeats N] [--variant conditor|baseline|both]');
     process.exit(2);
   }
   filter.push('--filter-pattern', `^${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
@@ -61,7 +67,7 @@ const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const runDir = path.resolve('.runs', `${stamp}-${mode}`);
 const rawDir = path.join(runDir, 'raw');
 fs.mkdirSync(rawDir, { recursive: true });
-console.log(`run ${runDir}: variants ${variants.join(', ')}; ${repeats} repeat(s)`);
+console.log(`run ${runDir}: ${provider}; variants ${variants.join(', ')}; ${repeats} repeat(s)`);
 
 // Each variant and repeat is a separate promptfoo run with its own raw output
 // and trace directory, so the record keeps every run rather than an aggregate.
@@ -84,11 +90,14 @@ for (const variant of variants) {
       String(process.env.EVAL_CONCURRENCY || 2),
       '--output',
       rawPath,
+      '--filter-providers',
+      `^${provider}$`,
       ...filter,
     ];
     const env = {
       ...process.env,
       EVAL_GATE: mode,
+      EVAL_PROVIDER: provider,
       EVAL_VARIANT: variant,
       EVAL_REPEAT: String(repeat),
       EVAL_TRACE_DIR: path.join(runDir, 'traces', variant, `r${repeat}`),
@@ -101,7 +110,7 @@ for (const variant of variants) {
   }
 }
 
-const env = { ...process.env, EVAL_GATE: mode, EVAL_REPEATS: String(repeats) };
+const env = { ...process.env, EVAL_GATE: mode, EVAL_PROVIDER: provider, EVAL_REPEATS: String(repeats) };
 if (fs.readdirSync(rawDir).some((name) => name.endsWith('.json'))) {
   const rec = spawnSync('node', ['scripts/record.mjs', runDir], { stdio: 'inherit', env });
   if (rec.status !== 0) process.exit(rec.status || 2);

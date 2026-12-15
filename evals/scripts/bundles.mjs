@@ -10,8 +10,25 @@ const EVALS_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const DEFAULT_BUNDLE = 'sdlc';
 
 export function splitBundles(value) {
-  const names = Array.isArray(value) ? value : String(value || DEFAULT_BUNDLE).split(',');
+  const names = Array.isArray(value) ? value.flatMap((item) => String(item).split(',')) : String(value || DEFAULT_BUNDLE).split(',');
   return names.map((name) => String(name).trim()).filter(Boolean);
+}
+
+// Every plugin in the repository, for a case that installs the whole collection.
+export function allBundles() {
+  const root = path.join(EVALS_ROOT, '..', 'plugins');
+  return fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, entry.name, 'skills')))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+// `all` expands to every plugin. A case whose `bundles` var is a list runs once
+// per entry (promptfoo expands array vars), so a list is an install-size grid.
+export function resolveBundles(value) {
+  const names = splitBundles(value);
+  return [...new Set(names.flatMap((name) => (name === 'all' ? allBundles() : [name])))];
 }
 
 export function caseBundles(gate) {
@@ -20,14 +37,14 @@ export function caseBundles(gate) {
   for (const name of fs.readdirSync(dir).filter((entry) => entry.endsWith('.yaml'))) {
     const data = yaml.load(fs.readFileSync(path.join(dir, name), 'utf8'));
     if (gate && data?.metadata?.gate !== gate) continue;
-    for (const bundle of splitBundles(data?.vars?.bundles)) found.add(bundle);
+    for (const bundle of resolveBundles(data?.vars?.bundles)) found.add(bundle);
   }
   return found;
 }
 
 export function triggerBundles() {
   const matrix = yaml.load(fs.readFileSync(path.join(EVALS_ROOT, 'triggers', 'matrix.yaml'), 'utf8'));
-  return new Set(splitBundles(matrix?.inventory?.bundles || []));
+  return new Set(resolveBundles(matrix?.inventory?.bundles || []));
 }
 
 const usage = `usage: node scripts/bundles.mjs [--gate <pr|nightly>] [--triggers]

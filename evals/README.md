@@ -1,6 +1,6 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Reading a result](#reading-a-result) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Providers](#providers) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Reading a result](#reading-a-result) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
@@ -57,6 +57,7 @@ Every model run takes two options, after `--` when run through npm:
 | --- | --- | --- |
 | `--repeats N` | `EVAL_REPEATS`, else 1 for `case`, `pr` and `ci` and 3 for `nightly` and `full` | Runs each case N times; each run is recorded separately. A gate fails if any repeat of the Conditor variant fails |
 | `--variant conditor\|baseline\|both` | `EVAL_VARIANTS` or `conditor` | `baseline` runs the same case and fixture with no Conditor skills configured |
+| `--provider opencode\|claude-code` | `EVAL_PROVIDER` or `opencode` | The client that runs the cases; see [Providers](#providers) |
 
 ```sh
 npm --prefix evals run eval:case -- compact-ecr-local-fix --variant both --repeats 3
@@ -198,29 +199,62 @@ The judge never receives a summary as a substitute for files, never changes a ve
 `{"status":"unavailable"}` when the judge model is missing or does not answer. It is not in `eval:pr`.
 Do not put correctness, policy or authorization decisions in the judge; assert them on disk.
 
-## Provider constraints
+## Providers
 
-`providers/opencode.mjs` runs:
+<a id="provider-constraints"></a>
+
+Two clients run the same cases. `--provider` (or `EVAL_PROVIDER`) chooses one per run; the default is
+OpenCode. Both providers share [providers/session.mjs](providers/session.mjs): the fixture is copied to a
+fresh workspace under the system temporary directory, every turn runs in that workspace, and the
+workspace is snapshotted before and after each turn. [providers/transcript.mjs](providers/transcript.mjs)
+reduces each client's event stream to one shape (canonical tool names, loaded skills, tokens, cost, usage
+per model, subagent launches), so the assertions never depend on the client.
+
+| Provider | Command per turn | Skills | Usage recorded |
+| --- | --- | --- | --- |
+| `opencode` | `opencode run --standalone --archived --auto --format json --session <id> -m <model>` | Each bundle's `skills/` folder in an isolated `opencode.json` | `step_finish` tokens and cost; per model when a step names it, otherwise under the configured model |
+| `claude-code` | `claude -p --output-format stream-json --verbose --model <model> --setting-sources project,local --strict-mcp-config --permission-mode bypassPermissions --disallowedTools WebFetch WebSearch --plugin-dir <bundle>...` | Each built bundle as `--plugin-dir` | The `result` event's `total_cost_usd` and `modelUsage`, which includes subagents and side calls on other models |
 
 ```sh
-$OPENCODE_BIN run --standalone --archived --auto --format json \
-  --session ses_eval_<id>_<run> -m $OPENCODE_MODEL -- "<prompt>"
+npm --prefix evals run eval:case -- compact-ecr-local-fix --provider claude-code
+CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
 ```
 
-- The fixture is copied to a fresh temp workspace. Both `cwd` and `PWD` point there.
+### OpenCode
+
 - `XDG_CONFIG_HOME` is isolated and contains exactly one file: `opencode/opencode.json`, which lists the
   bundle skill sources and denies webfetch/websearch. The session suffix is unique so a rerun cannot
   resume an old session and remember an old workspace path.
 - `XDG_DATA_HOME` is **not** created or copied. Provider credentials live there, and a completely fresh
   data home fails with `provider.no-route: Model unavailable`. Set `OPENCODE_DATA_HOME` to a dedicated,
   seeded data home for CI; locally the signed-in user's data home is inherited.
-- A recorded run uses `--no-cache --no-write --no-share`; the record keeps version, model, tools, changed
-  files, tokens, duration, cost and exit. Traces and changed-file excerpts go under `.runs/`.
-- `EVAL_SKILLS_DIR` points at a built collection; without it the provider uses `plugins/` (source) or
-  `evals/.bundle/` if present.
-- The provider parses the `text`, `tool_use` and `step_finish` events from `--format json`. A change to
-  that stream fails loudly and needs a provider update. It uses `spawnSync`, so cases run sequentially
-  even when promptfoo allows more concurrency.
+- `OPENCODE_MODEL` overrides the model (default `opencode-go/deepseek-v4.1-flash`). A subscription model
+  can report a cost of 0; the token counts are still recorded.
+- The provider parses the `text`, `tool_use` and `step_finish` events from `--format json`.
+
+### Claude Code
+
+- The first turn passes `--session-id <uuid>` and later turns `--resume <uuid>`, so a conversation is one
+  session. The prompt goes on standard input.
+- Claude Code loads a plugin from its manifest, which only a build has: build the bundles into
+  `evals/.bundle` (`python scripts/build_plugins.py --all --destination evals/.bundle`) or point
+  `EVAL_SKILLS_DIR` at a build. A source tree under `plugins/` fails before the model runs.
+- `--setting-sources project,local` leaves out the user's settings, so plugins and hooks the user enabled
+  do not load; `--strict-mcp-config` with no MCP configuration loads no MCP servers. The signed-in login,
+  personal skills under `~/.claude/skills` and the client's own skills stay visible. The `system/init`
+  event lists them; the provider records it as `inventory`.
+- Claude Code ships its own skill named `design`. A Skill call for a bare name that is also a client or
+  personal skill is recorded as `client:<name>` and never counts as the plugin skill; `sdlc:design`
+  does.
+- `CLAUDE_MODEL` overrides the model (default `sonnet`); `EVAL_MAX_BUDGET_USD` caps each turn with
+  `--max-budget-usd`. Variables that mark a parent Claude Code session are removed from the child
+  environment.
+
+Both providers use `spawnSync`, so cases run sequentially even when promptfoo allows more concurrency.
+`promptfooconfig.yaml` lists both providers; the wrapper passes `--filter-providers`. Running the
+configuration directly without that filter runs every case once per provider. A recorded run uses
+`--no-cache --no-write --no-share`; traces and changed-file excerpts go under `.runs/`. A change to either
+event stream fails loudly in `tests/transcript.test.mjs` and needs a provider update.
 
 `promptfooconfig.control.yaml` + `control/failing.yaml` is a deliberate failing control. Run it to
 confirm the wrapper exits 100; it is not part of the suite.
@@ -240,10 +274,10 @@ coverage and the per-stage cost in a full run's record before adding more. The h
 ## Records and retention
 
 `.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw/<variant>-r<repeat>.json` and
-`traces/<variant>/r<repeat>/`. The record (schema 3) keeps one entry per case, variant and repeat, with
-revision, model, provider, verdict, tokens, cost and duration, the skills loaded and one entry per turn,
-plus per-case tallies across repeats and usage per stage. CI
-retains `.runs/` for 7 days.
+`traces/<variant>/r<repeat>/`. The record (schema 4) keeps one entry per case, variant and repeat, with
+revision, model, provider, verdict, tokens, cost and duration, usage per model, the skills loaded and one
+entry per turn, plus per-case tallies across repeats, usage per stage and usage per model. CI retains
+`.runs/` for 7 days.
 
 Commit a record only when a decision depends on it: `npm run record:keep -- .runs/<run-dir>` copies the
 record and summary to `records/<date>-<revision>[-<gate>]/`. [Run records](records/README.md) describes

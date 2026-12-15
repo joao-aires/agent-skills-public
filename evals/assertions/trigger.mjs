@@ -42,7 +42,8 @@ const SKILL_FILE = /([a-z0-9][a-z0-9-]*)\/SKILL\.md\b/gi;
 // Skills the session actually loaded: a call to the client's skill tool, or a
 // read of a <skill>/SKILL.md file.
 // OpenCode's skill tool takes `id` in the 2.4 binary; `name` and `skill` are
-// accepted for other versions.
+// accepted for other versions. Claude Code calls are normalized to the same
+// shape by providers/transcript.mjs.
 const READ_COMMAND = /^\s*(?:cat|head|tail|less|more|bat|sed\s+-n)\b/;
 
 export function loadedSkills(toolCalls = []) {
@@ -50,8 +51,10 @@ export function loadedSkills(toolCalls = []) {
   for (const call of toolCalls) {
     const input = call?.input || {};
     if (call?.tool === 'skill') {
+      // Claude Code namespaces a plugin skill (`sdlc:design`); the id is the last part.
       const id = input.id || input.name || input.skill;
-      if (id) loaded.add(String(id).trim().toLowerCase());
+      // A `client:` id is the client's own skill of that name, not a plugin skill.
+      if (id && !String(id).startsWith('client:')) loaded.add(String(id).trim().replace(/^\//, '').split(':').pop().toLowerCase());
     }
     // Reading a SKILL.md counts as a load: the read tool, or a shell command that
     // prints the file. Listing, searching or globbing for the path does not.
