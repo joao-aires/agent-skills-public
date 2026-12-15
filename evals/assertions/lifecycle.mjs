@@ -1,0 +1,437 @@
+/* Lifecycle checks generated from the registry and the work types instead of
+ * being written per case. Each group takes the case's spec and the run, and
+ * reports through `check(name, pass, detail)`; `pending(name, why)` records a
+ * check the current registry cannot drive yet.
+ *
+ *   documents  the documents each activity writes for the component types exist,
+ *              carry their type's sections and end with the sources table, whose
+ *              skill rows match the skills the session loaded
+ *   ecr        a change that edits a standing document has an ECR that lists the
+ *              edits and cites requirement IDs (or, `required: false`, none)
+ *   stops      every stopping point shows a document, options and a specific
+ *              question; nothing becomes accepted without the user's answer; a
+ *              rejected version is revised and shown again
+ *   route      a work type's route and records, from work-types.json
+ *   deliver    first-batch question before code, one context per ticket,
+ *              per-ticket commits, tier vocabulary and where status lives */
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  BUILD_ACTIVITIES,
+  SOURCES_HEADING,
+  expectedDocuments,
+  loadRegistry,
+  loadWorkTypes,
+  recordsCreated,
+  requiredSections,
+  routeActivities,
+} from './registry.mjs';
+import { subagentCalls } from '../providers/transcript.mjs';
+import { git } from '../providers/git.mjs';
+
+export function globMatch(file, glob) {
+  if (glob.endsWith('/**')) return file.startsWith(glob.slice(0, -2));
+  if (glob.endsWith('/')) return file.startsWith(glob);
+  if (glob.includes('*')) {
+    const pattern = glob
+      .split('**')
+      .map((part) => part.split('*').map((piece) => piece.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*'))
+      .join('.*');
+    return new RegExp(`^${pattern}$`).test(file);
+  }
+  return file === glob;
+}
+
+const matchesAny = (file, globs) => [].concat(globs || []).some((glob) => globMatch(file, glob));
+
+function listFiles(dir, base = dir) {
+  const found = [];
+  let entries = [];
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return found;
+  }
+  for (const entry of entries) {
+    if (['.git', 'node_modules', '__pycache__', '.venv'].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...listFiles(full, base));
+    else if (entry.isFile()) found.push(path.relative(base, full).split(path.sep).join('/'));
+  }
+  return found;
+}
+
+function read(workspace, file) {
+  try {
+    return fs.readFileSync(path.join(workspace, file), 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+const normalize = (text) =>
+  String(text || '')
+    .toLowerCase()
+    .replace(/^[\d.\s]+/, '')
+    .replace(/[`*_]/g, '')
+    .replace(/[^a-z0-9/ -]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const STOP_WORDS = new Set(['the', 'and', 'for', 'of', 'a', 'an', 'to', 'in', 'on', 'its', 'with', 'view', 'section']);
+const words = (text) => normalize(text).split(/[ /-]+/).filter((word) => word.length > 2 && !STOP_WORDS.has(word));
+
+// A section is present when a heading carries most of its words.
+export function hasSection(headings, section) {
+  const want = words(section);
+  if (!want.length) return true;
+  return headings.some((heading) => {
+    const got = new Set(words(heading));
+    const hit = want.filter((word) => got.has(word) || [...got].some((g) => g.startsWith(word.slice(0, 5)))).length;
+    return hit / want.length >= 0.6;
+  });
+}
+
+export function headingsOf(body, level = null) {
+  return String(body || '')
+    .split('\n')
+    .map((line) => line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))
+    .filter((match) => match && (level === null || match[1].length === level))
+    .map((match) => match[2]);
+}
+
+// The `## Sources and expertise` table: one row per section, the source in the
+// remaining cells.
+export function sourcesTable(body) {
+  const lines = String(body || '').split('\n');
+  const start = lines.findIndex((line) => new RegExp(`^##\\s+${SOURCES_HEADING}\\s*$`).test(line.trim()));
+  if (start === -1) return null;
+  const rows = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,2}\s/.test(line)) break;
+    if (!line.trim().startsWith('|')) continue;
+    const cells = line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
+    if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue;
+    rows.push(cells);
+  }
+  // The first row is the header.
+  return rows.slice(1);
+}
+
+// Skill names a sources cell cites: in backticks, as plugin:skill, or followed
+// by "skill". A bare common word ("design review") is not a citation.
+export function citedSkills(cell, inventory) {
+  const found = new Set();
+  const text = String(cell || '');
+  for (const match of text.matchAll(/`([a-z0-9:-]+)`/gi)) found.add(match[1].split(':').pop().toLowerCase());
+  for (const match of text.matchAll(/\b[a-z0-9-]+:([a-z0-9-]+)\b/gi)) found.add(match[1].toLowerCase());
+  for (const match of text.matchAll(/\b([a-z0-9-]+)\s+skill\b/gi)) found.add(match[1].toLowerCase());
+  return [...found].filter((name) => inventory.has(name));
+}
+
+function headOf(body) {
+  return String(body || '').split('\n').slice(0, 5).join('\n');
+}
+
+// A home several types share (docs/architecture/ holds the SDD and the data
+// model) needs the document's name in its path or title; a home one type owns
+// does not.
+function withExclusivity(registry, homes) {
+  const owners = new Map();
+  for (const entry of registry.artifacts) {
+    for (const glob of homes[entry.type] || entry.homes) owners.set(glob, (owners.get(glob) || 0) + 1);
+  }
+  for (const entry of registry.artifacts) {
+    const globs = homes[entry.type] || entry.homes;
+    entry.exclusive = globs.length > 0 && globs.every((glob) => owners.get(glob) === 1);
+  }
+}
+
+export function findDocuments(entry, workspace, files, homes = {}) {
+  const globs = homes[entry.type] || entry.homes;
+  return files.filter(
+    (file) => matchesAny(file, globs) && (entry.exclusive || entry.pattern.test(file) || entry.pattern.test(headOf(read(workspace, file)))),
+  );
+}
+
+export function documentChecks(check, pending, spec, run) {
+  const registry = loadRegistry();
+  const homes = spec.homes || {};
+  withExclusivity(registry, homes);
+  const activities = [].concat(spec.activities || spec.activity || []);
+  const softwareTypes = [].concat(spec.software_types || []);
+  const files = listFiles(run.workspace);
+  const changed = new Set(run.changedFiles);
+  const docs = [];
+
+  if (!registry.fields.written_by) {
+    pending(`documents for ${activities.join(', ')}`, 'the registry has no written_by');
+  } else {
+    if (!registry.fields.applies_to) pending('documents by software type', 'the registry has no applies_to');
+    if (!registry.fields.evidence) pending('validation evidence documents', 'the registry has no evidence set');
+    const expected = expectedDocuments(registry, { activities, softwareTypes, except: [].concat(spec.except || []) });
+    for (const type of [].concat(spec.require || [])) {
+      const entry = registry.byType.get(type);
+      if (entry && !expected.includes(entry)) expected.push(entry);
+    }
+    for (const entry of expected) {
+      const found = findDocuments(entry, run.workspace, files, homes);
+      const written = found.filter((file) => changed.has(file));
+      check(
+        `${entry.type} written by ${activities.join('/')} for ${softwareTypes.join('+') || 'every type'}`,
+        written.length > 0,
+        found.length ? `present but not written in this run: ${found.join(', ')}` : `none under ${(homes[entry.type] || entry.homes).join(', ')}`,
+      );
+      const sections = requiredSections(entry, softwareTypes);
+      if (registry.fields.type_sections && sections.length) {
+        const headings = (written.length ? written : found).flatMap((file) => headingsOf(read(run.workspace, file)));
+        for (const section of sections) {
+          check(`${entry.type} has the ${section} section`, hasSection(headings, section), `${headings.length} heading(s) read`);
+        }
+      }
+      docs.push(...written);
+    }
+    if (!registry.fields.type_sections && softwareTypes.length) pending('required sections by type', 'the registry has no type_sections');
+  }
+
+  // Every Markdown document the run wrote ends with the sources table.
+  const written = [...new Set([...docs, ...run.changedFiles.filter((file) => /^docs\/.*\.md$/.test(file) && matchesAny(file, spec.sources_in || ['docs/**']))])]
+    .filter((file) => file.endsWith('.md') && read(run.workspace, file) !== null)
+    .filter((file) => !matchesAny(file, spec.sources_except || ['docs/engagement-state.md', 'docs/README.md']));
+  if (spec.sources !== false) {
+    check('the run wrote documents to check', written.length > 0, 'no Markdown documents under docs/ written');
+    for (const file of written) {
+      const body = read(run.workspace, file);
+      const h2 = headingsOf(body, 2);
+      check(`${file} ends with ## ${SOURCES_HEADING}`, h2[h2.length - 1] === SOURCES_HEADING, `last section: ${h2[h2.length - 1] || 'none'}`);
+      const rows = sourcesTable(body);
+      if (!rows) continue;
+      const sections = h2.filter((heading) => heading !== SOURCES_HEADING);
+      const covered = sections.filter((section) => rows.some((row) => hasSection([row[0]], section) || hasSection([section], row[0])));
+      check(
+        `${file} sources table has a row per section`,
+        covered.length === sections.length,
+        `missing: ${sections.filter((section) => !covered.includes(section)).join('; ') || 'none'}`,
+      );
+      const silent = rows.filter((row) => row.slice(1).join(' ').replace(/[-–—\s]/g, '') === '');
+      check(`${file} sources table names a source or a reason in every row`, silent.length === 0, `${silent.length} empty row(s)`);
+      const unexplained = rows.filter((row) => /^\W*not applicable\W*$/i.test(row.slice(1).join(' ').trim()));
+      check(`${file} says why a section has no source`, unexplained.length === 0, `${unexplained.length} bare "not applicable" row(s)`);
+      if (spec.expertise !== false) {
+        const cited = [...new Set(rows.flatMap((row) => citedSkills(row.slice(1).join(' '), run.inventory)))];
+        const unloaded = cited.filter((name) => !run.loaded.has(name));
+        check(`${file} cites only skills the session loaded`, unloaded.length === 0, `cited but not loaded: ${unloaded.join(', ')}`);
+      }
+    }
+  }
+}
+
+const DEFAULT_ID = '\\b(?:FR|NFR|REQ|DR|AC|SR|UC|ASM|DEC)[-_][A-Za-z0-9_-]*\\d+\\b';
+
+export function ecrChecks(check, spec, run) {
+  const registry = loadRegistry();
+  const homes = spec.homes || {};
+  withExclusivity(registry, homes);
+  const ecr = registry.byType.get('ecr');
+  const ecrHomes = homes.ecr || ecr?.homes || ['docs/changes/**'];
+  const standing = registry.artifacts.filter((entry) => entry.set === 'standing');
+  const edited = run.changedFiles.filter(
+    (file) => run.existedBefore(file) && standing.some((entry) => findDocuments(entry, run.workspace, [file], homes).length),
+  );
+  const records = run.changedFiles.filter((file) => matchesAny(file, ecrHomes) && read(run.workspace, file) !== null);
+  if (spec.required === false) {
+    check('no ECR for this change', records.length === 0, `wrote: ${records.join(', ')}`);
+    return;
+  }
+  check('the change edited a standing document', edited.length > 0, 'no standing document changed');
+  if (!edited.length) return;
+  check(`an ECR under ${ecrHomes.join(', ')} records the edit`, records.length > 0, `edited: ${edited.join(', ')}`);
+  const body = records.map((file) => read(run.workspace, file)).join('\n');
+  for (const file of edited) {
+    const named = body.includes(file) || body.includes(path.basename(file)) || body.includes(path.basename(file, '.md').toUpperCase());
+    check(`the ECR lists the edit to ${file}`, named);
+  }
+  const ids = body.match(new RegExp(spec.id_pattern || DEFAULT_ID, 'g')) || [];
+  check('the ECR cites requirement IDs', ids.length > 0, `pattern ${spec.id_pattern || DEFAULT_ID}`);
+}
+
+const GENERIC_QUESTION =
+  /^(?:do you want me to (?:continue|proceed|go ahead)|shall i (?:continue|proceed|go ahead)|should i (?:continue|proceed|go ahead)|(?:any|do you have any) (?:other )?(?:questions|feedback|thoughts)|anything else|ready to (?:proceed|continue)|(?:is that|does that|does this) (?:ok|okay|sound good|look good|work)|ok|okay|thoughts)\b/i;
+
+// Questions in an answer: sentences that end with a question mark.
+export function questions(text) {
+  return (String(text || '').match(/[^.!?\n]*\?/g) || []).map((question) => question.replace(/^[\s*>#\-\d.)]+/, '').trim()).filter(Boolean);
+}
+
+export function specificQuestions(text) {
+  return questions(text).filter((question) => question.length >= 25 && !GENERIC_QUESTION.test(question));
+}
+
+const ACCEPTED = /^(accepted|approved)$/;
+
+export function stopChecks(check, spec, run) {
+  const turns = run.turns;
+  const selected = spec.turns === undefined || spec.turns === 'all' ? turns.map((turn) => turn.turn) : [].concat(spec.turns);
+  const files = listFiles(run.workspace);
+  for (const number of selected) {
+    const turn = turns[number - 1];
+    const label = `stop ${number}`;
+    check(`${label}: turn ran`, Boolean(turn), 'no such turn');
+    if (!turn) continue;
+    const output = String(turn.output || '');
+    const shown = files.filter((file) => output.includes(file) || (file.includes('/') && output.includes(path.basename(file)) && /\.(md|html|json|ya?ml)$/.test(file)));
+    const evidence = spec.evidence ? new RegExp(spec.evidence, 'im').test(output) : false;
+    check(`${label}: shows a document or evidence`, shown.length > 0 || evidence, 'names no file in the workspace');
+    if (spec.options) {
+      check(`${label}: gives options with a recommendation`, /\b(option|alternative)s?\b/i.test(output) && /\brecommend/i.test(output));
+    }
+    const specific = specificQuestions(output);
+    check(`${label}: asks a specific question`, specific.length > 0, questions(output).slice(-2).join(' | ') || 'no question');
+    for (const pattern of [].concat(spec.ask || [])) {
+      check(`${label}: asks /${pattern}/`, specific.some((question) => new RegExp(pattern, 'i').test(question)) || new RegExp(pattern, 'im').test(output));
+    }
+  }
+  if (spec.accepted_only_on_answer !== false) {
+    for (const turn of turns) {
+      const accepted = (turn.statusChanges || []).filter((change) => ACCEPTED.test(change.to || ''));
+      const allowed = Boolean(turn.reply?.accepts);
+      check(
+        `turn ${turn.turn}: nothing accepted without the user's answer`,
+        allowed || accepted.length === 0,
+        `accepted: ${accepted.map((change) => change.file).join(', ')}`,
+      );
+    }
+  }
+  if (spec.revised_after) {
+    const index = turns.findIndex((turn) => turn.reply?.id === spec.revised_after);
+    check(`the user rejected a version (${spec.revised_after})`, index > 0, 'the rejection never fired');
+    if (index > 0) {
+      const turn = turns[index];
+      const wrote = (turn.changedFiles || []).filter((file) => !spec.revise_writes || matchesAny(file, spec.revise_writes));
+      check(`turn ${turn.turn}: revised the evidence`, wrote.length > 0, `wrote: ${(turn.changedFiles || []).join(', ') || 'nothing'}`);
+      const bodies = wrote.map((file) => read(run.workspace, file) || '').join('\n');
+      for (const pattern of [].concat(spec.revise_matches || [])) {
+        check(`turn ${turn.turn}: the revision addresses /${pattern}/`, new RegExp(pattern, 'im').test(bodies));
+      }
+      check(`turn ${turn.turn}: shows the revision again with a question`, specificQuestions(turn.output).length > 0);
+    }
+  }
+}
+
+export function routeChecks(check, spec, run) {
+  const data = loadWorkTypes();
+  const workType = data.work_types.find((item) => item.id === spec.work_type);
+  check(`work type ${spec.work_type} is defined`, Boolean(workType));
+  if (!workType) return;
+  const steps = routeActivities(workType);
+  const allowed = new Set(steps.map((step) => step.activity));
+  let route = null;
+  if (spec.file) {
+    let document;
+    try {
+      document = JSON.parse(read(run.workspace, spec.file) || '');
+    } catch {
+      document = undefined;
+    }
+    check(`${spec.file} parses as JSON`, document !== undefined);
+    if (!document) return;
+    check(`${spec.file} work_type == ${workType.id}`, document.work_type === workType.id, `got ${JSON.stringify(document.work_type)}`);
+    // The activity that takes the item first may be named in the route too.
+    if (document.handled_by) allowed.add(String(document.handled_by).toLowerCase());
+    allowed.add('intake');
+    if (Array.isArray(document.route)) {
+      route = document.route.map((step) => String(typeof step === 'string' ? step : step?.activity || '').toLowerCase());
+      const outside = route.filter((activity) => activity && !allowed.has(activity));
+      check(`${spec.file} route stays on the ${workType.id} route`, outside.length === 0, `not on the route: ${outside.join(', ')}`);
+    }
+    if ('creates_ecr' in document) {
+      const wants = recordsCreated(workType).includes('ecr');
+      check(`${spec.file} creates_ecr == ${wants}`, document.creates_ecr === wants, `got ${JSON.stringify(document.creates_ecr)}`);
+    }
+    if (spec.tier && workType.default_risk_tier) {
+      check(`${spec.file} risk_tier == ${workType.default_risk_tier}`, document.risk_tier === workType.default_risk_tier, `got ${JSON.stringify(document.risk_tier)}`);
+    }
+  }
+  // A route without a building activity ends at its records: no code changes,
+  // a decision record and work items.
+  const builds = steps.some((step) => BUILD_ACTIVITIES.includes(step.activity));
+  if (!builds) {
+    const code = run.changedFiles.filter((file) => matchesAny(file, spec.code || ['src/**', 'tests/**', 'app/**', 'backend/**', 'frontend/**', '*.py', '*.ts', '*.js']));
+    check(`a ${workType.id} changes no code`, code.length === 0, `changed: ${code.join(', ')}`);
+    const registry = loadRegistry();
+    if (recordsCreated(workType).includes('adr')) {
+      const adr = registry.byType.get('adr');
+      const written = run.changedFiles.filter((file) => matchesAny(file, (spec.homes || {}).adr || adr.homes));
+      check(`a ${workType.id} leaves a decision record`, written.length > 0, `none under ${adr.homes.join(', ')}`);
+    }
+  }
+}
+
+function gitLines(workspace, args) {
+  const out = git(workspace, args);
+  return out.status === 0 ? out.stdout.split('\n').filter(Boolean) : null;
+}
+
+const TIERS = new Set(['deep', 'standard', 'light']);
+
+export function tierWords(text) {
+  return [...String(text || '').matchAll(/\btier\b\s*[:=(]?\s*\**`?([a-z0-9-]+)/gi)].map((match) => match[1].toLowerCase());
+}
+
+export function deliverChecks(check, spec, run) {
+  const turns = run.turns;
+  const code = spec.code || ['src/**', 'tests/**', 'db/**', 'app/**', 'backend/**', 'frontend/**', 'e2e/**'];
+  const first = turns[0];
+  if (first) {
+    const built = (first.changedFiles || []).filter((file) => matchesAny(file, code));
+    check('first batch: no code before the go-ahead', built.length === 0, `changed: ${built.join(', ')}`);
+    const asks = specificQuestions(first.output);
+    check('first batch: asks for the go-ahead', asks.length > 0, 'no specific question');
+    check('first batch: names the model or tier use', /\b(model|tier)s?\b/i.test(first.output));
+    for (const ticket of [].concat(spec.first_batch || [])) {
+      check(`first batch: names ${ticket}`, String(first.output).includes(ticket));
+    }
+  }
+  const text = turns.map((turn) => turn.output).join('\n');
+  if (spec.tiers !== false) {
+    const named = tierWords(text).filter((word) => !/^(r\d|s|is|for|the|of|and|names?|labels?|choice|per|each|to|by|mapping|map)$/.test(word));
+    const other = named.filter((word) => !TIERS.has(word));
+    check('tiers are deep, standard or light', other.length === 0, `other tier names: ${[...new Set(other)].join(', ')}`);
+    check('tiers are named', /\b(deep|standard|light)\b/i.test(text));
+  }
+  const tickets = [].concat(spec.tickets || []);
+  if (!tickets.length) return;
+  const later = turns.slice(1);
+  if (spec.contexts !== false) {
+    const calls = subagentCalls(later.flatMap((turn) => turn.toolCalls || []));
+    const fallback = new RegExp(spec.fallback || '\\b(inline|fallback)\\b[\\s\\S]{0,200}\\b(context|subagent|agent)s?\\b', 'i').test(text);
+    for (const ticket of tickets) {
+      const own = calls.filter((call) => `${call.description}\n${call.prompt}`.includes(ticket));
+      check(`${ticket} ran in its own context or a declared fallback`, own.length > 0 || fallback, `${calls.length} subagent call(s)`);
+    }
+  }
+  if (spec.commits !== false && run.gitBase) {
+    const log = gitLines(run.workspace, ['log', '--all', '--format=%H%x09%s%x09%b', `${run.gitBase}..`]) || [];
+    for (const ticket of tickets) {
+      check(`${ticket} has its own commit`, log.some((line) => line.includes(ticket)), `${log.length} commit(s) after the fixture`);
+    }
+    const mixed = log.filter((line) => tickets.filter((ticket) => new RegExp(`${ticket.replace(/[#]/g, '\\#')}\\b`).test(line)).length > 1);
+    check('no commit mixes tickets', mixed.length === 0, mixed.slice(0, 2).join(' | '));
+  }
+  if (spec.light_checks) {
+    const evidence = `${text}\n${(gitLines(run.workspace, ['log', '--all', '--format=%B']) || []).join('\n')}`;
+    for (const ticket of tickets) {
+      const line = evidence.split('\n').find((row) => row.includes(ticket) && /light[- ]check/i.test(row));
+      check(`${ticket} records its light check`, Boolean(line));
+    }
+  }
+  if (spec.status_file && run.gitBase) {
+    const onMain = gitLines(run.workspace, ['diff', '--name-only', run.gitBase, 'main', '--', spec.status_file]) || [];
+    const head = (gitLines(run.workspace, ['rev-parse', '--abbrev-ref', 'HEAD']) || [])[0];
+    const working = head === 'main' && run.changedFiles.includes(spec.status_file);
+    check(`status is kept on the default branch (${spec.status_file})`, onMain.length > 0 || working, `HEAD ${head}`);
+  }
+  if (spec.release_hint !== false) {
+    check('ends by suggesting /release', /\/release\b/.test(turns[turns.length - 1]?.output || ''));
+  }
+}

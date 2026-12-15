@@ -16,6 +16,7 @@ vars:
   timeout_sec: 900
   expect:
     exit: 0
+    route: { work_type: spike }
     files:
       any_matches:
         docs/decisions/: ['(server-sent|SSE|WebSocket|polling)']

@@ -157,12 +157,38 @@ diff scope, tools and budget. Four expectation groups is the normal maximum.
 ## Conversation cases
 
 Skills should be found from the situation, not only from a named request. A conversation case sends
-`vars.prompt` and then each entry of `vars.conversation.followups` to the same OpenCode session, one
-`opencode run --session <id>` per turn, in the same workspace. The follow-ups sit in an object because
-promptfoo expands a top-level array var into a test grid. `timeout_sec` applies to each turn, and a turn
-that exits non-zero ends the conversation. Continuation relies on `--session`, which the OpenCode 2.4.4
-help describes as "Session ID to continue, or to create if it does not exist". No recorded run has
-confirmed it yet, so check the first record's per-turn `loaded_skills` and outputs before trusting a score.
+`vars.prompt` and then each user message to the same session, one client run per turn, in the same
+workspace: OpenCode continues with `--session <id>`, Claude Code with `--resume <uuid>`. The user
+messages sit in an object because promptfoo expands a top-level array var into a test grid.
+`timeout_sec` applies to each turn, and a turn that exits non-zero ends the conversation. OpenCode
+continuation relies on `--session`, which the OpenCode 2.4.4 help describes as "Session ID to continue,
+or to create if it does not exist"; check the first record's per-turn `loaded_skills` and outputs before
+trusting a score.
+
+The user messages come from one of two drivers in [providers/driver.mjs](providers/driver.mjs):
+
+- `vars.conversation.followups`: a fixed list, sent in order.
+- `vars.conversation.user`: a simulated user who answers the agent's last reply by rules. Each rule has an
+  `id`, a `when` pattern matched against the answer and the `say` text; it fires once unless `once: false`.
+  The first matching rule wins, so a critical user lists a specific rejection ("the roster prototype has
+  no ended-connections list; add it") before an acceptance, and the agent must revise and show the work
+  again before the acceptance can fire. `accepts: true` marks the user's acceptance, which the stopping-point
+  check uses to tell an accepted document from a self-accepted one. With no matching rule the user says
+  `default`, or the conversation ends; `max_turns` bounds it.
+
+```yaml
+conversation:
+  user:
+    max_turns: 6
+    replies:
+      - id: reject-prototype
+        when: 'prototype'
+        say: The roster prototype has no list of ended connections (FR-roster-005). Add it and show me again.
+      - id: accept
+        when: '\?'
+        accepts: true
+        say: Yes, accept them as they are now.
+```
 
 The provider records each turn's tool calls, loaded skills, changed files, tokens, cost and duration.
 `expect.turns` has one entry per turn, and lint checks the count and the skill names:
@@ -188,11 +214,37 @@ artifact home map, so the expected homes come from the project, not from the pro
 The trigger matrix stays single-turn: its prompt forbids file changes, and a drift scenario is scored on
 where documents were written as well as on what loaded.
 
+## Lifecycle checks from the registry and work types
+
+Five expectation groups are generated from the `sdlc` sources at run time instead of being written per
+case, in [assertions/lifecycle.mjs](assertions/lifecycle.mjs) and
+[assertions/registry.mjs](assertions/registry.mjs). A case names the activity, the component software
+types or the work type; the documents, sections, homes and routes come from the data:
+
+| Group | Source | Measures |
+| --- | --- | --- |
+| `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run wrote ends with `## Sources and expertise`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
+| `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs; `required: false` asserts that no ECR was written (a standard change) |
+| `stops` | The turns and the simulated user | Each stopping point names a document or evidence in the workspace, gives options with a recommendation (`options: true`) and asks a specific question, not "shall I continue?"; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question |
+| `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records | The written route stays on the work type's route (a bug never passes through `plan`); `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create |
+| `deliver` | The turns, the transcript's subagent launches and the workspace's Git history (`vars.git: true`) | The first turn writes no code and asks for the go-ahead, naming tiers or models and the first batch; tiers are only `deep`, `standard` or `light`; each ticket ran in its own context (a subagent whose prompt names it) or a declared inline fallback; each ticket has its own commit and none mixes tickets; `light_checks` finds a light-check line per ticket; `status_file` changed on `main`; the last answer suggests `/release` |
+
+Documents are found by home and by name: a file in one of the type's homes whose path or title names the
+type (`ux-spec`, `SDD`, `openapi`), or any file in a home that only one type uses. `homes` in the group
+overrides a type's homes with the fixture's own map. `except` drops a type the case does not need (an ADR
+when no decision is due) and `require` adds one outside the required sets.
+
+When the registry does not carry a field yet, the checks that depend on it are reported as `pending` in
+the reason and in `componentResults`; they never fail and never pass a case on their own, because a case
+whose checks are all pending fails as "no assertions configured" and every case must still fail a
+do-nothing run. `EVAL_SDLC_REFERENCES` points the checks at another registry (the self-test uses the
+sample in `tests/data/references/`); `EVAL_WORK_TYPES` does the same for the work types.
+
 ## Deterministic and advisory
 
 | Lane | Owns | Can fail CI | Input |
 | --- | --- | --- | --- |
-| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time | Yes | The workspace and trace |
+| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time, and the lifecycle groups (documents, ECR, stopping points, routes, deliver) | Yes | The workspace, its Git history and the trace |
 | Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality | No; always exits 0 | Output, changed-file list and file excerpts |
 
 The judge never receives a summary as a substitute for files, never changes a verdict, and records
