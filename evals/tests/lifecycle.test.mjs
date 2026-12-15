@@ -394,6 +394,17 @@ test('changed behavior comes with new or changed tests', (t) => {
   assert.equal(docsOnly.pass, true, docsOnly.reason);
 });
 
+test('deliver proposes a model per tier, or says the host cannot', (t) => {
+  const workspace = tmp(t, 'deliver-tiers-');
+  const expect = { deliver: { tier_models: true, tiers: false, release_hint: false }, diff: {} };
+  const ask = (output) => run({ workspace, expect, turns: [{ turn: 1, output, changedFiles: [] }], changedFiles: [] });
+  // The trials: everything left on the host's default.
+  assert.match(ask('First batch: #11 (deep), #14 (light), all on the default model. Shall I start #11 and #14?').reason, /proposes a model per tier/);
+  const mapped = ask('First batch: #11 (deep) on Opus, #14 (light) on Haiku; reviews on Opus. Shall I start #11 and #14 with that model mapping?');
+  assert.equal(mapped.pass, true, mapped.reason);
+  assert.equal(ask('First batch: #11 (deep), #14 (light). This host cannot set a model per subagent, so both run on its default. Shall I start #11 and #14?').pass, true);
+});
+
 test('helpers: model families, models that ran and worktree paths', () => {
   assert.deepEqual(namedFamilies('Tiers run on Claude Haiku; the review on Sonnet.'), ['sonnet', 'haiku']);
   assert.deepEqual(modelsThatRan([{ usageByModel: { a: { output: 95 }, b: { output: 5 } } }]), ['a']);

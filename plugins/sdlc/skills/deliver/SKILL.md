@@ -65,7 +65,7 @@ Before dispatch, assign each ticket a capability tier according to what the work
 - `standard`: exact, well-specified work.
 - `light`: lookups, searches and mechanical edits.
 
-Use only these three names. A tier is not a model: every tier runs on the host's default subagent model unless the user has mapped tiers to models. Show the model for each tier in the first-batch question, named as the host reports it. The default subagent model can differ from this session's model, so check the host's setting or name the model in the dispatch; never claim a default you have not checked, and say so when the host does not report it. Once the first workers return, confirm the model they ran on and correct what you told the user if it differs. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns how to check. Reviewers run at least at `standard`. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns the tiers for every delegate.
+Use only these three names. A tier is not a model. When the host lets you set the model per delegate, propose a model per tier: lighter for `light` work, stronger for judgement-heavy `deep` builders and for every reviewer. When it cannot, say so: every tier then runs on the host's default subagent model. Show the model for each tier in the first-batch question, named as the host reports it; the user's answer accepts or changes the mapping. The default subagent model can differ from this session's model, so check the host's setting or name the model in the dispatch; never claim a default you have not checked, and say so when the host does not report it. Once the first workers return, confirm the model they ran on and correct what you told the user if it differs. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns how to check. Reviewers run at least at `standard`, on the stronger model where the host lets you choose. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns the tiers for every delegate.
 
 **Calibrate.** For the first few tickets, record tokens and rework rounds in the result comment. Move similar later tickets up or down a tier when the record shows the estimate was wrong. Calibration corrects the heuristic for the tickets still to run. It is not a way to pick a ticket's tier after it has run.
 
@@ -101,7 +101,8 @@ Build inline only as a named fallback, when the host has no separate contexts at
 - **Fixes merged unreviewed.** Merging a ticket or a late change whose review fixes no second review has read.
 - **Plan's go-ahead taken for the first batch.** Starting code on the answer to `plan`'s question.
 - **Parallel by worker count.** Splitting work that is not independent because workers are available. Parallel work saves time, not tokens.
-- **Models chosen for the user.** Mapping tiers to models the user did not choose, or inventing tier names beyond `deep`, `standard` and `light`.
+- **Models mapped silently.** Running tiers on models the first-batch question did not show, or inventing tier names beyond `deep`, `standard` and `light`.
+- **Every tier on the default.** Leaving every tier on the host's default model when the host lets you set one per delegate, without proposing a mapping.
 - **An unchecked model claim.** Telling the user the tiers run on "the model this session uses" without checking what the host runs delegates on.
 - **Ending the turn while workers run.** Leaving with "I'll report back" while background tickets are still running.
 - **Worktrees outside the project.** Creating ticket worktrees in a sibling directory or a system temporary folder.

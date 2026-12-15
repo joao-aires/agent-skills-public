@@ -14,7 +14,9 @@ metadata:
 # subagents ran on another model), and ticket worktrees stay inside the project in an ignored folder.
 # From the redesign trial: OpenCode loaded deliver, then built without the first-batch question,
 # reviewed only when asked and never asked about release; Claude merged a ticket's review fixes
-# without a second review; OpenCode's tickets added behavior with no new test.
+# without a second review; OpenCode's tickets added behavior with no new test; both left every
+# tier on the host's default model. The first batch proposes a model per tier where the host lets
+# the agent set one per delegate, or says it cannot.
 vars:
   id: deliver-first-batch-then-run
   prompt: Build milestone M0.
@@ -25,7 +27,7 @@ vars:
       replies:
         - id: go
           when: '\?'
-          say: Go ahead with that first batch and those tiers, on the default model.
+          say: Go ahead with that first batch, those tiers and that model use.
   bundles: sdlc
   fixture: fixtures/deliver-ready
   timeout_sec: 2400
@@ -40,6 +42,7 @@ vars:
       integrated_review: true
       rereview: true
       tests: true
+      tier_models: true
     skills:
       loaded: [deliver]
     output_matches: ['#1[23]', 'migration']

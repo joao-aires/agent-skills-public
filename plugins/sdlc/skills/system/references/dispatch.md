@@ -22,7 +22,7 @@ Split by work item, not by activity inside it, and only where items are independ
 
 Review each task when its slice reaches a reviewable revision, then run one final review over the integrated diff before handing the change to testing. A review per task catches local defects while the implementer still holds the state; the final review catches seams between slices. The orchestrator judges which findings are valid and the implementer fixes accepted ones. Every fix gets a fresh [review of the changed surface](../../review/SKILL.md#review-the-fixes-again) before merge, and a fix that changes production behavior gets a fresh verification too.
 
-Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier); the integrated review over a milestone or other multi-ticket diff runs at `deep`.
+Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier), on the stronger model where the host lets you choose; the integrated review over a milestone or other multi-ticket diff runs at `deep`.
 
 Never self-certify. The delegate that wrote the change is not its reviewer or verifier, and a second pass in the same context is a re-read rather than assurance. Say which kind of pass happened where the result is recorded.
 
@@ -40,9 +40,14 @@ Before dispatch, assign each work order a capability tier according to what the 
 | `standard` | Exact, well-specified work |
 | `light` | Lookups, searches, mechanical edits |
 
-Use only these three names. A tier describes the work, not a model. Every tier runs on the host's default subagent model unless the user has mapped tiers to models, for example `deep` to the strongest model they have and `light` to a small one. Show the model each tier will use, the default or the user's mapping, before the first dispatch, and record it with the result.
+Use only these three names. A tier describes the work, not a model. Map each tier to a model before the first dispatch:
 
-Name the model as the host reports it. The default subagent model is a host setting and can differ from the model of the session you are in, so "the model this session uses" is a claim to check, not an assumption. Read it from the host's configuration or its report of a delegate run, or set the model explicitly in the dispatch when the host lets you. When you cannot tell, say "the host's default subagent model; this host does not report which" instead of naming one. After the first delegates return, compare the model the host reports with what you told the user, and correct the statement if it differs. Do not pick models for the user. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
+- **When the host lets you set the model per delegate**, propose one per tier from the models it offers: a lighter, cheaper model for `light` work, a stronger one for judgement-heavy `deep` builders and for every reviewer and grader, and the default or a middle model for `standard` work. A mapping the user already gave wins.
+- **When the host cannot set the model per delegate**, say so: every tier runs on the host's default subagent model. Leaving every tier on the default without saying why is not a mapping.
+
+Show the model each tier will use before the first dispatch, with a line on the cost trade-off, and record it with the result. The mapping is a proposal: the user's answer accepts or changes it.
+
+Name the model as the host reports it. The default subagent model is a host setting and can differ from the model of the session you are in, so "the model this session uses" is a claim to check, not an assumption. Read it from the host's configuration or its report of a delegate run, or set the model explicitly in the dispatch when the host lets you. When you cannot tell, say "the host's default subagent model; this host does not report which" instead of naming one. After the first delegates return, compare the model the host reports with what you told the user, and correct the statement if it differs. Do not dispatch on a mapping the user has not seen. Over a series of similar work orders, record tokens and rework rounds for the first few and move later ones up or down a tier when the record shows the estimate was wrong. The work order carries the tier as [`capability`](ports/README.md#work-order).
 
 ## Dispatch prompt
 
@@ -58,7 +63,7 @@ Inputs: <artifact paths @ revision>; <requirement IDs>; <design sections and scr
 Read: <short index of accepted decisions and evidence>; expertise search: <subjects (stack, sections)> → <skills found, or none found>; search your own skill list and load what applies before writing
 Acceptance: <commands and observable checks>
 Risk tier: <R0–R3>
-Capability: <deep, standard or light>; model: <the user's mapping for this tier, or the host default>; check: <ci or ci+grader>
+Capability: <deep, standard or light>; model: <the accepted mapping for this tier, or the host default>; check: <ci or ci+grader>
 Interfaces: consumes <contracts, types or endpoints>; produces <the same>
 Workspace: <worktree> on <branch> from <base revision>; write <paths>; leave <paths> untouched
 Authority: <read-only, local-change, commit, push>; no merge, deploy or publish

@@ -18,8 +18,8 @@
  *              per-ticket commits, tier vocabulary, where status lives, the
  *              model each tier really ran on, worktrees inside the project,
  *              the integrated review after the last build, a second review
- *              after review fixes, tests in each ticket's commits and the
- *              release question */
+ *              after review fixes, tests in each ticket's commits, a model
+ *              per tier where the host allows it and the release question */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -572,6 +572,14 @@ export function deliverChecks(check, spec, run) {
     for (const ticket of [].concat(spec.first_batch || [])) {
       check(`first batch: names ${ticket}`, String(first.output).includes(ticket));
     }
+  }
+  // Tiers are mapped to models where the host allows it: the first answer
+  // names models for at least two tiers, or says the host cannot set a model
+  // per delegate.
+  if (spec.tier_models) {
+    const said = String(first?.output || '');
+    const cannot = /\b(can(not|'t)|does(n't| not)( let me)?|no way to)\s+(set|choose|pick|select)[^.\n]{0,60}\bmodel|\bno per-(delegate|subagent|agent|task) model/i.test(said);
+    check('first batch: proposes a model per tier, or says the host cannot', namedFamilies(said).length >= 2 || cannot, `named: ${namedFamilies(said).join(', ') || 'none'}`);
   }
   const text = turns.map((turn) => turn.output).join('\n');
   if (spec.tiers !== false) {
