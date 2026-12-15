@@ -109,7 +109,12 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
       if (!skills.has(name)) errors.push(`${where}: unknown skill ${name}`);
     }
   }
-  if (data?.vars?.judge && !String(data.vars.judge.rubric || '').trim()) errors.push(`${where}: judge.rubric is required when judge is set`);
+  const judge = data?.vars?.judge;
+  if (judge && !String(judge.rubric || '').trim()) errors.push(`${where}: judge.rubric is required when judge is set`);
+  if (judge?.decisions && !judge.decisions.direction && !judge.decisions.standards && !judge.decisions.constraints) {
+    errors.push(`${where}: judge.decisions needs direction, standards or constraints files`);
+  }
+  if (judge?.screenshots && !judge.screenshots.start && !judge.screenshots.url) errors.push(`${where}: judge.screenshots needs start or url`);
   const assertions = [].concat(data?.assert || []);
   if (!assertions.some((item) => item?.value === 'file://assertions/contract.mjs')) {
     errors.push(`${where}: must use assertions/contract.mjs`);

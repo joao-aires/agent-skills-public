@@ -245,11 +245,21 @@ sample in `tests/data/references/`); `EVAL_WORK_TYPES` does the same for the wor
 | Lane | Owns | Can fail CI | Input |
 | --- | --- | --- | --- |
 | Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time, and the lifecycle groups (documents, ECR, stopping points, routes, deliver) | Yes | The workspace, its Git history and the trace |
-| Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality | No; always exits 0 | Output, changed-file list and file excerpts |
+| Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality; decisions against direction, standards and constraints; app quality from screenshots | No; always exits 0 | Output, changed-file list, file excerpts, the named project files and screenshots |
 
 The judge never receives a summary as a substitute for files, never changes a verdict, and records
-`{"status":"unavailable"}` when the judge model is missing or does not answer. It is not in `eval:pr`.
-Do not put correctness, policy or authorization decisions in the judge; assert them on disk.
+`{"status":"unavailable"}` with the reason when the judge model, Playwright or the application is missing.
+It is not in `eval:pr`. Do not put correctness, policy or authorization decisions in the judge; assert them
+on disk. Besides `rubric`, a case's `judge` may ask for two more grades, each kept under its own key in the
+record's `judge` entry:
+
+| Key | Grade | Needs |
+| --- | --- | --- |
+| `decisions` | Each decision the agent took or recommended, graded `consistent`, `inconsistent` or `unsupported` against the files listed under `direction`, `standards` and `constraints`; each decision listed in `user_owned` checked for whether it was escalated with options instead of taken | A judge model |
+| `screenshots` | The running application, started with `start` in the recorded workspace and captured at `url` + each of `paths` with the Playwright CLI, compared with the files under `compare` (the UX specification or prototype) | Playwright with Chromium, the workspace still on disk, and Claude Code as the judge client (`CLAUDE_JUDGE_MODEL`), which reads the images |
+
+The judge runs through OpenCode (`OPENCODE_JUDGE_MODEL`) by default, or Claude Code with
+`EVAL_JUDGE_PROVIDER=claude-code` and `CLAUDE_JUDGE_MODEL`. Screenshots go under `.runs/<run>/screens/`.
 
 ## Providers
 

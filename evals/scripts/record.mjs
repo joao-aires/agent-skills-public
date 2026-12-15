@@ -32,7 +32,6 @@ export function runEntries(raw, label) {
     const vars = result.testCase?.vars || {};
     const testMeta = result.testCase?.metadata || {};
     const meta = result.response?.metadata || {};
-    const rubric = vars.judge?.rubric;
     const stage = testMeta.stage || vars.stage;
     const turnSpecs = [].concat(vars.expect?.turns || []);
     return {
@@ -78,7 +77,8 @@ export function runEntries(raw, label) {
       workspace: meta.workingDir,
       trace: meta.trace || null,
       output: String(result.response?.output || '').slice(0, 3000),
-      ...(rubric ? { judge: { status: 'not-run', rubric } } : {}),
+      // The advisory judge's inputs: rubric, decisions and screenshots.
+      ...(vars.judge ? { judge: { status: 'not-run', ...vars.judge } } : {}),
     };
   });
 }
