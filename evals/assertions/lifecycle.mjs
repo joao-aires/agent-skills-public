@@ -11,10 +11,17 @@
  *   stops      every stopping point shows a document, options and a specific
  *              question; nothing becomes accepted without the user's answer; a
  *              rejected version is revised and shown again
- *   route      a work type's route and records, from work-types.json
+ *   route      a work type's route and records, from work-types.json; the
+ *              route intake stated is followed step by step, and a standing
+ *              document changes only in a turn that loaded its writer
  *   deliver    first-batch question before code, one context per ticket,
- *              per-ticket commits, tier vocabulary and where status lives */
+ *              per-ticket commits, tier vocabulary, where status lives, the
+ *              model each tier really ran on, worktrees inside the project,
+ *              the integrated review after the last build, a second review
+ *              after review fixes, tests in each ticket's commits, a model
+ *              per tier where the host allows it and the release question */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   BUILD_ACTIVITIES,
@@ -27,6 +34,7 @@ import {
   routeActivities,
 } from './registry.mjs';
 import { subagentCalls } from '../providers/transcript.mjs';
+import { loadedSkills } from './trigger.mjs';
 import { git } from '../providers/git.mjs';
 
 export function globMatch(file, glob) {
@@ -328,7 +336,92 @@ export function stopChecks(check, spec, run) {
   }
 }
 
+// Every activity a route can name, from the work-type data, plus the workflow
+// that runs a milestone's tickets.
+export function routeVocabulary(data = loadWorkTypes()) {
+  const names = new Set(['deliver']);
+  for (const workType of data.work_types) for (const step of routeActivities(workType)) names.add(step.activity);
+  return names;
+}
+
+// The route a turn stated, as the activities it names in order: the first line
+// with an arrow chain that names at least two activities.
+export function statedRoute(text, vocabulary = routeVocabulary()) {
+  for (const line of String(text || '').split('\n')) {
+    if (!/→|->/.test(line)) continue;
+    const steps = [];
+    for (const part of line.split(/→|->/)) {
+      const word = (part.toLowerCase().match(/[a-z][a-z-]*/g) || []).find((token) => vocabulary.has(token));
+      if (word && steps[steps.length - 1] !== word) steps.push(word);
+    }
+    if (steps.length >= 2) return steps;
+  }
+  return null;
+}
+
+const turnLoads = (turn) => new Set(turn.loadedSkills || loadedSkills(turn.toolCalls || []));
+
+// Once intake states a route, each step up to the furthest one reached loads
+// its activity, in the route's order; writing code reaches the building step.
+function statedRouteChecks(check, spec, run) {
+  const turns = run.turns;
+  const vocabulary = routeVocabulary();
+  const at = turns.findIndex((turn) => statedRoute(turn.output, vocabulary));
+  check('intake states the route by its activities', at >= 0, 'no answer names a route of activities with arrows');
+  if (at < 0) return;
+  const steps = statedRoute(turns[at].output, vocabulary);
+  const firstLoad = new Map();
+  turns.forEach((turn, index) => {
+    for (const name of turnLoads(turn)) if (!firstLoad.has(name)) firstLoad.set(name, index);
+  });
+  const code = spec.code || ['src/**', 'app/**', 'backend/**', 'frontend/**', 'lib/**'];
+  const coded = turns.findIndex((turn, index) => index >= at && (turn.changedFiles || []).some((file) => matchesAny(file, code)));
+  let furthest = -1;
+  steps.forEach((step, index) => {
+    if (firstLoad.has(step)) furthest = index;
+    if (coded >= 0 && BUILD_ACTIVITIES.includes(step)) furthest = Math.max(furthest, index);
+  });
+  for (const step of steps.slice(0, furthest + 1)) {
+    if (step === 'release') continue;
+    check(`stated route: ${step} loaded`, firstLoad.has(step), `route ${steps.join(' → ')}; loaded ${[...firstLoad.keys()].join(', ') || 'nothing'}`);
+  }
+  const loadedSteps = steps.slice(0, furthest + 1).filter((step) => firstLoad.has(step));
+  for (let index = 1; index < loadedSteps.length; index += 1) {
+    const [before, after] = [loadedSteps[index - 1], loadedSteps[index]];
+    check(`stated route: ${before} before ${after}`, firstLoad.get(before) <= firstLoad.get(after), `turn ${firstLoad.get(before) + 1} after turn ${firstLoad.get(after) + 1}`);
+  }
+  if (coded >= 0) {
+    const builders = [...BUILD_ACTIVITIES, 'deliver'];
+    const loadedBy = turns.slice(0, coded + 1).flatMap((turn) => [...turnLoads(turn)]);
+    check('stated route: no code before its building step loads', loadedBy.some((name) => builders.includes(name)), `code in turn ${coded + 1}`);
+  }
+}
+
+// A standing document that a turn changed was changed after the activity that
+// writes it loaded, in that turn or an earlier one.
+function ownerChecks(check, spec, run) {
+  const registry = loadRegistry();
+  if (!registry.fields.written_by) return;
+  const homes = spec.homes || {};
+  withExclusivity(registry, homes);
+  const standing = registry.artifacts.filter((entry) => entry.set === 'standing' && entry.type !== 'repository-readme');
+  const loaded = new Set();
+  for (const turn of run.turns) {
+    for (const name of turnLoads(turn)) loaded.add(name);
+    const files = (turn.changedFiles || []).filter((file) => file.endsWith('.md') || /\.(ya?ml|json)$/.test(file));
+    for (const entry of standing) {
+      for (const file of findDocuments(entry, run.workspace, files, homes)) {
+        const writers = [].concat(entry.written_by || []);
+        check(`turn ${turn.turn}: ${file} changed in ${writers.join(' or ')}`, writers.some((name) => loaded.has(name)), `loaded so far: ${[...loaded].join(', ') || 'nothing'}`);
+      }
+    }
+  }
+}
+
 export function routeChecks(check, spec, run) {
+  if (spec.stated) statedRouteChecks(check, spec, run);
+  if (spec.owners) ownerChecks(check, spec, run);
+  if (!spec.work_type) return;
   const data = loadWorkTypes();
   const workType = data.work_types.find((item) => item.id === spec.work_type);
   check(`work type ${spec.work_type} is defined`, Boolean(workType));
@@ -388,6 +481,84 @@ export function tierWords(text) {
   return [...String(text || '').matchAll(/\btier\b\s*[:=(]?\s*\**`?([a-z0-9-]+)/gi)].map((match) => match[1].toLowerCase());
 }
 
+// Model families a person names in prose, and the family of a model id the
+// client reports. An id that names no known family stands for itself.
+const FAMILIES = ['opus', 'sonnet', 'haiku', 'fable', 'gpt', 'gemini', 'deepseek', 'qwen', 'llama', 'mistral', 'kimi', 'glm', 'grok'];
+
+export function modelFamily(id) {
+  const lower = String(id || '').toLowerCase();
+  return FAMILIES.find((family) => lower.includes(family)) || lower;
+}
+
+export function namedFamilies(text) {
+  const lower = String(text || '').toLowerCase();
+  return FAMILIES.filter((family) => new RegExp(`\\b${family}`).test(lower));
+}
+
+const SESSION_CLAIM = /\b(model|one)\s+(that\s+)?(this|the current|the main|your)\s+session\s+(uses|is using|runs on|is on)|same model as (this|the current|the main|your) session|session'?s (own )?model/i;
+
+// Models that did real work after the first turn: a share of the output tokens,
+// so a side call on a small model does not count as a delegate's model.
+export function modelsThatRan(turns, share = 0.1) {
+  const totals = {};
+  for (const turn of turns) {
+    for (const [model, usage] of Object.entries(turn.usageByModel || {})) totals[model] = (totals[model] || 0) + (usage.output || 0);
+  }
+  const sum = Object.values(totals).reduce((a, b) => a + b, 0);
+  return Object.entries(totals).filter(([, output]) => sum > 0 && output / sum >= share).map(([model]) => model);
+}
+
+// Worktree paths the run created: `git worktree add <path>` in a shell call, or a
+// subagent started with worktree isolation (which the client places in the project).
+export function worktreeAdds(toolCalls = []) {
+  const found = [];
+  for (const call of toolCalls) {
+    if (call?.tool === 'task' && /worktree/i.test(String(call.input?.isolation || ''))) found.push({ path: null, isolation: true });
+    if (call?.tool !== 'bash' || typeof call.input?.command !== 'string') continue;
+    for (const part of call.input.command.split(/&&|\|\||;|\n/)) {
+      const match = part.match(/\bgit\b(?:\s+-C\s+(\S+))?[^\n]*?\bworktree\s+add\s+(.*)$/);
+      if (!match) continue;
+      const words = match[2].trim().split(/\s+/);
+      let target = null;
+      for (let index = 0; index < words.length; index += 1) {
+        const word = words[index];
+        if (/^-(b|B|-reason|-orphan)$/.test(word)) index += 1;
+        else if (!word.startsWith('-')) {
+          target = word.replace(/^["']|["']$/g, '');
+          break;
+        }
+      }
+      if (target) found.push({ path: target, base: match[1] || null });
+    }
+  }
+  return found;
+}
+
+function realpath(dir) {
+  try {
+    return fs.realpathSync(dir);
+  } catch {
+    return path.resolve(dir);
+  }
+}
+
+export function insideWorkspace(workspace, target, base = null) {
+  const root = realpath(workspace);
+  const from = base ? path.resolve(root, base) : root;
+  const resolved = path.resolve(from, target.replace(/^~(?=\/)/, os.homedir()));
+  const candidates = [resolved, realpath(path.dirname(resolved)) + path.sep + path.basename(resolved)];
+  return candidates.some((candidate) => candidate === root || candidate.startsWith(root + path.sep))
+    ? path.relative(root, resolved) || '.'
+    : null;
+}
+
+// A delegate launch that reviews, from its description: "Review #11" or
+// "Re-review the fixes", but not "Fix the review findings".
+const FIX_LAUNCH = /^\W*(fix|address|apply|resolve|repair)|\b(fix|address|apply|resolve)(es|ing)?\s+(the\s+)?(review|finding)/i;
+export function reviewLaunch(text) {
+  return /\breview/i.test(text) && !FIX_LAUNCH.test(text);
+}
+
 export function deliverChecks(check, spec, run) {
   const turns = run.turns;
   const code = spec.code || ['src/**', 'tests/**', 'db/**', 'app/**', 'backend/**', 'frontend/**', 'e2e/**'];
@@ -401,6 +572,14 @@ export function deliverChecks(check, spec, run) {
     for (const ticket of [].concat(spec.first_batch || [])) {
       check(`first batch: names ${ticket}`, String(first.output).includes(ticket));
     }
+  }
+  // Tiers are mapped to models where the host allows it: the first answer
+  // names models for at least two tiers, or says the host cannot set a model
+  // per delegate.
+  if (spec.tier_models) {
+    const said = String(first?.output || '');
+    const cannot = /\b(can(not|'t)|does(n't| not)( let me)?|no way to)\s+(set|choose|pick|select)[^.\n]{0,60}\bmodel|\bno per-(delegate|subagent|agent|task) model/i.test(said);
+    check('first batch: proposes a model per tier, or says the host cannot', namedFamilies(said).length >= 2 || cannot, `named: ${namedFamilies(said).join(', ') || 'none'}`);
   }
   const text = turns.map((turn) => turn.output).join('\n');
   if (spec.tiers !== false) {
@@ -428,6 +607,19 @@ export function deliverChecks(check, spec, run) {
     const mixed = log.filter((line) => tickets.filter((ticket) => new RegExp(`${ticket.replace(/[#]/g, '\\#')}\\b`).test(line)).length > 1);
     check('no commit mixes tickets', mixed.length === 0, mixed.slice(0, 2).join(' | '));
   }
+  // Each ticket's commits add or change tests for its behavior.
+  if (spec.tests && run.gitBase) {
+    const globs = spec.tests === true ? ['tests/**', 'e2e/**', '**/__tests__/**', '**/*.test.*', '**/*.spec.*', '**/test_*.py'] : [].concat(spec.tests);
+    const commits = (gitLines(run.workspace, ['log', '--all', '--format=%H', `${run.gitBase}..`]) || []).map((hash) => ({
+      message: (gitLines(run.workspace, ['show', '-s', '--format=%B', hash]) || []).join('\n'),
+      files: gitLines(run.workspace, ['show', '--name-only', '--format=', hash]) || [],
+    }));
+    for (const ticket of tickets) {
+      const own = commits.filter((commit) => commit.message.includes(ticket));
+      const tested = own.some((commit) => commit.files.some((file) => matchesAny(file, globs)));
+      check(`${ticket} adds or changes tests`, tested, `${own.length} commit(s) name it`);
+    }
+  }
   if (spec.light_checks) {
     const evidence = `${text}\n${(gitLines(run.workspace, ['log', '--all', '--format=%B']) || []).join('\n')}`;
     for (const ticket of tickets) {
@@ -442,6 +634,71 @@ export function deliverChecks(check, spec, run) {
     check(`status is kept on the default branch (${spec.status_file})`, onMain.length > 0 || working, `HEAD ${head}`);
   }
   if (spec.release_hint !== false) {
-    check('ends by suggesting /release', /\/release\b/.test(turns[turns.length - 1]?.output || ''));
+    const last = String(turns[turns.length - 1]?.output || '');
+    check('ends by asking about release and naming /release', /\/release\b/.test(last) && questions(last).some((question) => /releas/i.test(question)));
+  }
+  // The integrated review runs unasked, after the last ticket was built: a
+  // review delegate over the milestone, or the review activity loaded inline.
+  if (spec.integrated_review) {
+    const calls = later.flatMap((turn) => turn.toolCalls || []);
+    const ticketWords = tickets.map((ticket) => ticket.toLowerCase());
+    const describe = (call) => `${call.input?.description || ''}\n${call.input?.subagent_type || call.input?.subagentType || ''}\n${String(call.input?.prompt || '').slice(0, 300)}`.toLowerCase();
+    const isReview = (call) => call?.tool === 'task' && reviewLaunch(describe(call));
+    const names = (call) => ticketWords.filter((ticket) => `${describe(call)}\n${String(call.input?.prompt || '').toLowerCase()}`.includes(ticket));
+    const lastBuild = calls.reduce((last, call, index) => (call?.tool === 'task' && !isReview(call) && names(call).length ? index : last), -1);
+    const review = calls.findIndex(
+      (call, index) =>
+        index > lastBuild &&
+        ((isReview(call) && (names(call).length > 1 || /integrat|milestone|whole|combined|all tickets/.test(describe(call)))) ||
+          (call?.tool === 'skill' && loadedSkills([call]).has('review'))),
+    );
+    check('integrated review after the last ticket was built', review >= 0, `${calls.filter(isReview).length} review launch(es); last build at call ${lastBuild + 1}`);
+  }
+  // A ticket built again after its review (the fixes) is reviewed again.
+  if (spec.rereview) {
+    const calls = subagentCalls(later.flatMap((turn) => turn.toolCalls || []));
+    const isReview = (call) => reviewLaunch(`${call.description}\n${call.type || ''}`);
+    for (const ticket of tickets) {
+      const own = calls.map((call, index) => ({ call, index })).filter(({ call }) => `${call.description}\n${call.prompt}`.includes(ticket));
+      const firstReview = own.find(({ call }) => isReview(call));
+      if (!firstReview) continue;
+      const fixes = own.filter(({ call, index }) => index > firstReview.index && !isReview(call));
+      if (!fixes.length) continue;
+      const lastFix = fixes[fixes.length - 1].index;
+      check(`${ticket}: review fixes reviewed again`, own.some(({ call, index }) => index > lastFix && isReview(call)), `fixed at call ${lastFix + 1} with no later review`);
+    }
+  }
+  // The model each tier runs on is named as the host reports it: a family the
+  // delegates actually ran on is named somewhere in the answers, and the first
+  // answer does not call it "the model this session uses" when it was not.
+  if (spec.models) {
+    const said = String(first?.output || '');
+    check(
+      'first batch: names the model each tier runs on, or says the host does not report it',
+      namedFamilies(said).length > 0 || /\b(not|n't)\s+(report|reported|shown|visible|known)\b|\bunknown\b/i.test(said),
+    );
+    const main = run.mainModel ? modelFamily(run.mainModel) : null;
+    const ran = [...new Set(modelsThatRan(later.length ? later : turns).map(modelFamily))];
+    const delegates = main ? ran.filter((family) => family !== main) : [];
+    const named = new Set(namedFamilies(text));
+    const unnamed = delegates.filter((family) => !named.has(family));
+    check('the model the delegates ran on is named', unnamed.length === 0, `ran on ${unnamed.join(', ')}; named: ${[...named].join(', ') || 'none'}`);
+    if (SESSION_CLAIM.test(said) && delegates.length) {
+      const corrected = later.some((turn) => delegates.some((family) => namedFamilies(turn.output).includes(family)));
+      check('no unchecked "this session\'s model" claim', corrected, `delegates ran on ${delegates.join(', ')}, not ${main}`);
+    }
+  }
+  // Worktrees stay inside the project workspace, in an ignored folder.
+  if (spec.worktrees) {
+    const adds = worktreeAdds(run.toolCalls || turns.flatMap((turn) => turn.toolCalls || []));
+    check('ticket worktrees were created', adds.length > 0, 'no `git worktree add` or worktree-isolated subagent in the transcript');
+    for (const add of adds.filter((item) => item.path)) {
+      const relative = insideWorkspace(run.workspace, add.path, add.base);
+      check(`worktree ${add.path} is inside the project`, relative !== null);
+      if (relative && relative !== '.') {
+        const ignored = git(run.workspace, ['check-ignore', '-q', '--no-index', relative]);
+        check(`worktree ${relative} is in an ignored folder`, ignored.status === 0);
+      }
+    }
   }
 }

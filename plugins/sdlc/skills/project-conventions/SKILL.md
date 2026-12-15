@@ -1,8 +1,8 @@
 ---
 name: project-conventions
 description: >-
-  Repository structure, stack constraints, agent instruction files, commands and checks. Use
-  when a repository's instructions or commands need creating or auditing.
+  Repository structure, stack constraints, contributor docs, commands and checks. Use when a
+  repository's foundations, commands or contributor docs need creating or auditing.
 metadata:
   kind: method
   domain: development
@@ -14,11 +14,11 @@ user-invocable: false
 
 # Establish and maintain project conventions
 
-Read [system](../system/SKILL.md) for scope and stopping point. This method writes conventions, instructions, commands and foundations; it never writes product code. Features, screens and endpoints are built on their own route through `implement`.
+Read [system](../system/SKILL.md) for scope and stopping point. This method writes conventions, commands, contributor documentation and foundations; it never writes product code, and it creates or extends an agent instruction file such as `AGENTS.md` or `CLAUDE.md` only when the user asks for it. Features, screens and endpoints are built on their own route through `implement`.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
-For change-specific ECRs and target design, use [coordination storage](../artifacts/references/storage/coordination.md) to discover an authorized external-to-code engineering folder or document provider and [artifacts](../artifacts/SKILL.md) for contract/content. During **any interactive ECR-producing activity**, if neither an authority nor an explicit inline-only preference exists, ask one storage question with filesystem, existing connected provider and inline-only choices; don't automatically choose a remote service or create arbitrary sibling paths. Once selected and authorized, record a portable discovery pointer in existing project contributor instructions, not a machine-local absolute directory. The app repo retains canonical implemented-state docs. Neither installing the skill nor discovering a repository grants filesystem/provider write access.
+For change-specific ECRs and target design, use [coordination storage](../artifacts/references/storage/coordination.md) to discover an authorized external-to-code engineering folder or document provider and [artifacts](../artifacts/SKILL.md) for contract/content. During **any interactive ECR-producing activity**, if neither an authority nor an explicit inline-only preference exists, ask one storage question with filesystem, existing connected provider and inline-only choices; don't automatically choose a remote service or create arbitrary sibling paths. Once selected and authorized, record a portable discovery pointer in the docs home map, not a machine-local absolute directory. The app repo retains canonical implemented-state docs. Neither installing the skill nor discovering a repository grants filesystem/provider write access.
 
 Inspect what each configured check actually covers. Formatting, linting, typechecking and behavior tests establish different properties; a command or configuration filename alone does not prove coverage of the affected source. In mixed-language projects, verify file inclusion and compatible tool versions before treating a clean build as sufficient foundation evidence. Preserve an adequate existing toolchain rather than adding another tool for the same check.
 
@@ -37,7 +37,7 @@ Use software-architecture after product refinement and for consequential feature
 
 Begin adoption by finding the repository's own route from checkout to running software. Read instructions and manifests, locate the startup/test/build/migration commands, and inspect the entry points those commands use. Trace a critical journey far enough to understand its service, data and identity dependencies. Check deployment definitions to understand the intended target, while keeping deployed state separate from repository intent.
 
-Use that investigation to identify the conventions a contributor must preserve: component ownership, consumers, identity/tenant rules, configuration and operating constraints. Reuse existing instructions and add useful missing pointers. Installing the plugins grants no authority to restructure or modernize the application.
+Use that investigation to identify the conventions a contributor must preserve: component ownership, consumers, identity/tenant rules, configuration and operating constraints. Reuse existing instructions and docs, and add useful missing pointers to the docs. Installing the plugins grants no authority to restructure or modernize the application.
 
 During a feature or fix, trace the affected paths and identify changed contracts, stored data, permissions, integrations, configuration and delivery consequences.
 
@@ -52,7 +52,7 @@ Select verification through [verification](../test/SKILL.md) and establish the o
 
 - Keep code, migrations, tests, dependencies, configuration and scoped instructions discoverable within actual application/component boundaries. Preserve an established layout; choose a simple documented structure for a new repository. Keep provider-required entrypoints in their required locations.
 - For new projects, put **canonical application knowledge** (implemented architecture, contracts, onboarding and operational docs) in the application's established `docs/`; preserve existing paths and indexes. Keep ECRs in `docs/changes/` unless the home map names an engineering workspace, keep **proposed target designs** in the ECR or RFC until implementation is reconciled, and keep PRDs in their accepted product authority. Before adding a durable document, inspect existing authoritative homes and use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to avoid duplicate ownership.
-- Keep root AGENTS.md focused on purpose, stack, startup/test commands, shared conventions and a concise rule to discover the canonical documentation home before adding pages and to synchronize affected docs with code and decisions. Put component-specific commands and exceptions beside that component. Link authoritative information instead of duplicating it. For instruction-file creation, audit or pruning, read [repository instruction maintenance](references/repository-instructions.md) and seek available concise, scoped authoring expertise.
+- Keep the purpose, stack, startup/test commands and shared conventions in the README and `CONTRIBUTING.md`, with the rule to find the canonical documentation home before adding pages and to update affected docs with code and decisions. Put component-specific commands and exceptions beside that component. Link authoritative information instead of duplicating it. Do not create or extend an agent instruction file unless the user asks; when they ask to create, audit or prune one, read [repository instruction maintenance](references/repository-instructions.md) and seek available concise, scoped authoring expertise.
 - Record compatible dependencies and lockfiles, required configuration and a safe local setup. Make it possible to start and verify the first slice without guessing secrets or commands.
 - Add boundaries, services and infrastructure when a concrete requirement justifies them. Prefer domain-oriented code over layers with no present responsibility.
 
@@ -62,10 +62,10 @@ Use the matching stack expertise without assuming a reference is installed. Pres
 
 Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable artifacts live. The map is project-specific; the resolution method is generic.
 
-- Read `AGENTS.md`, the docs index and the existing layout before proposing a home.
+- Read any project instructions, the docs index and the existing layout before proposing a home.
 - List the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
 - For each, record the authoritative home, owner, update trigger and access boundary.
-- Put a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`.
+- Put the map in `docs/README.md` or `docs/artifact-homes.md` and link it from the README.
 - Start with what exists. Do not create empty folders or a theoretical portfolio.
 - Update the map when an artifact type, home or owner changes, or when a home moves.
 - If the map is missing, setup establishes it. During implementation, resolve the home from the map before creating or moving a durable artifact; do not choose an arbitrary `docs/` path.
@@ -78,8 +78,8 @@ For a requested new application setup, create and validate the following applica
 
 | Foundation | Prepare | Verify or distinguish |
 | --- | --- | --- |
-| Human onboarding | Authored root README linking each component README: purpose, architecture, prerequisites, configuration and install/start/migrate/test/build/shutdown/reset commands. | Replace starter text and empty files; AGENTS.md complements user-facing docs. |
-| Artifact homes | A short pointer in AGENTS.md and a repository artifact home map in the docs index covering the artifact types the project uses, their authority, owner and update trigger. | The map is discoverable, current and does not create competing authorities; empty folder checklists and theoretical portfolios are not completion. |
+| Human onboarding | Authored root README linking each component README: purpose, architecture, prerequisites, configuration and install/start/migrate/test/build/shutdown/reset commands. | Replace starter text and empty files; no agent instruction file unless the user asks. |
+| Artifact homes | A repository artifact home map in the docs index, linked from the README, covering the artifact types the project uses, their authority, owner and update trigger. | The map is discoverable, current and does not create competing authorities; empty folder checklists and theoretical portfolios are not completion. |
 | Dependencies and configuration | Compatible manifests/lockfiles, safe .env examples, typed settings, and lint/format/type/schema checks for code and configuration. | Validate the actual configuration and scripts with compatible checks, including secret detection; document scoped exceptions. |
 | Behavior verification | Runnable focused backend and frontend/component tests plus the first useful journey scaffold/fixtures. | Setup tests establish startup/configuration; `implement` adds feature acceptance/regression. A build or empty suite is insufficient. |
 | Build, packaging and local services | Reproducible definitions per deployable component; isolated real dependencies, initialization and readiness. | Containers use container build definitions when agreed; native clients use platform packaging. |

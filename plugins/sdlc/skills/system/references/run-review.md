@@ -25,7 +25,7 @@ Start from the records, not from memory: the [work order](ports/README.md#work-o
 
 | Cause | Signal | Change |
 | --- | --- | --- |
-| Missing or wrong context | The work order lacked an input, named a stale revision or had vague acceptance; a project document was missing or contradictory | Context fix: correct the work order or its template, the standing document, the project's `AGENTS.md` or the artifact home map |
+| Missing or wrong context | The work order lacked an input, named a stale revision or had vague acceptance; a project document was missing or contradictory | Context fix: correct the work order or its template, the standing document, the project's documentation or the artifact home map |
 | Wrong or missing guidance | The skill said the wrong thing, said nothing about the situation, or two skills disagreed | Skill change in the owning skill, with the reasoning, through the collection's contribution process |
 | Guidance ignored | The skill covered the case and the run did not follow it | Eval case first: reproduce it and measure how often it happens before rewording the skill |
 | Missing host control | The run could do something its grant did not allow, or two runs wrote the same files | Host fix: lease, credentials, workspace isolation or review gate |

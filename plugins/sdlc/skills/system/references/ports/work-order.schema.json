@@ -122,7 +122,7 @@
     },
     "capability": {
       "title": "Capability tier",
-      "description": "The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: every tier runs on the host's default subagent model unless the user mapped tiers to models.",
+      "description": "The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: where the host lets the dispatcher set a model per delegate, it proposes one per tier and the user accepts or changes the mapping; otherwise every tier runs on the host's default subagent model.",
       "oneOf": [
         {"const": "deep", "description": "Judgement, gate-deciding or high-risk work"},
         {"const": "standard", "description": "Exact, well-specified work"},

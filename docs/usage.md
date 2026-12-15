@@ -14,7 +14,7 @@ This page walks through eight common situations, from the largest piece of work 
    ```
 
    [Installation](installation.md) covers Codex, VS Code and other clients.
-2. **Run `/sdlc:setup`** once in your repository. It checks that the build and test commands work and writes the artifact home map: where each document lives in this project. Only you can start `setup`; the agent never runs it on its own.
+2. **Run `/sdlc:setup`** once in your repository, or ask the agent to set it up. It checks that the build and test commands work and writes the artifact home map, where each document lives in this project, into the project's docs. It writes no `AGENTS.md` or `CLAUDE.md`. Your next request, even in the same session, starts at `intake`, which states the route before any code.
 3. **Talk to your coding agent** in plain language. You do not need to name skills. `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
 
 In every scenario, each activity stops at its result, shows what it wrote and where, and asks before the next one starts. Merging, deploying and contacting people each need your explicit go-ahead.
@@ -35,7 +35,7 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 | 4 | "Start milestone 1" | `analyze` | SRS in `docs/requirements/srs.md` | Accepted requirements for the milestone |
 | 5 | "Design it" | `design` | SDD in `docs/architecture/`, ADRs in `docs/decisions/`, API spec in `openapi/` and `docs/api/`, a clickable prototype of the web journeys and a contract probe of the API | A design and evidence you checked and accepted |
 | 6 | "Are we ready?" | `plan` | Readiness answer and tickets in the tracker, with dependencies, parallel steps, tiers, checks and a rough cost | "Is this the right way to execute it?" |
-| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A first batch to start, with the model each tier uses, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a pointer to `/release` |
+| 7 | "Build milestone 1" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A first batch to start, with the model each tier uses, then a pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and the question whether to release, with `/release` |
 | 8 | `/release` | `release` | Release note | The release you authorized |
 
 `plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check. `deliver` runs each step's tickets together, each on its own route:
@@ -104,7 +104,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **You:** Go.
 >
-> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree. T3 follows T1 because of the shared migration. No tier is mapped to a model, so all three run on the default subagent model. Start, and is that model use right?
+> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. This host lets me set the model per subagent, so I propose Haiku for light work, Sonnet for the standard tickets and Opus for T4 and every review. Leaving all of them on the default subagent model, which this host reports as Haiku, would cost less but risks rework on T4. Start, and is that model use right?
 
 </details>
 
@@ -147,13 +147,13 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 **Work type:** spike. A question needs an answer before the work can be decided or sized. Nothing ships.
 
-![Spike: intake sets the question and time box, a light analysis frames the options, design records an ADR, design section or prototype, and new work items go back to intake](images/scenario-spike.svg)
+![Spike: intake sets the question and time box, a light analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
-| 2 | "Go on" | `analyze` (light) | The question and the options | Options worth testing |
-| 3 | "Go on" | `design` | An ADR in `docs/decisions/`, with a design section or prototype when the answer needs one | An accepted ADR |
+| 2 | "Go on" | `analyze` (light) | The question, the options and the sources that decide | Options worth testing |
+| 3 | "Go on" | `design` | A research report with its sources, an ADR in `docs/decisions/` (proposed or accepted) and the work items, without being asked; a design section or prototype when the answer needs one | The ADR, accepted on your answer |
 | 4 | — | `intake` | New work items from the ADR, always | Each item's own route |
 
 <details>
@@ -163,7 +163,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? Continue to `analyze`?
 >
-> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres, and ran a local probe. ADR 0015 in `docs/decisions/` recommends a receipt table in Postgres. It proposes two work items: the receipt table and a retry test. Send them to `intake`?
+> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
 
 </details>
 
@@ -298,7 +298,7 @@ These are the default homes. `setup` writes your project's own map, and that map
 | Runbooks | `ops/<application>/runbooks/` |
 | Release notes | The Git provider's release, or `CHANGELOG.md` |
 
-The project's `AGENTS.md` holds a short pointer to the map, and the full map lives in `docs/README.md` or `docs/artifact-homes.md`. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
+The map lives in `docs/README.md` or `docs/artifact-homes.md`, linked from the README. `setup` writes it there and never into `AGENTS.md`, `CLAUDE.md` or another agent instruction file; it leaves an existing instruction file as it is unless you ask. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
 
 ## Other ways to work
 

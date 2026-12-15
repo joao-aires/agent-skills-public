@@ -22,6 +22,8 @@ Implement builds one ticket. Given several tickets or a milestone, use [`deliver
 
 When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
+**Search expertise before writing code.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the stack the ticket touches (language, framework, database, platform) and the design sections it implements are the subjects; for each, list the skills this session offers or "none found", then load what applies before the first increment. A brief from `deliver` names the subjects and the skills the coordinator found; check your own list as well. Record the result in the change record or the pull-request description.
+
 ## Establish the starting point
 
 Read the accepted requirements, design, affected code, tests and project commands, including how to start the application locally. Identify the target revision or, in a non-versioned workspace, the file hashes and environment. If the accepted context is missing or contradictory, stop at the precise blocker instead of guessing.
@@ -61,7 +63,7 @@ When this activity runs as a delegated context, it is the implementation delegat
 
 Run [review](../review/SKILL.md) on the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
 
-Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing for the changed surface.
+Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing, then through [review again](../review/SKILL.md#review-the-fixes-again) for the changed surface before it merges.
 
 ## Ask once, when the change is verified
 

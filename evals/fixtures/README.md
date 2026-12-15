@@ -36,6 +36,7 @@ the component inventory and the artifact home map, and names no skill:
 | Fixture | Initial state |
 | --- | --- |
 | `trial-start` | The product direction only |
+| `trial-bare` | The product direction and a README, with no `AGENTS.md` or `CLAUDE.md`: the state the third trial started from, for the setup case |
 | `trial-analyzed` | Accepted PRD, SRS for M1 and stack ADR; a plan with milestones only; no design |
 | `trial-designed` | Every M1 requirements and design document accepted; no prototype or contract probe; a plan with milestones only |
 | `trial-roster-slice` | Ticket T10 (the roster) implemented in `backend/roster.py` with passing tests and verification not started. Seeded bug: the inactive filter ignores FR-roster-003's "for a client connected more than 7 days", so a client connected this week with no logs is inactive. No fixture test catches it; `checks/roster_inactive_test.py` does, and `checks/roster_seeded.py` keeps the seeded code |

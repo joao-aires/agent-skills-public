@@ -41,7 +41,7 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | `read` |  | list of text | A short index of the accepted decisions and evidence to open first: a map, not a summary |
 | `acceptance` | yes | list of text (1+) | The commands, checks and observable criteria that will judge the result |
 | `risk_tier` | yes | [Tier](#tier) | How consequential the change is. The tier sets the minimum review and evidence; project policy may ask for more. |
-| `capability` |  | [Capability tier](#capability-tier) | The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: every tier runs on the host's default subagent model unless the user mapped tiers to models. |
+| `capability` |  | [Capability tier](#capability-tier) | The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: where the host lets the dispatcher set a model per delegate, it proposes one per tier and the user accepts or changes the mapping; otherwise every tier runs on the host's default subagent model. |
 | `check` |  | [Check](#check) | What judges the result before it merges |
 | `verify` |  | list of text | The commands that check the result, such as the project's test, lint and build commands, run by CI and by the delegate |
 | `interfaces` |  | object | The contracts the work relies on and the ones it delivers, so parallel work orders can be checked against each other |
@@ -77,7 +77,7 @@ What kind of work was asked for; it selects the route. intake sets it, and a tra
 
 #### Capability tier
 
-The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: every tier runs on the host's default subagent model unless the user mapped tiers to models.
+The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: where the host lets the dispatcher set a model per delegate, it proposes one per tier and the user accepts or changes the mapping; otherwise every tier runs on the host's default subagent model.
 
 | Value | Meaning |
 | --- | --- |

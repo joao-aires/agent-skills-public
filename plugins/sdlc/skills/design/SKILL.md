@@ -43,12 +43,15 @@ The request's [work type](../system/references/work-types.md) sets how deep desi
 - **Build.** No accepted design covers the area, as for an epic's milestone or a spike. Write or extend the [software design description](../artifacts/references/types/sdd.md) with its C4 views, the [API specification](../artifacts/references/types/api-spec.md), [ADRs](../artifacts/references/types/adr.md) and the [security and privacy design](../artifacts/references/types/security-and-privacy.md). They start proposed and are accepted milestone by milestone. Add the documents and sections each affected component's software type requires, from the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table, and produce the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for each type: a prototype for a frontend, a contract probe for a backend, an evaluation set for an AI component, usage examples for a library or CLI.
 - **Change.** Accepted documents cover the area. Run an impact analysis: find which views, interfaces and decisions are added or changed, edit them in place in the same pull request as the code, and list each edit in the ECR, for example "SDD §5.2: added NotificationService between Booking and Email". Create a document only for something genuinely new: an ADR for a real decision, a UI prototype, an API specification for a new service. Do not write a separate architecture diff; the Git diff is exact and the ECR summarizes it.
 - **Light check.** The route asks only for confirmation, as for a bug or a ticket that `plan` cut from accepted milestone documents. Check the affected views and interfaces and record "no design impact" in the ECR. For a planned ticket, confirm that the design sections it cites still hold. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
+- **Spike.** The question is the subject and nothing is built. End with three records, without being asked: a [research report](../artifacts/references/types/research-report.md) with the question, the sources and the findings, gathered with the [research](../research/SKILL.md) method; an [ADR](../artifacts/references/types/adr.md), proposed or accepted, that records the answer; and the work items it implies, each with a work type, for `intake`. A recommendation in the conversation alone does not end a spike.
 
 ## Modes
 
 Design is one activity with several modes; the [catalog](../system/references/catalog.md#design-modes) lists them: frame, explore options, represent, decide, validate, and review and hand off. Use only the modes the decision needs, and say which one you are in.
 
 When design takes over, name the decision as the focus, the record you will write (the ECR design section, an RFC, an ADR or a section of the [software design description](../artifacts/references/types/sdd.md)) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
+
+**Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections of each document and evidence you will write, for each software type in scope, and the stack in use are the subjects; for each, list the skills this session offers or "none found", then load what applies. A design for a frontend searches for interface, accessibility and the frontend framework; a backend for its framework, its database and service contracts. Claim that nothing is installed only after reading the skill list.
 
 **Decide from a settled conversation.** When a discussion already reached a technical decision, record it instead of reopening it. Write down the question, the options that were actually considered, the reasons, the decision owner and the status, then check the record against the accepted requirements. Generate new options only when a consequential alternative was never compared, and say so.
 
@@ -95,7 +98,7 @@ Work through the main user task before polishing a screen. Determine what the us
 
 Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Find interface, writing and usability expertise for each section of the design specification with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Without it, use the generic method, project evidence and primary sources at the same evidence standard.
 
-Develop a representative part far enough to judge the direction. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
+Develop a representative part far enough to judge the direction, within the accepted scope: a screen for a feature outside it appears only as labelled exploration the user asked for, as the [prototype](../artifacts/references/types/prototype.md) reference describes. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
 
 ### Backend
 
@@ -149,7 +152,10 @@ Before handing the design to implementation, apply [design review](references/de
 - are error, denial, concurrency, migration and recovery paths covered;
 - is the seam consistent across the type sections;
 - are reuse, changed responsibilities and integration points named;
-- are open decisions and owners explicit.
+- are open decisions and owners explicit;
+- does each document and evidence record end with its `## Sources and expertise` table, a row per section, matching the expertise search you showed.
+
+A design document without that table is not ready to hand off or to show for acceptance.
 
 Return the accepted or proposed design, the evidence and the unknowns. Name what implementation may start and what is blocked. A design request does not silently authorize implementation or impose a design-document approval gate on trivial edits. Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the design documents and where they live, the validation evidence for each type (the prototype to click through, the contract probe to call, the evaluation scores, the usage examples to run) and each open decision as options with a recommendation, and ask specific questions. The design and its evidence become `accepted` only on the user's answer; feedback revises them and you show them again. Then ask whether to continue to the next activity. The next activity is `plan` for the milestone's readiness and tickets when the design serves a milestone, `implement` when a ticket is ready, or `analyze` when the design exposed a requirement gap.
 

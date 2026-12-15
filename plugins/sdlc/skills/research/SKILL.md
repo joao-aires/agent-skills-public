@@ -2,7 +2,7 @@
 name: research
 description: >-
   Investigates a question against primary sources and returns traceable findings. Use when facts
-  must be verified before a decision or sources disagree.
+  must be verified before a decision, sources disagree or a spike asks "should we use X or Y?".
 user-invocable: true
 metadata:
   kind: method
@@ -60,7 +60,7 @@ Prefer a revision or retrieval date over "current" or "latest." A claim that can
 
 ## Decide whether the findings need durability
 
-Answer in the conversation when the result is a bounded lookup and no one needs to revisit it. Choose a research report only when the findings must outlive the conversation, be reviewed by a decision owner, or be cited by later work. Do not create an artifact type or a second narrative: if the research supports an existing change, record the conclusion in that change's ECR and link the evidence.
+A spike always writes the research report: its question, sources and findings are the record the ADR rests on. Otherwise, answer in the conversation when the result is a bounded lookup and no one needs to revisit it. Choose a research report only when the findings must outlive the conversation, be reviewed by a decision owner, or be cited by later work. Do not create an artifact type or a second narrative: if the research supports an existing change, record the conclusion in that change's ECR and link the evidence.
 
 Resolve the home before writing. The default is the engineering workspace; an application repository is acceptable only when the report is durable project knowledge and that home is authorized. Read the project instructions and artifact home map first. If the home is ambiguous, say so and ask rather than choosing an arbitrary path. Verify access and report the actual path or URL and revision.
 

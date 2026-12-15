@@ -17,7 +17,7 @@ Read this reference when `intake` classifies a request, when an activity needs t
 
 ## Choose the work type
 
-`intake` classifies every request, from a one-line bug to a new application, and returns the route. Choose by what was asked, not by how large it feels:
+`intake` classifies every request, from a one-line bug to a new application, and states the route in one line before any work starts. Choose by what was asked, not by how large it feels:
 
 | Work type | Choose it when |
 | --- | --- |
@@ -25,8 +25,8 @@ Read this reference when `intake` classifies a request, when an activity needs t
 | `feature` | New or changed behavior that fits one ticket |
 | `improvement` | Existing behavior gets better: performance, reliability, security, maintainability or usability, with no new promise to users |
 | `bug` | Behavior differs from an accepted requirement or the intended behavior it rests on. A report that asks for behavior nobody specified is a feature. |
-| `standard-change` | A routine, low-risk change of a kind the project has pre-approved, such as a patch-level dependency update or a scheduled rotation |
-| `spike` | A question must be answered before the work can be decided or sized; the answer is a document, and nothing ships |
+| `standard-change` | A routine, low-risk change of a kind the project has pre-approved, such as a patch-level dependency update or a scheduled rotation. Without a pre-approved list, patch and minor updates with no breaking change are standard changes; a major version is an improvement |
+| `spike` | A question must be answered before the work can be decided or sized, such as "should we use X or Y? don't build it yet"; the answer is a document, and nothing ships |
 | `emergency-fix` | A live problem needs a change now; intake records it after the fact and backfills the ECR |
 | `incident` | The service is down or degraded; restore it first. An incident is not a change. |
 
@@ -56,7 +56,7 @@ The route sets the depth for each phase; the mode decides whether that depth wri
 | `improvement` | Perfective or preventive change (ISO/IEC 14764) | `intake` (light) → `analyze` (light: quality goal) → `design` → `implement` → `test` → `review` → `release` | Creates: ECR (with the quality goal and evidence), ADR (for a real decision), pull request. Updates: SDD (in place), security and privacy design (for a security improvement). | R1 |
 | `bug` | Corrective change (ISO/IEC 14764), from a problem report | `intake` (light) → `analyze` (light: reproduce, name the violated requirement) → `design` (light: impact check, often none) → `fix` → `test` → `review` → `release` | Creates: ECR (short, with the root cause), work product (the regression test), pull request. | R1 |
 | `standard-change` | Standard change (ITIL): routine, low risk, pre-approved | `intake` (light: confirm it is routine) → `implement` → `test` → `review` → `release` | Creates: issue (the work item), pull request. | R0 |
-| `spike` | Spike (XP); exploration or architecture enabler (SAFe) | `intake` (light: set the question and time box) → `analyze` (light: question and options) → `design` (always an ADR, plus a design section or prototype when the answer needs one); returns to `intake` with the ADR and the new work items it implies; nothing ships | Creates: ADR (always), research report (or a prototype, when the question needs one), issue (the new work items, always). Updates: SDD (a design section, when the answer changes the design). | R0 |
+| `spike` | Spike (XP); exploration or architecture enabler (SAFe) | `intake` (light: set the question and time box) → `analyze` (light: question, options and the evidence from primary sources) → `design` (always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one); returns to `intake` with the research report, the ADR and the new work items it implies, without being asked; nothing ships | Creates: ADR (always), research report (always: the question, sources and findings), issue (the new work items, always). Updates: SDD (a design section, when the answer changes the design). | R0 |
 | `emergency-fix` | Emergency change (ITIL) | `fix` (hotfix) → `test` (smoke tests) → `release` (hotfix release) → `run-postmortem`; returns to `intake` with the backfilled ECR and follow-ups | Creates: pull request (the hotfix), release note, postmortem, ECR (backfilled). | R2 |
 | `incident` | Incident (ITIL): restore the service; not a change | `run-incident-response` (restore the service) → `run-postmortem`; returns to `intake` with follow-up work items | Creates: incident record, postmortem, issue (the follow-ups). | not a change |
 
@@ -89,7 +89,7 @@ The default tier is where intake starts. It raises the tier when the request tou
 Some routes end by sending work back to intake instead of shipping:
 
 - **Epic.** Each milestone loops through `analyze` and `design` back to `plan`, which cuts its tickets once the design is accepted (rolling-wave planning). Each ticket keeps its work type, such as feature or bug, but the milestone's analysis and design already cover it. So the [`deliver`](../../deliver/SKILL.md) workflow runs each ticket's `analyze` and `design` as light checks: the SRS IDs and design sections the ticket cites still hold. A real gap returns a decision request rather than being designed inside the ticket.
-- **Spike.** A spike always ends with an ADR that records the answer and with the work items it implies; both go back to `intake`. A design section, research report or prototype is added when the answer needs one.
+- **Spike.** A spike always ends with three records, without being asked: a research report with the question, the sources and the findings; an ADR, proposed or accepted, that records the answer; and the work items it implies, each with a work type. All three go back to `intake`. A design section or prototype is added when the answer needs one. A recommendation in the conversation alone does not end a spike.
 - **Emergency fix.** Ship first, then `run-postmortem`; intake records the change afterwards and backfills its ECR.
 - **Incident.** `run-incident-response` restores the service and `run-postmortem` learns from it; their follow-ups enter `intake` as bugs, improvements or emergency fixes.
 

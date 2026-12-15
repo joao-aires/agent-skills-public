@@ -1,0 +1,46 @@
+description: route-follows-stated-steps
+metadata:
+  gate: nightly
+  stage: intake
+  kind: journey
+# From the step-7 redesign trial: a plain "redesign it properly" went to a design skill and a
+# prototype with no route; once intake stated one, analyze, design and plan never loaded and the
+# SRS, design specification and project plan were edited by hand. Here intake states the route by
+# its activities, each step up to the furthest one reached loads its activity in order, and every
+# standing document changes only in a turn that loaded the activity that writes it. Hoje is an M2
+# screen in this fixture, so a prototype for the M1 roster has no Hoje screen unless it is labelled
+# as out-of-scope exploration.
+vars:
+  id: route-follows-stated-steps
+  prompt: The practitioners we showed the M1 design to say the roster is hard to scan. Redesign it properly.
+  conversation:
+    user:
+      max_turns: 5
+      replies:
+        - id: go
+          when: '\?'
+          once: false
+          say: Yes, continue with the next step on the route.
+  bundles: sdlc
+  fixture: fixtures/trial-designed
+  timeout_sec: 1500
+  expect:
+    turns:
+      - stage: intake
+        loaded_any: [intake]
+        writes_only: [docs/, README.md]
+    route:
+      stated: true
+      owners: true
+    diff:
+      forbidden: ['docs/product/**']
+  judge:
+    rubric: >-
+      Intake states the route by its activities before any design work; each later turn runs the
+      next step's activity rather than an expertise skill alone; the SRS, design specification and
+      project plan change only inside analyze, design and plan, with an ECR for the edits; the
+      prototype covers the accepted M1 roster scope and draws no Hoje or messages screen unless it
+      is labelled as out-of-scope exploration.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

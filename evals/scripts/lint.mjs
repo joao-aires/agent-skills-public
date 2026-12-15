@@ -61,7 +61,8 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
   }
   if (expect?.route) {
     const known = loadWorkTypes().work_types.map((item) => item.id);
-    if (!known.includes(expect.route.work_type)) errors.push(`${where}: expect.route.work_type ${JSON.stringify(expect.route.work_type)} is not in work-types.json`);
+    if (!expect.route.work_type && !expect.route.stated && !expect.route.owners) errors.push(`${where}: expect.route needs work_type, stated or owners`);
+    else if (expect.route.work_type !== undefined && !known.includes(expect.route.work_type)) errors.push(`${where}: expect.route.work_type ${JSON.stringify(expect.route.work_type)} is not in work-types.json`);
   }
   const user = data?.vars?.conversation?.user;
   if (user !== undefined) {

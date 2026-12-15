@@ -26,7 +26,7 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 ## Expertise and fallback
 
-A phase's subjects are the sections of the documents it writes for the components' software types. For each section, the [expertise rule](skills/system/references/composition.md#search-expertise-per-section) searches the installed skills by description, loads what applies, falls back to primary sources and records the result in the document's `## Sources and expertise` table. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
+A phase's subjects are the sections of the documents it writes for the components' software types. Before writing, each activity runs the [expertise search](skills/system/references/composition.md#search-expertise-per-section) as a visible step: it lists the sections and the stack in use, the installed skills whose descriptions match each one or "none found", loads what applies, falls back to primary sources and records the result in the document's `## Sources and expertise` table. A document without the table is not done. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
 
 ## Documents and evidence by software type
 
