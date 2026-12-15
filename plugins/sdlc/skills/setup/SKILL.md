@@ -1,11 +1,8 @@
 ---
 name: setup
 description: >-
-  Activity that establishes or repairs a project's technical foundations and stops at the
-  requested foundation change with its evidence: working commands, accepted constraints,
-  repository layout, the artifact home map and a useful first slice. Applies when a new
-  repository is started, an existing one is adopted, commands do not work from a clean
-  checkout, or foundations need repair.
+  Establishes or repairs a project's foundations: commands, layout and the artifact home map.
+  Use for "set up this repo", adopting a repository, or commands that fail on a clean checkout.
 user-invocable: true
 metadata:
   kind: activity

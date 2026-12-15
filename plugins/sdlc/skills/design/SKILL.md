@@ -1,16 +1,8 @@
 ---
 name: design
 description: >-
-  Activity that settles a consequential solution before implementation and stops at a recorded
-  design decision: the question, affected components, materially different options, linked
-  artifacts such as screens, contracts, sequences or data models, the tradeoffs and the chosen
-  direction. It covers UI interactions, backend contracts, AI behavior and architecture, and
-  records a design that a conversation already settled. It builds the software design
-  description, API specification and ADRs for a new area, runs an impact analysis that edits
-  them in place for a change, or records "no design impact" after a light check. Applies when
-  the discussion turns to how something should work, boundaries, components or data ownership,
-  comparing directions, reviewing a proposal, a milestone needs its design, or an exploratory
-  conversation reaching a technical decision.
+  Settles how something should work before code: options, trade-offs, a decision, the SDD, API
+  spec, ADRs and evidence such as a prototype. Use for boundaries, contracts or UI choices.
 user-invocable: true
 metadata:
   kind: activity

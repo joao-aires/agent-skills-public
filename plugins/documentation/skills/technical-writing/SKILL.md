@@ -1,10 +1,8 @@
 ---
 name: technical-writing
 description: >-
-  Method for technical writing: reader fit, explanation, structure, examples and presentation
-  across product and engineering documents such as PRDs, requirements, architecture,
-  decisions, guides and runbooks. Applies when a document is drafted or revised, its reader or
-  purpose is unclear, or someone asks to make documentation clearer or shorter.
+  Technical writing: reader fit, structure, examples and presentation for PRDs, requirements,
+  architecture, guides and runbooks. Use when a document is drafted, revised or made clearer.
 metadata:
   kind: method
   domain: documentation

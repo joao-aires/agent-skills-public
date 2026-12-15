@@ -1,11 +1,8 @@
 ---
 name: fix
 description: >-
-  Activity that repairs reported incorrect behavior and stops at a verified source change with
-  its evidence: the intended behavior established, the defect reproduced, a focused repair and
-  the original failure path checked. Applies when someone reports a bug, an error or a
-  regression, behavior differs from what was intended, an incident needs a durable code repair,
-  or an emergency fix must ship to restore service.
+  Repairs a reported bug or regression and stops at a verified source change. Use for bugs,
+  errors, regressions and hotfixes.
 user-invocable: true
 metadata:
   kind: activity

@@ -1,11 +1,8 @@
 ---
 name: event-driven-design
 description: >-
-  Method for event-driven design: event and message contracts across services, covering
-  meaning, schema evolution, ordering and partitioning, delivery and idempotency, replay,
-  retention and failure handling. Applies when a change publishes or consumes events,
-  introduces asynchronous integration or alters an event contract, or the discussion turns to
-  queues, topics or eventual consistency.
+  Event and message contracts: schema evolution, ordering, delivery, idempotency, replay and
+  failure handling. Use for queues, topics, async integration or eventual consistency.
 user-invocable: true
 metadata:
   kind: method

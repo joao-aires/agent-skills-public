@@ -1,18 +1,8 @@
 ---
 name: artifacts
 description: >-
-  Shared artifact model: one reference per artifact type with its contract,
-  writing guide and example. Standing documents: PRD, software requirements
-  specification (SRS), software design description (SDD, arc42) with C4, sequence,
-  state-machine and data-model views, API specification (OpenAPI, AsyncAPI,
-  GraphQL SDL, MCP schema), security and privacy design with threat analysis, test
-  plan, UX/UI design spec, ADRs, project plan, and the developer guide (README and
-  CONTRIBUTING). Change records: ECR, issue, pull request, release note. Also
-  roadmap, product feedback analysis, research report, RFC, design proposal,
-  compatibility matrix, assurance assessment, guide, runbook, incident record and
-  postmortem. Owns homes, storage, the quality bar, assurance, the catalog, diagram
-  lifecycle and software types. Use it to choose, write, place or check any of
-  these documents, or when a discussion produces a topic that needs a home in one.
+  Contract, guide and home for every document type (PRD, SRS, SDD, API spec, ADR, ECR, test
+  plan, prototype) and the quality bar. Use to choose, write, place or check a document.
 user-invocable: false
 metadata:
   kind: system

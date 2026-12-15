@@ -1,10 +1,8 @@
 ---
 name: raise-capital
 description: >-
-  Strategy activity that prepares a fundraise around a specific milestone: readiness, round
-  size from the cash model, instrument trade-offs, investor pipeline, data room and runway.
-  Applies when the conversation turns to raising money, round size, investors, dilution or
-  whether to fund growth externally.
+  Prepares a fundraise around a milestone: round size, instruments, investor pipeline, data room
+  and runway. Use for raising money, investors or dilution.
 user-invocable: true
 metadata:
   kind: activity

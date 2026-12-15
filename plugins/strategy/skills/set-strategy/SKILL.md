@@ -1,11 +1,8 @@
 ---
 name: set-strategy
 description: >-
-  Strategy activity that commits to one integrated strategy: it compares at least three
-  materially different options and produces an accepted or explicitly proposed strategy brief
-  with choices, exclusions, economics, falsifiers and opportunity cost. Applies when the
-  discussion turns to what the company should become, where to play and how to win, a choice
-  between directions, or a pivot.
+  Commits to one strategy after comparing at least three options: where to play, how to win,
+  exclusions and falsifiers. Use for company direction, a choice between directions or a pivot.
 user-invocable: true
 metadata:
   kind: activity

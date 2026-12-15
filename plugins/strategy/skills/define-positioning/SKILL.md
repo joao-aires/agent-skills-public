@@ -1,11 +1,8 @@
 ---
 name: define-positioning
 description: >-
-  Strategy activity that decides who the offer is for, what it is compared with, why the
-  customer should switch and why the claim is credible, and returns a positioning argument
-  with proof gaps and exclusions. Applies when the discussion turns to category,
-  differentiation, value proposition, the comparison set or why customers would choose the
-  offer.
+  Decides who the offer is for, what it is compared with and why customers would switch. Use for
+  category, differentiation, value proposition or the comparison set.
 user-invocable: true
 metadata:
   kind: activity

@@ -1,10 +1,8 @@
 ---
 name: project-conventions
 description: >-
-  Method for project conventions: an application repository's structure, stack constraints,
-  agent instruction files, local setup, quality checks and delivery conventions. Applies when
-  a project is started, organized or adopted, repository guidance, commands or agent
-  instructions need creating or auditing, or the same correction keeps recurring.
+  Repository structure, stack constraints, agent instruction files, commands and checks. Use
+  when a repository's instructions or commands need creating or auditing.
 metadata:
   kind: method
   domain: development

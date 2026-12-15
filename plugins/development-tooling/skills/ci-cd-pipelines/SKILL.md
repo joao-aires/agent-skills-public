@@ -1,10 +1,8 @@
 ---
 name: ci-cd-pipelines
 description: >-
-  Method for CI/CD delivery: provider-neutral verification, artifact and deployment stages,
-  artifact identity and promotion, environment separation, gates, branching and release flow,
-  recovery and pipeline evidence. Applies when a pipeline is designed or audited, the
-  discussion turns to how a change reaches production, or a gate or promotion step is in
+  Provider-neutral CI/CD: verification, artifact promotion, environments, gates, release flow
+  and recovery. Use when a pipeline is designed or audited, or a gate or promotion is in
   question.
 user-invocable: true
 metadata:

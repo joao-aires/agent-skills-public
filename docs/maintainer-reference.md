@@ -91,6 +91,8 @@ A skill that relies on another plugin's expertise ends with `## Composition`: on
 
 **Description vocabulary.** An activity and the expertise it may consult must describe themselves in the same terms. Use the canonical noun and the aliases users actually type: "PostgreSQL" with "Postgres, psql, Supabase"; "Kubernetes" with "K8s, Helm"; "Chrome Manifest V3" with "MV3, content script"; "Go" with "Golang, go.mod". The noun alone under-triggers. Do not use "Not for" to exclude work a method can inform; say "Informs X; Y owns the decision".
 
+**Description budget.** Claude Code lists every model-invocable skill's name and description in a budget of about 1% of the context window, and drops descriptions, least-used first, when the listing overflows ([skills documentation](https://code.claude.com/docs/en/skills)). At roughly four characters per token that is about 8,000 characters for a 200k-token context and 40,000 for 1M. Keep a local description to one sentence of what the skill does and one of when to use it, about 150 to 220 characters, with the aliases users type. In 3.0.0 the `sdlc` listing is about 6,500 characters and the full collection about 34,000; upstream descriptions are kept as acquired.
+
 ## Keep guidance focused
 
 Each rule has one owner, and others link to it: request scope and project fit in `system`, repository foundations in `project-conventions`, worktrees and pull requests in `git-contributions`, verification evidence in `test`, domain methods in the specialist skill. Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts.

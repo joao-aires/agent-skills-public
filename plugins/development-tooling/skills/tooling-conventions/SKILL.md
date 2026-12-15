@@ -1,10 +1,8 @@
 ---
 name: tooling-conventions
 description: >-
-  Method for repository tooling: implementing selected GitHub Actions, Docker and Compose,
-  local quality tools, telemetry backends and web test drivers, and their compatibility
-  details. Applies when the project has chosen one of these tools and a workflow, container,
-  lint or test-driver configuration is written or fixed.
+  Selected repository tools: GitHub Actions, Docker and Compose, linters, telemetry backends and
+  web test drivers. Use when one of these is configured or fixed.
 user-invocable: false
 metadata:
   kind: method

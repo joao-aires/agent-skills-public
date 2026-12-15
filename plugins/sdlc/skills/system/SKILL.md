@@ -1,6 +1,8 @@
 ---
 name: system
-description: Shared model of how work moves in Conditor. Covers work types and their routes (epic, feature, improvement, bug, standard change, spike, emergency fix, incident) and the signals that start maintenance work, the activity catalog, stopping points, authority, composition, transitions, phase handoffs, engagement state, delegation and dispatch, the factory ports (work order, return record, evidence block, decision request, outcomes and risk tiers), run review, implementation preparation, minimal change, project fit and the greenfield foundation path for a new product. Use it to choose the activity for a request, see where it stops and what may follow, keep threads and reopens straight, start a product from an idea, or ask for help on what to do next.
+description: >-
+  How work moves in Conditor: work types, routes, activities, stopping points, authority and the
+  expertise rule. Use to choose the activity for a request or ask what to do next.
 user-invocable: true
 metadata:
   kind: system

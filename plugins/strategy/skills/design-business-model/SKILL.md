@@ -1,10 +1,8 @@
 ---
 name: design-business-model
 description: >-
-  Strategy activity that decides how the business captures value: who pays, for what outcome,
-  on what metric and packaging, with what unit economics and what makes the position durable.
-  Applies when the conversation turns to pricing, packaging, monetization, margins, the
-  revenue model or whether the economics work.
+  Decides how the business captures value: who pays, pricing metric, packaging and unit
+  economics. Use for pricing, monetization, margins or the revenue model.
 user-invocable: true
 metadata:
   kind: activity

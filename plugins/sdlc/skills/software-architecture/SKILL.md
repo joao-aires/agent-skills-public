@@ -1,12 +1,8 @@
 ---
 name: software-architecture
 description: >-
-  Method for software architecture: strategic structure and tactical system design derived
-  from product outcomes, existing system evidence and operating constraints, covering
-  boundaries, components, data ownership, runtime shape, quality attributes, reliability,
-  observability and decisions that are expensive to reverse. Applies when the discussion turns
-  to boundaries, services or data ownership, monolith or services, integrations, scaling or
-  failure behavior, or a new system needs its first structure.
+  System structure: boundaries, components, data ownership, runtime, reliability and
+  observability. Use for services, integrations, scaling or a new system's first structure.
 user-invocable: false
 metadata:
   kind: method

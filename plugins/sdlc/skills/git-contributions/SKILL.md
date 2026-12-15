@@ -1,10 +1,8 @@
 ---
 name: git-contributions
 description: >-
-  Workflow for Git contributions: an isolated worktree per feature, Conventional Commits and a
-  concise pull request to the correct repository, following existing contribution conventions
-  and plan-only requests. Applies when feature work starts or continues on a branch, changes
-  are committed or a pull request is prepared.
+  A worktree per feature, Conventional Commits and a concise pull request. Use when work starts
+  on a branch, changes are committed or a pull request is prepared.
 metadata:
   kind: workflow
   domain: development

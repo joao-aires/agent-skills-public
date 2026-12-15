@@ -1,13 +1,8 @@
 ---
 name: plan
 description: >-
-  Activity that plans the delivery of a product or large initiative and stops at a recorded
-  milestone plan, readiness answer or breakdown: rough milestones with entry and exit criteria
-  drafted from the accepted PRD, then, milestone by milestone once its design is accepted,
-  whether it is ready to start and the slices and tickets that cite SRS IDs, design sections
-  and screens. Applies when an accepted PRD needs milestones, someone asks "are we ready to
-  build this?", a milestone needs breaking into tickets, or the discussion turns to
-  sequencing, the backlog, estimates or a status update.
+  Plans delivery: milestones from the PRD, then readiness and tickets per milestone once its
+  design is accepted. Use for milestones, "are we ready to build this?" or sequencing.
 user-invocable: true
 metadata:
   kind: activity

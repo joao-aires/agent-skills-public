@@ -1,14 +1,8 @@
 ---
 name: intake
 description: >-
-  Activity that is the front door for every request, from a one-line bug to a new application.
-  It classifies the work type (epic, feature, improvement, bug, standard change, spike,
-  emergency fix or incident), the mode and the risk tier (R0 to R3) and returns the route,
-  removes duplicates, checks product fit and the Definition of Ready, and ends at ready,
-  needs-clarification, escalate-to-product, deferred or rejected with a reason code. Applies
-  when a ticket, issue, support report, bug report or feature request arrives, someone brings
-  an idea for a new product or a large initiative, a maintenance activity or a postmortem
-  raises follow-up work, someone asks whether a ticket is ready, or a backlog needs triage.
+  Front door for every request: classifies work type, mode and risk tier and returns the route.
+  Use when a ticket, bug report, idea or feature request arrives, or a backlog needs triage.
 user-invocable: true
 metadata:
   kind: activity

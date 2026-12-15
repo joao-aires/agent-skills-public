@@ -1,14 +1,8 @@
 ---
 name: analyze
 description: >-
-  Activity that turns a request, brief, ticket or conversation into testable requirements with
-  stable IDs and observable acceptance, written to the software requirements specification or
-  the ECR requirements section. It builds the SRS for a new area, edits it in place for a
-  change, or runs a light check that reproduces a bug, names the requirement it violates and
-  records "no requirement impact". Elicit mode draws out uncertain needs; synthesize mode
-  writes up what was already agreed. Applies when the discussion turns to what a feature must
-  do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, a
-  milestone needs its requirements, or a ready ticket or bug report still has loose ones.
+  Turns a request into testable requirements with stable IDs and acceptance in the SRS or ECR.
+  Use for what a feature must do, who may do what, edge cases or quality targets.
 user-invocable: true
 metadata:
   kind: activity

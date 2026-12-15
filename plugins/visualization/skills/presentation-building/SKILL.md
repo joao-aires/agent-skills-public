@@ -1,10 +1,8 @@
 ---
 name: presentation-building
 description: >-
-  Activity that creates or refines a portable single-file HTML slide deck and stops at the
-  requested deck with its source and rendering checked, covering narrative, visual direction,
-  layout and optional timeline navigation. Applies when someone asks for slides, a deck or a
-  presentation, or findings need presenting to an audience.
+  Creates a single-file HTML slide deck with narrative, visual direction and layout. Use when
+  someone asks for slides, a deck or a presentation.
 metadata:
   kind: activity
   domain: visualization

@@ -1,11 +1,8 @@
 ---
 name: distributed-systems
 description: >-
-  Method for distributed systems: consistency, replication, partitioning, consensus, time,
-  failure detection, retries, timeouts, idempotency, ambiguous outcomes, multi-region recovery
-  and capacity. Applies when a design or incident depends on behavior across processes,
-  networks or regions, or the discussion turns to duplicates, ordering, split brain or partial
-  failure.
+  Consistency, replication, partitioning, retries, timeouts, idempotency and multi-region
+  recovery. Use when behavior spans processes or regions: duplicates, ordering, partial failure.
 user-invocable: true
 metadata:
   kind: method

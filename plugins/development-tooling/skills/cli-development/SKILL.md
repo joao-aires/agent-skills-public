@@ -1,10 +1,8 @@
 ---
 name: cli-development
 description: >-
-  Method for CLI design: a command-line application's public surface, covering command
-  grammar, input precedence, streams and exit codes, interactivity, help and completion,
-  portability, packaging, updates and compatibility. Applies when a new CLI is shaped, or an
-  existing one changes its commands, flags or output, in any language.
+  CLI design in any language: commands, flags, streams, exit codes, help, packaging and
+  compatibility. Use when a command-line tool is shaped or its commands or output change.
 metadata:
   kind: method
   domain: tooling

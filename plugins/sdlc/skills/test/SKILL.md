@@ -1,11 +1,8 @@
 ---
 name: test
 description: >-
-  Activity that connects a requested outcome to observable acceptance, selects and runs checks
-  that can observe it, and stops at a verification result stating what was established and the
-  remaining gaps. Applies when a change needs tests or completion evidence, someone asks
-  whether something works or is covered, checks fail or flake, or an implementation reaches
-  verification.
+  Connects an outcome to observable acceptance, runs the checks and stops at a verification
+  result with gaps. Use when a change needs tests or evidence, or checks fail or flake.
 user-invocable: true
 metadata:
   kind: activity

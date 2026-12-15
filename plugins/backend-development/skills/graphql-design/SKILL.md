@@ -1,11 +1,8 @@
 ---
 name: graphql-design
 description: >-
-  Method for GraphQL API design: the schema and contract, covering types, nullability,
-  connections, errors, mutations, idempotency, query cost, field authorization, persisted
-  queries, federation, deprecation and caching. Applies before resolvers are implemented or a
-  schema changes, or when the discussion turns to a GraphQL API's shape, evolution or
-  exposure.
+  GraphQL schema design: types, nullability, connections, errors, mutations, query cost, field
+  authorization, federation and deprecation. Use before resolvers are built or a schema changes.
 user-invocable: true
 metadata:
   kind: method

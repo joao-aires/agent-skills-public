@@ -1,12 +1,8 @@
 ---
 name: deliver
 description: >-
-  Workflow that coordinates a set of ready tickets, usually a milestone: it runs each ticket's
-  own route in a separate context and worktree, in parallel where write paths and shared state
-  allow, records results in the tracker and stops after one integrated review to ask before
-  release. It writes no product code itself. Use when tickets are ready and you want them
-  built, such as "build milestone M1", "work through the ready tickets" or "run these in
-  parallel".
+  Runs a milestone's ready tickets, each on its own route and context, in parallel where safe.
+  Use for "build milestone M1" or "work through the ready tickets".
 user-invocable: true
 metadata:
   kind: workflow

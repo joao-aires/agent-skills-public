@@ -1,13 +1,8 @@
 ---
 name: define
 description: >-
-  Activity that defines a new product or a large initiative and stops at an accepted product
-  requirements document (PRD): who it is for, the problem, the outcome and its success signal,
-  scope and non-goals, feasibility, the first useful slice and the order of milestones, decided
-  with engineering in the loop. Applies when someone brings an idea for a new product or
-  application, an accepted roadmap bet arrives from strategy, a request is too large for one
-  ticket, or the discussion turns to whether something is worth building, what to ship first or
-  what is out of scope.
+  Defines a new product or large initiative and stops at an accepted PRD. Use for a new product
+  idea, work too large for one ticket, or what to build first and what is out of scope.
 user-invocable: true
 metadata:
   kind: activity
