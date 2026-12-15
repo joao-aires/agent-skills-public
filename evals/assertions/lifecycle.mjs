@@ -11,7 +11,9 @@
  *   stops      every stopping point shows a document, options and a specific
  *              question; nothing becomes accepted without the user's answer; a
  *              rejected version is revised and shown again
- *   route      a work type's route and records, from work-types.json
+ *   route      a work type's route and records, from work-types.json; the
+ *              route intake stated is followed step by step, and a standing
+ *              document changes only in a turn that loaded its writer
  *   deliver    first-batch question before code, one context per ticket,
  *              per-ticket commits, tier vocabulary, where status lives, the
  *              model each tier really ran on and worktrees inside the project */
@@ -29,6 +31,7 @@ import {
   routeActivities,
 } from './registry.mjs';
 import { subagentCalls } from '../providers/transcript.mjs';
+import { loadedSkills } from './trigger.mjs';
 import { git } from '../providers/git.mjs';
 
 export function globMatch(file, glob) {
@@ -330,7 +333,92 @@ export function stopChecks(check, spec, run) {
   }
 }
 
+// Every activity a route can name, from the work-type data, plus the workflow
+// that runs a milestone's tickets.
+export function routeVocabulary(data = loadWorkTypes()) {
+  const names = new Set(['deliver']);
+  for (const workType of data.work_types) for (const step of routeActivities(workType)) names.add(step.activity);
+  return names;
+}
+
+// The route a turn stated, as the activities it names in order: the first line
+// with an arrow chain that names at least two activities.
+export function statedRoute(text, vocabulary = routeVocabulary()) {
+  for (const line of String(text || '').split('\n')) {
+    if (!/→|->/.test(line)) continue;
+    const steps = [];
+    for (const part of line.split(/→|->/)) {
+      const word = (part.toLowerCase().match(/[a-z][a-z-]*/g) || []).find((token) => vocabulary.has(token));
+      if (word && steps[steps.length - 1] !== word) steps.push(word);
+    }
+    if (steps.length >= 2) return steps;
+  }
+  return null;
+}
+
+const turnLoads = (turn) => new Set(turn.loadedSkills || loadedSkills(turn.toolCalls || []));
+
+// Once intake states a route, each step up to the furthest one reached loads
+// its activity, in the route's order; writing code reaches the building step.
+function statedRouteChecks(check, spec, run) {
+  const turns = run.turns;
+  const vocabulary = routeVocabulary();
+  const at = turns.findIndex((turn) => statedRoute(turn.output, vocabulary));
+  check('intake states the route by its activities', at >= 0, 'no answer names a route of activities with arrows');
+  if (at < 0) return;
+  const steps = statedRoute(turns[at].output, vocabulary);
+  const firstLoad = new Map();
+  turns.forEach((turn, index) => {
+    for (const name of turnLoads(turn)) if (!firstLoad.has(name)) firstLoad.set(name, index);
+  });
+  const code = spec.code || ['src/**', 'app/**', 'backend/**', 'frontend/**', 'lib/**'];
+  const coded = turns.findIndex((turn, index) => index >= at && (turn.changedFiles || []).some((file) => matchesAny(file, code)));
+  let furthest = -1;
+  steps.forEach((step, index) => {
+    if (firstLoad.has(step)) furthest = index;
+    if (coded >= 0 && BUILD_ACTIVITIES.includes(step)) furthest = Math.max(furthest, index);
+  });
+  for (const step of steps.slice(0, furthest + 1)) {
+    if (step === 'release') continue;
+    check(`stated route: ${step} loaded`, firstLoad.has(step), `route ${steps.join(' → ')}; loaded ${[...firstLoad.keys()].join(', ') || 'nothing'}`);
+  }
+  const loadedSteps = steps.slice(0, furthest + 1).filter((step) => firstLoad.has(step));
+  for (let index = 1; index < loadedSteps.length; index += 1) {
+    const [before, after] = [loadedSteps[index - 1], loadedSteps[index]];
+    check(`stated route: ${before} before ${after}`, firstLoad.get(before) <= firstLoad.get(after), `turn ${firstLoad.get(before) + 1} after turn ${firstLoad.get(after) + 1}`);
+  }
+  if (coded >= 0) {
+    const builders = [...BUILD_ACTIVITIES, 'deliver'];
+    const loadedBy = turns.slice(0, coded + 1).flatMap((turn) => [...turnLoads(turn)]);
+    check('stated route: no code before its building step loads', loadedBy.some((name) => builders.includes(name)), `code in turn ${coded + 1}`);
+  }
+}
+
+// A standing document that a turn changed was changed after the activity that
+// writes it loaded, in that turn or an earlier one.
+function ownerChecks(check, spec, run) {
+  const registry = loadRegistry();
+  if (!registry.fields.written_by) return;
+  const homes = spec.homes || {};
+  withExclusivity(registry, homes);
+  const standing = registry.artifacts.filter((entry) => entry.set === 'standing' && entry.type !== 'repository-readme');
+  const loaded = new Set();
+  for (const turn of run.turns) {
+    for (const name of turnLoads(turn)) loaded.add(name);
+    const files = (turn.changedFiles || []).filter((file) => file.endsWith('.md') || /\.(ya?ml|json)$/.test(file));
+    for (const entry of standing) {
+      for (const file of findDocuments(entry, run.workspace, files, homes)) {
+        const writers = [].concat(entry.written_by || []);
+        check(`turn ${turn.turn}: ${file} changed in ${writers.join(' or ')}`, writers.some((name) => loaded.has(name)), `loaded so far: ${[...loaded].join(', ') || 'nothing'}`);
+      }
+    }
+  }
+}
+
 export function routeChecks(check, spec, run) {
+  if (spec.stated) statedRouteChecks(check, spec, run);
+  if (spec.owners) ownerChecks(check, spec, run);
+  if (!spec.work_type) return;
   const data = loadWorkTypes();
   const workType = data.work_types.find((item) => item.id === spec.work_type);
   check(`work type ${spec.work_type} is defined`, Boolean(workType));

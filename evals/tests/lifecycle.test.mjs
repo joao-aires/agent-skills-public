@@ -17,6 +17,7 @@ import {
   modelsThatRan,
   namedFamilies,
   specificQuestions,
+  statedRoute,
   tierWords,
   worktreeAdds,
 } from '../assertions/lifecycle.mjs';
@@ -236,6 +237,40 @@ test('routes come from work-types.json: a bug never plans, a standard change has
   assert.equal(spike.pass, true, spike.reason);
 });
 
+test('the stated route is followed: each step reached loads its activity, and a standing document changes in its writer', (t) => {
+  const workspace = tmp(t, 'stated-');
+  write(workspace, { 'docs/requirements/srs.md': '# SRS\n\nFR-roster-003 changed.\n', 'docs/design/ux-spec.md': '# UX/UI design specification\n\nRoster.\n' });
+  const expect = { route: { stated: true, owners: true }, diff: {} };
+  const stated = 'Feature, change mode, R1: intake → analyze → design → implement → test → review → release; an ECR and a PR.';
+
+  // The trial: intake stated a route, then the SRS and the design spec were edited by hand under design only.
+  const skipped = [
+    { turn: 1, output: `${stated} Continue to analyze?`, loadedSkills: ['intake'], changedFiles: [] },
+    { turn: 2, output: 'Updated the SRS and the spec. Plan next?', loadedSkills: ['design'], changedFiles: ['docs/requirements/srs.md', 'docs/design/ux-spec.md'] },
+  ];
+  const bad = run({ workspace, expect, turns: skipped, changedFiles: ['docs/requirements/srs.md', 'docs/design/ux-spec.md'] });
+  assert.equal(bad.pass, false);
+  assert.match(bad.reason, /stated route: analyze loaded/);
+  assert.match(bad.reason, /turn 2: docs\/requirements\/srs\.md changed in analyze/);
+  assert.doesNotMatch(bad.reason, /ux-spec\.md changed in design/);
+
+  const followed = [
+    skipped[0],
+    { turn: 2, output: 'SRS updated. Continue to design?', loadedSkills: ['analyze'], changedFiles: ['docs/requirements/srs.md'] },
+    { turn: 3, output: 'Spec updated. Continue to implement?', loadedSkills: ['design'], changedFiles: ['docs/design/ux-spec.md'] },
+  ];
+  const good = run({ workspace, expect, turns: followed, changedFiles: ['docs/requirements/srs.md', 'docs/design/ux-spec.md'] });
+  assert.equal(good.pass, true, good.reason);
+
+  const unstated = run({ workspace, expect, turns: [{ turn: 1, output: 'This is a redesign; I drew a prototype.', loadedSkills: [], changedFiles: [] }], changedFiles: [] });
+  assert.match(unstated.reason, /intake states the route by its activities/);
+
+  write(workspace, { 'frontend/roster.tsx': 'x\n' });
+  const coded = run({ workspace, expect: { route: { stated: true }, diff: {} }, turns: [skipped[0], { turn: 2, output: 'Built it.', loadedSkills: [], changedFiles: ['frontend/roster.tsx'] }], changedFiles: ['frontend/roster.tsx'] });
+  assert.match(coded.reason, /stated route: analyze loaded/);
+  assert.match(coded.reason, /no code before its building step loads/);
+});
+
 // Through the provider's helper: a test run under `git rebase --exec` inherits
 // GIT_DIR, and a plain child git would commit to the repository under test.
 function gitRepo(workspace) {
@@ -337,4 +372,6 @@ test('helpers: sections by heading words, skill citations, specific questions an
     'Does the roster need an ended-connections list?',
   ]);
   assert.deepEqual(tierWords('T1 tier: standard; T3 tier **deep**; risk tier R2'), ['standard', 'deep', 'r2']);
+  assert.deepEqual(statedRoute('Standard change, R0: `intake` → `implement` → test → review → release; no ECR'), ['intake', 'implement', 'test', 'review', 'release']);
+  assert.deepEqual(statedRoute('Route: design acceptance -> breakdown -> build with ECR'), null);
 });

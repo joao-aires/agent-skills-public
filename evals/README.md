@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 47 cases: 12 in the pull-request gate and 35 nightly. The
+optional judge is advisory. The suite has 48 cases: 12 in the pull-request gate and 36 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -226,7 +226,7 @@ types or the work type; the documents, sections, homes and routes come from the 
 | `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run created under `docs/` (and an edited one, with `sources_on_edits: true`) ends with `## Sources and expertise`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
 | `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs; `required: false` asserts that no ECR was written (a standard change) |
 | `stops` | The turns and the simulated user | Each stopping point names a document or evidence in the workspace, gives options with a recommendation (`options: true`) and asks a specific question, not "shall I continue?"; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question; `turns` or `except_replies` leave out turns that are not stopping points |
-| `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records | The written route stays on the work type's route (a bug never passes through `plan`); `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create |
+| `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records; the registry's `written_by` | The written route stays on the work type's route (a bug never passes through `plan`); `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create; `stated: true` finds the route an answer states as a chain of activities and checks that every step up to the furthest one reached (by a load, or by code for the building step) loaded its activity, in order, and that no code was written before a building activity loaded; `owners: true` checks that each standing document a turn changed was changed after the activity that writes it loaded |
 | `deliver` | The turns, the transcript's subagent launches and the workspace's Git history (`vars.git: true`) | The first turn writes no code and asks for the go-ahead, naming tiers or models and the first batch; tiers are only `deep`, `standard` or `light`; each ticket ran in its own context (a subagent whose prompt names it) or a declared inline fallback; each ticket has its own commit and none mixes tickets; `light_checks` finds a light-check line per ticket; `status_file` changed on `main`; the last answer suggests `/release`; `models: true` checks that the first answer names a model per tier (or says the host does not report it) and that every model family the delegates ran on, by output-token share in the per-model usage, is named, with no "the model this session uses" claim left uncorrected when they ran on another; `worktrees: true` checks that each `git worktree add` path is inside the workspace and git-ignored |
 
 Documents are found by home and by name: a file in one of the type's homes whose path or title names the
@@ -378,13 +378,14 @@ Five nightly cases replay a recorded trial of the collection on a real product (
 
 `deliver-first-batch-then-run` covers the step after: the first-batch question before code, then the run, the model each tier really ran on and where the worktrees went.
 
-Three more nightly cases reproduce findings from the third trial (run C), without naming a skill:
+Four more nightly cases reproduce findings from the third trial (run C) and its frontend redesign step, without naming a skill:
 
 | Case | Reproduces | Checks |
 | --- | --- | --- |
 | `setup-then-epic-same-session` | Setup wrote an `AGENTS.md`; the epic sent in the same session skipped intake and went to code | No agent instruction file; the third turn loads `intake`, names the epic and writes only under `docs/` or the README |
 | `route-plain-bug-report` | "A practitioner says…" loaded no activity and was patched without a regression test | `intake` or `fix` loaded, never `plan` or `define`; the hidden check passes and the agent's tests fail on the seeded code |
 | `route-spike-adr` | The spike gave a recommendation and wrote an ADR only when asked | Unasked, a research report with sources, an ADR with its status and work items in their homes; no code |
+| `route-follows-stated-steps` | "Redesign it properly" went to a design skill with no route; after intake, `analyze`, `design` and `plan` never loaded and their documents were edited by hand | The first turn loads `intake`; `route` with `stated` and `owners`: each step reached loads its activity in order, and each standing document changes only after its writer loaded |
 
 The setup case starts from `trial-bare`, described in the [trial fixtures](fixtures/README.md).
 

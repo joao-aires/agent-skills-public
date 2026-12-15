@@ -33,6 +33,14 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 
 Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
 
+## Follow the stated route
+
+Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the activity that owns it and following it to its stopping point. A light step loads its activity too, and records its check. When a step ends and [asks before moving on](#ask-before-moving-on), the next activity it names is the next step on the route, not whichever skill looks closest.
+
+- **A standing document changes in the activity that writes it.** The PRD changes in `define`, the SRS in `analyze`, the SDD, design specification, API specification and ADRs in `design`, the project plan in `plan` and the test plan in `test`; each type reference's `Written by` row names its writer. Editing one by hand from another activity skips that activity's impact analysis, expertise search and stop. The status lines `deliver` keeps in the project plan are bookkeeping, not content.
+- **Skipping a step is a change of route, said out loud.** When a step looks unnecessary, name it, say why and ask, or send the request back to `intake` to reclassify. Do not skip it silently.
+- **Expertise serves a step; it does not replace one.** A design, framework or writing skill loads inside the activity's [expertise search](composition.md#search-expertise-per-section). Loading it first and working from it, with no route stated, skips the route.
+
 ## Parallel threads
 
 Work may have more than one active thread. A thread is one activity with its own stopping point, evidence and, when it changes the evidence, a software type.
@@ -142,6 +150,6 @@ Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract 
 
 ## Proportionality
 
-A small fix can move directly from reproduction to repair and verification. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. Do not invoke every activity for every change; invoke the ones whose outcome the work actually needs.
+A small fix can move directly from reproduction to repair and verification. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. Do not invoke every activity for every change; the work type's route already sets which activities run and how deep. Once intake has stated the route, follow it, and change it only by saying so.
 
 When a request changes from one stopping point to another, say so and apply the new activity. For example, a design discussion that becomes "build it" is an implementation request; a bug report that becomes "why is this happening?" is an investigation. Do not silently cross the boundary.

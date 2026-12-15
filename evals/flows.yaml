@@ -12,6 +12,7 @@ flows:
       - route-new-application-epic
       - route-plain-bug-report
       - setup-then-epic-same-session
+      - route-follows-stated-steps
       - route-dependency-standard-change
       - route-scanner-advisory
       - route-alert-incident
