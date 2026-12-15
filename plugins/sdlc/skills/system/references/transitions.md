@@ -108,6 +108,18 @@ When an activity finishes its job, it:
 
 Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
 
+### Ask the user to check the work
+
+After `define`, `analyze` and `design`, the stop is where the user checks the work, so it must give them something to judge:
+
+- **Show it.** The documents or sections written, with paths or links, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
+- **Put decisions as options.** Each open decision with its options, their trade-offs and a recommendation.
+- **Ask specific questions.** "Should a viewer be able to export, or only the owner?" lets the user answer; "Any feedback?" does not.
+- **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
+- **Revise and show again.** Feedback reopens the work: revise the documents or evidence, then show the new revision with the questions that remain. Repeat until the user accepts or stops.
+
+`plan` stops the same way, with the plan as the thing to judge. Its question is whether this is the right way to execute the work. Later stops ask narrower questions: [`deliver`](../../deliver/SKILL.md) asks only for the go-ahead and model use for the first batch, and `release` names the exact action and target it asks to perform.
+
 **Exception:** `implement`, `test` and `review` run as one loop. Inside it, the activities hand off to each other without asking; the loop asks once the change is verified.
 
 ## Handoff evidence

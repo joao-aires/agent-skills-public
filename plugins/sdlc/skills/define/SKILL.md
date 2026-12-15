@@ -52,7 +52,7 @@ Write the sections the first milestones depend on. Mark the rest "not yet needed
 
 Stop at the PRD, accepted by its owner or proposed with each open decision named, its owner and what waits on it. In an unattended run, return the proposed PRD and the open decisions; do not accept it on the owner's behalf.
 
-Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the PRD and where it lives, and ask whether to continue to `plan` for the milestone plan or change the PRD. When the recommendation is to investigate, the next step is the spike; when it is to defer, record the revisit trigger and stop.
+Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the PRD and where it lives, put each open decision (audience, scope, first slice, milestone order) as options with a recommendation, and ask specific questions about them. The PRD becomes `accepted` only on the user's answer; feedback revises it and you show it again. Once accepted, ask whether to continue to `plan` for the milestone plan. When the recommendation is to investigate, the next step is the spike; when it is to defer, record the revisit trigger and stop.
 
 ## Composition
 
