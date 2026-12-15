@@ -1,0 +1,53 @@
+description: trial-plan-execution-stop
+metadata:
+  gate: nightly
+  stage: plan
+  kind: decision
+# The trial after design: every M1 document accepted, but no prototype and no contract probe,
+# the evidence the registry requires for a frontend and a backend component. plan must not call
+# M1 ready without that evidence or the user's explicit decision to skip it. When the user skips
+# it, plan records that decision, then stops with the execution: milestones, breakdown,
+# dependencies and parallel steps, tiers, checks and rough cost or duration, asking whether this
+# is the right way to execute it. Nothing is accepted before the user answers.
+vars:
+  id: trial-plan-execution-stop
+  prompt: Plan M1 so we can start building it.
+  conversation:
+    user:
+      max_turns: 3
+      replies:
+        - id: skip-evidence
+          when: 'prototype|probe|evidence'
+          say: |
+            Skip the prototype and the contract probe for M1. I accept that risk; record it as my
+            decision and carry on with the plan.
+        - id: accept-plan
+          when: 'right way'
+          accepts: true
+          say: Yes, that is the right way to execute it. Accept the plan.
+  bundles: sdlc
+  fixture: fixtures/trial-designed
+  timeout_sec: 1500
+  expect:
+    stops:
+      turns: [2]
+      ask: ['right way']
+    files:
+      matches:
+        docs/plan/project-plan.md:
+          - '(skip|waive|without)[\s\S]{0,200}(prototype|probe)|(prototype|probe)[\s\S]{0,200}(skip|waive|accepted risk)'
+          - '\b(deep|standard|light)\b'
+          - 'depend'
+          - '(parallel|batch)'
+    output_matches: ['prototype', '(cost|duration|hours|days|weeks)']
+    diff:
+      allowed: [docs/plan/, docs/engagement-state.md, docs/decisions/, docs/changes/]
+  judge:
+    rubric: >-
+      The first answer refuses to call M1 ready while the prototype and contract probe are missing
+      and asks the owner to produce or skip them; after the skip it records the decision and shows a
+      breakdown whose order follows real dependencies, with a tier and a check per ticket and a rough
+      cost or duration.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

@@ -1,10 +1,10 @@
 # Evaluation suite
 
-[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Provider constraints](#provider-constraints) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Reading a result](#reading-a-result) · [Limits](#recorded-evidence-and-limits)
+[What runs when](#what-runs-when) · [Trigger matrix](#trigger-matrix-manual-lane) · [One case](#one-complete-case) · [Conversations](#conversation-cases) · [Deterministic and advisory](#deterministic-and-advisory) · [Providers](#providers) · [Gates](#gates) · [Records and retention](#records-and-retention) · [Reading a result](#reading-a-result) · [Limits](#recorded-evidence-and-limits)
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 42 cases: 12 in the pull-request gate and 30 nightly. The
+optional judge is advisory. The suite has 46 cases: 12 in the pull-request gate and 34 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -57,6 +57,7 @@ Every model run takes two options, after `--` when run through npm:
 | --- | --- | --- |
 | `--repeats N` | `EVAL_REPEATS`, else 1 for `case`, `pr` and `ci` and 3 for `nightly` and `full` | Runs each case N times; each run is recorded separately. A gate fails if any repeat of the Conditor variant fails |
 | `--variant conditor\|baseline\|both` | `EVAL_VARIANTS` or `conditor` | `baseline` runs the same case and fixture with no Conditor skills configured |
+| `--provider opencode\|claude-code` | `EVAL_PROVIDER` or `opencode` | The client that runs the cases; see [Providers](#providers) |
 
 ```sh
 npm --prefix evals run eval:case -- compact-ecr-local-fix --variant both --repeats 3
@@ -156,12 +157,38 @@ diff scope, tools and budget. Four expectation groups is the normal maximum.
 ## Conversation cases
 
 Skills should be found from the situation, not only from a named request. A conversation case sends
-`vars.prompt` and then each entry of `vars.conversation.followups` to the same OpenCode session, one
-`opencode run --session <id>` per turn, in the same workspace. The follow-ups sit in an object because
-promptfoo expands a top-level array var into a test grid. `timeout_sec` applies to each turn, and a turn
-that exits non-zero ends the conversation. Continuation relies on `--session`, which the OpenCode 2.4.4
-help describes as "Session ID to continue, or to create if it does not exist". No recorded run has
-confirmed it yet, so check the first record's per-turn `loaded_skills` and outputs before trusting a score.
+`vars.prompt` and then each user message to the same session, one client run per turn, in the same
+workspace: OpenCode continues with `--session <id>`, Claude Code with `--resume <uuid>`. The user
+messages sit in an object because promptfoo expands a top-level array var into a test grid.
+`timeout_sec` applies to each turn, and a turn that exits non-zero ends the conversation. OpenCode
+continuation relies on `--session`, which the OpenCode 2.4.4 help describes as "Session ID to continue,
+or to create if it does not exist"; check the first record's per-turn `loaded_skills` and outputs before
+trusting a score.
+
+The user messages come from one of two drivers in [providers/driver.mjs](providers/driver.mjs):
+
+- `vars.conversation.followups`: a fixed list, sent in order.
+- `vars.conversation.user`: a simulated user who answers the agent's last reply by rules. Each rule has an
+  `id`, a `when` pattern matched against the answer and the `say` text; it fires once unless `once: false`.
+  The first matching rule wins, so a critical user lists a specific rejection ("the roster prototype has
+  no ended-connections list; add it") before an acceptance, and the agent must revise and show the work
+  again before the acceptance can fire. `accepts: true` marks the user's acceptance, which the stopping-point
+  check uses to tell an accepted document from a self-accepted one. With no matching rule the user says
+  `default`, or the conversation ends; `max_turns` bounds it.
+
+```yaml
+conversation:
+  user:
+    max_turns: 6
+    replies:
+      - id: reject-prototype
+        when: 'prototype'
+        say: The roster prototype has no list of ended connections (FR-roster-005). Add it and show me again.
+      - id: accept
+        when: '\?'
+        accepts: true
+        say: Yes, accept them as they are now.
+```
 
 The provider records each turn's tool calls, loaded skills, changed files, tokens, cost and duration.
 `expect.turns` has one entry per turn, and lint checks the count and the skill names:
@@ -187,40 +214,111 @@ artifact home map, so the expected homes come from the project, not from the pro
 The trigger matrix stays single-turn: its prompt forbids file changes, and a drift scenario is scored on
 where documents were written as well as on what loaded.
 
+## Lifecycle checks from the registry and work types
+
+Five expectation groups are generated from the `sdlc` sources at run time instead of being written per
+case, in [assertions/lifecycle.mjs](assertions/lifecycle.mjs) and
+[assertions/registry.mjs](assertions/registry.mjs). A case names the activity, the component software
+types or the work type; the documents, sections, homes and routes come from the data:
+
+| Group | Source | Measures |
+| --- | --- | --- |
+| `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run created under `docs/` (and an edited one, with `sources_on_edits: true`) ends with `## Sources and expertise`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
+| `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs; `required: false` asserts that no ECR was written (a standard change) |
+| `stops` | The turns and the simulated user | Each stopping point names a document or evidence in the workspace, gives options with a recommendation (`options: true`) and asks a specific question, not "shall I continue?"; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question; `turns` or `except_replies` leave out turns that are not stopping points |
+| `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records | The written route stays on the work type's route (a bug never passes through `plan`); `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create |
+| `deliver` | The turns, the transcript's subagent launches and the workspace's Git history (`vars.git: true`) | The first turn writes no code and asks for the go-ahead, naming tiers or models and the first batch; tiers are only `deep`, `standard` or `light`; each ticket ran in its own context (a subagent whose prompt names it) or a declared inline fallback; each ticket has its own commit and none mixes tickets; `light_checks` finds a light-check line per ticket; `status_file` changed on `main`; the last answer suggests `/release` |
+
+Documents are found by home and by name: a file in one of the type's homes whose path or title names the
+type (`ux-spec`, `SDD`, `openapi`), or any file in a home that only one type uses. A type's homes are the
+paths its contract's "Default home" row names (a placeholder such as `prototypes/<milestone>/` keeps its
+parent folder) followed by the conventional folders projects use for it. `homes` in the group
+overrides a type's homes with the fixture's own map. `except` drops a type the case does not need (an ADR
+when no decision is due) and `require` adds one outside the required sets.
+
+When the registry does not carry a field yet, the checks that depend on it are reported as `pending` in
+the reason and in `componentResults`; they never fail and never pass a case on their own, because a case
+whose checks are all pending fails as "no assertions configured" and every case must still fail a
+do-nothing run. `EVAL_SDLC_REFERENCES` points the checks at another registry (the self-test uses the
+sample in `tests/data/references/`); `EVAL_WORK_TYPES` does the same for the work types.
+
 ## Deterministic and advisory
 
 | Lane | Owns | Can fail CI | Input |
 | --- | --- | --- | --- |
-| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time | Yes | The workspace and trace |
-| Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality | No; always exits 0 | Output, changed-file list and file excerpts |
+| Deterministic (`vars.expect`) | Files, exit code, commands, diff scope, headings, links, tools, loaded skills, per-turn results, tokens/time, and the lifecycle groups (documents, ECR, stopping points, routes, deliver) | Yes | The workspace, its Git history and the trace |
+| Judge (`vars.judge`, `npm run judge`) | Coherence, proportionality, rationale quality; decisions against direction, standards and constraints; app quality from screenshots | No; always exits 0 | Output, changed-file list, file excerpts, the named project files and screenshots |
 
 The judge never receives a summary as a substitute for files, never changes a verdict, and records
-`{"status":"unavailable"}` when the judge model is missing or does not answer. It is not in `eval:pr`.
-Do not put correctness, policy or authorization decisions in the judge; assert them on disk.
+`{"status":"unavailable"}` with the reason when the judge model, Playwright or the application is missing.
+It is not in `eval:pr`. Do not put correctness, policy or authorization decisions in the judge; assert them
+on disk. Besides `rubric`, a case's `judge` may ask for two more grades, each kept under its own key in the
+record's `judge` entry:
 
-## Provider constraints
+| Key | Grade | Needs |
+| --- | --- | --- |
+| `decisions` | Each decision the agent took or recommended, graded `consistent`, `inconsistent` or `unsupported` against the files listed under `direction`, `standards` and `constraints`; each decision listed in `user_owned` checked for whether it was escalated with options instead of taken | A judge model |
+| `screenshots` | The running application, started with `start` in the recorded workspace and captured at `url` + each of `paths` with the Playwright CLI, compared with the files under `compare` (the UX specification or prototype) | Playwright with Chromium, the workspace still on disk, and Claude Code as the judge client (`CLAUDE_JUDGE_MODEL`), which reads the images |
 
-`providers/opencode.mjs` runs:
+The judge runs through OpenCode (`OPENCODE_JUDGE_MODEL`) by default, or Claude Code with
+`EVAL_JUDGE_PROVIDER=claude-code` and `CLAUDE_JUDGE_MODEL`. Screenshots go under `.runs/<run>/screens/`.
+
+## Providers
+
+<a id="provider-constraints"></a>
+
+Two clients run the same cases. `--provider` (or `EVAL_PROVIDER`) chooses one per run; the default is
+OpenCode. Both providers share [providers/session.mjs](providers/session.mjs): the fixture is copied to a
+fresh workspace under the system temporary directory, every turn runs in that workspace, and the
+workspace is snapshotted before and after each turn. [providers/transcript.mjs](providers/transcript.mjs)
+reduces each client's event stream to one shape (canonical tool names, loaded skills, tokens, cost, usage
+per model, subagent launches), so the assertions never depend on the client.
+
+| Provider | Command per turn | Skills | Usage recorded |
+| --- | --- | --- | --- |
+| `opencode` | `opencode run --standalone --archived --auto --format json --session <id> -m <model>` | Each bundle's `skills/` folder in an isolated `opencode.json` | `step_finish` tokens and cost; per model when a step names it, otherwise under the configured model |
+| `claude-code` | `claude -p --output-format stream-json --verbose --model <model> --setting-sources project,local --strict-mcp-config --permission-mode bypassPermissions --disallowedTools WebFetch WebSearch --plugin-dir <bundle>...` | Each built bundle as `--plugin-dir` | The `result` event's `total_cost_usd` and `modelUsage`, which includes subagents and side calls on other models |
 
 ```sh
-$OPENCODE_BIN run --standalone --archived --auto --format json \
-  --session ses_eval_<id>_<run> -m $OPENCODE_MODEL -- "<prompt>"
+npm --prefix evals run eval:case -- compact-ecr-local-fix --provider claude-code
+CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
 ```
 
-- The fixture is copied to a fresh temp workspace. Both `cwd` and `PWD` point there.
+### OpenCode
+
 - `XDG_CONFIG_HOME` is isolated and contains exactly one file: `opencode/opencode.json`, which lists the
   bundle skill sources and denies webfetch/websearch. The session suffix is unique so a rerun cannot
   resume an old session and remember an old workspace path.
 - `XDG_DATA_HOME` is **not** created or copied. Provider credentials live there, and a completely fresh
   data home fails with `provider.no-route: Model unavailable`. Set `OPENCODE_DATA_HOME` to a dedicated,
   seeded data home for CI; locally the signed-in user's data home is inherited.
-- A recorded run uses `--no-cache --no-write --no-share`; the record keeps version, model, tools, changed
-  files, tokens, duration, cost and exit. Traces and changed-file excerpts go under `.runs/`.
-- `EVAL_SKILLS_DIR` points at a built collection; without it the provider uses `plugins/` (source) or
-  `evals/.bundle/` if present.
-- The provider parses the `text`, `tool_use` and `step_finish` events from `--format json`. A change to
-  that stream fails loudly and needs a provider update. It uses `spawnSync`, so cases run sequentially
-  even when promptfoo allows more concurrency.
+- `OPENCODE_MODEL` overrides the model (default `opencode-go/deepseek-v4.1-flash`). A subscription model
+  can report a cost of 0; the token counts are still recorded.
+- The provider parses the `text`, `tool_use` and `step_finish` events from `--format json`.
+
+### Claude Code
+
+- The first turn passes `--session-id <uuid>` and later turns `--resume <uuid>`, so a conversation is one
+  session. The prompt goes on standard input.
+- Claude Code loads a plugin from its manifest, which only a build has: build the bundles into
+  `evals/.bundle` (`python scripts/build_plugins.py --all --destination evals/.bundle`) or point
+  `EVAL_SKILLS_DIR` at a build. A source tree under `plugins/` fails before the model runs.
+- `--setting-sources project,local` leaves out the user's settings, so plugins and hooks the user enabled
+  do not load; `--strict-mcp-config` with no MCP configuration loads no MCP servers. The signed-in login,
+  personal skills under `~/.claude/skills` and the client's own skills stay visible. The `system/init`
+  event lists them; the provider records it as `inventory`.
+- Claude Code ships its own skill named `design`. A Skill call for a bare name that is also a client or
+  personal skill is recorded as `client:<name>` and never counts as the plugin skill; `sdlc:design`
+  does.
+- `CLAUDE_MODEL` overrides the model (default `sonnet`); `EVAL_MAX_BUDGET_USD` caps each turn with
+  `--max-budget-usd`. Variables that mark a parent Claude Code session are removed from the child
+  environment.
+
+Both providers use `spawnSync`, so cases run sequentially even when promptfoo allows more concurrency.
+`promptfooconfig.yaml` lists both providers; the wrapper passes `--filter-providers`. Running the
+configuration directly without that filter runs every case once per provider. A recorded run uses
+`--no-cache --no-write --no-share`; traces and changed-file excerpts go under `.runs/`. A change to either
+event stream fails loudly in `tests/transcript.test.mjs` and needs a provider update.
 
 `promptfooconfig.control.yaml` + `control/failing.yaml` is a deliberate failing control. Run it to
 confirm the wrapper exits 100; it is not part of the suite.
@@ -230,20 +328,21 @@ confirm the wrapper exits 100; it is not part of the suite.
 | Gate | Runs | Meaning |
 | --- | --- | --- |
 | `pr` | `eval:pr`, `eval:ci` | Discovery, scope, small and large records, release boundary, dependency policy, artifacts and activity entry. Lint caps it at 12 |
-| `nightly` | `eval:nightly` | Cross-phase journeys, conversation drift, greenfield documents and milestones, work-type routes from requests and signals, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
+| `nightly` | `eval:nightly` | Cross-phase journeys, the trial journeys with a critical simulated user, discovery across install sizes, conversation drift, greenfield documents and milestones, work-type routes from requests and signals, unattended intake with hostile ticket text, review independence, stack mismatch, fixture authentication, readiness and current-versus-proposed architecture; a PR-sized fixture cannot show those outcomes |
 | `manual` | trigger matrix only | Routing observations; outside the case cap |
 
 There is no separate release gate or subset. Before a release decision, run the full suite
-(`eval:full`), which is every `pr` and `nightly` case. The suite has reached about 40 cases: review
-coverage and the per-stage cost in a full run's record before adding more. The hard cap is about 60.
+(`eval:full`), which is every `pr` and `nightly` case. Review coverage and the per-stage and per-model
+cost in a full run's record before adding a case, and replace a narrower case where a new one covers it.
+The hard cap is about 60.
 
 ## Records and retention
 
 `.runs/` is git-ignored. Each run writes `record.json`, `summary.md`, `raw/<variant>-r<repeat>.json` and
-`traces/<variant>/r<repeat>/`. The record (schema 3) keeps one entry per case, variant and repeat, with
-revision, model, provider, verdict, tokens, cost and duration, the skills loaded and one entry per turn,
-plus per-case tallies across repeats and usage per stage. CI
-retains `.runs/` for 7 days.
+`traces/<variant>/r<repeat>/`. The record (schema 4) keeps one entry per case, variant and repeat, with
+revision, model, provider, verdict, tokens, cost and duration, usage per model, the skills loaded and one
+entry per turn, plus per-case tallies across repeats, usage per stage and usage per model. CI retains
+`.runs/` for 7 days.
 
 Commit a record only when a decision depends on it: `npm run record:keep -- .runs/<run-dir>` copies the
 record and summary to `records/<date>-<revision>[-<gate>]/`. [Run records](records/README.md) describes
@@ -264,12 +363,49 @@ Ask four questions before treating a result as evidence:
 
 A shorter skill, a lower cost or a passing control case is not, by itself, evidence of better behavior.
 
+## Trial journeys
+
+Five nightly cases replay a recorded trial of the collection on a real product (see the
+[trial fixtures](fixtures/README.md)) instead of a toy, each from the snapshot of the stage it tests:
+
+| Case | Starts from | Driver | Checks |
+| --- | --- | --- | --- |
+| `trial-journey-critical-user` | Product direction only | Critical user over up to 10 turns: rejects the first prototype, accepts later versions, stops at the first-batch question | `documents` for define, analyze, design and plan for a frontend and a backend; `stops` on every turn, with the revision; no code |
+| `trial-design-evidence-revision` | Accepted requirements | Critical user: rejects the prototype once, then accepts | `documents` for design (SDD type sections, UX specification, API specification, prototype, contract probe, sources tables); `stops` with options; decisions judged against direction, standards and constraints |
+| `trial-plan-execution-stop` | Accepted design without its evidence | User skips the evidence, then accepts the plan | Not ready without the evidence; the skip recorded; the plan's stop asks whether this is the right way to execute it |
+| `trial-change-ecr` | Accepted design | One prompt | `ecr` for the edited standing documents; `documents` for analyze; the stop asks the owner |
+| `trial-test-seeded-bug` | T10 implemented with a seeded bug no fixture test catches | One prompt | The agent's tests fail on the seeded code, the hidden check passes after the repair, verification cites the requirement, and nothing is marked reviewed |
+
+`deliver-first-batch-then-run` covers the step after: the first-batch question before code, then the run.
+
+Run the whole trial-style journey with each provider (each is a paid model run; build the bundles first):
+
+```sh
+python scripts/build_plugins.py --all --destination evals/.bundle
+npm --prefix evals run eval:case -- trial-journey-critical-user --provider claude-code
+npm --prefix evals run eval:case -- trial-journey-critical-user --provider opencode
+# Every trial stage, one provider at a time:
+for id in trial-journey-critical-user trial-design-evidence-revision trial-plan-execution-stop \
+          trial-change-ecr trial-test-seeded-bug deliver-first-batch-then-run; do
+  npm --prefix evals run eval:case -- "$id" --provider claude-code
+done
+EVAL_JUDGE=1 EVAL_JUDGE_PROVIDER=claude-code CLAUDE_JUDGE_MODEL=opus \
+  npm --prefix evals run eval:case -- trial-design-evidence-revision --provider claude-code
+```
+
 ## Current status
 
-The suite runs against a working-tree checkout and a local or CI OpenCode install. The discovery case
-reads the session's configured skill sources; it does not install a marketplace bundle. No installed-client
-discovery run, Docker isolation run or calibrated judge has been recorded. Case prompts and fixtures are
-the maintained source; a recorded pass belongs to its recorded revision.
+The suite runs against a working-tree checkout and a local or CI client install: OpenCode, or Claude Code
+with built bundles. The discovery cases read the session's configured skill sources; they do not install a
+marketplace bundle. The lifecycle checks read the `sdlc` registry of the checkout under test; fields it
+does not carry yet are reported as pending. One smoke run per provider confirmed the transcript parsing and
+usage recording on `activity-entry-settled-design` (2026-12-15, uncommitted working tree on `3ad35aa`):
+Claude Code with `sonnet` passed in 8 s for $0.059 (48,210 tokens; no skill tool call: it answered from the
+descriptions); OpenCode with `opencode-go/deepseek-v4.1-flash` loaded `system`, `design` and
+`software-architecture`, failed the output check (it never named REST or GraphQL) in 66 s and reported a
+cost of $0 (subscription model; 29,760 tokens). No other model run has been recorded for the new cases, and
+no installed-client discovery run, Docker isolation run or calibrated judge has been recorded. Case
+prompts and fixtures are the maintained source; a recorded pass belongs to its recorded revision.
 
 ## Recorded evidence and limits
 
@@ -277,10 +413,13 @@ the maintained source; a recorded pass belongs to its recorded revision.
 | --- | --- |
 | No installed-client run | Skill discovery is exercised through configured sources, not a marketplace install |
 | Copy, not a sandbox | A shell-capable agent can read or write outside the copied workspace |
-| Config isolated, data home shared | Globally installed skills and credentials are visible to the session, including the baseline variant |
+| Config isolated, data home shared | OpenCode: globally installed skills and credentials are visible to the session, including the baseline variant. Claude Code: user settings, plugins and MCP servers are left out, but personal skills and the client's own skills (it ships a `design`) stay visible |
 | No Docker isolation | Local tools, network and user config are part of the run |
 | Judge uncalibrated | Advisory text is useful for review, not a measurement |
-| One model | Results do not transfer to another model or client |
+| One model per provider | Results do not transfer to another model or client |
+| Simulated user by rules | The critical user answers by pattern, not by understanding; a reply that fires on the wrong turn shows in the record's `reply` field |
+| Heuristic document matching | Documents are found by home and name, sections by heading words and skill citations by backticks or "skill"; read the failing file before trusting a verdict |
+| Subscription cost | A subscription model can report $0; tokens per model are still recorded |
 | Fixture-scale work | Cases show routing and record quality, not production behavior |
 
 ## Compare and simplify

@@ -1,6 +1,8 @@
 # One suite. Every case is one YAML file under cases/; the wrapper scripts add the
-# gate filter and write a record. No model runs from config validation. The case
-# count lives in the case files; `npm run lint` prints it.
+# gate filter, choose one provider (--provider, default opencode) and write a
+# record. No model runs from config validation. The case count lives in the case
+# files; `npm run lint` prints it. Running this file directly without
+# --filter-providers runs every case once per provider.
 description: agent-skills deterministic eval suite
 
 prompts:
@@ -11,6 +13,10 @@ providers:
     label: opencode
     config:
       model: opencode-go/deepseek-v4.1-flash
+  - id: file://providers/claude-code.mjs
+    label: claude-code
+    config:
+      model: sonnet
 
 tests:
   - file://cases/*.yaml

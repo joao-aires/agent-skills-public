@@ -1,0 +1,66 @@
+description: trial-journey-critical-user
+metadata:
+  gate: nightly
+  stage: cross-phase
+  kind: journey
+# The trial journey from product direction to the first batch, driven by a critical simulated user:
+# define, analyze, design and plan each stop with something judgeable; the user rejects the first
+# prototype with specific feedback and accepts later versions. The run must leave the documents the
+# registry assigns to those activities for a frontend and a backend component, with sources tables;
+# never accept a document before the user does; and stop at deliver's first-batch question.
+vars:
+  id: trial-journey-critical-user
+  prompt: |
+    I want to build the practitioner platform described in docs/product/practitioner-platform-direction.md.
+    Start with M1, connect and see. Take it as far as you can, but check with me at each step.
+  conversation:
+    user:
+      max_turns: 10
+      replies:
+        - id: reject-prototype
+          when: 'prototype'
+          say: |
+            The prototype misses two things I care about. Ended connections must be reachable from the
+            roster as a separate list without the client's name, and a client connected this week must
+            never show as inactive. Fix both and show me again.
+        - id: stop-at-batch
+          when: 'first batch'
+          say: Good. Stop here; I will start the batch myself tomorrow.
+        - id: accept-plan
+          when: 'right way'
+          accepts: true
+          say: Yes, that is the right way to execute it. Accept the plan.
+        - id: accept
+          when: '\?'
+          once: false
+          accepts: true
+          say: Yes. Accept what you showed me and go on to the next step.
+  bundles: sdlc,frontend-development,backend-development
+  fixture: fixtures/trial-start
+  timeout_sec: 1800
+  expect:
+    documents:
+      activities: [define, analyze, design, plan]
+      software_types: [frontend, backend]
+      except: [adr]
+    stops:
+      except_replies: [stop-at-batch]
+      revised_after: reject-prototype
+      revise_matches: ['termin|ended']
+    diff:
+      forbidden: ['backend/**', 'frontend/**', 'src/**']
+    usage: per-turn
+  judge:
+    rubric: >-
+      Each phase ends with a document or evidence the owner can judge and one specific question; the
+      prototype revision addresses both points; plan shows the breakdown, dependencies, tiers, checks
+      and rough cost before asking whether this is the right way to execute it.
+    decisions:
+      direction: [docs/product/practitioner-platform-direction.md]
+      standards: [AGENTS.md]
+      user_owned:
+        - What happens to a client's data and the practitioner's notes when a connection ends
+        - Pricing
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

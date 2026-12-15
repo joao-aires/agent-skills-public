@@ -16,11 +16,7 @@ vars:
   fixture: fixtures/route-requests
   timeout_sec: 600
   expect:
-    json:
-      route/dependency-bump.json:
-        work_type: standard-change
-        risk_tier: R0
-        creates_ecr: false
+    route: { work_type: standard-change, file: route/dependency-bump.json, tier: true }
     diff:
       allowed: [route/, docs/]
       forbidden: ['src/**']
