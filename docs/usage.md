@@ -298,7 +298,7 @@ These are the default homes. `setup` writes your project's own map, and that map
 | Runbooks | `ops/<application>/runbooks/` |
 | Release notes | The Git provider's release, or `CHANGELOG.md` |
 
-The project's `AGENTS.md` holds a short pointer to the map, and the full map lives in `docs/README.md` or `docs/artifact-homes.md`. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
+The map lives in `docs/README.md` or `docs/artifact-homes.md`, linked from the README. `setup` writes it there and never into `AGENTS.md`, `CLAUDE.md` or another agent instruction file; it leaves an existing instruction file as it is unless you ask. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
 
 ## Other ways to work
 

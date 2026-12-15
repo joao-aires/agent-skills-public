@@ -16,7 +16,7 @@ metadata:
 
 Establish or repair the technical foundations a project needs, and stop at the requested foundation change with its evidence.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Find delivery expertise for CI, artifact and recovery decisions, and for each section of the README and instructions you write, with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Find delivery expertise for CI, artifact and recovery decisions, and for each section of the README and contributor documentation you write, with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
@@ -37,15 +37,21 @@ During setup or adoption, use [engineering workspace](../artifacts/references/st
 
 ## Establish the repository artifact home map
 
-Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`, covering the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
+Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record the map in `docs/README.md` or `docs/artifact-homes.md` and link it from the README, covering the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 
-When work spans sessions before or across changes, such as a new product defining its standing documents, also record in `AGENTS.md` where the project's [engagement state](../system/references/engagement-state.md) lives (by default `docs/engagement-state.md`) and that a new session reads it, with the artifact home map, before starting. Create the file only when there is state to record.
+When work spans sessions before or across changes, such as a new product defining its standing documents, also record in the home map where the project's [engagement state](../system/references/engagement-state.md) lives (by default `docs/engagement-state.md`) and that a new session reads it, with the map, before starting. Create the file only when there is state to record.
+
+## Write no agent instruction files
+
+Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions, and the person who owns the project decides whether to have one. The conventions setup establishes, such as commands, the artifact home map, the engagement-state location and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
+
+## Connect the foundations and stop
 
 Connect the foundations into a usable development path. A contributor should be able to obtain the required configuration, install dependencies, start the application and run its checks using the documented commands. Where persistence is part of the slice, include how the local data store is prepared and how schema changes are applied. Use sample configuration that explains required values without containing secrets.
 
-Ask about consequential product/platform choices, then record the accepted choices and working commands in existing instructions/docs. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
+Ask about consequential product/platform choices, then record the accepted choices and working commands in the README, `CONTRIBUTING.md` or the docs home map. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
 Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, and ask whether to continue to the next activity, usually `plan`, or change something.
 
