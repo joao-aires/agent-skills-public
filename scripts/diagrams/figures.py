@@ -723,27 +723,32 @@ SCENARIOS = {
         'New application', ('epic', 'feature'),
         'Strategy hands an epic to intake; define and plan set the scope and milestones; each milestone is '
         'analyzed, designed and cut into tickets. deliver runs each ticket in its own worktree, in parallel where '
-        'tickets do not collide; the milestone is reviewed once and released with your go-ahead.',
+        'tickets do not collide: a light check that the requirements and design it cites still hold, then implement '
+        'and test. The milestone is reviewed once and released with your go-ahead.',
         [('strategy', 'strategy', 'roadmap bet'), ('planning', 'intake', 'epic, build mode'),
          ('planning', 'define', 'PRD'), ('planning', 'plan', 'rough milestones'),
          ('requirements', 'analyze', 'SRS for the milestone'), ('design', 'design', 'SDD, API spec, ADRs'),
          ('planning', 'plan', 'readiness, tickets, step table'), ('planning', 'deliver', 'first batch, asks you'),
-         ('implementation', 'implement', 'per ticket, own worktree'), ('testing', 'test', 'CI; grader if R2–R3'),
+         ('planning', 'intake', 'light: ready check'), ('requirements', 'analyze', 'light: cited SRS IDs hold'),
+         ('design', 'design', 'light: cited sections hold'), ('implementation', 'implement', 'own worktree'),
+         ('testing', 'test', 'CI; grader if R2–R3'),
          ('implementation', 'review', 'whole milestone, once'), ('deployment', 'release', 'asks you'),
          ('maintenance', 'operate', 'signals back to intake')],
-        [(4, 6, 'for each milestone'), (7, 9, 'deliver: per ticket')]),
+        [(4, 6, 'each milestone'), (7, 12, 'deliver: per ticket')]),
     'scenario-large-feature': (
         'Large feature on an existing product', ('epic', 'feature'),
         'An epic in change mode. Define writes the feature PRD; analyze and design edit the standing documents in '
-        'place under one feature-level ECR; plan cuts tickets and deliver runs each on its own route; the '
+        'place under one feature-level ECR; plan cuts tickets and deliver runs each with light checks, then implement and test; the '
         'milestone is reviewed once before release.',
         [('planning', 'intake', 'epic, change mode'), ('planning', 'define', 'feature PRD'),
          ('planning', 'plan', 'rough milestones'), ('requirements', 'analyze', 'SRS edits, feature ECR'),
          ('design', 'design', 'SDD edits, ADR'), ('planning', 'plan', 'readiness, tickets'),
-         ('planning', 'deliver', 'first batch, asks you'), ('implementation', 'implement', 'PR per ticket'),
+         ('planning', 'deliver', 'first batch, asks you'), ('planning', 'intake', 'light: ready check'),
+         ('requirements', 'analyze', 'light: cited SRS IDs hold'), ('design', 'design', 'light: cited sections hold'),
+         ('implementation', 'implement', 'PR per ticket'),
          ('testing', 'test', 'CI; grader if R2–R3'), ('implementation', 'review', 'whole milestone, once'),
          ('deployment', 'release', 'release note')],
-        [(6, 8, 'deliver: per ticket')]),
+        [(6, 11, 'deliver: per ticket')]),
     'scenario-feature': (
         'Feature', ('feature',),
         'A feature small enough for one ticket: no define or plan. Analysis and design are recorded in its ECR '
@@ -866,10 +871,15 @@ def scenario(m, name):
             d.raw(f'<path d="M{ghost}" class="w{color}" fill="none" stroke-width="2" opacity="0.35"/>')
     points = ' L'.join(f'{X(k):.1f} {Y(lane):.1f}' for k, (lane, _, _) in enumerate(steps))
     d.raw(f'<path d="M{points}" class="w{color}" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
-    for k, (lane, label, _) in enumerate(steps):
+    for k, (lane, label, output) in enumerate(steps):
         x, y = X(k), Y(lane)
-        d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" class="w{color}f"/>')
-        d.text(x, y + 4.5, str(k + 1), 13, 'bg', 'middle', 700)
+        if output.startswith('light'):
+            # a light check confirms and records, drawn hollow as in the work-type cycle
+            d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" class="bg w{color}" stroke-width="2.5"/>')
+            d.text(x, y + 4.5, str(k + 1), 13, f'w{color}f', 'middle', 700)
+        else:
+            d.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" class="w{color}f"/>')
+            d.text(x, y + 4.5, str(k + 1), 13, 'bg', 'middle', 700)
     # numbered steps below the lanes, in two columns
     y = bottom + 30
     half = math.ceil(n / 2)
@@ -886,6 +896,14 @@ def scenario(m, name):
             d.text(x0 + 26, y0, label, 13, 'tx', 'start', 700)
             d.text(x0 + 26 + name_w, y0, output, 13, 'mu', limit=colw - 36 - name_w)
     y += half * 22
+    if any(output.startswith('light') for _, _, output in steps):
+        y += 8
+        d.raw(f'<circle cx="{L + 8}" cy="{y - 4}" r="7" class="w{color}f"/>')
+        d.text(L + 22, y + 1, 'runs the phase fully', 13, 'mu')
+        x = L + 22 + text_width('runs the phase fully', 13) + 22
+        d.raw(f'<circle cx="{x + 8}" cy="{y - 4}" r="6" class="bg w{color}" stroke-width="2.5"/>')
+        d.text(x + 22, y + 1, 'light check: confirms and records', 13, 'mu')
+        y += 22
     d.lines(L, y + 6, wrap(note, 13, R - L), 13, 'mu', step=18)
     d.h = int(y + 6 + 18 * len(wrap(note, 13, R - L)) + 4)
     return d
@@ -1096,12 +1114,15 @@ def deliver_milestone(m):
                 f'milestone, and release asks you.')
     d.heading(f'{deliver}: a milestone\'s tickets, each on its own route',
               'The epic\'s build phases, run once per ticket and in parallel where tickets do not collide')
-    lw, top, rh = 132, 92, 42
+    lw, top, rh = 132, 92, 46
+    reads = {'planning': 'tickets, tracker', 'requirements': 'SRS IDs cited', 'design': 'SDD sections, ADRs',
+             'implementation': 'PR per ticket', 'testing': 'CI and grader', 'deployment': 'release note'}
     for i, lane in enumerate(lanes):
         y = top + i * rh
         if i % 2 == 0:
             d.rect(L, y, R - L, rh, 'zfill', r=0, stroke=0)
-        d.text(L + 10, y + rh / 2 + 5, lane.capitalize(), 14, 'tx', 'start', 600)
+        d.text(L + 10, y + rh / 2 - 2, lane.capitalize(), 14, 'tx', 'start', 600)
+        d.text(L + 10, y + rh / 2 + 15, reads[lane], 13, 'mu', limit=lw + 20)
     bottom = top + len(lanes) * rh
 
     def Y(lane):
@@ -1148,35 +1169,36 @@ def deliver_milestone(m):
             x = s0 + k * sw + 34 + j * 42
             blocked = graded is None
             last = 'design' if blocked else 'testing'
-            route = [('planning', x)] + ([('design', x)] if blocked else
-                                         [('implementation', x), ('testing', x)])
+            route = [('planning', x), ('requirements', x), ('design', x)] + (
+                [] if blocked else [('implementation', x), ('testing', x)])
             path = ' L'.join(f'{px:.1f} {Y(lane):.1f}' for lane, px in route)
             cls = 'rf' if blocked else f'w{feature}'
             dash = ' stroke-dasharray="5 4"' if blocked else ''
             d.raw(f'<path d="M{path}" class="{cls}" fill="none" stroke-width="2.2"{dash}/>')
             hollow(x, coord_y, feature)
+            hollow(x, Y('requirements'), feature)
+            if not blocked:
+                hollow(x, Y('design'), feature)
             if blocked:
                 d.raw(f'<circle cx="{x:.1f}" cy="{Y("design"):.1f}" r="6.5" class="iconrf" stroke-width="2.2"/>')
                 blocked_at = x
+                d.text(x, Y('deployment') + 5, tid, 13, 'rtx', 'middle', 700)
             else:
                 tier_dot(x, Y('implementation'), tier, False)
                 tier_dot(x, Y('testing'), tier, graded)
                 d.text(x, Y('deployment') + 5, tid, 13, 'tx', 'middle', 700)
             positions.setdefault(tid, []).append(x)
     # the blocked ticket's label sits above the later lines
-    d.rect(blocked_at + 9, Y('design') - 22, text_width('design decision', 13, 700) + 8, 36, 'zfill', r=4, stroke=0)
-    d.text(blocked_at + 13, Y('design') - 8, 'T6 blocked:', 13, 'rtx', 'start', 700)
-    d.text(blocked_at + 13, Y('design') + 9, 'design decision', 13, 'rtx', 'start', 600)
+    d.rect(blocked_at + 9, Y('design') - 22, text_width('a design decision', 13, 700) + 8, 36, 'zfill', r=4, stroke=0)
+    d.text(blocked_at + 13, Y('design') - 8, 'blocked: needs', 13, 'rtx', 'start', 700)
+    d.text(blocked_at + 13, Y('design') + 9, 'a design decision', 13, 'rtx', 'start', 600)
     # shared state runs in order: T3 then T5 change the same migration
     xa, xb = positions['T3'][0], positions['T5'][0]
-    yi = Y('implementation')
-    apex = Y('requirements') + 4
-    d.raw(f'<path d="M{xa} {yi - 10} C{xa} {apex} {xb} {apex} {xb} {yi - 10}" class="ln" fill="none" '
+    yl = Y('deployment') + 12
+    dip = bottom + 14
+    d.raw(f'<path d="M{xa} {yl} C{xa} {dip} {xb} {dip} {xb} {yl}" class="ln" fill="none" '
           f'stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#deliver-milestone-arrow)"/>')
-    label = 'same migration: in order'
-    lw_ = text_width(label, 13, 600) + 10
-    d.rect((xa + xb) / 2 - lw_ / 2, apex - 18, lw_, 20, 'bg', r=4, stroke=0)
-    d.text((xa + xb) / 2, apex - 4, label, 13, 'mu', 'middle', 600)
+    d.text(xb + 14, bottom + 12, 'same migration: T5 waits for T3', 13, 'mu', 'start', 600)
     # numbered stops
     stop(x_plan, coord_y, 1, epic)
     stop(x_deliver, coord_y, 2, epic)
@@ -1187,10 +1209,10 @@ def deliver_milestone(m):
     stop(s0 + 2, coord_y, 3, epic)
 
     # numbered list, as in the scenarios
-    y = bottom + 30
+    y = bottom + 44
     rows = [(1, 'plan', 'tickets, step table, a tier and check for each'),
             (2, deliver, 'shows the first batch and asks you'),
-            (3, 'each ticket', f'{"intake"} check, then implement and test in its own worktree'),
+            (3, 'each ticket', 'light checks: ready, cited requirements and design hold; then implement and test'),
             (4, 'review', 'the whole milestone, once, on the strongest model'),
             (5, 'release', 'asks you')]
     name_w = max(text_width(r[1], 13, 700) for r in rows) + 12
@@ -1201,7 +1223,8 @@ def deliver_milestone(m):
         d.text(L + 26 + name_w, yy, out, 13, 'mu', limit=R - L - 40 - name_w)
     y += len(rows) * 22 + 10
     # legend
-    x = L
+    d.text(L, y + 1, 'tier:', 13, 'tx', 'start', 700)
+    x = L + text_width('tier:', 13, 700) + 8
     for tier in tiers:
         d.raw(f'<circle cx="{x + 7}" cy="{y - 4}" r="6.5" class="{TIER_CLASS[tier][0]}" stroke-width="1.6"/>')
         d.text(x + 20, y + 1, tier, 13, 'mu')
@@ -1210,8 +1233,8 @@ def deliver_milestone(m):
     d.text(x + 24, y + 1, 'graded (R2–R3)', 13, 'mu')
     x += 24 + text_width('graded (R2–R3)', 13) + 18
     d.raw(f'<circle cx="{x + 7}" cy="{y - 4}" r="5.5" class="bg ln" stroke-width="2.5"/>')
-    d.text(x + 20, y + 1, 'intake check', 13, 'mu')
-    x += 20 + text_width('intake check', 13) + 18
+    d.text(x + 20, y + 1, 'light check', 13, 'mu')
+    x += 20 + text_width('light check', 13) + 18
     ask_stop(d, x + 8, y - 4, r=8)
     d.text(x + 22, y + 1, 'asks you', 13, 'mu')
     y += 26

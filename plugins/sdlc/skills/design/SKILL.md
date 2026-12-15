@@ -50,7 +50,7 @@ The request's [work type](../system/references/work-types.md) sets how deep desi
 
 - **Build.** No accepted design covers the area, as for an epic's milestone or a spike. Write or extend the [software design description](../artifacts/references/types/sdd.md) with its C4 views, the [API specification](../artifacts/references/types/api-spec.md), [ADRs](../artifacts/references/types/adr.md) and the [security and privacy design](../artifacts/references/types/security-and-privacy.md). They start proposed and are accepted milestone by milestone.
 - **Change.** Accepted documents cover the area. Run an impact analysis: find which views, interfaces and decisions are added or changed, edit them in place in the same pull request as the code, and list each edit in the ECR, for example "SDD §5.2: added NotificationService between Booking and Email". Create a document only for something genuinely new: an ADR for a real decision, a UI prototype, an API specification for a new service. Do not write a separate architecture diff; the Git diff is exact and the ECR summarizes it.
-- **Light check.** The route asks only for confirmation, as for a bug. Check the affected views and interfaces and record "no design impact" in the ECR. Real impact goes back to `intake` to reclassify the request.
+- **Light check.** The route asks only for confirmation, as for a bug or a ticket that `plan` cut from accepted milestone documents. Check the affected views and interfaces and record "no design impact" in the ECR. For a planned ticket, confirm that the design sections it cites still hold. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
 
 ## Modes
 

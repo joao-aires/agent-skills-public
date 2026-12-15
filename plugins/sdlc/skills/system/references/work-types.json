@@ -27,7 +27,17 @@
           {"activity": "plan", "depth": "full", "does": "readiness and tickets"}
         ]}
       ],
-      "returns_to": {"activity": "intake", "with": "each ticket, which then follows its own route; the `deliver` workflow runs a milestone's ready tickets"},
+      "returns_to": {
+        "activity": "intake",
+        "with": "each ticket; the `deliver` workflow runs a milestone's ready tickets",
+        "ticket_route": [
+          {"activity": "intake", "depth": "light", "does": "ready check"},
+          {"activity": "analyze", "depth": "light", "does": "the cited SRS IDs still hold"},
+          {"activity": "design", "depth": "light", "does": "the cited design sections hold, or a decision request"},
+          {"activity": "implement", "depth": "full", "does": "in its own worktree"},
+          {"activity": "test", "depth": "full", "does": "with the ticket's check"}
+        ]
+      },
       "records": [
         {"artifact": "prd", "action": "create or update", "note": "a feature PRD or section on an existing product"},
         {"artifact": "srs", "action": "create or update"},
