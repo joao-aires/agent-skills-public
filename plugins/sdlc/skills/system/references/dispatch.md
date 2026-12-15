@@ -55,8 +55,7 @@ Depends on: <work orders merged first, or none>
 Objective: <what is true when done, including the denial or failure path>
 Scope: <in>; out: <excluded work>; protected: <behavior that must not change>
 Inputs: <artifact paths @ revision>; <requirement IDs>; <design sections and screens>; <standards and project commands>
-Read: <short index of accepted decisions and evidence>
-Expertise: <subjects: stack and sections>; skills found: <names, or none found>; search your own skill list and load what applies before writing
+Read: <short index of accepted decisions and evidence>; expertise search: <subjects (stack, sections)> → <skills found, or none found>; search your own skill list and load what applies before writing
 Acceptance: <commands and observable checks>
 Risk tier: <R0–R3>
 Capability: <deep, standard or light>; model: <the user's mapping for this tier, or the host default>; check: <ci or ci+grader>

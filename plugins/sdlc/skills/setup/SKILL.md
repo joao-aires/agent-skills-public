@@ -45,7 +45,7 @@ When work spans sessions before or across changes, such as a new product definin
 
 ## Write no agent instruction files
 
-Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions, and the person who owns the project decides whether to have one. The conventions setup establishes, such as commands, the artifact home map, the engagement-state location and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
+Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions. Whether the project has one is the owner's decision. The conventions setup establishes, such as commands, the artifact home map, the engagement-state location and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
 
 ## Connect the foundations and stop
 

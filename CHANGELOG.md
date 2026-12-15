@@ -49,6 +49,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Changed
 
+- Findings from the third behavioural trial, in `sdlc` 3.1.0. `setup` writes no agent instruction file: commands, the artifact home map and the engagement-state location go in the README, `CONTRIBUTING.md` and the docs home map, and an existing `AGENTS.md` or `CLAUDE.md` stays as it is unless the user asks. The expertise rule is a visible step each activity runs before writing: it lists the sections and the stack in use, the skills the session lists for each or "none found", and loads them; "none installed" needs a read of the skill list, and a document without its `## Sources and expertise` table fails the activity's completion check. `intake` and `fix` descriptions match plain reports such as "a user says X happens", new work arriving mid-session (right after `setup`, for example) starts at `intake`, which states every route in one line, a standard change included, and no product code is written before the route, or for an epic before `define`'s stop. `fix` adds a regression test that fails first. A spike always ends, unasked, with a research report, an ADR (proposed or accepted) and work items. `deliver` names the model each tier runs on as the host reports it, keeps the turn open while workers run, creates worktrees inside the project in an ignored folder and updates every page that states status, the README included. When the question tool is missing or cancelled, activities ask in plain text and stop. Eval cases `setup-then-epic-same-session` and `route-plain-bug-report` (replacing `route-support-report-bug`), an unprompted `route-spike-adr`, and `models` and `worktrees` checks in the `deliver` group.
 - `deliver` in `sdlc` 3.0.0 asks before any code, and only for the go-ahead and the model use of the first batch; changes to the plan go back to `plan`. Tiers are `deep`, `standard` and `light` only and describe the work, not a model: every tier runs on the host's default subagent model unless the user mapped tiers to models. Inline building is a declared, recorded fallback for hosts without separate contexts, still with per-ticket branches, commits and light checks. Each ticket's PR description carries a line per light check. Status goes to the tracker or the default branch; only code waits on the integration branch. Deliver ends by telling the user to run `/release`.
 - The ECR's default home is `docs/changes/` in the application repository, and an ECR is required whenever change mode edits a standing document. A project can still name an engineering workspace in its home map.
 - A shared file is reserved only while its ticket is in progress; `intake` reads ticket status from the tracker rather than the plan's predicted paths, so a standard change is not blocked by finished tickets.
@@ -111,6 +112,20 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### sdlc 3.1.0
+
+##### Trial findings: instruction files, expertise search, routing and deliver
+
+`sdlc` 3.1.0 renames no skill. Rebuild and replace the `sdlc` package, then check these behaviors:
+
+| Previous behavior | Current behavior |
+| --- | --- |
+| `setup` wrote a pointer to the artifact home map and the engagement state into `AGENTS.md` | `setup` writes no `AGENTS.md`, `CLAUDE.md` or other agent instruction file. The map lives in `docs/README.md` or `docs/artifact-homes.md`, linked from the README, and names the engagement-state file. An `AGENTS.md` an earlier setup wrote stays until you remove it; move anything you want to keep into the README or the docs home map. |
+| The expertise rule was linked from each activity | Each activity shows its expertise search before writing and fails its completion check without the `## Sources and expertise` table. Expect a short "Expertise search" list at the start of `analyze`, `design`, `implement`, `test` and `review`. |
+| A request mid-session could go straight to the work | Every new piece of work starts at `intake`, which states its route in one line before any code. |
+| A spike ended with an ADR, and a research report when needed | A spike always ends with a research report, an ADR and work items, without being asked. |
+| `deliver` showed the default subagent model as the model of the session | `deliver` names the model as the host reports it and corrects the statement after the first workers return. Worktrees go in an ignored folder inside the project, such as `.worktrees/`; add it to `.gitignore`, or name another location in the request. |
 
 #### sdlc 3.0.0
 
