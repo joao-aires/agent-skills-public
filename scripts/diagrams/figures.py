@@ -1142,7 +1142,7 @@ def deliver_milestone(m):
           'stroke-dasharray="8 6"/>')
     d.raw(f'<path d="M{end_x} {coord_y} L{x_review} {Y("implementation")} L{x_release} {Y("deployment")}" '
           f'class="w{epic}" fill="none" stroke-width="3.5" stroke-linejoin="round"/>')
-    positions = {}
+    positions, blocked_at = {}, None
     for k, tickets in enumerate(steps):
         for j, (tid, tier, graded) in enumerate(tickets):
             x = s0 + k * sw + 34 + j * 42
@@ -1157,14 +1157,16 @@ def deliver_milestone(m):
             hollow(x, coord_y, feature)
             if blocked:
                 d.raw(f'<circle cx="{x:.1f}" cy="{Y("design"):.1f}" r="6.5" class="iconrf" stroke-width="2.2"/>')
-                d.rect(x + 9, Y('design') - 22, text_width('design decision', 13, 700) + 8, 36, 'zfill', r=4, stroke=0)
-                d.text(x + 13, Y('design') - 8, 'T6 blocked:', 13, 'rtx', 'start', 700)
-                d.text(x + 13, Y('design') + 9, 'design decision', 13, 'rtx', 'start', 600)
+                blocked_at = x
             else:
                 tier_dot(x, Y('implementation'), tier, False)
                 tier_dot(x, Y('testing'), tier, graded)
                 d.text(x, Y('deployment') + 5, tid, 13, 'tx', 'middle', 700)
             positions.setdefault(tid, []).append(x)
+    # the blocked ticket's label sits above the later lines
+    d.rect(blocked_at + 9, Y('design') - 22, text_width('design decision', 13, 700) + 8, 36, 'zfill', r=4, stroke=0)
+    d.text(blocked_at + 13, Y('design') - 8, 'T6 blocked:', 13, 'rtx', 'start', 700)
+    d.text(blocked_at + 13, Y('design') + 9, 'design decision', 13, 'rtx', 'start', 600)
     # shared state runs in order: T3 then T5 change the same migration
     xa, xb = positions['T3'][0], positions['T5'][0]
     yi = Y('implementation')

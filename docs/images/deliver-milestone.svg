@@ -53,9 +53,6 @@
 <path d="M560.0 113.0 L560.0 197.0" class="rf" fill="none" stroke-width="2.2" stroke-dasharray="5 4"/>
 <circle cx="560.0" cy="113.0" r="5.5" class="bg ln" stroke-width="2.5"/>
 <circle cx="560.0" cy="197.0" r="6.5" class="iconrf" stroke-width="2.2"/>
-<rect x="569" y="175" width="109.4" height="36" rx="4" class="zfill" stroke-width="0"/>
-<text x="573" y="189" class="rtx" font-size="13" font-weight="700" text-anchor="start">T6 blocked:</text>
-<text x="573" y="206" class="rtx" font-size="13" font-weight="600" text-anchor="start">design decision</text>
 <path d="M626.0 113.0 L626.0 239.0 L626.0 281.0" class="w1" fill="none" stroke-width="2.2"/>
 <circle cx="626.0" cy="113.0" r="5.5" class="bg ln" stroke-width="2.5"/>
 <circle cx="626.0" cy="239.0" r="6.5" class="tstd" stroke-width="1.6"/>
@@ -66,6 +63,9 @@
 <circle cx="668.0" cy="239.0" r="6.5" class="tstd" stroke-width="1.6"/>
 <circle cx="668.0" cy="281.0" r="6.5" class="tstd" stroke-width="1.6"/>
 <text x="668" y="328" class="tx" font-size="13" font-weight="700" text-anchor="middle">T7</text>
+<rect x="569" y="175" width="109.4" height="36" rx="4" class="zfill" stroke-width="0"/>
+<text x="573" y="189" class="rtx" font-size="13" font-weight="700" text-anchor="start">T6 blocked:</text>
+<text x="573" y="206" class="rtx" font-size="13" font-weight="600" text-anchor="start">design decision</text>
 <path d="M410 229.0 C410 159.0 518 159.0 518 229.0" class="ln" fill="none" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#deliver-milestone-arrow)"/>
 <rect x="375.8" y="141" width="176.4" height="20" rx="4" class="bg" stroke-width="0"/>
 <text x="464" y="155" class="mu" font-size="13" font-weight="600" text-anchor="middle">same migration: in order</text>
