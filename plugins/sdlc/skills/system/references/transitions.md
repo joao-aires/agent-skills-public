@@ -11,7 +11,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Setup / foundations | Planning | Working context, commands, artifact home map and accepted constraints are discoverable | README, project instructions, artifact home map, ECR workspace pointer |
 | Product definition | Project planning | The PRD is accepted: outcome, scope, non-goals, first slice and milestone order | PRD |
 | Project planning | Requirements | A rough milestone plan names the milestone in focus and its entry criteria | Project plan, PRD |
-| Design | Project planning | The milestone's design is accepted; readiness and tickets are next | SDD sections, ADRs, design spec, project plan |
+| Design | Project planning | The milestone's design and the validation evidence for each component type are accepted; readiness and tickets are next | SDD sections, ADRs, design spec, validation evidence, project plan |
 | Requirements | Design | Actors, permissions, behavior, quality constraints and observable acceptance are sufficient | ECR requirements and acceptance, or a decision blocker |
 | Requirements | Design (parallel) | A material design question can be explored while requirements settle; the open requirement is named | Parallel threads, provisional design options, open decision |
 | Design | Design validation | The chosen direction still carries material uncertainty about behavior, feasibility or quality | Validation evidence, revised option or explicit limit |

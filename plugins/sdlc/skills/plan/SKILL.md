@@ -42,14 +42,14 @@ When a current [product feedback analysis](../artifacts/references/types/product
 A milestone is a group of slices that delivers a demonstrable outcome. For each, record in the project plan:
 
 - **Outcome:** what a person can see or do when it is done, not a layer or a phase.
-- **Entry criteria:** the documents that must be accepted (named SRS IDs and design sections, not "design ready"), the decisions that must be closed (DEC- IDs, ADRs), and the accounts, environments and access that must exist.
+- **Entry criteria:** the documents that must be accepted (named SRS IDs and design sections, not "design ready"), the accepted [validation evidence](../artifacts/references/software-types.md#validation-evidence) for each component type the milestone touches, the decisions that must be closed (DEC- IDs, ADRs), and the accounts, environments and access that must exist.
 - **Exit criteria:** the acceptance criteria (AC IDs) the milestone must pass and the [test plan](../artifacts/references/types/test-plan.md)'s gates for it.
 
 Plan the next milestone in detail and later ones as outcomes, in the order the PRD gives. Detail a later milestone only when its turn comes and its design is accepted. For a new product, follow the [greenfield foundation path](../system/references/greenfield.md).
 
 ## Check milestone readiness
 
-Answer "are we ready for this milestone?" by checking each entry criterion against the actual documents, decisions and access, using each artifact reference's readiness checks for the per-document part. Return:
+Answer "are we ready for this milestone?" by checking each entry criterion against the actual documents, decisions and access, using each artifact reference's readiness checks for the per-document part. Check the documents and sections each component's software type requires, from the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table, and the accepted evidence for each type. Missing evidence makes the milestone not ready, unless the user explicitly decided to skip it; record that decision as a limit with the user as the person who accepted it. Return:
 
 - **Answer:** ready, ready with limits, or not ready, as the [readiness values](../system/references/ports/README.md#milestone-readiness) define them. "Ready with limits" names each limit and who accepted it.
 - **Missing:** each criterion not met, with the document, decision or access it needs and its owner.

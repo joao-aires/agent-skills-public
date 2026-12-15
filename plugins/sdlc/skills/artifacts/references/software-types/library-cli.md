@@ -17,6 +17,8 @@ Software consumed by other developers or operators rather than end users through
 
 ## Typical artifacts
 
+The validation evidence for a milestone is [usage examples](../types/usage-examples.md) against the planned interface, which the user reads and runs before the component is built. `design` produces it and `plan` checks it is accepted; see [validation evidence](../software-types.md#validation-evidence).
+
 Read [compatibility matrix](../types/compatibility-matrix.md) for versions, platforms and consumer evidence. Typical artifacts also include an API or module sketch, command tree and flags, dependency graph or surface summary, usage examples including one failure or misuse case, and package/install layout.
 
 ## Seam decisions

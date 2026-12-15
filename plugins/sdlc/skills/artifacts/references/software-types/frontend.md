@@ -18,6 +18,8 @@ A frontend design record does not need a C4 diagram or an API contract unless th
 
 ## Typical artifacts
 
+The validation evidence for a milestone is a [prototype](../types/prototype.md) of the key journeys, which the user clicks through before the component is built. `design` produces it and `plan` checks it is accepted; see [validation evidence](../software-types.md#validation-evidence).
+
 Use a linked artifact at comparable fidelity for each option. Read [design specification](../types/design-spec.md) for flows, wireframes, mockups, prototypes, states, content, accessibility and handoff.
 
 A design specification can be carried by wireframes, mockups, Figma frames, rendered slices, interactive prototypes or component-state views. A text description alone is not sufficient when layout, hierarchy, interaction or visual direction is the question.

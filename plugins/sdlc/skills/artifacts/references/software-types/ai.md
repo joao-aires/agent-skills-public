@@ -19,7 +19,9 @@ An AI-backed application, agent or model feature: a system whose useful behavior
 
 ## Typical artifacts
 
-Use the available AI testing method for the evaluation plan: cases, graders, baselines and failure behavior. Typical artifacts also include context/retrieval/tool flow, a data contract for inputs and stored context, a harness or agent-loop view, a prompt/version and model/provider matrix, and a sequence for a tool call or failure path.
+The validation evidence for a milestone is an [evaluation set](../types/evaluation-set.md) with the scores of a behavior prototype, which the user judges before the component is built. `design` produces it and `plan` checks it is accepted; see [validation evidence](../software-types.md#validation-evidence).
+
+Put the evaluation plan in the test plan: cases, graders, baselines and failure behavior. Typical artifacts also include context/retrieval/tool flow, a data contract for inputs and stored context, a harness or agent-loop view, a prompt/version and model/provider matrix, and a sequence for a tool call or failure path.
 
 ## Seam decisions
 

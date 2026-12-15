@@ -17,6 +17,8 @@ Software that serves other software: APIs, services, workers, cron jobs, queue c
 
 ## Typical artifacts
 
+The validation evidence for a milestone is a [contract probe](../types/contract-probe.md), which consumers call before the component is built. `design` produces it and `plan` checks it is accepted; see [validation evidence](../software-types.md#validation-evidence).
+
 Use the guide for the view that answers the question:
 
 - [C4 view](../types/c4-view.md) for boundaries and responsibilities;
