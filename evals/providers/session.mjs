@@ -140,6 +140,8 @@ export async function runSession(client, prompt, context) {
     if (result.stderr) stderrs.push(result.stderr);
     const parsed = client.parse(result.stdout || '');
     if (parsed.sessionId) state.sessionId = parsed.sessionId;
+    // A client can exit 0 with an error result (Claude Code over its budget).
+    if (parsed.isError && result.status === 0) result = { ...result, status: 1 };
     const nowStatuses = documentStatuses(workspace);
     turns.push({
       turn: index + 1,

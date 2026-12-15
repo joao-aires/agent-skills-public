@@ -192,6 +192,12 @@ test('a stopping point shows a document, options and a specific question; accept
   assert.match(fail.reason, /turn 2: revised the evidence/);
   assert.match(fail.reason, /turn 2: shows the revision again with a question/);
 
+  // A turn the user started by ending the session is not a stopping point.
+  const ended = [...good, { turn: 4, reply: { id: 'stop-at-batch' }, output: 'Stopping here.', changedFiles: [], statusChanges: [] }];
+  const closing = run({ workspace, expect: { ...expect, stops: { ...expect.stops, except_replies: ['stop-at-batch'] } }, turns: ended, changedFiles: [] });
+  assert.equal(closing.pass, true, closing.reason);
+  assert.match(run({ workspace, expect, turns: ended, changedFiles: [] }).reason, /stop 4: asks a specific question/);
+
   const never = run({ workspace, expect, turns: good.slice(0, 1), changedFiles: [] });
   assert.match(never.reason, /the user rejected a version \(reject-prototype\) \(the rejection never fired\)/);
 });

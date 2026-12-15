@@ -44,7 +44,7 @@ vars:
       software_types: [frontend, backend]
       except: [adr]
     stops:
-      options: false
+      except_replies: [stop-at-batch]
       revised_after: reject-prototype
       revise_matches: ['termin|ended']
     diff:

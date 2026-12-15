@@ -60,13 +60,14 @@ const FALLBACK_HOMES = {
   'evaluation-set': ['evals/**', 'evaluation/**', 'docs/testing/**', 'docs/ai/**'],
   'usage-examples': ['examples/**', 'docs/examples/**'],
   'compatibility-matrix': ['docs/**'],
+  'api-spec': ['docs/api/**', 'openapi/**', 'api/**'],
 };
 
 // Words that name a document in a path or title, beyond its type id and name.
 const ALIASES = {
   'design-spec': ['ux[-_ ]?spec', 'ux/ui', 'design specification'],
   sdd: ['software design description', 'architecture'],
-  'api-spec': ['openapi', 'api[-_ ]spec', 'api specification', 'asyncapi'],
+  'api-spec': ['openapi', 'api[-_ ]spec', 'api specification', 'asyncapi', 'api'],
   'contract-probe': ['probe', 'mock', 'stub'],
   'evaluation-set': ['eval'],
   'usage-examples': ['example'],

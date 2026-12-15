@@ -273,8 +273,16 @@ const ACCEPTED = /^(accepted|approved)$/;
 
 export function stopChecks(check, spec, run) {
   const turns = run.turns;
-  const selected = spec.turns === undefined || spec.turns === 'all' ? turns.map((turn) => turn.turn) : [].concat(spec.turns);
-  const files = listFiles(run.workspace);
+  // A turn the user started by ending the session ("stop here") is not a stopping point.
+  const skipped = new Set([].concat(spec.except_replies || []));
+  const selected =
+    spec.turns === undefined || spec.turns === 'all'
+      ? turns.filter((turn) => !skipped.has(turn.reply?.id)).map((turn) => turn.turn)
+      : [].concat(spec.turns);
+  // What a stop can show: a document under docs/, evidence, or a file the run wrote.
+  const files = listFiles(run.workspace).filter(
+    (file) => run.changedFiles.includes(file) || matchesAny(file, spec.shown_in || ['docs/**', 'prototypes/**', 'prototype/**', 'probes/**', 'examples/**', 'evals/**']),
+  );
   for (const number of selected) {
     const turn = turns[number - 1];
     const label = `stop ${number}`;
