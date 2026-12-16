@@ -135,7 +135,7 @@
         "ref": "claude-marketplace"
       },
       "description": "Integrated interface design, UX research, visual craft, UX writing, usability research and UI journey testing across application types.",
-      "version": "0.8.1"
+      "version": "0.9.0"
     },
     {
       "name": "frontend-native-development",

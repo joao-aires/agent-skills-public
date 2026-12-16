@@ -8,7 +8,7 @@ Research informs the design decision, copy expresses it, usability evidence judg
 
 | Skill | Kind | Owns | Stops at |
 | --- | --- | --- | --- |
-| [interface-design](skills/interface-design/SKILL.md) | method | Navigation, hierarchy, interaction, accessibility behavior, design review and handoff | An accepted or delegated direction plus rendered checks |
+| [interface-design](skills/interface-design/SKILL.md) | method | Navigation, hierarchy, interaction, accessibility behavior, design review, handoff and clickable prototypes from specifications | An accepted or delegated direction plus rendered checks |
 | [ux-research](skills/ux-research/SKILL.md) | method | Precedent: comparable products, observation versus inference | Choosing the direction or copying a shipped design |
 | [ux-writing](skills/ux-writing/SKILL.md) | method | Labels, instructions, errors, empty states and confirmations in context | Changing behavior or product commitments |
 | [usability-research](skills/usability-research/SKILL.md) | method | Study design and synthesis of supplied sessions | Inventing participants or generalizing past the sample |
