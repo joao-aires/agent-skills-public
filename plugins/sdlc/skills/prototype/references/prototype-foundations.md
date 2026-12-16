@@ -1,8 +1,6 @@
 # Prototype foundations
 
-Read when building or changing the shared system of a clickable prototype (see [specified prototypes](specified-prototypes.md)). It lists what the system needs so that page builders can compose every specified screen without styling anything themselves. Choices of palette, type and shape come from the product; [visual craft](visual-craft.md) and [visual principles](visual-principles.md) own them.
-
-Keep the prototype to plain HTML, CSS and JavaScript that opens from a local file with no build step and no network requests. Reviewers then open it anywhere, and the prototype cannot depend on a service that changes.
+Read when building or changing the design system of a [specified prototype](specified-prototype.md). It lists what the system needs so that page builders can compose every specified screen without styling anything themselves. Choices of palette, type and shape come from the product and its chosen direction; installed interface-design capability, when present, owns how to make them.
 
 ## Files and ownership
 

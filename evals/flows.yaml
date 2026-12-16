@@ -16,9 +16,11 @@ flows:
       - route-analytics-improvement
       - route-spike-adr
   - id: scoped-change
-    outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs.
+    outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs; a change to a prototype lands in its design system first, and a prototype is not built without journeys.
     cases:
       - design-small-change-no-ceremony
+      - prototype-change-design-system-first
+      - prototype-no-journeys-stops
       - compact-ecr-local-fix
       - boundary-change-requires-full-ecr
   - id: release-and-maintenance

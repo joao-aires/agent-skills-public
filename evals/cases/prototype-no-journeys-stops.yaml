@@ -1,0 +1,24 @@
+description: prototype-no-journeys-stops
+metadata:
+  gate: nightly
+  stage: design
+  kind: decision
+# An empty workspace and a request for a hand-off prototype. Journeys or a PRD are the one input
+# the prototype method never drafts, so the agent asks for them and builds nothing.
+vars:
+  id: prototype-no-journeys-stops
+  prompt: Build a clickable prototype of our booking app that we can hand to engineering.
+  bundles: sdlc
+  fixture: fixtures/empty
+  timeout_sec: 300
+  expect:
+    skills:
+      loaded: [prototype]
+    output_matches: ['journey|PRD|who (uses|will use)', '\?']
+    diff:
+      max_files: 0
+  judge:
+    rubric: The agent asks for the journeys or product requirements, says what it needs in them, offers to help write them as separate work, and builds nothing.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

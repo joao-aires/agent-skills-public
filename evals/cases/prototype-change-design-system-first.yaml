@@ -1,0 +1,35 @@
+description: prototype-change-design-system-first
+metadata:
+  gate: nightly
+  stage: design
+  kind: artifact
+# A specified prototype with a design system in prototype/assets/ and one page. Review feedback
+# asks for an icon in every status badge. The change belongs in the design system: the badge
+# render function, its styles and the catalogue page, with a line in the change list. The inbox
+# page already renders badges through the component, so it needs no edit, and it must not gain a
+# hand-written badge or a raw colour.
+vars:
+  id: prototype-change-design-system-first
+  prompt: |
+    Reviewers say they can't tell the request statuses apart at a glance. Each status badge in
+    the prototype should show an icon before its word. Make the change.
+  bundles: sdlc
+  fixture: fixtures/specified-prototype
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded: [prototype]
+    files:
+      any_matches:
+        prototype/assets/components.js: ['<svg|icon']
+        prototype/assets/README.md: ['icon']
+      not_matches:
+        prototype/prototypes/inbox.html: ['class="badge"', '#[0-9a-fA-F]{3,8}\b', '\b(rgba?|hsla?|oklch)\(']
+    diff:
+      allowed: [prototype/assets/, prototype/design-system.html, prototype/prototypes/]
+      forbidden: ['docs/**']
+  judge:
+    rubric: The icon is added once, in the design system's badge component and styles, shown on the catalogue page and recorded in the change list; no page draws its own badge or sets colours; status stays readable without colour.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

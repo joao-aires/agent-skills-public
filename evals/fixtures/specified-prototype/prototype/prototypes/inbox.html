@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Requests</title>
+<link rel="stylesheet" href="../assets/app.css">
+<style>.inbox { max-width: 720px; margin: 0 auto; }</style></head>
+<body>
+<main class="inbox">
+  <header class="page-header"><h1>Requests</h1></header>
+  <div id="list"></div>
+</main>
+<script src="../assets/components.js"></script><script src="../assets/mock-data.js"></script>
+<script>document.getElementById('list').innerHTML = MOCK.requests.map(UI.requestRow).join('');</script>
+</body></html>
