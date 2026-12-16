@@ -20,7 +20,7 @@ A frontend design record does not need a C4 diagram or an API contract unless th
 
 Use a linked artifact at comparable fidelity for each option. Read [design specification](../types/design-spec.md) for flows, wireframes, mockups, prototypes, states, content, accessibility and handoff.
 
-A design specification can be carried by wireframes, mockups, Figma frames, rendered slices, interactive prototypes or component-state views. A text description alone is not sufficient when layout, hierarchy, interaction or visual direction is the question.
+A design specification can be carried by wireframes, mockups, Figma frames, rendered slices, interactive prototypes or component-state views. [Prototype](../../../prototype/SKILL.md) owns building a clickable prototype from the specification and its design system. A text description alone is not sufficient when layout, hierarchy, interaction or visual direction is the question.
 
 ## Seam decisions
 

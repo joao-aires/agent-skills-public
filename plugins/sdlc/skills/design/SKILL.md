@@ -103,7 +103,7 @@ Work through the main user task before polishing a screen. Determine what the us
 
 Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Seek available interface-design, UX-writing and usability-research capability by description. If a specialist is absent, use the generic method, project evidence and primary sources. Do not lower the evidence standard.
 
-Develop a representative part far enough to judge the direction. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
+Develop a representative part far enough to judge the direction. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. When the design must be shown as a clickable prototype of the product, screen by screen in every state, or a rule or layout needs a quick throwaway test, use [prototype](../prototype/SKILL.md). Carry the accepted layout, tokens and component behavior into the other affected surfaces.
 
 ### Backend
 
@@ -141,7 +141,7 @@ Do not create one proposal per software type. Create one record with a section p
 
 ## Validate when uncertainty is material
 
-Read [design validation](references/design-validation.md). Use the mode that matches the question: expert critique, rendered slice, prototype, usability observation, contract probe, bench/device observation, consumer test or AI evaluation set.
+Read [design validation](references/design-validation.md). Use the mode that matches the question: expert critique, rendered slice, [prototype](../prototype/SKILL.md), usability observation, contract probe, bench/device observation, consumer test or AI evaluation set.
 
 Record the target, revision, environment, observed result and limits. Validation ends at validated, limited or blocked. A validated design is still proposed relative to implementation and does not authorize building beyond the design request.
 

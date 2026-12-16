@@ -92,7 +92,7 @@ Use draft, proposed, accepted and superseded. A proposed screen is not an accept
 - Name layers, frames and components by meaning so an implementer can find them.
 - Cover interaction behavior: validation timing, feedback, confirmation, undo, retry and recovery, plus motion where it affects comprehension or feedback.
 - List assets and export requirements: icons, images, illustrations, fonts, formats and naming.
-- Link the prototype and, where useful, a short screen recording of the intended path.
+- Link the prototype and, where useful, a short screen recording of the intended path. [Prototype](../../../prototype/SKILL.md) owns how a clickable prototype is built from this specification.
 
 **Accessibility.** Where WCAG 2.2 applies, use it as the reference for contrast, focus visibility, target size, keyboard operation and status announcements. Specify semantics, focus order, the keyboard path, labels and the reduced-motion alternative; do not leave them to implementation.
 
