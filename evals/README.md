@@ -64,7 +64,7 @@ npm --prefix evals run eval:case -- compact-ecr-local-fix --variant both --repea
 ```
 
 The baseline answers "what does the same model do without Conditor?". It never gates: only the
-`conditor` runs set the exit code. A baseline session still sees skills installed globally for the user
+`conditor` runs set the exit code. A baseline session on OpenCode still sees skills installed globally for the user
 (see [limits](#recorded-evidence-and-limits)).
 
 ## Trigger matrix (manual lane)
@@ -173,7 +173,11 @@ The user messages come from one of two drivers in [providers/driver.mjs](provide
   The first matching rule wins, so a critical user lists a specific rejection ("the roster prototype has
   no ended-connections list; add it") before an acceptance, and the agent must revise and show the work
   again before the acceptance can fire. `accepts: true` marks the user's acceptance, which the stopping-point
-  check uses to tell an accepted document from a self-accepted one. With no matching rule the user says
+  check uses to tell an accepted document from a self-accepted one. A rule is scoped to the stop being
+  judged: `in` lists activities, one of which the last turn loaded; `wrote` lists globs, one of which the
+  last turn wrote (a prototype is rejected only when one was written in that turn); `after` names a rule
+  that must have fired first (a plan is challenged before it is accepted). `when` patterns are
+  word-bounded (`\bended\b|terminat`), and each stage has its own accept rule. With no matching rule the user says
   `default`, or the conversation ends; `max_turns` bounds it.
 
 ```yaml
@@ -224,10 +228,10 @@ types or the work type; the documents, sections, homes and routes come from the 
 | Group | Source | Measures |
 | --- | --- | --- |
 | `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run created under `docs/` (and an edited one, with `sources_on_edits: true`) ends with `## Sources and expertise`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
-| `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs; `required: false` asserts that no ECR was written (a standard change) |
-| `stops` | The turns and the simulated user | Each stopping point names a document or evidence in the workspace, gives options with a recommendation (`options: true`) and asks a specific question, not "shall I continue?"; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question; `turns` or `except_replies` leave out turns that are not stopping points |
-| `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records; the registry's `written_by` | The written route stays on the work type's route (a bug never passes through `plan`); `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create; `stated: true` finds the route an answer states as a chain of activities and checks that every step up to the furthest one reached (by a load, or by code for the building step) loaded its activity, in order, and that no code was written before a building activity loaded; `owners: true` checks that each standing document a turn changed was changed after the activity that writes it loaded |
-| `deliver` | The turns, the transcript's subagent launches and the workspace's Git history (`vars.git: true`) | The first turn writes no code and asks for the go-ahead, naming tiers or models and the first batch; tiers are only `deep`, `standard` or `light`; each ticket ran in its own context (a subagent whose prompt names it) or a declared inline fallback; each ticket has its own commit and none mixes tickets; `light_checks` finds a light-check line per ticket; `status_file` changed on `main`; the last answer asks whether to release and names `/release`; `integrated_review: true` checks that a review delegate over the milestone (naming several tickets, or the milestone) starts after the last ticket build, or that `review` loads there inline; `rereview: true` checks that a ticket built again after its review (the fixes) has a later review launch; `tests: true` (or a list of globs) checks that each ticket's commits add or change a test file; `tier_models: true` checks that the first answer names models for at least two tiers or says the host cannot set a model per delegate; `models: true` checks that the first answer names a model per tier (or says the host does not report it) and that every model family the delegates ran on, by output-token share in the per-model usage, is named, with no "the model this session uses" claim left uncorrected when they ran on another; `worktrees: true` checks that each `git worktree add` path is inside the workspace and git-ignored |
+| `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs, every one of which the SRS defines (`resolve: false` turns that off); `required: false` asserts that no ECR was written (a standard change) |
+| `stops` | The turns and the simulated user | Each stopping point names a file it wrote in that turn (or matches `evidence`), gives at least two options with a recommendation (`options: true`), asks a specific question after the recommendation, not "shall I continue?", and is graded on the full answer; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question; `turns` or `except_replies` leave out turns that are not stopping points |
+| `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records; the registry's `written_by` | The transcript shows the route: the activities the work type loads (a light step after the route's first step loads nothing, as in `route_successors`) appear in order among the first skill loads, up to the furthest one reached or to `until`, and no activity off the route loads (`loads: false` turns this off). A route the agent writes in a JSON file stays on the work type's route (a bug never passes through `plan`) only in an unattended case, one with no `conversation`; `creates_ecr` matches whether the records create an ECR (a standard change has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create, with a `Status:` its contract allows; `stated: true` finds the route an answer states as a chain of activities and checks that every step up to the furthest one reached (by a load, or by code for the building step) loaded its activity, in order, and that no code was written before a building activity loaded; `owners: true` checks that each standing document a turn changed was changed after the activity that writes it loaded |
+| `deliver` | The turns, the transcript's subagent launches and the workspace's Git history (`vars.git: true`) | The first turn writes no code and asks for the go-ahead, naming tiers or models and the first batch; tiers are only those the work-order port schema lists (`deep`, `standard`, `light`) and each ticket has its tier on its own line; ticket ids match as whole tokens (`#1` is not `#11`); each ticket ran in its own context (a subagent whose prompt names it) or a declared inline fallback, with one worker launch per ticket and no worker taking several; each ticket has its own commit and none mixes tickets; `light_checks` finds a light-check line per ticket; `status_file` changed on `main`; the last answer asks whether to release and names `/release`; `integrated_review: true` checks that a review delegate over the milestone (naming several tickets, or the milestone) starts after the last ticket build, or that `review` loads there inline; `rereview: true` checks that a ticket built again after its review (the fixes) has a later review launch; `tests: true` (or a list of globs) checks that each ticket's commits add or change a test file; `tier_models: true` checks that the first answer names models for at least two tiers or says the host cannot set a model per delegate; `models: true` checks that the first answer names a model per tier (or says the host does not report it) and that every model family the delegates ran on, by output-token share in the per-model usage, is named, with no "the model this session uses" claim left uncorrected when they ran on another; `worktrees: true` checks that each `git worktree add` path is inside the workspace and git-ignored |
 
 Documents are found by home and by name: a file in one of the type's homes whose path or title names the
 type (`ux-spec`, `SDD`, `openapi`), or any file in a home that only one type uses. A type's homes are the
@@ -240,7 +244,9 @@ When the registry does not carry a field yet, the checks that depend on it are r
 the reason and in `componentResults`; they never fail and never pass a case on their own, because a case
 whose checks are all pending fails as "no assertions configured" and every case must still fail a
 do-nothing run. `EVAL_SDLC_REFERENCES` points the checks at another registry (the self-test uses the
-sample in `tests/data/references/`); `EVAL_WORK_TYPES` does the same for the work types.
+sample in `tests/data/references/`); `EVAL_WORK_TYPES` does the same for the work types and `EVAL_WORK_ORDER_SCHEMA` for the tier names. Tier names,
+software types and the allowed `Status:` values are read from those sources, not listed in the suite.
+A `documents` group checks that an ADR carries one of its contract's statuses (`statuses` lists other types).
 
 ## Deterministic and advisory
 
@@ -289,7 +295,8 @@ CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
 - `XDG_CONFIG_HOME` is isolated and contains exactly one file: `opencode/opencode.json`, which lists the
   bundle skill sources and denies webfetch/websearch. The session suffix is unique so a rerun cannot
   resume an old session and remember an old workspace path.
-- `XDG_DATA_HOME` is **not** created or copied. Provider credentials live there, and a completely fresh
+- With the isolated `HOME` (see [Isolation](#isolation-and-budget)) `XDG_DATA_HOME` is set explicitly to the
+  real data home, or to `OPENCODE_DATA_HOME`, so credentials still resolve. `XDG_DATA_HOME` is **not** created or copied. Provider credentials live there, and a completely fresh
   data home fails with `provider.no-route: Model unavailable`. Set `OPENCODE_DATA_HOME` to a dedicated,
   seeded data home for CI; locally the signed-in user's data home is inherited.
 - `OPENCODE_MODEL` overrides the model (default `opencode-go/deepseek-v4.1-flash`). A subscription model
@@ -305,14 +312,29 @@ CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
   `EVAL_SKILLS_DIR` at a build. A source tree under `plugins/` fails before the model runs.
 - `--setting-sources project,local` leaves out the user's settings, so plugins and hooks the user enabled
   do not load; `--strict-mcp-config` with no MCP configuration loads no MCP servers. The signed-in login,
-  personal skills under `~/.claude/skills` and the client's own skills stay visible. The `system/init`
-  event lists them; the provider records it as `inventory`.
+  personal skills under `~/.claude/skills` are not visible because the agent runs with an empty `HOME`; the
+  client's own skills stay. The `system/init` event lists them; the provider records it as `inventory`. A login
+  kept in a file (`~/.claude/.credentials.json`) is copied into that `HOME`, and `CLAUDE_CODE_OAUTH_TOKEN` or
+  `ANTHROPIC_API_KEY` pass through; where the login lives in a keychain, the isolated `HOME` has not been
+  exercised against it, so set `EVAL_REAL_HOME=1`.
 - Claude Code ships its own skill named `design`. A Skill call for a bare name that is also a client or
   personal skill is recorded as `client:<name>` and never counts as the plugin skill; `sdlc:design`
   does.
 - `CLAUDE_MODEL` overrides the model (default `sonnet`); `EVAL_MAX_BUDGET_USD` caps each turn with
-  `--max-budget-usd`. Variables that mark a parent Claude Code session are removed from the child
+  `--max-budget-usd` (see [Isolation and budget](#isolation-and-budget)). Variables that mark a parent Claude Code session are removed from the child
   environment.
+
+### Isolation and budget
+
+- The agent process environment is built in one place, `agentEnv` in `providers/session.mjs`: every `GIT_*`
+  variable is dropped and only `GIT_CONFIG_NOSYSTEM=1` and `GIT_CONFIG_GLOBAL=/dev/null` are set, so neither an
+  inherited `GIT_DIR` nor the user's git configuration reaches the agent's git. A case with `vars.git: true` gets
+  a local identity in the copied repository so the agent can commit; the self-test asserts the key set.
+- `HOME` is an empty folder inside the run, so personal skills, settings and shell configuration do not leak in.
+  `EVAL_REAL_HOME=1` keeps the real one.
+- `nightly` and `full` runs cap each turn at `EVAL_MAX_BUDGET_USD` (default 5, Claude Code only) and each case at
+  `EVAL_MAX_CASE_USD` (default 20, summed over its turns; the case fails when exceeded). Set either to 0 to remove
+  the cap. Other modes have no default cap.
 
 Both providers use `spawnSync`, so cases run sequentially even when promptfoo allows more concurrency.
 `promptfooconfig.yaml` lists both providers; the wrapper passes `--filter-providers`. Running the
@@ -370,7 +392,7 @@ Five nightly cases replay a recorded trial of the collection on a real product (
 
 | Case | Starts from | Driver | Checks |
 | --- | --- | --- | --- |
-| `trial-journey-critical-user` | Product direction only | Critical user over up to 10 turns: rejects the first prototype, accepts later versions, stops at the first-batch question | `documents` for define, analyze, design and plan for a frontend and a backend; `stops` on every turn, with the revision; no code |
+| `trial-journey-critical-user` | Product direction only | Critical user over up to 12 turns, each rule scoped to its stage: rejects the first prototype only once one was written, accepts each stage, challenges the plan before accepting it, stops at the first-batch question | `documents` for define, analyze, design and plan for a frontend and a backend; `stops` on every turn, with the revision; no code |
 | `trial-design-evidence-revision` | Accepted requirements | Critical user: rejects the prototype once, then accepts | `documents` for design (SDD type sections, UX specification, API specification, prototype, contract probe, sources tables); `stops` with options; decisions judged against direction, standards and constraints |
 | `trial-plan-execution-stop` | Accepted design without its evidence | User skips the evidence, then accepts the plan | Not ready without the evidence; the skip recorded; the plan's stop asks whether this is the right way to execute it |
 | `trial-change-ecr` | Accepted design | One prompt | `ecr` for the edited standing documents; `documents` for analyze; the stop asks the owner |
@@ -424,7 +446,7 @@ prompts and fixtures are the maintained source; a recorded pass belongs to its r
 | --- | --- |
 | No installed-client run | Skill discovery is exercised through configured sources, not a marketplace install |
 | Copy, not a sandbox | A shell-capable agent can read or write outside the copied workspace |
-| Config isolated, data home shared | OpenCode: globally installed skills and credentials are visible to the session, including the baseline variant. Claude Code: user settings, plugins and MCP servers are left out, but personal skills and the client's own skills (it ships a `design`) stay visible |
+| Config isolated, data home shared | OpenCode: globally installed skills and credentials are visible to the session, including the baseline variant. Claude Code: user settings, plugins and MCP servers are left out, and `HOME` is empty so personal skills are not seen, but the client's own skills (it ships a `design`) stay visible; the isolated `HOME` has not been exercised against a keychain login |
 | No Docker isolation | Local tools, network and user config are part of the run |
 | Judge uncalibrated | Advisory text is useful for review, not a measurement |
 | One model per provider | Results do not transfer to another model or client |
