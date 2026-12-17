@@ -16,7 +16,14 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow. **Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections of the test plan or verification record you will write, the kinds of check in scope (journey, contract, performance, AI evaluation) and the stack's test tooling are the subjects; for each, list the skills this session offers or "none found", then load what applies.
+Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow.
+
+## At a glance
+
+- **First:** run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the stack's test tooling, the kinds of check in scope (browser journeys, contracts, performance, AI evaluation) and the test plan sections you will write as subjects. Load what applies before writing tests, and record the list in the `## Sources and expertise` table the step hands in.
+- **Produces:** tests for the new behavior, the verification result mapped to requirement IDs at the checked revision, and the test plan for larger work, each record ending with its `## Sources and expertise` table.
+- **Stops at:** the verification result and its gaps; findings go back to implementation, and certifying is not repairing.
+- **Next:** Load the `review` skill on the verified change, without asking, inside the implement, test and review loop; findings return to the `implement` or `fix` skill. For an emergency fix, suggest `/release` to the user.
 
 ## Design the tests with the requirements
 
@@ -105,7 +112,7 @@ Keep local and CI checks aligned, permissions and secrets protected and dependen
 
 Diagnose flaky checks before changing waits or retries. A necessary quarantine records owner, reason, replacement evidence and repair condition as an explicit coverage gap. Remove redundant tests only after equivalent coverage exists. Choose tests by behavior and risk rather than a coverage percentage. Keep affected knowledge current. For deprecation or removal, read [retiring behavior](references/retiring-behavior.md) before removing consumers, data or operating resources.
 
-## Record the verification result
+## Stopping point
 
 Apply [artifact assurance](../artifacts/references/assurance.md) to compare checked behavior with accepted requirements, protected existing behavior and the proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not a green result.
 

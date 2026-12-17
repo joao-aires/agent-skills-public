@@ -387,6 +387,100 @@ def validate_handoff_coverage(root):
     return failures
 
 
+GLANCE_ITEMS = ("First", "Produces", "Stops at", "Next")
+WORK_TYPES = Path("plugins/sdlc/skills/system/references/work-types.json")
+
+
+def glance_section(body):
+    """Return the text of `## At a glance` when it is the body's first section, else None."""
+    heads = [m for m in re.finditer(r"^## .*$", body, re.M)]
+    if not heads or heads[0].group(0).strip() != "## At a glance":
+        return None
+    end = heads[1].start() if len(heads) > 1 else len(body)
+    return body[heads[0].end():end]
+
+
+def route_successors(root):
+    """{activity: set of activities that follow it on some work-type route}.
+
+    Light steps after a route's first step are checks the step before makes, so they
+    are skipped. A milestone loop's last step continues with its first; a route's last
+    step continues with the activity the route returns to.
+    """
+    path = root / WORK_TYPES
+    if not path.exists():
+        return {}
+    found = {}
+
+    def loaded(steps):
+        return [s["activity"] for i, s in enumerate(steps) if i == 0 or s.get("depth") != "light"]
+
+    def link(sequence):
+        for a, b in zip(sequence, sequence[1:]):
+            found.setdefault(a, set()).add(b)
+
+    for work_type in json.loads(path.read_text())["work_types"]:
+        sequence = []
+        for item in work_type["route"]:
+            if "for_each" in item:
+                loop = loaded(item["steps"])
+                sequence += loop
+                link(loop + loop[:1])
+            elif not sequence or item.get("depth") != "light":
+                sequence.append(item["activity"])
+        link(sequence)
+        returns = work_type.get("returns_to") or {}
+        if returns.get("activity") and sequence:
+            found.setdefault(sequence[-1], set()).add(returns["activity"])
+        if returns.get("ticket_route"):
+            link(loaded(returns["ticket_route"]))
+    return found
+
+
+def validate_at_a_glance(root, skills, managed=None):
+    """Every authored activity opens with `## At a glance`: First, Produces, Stops at, Next.
+
+    For an activity on a work-type route, Next names every activity that follows it.
+    """
+    managed = managed_skills(root) if managed is None else managed
+    successors = route_successors(root)
+    data_path = root / WORK_TYPES
+    stops = json.loads(data_path.read_text()).get("stops", {}) if data_path.exists() else {}
+    failures = []
+    for name in sorted(skills):
+        skill = skills[name]
+        metadata = skill["frontmatter"].get("metadata") or {}
+        if name in managed or metadata.get("kind") != "activity":
+            continue
+        path = skill["path"].relative_to(root)
+        section = glance_section(skill["body"])
+        if section is None:
+            failures.append(f"{path}: an activity's first section must be ## At a glance")
+            continue
+        items = re.findall(r"^- \*\*([^*]+?):\*\*", section, re.M)
+        if tuple(items) != GLANCE_ITEMS:
+            failures.append(f"{path}: ## At a glance must list {', '.join(GLANCE_ITEMS)} in order, found {items}")
+            continue
+        if skill["package"] != "sdlc":
+            continue
+        next_line = re.search(r"^- \*\*Next:\*\*(.*)$", section, re.M).group(1)
+        # A successor is named as a skill to load ("the `test` skill", "`implement` or `fix` skill")
+        # or as a command to suggest ("`/release`"), never as a bare verb.
+        named = set(re.findall(r"`/([a-z0-9-]+)`", next_line))
+        for group in re.findall(r"((?:`[a-z0-9-]+`(?:,| or| and)?\s*)+)(?:\]\([^)]*\)\s*)?skill", next_line):
+            named |= set(re.findall(r"`([a-z0-9-]+)`", group))
+        missing = sorted(successors.get(name, set()) - named)
+        if missing:
+            failures.append(f"{path}: ## At a glance Next must name route successors as skills to load: {', '.join(missing)}")
+        kind = stops.get(name)
+        stops_line = re.search(r"^- \*\*Stops at:\*\*(.*)$", section, re.M).group(1)
+        if kind == "check" and "accepted only on" not in stops_line:
+            failures.append(f"{path}: a check stop must say the result is accepted only on the user's answer")
+        if kind == "continue" and "without asking" not in next_line:
+            failures.append(f"{path}: a continue stop must hand off to the next skill without asking")
+    return failures
+
+
 def validate_relationships(root):
     skills = load_skills(root)
     return (
@@ -394,4 +488,5 @@ def validate_relationships(root):
         + validate_compositions(root, skills)
         + validate_cross_package_names(root, skills)
         + validate_handoff_coverage(root)
+        + validate_at_a_glance(root, skills)
     )

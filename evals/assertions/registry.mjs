@@ -17,7 +17,6 @@ const EVALS_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SDLC = path.join(EVALS_ROOT, '..', 'plugins', 'sdlc', 'skills');
 const REFERENCES = path.join(SDLC, 'artifacts', 'references');
 
-export const SOFTWARE_TYPES = ['frontend', 'backend', 'ai', 'library-cli'];
 // The sets whose documents a phase must leave behind; supporting records and
 // parts are written when the work calls for them.
 export const REQUIRED_SETS = ['standing', 'evidence'];
@@ -25,6 +24,17 @@ export const SOURCES_HEADING = 'Sources and expertise';
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+// The statuses a contract's "Status" row allows: `| Status | proposed, accepted |`.
+export function statusesFromContract(text) {
+  const row = String(text || '')
+    .split('\n')
+    .find((line) => /^\|\s*Status\s*\|/.test(line));
+  if (!row) return [];
+  const cell = row.split('|')[2] || '';
+  const words = cell.split(/,|\bor\b/).map((word) => word.trim().toLowerCase());
+  return words.every((word) => /^[a-z][a-z-]*$/.test(word)) ? words.filter(Boolean) : [];
 }
 
 // Homes a contract names: relative paths in backticks, a folder as a glob.
@@ -105,6 +115,7 @@ export function loadRegistry({ references = process.env.EVAL_SDLC_REFERENCES || 
     // home map commonly uses for the same document.
     entry.homes = [...new Set([...homesFromContract(contract), ...(FALLBACK_HOMES[entry.type] || [])])];
     entry.pattern = namePattern(entry);
+    entry.statuses = statusesFromContract(contract);
   }
   const has = (field) => artifacts.some((entry) => field in entry);
   const registry = {
@@ -172,3 +183,43 @@ export function recordsCreated(workType) {
 
 // Activities that change product code; a route without one stops at records.
 export const BUILD_ACTIVITIES = ['implement', 'fix'];
+
+// The software types the registry knows: those documents apply to or require
+// sections for, so a new type needs no change here.
+export function softwareTypes(registry = loadRegistry()) {
+  const found = new Set();
+  for (const entry of registry.artifacts) {
+    for (const type of [].concat(entry.applies_to === 'all' ? [] : entry.applies_to || [])) found.add(type);
+    for (const type of Object.keys(entry.type_sections || {})) found.add(type);
+  }
+  return [...found].sort();
+}
+
+// The capability tiers a delegate can run at, from the work-order port schema
+// (the `capability` property's constants), not from a list kept here.
+export function loadTiers(file = process.env.EVAL_WORK_ORDER_SCHEMA || path.join(SDLC, 'system', 'references', 'ports', 'work-order.schema.json')) {
+  const find = (node) => {
+    if (!node || typeof node !== 'object') return null;
+    if (node.capability?.oneOf) return node.capability.oneOf.map((item) => item.const).filter(Boolean);
+    for (const value of Object.values(node)) {
+      const found = find(value);
+      if (found) return found;
+    }
+    return null;
+  };
+  return find(readJson(file)) || [];
+}
+
+// The activities a route loads, in order. A light step after a route's first
+// step is a check the step before makes, so it loads nothing; the first step
+// loads whatever its depth. A milestone loop contributes the same way. The
+// same rule as scripts/skill_relationships.py route_successors.
+export function routeLoads(workType) {
+  const loaded = (steps) => steps.filter((step, index) => index === 0 || step.depth !== 'light').map((step) => step.activity);
+  const sequence = [];
+  for (const item of workType.route || []) {
+    if (item.for_each) sequence.push(...loaded(item.steps || []));
+    else if (!sequence.length || item.depth !== 'light') sequence.push(item.activity);
+  }
+  return sequence;
+}

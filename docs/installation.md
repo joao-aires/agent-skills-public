@@ -65,6 +65,8 @@ The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state 
 | Pi | Extension added before the conversation on each request | Install the built `sdlc` folder as a Pi package; its `package.json` lists the extension and the skills |
 | Others | Not delivered | Start with `/intake` or name an activity |
 
+Alongside it, a one-line turn reminder asks the agent, on each later prompt, to load the current step's skill, start with its *At a glance* First item and stop where the block says. Claude Code delivers it with a `UserPromptSubmit` hook; OpenCode and Pi add it to the latest request. Cursor gets only the session text.
+
 To drive activities by hand, set `CONDITOR_BOOTSTRAP=off` in the environment that starts the client. Activities still name the next step and ask before moving on.
 
 Exercised on 2026-12-17 with Claude Code (Haiku) and OpenCode 2.4.4 (`opencode/subq-savant-1.4-free`), on a small app, a bug report and a chore; see [evaluation limits](../evals/README.md#recorded-evidence-and-limits). The Cursor and Pi adapters follow those clients' documentation and are not exercised here. OpenCode 2.4.4 loaded the plugin from its `plugins` folder, not from a path in `opencode.json`.

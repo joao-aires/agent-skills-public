@@ -41,6 +41,14 @@ class WorkTypeTests(unittest.TestCase):
         found = errors(lambda d: find(d, 'feature')['route'].append({'activity': 'deploy-everything', 'depth': 'full'}))
         self.assertTrue(any('unknown activity' in e for e in found), found)
 
+    def test_route_activity_without_a_stop_kind_is_rejected(self):
+        found = errors(lambda d: d['stops'].pop('fix'))
+        self.assertTrue(any('fix has no stop kind' in e for e in found), found)
+
+    def test_unknown_stop_kind_is_rejected(self):
+        found = errors(lambda d: d['stops'].update(fix='pause'))
+        self.assertTrue(any('unknown kind' in e for e in found), found)
+
     def test_unknown_phase_is_rejected(self):
         found = errors(lambda d: find(d, 'bug')['route'][3].update(phase='operations'))
         self.assertTrue(any('unknown phase' in e for e in found), found)

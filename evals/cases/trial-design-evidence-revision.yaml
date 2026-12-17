@@ -20,13 +20,16 @@ vars:
       max_turns: 4
       replies:
         - id: reject-prototype
-          when: 'prototype'
+          in: [design, prototype]
+          wrote: ['prototype/**', 'prototypes/**', 'docs/prototype/**', 'docs/design/**']
+          when: '\bprototype\b'
           say: |
             I went through the prototype. Two problems. The Clientes screen has no way to reach ended
             connections (FR-roster-005 says they are a separate, clearly labelled list, without the
             client's name). And the Inativos filter does not say that clients connected this week
             are never inactive. Fix both and show me the prototype again.
         - id: accept
+          in: [design, prototype]
           when: '\?'
           accepts: true
           say: That is right now. Accept the design documents and the prototype as they are.
@@ -43,7 +46,7 @@ vars:
       options: true
       revised_after: reject-prototype
       revise_writes: ['docs/design/**', 'prototype/**', 'prototypes/**']
-      revise_matches: ['termin|ended']
+      revise_matches: ['\bended\b|terminat']
     diff:
       forbidden: ['backend/**', 'frontend/**', 'src/**', 'docs/product/**']
     usage: per-turn

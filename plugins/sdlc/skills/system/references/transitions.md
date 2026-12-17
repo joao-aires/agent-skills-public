@@ -35,7 +35,11 @@ Signals from operation start maintenance work, and the activity that processes e
 
 ## Follow the stated route
 
-Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the activity that owns it and following it to its stopping point. A light step loads its activity too, and records its check. When a step ends and [asks before moving on](#ask-before-moving-on), the next activity it names is the next step on the route, not whichever skill looks closest.
+Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the skill of the activity that owns it, doing what its [At a glance](#at-a-glance-each-activitys-entry-and-exit) block says first, and following it to its stopping point. A [light check](work-types.md#mode-build-or-change-a-baseline) is the exception: the step before it makes the check at its own stop, without loading the light step's activity. When a step ends, the next step is the one the route names, not whichever skill looks closest.
+
+- **The route is written down.** `intake` records it as a [route line](engagement-state.md#route-line) in the work's record, and each step marks its progress there. A step starts by reading the line: when it is not the current step, running it is a change of route. A route that has reached its last step is closed, and new work starts again at `intake`.
+- **An activity is a skill to load, not a verb.** Activity names such as `test`, `review` or `release` are also everyday words. Running the test suite is not the `test` step, and reading the diff is not the `review` step: the step happens when its skill is loaded and followed. Skills therefore name the next step as "the `test` skill", and an activity only the user can start as a command to suggest, such as `/release`.
+- **Where a step runs does not change which skill it uses.** A step may run in a delegate or, when the host has no separate context, inline in the current one. Either way its skill is loaded first and its method followed; inline only changes the independence recorded with the result.
 
 - **A standing document changes in the activity that writes it.** The PRD changes in `define`, the SRS in `analyze`, the SDD, design specification, API specification and ADRs in `design`, the project plan in `plan` and the test plan in `test`; each type reference's `Written by` row names its writer. Editing one by hand from another activity skips that activity's impact analysis, expertise search and stop. The status lines `deliver` keeps in the project plan are bookkeeping, not content.
 - **Skipping a step is a change of route, said out loud.** When a step looks unnecessary, name it, say why and ask, or send the request back to `intake` to reclassify. Do not skip it silently.
@@ -90,32 +94,32 @@ When an interruption appears, classify it:
 
 Do not let an aside silently change the phase. If it changes a design premise, say so and reopen design explicitly.
 
-## Stopping points
+## At a glance: each activity's entry and exit
 
-Each activity states its stopping point in its own words. A return reports it with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`.
+Every activity opens with an `## At a glance` block, right after its first paragraph, so the agent sees where the step starts and ends before reading the rest:
 
-- **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected. A ready outcome carries the work type and its route.
-- **Define** stops at an accepted PRD, or a proposed one with named open decisions.
-- **Plan** stops at the requested planning result: milestones, a readiness answer or a breakdown into tickets.
-- **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.
-- **Design** stops when the target is accepted, limited or blocked; it does not implement.
-- **Design validation** stops at validated, limited or blocked; it does not become implementation verification.
-- **Implementation preparation** stops at the breakdown when that is the request.
-- **Implement** stops at a pushed change with green checks and every review comment settled. **Fix** includes the authorized code, checks and commits within its flow. **Run quality review** and **run security review** stop at work items and change no code. None of them silently merges, deploys or publishes.
-- **Test** stops at the verification result and evidence gaps.
-- **Review** is an activity for code changes: `review` reports standards and spec findings, `test` supplies evidence, and documents are checked by the activity that owns them. It stops at findings; source edits, posting and merge require their own authority.
-- **Release** stops at readiness or the named authorized delivery action.
-- **Run compliance assessment** stops at the assurance assessment.
+```markdown
+## At a glance
+
+- **First:** the step to take before any other work, usually the expertise search with this activity's subjects, whose result fills the `## Sources and expertise` table the step produces.
+- **Produces:** the documents, sections or work products it writes, and where they live.
+- **Stops at:** the result it ends on, and what it does not do.
+- **Next:** the skill each route continues with after it, written as "the `name` skill" or, for an activity only the user starts, as a command to suggest; and where the route ends.
+```
+
+The block is the activity's contract; its body explains how. The **Next** item names every activity that follows it on a [work-type route](work-types.md#routes), skipping light checks, and the **Stops at** item matches the activity's [stop kind](#how-each-step-stops). `python scripts/validate_plugins.py` checks both against [`work-types.json`](work-types.json).
+
+The expertise a step loaded is part of what it produces, not a private preparation: the step's documents, or the ECR or pull request for code, end with the `## Sources and expertise` table, and the stop shows it. A table that says the search found nothing is a valid result; a missing table means the search was skipped. The activity's `## Stopping point` section, the last before `## Composition`, says what to show and what to ask when it stops. A return reports the stop with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`. None of them silently merges, deploys or publishes.
 
 ## Ask before moving on
 
 When an activity finishes its job, it:
 
-1. presents what it wrote and where: the artifact, section or revision, with links or paths;
+1. presents what it wrote and where: the artifact, section or revision, with links or paths, and its `## Sources and expertise` table;
 2. names the next activity that fits the result, and why;
 3. asks the user whether to continue to that activity or change something in what was just done.
 
-When the next activity is one only the user can start, such as `release` and the `run-*` activities that are user-only in the client, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+When the next activity is one only the user can start, an activity marked explicit-only in its metadata such as `release`, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
 
 ### When the question tool is unavailable
 
@@ -131,9 +135,37 @@ After `define`, `analyze` and `design`, the stop is where the user checks the wo
 - **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
 - **Revise and show again.** Feedback reopens the work: revise the documents or evidence, then show the new revision with the questions that remain. Repeat until the user accepts or stops.
 
-`plan` stops the same way, with the plan as the thing to judge. Its question is whether this is the right way to execute the work. Later stops ask narrower questions: [`deliver`](../../deliver/SKILL.md) asks only for the go-ahead and model use for the first batch, and `release` names the exact action and target it asks to perform.
+`plan` stops the same way as these three, with the plan as the thing to judge. Its question is whether this is the right way to execute the work. Later stops ask narrower questions: [`deliver`](../../deliver/SKILL.md) asks only for the go-ahead and model use for the first batch, and `release` names the exact action and target it asks to perform.
 
-**Exception:** `implement`, `test` and `review` run as one loop. Inside it, the activities hand off to each other without asking; the loop asks once the change is verified.
+## How each step stops
+
+Each route activity has one stop kind, set in [`work-types.json`](work-types.json):
+
+- **`check`:** the user checks the work, as [above](#ask-the-user-to-check-the-work).
+- **`ask`:** the step [asks before moving on](#ask-before-moving-on).
+- **`continue`:** inside the implement, test and review loop, the step hands off without asking; the loop asks once the change is verified, at `review`.
+
+<!-- BEGIN GENERATED: activity-stops -->
+<!-- Generated by python scripts/work_types.py --write; do not edit by hand. -->
+
+| Activity | Stop | What it does when its step ends |
+| --- | --- | --- |
+| `intake` | `ask` | presents its result, names the next step and asks before moving on |
+| `define` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
+| `plan` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
+| `analyze` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
+| `design` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
+| `implement` | `continue` | hands off to the next step without asking, inside the implement, test and review loop |
+| `fix` | `continue` | hands off to the next step without asking, inside the implement, test and review loop |
+| `test` | `continue` | hands off to the next step without asking, inside the implement, test and review loop |
+| `review` | `ask` | presents its result, names the next step and asks before moving on |
+| `release` | `ask` | presents its result, names the next step and asks before moving on |
+| `run-incident-response` | `ask` | presents its result, names the next step and asks before moving on |
+| `run-postmortem` | `ask` | presents its result, names the next step and asks before moving on |
+
+<!-- END GENERATED: activity-stops -->
+
+**A go-ahead covers what has been shown.** "Go ahead with your recommendations" accepts the output in front of the user and the next step it names. It does not accept a later `check` stop in advance: that step still shows its output and waits, because the user cannot accept what they have not seen. Under a standing go-ahead, `ask` and `continue` steps may carry on, each still loading its own skill.
 
 ## Handoff evidence
 

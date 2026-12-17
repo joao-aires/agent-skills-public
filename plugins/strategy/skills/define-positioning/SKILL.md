@@ -18,6 +18,13 @@ Make the choice obvious relative to the alternatives the customer already unders
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [positioning and category](../business-strategy/references/positioning-and-category.md) and [value proposition](../business-strategy/references/value-proposition.md). Use [competitive dynamics](../business-strategy/references/competitive-dynamics.md) and the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md) for the comparison set.
 
+## At a glance
+
+- **First:** Frame which customer, comparison set and value claim the positioning must govern, and gather discovery evidence in the customer's words.
+- **Produces:** A positioning argument: best-fit customer, alternatives, category frame, value claim, proof gaps and falsifier.
+- **Stops at:** The positioning argument. It does not write campaign copy, a brand system or a pricing decision.
+- **Next:** `design-business-model`, `plan-go-to-market`, `validate-idea` or `set-strategy`.
+
 ## Own the request
 
 Frame the decision: which customer, comparison set, category frame and value claim should govern product, pricing and sales choices. Positioning is a choice about what the offer is and is not.

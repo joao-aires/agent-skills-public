@@ -48,6 +48,12 @@ if (!variants.every((variant) => ['conditor', 'baseline'].includes(variant))) {
   process.exit(2);
 }
 
+// Nightly and full runs are long and unattended: cap each turn and each case unless
+// the caller chose a cap. A value of 0 turns a cap off.
+const budgets = ['nightly', 'full'].includes(mode) ? { EVAL_MAX_BUDGET_USD: '5', EVAL_MAX_CASE_USD: '20' } : {};
+for (const [name, value] of Object.entries(budgets)) process.env[name] ??= value;
+if (process.env.EVAL_MAX_BUDGET_USD === '0') delete process.env.EVAL_MAX_BUDGET_USD;
+
 const filter = [];
 if (mode === 'case') {
   const id = rest.find((arg) => !arg.startsWith('--'));

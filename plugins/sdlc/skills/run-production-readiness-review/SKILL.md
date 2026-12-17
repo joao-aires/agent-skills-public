@@ -20,6 +20,13 @@ Read [system](../system/SKILL.md) for scope and stopping point. Readiness is a c
 
 This activity answers "is this service ready to be depended on?" It does not answer "may we perform this release?" or "is this SaaS offering ready for this customer cohort?".
 
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the service's stack, its target platform, reliability and observability, and customer or commercial commitments when a cohort is involved. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **Produces:** an [assurance assessment](../artifacts/references/types/assurance-assessment.md) with a disposition: ready, ready with accepted limits, or not yet ready.
+- **Stops at:** the verdict with its evidence, gaps and owners. It is not certification, owner approval or permission to deploy.
+- **Next:** The `intake` skill for gaps that need work. Suggest `/release` to the user when the verdict supports the release.
+
 ## Separate the readiness questions
 
 | Question | Owner |

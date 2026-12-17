@@ -20,9 +20,12 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use the [local i
 
 Implement builds one ticket. Given several tickets or a milestone, use [`deliver`](../deliver/SKILL.md), which runs this activity once per ticket.
 
-When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
+## At a glance
 
-**Search expertise before writing code.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the stack the ticket touches (language, framework, database, platform) and the design sections it implements are the subjects; for each, list the skills this session offers or "none found", then load what applies before the first increment. A brief from `deliver` names the subjects and the skills the coordinator found; check your own list as well. Record the result in the change record or the pull-request description.
+- **First:** name the ticket or change as the focus and the record you will update, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the stack the ticket touches (language, framework, database, platform), test-driven development and the design sections it implements as subjects. Load what applies before the first increment, and record the list in the `## Sources and expertise` table the step hands in; a brief from `deliver` names the subjects and the skills it found, and you check your own list as well.
+- **Produces:** the code and its tests in verified increments, the ECR implementation and verification sections or the pull-request description, with the expertise list recorded there.
+- **Stops at:** a change verified by the `test` and `review` skills, shown with its `## Sources and expertise` table, then pushed with green checks once the user agrees. No merge, deploy or publish.
+- **Next:** Load the `test` skill straight after each increment, without asking, then the `review` skill on the verified change; findings come back here. Once verified, suggest `/release` to the user when delivery is requested.
 
 ## Establish the starting point
 
@@ -51,17 +54,17 @@ When the client supports `/tdd`, a typechecker, a review command, a commit or a 
 
 ## Run the change, then test and review it
 
-At the end of an increment, start the application locally with the project's documented commands (README, AGENTS.md, task runner or the setup record) and go straight into [test](../test/SKILL.md) without asking the user. Local runs, local test data and local browsers are in scope; deployments, writes to shared or external systems, messages and paid or production services are not, unless separately authorized. If the application cannot start, that is a finding to diagnose and repair, not a reason to stop silently.
+At the end of an increment, start the application locally with the project's documented commands (README, AGENTS.md, task runner or the setup record) and load the [`test`](../test/SKILL.md) skill straight away, without asking the user. Local runs, local test data and local browsers are in scope; deployments, writes to shared or external systems, messages and paid or production services are not, unless separately authorized. If the application cannot start, that is a finding to diagnose and repair, not a reason to stop silently.
 
-Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then run review on the verified change. Implementation, testing and review are one unit: the user is asked once, when the change is verified. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
+Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then load the `review` skill for the verified change. Implementation, testing and review are one unit: the user is asked once, when the change is verified. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
 
-When the host allows separate contexts, testing and review run as their own delegates and start from artifacts, not from this context; hand them the revision, the requirement IDs, the design and the planned verification. Local checks you wrote are fast feedback, not certification: without a separate testing context, run the testing pass inline and record that it shares context.
+When the host allows separate contexts, testing and review run as their own delegates and start from artifacts, not from this context; their brief names the `test` or `review` skill on its [`Activity:` line](../system/references/dispatch.md#dispatch-prompt), and hand them the revision, the requirement IDs, the design and the planned verification. Local checks you wrote are fast feedback, not certification. Without a separate context, load the `test` skill here and follow it, recording that it shares context; [where a step runs does not change which skill it uses](../system/references/transitions.md#follow-the-stated-route).
 
 When this activity runs as a delegated context, it is the implementation delegate for one thread and owns the change from the first slice to a pushed branch with green checks and every review comment settled. Keep the pipeline watch and the comment resolution here, because they continue work already in this phase.
 
 ## Review before pushing
 
-Run [review](../review/SKILL.md) on the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
+Load the [`review`](../review/SKILL.md) skill for the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, load the `review` skill here and follow it, label the result a self-review and record the limitation.
 
 Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing, then through [review again](../review/SKILL.md#review-the-fixes-again) for the changed surface before it merges.
 

@@ -10,6 +10,13 @@ export function gitEnv(env = process.env) {
   return clean;
 }
 
+// The environment an agent process gets: no inherited GIT_* variable can point
+// its git at another repository, and no system or user git configuration
+// applies. The two variables set here are the only GIT_* keys it carries.
+export function agentGitEnv(env = process.env) {
+  return { ...gitEnv(env), GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' };
+}
+
 export function git(cwd, args) {
   return spawnSync('git', args, { cwd, env: gitEnv(), encoding: 'utf8' });
 }
@@ -33,4 +40,13 @@ export function initRepository(cwd, message = 'fixture') {
   const commit = commitAll(cwd, message);
   if (commit.status !== 0) throw new Error(`git commit failed: ${commit.stderr}`);
   return git(cwd, ['rev-parse', 'HEAD']).stdout.trim();
+}
+
+// With no global configuration the agent has no identity; its commits in a
+// fixture repository use this one, set locally in the copied workspace.
+export function configureIdentity(cwd) {
+  for (const [key, value] of [['user.email', 'eval@example.invalid'], ['user.name', 'Eval fixture']]) {
+    const set = git(cwd, ['config', '--local', key, value]);
+    if (set.status !== 0) throw new Error(`git config ${key} failed: ${set.stderr}`);
+  }
 }

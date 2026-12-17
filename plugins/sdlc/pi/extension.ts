@@ -1,6 +1,7 @@
 // Session bootstrap for Pi: adds the text in
 // skills/system/references/session-bootstrap.md before the conversation on each request,
-// so the agent starts software work with the Conditor activities, also after compaction.
+// so the agent starts software work with the Conditor activities, also after compaction,
+// and the short turn reminder at the end of each later request.
 // Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
 // The injection shape follows obra/superpowers' Pi extension (MIT).
 import { readFileSync } from "node:fs";
@@ -11,11 +12,14 @@ const TEXT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/sy
 const MARKER = "<conditor-session>";
 let cached: string | null | undefined;
 
-function text(): string | null {
+function block(tag: string): string | null {
 	if (cached === undefined) {
-		try { cached = readFileSync(TEXT_PATH, "utf8").trim(); } catch { cached = null; }
+		try { cached = readFileSync(TEXT_PATH, "utf8"); } catch { cached = null; }
 	}
-	return cached;
+	if (!cached) return null;
+	const start = cached.indexOf(`<${tag}>`);
+	const end = cached.indexOf(`</${tag}>`);
+	return start < 0 || end < 0 ? null : cached.slice(start, end + tag.length + 3);
 }
 
 function carries(message: unknown): boolean {
@@ -26,11 +30,19 @@ function carries(message: unknown): boolean {
 
 export default function conditorSession(pi: any) {
 	pi.on("context", async (event: { messages: unknown[] }) => {
-		const body = text();
-		if (process.env.CONDITOR_BOOTSTRAP === "off" || !body || event.messages.some(carries)) return;
-		let at = 0;
-		while ((event.messages[at] as { role?: string } | undefined)?.role === "compactionSummary") at += 1;
-		const message = { role: "user", content: [{ type: "text", text: body }], timestamp: Date.now() };
-		return { messages: [...event.messages.slice(0, at), message, ...event.messages.slice(at)] };
+		const body = block("conditor-session");
+		if (process.env.CONDITOR_BOOTSTRAP === "off" || !body) return;
+		let messages = event.messages;
+		if (!messages.some(carries)) {
+			let at = 0;
+			while ((messages[at] as { role?: string } | undefined)?.role === "compactionSummary") at += 1;
+			const message = { role: "user", content: [{ type: "text", text: body }], timestamp: Date.now() };
+			messages = [...messages.slice(0, at), message, ...messages.slice(at)];
+		}
+		// The short turn reminder goes at the end of this request only.
+		const turn = block("conditor-turn");
+		const users = messages.filter((m) => (m as { role?: string }).role === "user").length;
+		if (turn && users > 2) messages = [...messages, { role: "user", content: [{ type: "text", text: turn }], timestamp: Date.now() }];
+		return { messages };
 	});
 }

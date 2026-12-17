@@ -18,6 +18,13 @@ Resolve analysis into one coherent set of choices that a competent operator can 
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [choice cascade and strategy brief](../business-strategy/references/choice-cascade-and-strategy-brief.md), compare options with [strategy option set](../business-strategy/references/strategy-option-set.md), stress the result with [strategy stress testing](../business-strategy/references/strategy-stress-testing.md), and use [frameworks](../business-strategy/references/frameworks.md) only when a named lens is requested. Write the [strategy brief](../business-strategy/assets/strategy-brief.md) with the [strategy brief guide](../business-strategy/references/strategy-brief-guide.md).
 
+## At a glance
+
+- **First:** Frame what must be chosen, by whom and by when, and gather the thesis, assumption ledger and findings.
+- **Produces:** A strategy brief with rejected options, exclusions, falsifiers and a decision-log entry, marked proposed or accepted.
+- **Stops at:** The accepted or explicitly proposed strategy. It does not produce a product roadmap, PRD or operating plan.
+- **Next:** `build-strategic-roadmap`, `plan-go-to-market`, `design-business-model`, `model-finances` or `validate-idea`.
+
 ## Own the request
 
 Frame the decision: what must be chosen, by whom, by when, over what horizon and under which constraints. If the request is to explore rather than decide, say so and stop before forcing a choice.

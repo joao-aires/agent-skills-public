@@ -24,6 +24,13 @@ Establish what is failing now, who is affected, and which parts still work. Comp
 
 Run stabilization and investigation together. Choose a mitigation for the effect it is expected to have, observe whether that effect occurred, and revise the hypothesis when it did not. Record the target, time and result so another responder can understand what changed. Do not delay a supported mitigation to finish a perfect diagnosis.
 
+## At a glance
+
+- **First:** confirm what is failing now and who is affected, and do not delay a supported mitigation for anything else. Then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the affected service's stack, its platform and its observability. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **Produces:** the [incident record](../artifacts/references/types/incident-record.md): timeline, action ledger and recovery verification.
+- **Stops at:** a supported mitigation with recovery verified, or an explicit handoff. The durable repair is not part of it.
+- **Next:** Load the `run-postmortem` skill; the `fix` skill for the durable repair; the `intake` skill for follow-up work.
+
 ## Response authority
 
 - **Live interactive response:** establish impact, current state and response ownership promptly. Ask only questions needed for the next decision; investigate available sources meanwhile.

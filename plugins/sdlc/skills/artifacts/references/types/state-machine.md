@@ -55,6 +55,9 @@ The main path and one denied or failure path in prose.
 
 ## Evidence
 Source, contract, test or decision supporting the model.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 ## Write it well

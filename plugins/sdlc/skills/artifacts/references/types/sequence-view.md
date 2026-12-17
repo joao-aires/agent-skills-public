@@ -52,6 +52,9 @@ The main path and one consequential failure path in prose.
 
 ## Evidence
 Contract, source, test, runtime observation or decision supporting the view.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 ## Write it well

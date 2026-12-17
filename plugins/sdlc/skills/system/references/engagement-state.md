@@ -15,7 +15,7 @@ Use it when:
 - implementation starts before the design is settled;
 - another agent or person may pick up the work.
 
-Do not use it for a one-shot question or a small fix. A single-line note is enough there, if anything.
+Do not use it for a one-shot question or a small fix. The [route line](#route-line) is enough there.
 
 ## State block
 
@@ -49,6 +49,20 @@ For a short engagement, compress it:
 ```text
 Focus: frontend saved-searches design. Backend contract accepted; AI not affected.
 ```
+
+## Route line
+
+Every piece of work that `intake` routes carries one line, even when nothing else here is used. `intake` writes it in the work's record: the ECR, the ticket or the issue, or the conversation when there is no record yet. Each step updates it when it starts and when it stops.
+
+```text
+Route: bug — intake ✓ → fix ▸ → test → review → release
+```
+
+- `✓` done, `▸` current, nothing for steps still to come; a light check made by the step before it reads `(checked)`, such as `analyze (checked)`.
+- A step starts by reading the line. When it is not the current step, running it is a [change of route](transitions.md#follow-the-stated-route), said out loud.
+- A change of route rewrites the line and says why; a reopen marks the reopened step current again.
+- A route whose last step is done reads `closed`. A spike is closed at its ADR and work items, and building anything from them starts again at `intake`.
+- For an epic, the project-level state carries the route line, and each ticket that `deliver` runs carries its own.
 
 ## Rules
 
@@ -140,7 +154,7 @@ This matters when work is interleaved, handed off or resumed. It does not matter
 
 ## Anti-ceremony
 
-- Do not create a state block for a small fix.
+- Do not create a state block for a small fix; the route line is enough.
 - Do not require every thread to have a software type.
 - Do not use the state block as an approval gate.
 - Do not repeat accepted decisions in every thread; link the authority.

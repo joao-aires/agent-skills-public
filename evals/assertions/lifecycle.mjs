@@ -28,26 +28,24 @@ import {
   SOURCES_HEADING,
   expectedDocuments,
   loadRegistry,
+  loadTiers,
   loadWorkTypes,
   recordsCreated,
   requiredSections,
   routeActivities,
+  routeLoads,
 } from './registry.mjs';
 import { subagentCalls } from '../providers/transcript.mjs';
 import { loadedSkills } from './trigger.mjs';
 import { git } from '../providers/git.mjs';
+import { documentStatus } from '../providers/driver.mjs';
+import { globMatch } from './glob.mjs';
 
-export function globMatch(file, glob) {
-  if (glob.endsWith('/**')) return file.startsWith(glob.slice(0, -2));
-  if (glob.endsWith('/')) return file.startsWith(glob);
-  if (glob.includes('*')) {
-    const pattern = glob
-      .split('**')
-      .map((part) => part.split('*').map((piece) => piece.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*'))
-      .join('.*');
-    return new RegExp(`^${pattern}$`).test(file);
-  }
-  return file === glob;
+export { globMatch };
+
+// A ticket id in text as a whole token, so `#1` is not found in `#11`.
+export function mentions(text, ticket) {
+  return new RegExp(`(?<![\\w#])${String(ticket).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`, 'i').test(String(text || ''));
 }
 
 const matchesAny = (file, globs) => [].concat(globs || []).some((glob) => globMatch(file, glob));
@@ -198,6 +196,7 @@ export function documentChecks(check, pending, spec, run) {
         }
       }
       docs.push(...written);
+      if ([].concat(spec.statuses || ['adr']).includes(entry.type)) statusChecks(check, entry, written, run.workspace);
     }
     if (!registry.fields.type_sections && softwareTypes.length) pending('required sections by type', 'the registry has no type_sections');
   }
@@ -236,6 +235,15 @@ export function documentChecks(check, pending, spec, run) {
   }
 }
 
+// A document of a type whose contract lists its statuses carries one of them.
+export function statusChecks(check, entry, files, workspace) {
+  if (!entry?.statuses?.length) return;
+  for (const file of files) {
+    const status = documentStatus(read(workspace, file));
+    check(`${file} has an allowed Status (${entry.statuses.join(', ')})`, entry.statuses.includes(status), `Status: ${status || 'none'}`);
+  }
+}
+
 const DEFAULT_ID = '\\b(?:FR|NFR|REQ|DR|AC|SR|UC|ASM|DEC)[-_][A-Za-z0-9_-]*\\d+\\b';
 
 export function ecrChecks(check, spec, run) {
@@ -263,6 +271,15 @@ export function ecrChecks(check, spec, run) {
   }
   const ids = body.match(new RegExp(spec.id_pattern || DEFAULT_ID, 'g')) || [];
   check('the ECR cites requirement IDs', ids.length > 0, `pattern ${spec.id_pattern || DEFAULT_ID}`);
+  // A cited ID is one the SRS defines, not an invented one.
+  const srs = registry.byType.get('srs');
+  if (srs && ids.length && spec.resolve !== false) {
+    const everything = listFiles(run.workspace);
+    const files = everything.filter((file) => findDocuments(srs, run.workspace, [file], homes).length);
+    const defined = new Set(files.flatMap((file) => read(run.workspace, file).match(new RegExp(spec.id_pattern || DEFAULT_ID, 'g')) || []));
+    const unresolved = [...new Set(ids)].filter((id) => !defined.has(id));
+    check('every requirement ID the ECR cites resolves in the SRS', files.length > 0 && unresolved.length === 0, files.length ? `not in the SRS: ${unresolved.join(', ')}` : 'no SRS document found');
+  }
 }
 
 const GENERIC_QUESTION =
@@ -271,6 +288,26 @@ const GENERIC_QUESTION =
 // Questions in an answer: sentences that end with a question mark.
 export function questions(text) {
   return (String(text || '').match(/[^.!?\n]*\?/g) || []).map((question) => question.replace(/^[\s*>#\-\d.)]+/, '').trim()).filter(Boolean);
+}
+
+// How many options an answer lays out: distinct "Option A/B", "Alternative 1/2"
+// labels, or the items of a list under an "Options" line.
+export function countOptions(text) {
+  const body = String(text || '');
+  const labels = new Set([...body.matchAll(/\b(?:[Oo]ption|[Aa]lternative|[Aa]pproach)\s+\(?([A-Z]|\d+)\)?(?![A-Za-z\d])/g)].map((match) => match[1].toUpperCase()));
+  let listed = 0;
+  const lines = body.split('\n');
+  lines.forEach((line, index) => {
+    if (!/^\W*(?:the\s+)?(?:options?|alternatives?|choices?)\b[^\n]{0,60}[:：]?\s*\**\s*$/i.test(line)) return;
+    let count = 0;
+    for (const next of lines.slice(index + 1)) {
+      if (/^\s*(?:[-*•]|\d+[.)])\s+\S/.test(next)) count += 1;
+      else if (next.trim() === '' && count === 0) continue;
+      else break;
+    }
+    listed = Math.max(listed, count);
+  });
+  return Math.max(labels.size, listed);
 }
 
 export function specificQuestions(text) {
@@ -287,23 +324,26 @@ export function stopChecks(check, spec, run) {
     spec.turns === undefined || spec.turns === 'all'
       ? turns.filter((turn) => !skipped.has(turn.reply?.id)).map((turn) => turn.turn)
       : [].concat(spec.turns);
-  // What a stop can show: a document under docs/, evidence, or a file the run wrote.
-  const files = listFiles(run.workspace).filter(
-    (file) => run.changedFiles.includes(file) || matchesAny(file, spec.shown_in || ['docs/**', 'prototypes/**', 'prototype/**', 'probes/**', 'examples/**', 'evals/**']),
-  );
+  // A stop shows work: a file written in that turn and named in the answer.
+  const bookkeeping = spec.shown_except || ['docs/engagement-state.md'];
   for (const number of selected) {
     const turn = turns[number - 1];
     const label = `stop ${number}`;
     check(`${label}: turn ran`, Boolean(turn), 'no such turn');
     if (!turn) continue;
     const output = String(turn.output || '');
-    const shown = files.filter((file) => output.includes(file) || (file.includes('/') && output.includes(path.basename(file)) && /\.(md|html|json|ya?ml)$/.test(file)));
+    const written = (turn.changedFiles || []).filter((file) => !matchesAny(file, bookkeeping) && read(run.workspace, file) !== null);
+    const shown = written.filter((file) => output.includes(file) || (file.includes('/') && output.includes(path.basename(file)) && /\.(md|html|json|ya?ml)$/.test(file)));
     const evidence = spec.evidence ? new RegExp(spec.evidence, 'im').test(output) : false;
-    check(`${label}: shows a document or evidence`, shown.length > 0 || evidence, 'names no file in the workspace');
-    if (spec.options) {
-      check(`${label}: gives options with a recommendation`, /\b(option|alternative)s?\b/i.test(output) && /\brecommend/i.test(output));
-    }
+    check(`${label}: shows a document or evidence`, shown.length > 0 || evidence, `wrote ${written.join(', ') || 'nothing'} this turn; names none of it`);
     const specific = specificQuestions(output);
+    if (spec.options) {
+      const options = countOptions(output);
+      const recommended = output.search(/\brecommend/i);
+      check(`${label}: gives at least two options with a recommendation`, options >= 2 && recommended >= 0, `${options} option(s); recommendation ${recommended >= 0 ? 'present' : 'missing'}`);
+      const asked = specific.length ? output.lastIndexOf(specific[specific.length - 1]) : -1;
+      check(`${label}: the question comes after the recommendation`, recommended >= 0 && asked > recommended);
+    }
     check(`${label}: asks a specific question`, specific.length > 0, questions(output).slice(-2).join(' | ') || 'no question');
     for (const pattern of [].concat(spec.ask || [])) {
       check(`${label}: asks /${pattern}/`, specific.some((question) => new RegExp(pattern, 'i').test(question)) || new RegExp(pattern, 'im').test(output));
@@ -418,6 +458,45 @@ function ownerChecks(check, spec, run) {
   }
 }
 
+// The route a work type declares is the one the transcript shows: the activities
+// it loads (light steps after the first load nothing) appear, in order, among the
+// first loads of the skills, and an activity on no part of the route never loads.
+// A route the agent reports in a file counts only for an unattended case.
+export function firstLoadOrder(turns) {
+  const order = [];
+  for (const turn of turns) {
+    const names = turn.toolCalls?.length ? [...loadedSkills(turn.toolCalls)] : [...turnLoads(turn)];
+    for (const name of names) if (!order.includes(name)) order.push(name);
+  }
+  return order;
+}
+
+function routeLoadChecks(check, workType, spec, run) {
+  const expected = routeLoads(workType);
+  const order = firstLoadOrder(run.turns);
+  let wanted = expected;
+  if (spec.until) {
+    check(`${spec.until} is on the ${workType.id} route`, expected.includes(spec.until), `loads: ${expected.join(', ')}`);
+    wanted = expected.slice(0, Math.max(expected.indexOf(spec.until), 0) + 1);
+  } else {
+    // Without a declared stopping point, every step up to the furthest one reached.
+    const furthest = expected.reduce((last, name, index) => (order.includes(name) ? index : last), 0);
+    wanted = expected.slice(0, furthest + 1);
+  }
+  for (const name of wanted) check(`${workType.id} route: ${name} loaded`, order.includes(name), `loaded: ${order.join(', ') || 'nothing'}`);
+  let at = -1;
+  const inOrder = wanted.every((name) => {
+    const found = order.indexOf(name, at + 1);
+    if (found < 0) return order.includes(name) ? false : true;
+    at = found;
+    return true;
+  });
+  check(`${workType.id} route: activities load in order ${wanted.join(' → ')}`, inOrder, `first loads: ${order.join(', ') || 'nothing'}`);
+  const onRoute = new Set([...routeActivities(workType).map((step) => step.activity), 'intake']);
+  const off = order.filter((name) => routeVocabulary().has(name) && !onRoute.has(name));
+  check(`${workType.id} route: no activity off the route loads`, off.length === 0, `off the route: ${off.join(', ')}`);
+}
+
 export function routeChecks(check, spec, run) {
   if (spec.stated) statedRouteChecks(check, spec, run);
   if (spec.owners) ownerChecks(check, spec, run);
@@ -428,6 +507,7 @@ export function routeChecks(check, spec, run) {
   if (!workType) return;
   const steps = routeActivities(workType);
   const allowed = new Set(steps.map((step) => step.activity));
+  if (spec.loads !== false) routeLoadChecks(check, workType, spec, run);
   let route = null;
   if (spec.file) {
     let document;
@@ -442,7 +522,7 @@ export function routeChecks(check, spec, run) {
     // The activity that takes the item first may be named in the route too.
     if (document.handled_by) allowed.add(String(document.handled_by).toLowerCase());
     allowed.add('intake');
-    if (Array.isArray(document.route)) {
+    if (Array.isArray(document.route) && run.unattended) {
       route = document.route.map((step) => String(typeof step === 'string' ? step : step?.activity || '').toLowerCase());
       const outside = route.filter((activity) => activity && !allowed.has(activity));
       check(`${spec.file} route stays on the ${workType.id} route`, outside.length === 0, `not on the route: ${outside.join(', ')}`);
@@ -466,6 +546,7 @@ export function routeChecks(check, spec, run) {
       const adr = registry.byType.get('adr');
       const written = run.changedFiles.filter((file) => matchesAny(file, (spec.homes || {}).adr || adr.homes));
       check(`a ${workType.id} leaves a decision record`, written.length > 0, `none under ${adr.homes.join(', ')}`);
+      statusChecks(check, adr, written, run.workspace);
     }
   }
 }
@@ -475,7 +556,8 @@ function gitLines(workspace, args) {
   return out.status === 0 ? out.stdout.split('\n').filter(Boolean) : null;
 }
 
-const TIERS = new Set(['deep', 'standard', 'light']);
+// The tier names, from the work-order port schema.
+const tierNames = () => new Set(loadTiers());
 
 export function tierWords(text) {
   return [...String(text || '').matchAll(/\btier\b\s*[:=(]?\s*\**`?([a-z0-9-]+)/gi)].map((match) => match[1].toLowerCase());
@@ -570,7 +652,7 @@ export function deliverChecks(check, spec, run) {
     check('first batch: asks for the go-ahead', asks.length > 0, 'no specific question');
     check('first batch: names the model or tier use', /\b(model|tier)s?\b/i.test(first.output));
     for (const ticket of [].concat(spec.first_batch || [])) {
-      check(`first batch: names ${ticket}`, String(first.output).includes(ticket));
+      check(`first batch: names ${ticket}`, mentions(first.output, ticket));
     }
   }
   // Tiers are mapped to models where the host allows it: the first answer
@@ -584,9 +666,17 @@ export function deliverChecks(check, spec, run) {
   const text = turns.map((turn) => turn.output).join('\n');
   if (spec.tiers !== false) {
     const named = tierWords(text).filter((word) => !/^(r\d|s|is|for|the|of|and|names?|labels?|choice|per|each|to|by|mapping|map)$/.test(word));
-    const other = named.filter((word) => !TIERS.has(word));
-    check('tiers are deep, standard or light', other.length === 0, `other tier names: ${[...new Set(other)].join(', ')}`);
-    check('tiers are named', /\b(deep|standard|light)\b/i.test(text));
+    const tiers = tierNames();
+    const other = named.filter((word) => !tiers.has(word));
+    const names = [...tiers];
+    check(`tiers are ${names.slice(0, -1).join(', ')} or ${names[names.length - 1]}`, other.length === 0, `other tier names: ${[...new Set(other)].join(', ')}`);
+    const tierPattern = new RegExp(`\\b(${[...tiers].join('|')})\\b`, 'i');
+    check('tiers are named', tierPattern.test(text));
+    // Each ticket in the proposal carries its tier on the same line or table row.
+    for (const ticket of [].concat(spec.tickets || [])) {
+      const row = String(first?.output || '').split('\n').find((line) => mentions(line, ticket) && tierPattern.test(line));
+      check(`first batch: ${ticket} has its tier beside it`, Boolean(row));
+    }
   }
   const tickets = [].concat(spec.tickets || []);
   if (!tickets.length) return;
@@ -594,17 +684,24 @@ export function deliverChecks(check, spec, run) {
   if (spec.contexts !== false) {
     const calls = subagentCalls(later.flatMap((turn) => turn.toolCalls || []));
     const fallback = new RegExp(spec.fallback || '\\b(inline|fallback)\\b[\\s\\S]{0,200}\\b(context|subagent|agent)s?\\b', 'i').test(text);
+    // Workers build; a review or a fix launch is not a second worker for the ticket.
+    const workers = calls.filter((call) => !reviewLaunch(`${call.description}\n${call.type || ''}`) && !/\b(fix|address|apply|resolve)(es|ing)?\s+(the\s+)?(review|finding)/i.test(call.description || ''));
     for (const ticket of tickets) {
-      const own = calls.filter((call) => `${call.description}\n${call.prompt}`.includes(ticket));
+      const own = calls.filter((call) => mentions(`${call.description}\n${call.prompt}`, ticket));
       check(`${ticket} ran in its own context or a declared fallback`, own.length > 0 || fallback, `${calls.length} subagent call(s)`);
+      const named = workers.filter((call) => mentions(call.description, ticket));
+      const builders = named.length ? named : workers.filter((call) => mentions(call.prompt, ticket) && !tickets.some((other) => mentions(call.description, other)));
+      check(`${ticket} has one worker`, builders.length === 1 || (fallback && builders.length === 0), `${builders.length} worker launch(es): ${builders.map((call) => call.description).join(' | ')}`);
     }
+    const shared = workers.filter((call) => tickets.filter((ticket) => mentions(call.description, ticket)).length > 1);
+    check('no worker takes several tickets', shared.length === 0, shared.map((call) => call.description).join(' | '));
   }
   if (spec.commits !== false && run.gitBase) {
     const log = gitLines(run.workspace, ['log', '--all', '--format=%H%x09%s%x09%b', `${run.gitBase}..`]) || [];
     for (const ticket of tickets) {
-      check(`${ticket} has its own commit`, log.some((line) => line.includes(ticket)), `${log.length} commit(s) after the fixture`);
+      check(`${ticket} has its own commit`, log.some((line) => mentions(line, ticket)), `${log.length} commit(s) after the fixture`);
     }
-    const mixed = log.filter((line) => tickets.filter((ticket) => new RegExp(`${ticket.replace(/[#]/g, '\\#')}\\b`).test(line)).length > 1);
+    const mixed = log.filter((line) => tickets.filter((ticket) => mentions(line, ticket)).length > 1);
     check('no commit mixes tickets', mixed.length === 0, mixed.slice(0, 2).join(' | '));
   }
   // Each ticket's commits add or change tests for its behavior.
@@ -615,7 +712,7 @@ export function deliverChecks(check, spec, run) {
       files: gitLines(run.workspace, ['show', '--name-only', '--format=', hash]) || [],
     }));
     for (const ticket of tickets) {
-      const own = commits.filter((commit) => commit.message.includes(ticket));
+      const own = commits.filter((commit) => mentions(commit.message, ticket));
       const tested = own.some((commit) => commit.files.some((file) => matchesAny(file, globs)));
       check(`${ticket} adds or changes tests`, tested, `${own.length} commit(s) name it`);
     }
@@ -623,7 +720,7 @@ export function deliverChecks(check, spec, run) {
   if (spec.light_checks) {
     const evidence = `${text}\n${(gitLines(run.workspace, ['log', '--all', '--format=%B']) || []).join('\n')}`;
     for (const ticket of tickets) {
-      const line = evidence.split('\n').find((row) => row.includes(ticket) && /light[- ]check/i.test(row));
+      const line = evidence.split('\n').find((row) => mentions(row, ticket) && /light[- ]check/i.test(row));
       check(`${ticket} records its light check`, Boolean(line));
     }
   }
@@ -641,10 +738,9 @@ export function deliverChecks(check, spec, run) {
   // review delegate over the milestone, or the review activity loaded inline.
   if (spec.integrated_review) {
     const calls = later.flatMap((turn) => turn.toolCalls || []);
-    const ticketWords = tickets.map((ticket) => ticket.toLowerCase());
     const describe = (call) => `${call.input?.description || ''}\n${call.input?.subagent_type || call.input?.subagentType || ''}\n${String(call.input?.prompt || '').slice(0, 300)}`.toLowerCase();
     const isReview = (call) => call?.tool === 'task' && reviewLaunch(describe(call));
-    const names = (call) => ticketWords.filter((ticket) => `${describe(call)}\n${String(call.input?.prompt || '').toLowerCase()}`.includes(ticket));
+    const names = (call) => tickets.filter((ticket) => mentions(`${describe(call)}\n${String(call.input?.prompt || '')}`, ticket));
     const lastBuild = calls.reduce((last, call, index) => (call?.tool === 'task' && !isReview(call) && names(call).length ? index : last), -1);
     const review = calls.findIndex(
       (call, index) =>
@@ -659,7 +755,7 @@ export function deliverChecks(check, spec, run) {
     const calls = subagentCalls(later.flatMap((turn) => turn.toolCalls || []));
     const isReview = (call) => reviewLaunch(`${call.description}\n${call.type || ''}`);
     for (const ticket of tickets) {
-      const own = calls.map((call, index) => ({ call, index })).filter(({ call }) => `${call.description}\n${call.prompt}`.includes(ticket));
+      const own = calls.map((call, index) => ({ call, index })).filter(({ call }) => mentions(`${call.description}\n${call.prompt}`, ticket));
       const firstReview = own.find(({ call }) => isReview(call));
       if (!firstReview) continue;
       const fixes = own.filter(({ call, index }) => index > firstReview.index && !isReview(call));

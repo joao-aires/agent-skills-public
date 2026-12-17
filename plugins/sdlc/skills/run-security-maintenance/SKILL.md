@@ -21,6 +21,13 @@ Read [system](../system/SKILL.md) for scope and stopping point. This is an opera
 
 Both surfaces follow the same operating loop: establish the authoritative inventory, connect each item to the actual consumer or deployed artifact, remediate within authority, verify the real target, and retain the residual risk.
 
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the secret manager and credential stores, the scanners and package ecosystems, and the deployment platform. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **Produces:** remediation in the authoritative systems (detector, secret manager) and metadata-only records; the durable summary goes in the ECR or an operations review.
+- **Stops at:** verified remediation or retained residual risk with an owner. Rotation, rollout and risk acceptance stay within the job's authority.
+- **Next:** The `intake` skill to record a standard change or emergency fix; the `run-incident-response` skill when impact is live.
+
 ## Choose the work
 
 - **Credentials:** inventory, issue, rotate, revoke and retire secrets, keys and certificates. Read [credentials](references/credentials.md) for the lifecycle, [secrets architecture](references/secrets-architecture.md) for delivery design and [credential record](references/credential-record.md) for the metadata record.

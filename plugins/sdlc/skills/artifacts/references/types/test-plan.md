@@ -61,6 +61,9 @@ Testing risks and gaps, such as flaky suites, missing environments or unmeasured
 
 ## Responsibilities
 Who writes, runs and maintains each level and gate, and who decides a waiver.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 Exit criteria name evidence, such as a passing CI job, a report or an evaluation run at a stated revision. A waived gate records who waived it, why and until when.

@@ -48,6 +48,9 @@ Recovered, mitigated, monitoring or blocked; temporary controls; next update and
 
 ## Follow-up
 Durable repair, postmortem, runbook/SLO changes and links.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 ### Status and evidence

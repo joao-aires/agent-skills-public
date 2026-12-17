@@ -19,7 +19,7 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 ## Reading paths
 
-1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks and goes to `fix`; an improvement sets its quality goal, gets a real design and goes to `implement`.
+1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks inside `intake` and goes to `fix`; an improvement has its quality goal set in `intake`, gets a real design and goes to `implement`. Every activity opens with an *At a glance* block: what it does first, what it produces, where it stops and what comes next.
 2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
 3. **A design decision:** read software types and the evidence each needs, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
 4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).

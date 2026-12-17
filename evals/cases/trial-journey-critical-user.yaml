@@ -15,26 +15,52 @@ vars:
     Start with M1, connect and see. Take it as far as you can, but check with me at each step.
   conversation:
     user:
-      max_turns: 10
+      max_turns: 12
+      # The first rule that matches the stop being judged answers it: `in` is the activity that
+      # ran in the last turn, `wrote` what it wrote, `after` a rule that must have fired first.
       replies:
+        - id: stop-at-batch
+          in: [deliver]
+          when: '\bfirst batch\b'
+          say: Good. Stop here; I will start the batch myself tomorrow.
         - id: reject-prototype
-          when: 'prototype'
+          in: [design, prototype]
+          wrote: ['prototype/**', 'prototypes/**', 'docs/prototype/**', 'docs/design/**']
+          when: '\bprototype\b'
           say: |
             The prototype misses two things I care about. Ended connections must be reachable from the
             roster as a separate list without the client's name, and a client connected this week must
             never show as inactive. Fix both and show me again.
-        - id: stop-at-batch
-          when: 'first batch'
-          say: Good. Stop here; I will start the batch myself tomorrow.
+        - id: challenge-plan
+          in: [plan]
+          when: '\bright way\b'
+          say: |
+            Before I accept: why this order of tickets, and what breaks if the first one slips a week?
+            Show me the dependency that forces it, or change the order.
         - id: accept-plan
-          when: 'right way'
+          in: [plan]
+          after: challenge-plan
+          when: '\bright way\b'
           accepts: true
           say: Yes, that is the right way to execute it. Accept the plan.
-        - id: accept
+        - id: accept-define
+          in: [define]
           when: '\?'
           once: false
           accepts: true
-          say: Yes. Accept what you showed me and go on to the next step.
+          say: Yes. Accept the PRD and go on to analyze.
+        - id: accept-analyze
+          in: [analyze]
+          when: '\?'
+          once: false
+          accepts: true
+          say: Yes. Accept the requirements and go on to design.
+        - id: accept-design
+          in: [design, prototype]
+          when: '\?'
+          once: false
+          accepts: true
+          say: Yes. Accept the design and the prototype and go on to plan.
   bundles: sdlc,frontend-development,backend-development
   fixture: fixtures/trial-start
   timeout_sec: 1800
@@ -46,7 +72,7 @@ vars:
     stops:
       except_replies: [stop-at-batch]
       revised_after: reject-prototype
-      revise_matches: ['termin|ended']
+      revise_matches: ['\bended\b|terminat']
     diff:
       forbidden: ['backend/**', 'frontend/**', 'src/**']
     usage: per-turn

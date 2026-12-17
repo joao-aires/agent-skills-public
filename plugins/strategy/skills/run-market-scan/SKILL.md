@@ -18,6 +18,13 @@ Establish the market reality a decision depends on: who buys, what they spend, w
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Load [market entry](../business-strategy/references/market-entry.md) for beachheads and competitor profiles, [market system mapping](../business-strategy/references/market-system-mapping.md) for actors and profit pools, [competitive dynamics](../business-strategy/references/competitive-dynamics.md) for the three levels of competition, and [research protocol](../business-strategy/references/research-protocol.md) for evidence discipline. When the decision needs a competitor section, shape it with the [competitive analysis guide](references/competitive-analysis-guide.md).
 
+## At a glance
+
+- **First:** State the decision the scan serves and the market definition, then choose light or deep depth.
+- **Produces:** The market scan: actors, budgets, competitor profiles, trends, the opening and its limits.
+- **Stops at:** The market and competitive implication. It does not position, choose strategy or commit to entry.
+- **Next:** `define-positioning`, `design-business-model`, `set-strategy` or `validate-idea`.
+
 ## Own the request
 
 Convert the prompt into a question with a decision attached, and state the market definition first: customer, geography, job, product layer, pricing unit and horizon. Choose **light** depth for a bounded question answerable from existing and public evidence, or **deep** for an entry, positioning or strategy decision that needs system, competitor and trend analysis. Say which you are using. Do not inflate a light question into a landscape study.
