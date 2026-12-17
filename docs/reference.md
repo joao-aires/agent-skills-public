@@ -291,7 +291,7 @@ The overview counts the plugins and skills on each line from the manifests and t
 | [grill-me](../plugins/sdlc/skills/grill-me/SKILL.md) | sdlc | workflow | cross-phase | A relentless interview to sharpen a plan or design |
 | [grilling](../plugins/sdlc/skills/grilling/SKILL.md) | sdlc | workflow | cross-phase | Grill the user relentlessly about a plan, decision, or idea |
 | [implement](../plugins/sdlc/skills/implement/SKILL.md) | sdlc | activity | implementation | Builds one ready change or ticket in small verified increments, with tests and an independent review, and stops at a pushed change with green checks |
-| [intake](../plugins/sdlc/skills/intake/SKILL.md) | sdlc | activity | planning | Front door for new work: classifies it and states the route before any work starts |
+| [intake](../plugins/sdlc/skills/intake/SKILL.md) | sdlc | activity | planning | Classifies new work and states its route |
 | [plan](../plugins/sdlc/skills/plan/SKILL.md) | sdlc | activity | planning | Plans delivery: milestones from the PRD, then readiness and tickets per milestone once its design is accepted |
 | [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) | sdlc | method | planning | Turns user problems and evidence into priorities, first slices and success measures |
 | [project-conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) | sdlc | method | cross-phase | Repository structure, stack constraints, contributor docs, commands and checks |
