@@ -1,0 +1,9 @@
+{
+  "name": "conditor-sdlc",
+  "private": true,
+  "description": "Conditor sdlc activities: Pi package entry. Skills load from ./skills; the extension adds the session bootstrap.",
+  "pi": {
+    "extensions": ["./pi/extension.ts"],
+    "skills": ["./skills"]
+  }
+}

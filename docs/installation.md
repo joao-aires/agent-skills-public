@@ -2,7 +2,7 @@
 
 Install the `sdlc` plugin, start a new session, and run `/sdlc:setup` once in your repository. Add other plugins only when the work needs them.
 
-[Claude Code](#claude-code) · [Codex](#codex-and-chatgpt-desktop) · [VS Code](#vs-code-with-github-copilot) · [Other clients](#opencode-pi-and-other-clients) · [Build the bundles](#build-the-bundles) · [Connections](#optional-project-connections)
+[Claude Code](#claude-code) · [Codex](#codex-and-chatgpt-desktop) · [VS Code](#vs-code-with-github-copilot) · [Other clients](#opencode-pi-and-other-clients) · [Session bootstrap](#session-bootstrap) · [Build the bundles](#build-the-bundles) · [Connections](#optional-project-connections)
 
 The repository is a plugin marketplace. CI publishes the built plugins to the `claude-marketplace` branch, which also holds a Codex catalog. Only the Claude Code marketplace install has a recorded check: Claude Code 2.1.337 on 2026-12-07 installed `sdlc` and `strategy`. Discovery in a session, and every other route below, follow each client's documentation and are unverified here.
 
@@ -52,6 +52,22 @@ These clients read skill directories from a local build. Point them at the built
 Skill-directory routes load skills only. They do not configure MCP endpoints. To remove, delete the entries and start a new session. Read the [migration notes](../CHANGELOG.md#migration) before replacing an old installation.
 
 The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state aid for OpenCode, separate from the plugins.
+
+## Session bootstrap
+
+`sdlc` adds a short [session bootstrap](../plugins/sdlc/skills/system/references/session-bootstrap.md) to each new session, so the agent starts software work with `intake` and follows the route it states, even for a small request. A named activity, such as `/fix`, still runs directly. Questions and explanations don't go through `intake`.
+
+| Client | How it arrives | Setup |
+| --- | --- | --- |
+| Claude Code | Plugin `SessionStart` hook, on startup, `/clear` and compaction | None: it comes with the plugin |
+| Cursor | Plugin `sessionStart` hook (`.cursor-plugin/plugin.json` in the build) | None beyond installing the built plugin |
+| OpenCode | Plugin added to the first user message of each top-level session | Link it into a plugin folder: `ln -s "$AGENT_PLUGINS_DIR/sdlc/opencode/plugin.js" ~/.config/opencode/plugins/conditor-sdlc.js` |
+| Pi | Extension added before the conversation on each request | Install the built `sdlc` folder as a Pi package; its `package.json` lists the extension and the skills |
+| Others | Not delivered | Start with `/intake` or name an activity |
+
+To drive activities by hand, set `CONDITOR_BOOTSTRAP=off` in the environment that starts the client. Activities still name the next step and ask before moving on.
+
+Exercised on 2026-12-17 with Claude Code (Haiku) and OpenCode 2.4.4 (`opencode/subq-savant-1.4-free`), on a small app, a bug report and a chore; see [evaluation limits](../evals/README.md#recorded-evidence-and-limits). The Cursor and Pi adapters follow those clients' documentation and are not exercised here. OpenCode 2.4.4 loaded the plugin from its `plugins` folder, not from a path in `opencode.json`.
 
 ## Build the bundles
 

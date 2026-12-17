@@ -11,6 +11,7 @@ flows:
       - help-mode-read-only
       - route-new-application-epic
       - route-plain-bug-report
+      - entry-small-request
       - setup-then-epic-same-session
       - route-follows-stated-steps
       - route-dependency-standard-change

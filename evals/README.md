@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 48 cases: 12 in the pull-request gate and 36 nightly. The
+optional judge is advisory. The suite has 49 cases: 12 in the pull-request gate and 37 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -432,6 +432,15 @@ prompts and fixtures are the maintained source; a recorded pass belongs to its r
 | Heuristic document matching | Documents are found by home and name, sections by heading words and skill citations by backticks or "skill"; read the failing file before trusting a verdict |
 | Subscription cost | A subscription model can report $0; tokens per model are still recorded |
 | Fixture-scale work | Cases show routing and record quality, not production behavior |
+
+Session bootstrap trial, 2026-12-17: three first-turn requests (a tiny app, a plain bug report, a dependency update), three runs each, with `sdlc`, `documentation`, `frontend-development` and `typescript-development`. "Entered" means `intake` loaded before any file edit; "moved on" means the turn then stopped or loaded the next activity before editing.
+
+| Client and model | Without bootstrap: entered | With bootstrap: entered | With bootstrap: moved on |
+| --- | --- | --- | --- |
+| Claude Code, Haiku | 0 of 9 | 9 of 9 | 9 of 9 |
+| OpenCode 2.4.4, `opencode/subq-savant-1.4-free` | 0 of 9 | 9 of 9 | 8 of 9 |
+
+A first wording of the bootstrap entered 9 of 9 on Claude Code but moved on correctly in only 4; naming the next skill in the bootstrap closed that gap. The runs used an ad hoc script, not this suite; [`entry-small-request`](cases/entry-small-request.yaml) keeps the reproduction. Sample sizes are small and the free model was rate limited at times.
 
 ## Compare and simplify
 
