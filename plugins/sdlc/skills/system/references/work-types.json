@@ -32,8 +32,8 @@
         "with": "each ticket; the `deliver` workflow runs a milestone's ready tickets",
         "ticket_route": [
           {"activity": "intake", "depth": "light", "does": "ready check"},
-          {"activity": "analyze", "depth": "light", "does": "the cited SRS IDs still hold"},
-          {"activity": "design", "depth": "light", "does": "the cited design sections hold, or a decision request"},
+          {"activity": "analyze", "depth": "light", "does": "checked in intake: the cited SRS IDs still hold"},
+          {"activity": "design", "depth": "light", "does": "checked in intake: the cited design sections hold, or a decision request"},
           {"activity": "implement", "depth": "full", "does": "in its own worktree"},
           {"activity": "test", "depth": "full", "does": "with the ticket's check"}
         ]
@@ -86,7 +86,7 @@
       "default_risk_tier": "R1",
       "route": [
         {"activity": "intake", "depth": "light"},
-        {"activity": "analyze", "depth": "light", "does": "quality goal"},
+        {"activity": "analyze", "depth": "light", "does": "checked in intake: the quality goal"},
         {"activity": "design", "depth": "full"},
         {"activity": "implement", "depth": "full"},
         {"activity": "test", "depth": "full"},
@@ -109,8 +109,8 @@
       "default_risk_tier": "R1",
       "route": [
         {"activity": "intake", "depth": "light"},
-        {"activity": "analyze", "depth": "light", "does": "reproduce, name the violated requirement"},
-        {"activity": "design", "depth": "light", "does": "impact check, often none"},
+        {"activity": "analyze", "depth": "light", "does": "checked in intake: name the violated requirement"},
+        {"activity": "design", "depth": "light", "does": "checked in intake: design impact, often none"},
         {"activity": "fix", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
@@ -148,7 +148,7 @@
       "default_risk_tier": "R0",
       "route": [
         {"activity": "intake", "depth": "light", "does": "set the question and time box"},
-        {"activity": "analyze", "depth": "light", "does": "question, options and the evidence from primary sources"},
+        {"activity": "analyze", "depth": "full", "does": "question, options and the evidence from primary sources"},
         {"activity": "design", "depth": "full", "does": "always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one"}
       ],
       "returns_to": {"activity": "intake", "with": "the research report, the ADR and the new work items it implies, without being asked; nothing ships"},

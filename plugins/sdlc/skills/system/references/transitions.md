@@ -35,7 +35,7 @@ Signals from operation start maintenance work, and the activity that processes e
 
 ## Follow the stated route
 
-Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the activity that owns it and following it to its stopping point. A light step loads its activity too, and records its check. When a step ends and [asks before moving on](#ask-before-moving-on), the next activity it names is the next step on the route, not whichever skill looks closest.
+Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the activity that owns it, doing what its [At a glance](#at-a-glance-each-activitys-entry-and-exit) block says first, and following it to its stopping point. A [light check](work-types.md#mode-build-or-change-a-baseline) is the exception: the step before it makes the check at its own stop, without loading the light step's activity. When a step ends and [asks before moving on](#ask-before-moving-on), the next activity it names is the next step on the route, not whichever skill looks closest.
 
 - **A standing document changes in the activity that writes it.** The PRD changes in `define`, the SRS in `analyze`, the SDD, design specification, API specification and ADRs in `design`, the project plan in `plan` and the test plan in `test`; each type reference's `Written by` row names its writer. Editing one by hand from another activity skips that activity's impact analysis, expertise search and stop. The status lines `deliver` keeps in the project plan are bookkeeping, not content.
 - **Skipping a step is a change of route, said out loud.** When a step looks unnecessary, name it, say why and ask, or send the request back to `intake` to reclassify. Do not skip it silently.
@@ -90,22 +90,20 @@ When an interruption appears, classify it:
 
 Do not let an aside silently change the phase. If it changes a design premise, say so and reopen design explicitly.
 
-## Stopping points
+## At a glance: each activity's entry and exit
 
-Each activity states its stopping point in its own words. A return reports it with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`.
+Every activity opens with an `## At a glance` block, right after its first paragraph, so the agent sees where the step starts and ends before reading the rest:
 
-- **Intake** stops at one outcome with its reasons: ready, needs-clarification, escalate-to-product, deferred or rejected. A ready outcome carries the work type and its route.
-- **Define** stops at an accepted PRD, or a proposed one with named open decisions.
-- **Plan** stops at the requested planning result: milestones, a readiness answer or a breakdown into tickets.
-- **Analyze** stops when requirements and acceptance are ready for design, or at the precise open decision.
-- **Design** stops when the target is accepted, limited or blocked; it does not implement.
-- **Design validation** stops at validated, limited or blocked; it does not become implementation verification.
-- **Implementation preparation** stops at the breakdown when that is the request.
-- **Implement** stops at a pushed change with green checks and every review comment settled. **Fix** includes the authorized code, checks and commits within its flow. **Run quality review** and **run security review** stop at work items and change no code. None of them silently merges, deploys or publishes.
-- **Test** stops at the verification result and evidence gaps.
-- **Review** is an activity for code changes: `review` reports standards and spec findings, `test` supplies evidence, and documents are checked by the activity that owns them. It stops at findings; source edits, posting and merge require their own authority.
-- **Release** stops at readiness or the named authorized delivery action.
-- **Run compliance assessment** stops at the assurance assessment.
+```markdown
+## At a glance
+
+- **First:** the step to take before any other work, usually the expertise search with this activity's subjects.
+- **Produces:** the documents, sections or work products it writes, and where they live.
+- **Stops at:** the result it ends on, and what it does not do.
+- **Next:** the activity each route continues with after it, by name, and where the route ends.
+```
+
+The block is the activity's contract; its body explains how. The **Next** item names every activity that follows it on a [work-type route](work-types.md#routes), skipping light checks, and `python scripts/validate_plugins.py` checks it against [`work-types.json`](work-types.json). The activity's `## Stopping point` section, the last before `## Composition`, says what to show and what to ask when it stops. A return reports the stop with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`. None of them silently merges, deploys or publishes.
 
 ## Ask before moving on
 

@@ -18,6 +18,13 @@ Ask whether the current choices still deserve their cost, and stop at a keep, ch
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [strategy review and pivot](../business-strategy/references/strategy-review-and-pivot.md) and [strategy stress testing](../business-strategy/references/strategy-stress-testing.md). Record the session with the [strategy review](../business-strategy/assets/strategy-review.md) asset and the outcome in the [decision log](../business-strategy/assets/decision-log-template.md).
 
+## At a glance
+
+- **First:** Set the review's scope, decision owner and quorum, and circulate evidence in advance, including failed tests.
+- **Produces:** A recorded verdict per unit (continue, narrow, park, pivot or kill), tripwire results and next tests in the strategy review and decision log.
+- **Stops at:** The recorded verdict. It does not replan tasks or write a new strategy.
+- **Next:** `set-strategy` for a changed thesis; otherwise `validate-idea`, `design-business-model`, `model-finances`, `plan-go-to-market` or `build-strategic-roadmap`.
+
 ## Own the request
 
 Set the review's scope and decision owner: a scheduled quarterly review, a fired tripwire or a specific assumption challenge. Name the horizon and the quorum that can actually change the strategy.

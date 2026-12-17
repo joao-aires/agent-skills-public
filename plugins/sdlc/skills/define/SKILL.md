@@ -18,7 +18,16 @@ Define a product or a large initiative, and stop at an accepted [PRD](../artifac
 
 Read [system](../system/SKILL.md) for scope and stopping point. Requests reach define through `intake`, which classifies a request too large for one ticket as an epic and routes it here; an accepted roadmap bet from strategy arrives the same way. Define is the second step of the [epic route](../system/references/work-types.md#routes).
 
-When define takes over, say so: name the product or initiative as the focus, the PRD and section you will write, the mode and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found. Run that search as a visible step before writing, and end each document with its `## Sources and expertise` table; a document without it is not done. The mode follows the documents, not the size of the idea:
+## At a glance
+
+- **First:** name the product or initiative as the focus, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the PRD sections you will write as subjects: audience and problem, outcome and success signal, scope, and business or pricing questions when commercial direction is open. Show the list, then load what applies.
+- **Produces:** the [PRD](../artifacts/references/types/prd.md), new or a section edited in place, ending with its `## Sources and expertise` table.
+- **Stops at:** the PRD shown to the user with each open decision as options; accepted only on their answer. No requirements, design, milestone plan or code.
+- **Next:** `plan` for the milestone plan once the PRD is accepted; a spike through `intake` when the recommendation is to investigate.
+
+## Choose the mode
+
+The mode follows the documents, not the size of the idea:
 
 - **Build.** No accepted PRD covers the area. Write a new PRD, `proposed` until its owner accepts it.
 - **Change.** An accepted PRD covers the product. Add or edit the section for this initiative in place, or write a feature PRD that links the product PRD when the initiative has its own audience.
@@ -47,7 +56,7 @@ Write the sections the first milestones depend on. Mark the rest "not yet needed
 
 Stop at the PRD, accepted by its owner or proposed with each open decision named, its owner and what waits on it. In an unattended run, return the proposed PRD and the open decisions; do not accept it on the owner's behalf.
 
-Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the PRD and where it lives, put each open decision (audience, scope, first slice, milestone order) as options with a recommendation, and ask specific questions about them. The PRD becomes `accepted` only on the user's answer; feedback revises it and you show it again. Once accepted, ask whether to continue to `plan` for the milestone plan. When the recommendation is to investigate, the next step is the spike; when it is to defer, record the revisit trigger and stop.
+Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the PRD and where it lives, put each open decision (audience, scope, first slice, milestone order) as options with a recommendation, and ask specific questions about them. The PRD becomes `accepted` only on the user's answer; feedback revises it and you show it again. Once accepted, ask whether to continue with the next step named in [At a glance](#at-a-glance), and load that activity's skill before doing its work. When the recommendation is to defer, record the revisit trigger and stop.
 
 ## Composition
 

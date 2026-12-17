@@ -18,6 +18,13 @@ Decide whether to raise, how much, for which proof and on what terms the company
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [capital and finance](../business-strategy/references/capital-and-finance.md). Connect the round to [financial scenario modeling](../business-strategy/references/financial-scenario-modeling.md), [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md) and, where valuation matters, [valuation framework](../business-strategy/references/valuation-framework.md). Record it with the [capital plan](../business-strategy/assets/capital-plan.md).
 
+## At a glance
+
+- **First:** Frame whether to raise, how much and for which milestone, and gather cash, runway, the accepted strategy and the cap table.
+- **Produces:** A capital plan: readiness gaps, milestone, round size, use of funds, runway, instruments and investor pipeline.
+- **Stops at:** The capital plan and readiness decision. It gives no legal, tax or securities advice, and contacts no investors without authorization.
+- **Next:** `model-finances`, `set-strategy` or `build-strategic-roadmap`.
+
 ## Own the request
 
 Frame the decision: whether to raise now, how much, from whom, for which milestone and by when the next raise must close. If the request is only to size a round, say what that assumes about readiness.

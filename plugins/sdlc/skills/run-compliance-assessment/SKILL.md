@@ -14,7 +14,7 @@ metadata:
 
 # Run compliance assessment
 
-Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It does not certify the service, express an audit opinion or replace legal judgment. It is periodic governance assurance of the running product, and it can also run before a release or at design time.
+Run a scoped compliance assessment and stop at the assurance assessment. It records what applies, which boundary and controls are in scope, what evidence exists, what gaps remain and who owns the next decision. It is periodic governance assurance of the running product, and it can also run before a release or at design time.
 
 Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
 
@@ -23,6 +23,13 @@ Read [system](../system/SKILL.md) for scope and authority, and the [assurance as
 When the assessment takes over, say so: name the regime and service boundary as the focus, the assurance assessment you will write (and, for a DPIA, the privacy section of the [security and privacy design](../artifacts/references/types/security-and-privacy.md) it draws on) and the expertise you use.
 
 [Software security](../software-security/SKILL.md) owns the engineering protections, [run-security-review](../run-security-review/SKILL.md) finds weaknesses in the code, and [run-security-maintenance](../run-security-maintenance/SKILL.md) owns credential and vulnerability operations. This activity owns applicability, control and evidence mapping, and the assessment disposition.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the regime in scope (such as GDPR, CCPA or SOC 2), the service's data flows and providers, and its security controls. Show the list, then load what applies.
+- **Produces:** an [assurance assessment](../artifacts/references/types/assurance-assessment.md): applicability, scope, controls, evidence, gaps, disposition and owner.
+- **Stops at:** the assessment and what it does not claim. It is not certification, legal advice or an external submission.
+- **Next:** `intake` for gaps that need engineering work; `design` when a gap needs a protection designed.
 
 ## Establish applicability and scope
 

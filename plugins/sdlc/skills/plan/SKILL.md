@@ -18,7 +18,16 @@ Plan the delivery of a product or a large initiative in rolling waves: draft rou
 
 Read [system](../system/SKILL.md) for scope and stopping point. The [project plan reference](../artifacts/references/types/project-plan.md) owns the shape of milestones, readiness answers and the ticket index; this skill owns how to reach them.
 
-When plan takes over, say so: name the focus (a milestone plan, a readiness answer or a breakdown), the document and section you will write (the project plan's milestone or work breakdown section) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found. Run that search as a visible step before writing, and end each document with its `## Sources and expertise` table; a document without it is not done. Whether to pursue the work, its scope, first slice and milestone order belong to `define` and the accepted [PRD](../artifacts/references/types/prd.md); plan sequences what the PRD has accepted. Plan serves the [epic route](../system/references/work-types.md#routes) only. A single feature or bug never needs plan: ordering the work inside one ticket is part of `implement`.
+## At a glance
+
+- **First:** name the mode you are in (milestones, readiness or breakdown), then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the stack and the platform as subjects, since they change the size and order of the work. Show the list, then load what applies.
+- **Produces:** the project plan's milestone or work breakdown section, ending with its `## Sources and expertise` table; a breakdown adds tickets in the work-order shape and a parallel plan.
+- **Stops at:** the planning result shown to the user and accepted only on their answer. No requirements, design or code, and no tickets built.
+- **Next:** after a milestone plan, `analyze` and then `design` for the first milestone. After a breakdown, the tickets are built with [`deliver`](../deliver/SKILL.md), never directly; each ticket enters through `intake`. Open scope or priority goes back to `define`.
+
+## Scope
+
+Whether to pursue the work, its scope, first slice and milestone order belong to `define` and the accepted [PRD](../artifacts/references/types/prd.md); plan sequences what the PRD has accepted. Plan serves the [epic route](../system/references/work-types.md#routes) only. A single feature or bug never needs plan: ordering the work inside one ticket is part of `implement`.
 
 ## Choose the mode
 
@@ -69,11 +78,11 @@ Record the breakdown in the project plan's work breakdown section, with a tracke
 | Size work, or reduce uncertainty before sizing it | [Estimates and spikes](references/estimates-and-spikes.md) |
 | Report progress to stakeholders | [Status updates](references/status-updates.md) |
 
-## Record and hand off
+## Stopping point
 
 Resolve the home with [artifact homes](../artifacts/references/homes.md) before writing, and use [coordination storage](../artifacts/references/storage/coordination.md) for persistence. If the home map is missing or ambiguous, say so rather than choosing a path.
 
-Stop at the requested planning result, and [ask the user to check it](../system/references/transitions.md#ask-the-user-to-check-the-work). After a breakdown, show the milestones, the tickets, their dependencies and which steps run in parallel, the capability tier and check for each ticket, and a rough cost and duration with the assumptions behind them. Ask: "Is this the right way to execute it?" The plan becomes `accepted` only on the user's answer; feedback revises it and you show it again. After a milestone plan or a readiness answer, show that result the same way and ask the specific question it raises. Then ask whether to continue to the next activity. After a milestone plan, the next activity is `analyze` and then `design` for the first milestone. After a breakdown, the next step is [`deliver`](../deliver/SKILL.md), which runs the ready tickets, each through `intake` and its own route; a ticket passes intake quickly because it cites its sources. A single ticket can go straight to `intake`. When scope or priority turns out to be open, the next activity is `define`.
+Stop at the requested planning result, and [ask the user to check it](../system/references/transitions.md#ask-the-user-to-check-the-work). After a breakdown, show the milestones, the tickets, their dependencies and which steps run in parallel, the capability tier and check for each ticket, and a rough cost and duration with the assumptions behind them. Ask: "Is this the right way to execute it?" The plan becomes `accepted` only on the user's answer; feedback revises it and you show it again. After a milestone plan or a readiness answer, show that result the same way and ask the specific question it raises. Then ask whether to continue with the next step named in [At a glance](#at-a-glance), and load its skill before doing its work. After a breakdown that means loading `deliver`, which runs the ready tickets, each through `intake` and its own route; do not build the tickets in this session without it. A single ticket can go straight to `intake`.
 
 ## Composition
 

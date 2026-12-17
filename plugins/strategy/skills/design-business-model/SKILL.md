@@ -18,6 +18,13 @@ Turn customer value into a commercially viable business: a payer, a price metric
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [pricing and packaging](../business-strategy/references/pricing-and-packaging.md), [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md), [economic power and value capture](../business-strategy/references/economic-power-and-value-capture.md) and [moats and control points](../business-strategy/references/moats-and-control-points.md). Record economics with the [unit economics record](../business-strategy/assets/unit-economics-record.md).
 
+## At a glance
+
+- **First:** Frame the model, pricing and packaging decision, and gather willingness-to-pay and cost evidence.
+- **Produces:** The chosen model, payer, price metric, packaging and unit economics with assumptions and sensitivities.
+- **Stops at:** The model and its economics. It does not build the full financial model, launch or change live prices.
+- **Next:** `model-finances`, `plan-go-to-market`, `validate-idea` or `set-strategy`.
+
 ## Own the request
 
 Frame the decision: which business model, pricing metric and packaging should the chosen segment and wedge use, and what evidence would show the economics work or fail. The model is a strategic choice, not a downstream calculation.

@@ -20,9 +20,12 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use the [local i
 
 Implement builds one ticket. Given several tickets or a milestone, use [`deliver`](../deliver/SKILL.md), which runs this activity once per ticket.
 
-When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
+## At a glance
 
-**Search expertise before writing code.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the stack the ticket touches (language, framework, database, platform) and the design sections it implements are the subjects; for each, list the skills this session offers or "none found", then load what applies before the first increment. A brief from `deliver` names the subjects and the skills the coordinator found; check your own list as well. Record the result in the change record or the pull-request description.
+- **First:** name the ticket or change as the focus and the record you will update, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the stack the ticket touches (language, framework, database, platform), test-driven development and the design sections it implements as subjects. Show the list and load what applies before the first increment; a brief from `deliver` names the subjects and the skills it found, and you check your own list as well.
+- **Produces:** the code and its tests in verified increments, the ECR implementation and verification sections or the pull-request description, with the expertise list recorded there.
+- **Stops at:** a change verified by `test` and `review`, then pushed with green checks once the user agrees. No merge, deploy or publish.
+- **Next:** `test`, straight after each increment and without asking, then `review` on the verified change; findings come back here. Once verified, suggest `release` to the user when delivery is requested.
 
 ## Establish the starting point
 

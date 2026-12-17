@@ -24,6 +24,13 @@ Read [system](../system/SKILL.md) for scope and stopping point. Read [project-co
 
 **Signals.** Dependency maintenance processes dependency advisories, pending updates and end-of-life notices. A routine update is a standard change; an exploited vulnerability is an emergency fix. Record each through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the dependency ecosystem and package manager, the runtime and framework in use, and the CI system. Show the list, then load what applies.
+- **Produces:** reviewed or updated dependency-update pull requests, each with its disposition, CI evidence and blockers.
+- **Stops at:** a verified change or a reported blocker. It does not merge without explicit policy, remediate vulnerabilities or authorize a release.
+- **Next:** `intake` to record the update; `run-security-maintenance` for vulnerability findings. Suggest `/release` to the user when the update should ship.
+
 ## Review the proposed update
 
 Resolve the named repository/update PRs and any trusted maintenance policy. Use project/delivery guidance for routine supported-version upgrades. Hand security findings to their owners.

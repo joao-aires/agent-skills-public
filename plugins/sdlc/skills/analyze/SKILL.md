@@ -18,9 +18,12 @@ Turn a request into agreed behavior, constraints and observable acceptance, and 
 
 Read [system](../system/SKILL.md) for scope and stopping point. Apply [requirements-engineering](../requirements-engineering/SKILL.md) for the analysis method and [domain-modeling](../domain-modeling/SKILL.md) when acceptance depends on a term or a boundary.
 
-When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
+## At a glance
 
-**Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections you will write and the stack in use are the subjects; for each, list the skills this session offers or "none found", then load what applies. Claim that nothing is installed only after reading the skill list.
+- **First:** name the change as the focus, the document and section you will write and the mode, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the sections you will write and the stack in use as subjects: interaction decisions for UI work; state, ownership and recovery for backend work; quality targets for each software type. Show the list, then load what applies.
+- **Produces:** requirements with stable IDs and observable acceptance, in the [SRS](../artifacts/references/types/srs.md) or section 3 of the [ECR](../artifacts/references/types/ecr.md#3-requirements-and-acceptance), each document ending with its `## Sources and expertise` table. For a spike, the question, options and evidence for the research report.
+- **Stops at:** the requirements and a disposition, shown to the user and accepted only on their answer. No solution choice and no code.
+- **Next:** `design`, on every route that runs analysis in full; skipping it is a change of route, said out loud. Open scope or priority goes back to `define`.
 
 ## Choose the document
 
@@ -35,7 +38,8 @@ The request's [work type](../system/references/work-types.md) sets how deep anal
 
 - **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone. Add the sections the components' software types require, from the requirements row of the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table, such as accessibility and performance targets for a frontend or quality thresholds for an AI component.
 - **Change.** The SRS covers the area. Find the requirement IDs the change adds or alters, edit them in place in the same pull request as the code, and list each edit in the ECR.
-- **Light check.** The route asks only for confirmation, as for a bug, an improvement or a ticket that `plan` cut from accepted milestone documents. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. For a planned ticket, confirm that the requirement IDs it cites still hold. For a spike, state the question, the options and the evidence that would decide between them, and gather it with [research](../research/SKILL.md) for the report `design` closes the spike with. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
+- **Spike.** State the question, the options and the evidence that would decide between them, and gather it with [research](../research/SKILL.md) for the report `design` closes the spike with. Write no requirements for the answer itself.
+- **Light check.** For a bug, an improvement or a ticket that `plan` cut, the route asks only for confirmation, and the step before analysis makes it, as [intake](../intake/SKILL.md) describes; analyze is not loaded. When the user asks for analysis of such work anyway, make the check, record "no requirement impact" or the impact found, and stop. Real impact goes back to `intake` to reclassify the request.
 
 ## Choose the mode
 
@@ -67,11 +71,11 @@ Use [minimal change](../system/references/minimal-change.md) to prefer existing 
 
 For a consequential failure, establish what the consumer observes, whether effects may already have occurred and what recovery is allowed. These can produce both functional behavior and quality constraints. Use a matrix only when it makes several outcomes easier to compare.
 
-For UI work, identify the interaction decisions; for backend work, the state, ownership and recovery. Find the expertise for each with the [expertise rule](../system/references/composition.md#search-expertise-per-section). When implementation follows, agree the test seam as [synthesis](references/synthesis.md#agree-the-test-seam) describes.
+For UI work, identify the interaction decisions; for backend work, the state, ownership and recovery. When implementation follows, agree the test seam as [synthesis](references/synthesis.md#agree-the-test-seam) describes.
 
 Keep unresolved design choices visible. Requirements can be ready for design while still needing an architecture decision; they are not ready for implementation if that decision changes the promised behavior.
 
-## Readiness and stopping point
+## Stopping point
 
 Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement. Each document you wrote ends with its `## Sources and expertise` table, a row per section; without it the requirements are not ready.
 
@@ -81,7 +85,7 @@ Return one disposition:
 - **Ready for implementation.** Also, the design choices that change that behavior are settled.
 - **Needs decisions.** Name the exact choice, why dependent work waits for it, its owner and the independent work that can continue.
 
-Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the requirements and where they live, put each open choice (who may act, what happens on failure, which targets) as options with a recommendation, and ask specific questions. Requirements become `accepted` only on the user's answer; feedback revises them and you show them again. Then ask whether to continue to the next activity. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `define` when scope or priority turned out to be open.
+Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the requirements and where they live, put each open choice (who may act, what happens on failure, which targets) as options with a recommendation, and ask specific questions. Requirements become `accepted` only on the user's answer; feedback revises them and you show them again. Then ask whether to continue with the next step named in [At a glance](#at-a-glance), and load its skill before doing its work.
 
 ## Composition
 

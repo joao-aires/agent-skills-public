@@ -49,7 +49,7 @@
 <path d="M440.0 306.0A146 146 0 0 1 582.3 484.5" class="w5" fill="none" stroke-width="5" stroke-linecap="round"/>
 <path d="M575.7 470.7A137 137 0 0 0 454.3 315.8" class="w5" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m5)"/>
 <circle cx="440.0" cy="306.0" r="6" class="zfill w5" stroke-width="3"/>
-<circle cx="554.1" cy="361.0" r="6" class="zfill w5" stroke-width="3"/>
+<circle cx="554.1" cy="361.0" r="7.5" class="w5f zs" stroke-width="2.5"/>
 <circle cx="582.3" cy="484.5" r="7.5" class="w5f zs" stroke-width="2.5"/>
 <path d="M495.5 567.3A128 128 0 0 1 339.9 372.2" class="w6" fill="none" stroke-width="5" stroke-linecap="round"/>
 <path d="M353.8 370.0A119 119 0 0 1 427.6 333.7" class="w6" fill="none" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#work-type-cycle-m6)"/>

@@ -21,6 +21,13 @@ Read [system](../system/SKILL.md) for scope and stopping point. Reconstruct what
 
 For writing the artifact this activity produces, read [postmortem reference](../artifacts/references/types/postmortem.md) for structure, conventions and review.
 
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack and platform behind the incident's timeline and contributing factors. Show the list, then load what applies.
+- **Produces:** the [postmortem](../artifacts/references/types/postmortem.md) with its evidence ledger and action register.
+- **Stops at:** supported actions with owners and verification criteria. It closes no action from a ticket status.
+- **Next:** `intake` for each learning action and for the backfilled ECR of an emergency fix.
+
 ## Choose the mode
 
 - **Facilitation:** build the timeline and evidence ledger, interview only where a gap matters, and draft the review. Read [facilitation](references/facilitation.md) and the [facilitation guide](references/facilitation-guide.md). For proxy/security or detection-gap incidents, use the [worked review](references/proxy-security-review.md) when useful.

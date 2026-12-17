@@ -147,12 +147,12 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 **Work type:** spike. A question needs an answer before the work can be decided or sized. Nothing ships.
 
-![Spike: intake sets the question and time box, a light analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
+![Spike: intake sets the question and time box, analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
-| 2 | "Go on" | `analyze` (light) | The question, the options and the sources that decide | Options worth testing |
+| 2 | "Go on" | `analyze` | The question, the options and the sources that decide | Options worth testing |
 | 3 | "Go on" | `design` | A research report with its sources, an ADR in `docs/decisions/` (proposed or accepted) and the work items, without being asked; a design section or prototype when the answer needs one | The ADR, accepted on your answer |
 | 4 | — | `intake` | New work items from the ADR, always | Each item's own route |
 
@@ -175,11 +175,9 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
-| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1 | The route |
-| 2 | "Go on" | `analyze` (light) | A reproduction and the violated requirement, in the ECR | A confirmed defect |
-| 3 | "Go on" | `design` (light) | "No design impact" in the ECR | A checked design |
-| 4 | "Fix it" | `fix`, `test`, `review` | The fix, a regression test and a pull request; a short ECR with the root cause | A verified repair |
-| 5 | "Release it" | `release` | Release note | The release you authorized |
+| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1, with the light checks: the violated requirement and "no design impact", in the ECR | The route |
+| 2 | "Fix it" | `fix`, `test`, `review` | A reproduction, the fix, a regression test and a pull request; the root cause in the ECR | A verified repair |
+| 3 | "Release it" | `release` | Release note | The release you authorized |
 
 If the light check finds that the "bug" asks for behavior nobody specified, `intake` reclassifies it as a feature and returns the new route.
 
@@ -188,11 +186,9 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 > **You:** Support ticket: exports have been empty since Monday's release.
 >
-> **Agent (intake):** This is a bug, R1. Continue to `analyze` to reproduce it?
+> **Agent (intake):** This is a bug, R1: intake → fix → test → review → release. It violates REQ-EXP-02 (exports include every row in the chosen range), and the repair changes no design decision; both checks are recorded in the ECR. Continue to `fix`?
 >
-> **Agent (analyze):** Reproduced: exports with a date filter return no rows. This violates REQ-EXP-02. Design check: no design impact, recorded in the ECR. Continue to `fix`?
->
-> **Agent (fix, test, review):** The date filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
+> **Agent (fix, test, review):** Reproduced: exports with a date filter return no rows, because the filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
 
 </details>
 
@@ -259,11 +255,10 @@ A quality or security review starts the same route. Ask "what should we improve 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Half of new users drop off at onboarding step 3" | `run-product-feedback-analysis` | Product feedback analysis in the engineering workspace | Findings and a recommended next decision |
-| 2 | "Act on it" | `intake` | Classification: improvement, R1 | The route |
-| 3 | "Go on" | `analyze` (light) | The quality goal in the ECR | A measurable goal |
-| 4 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
-| 5 | "Build it" | `implement`, `test`, `review` | Pull request | A verified change |
-| 6 | "Release it" | `release` | Release note | The release you authorized |
+| 2 | "Act on it" | `intake` | Classification: improvement, R1, with the light check: the quality goal in the ECR | The route |
+| 3 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
+| 4 | "Build it" | `implement`, `test`, `review` | Pull request | A verified change |
+| 5 | "Release it" | `release` | Release note | The release you authorized |
 
 <details>
 <summary>Example conversation</summary>
@@ -272,7 +267,7 @@ A quality or security review starts the same route. Ask "what should we improve 
 >
 > **Agent (run-product-feedback-analysis):** Step 3 asks for a payment method before users see any value. Session recordings and three support tickets agree. I recommend moving payment after the first project. Send it to `intake` as an improvement?
 >
-> **Agent (analyze):** Quality goal in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
+> **Agent (intake):** This is an improvement, R1. Quality goal, in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
 >
 > **Agent (design):** I updated the onboarding flow in the UX/UI design spec and SDD §4.1. Continue to `implement`?
 

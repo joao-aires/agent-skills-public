@@ -20,6 +20,13 @@ Read [system](../system/SKILL.md) for scope and stopping point. For the artifact
 
 **Signals.** Feedback analysis processes product signals: analytics, experiments, engagement, customer feedback and interviews. Its recommendation becomes an improvement, a feature or an epic through `intake`, or input to strategy. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the product's analytics and event data, user research methods (interviews, surveys, usability), and the stack's instrumentation. Show the list, then load what applies.
+- **Produces:** a `product-feedback-analysis` artifact, at the home given by [artifact homes](../artifacts/references/homes.md).
+- **Stops at:** findings, limits, a recommended action and a follow-up measure. It contacts no users and adds no tracking or experiments without a request.
+- **Next:** `intake` to classify the recommended work; `plan` for the next product decision, or `analyze` when the direction needs detailed requirements.
+
 ## Ask a decision question
 
 Start with the intended user outcome and the decision this evidence should inform: improve an interaction, investigate a problem, continue an experiment, change scope or stop. Read the product's assumptions and existing feedback. A shipped feature is an output. Whether people can achieve the intended outcome is the question. Keep the activity small enough to change a real decision.

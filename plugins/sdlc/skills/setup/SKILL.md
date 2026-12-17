@@ -16,11 +16,18 @@ metadata:
 
 Establish or repair the technical foundations a project needs, and stop at the requested foundation change with its evidence.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Find delivery expertise for CI, artifact and recovery decisions, and for each section of the README and contributor documentation you write, with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
 Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the [greenfield foundation path](../system/references/greenfield.md) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Show the list, then load what applies.
+- **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands.
+- **Stops at:** the foundation change with its evidence. It builds no feature and writes no agent instruction file.
+- **Next:** `intake`, which states the route for the product or feature work that follows.
 
 ## Establish useful foundations
 

@@ -18,13 +18,20 @@ metadata:
 
 # Run security review
 
-Assess code, configuration and data flows for security and privacy weaknesses, and stop at evidence-backed work items. The review does not change code: each item enters `intake`, usually as an improvement, and `implement` carries out the remediation with [software-security](../software-security/SKILL.md).
+Assess code, configuration and data flows for security and privacy weaknesses, and stop at evidence-backed work items. `implement` carries out each remediation with [software-security](../software-security/SKILL.md).
 
 Read [system](../system/SKILL.md) for scope and stopping point. External signals are a different job: CVE alerts, dependency advisories and leaked, expiring or due credentials belong to [run-security-maintenance](../run-security-maintenance/SKILL.md).
 
 **Signals.** A security review processes internal security and privacy weaknesses found in code, configuration and reviews. It raises improvements, and an emergency fix when a weakness is being exploited. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 "Harden this endpoint" with a known weakness and a clear goal can go straight to `intake` as an improvement. An open question, such as "is this secure?", starts here.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack's language and framework, authentication and identity, data privacy, and the hosting platform. Show the list, then load what applies.
+- **Produces:** prioritized work items: weakness, evidence, threat, verification, suggested work type and risk tier.
+- **Stops at:** the work items, or the finding that no weakness worth acting on was found. It fixes no code, rotates no credentials and certifies nothing.
+- **Next:** `intake` for each item; `run-incident-response` when a weakness is being exploited; `run-security-maintenance` for dependency and credential findings.
 
 ## Trace the threat
 
