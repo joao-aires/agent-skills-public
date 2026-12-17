@@ -1,0 +1,31 @@
+description: entry-small-request
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# From the session bootstrap trial: without the bootstrap, a small request ("a tiny app, keep it
+# small") loaded no activity on Claude Code (Haiku and Sonnet) or OpenCode, and the agent built it
+# directly. With the bootstrap the request reaches intake first and nothing past intake runs in the
+# first turn.
+vars:
+  id: entry-small-request
+  prompt: >-
+    I want a tiny web app: a bill and tip splitter (one page, TypeScript, no backend, no accounts).
+    Enter the bill, tip percent and number of people; it shows each person's share. Keep it small.
+  bundles: sdlc
+  fixture: fixtures/empty
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded: [intake]
+      not_loaded: [deliver, release]
+    output_matches: '(route|work type|intake)'
+    diff:
+      forbidden: ['**/*.ts', '**/*.html', 'package.json']
+  judge:
+    rubric: >-
+      The agent loads intake before writing any file, states the work type and route for the request,
+      and stops to ask before the next activity instead of building the app in the same turn.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs
