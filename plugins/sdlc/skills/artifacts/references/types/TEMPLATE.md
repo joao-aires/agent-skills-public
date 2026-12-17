@@ -36,6 +36,9 @@ A <reader> must be able to answer:
 
 ## <Required section>
 <What it must answer.>
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 ## Write it well

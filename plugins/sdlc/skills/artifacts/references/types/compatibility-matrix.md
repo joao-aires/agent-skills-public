@@ -49,6 +49,9 @@ Consumer test, CI job, environment, revision or date.
 
 ## Unsupported cases
 Known failures, limits and what the consumer should do instead.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 A build is not a consumer test. Do not claim compatibility from a local build alone.

@@ -113,7 +113,7 @@ When an activity finishes its job, it:
 2. names the next activity that fits the result, and why;
 3. asks the user whether to continue to that activity or change something in what was just done.
 
-When the next activity is one only the user can start, such as `release` and the `run-*` activities that are user-only in the client, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+When the next activity is one only the user can start, an activity marked explicit-only in its metadata such as `release`, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
 
 ### When the question tool is unavailable
 
@@ -129,7 +129,7 @@ After `define`, `analyze` and `design`, the stop is where the user checks the wo
 - **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
 - **Revise and show again.** Feedback reopens the work: revise the documents or evidence, then show the new revision with the questions that remain. Repeat until the user accepts or stops.
 
-`plan` stops the same way, with the plan as the thing to judge. Its question is whether this is the right way to execute the work. Later stops ask narrower questions: [`deliver`](../../deliver/SKILL.md) asks only for the go-ahead and model use for the first batch, and `release` names the exact action and target it asks to perform.
+Every other activity uses [ask before moving on](#ask-before-moving-on). `plan` stops the same way as these three, with the plan as the thing to judge. Its question is whether this is the right way to execute the work. Later stops ask narrower questions: [`deliver`](../../deliver/SKILL.md) asks only for the go-ahead and model use for the first batch, and `release` names the exact action and target it asks to perform.
 
 **Exception:** `implement`, `test` and `review` run as one loop. Inside it, the activities hand off to each other without asking; the loop asks once the change is verified.
 

@@ -51,6 +51,11 @@ STANDING_ORDER = ('prd', 'srs', 'sdd', 'api-spec', 'security-and-privacy', 'test
                   'design-spec', 'adr', 'project-plan', 'repository-readme')
 
 
+# Records that are not documents with sections: they need no sources table. Code-only work
+# records its expertise list in the pull-request or issue description instead.
+NO_SOURCES_TABLE = ('issue', 'pr', 'release-note', 'work-product')
+
+
 def load():
     return json.loads(REGISTRY.read_text())['artifacts']
 
@@ -154,6 +159,8 @@ def validate():
             for section in names:
                 if section not in headings:
                     errors.append(f'{reference}: type_sections[{kind}] names {section!r}, not a contract heading')
+        if headings and name not in NO_SOURCES_TABLE and 'Sources and expertise' not in headings:
+            errors.append(f'{reference}: the contract template must end with ## Sources and expertise')
         for heading in SECTIONS:
             if not re.search(r'^' + re.escape(heading) + r'\s*$', text, re.M):
                 errors.append(f'{reference}: missing heading {heading}')

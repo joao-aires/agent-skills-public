@@ -61,6 +61,9 @@ Document maturity, review cadence and the events that reopen the sequence.
 
 ## Links
 PRDs, ECRs, issues and decisions that carry the work.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 Section rules:

@@ -60,6 +60,9 @@ What still needs a decision, who owns it, and what evidence would settle it.
 
 ## Links
 Requirements, baseline, target diagrams, ADRs, ECR and related changes.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 Section rules:

@@ -108,7 +108,7 @@ Background work is still an explicit dispatch. Start it only when its result is 
 
 ### Parallel work in worktrees
 
-1. Create each item's worktree and branch from the current integration head, inside the project workspace in an ignored folder such as `.worktrees/<item>` (listed in `.gitignore`), and name both in the work order's `workspace`. Do not create worktrees in a sibling directory or a system temporary folder; the [workspace rule](authority.md#working-boundaries) applies.
+1. Create each item's worktree and branch from the current integration head where [Git contributions](../../git-contributions/SKILL.md#establish-the-target-and-workspace) places worktrees, and name both in the work order's `workspace`.
 2. The delegate writes only inside its worktree and pushes only its branch.
 3. When the item's checks pass, merge it into the integration branch under the granted authority. The next item to merge rebases first, and generated files are regenerated on the integration branch rather than merged by hand ([parallel increments](implementation-preparation.md#parallel-increments-optional)).
 4. Recompute the frontier after each merge, and remove merged worktrees.

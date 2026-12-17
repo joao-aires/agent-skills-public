@@ -104,7 +104,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **You:** Go.
 >
-> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. This host lets me set the model per subagent, so I propose Haiku for light work, Sonnet for the standard tickets and Opus for T4 and every review. Leaving all of them on the default subagent model, which this host reports as Haiku, would cost less but risks rework on T4. Start, and is that model use right?
+> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. This host lets me set the model per subagent, so I propose the small model for light work, the mid model for the standard tickets and the strongest model for T4 and every review. Leaving all of them on the default subagent model, which this host reports as the small one, would cost less but risks rework on T4. Start, and is that model use right?
 
 </details>
 

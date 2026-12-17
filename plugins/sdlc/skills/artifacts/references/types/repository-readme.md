@@ -54,6 +54,9 @@ Current maturity, unsupported paths and known limitations.
 
 ## License
 SPDX identifier and link, or an explicit statement that no license is declared.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 Section rules:

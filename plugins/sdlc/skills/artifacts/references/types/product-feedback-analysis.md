@@ -63,6 +63,9 @@ authorized next step needed to obtain it.
 ## Status, owner and revision
 Draft, current or superseded; owner; date and revision or source snapshot;
 superseded-by link when replaced.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 Section rules:

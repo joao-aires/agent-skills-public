@@ -65,6 +65,9 @@ alternatives, revisit trigger and owner.
 ## Evidence and open questions
 What was inspected or probed, at which revision or target, and what remains
 unknown or undecided.
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 End the proposal with a compact decision block that can be carried into an ADR or RFC:

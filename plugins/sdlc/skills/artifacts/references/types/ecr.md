@@ -57,6 +57,9 @@ What ran, at which revision, with what result and what remains unverified.
 ## Decisions and open items
 Any decision made, its owner, what remains open, and the standing documents
 affected with the update each needs (or "None affected").
+
+## Sources and expertise
+One row per section above: the skill or source consulted, or "not applicable" and why.
 ```
 
 A compact record is still an ECR. If the change reveals a decision or a boundary, promote it to the full record and reopen the affected sections.
