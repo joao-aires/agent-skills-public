@@ -22,10 +22,10 @@ Read [system](../system/SKILL.md) for scope and stopping point. For the artifact
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the product's analytics and event data, user research methods (interviews, surveys, usability), and the stack's instrumentation. Show the list, then load what applies.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the product's analytics and event data, user research methods (interviews, surveys, usability), and the stack's instrumentation. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
 - **Produces:** a `product-feedback-analysis` artifact, at the home given by [artifact homes](../artifacts/references/homes.md).
 - **Stops at:** findings, limits, a recommended action and a follow-up measure. It contacts no users and adds no tracking or experiments without a request.
-- **Next:** `intake` to classify the recommended work; `plan` for the next product decision, or `analyze` when the direction needs detailed requirements.
+- **Next:** The `intake` skill to classify the recommended work; the `plan` skill for the next product decision, or the `analyze` skill when the direction needs detailed requirements.
 
 ## Ask a decision question
 

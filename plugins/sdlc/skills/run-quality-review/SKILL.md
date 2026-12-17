@@ -29,10 +29,10 @@ A request that already names the change and its goal, such as "make the export t
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack's profiling and testing tools, architecture, and interface design or observability where the concern calls for them. Show the list, then load what applies.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack's profiling and testing tools, architecture, and interface design or observability where the concern calls for them. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
 - **Produces:** prioritized work items in the [issue](../artifacts/references/types/issue.md) shape: problem, evidence, quality goal, suggested work type and risk tier.
 - **Stops at:** the work items, or the finding that nothing is worth changing. It changes no code and creates no tickets.
-- **Next:** `intake` for each item, usually as an improvement; the improvement route then continues with `implement`.
+- **Next:** The `intake` skill for each item, usually as an improvement; the improvement route then continues with the `implement` skill.
 
 ## Find problems that matter
 

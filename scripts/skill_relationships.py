@@ -444,6 +444,8 @@ def validate_at_a_glance(root, skills, managed=None):
     """
     managed = managed_skills(root) if managed is None else managed
     successors = route_successors(root)
+    data_path = root / WORK_TYPES
+    stops = json.loads(data_path.read_text()).get("stops", {}) if data_path.exists() else {}
     failures = []
     for name in sorted(skills):
         skill = skills[name]
@@ -462,10 +464,20 @@ def validate_at_a_glance(root, skills, managed=None):
         if skill["package"] != "sdlc":
             continue
         next_line = re.search(r"^- \*\*Next:\*\*(.*)$", section, re.M).group(1)
-        named = set(re.findall(r"`([a-z0-9-]+)`", next_line))
+        # A successor is named as a skill to load ("the `test` skill", "`implement` or `fix` skill")
+        # or as a command to suggest ("`/release`"), never as a bare verb.
+        named = set(re.findall(r"`/([a-z0-9-]+)`", next_line))
+        for group in re.findall(r"((?:`[a-z0-9-]+`(?:,| or| and)?\s*)+)(?:\]\([^)]*\)\s*)?skill", next_line):
+            named |= set(re.findall(r"`([a-z0-9-]+)`", group))
         missing = sorted(successors.get(name, set()) - named)
         if missing:
-            failures.append(f"{path}: ## At a glance Next does not name route successors: {', '.join(missing)}")
+            failures.append(f"{path}: ## At a glance Next must name route successors as skills to load: {', '.join(missing)}")
+        kind = stops.get(name)
+        stops_line = re.search(r"^- \*\*Stops at:\*\*(.*)$", section, re.M).group(1)
+        if kind == "check" and "accepted only on" not in stops_line:
+            failures.append(f"{path}: a check stop must say the result is accepted only on the user's answer")
+        if kind == "continue" and "without asking" not in next_line:
+            failures.append(f"{path}: a continue stop must hand off to the next skill without asking")
     return failures
 
 

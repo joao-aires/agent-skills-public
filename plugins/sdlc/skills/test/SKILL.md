@@ -20,10 +20,10 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contrib
 
 ## At a glance
 
-- **First:** run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the stack's test tooling, the kinds of check in scope (browser journeys, contracts, performance, AI evaluation) and the test plan sections you will write as subjects. Show the list, then load what applies before writing tests.
+- **First:** run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the stack's test tooling, the kinds of check in scope (browser journeys, contracts, performance, AI evaluation) and the test plan sections you will write as subjects. Load what applies before writing tests, and record the list in the `## Sources and expertise` table the step hands in.
 - **Produces:** tests for the new behavior, the verification result mapped to requirement IDs at the checked revision, and the test plan for larger work, each record ending with its `## Sources and expertise` table.
 - **Stops at:** the verification result and its gaps; findings go back to implementation, and certifying is not repairing.
-- **Next:** `review` on the verified change, without asking, inside the implement, test and review loop; findings return to `implement` or `fix`. For an emergency fix, suggest `release` to the user.
+- **Next:** Load the `review` skill on the verified change, without asking, inside the implement, test and review loop; findings return to the `implement` or `fix` skill. For an emergency fix, suggest `/release` to the user.
 
 ## Design the tests with the requirements
 

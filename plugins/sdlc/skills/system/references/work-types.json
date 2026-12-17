@@ -1,5 +1,5 @@
 {
-  "description": "Work types, their routes and the signals that raise maintenance work. This file is the source of truth: python scripts/work_types.py --write renders the tables in work-types.md and the artifact catalog from it, and --check fails when they drift or when a route names an unknown activity, phase, artifact or work type.",
+  "description": "Work types, their routes and the signals that raise maintenance work, and how each route activity stops (stops). This file is the source of truth: python scripts/work_types.py --write renders the tables in work-types.md and the artifact catalog from it, and --check fails when they drift or when a route names an unknown activity, phase, artifact or work type.",
   "phases": {
     "planning": {"writes": "PRD, project plan, work items, ECR opened", "artifacts": ["prd", "project-plan", "issue", "ecr"]},
     "requirements": {"writes": "SRS, or the ECR's requirements section", "artifacts": ["srs", "ecr"]},
@@ -8,6 +8,20 @@
     "testing": {"writes": "test evidence in the ECR, test plan gates", "artifacts": ["test-plan", "ecr"]},
     "deployment": {"writes": "release notes", "artifacts": ["release-note"]},
     "maintenance": {"writes": "incident records, postmortems, reviews", "artifacts": ["incident-record", "postmortem"]}
+  },
+  "stops": {
+    "intake": "ask",
+    "define": "check",
+    "plan": "check",
+    "analyze": "check",
+    "design": "check",
+    "implement": "continue",
+    "fix": "continue",
+    "test": "continue",
+    "review": "ask",
+    "release": "ask",
+    "run-incident-response": "ask",
+    "run-postmortem": "ask"
   },
   "work_types": [
     {

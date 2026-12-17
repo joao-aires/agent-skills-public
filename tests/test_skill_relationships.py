@@ -409,18 +409,18 @@ ROUTES = {"work_types": [
 ]}
 
 
-def glance(next_line="none.", order=("First", "Produces", "Stops at", "Next")):
-    values = {"First": "read it.", "Produces": "a record.", "Stops at": "the result.", "Next": next_line}
+def glance(next_line="none.", order=("First", "Produces", "Stops at", "Next"), stops_at="the result."):
+    values = {"First": "read it.", "Produces": "a record.", "Stops at": stops_at, "Next": next_line}
     return "Intro.\n\n## At a glance\n\n" + "\n".join(f"- **{k}:** {values[k]}" for k in order) + "\n\n## Work\n\nBody.\n"
 
 
 class AtAGlanceTests(unittest.TestCase):
-    def validate(self, skills, plugin="sdlc"):
+    def validate(self, skills, plugin="sdlc", stops=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / relationships.WORK_TYPES
             data.parent.mkdir(parents=True)
-            data.write_text(__import__("json").dumps(ROUTES))
+            data.write_text(__import__("json").dumps({**ROUTES, "stops": stops or {}}))
             for name, (body, frontmatter) in skills.items():
                 write_skill(root, name, body, frontmatter, plugin=plugin)
             return relationships.validate_at_a_glance(root, relationships.load_skills(root), set())
@@ -437,7 +437,21 @@ class AtAGlanceTests(unittest.TestCase):
         self.assertEqual(found["fix"], {"test"})
 
     def test_block_naming_its_successors_passes(self):
-        self.assertEqual(self.validate({"fix": (glance("`test`, then `review`."), ACTIVITY)}), [])
+        self.assertEqual(self.validate({"fix": (glance("Load the `test` skill, then `review`."), ACTIVITY)}), [])
+        self.assertEqual(self.validate({"intake": (glance("the `fix`, `analyze` or `implement` skill."), ACTIVITY)}), [])
+        self.assertEqual(self.validate({"fix": (glance("suggest `/test` to the user."), ACTIVITY)}), [])
+
+    def test_successor_named_as_a_bare_verb_is_reported(self):
+        failures = self.validate({"fix": (glance("`test`, then `review`."), ACTIVITY)})
+        self.assertIn("as skills to load: test", failures[0])
+
+    def test_stop_kind_wording_is_checked(self):
+        check = self.validate({"plan": (glance("the `analyze` and `intake` skill."), ACTIVITY)}, stops={"plan": "check"})
+        self.assertIn("accepted only on the user's answer", check[0])
+        accepted = glance("the `analyze` and `intake` skill.", stops_at="the plan, accepted only on their answer.")
+        self.assertEqual(self.validate({"plan": (accepted, ACTIVITY)}, stops={"plan": "check"}), [])
+        loop = self.validate({"fix": (glance("the `test` skill."), ACTIVITY)}, stops={"fix": "continue"})
+        self.assertIn("without asking", loop[0])
 
     def test_missing_block_is_reported(self):
         failures = self.validate({"fix": ("Intro.\n\n## Work\n\nBody.\n", ACTIVITY)})
@@ -448,8 +462,8 @@ class AtAGlanceTests(unittest.TestCase):
         self.assertIn("must list First, Produces, Stops at, Next", failures[0])
 
     def test_missing_successor_is_reported(self):
-        failures = self.validate({"intake": (glance("`fix`."), ACTIVITY)})
-        self.assertIn("does not name route successors: analyze, implement", failures[0])
+        failures = self.validate({"intake": (glance("the `fix` skill."), ACTIVITY)})
+        self.assertIn("as skills to load: analyze, implement", failures[0])
 
     def test_non_activities_and_other_packages_skip_the_route_check(self):
         self.assertEqual(self.validate({"helper": ("Body.\n", ["metadata:", "  kind: method"])}), [])

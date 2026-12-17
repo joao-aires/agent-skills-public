@@ -24,10 +24,10 @@ Compare the current observation with the previous finding and local policy. Pres
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the platform and services under review (registry, databases, backups, scheduled environments) and the project's stack. Show the list, then load what applies.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the platform and services under review (registry, databases, backups, scheduled environments) and the project's stack. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
 - **Produces:** a review record in the [review register](references/review-register.md): per check the measured value, window, result, action, owner and due date.
 - **Stops at:** accountable findings or bounded remedies. Without a configured target and action policy it returns candidates and patches and deletes nothing.
-- **Next:** `intake` for each finding that needs a bug or improvement; `run-incident-response` when a check shows active impact.
+- **Next:** The `intake` skill for each finding that needs a bug or improvement; the `run-incident-response` skill when a check shows active impact.
 
 ## Modes and general purpose
 

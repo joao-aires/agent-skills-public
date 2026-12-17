@@ -24,10 +24,10 @@ Setup is technical foundation work, not a substitute for product discovery. Befo
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Show the list, then load what applies.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
 - **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands.
 - **Stops at:** the foundation change with its evidence. It builds no feature and writes no agent instruction file.
-- **Next:** `intake`, which states the route for the product or feature work that follows.
+- **Next:** Load the `intake` skill, which states the route for the product or feature work that follows.
 
 ## Establish useful foundations
 

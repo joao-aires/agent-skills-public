@@ -23,10 +23,10 @@ Both surfaces follow the same operating loop: establish the authoritative invent
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the secret manager and credential stores, the scanners and package ecosystems, and the deployment platform. Show the list, then load what applies.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the secret manager and credential stores, the scanners and package ecosystems, and the deployment platform. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
 - **Produces:** remediation in the authoritative systems (detector, secret manager) and metadata-only records; the durable summary goes in the ECR or an operations review.
 - **Stops at:** verified remediation or retained residual risk with an owner. Rotation, rollout and risk acceptance stay within the job's authority.
-- **Next:** `intake` to record a standard change or emergency fix; `run-incident-response` when impact is live.
+- **Next:** The `intake` skill to record a standard change or emergency fix; the `run-incident-response` skill when impact is live.
 
 ## Choose the work
 

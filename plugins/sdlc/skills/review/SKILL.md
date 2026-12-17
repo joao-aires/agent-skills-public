@@ -20,10 +20,10 @@ Read [system](../system/SKILL.md) for scope and authority, and [review findings]
 
 ## At a glance
 
-- **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with each software type the change touches, the stack in the diff and the risks its tier names (security, data, accessibility) as subjects. Show the list, then load what applies; a reviewer delegate runs the same search.
+- **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with each software type the change touches, the stack in the diff and the risks its tier names (security, data, accessibility) as subjects. Load what applies, and record the list in the `## Sources and expertise` table the step hands in; a reviewer delegate runs the same search.
 - **Produces:** findings on the spec and standards axes, each in the [four-part shape](../system/references/review-findings.md#the-four-parts), with a **Not checked** section and a `## Sources and expertise` table.
 - **Stops at:** the findings. No source edits, posting or merge without their own authority.
-- **Next:** inside the implement, test and review loop, findings go back to `implement` or `fix`, and fixes are reviewed again. When nothing blocks, suggest `release` to the user.
+- **Next:** Inside the implement, test and review loop, findings go back to the `implement` or `fix` skill, and fixes are reviewed again. When nothing blocks, suggest `/release` to the user.
 
 ## Pin the change
 

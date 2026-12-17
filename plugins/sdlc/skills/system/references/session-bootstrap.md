@@ -4,12 +4,12 @@ This session has the Conditor skills installed: the `sdlc` activities and any ex
 - When the user names an activity, for example `/fix`, `/define` or "run intake", that activity runs.
 - An active production incident, such as a service that is down or degraded now, starts with `run-incident-response`.
 - Otherwise, a request to build, change, fix, investigate, set up or plan software starts with the `intake` skill, however small the request is, and before any file is edited or code is written. Load it with the client's skill tool, or read its `SKILL.md` where the client has none.
-- `intake` stops once it has stated the route, and asks before moving on. Each later step starts by loading its own activity skill, such as `define`, `implement` or `fix`, and doing what its "At a glance" block says first; it stops where that block says and names the next step. Doing a step's work without loading its skill skips the route.
+- `intake` stops once it has stated the route and written it as a `Route:` line in the work's record, and asks before moving on. Each later step starts by loading its own activity skill, such as the `define`, `implement`, `fix`, `test` or `review` skill, and doing what its "At a glance" block says first; it stops where that block says. Running the tests is not the `test` step and reading the diff is not the `review` step: doing a step's work without loading its skill skips the route.
 - Questions about the code, explanations, and work the user asks to do without the process do not need `intake`.
 - Activities marked for the user to start, such as `release`, are suggested to the user, not started.
 - A delegate started for a ticket follows the brief it was given and does not start `intake` again.
 </conditor-session>
 
 <conditor-turn>
-Conditor: if this turn continues a route step, load that activity's skill before doing its work, start with its "At a glance" First item, and stop where its block says.
+Conditor: if this turn continues routed work, read its `Route:` line, load the current step's skill before doing its work, start with its "At a glance" First item, and stop where its block says.
 </conditor-turn>
