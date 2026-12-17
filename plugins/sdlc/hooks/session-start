@@ -1,0 +1,17 @@
+#!/bin/sh
+# Session bootstrap for Claude Code and Cursor: prints the text in
+# skills/system/references/session-bootstrap.md so the agent starts software work
+# with the Conditor activities. Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
+[ "${CONDITOR_BOOTSTRAP:-}" = off ] && exit 0
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+text="$root/skills/system/references/session-bootstrap.md"
+[ -r "$text" ] || exit 0
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ] && [ -z "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+  # Cursor reads JSON only, with the snake_case field.
+  awk 'BEGIN { printf "{\"additional_context\":\"" }
+       { gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\r/, ""); printf "%s\\n", $0 }
+       END { print "\"}" }' "$text"
+else
+  # Claude Code adds a SessionStart hook's plain stdout to the context.
+  cat "$text"
+fi
