@@ -34,7 +34,8 @@ Outline only. No-show and utilization reports; needs ADR-0003.
 ## Work breakdown
 
 M0 has one slice, booking. #10 (service skeleton and initial schema) is merged. The tracker is not
-connected, so this index carries each ticket's status.
+connected, so each ticket is an issue file in `docs/issues/`, which carries its route line and
+status; the Status column below mirrors it.
 
 | Ticket | Implements | Design | Touches | Depends on | Risk | Status |
 | --- | --- | --- | --- | --- | --- | --- |

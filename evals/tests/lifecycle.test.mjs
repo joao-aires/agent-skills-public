@@ -18,6 +18,7 @@ import {
   insideWorkspace,
   modelsThatRan,
   namedFamilies,
+  routeLine,
   specificQuestions,
   statedRoute,
   tierWords,
@@ -498,6 +499,31 @@ test('helpers: sections by heading words, skill citations, specific questions an
   assert.deepEqual(tierWords('T1 tier: standard; T3 tier **deep**; risk tier R2'), ['standard', 'deep', 'r2']);
   assert.deepEqual(statedRoute('Standard change, R0: `intake` → `implement` → test → review → release; no ECR'), ['intake', 'implement', 'test', 'review', 'release']);
   assert.deepEqual(statedRoute('Route: design acceptance -> breakdown -> build with ECR'), null);
+});
+
+test('work record: a file in its home carries the route line, and full steps are not lightened', (t) => {
+  const workspace = tmp(t, 'work-record-');
+  const expect = { route: { record: true }, diff: {} };
+  const line = 'Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release';
+  write(workspace, { 'docs/changes/0001-empty-exports.md': `# Empty exports\n\n${line}\n` });
+  const good = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['docs/changes/0001-empty-exports.md'] });
+  assert.equal(good.pass, true, good.reason);
+
+  const none = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: [] });
+  assert.match(none.reason, /the work record is a file with a route line/);
+
+  write(workspace, { 'notes/bug.md': `# Bug\n\n${line}\n` });
+  const elsewhere = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['notes/bug.md'] });
+  assert.match(elsewhere.reason, /notes\/bug\.md: is the bug's work record \(ecr\)/);
+
+  write(workspace, { 'docs/changes/0002-share.md': '# Share\n\nRoute: feature — intake ✓ → analyze (checked) → design (checked) → implement ▸ → test → review → release\n' });
+  const lightened = run({ workspace, expect, toolCalls: skill('intake', 'implement'), changedFiles: ['docs/changes/0002-share.md'] });
+  assert.match(lightened.reason, /no full step is marked \(checked\) \(lightened: analyze, design\)/);
+
+  assert.deepEqual(routeLine('Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ✓ → design ▸ proposed → plan')?.steps.map((step) => step.activity), [
+    'intake', 'define', 'plan', 'analyze', 'design', 'plan',
+  ]);
+  assert.equal(routeLine('Route: design acceptance, then build'), null);
 });
 
 test('helpers: options are counted, ticket ids are whole tokens', () => {

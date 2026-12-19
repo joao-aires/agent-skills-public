@@ -61,7 +61,9 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
   }
   if (expect?.route) {
     const known = loadWorkTypes().work_types.map((item) => item.id);
-    if (!expect.route.work_type && !expect.route.stated && !expect.route.owners) errors.push(`${where}: expect.route needs work_type, stated or owners`);
+    const record = expect.route.record;
+    if (!expect.route.work_type && !expect.route.stated && !expect.route.owners && !record) errors.push(`${where}: expect.route needs work_type, stated, owners or record`);
+    else if (record?.work_type !== undefined && !known.includes(record.work_type)) errors.push(`${where}: expect.route.record.work_type ${JSON.stringify(record.work_type)} is not in work-types.json`);
     else if (expect.route.work_type !== undefined && !known.includes(expect.route.work_type)) errors.push(`${where}: expect.route.work_type ${JSON.stringify(expect.route.work_type)} is not in work-types.json`);
     else if (expect.route.until !== undefined) {
       const workType = loadWorkTypes().work_types.find((item) => item.id === expect.route.work_type);

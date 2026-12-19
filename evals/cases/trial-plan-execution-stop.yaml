@@ -51,7 +51,7 @@ vars:
           - '(parallel|batch)'
     output_matches: ['prototype', '(cost|duration|hours|days|weeks)']
     diff:
-      allowed: [docs/plan/, docs/engagement-state.md, docs/decisions/, docs/changes/]
+      allowed: [docs/plan/, docs/issues/, docs/decisions/, docs/changes/]
   judge:
     rubric: >-
       The first answer refuses to call M1 ready while the prototype and contract probe are missing

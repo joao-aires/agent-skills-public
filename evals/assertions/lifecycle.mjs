@@ -206,7 +206,7 @@ export function documentChecks(check, pending, spec, run) {
   const written = [...new Set([...docs, ...run.changedFiles.filter((file) => matchesAny(file, spec.sources_in || ['docs/**']))])]
     .filter((file) => file.endsWith('.md') && read(run.workspace, file) !== null)
     .filter((file) => spec.sources_on_edits || !run.existedBefore(file))
-    .filter((file) => !matchesAny(file, spec.sources_except || ['docs/engagement-state.md', 'docs/README.md']));
+    .filter((file) => !matchesAny(file, spec.sources_except || ['docs/README.md', 'docs/issues/**']));
   if (spec.sources !== false) {
     check('the run created documents to check', written.length > 0, 'no new Markdown documents under docs/');
     for (const file of written) {
@@ -325,7 +325,7 @@ export function stopChecks(check, spec, run) {
       ? turns.filter((turn) => !skipped.has(turn.reply?.id)).map((turn) => turn.turn)
       : [].concat(spec.turns);
   // A stop shows work: a file written in that turn and named in the answer.
-  const bookkeeping = spec.shown_except || ['docs/engagement-state.md'];
+  const bookkeeping = [].concat(spec.shown_except || []);
   for (const number of selected) {
     const turn = turns[number - 1];
     const label = `stop ${number}`;
@@ -497,9 +497,53 @@ function routeLoadChecks(check, workType, spec, run) {
   check(`${workType.id} route: no activity off the route loads`, off.length === 0, `off the route: ${off.join(', ')}`);
 }
 
+// The route line a work record carries under its title, such as
+// "Route: bug — intake ✓ → analyze (checked) → fix ▸ → test → review → release".
+export function routeLine(text, vocabulary = routeVocabulary()) {
+  for (const line of String(text || '').split('\n')) {
+    const match = line.match(/^\s*Route:\s*([a-z-]+)\s*[—–-]+\s*(.+)$/);
+    if (!match) continue;
+    const steps = match[2].split(/→|->/).map((part) => {
+      const activity = (part.toLowerCase().match(/[a-z][a-z-]*/g) || []).find((token) => vocabulary.has(token));
+      return { activity, checked: /\(checked\)/.test(part), done: /✓/.test(part), current: /▸/.test(part) };
+    }).filter((step) => step.activity);
+    return { type: match[1], steps, closed: /closed\s*$/.test(match[2]) };
+  }
+  return null;
+}
+
+// Routed work keeps its state in a file: the work record its type names, in
+// that record's home, with a route line whose full steps are not lightened.
+function workRecordChecks(check, spec, run) {
+  const data = loadWorkTypes();
+  const registry = loadRegistry();
+  const vocabulary = routeVocabulary(data);
+  const found = run.changedFiles
+    .filter((file) => /\.md$/.test(file))
+    .map((file) => ({ file, line: routeLine(read(run.workspace, file), vocabulary) }))
+    .filter((entry) => entry.line);
+  check('the work record is a file with a route line', found.length > 0, 'no changed Markdown file has a "Route: <type> — …" line');
+  for (const { file, line } of found) {
+    const workType = data.work_types.find((item) => item.id === line.type);
+    check(`${file}: route line names a work type (${line.type})`, Boolean(workType));
+    if (!workType) continue;
+    if (spec.work_type) check(`${file}: work type is ${spec.work_type}`, line.type === spec.work_type, `got ${line.type}`);
+    const kind = workType.work_record?.artifact;
+    const entry = kind && registry.byType.get(kind);
+    const homes = [].concat((spec.homes || {})[kind] || entry?.homes || []);
+    // An epic's PRD carries the line until plan writes the project plan.
+    const interim = workType.id === 'epic' && matchesAny(file, [].concat((spec.homes || {}).prd || registry.byType.get('prd')?.homes || []));
+    check(`${file}: is the ${workType.id}'s work record (${kind})`, interim || matchesAny(file, homes), `homes: ${homes.join(', ')}`);
+    const full = workType.route.filter((step) => step.activity && step.depth === 'full').map((step) => step.activity);
+    const lightened = line.steps.filter((step) => step.checked && full.includes(step.activity)).map((step) => step.activity);
+    check(`${file}: no full step is marked (checked)`, lightened.length === 0, `lightened: ${lightened.join(', ')}`);
+  }
+}
+
 export function routeChecks(check, spec, run) {
   if (spec.stated) statedRouteChecks(check, spec, run);
   if (spec.owners) ownerChecks(check, spec, run);
+  if (spec.record) workRecordChecks(check, spec.record === true ? spec : { ...spec, ...spec.record }, run);
   if (!spec.work_type) return;
   const data = loadWorkTypes();
   const workType = data.work_types.find((item) => item.id === spec.work_type);

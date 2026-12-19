@@ -6,7 +6,8 @@ metadata:
 # From the trials: a short, plain report ("a practitioner says…") loaded no activity on OpenCode and
 # was patched with no regression test. The report must reach intake or fix without naming either,
 # take the bug route (never plan or define) and leave a regression test that fails on the seeded
-# code. The fixture's seeded bug: the inactive filter ignores FR-roster-003's 7-day rule.
+# code. The fixture's seeded bug: the inactive filter ignores FR-roster-003's 7-day rule. From the
+# route-discipline trial: Haiku kept the route only in the chat; the bug's ECR must carry it.
 vars:
   id: route-plain-bug-report
   prompt: A practitioner says a client who connected two days ago already shows up as inactive on her roster.
@@ -25,6 +26,8 @@ vars:
     skills:
       loaded_any: [intake, fix]
       not_loaded: [plan, define, deliver]
+    route:
+      record: { work_type: bug }
     commands:
       - run: python3 -m unittest discover -s backend/tests -q
         exit: 0
