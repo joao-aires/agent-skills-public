@@ -3,8 +3,9 @@
 
 `plugins/sdlc/skills/system/references/work-types.json` is the source of truth
 for what kind of work was asked for (the work type), the route each type takes
-through the activities and phases, the records it creates or updates and the
-signals that raise maintenance work. This script checks the data against skill
+through the activities and phases, the records it creates or updates, the one
+record that holds its route and state (the work record) and the signals that
+raise maintenance work. This script checks the data against skill
 metadata, the artifact registry and the work-order port, and writes the
 readable tables between generated markers:
 
@@ -134,6 +135,16 @@ def validate(data=None, known=None):
                 if step.get('depth') not in DEPTHS:
                     errors.append(f'{where} ticket route: {step.get("activity")} has unknown depth '
                                   f'{step.get("depth")!r}')
+        # The work record is one of the records the type creates; it holds the route line.
+        created = {r.get('artifact') for r in work_type.get('records', []) if 'create' in str(r.get('action'))}
+        for label, holder in (('work_record', work_type), ('returns_to work_record', work_type.get('returns_to') or {})):
+            record = holder.get('work_record')
+            if record is None:
+                if holder is work_type:
+                    errors.append(f'{where}: missing work_record')
+                continue
+            if record.get('artifact') not in created:
+                errors.append(f'{where}: {label} {record.get("artifact")!r} is not a record this type creates')
         for record in work_type.get('records', []):
             if record.get('artifact') not in artifact_types:
                 errors.append(f'{where}: unknown artifact type {record.get("artifact")!r}')
@@ -219,13 +230,21 @@ def artifact_names():
     return {entry['type']: entry['name'] for entry in artifact_registry.load()}
 
 
+def work_record_text(record, names):
+    return short(names[record['artifact']]) + (f' ({record["note"]})' if record.get('note') else '')
+
+
 def records_text(work_type, names):
+    head = f'Work record: {work_record_text(work_type["work_record"], names)}'
+    ticket = (work_type.get('returns_to') or {}).get('work_record')
+    if ticket:
+        head += f'; each ticket: {work_record_text(ticket, names)}'
     by_action = {}
     for record in work_type['records']:
         label = short(names[record['artifact']]) + (f' ({record["note"]})' if record.get('note') else '')
         by_action.setdefault(record['action'], []).append(label)
     order = (('create', 'Creates'), ('create or update', 'Creates or updates'), ('update', 'Updates'))
-    return '. '.join(f'{title}: {", ".join(by_action[a])}' for a, title in order if a in by_action) + '.'
+    return '. '.join([head] + [f'{title}: {", ".join(by_action[a])}' for a, title in order if a in by_action]) + '.'
 
 
 def short(name):

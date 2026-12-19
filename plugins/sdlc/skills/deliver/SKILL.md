@@ -39,9 +39,9 @@ Deliver adds no artifact of its own. Its state lives in the homes the project al
 | Rulings | A comment on the ticket; the ECR if it changes a standing document |
 | Decisions handed to the user | A decision request on the ticket, ticket marked blocked |
 | Milestone view (step, what's next, what's done) | The project plan's milestone status and ticket index on the default branch, which link the tracker rather than copy its status |
-| Current focus ("delivering M1, step 3, waiting on T7") | The [engagement-state](../system/references/engagement-state.md) file on the default branch |
+| Current focus ("delivering M1, step 3, waiting on T7") | The epic's [work record](../system/references/transitions.md#the-work-record), the project plan: its route line and [engagement state](../system/references/engagement-state.md) on the default branch |
 
-Without a tracker, the project plan's ticket index carries a status column, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, the project plan and engagement state on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
+Without a tracker, each ticket's issue file in `docs/issues/` is its tracker entry and work record, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker and the project plan, with its route line and engagement state, on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
 
 ## Run the loop
 

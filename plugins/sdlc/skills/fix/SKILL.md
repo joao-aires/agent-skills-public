@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Confirm the requ
 
 ## At a glance
 
-- **First:** name the defect as the focus, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with bug diagnosis, test-driven development and the stack the defect lives in (language, framework, database) as subjects. Load what applies before touching code, and record the list in the `## Sources and expertise` table the step hands in.
+- **First:** name the defect as the focus, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with bug diagnosis, test-driven development and the stack the defect lives in (language, framework, database) as subjects. Load what applies before touching code.
 - **Produces:** a reproduction, a regression test that failed before the repair, the focused repair, and a short ECR with the root cause or the pull-request description, with the expertise list recorded there.
 - **Stops at:** a change verified by the `test` and `review` skills, shown with its `## Sources and expertise` table, committed within the granted authority. No merge, deploy or publish.
 - **Next:** Load the `test` skill on the repair, without asking, then the `review` skill; findings come back here. For an emergency fix, suggest `/release` to the user once testing passes.

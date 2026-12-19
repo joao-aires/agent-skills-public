@@ -1,5 +1,5 @@
 {
-  "description": "Work types, their routes and the signals that raise maintenance work, and how each route activity stops (stops). This file is the source of truth: python scripts/work_types.py --write renders the tables in work-types.md and the artifact catalog from it, and --check fails when they drift or when a route names an unknown activity, phase, artifact or work type.",
+  "description": "Work types, their routes and the signals that raise maintenance work, the record that holds each piece of work's route and state (work_record), and how each route activity stops (stops). This file is the source of truth: python scripts/work_types.py --write renders the tables in work-types.md and the artifact catalog from it, and --check fails when they drift or when a route names an unknown activity, phase, artifact or work type.",
   "phases": {
     "planning": {"writes": "PRD, project plan, work items, ECR opened", "artifacts": ["prd", "project-plan", "issue", "ecr"]},
     "requirements": {"writes": "SRS, or the ECR's requirements section", "artifacts": ["srs", "ecr"]},
@@ -44,6 +44,7 @@
       "returns_to": {
         "activity": "intake",
         "with": "each ticket; the `deliver` workflow runs a milestone's ready tickets",
+        "work_record": {"artifact": "issue", "note": "each ticket's own issue"},
         "ticket_route": [
           {"activity": "intake", "depth": "light", "does": "ready check"},
           {"activity": "analyze", "depth": "light", "does": "checked in intake: the cited SRS IDs still hold"},
@@ -52,6 +53,7 @@
           {"activity": "test", "depth": "full", "does": "with the ticket's check"}
         ]
       },
+      "work_record": {"artifact": "project-plan", "note": "the PRD carries the route line until `plan` writes the project plan"},
       "records": [
         {"artifact": "prd", "action": "create or update", "note": "a feature PRD or section on an existing product"},
         {"artifact": "srs", "action": "create or update"},
@@ -81,6 +83,7 @@
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "ecr"},
       "records": [
         {"artifact": "ecr", "action": "create"},
         {"artifact": "srs", "action": "update", "note": "in place"},
@@ -107,6 +110,7 @@
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "ecr"},
       "records": [
         {"artifact": "ecr", "action": "create", "note": "with the quality goal and evidence"},
         {"artifact": "sdd", "action": "update", "note": "in place"},
@@ -130,6 +134,7 @@
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "ecr"},
       "records": [
         {"artifact": "ecr", "action": "create", "note": "short, with the root cause"},
         {"artifact": "work-product", "action": "create", "note": "the regression test"},
@@ -149,6 +154,7 @@
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "issue"},
       "records": [
         {"artifact": "issue", "action": "create", "note": "the work item"},
         {"artifact": "pr", "action": "create"}
@@ -166,6 +172,7 @@
         {"activity": "design", "depth": "full", "does": "always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one"}
       ],
       "returns_to": {"activity": "intake", "with": "the research report, the ADR and the new work items it implies, without being asked; nothing ships"},
+      "work_record": {"artifact": "research-report"},
       "records": [
         {"artifact": "adr", "action": "create", "note": "always"},
         {"artifact": "sdd", "action": "update", "note": "a design section, when the answer changes the design"},
@@ -186,6 +193,7 @@
         {"activity": "run-postmortem", "depth": "full"}
       ],
       "returns_to": {"activity": "intake", "with": "the backfilled ECR and follow-ups"},
+      "work_record": {"artifact": "pr", "note": "until the ECR is backfilled, which then takes over"},
       "records": [
         {"artifact": "pr", "action": "create", "note": "the hotfix"},
         {"artifact": "release-note", "action": "create"},
@@ -205,6 +213,7 @@
         {"activity": "run-postmortem", "depth": "full"}
       ],
       "returns_to": {"activity": "intake", "with": "follow-up work items"},
+      "work_record": {"artifact": "incident-record"},
       "records": [
         {"artifact": "incident-record", "action": "create"},
         {"artifact": "postmortem", "action": "create"},

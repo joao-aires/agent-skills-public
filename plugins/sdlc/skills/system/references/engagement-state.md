@@ -15,11 +15,11 @@ Use it when:
 - implementation starts before the design is settled;
 - another agent or person may pick up the work.
 
-Do not use it for a one-shot question or a small fix. The [route line](#route-line) is enough there.
+Do not use it for a one-shot question or a small fix. The route line of the [work record](transitions.md#the-work-record) is enough there.
 
 ## State block
 
-Keep it in the conversation or at the top of the ECR. For long work on one change, the ECR is the durable home. For project-level work that no single ECR owns, such as a new product writing its standing documents milestone by milestone, keep it in the file the docs home map names (by default `docs/engagement-state.md`). A new session reads that file first, resumes from its focus and keeps it current at each transition.
+Keep it in the [work record](transitions.md#the-work-record), under its route line: the ECR for one change, and the project plan for project-level work such as a new product writing its standing documents milestone by milestone (the PRD until `plan` has written the plan). A new session reads the work record first, resumes from its focus and keeps it current at each transition.
 
 ```markdown
 ## Engagement state
@@ -50,20 +50,6 @@ For a short engagement, compress it:
 Focus: frontend saved-searches design. Backend contract accepted; AI not affected.
 ```
 
-## Route line
-
-Every piece of work that `intake` routes carries one line, even when nothing else here is used. `intake` writes it in the work's record: the ECR, the ticket or the issue, or the conversation when there is no record yet. Each step updates it when it starts and when it stops.
-
-```text
-Route: bug — intake ✓ → fix ▸ → test → review → release
-```
-
-- `✓` done, `▸` current, nothing for steps still to come; a light check made by the step before it reads `(checked)`, such as `analyze (checked)`.
-- A step starts by reading the line. When it is not the current step, running it is a [change of route](transitions.md#follow-the-stated-route), said out loud.
-- A change of route rewrites the line and says why; a reopen marks the reopened step current again.
-- A route whose last step is done reads `closed`. A spike is closed at its ADR and work items, and building anything from them starts again at `intake`.
-- For an epic, the project-level state carries the route line, and each ticket that `deliver` runs carries its own.
-
 ## Rules
 
 1. **One focus, many threads.** Attend to one thread at a time, but do not pretend the others are finished.
@@ -71,7 +57,7 @@ Route: bug — intake ✓ → fix ▸ → test → review → release
 3. **Returning is a reopen, not a reset.** Check what evidence changed and which dependent decisions must be revisited.
 4. **Parallel phases are allowed.** Requirements and design, or frontend and backend design, can be active together. Each thread has its own stopping point and artifact.
 5. **Transitions are announcements, not gates.** "Moving from design to implementation preparation" is a state change. It needs the user's answer when [asking before moving on](transitions.md#ask-before-moving-on), and no other ceremony.
-6. **An epic plans in waves.** For an epic, the project-level state names the milestone in focus and where it is in its loop (`analyze`, `design`, then `plan` for readiness and tickets); each ticket cut from it becomes its own thread through `intake`. While [`deliver`](../../deliver/SKILL.md) runs the tickets, the focus names the milestone, the step and what it waits on, such as "delivering M1, step 3, waiting on T7"; ticket status stays in the tracker.
+6. **An epic plans in waves.** For an epic, the project plan's state block names the milestone in focus and where it is in its loop (`analyze`, `design`, then `plan` for readiness and tickets); each ticket cut from it becomes its own thread through `intake`. While [`deliver`](../../deliver/SKILL.md) runs the tickets, the focus names the milestone, the step and what it waits on, such as "delivering M1, step 3, waiting on T7"; ticket status stays in the tracker.
 7. **Side topics are classified.** In-scope aside, blocking decision, new activity or out of scope. Park nonblocking asides with a return point.
 8. **Static labels are not runtime state.** A skill's `phase` says where it primarily belongs; the engagement state says what is happening now.
 9. **One thread does not silently change another.** If a frontend decision changes the API contract, reopen the backend/seam thread explicitly.
@@ -154,7 +140,7 @@ This matters when work is interleaved, handed off or resumed. It does not matter
 
 ## Anti-ceremony
 
-- Do not create a state block for a small fix; the route line is enough.
+- Do not create a state block for a small fix; the work record's route line is enough.
 - Do not require every thread to have a software type.
 - Do not use the state block as an approval gate.
 - Do not repeat accepted decisions in every thread; link the authority.

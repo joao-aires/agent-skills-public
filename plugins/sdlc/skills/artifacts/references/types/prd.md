@@ -28,8 +28,12 @@ A product or engineering reader must be able to answer:
 
 ## Contract
 
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of an epic until `plan` writes the project plan: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+
 ```markdown
 # Product outcome
+
+Route: epic — intake ✓ → define ▸ proposed → plan
 
 ## Problem and audience
 Who is affected, what is costly or missing today, and the evidence.

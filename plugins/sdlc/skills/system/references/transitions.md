@@ -37,13 +37,33 @@ Signals from operation start maintenance work, and the activity that processes e
 
 Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the skill of the activity that owns it, doing what its [At a glance](#at-a-glance-each-activitys-entry-and-exit) block says first, and following it to its stopping point. A [light check](work-types.md#mode-build-or-change-a-baseline) is the exception: the step before it makes the check at its own stop, without loading the light step's activity. When a step ends, the next step is the one the route names, not whichever skill looks closest.
 
-- **The route is written down.** `intake` records it as a [route line](engagement-state.md#route-line) in the work's record, and each step marks its progress there. A step starts by reading the line: when it is not the current step, running it is a change of route. A route that has reached its last step is closed, and new work starts again at `intake`.
+- **The route is written down.** `intake` writes it as the route line of the [work record](#the-work-record), and each step reads it first and updates it at its stop. A step that is not the current one is a change of route. A route that has reached its last step is closed, and new work starts again at `intake`.
 - **An activity is a skill to load, not a verb.** Activity names such as `test`, `review` or `release` are also everyday words. Running the test suite is not the `test` step, and reading the diff is not the `review` step: the step happens when its skill is loaded and followed. Skills therefore name the next step as "the `test` skill", and an activity only the user can start as a command to suggest, such as `/release`.
 - **Where a step runs does not change which skill it uses.** A step may run in a delegate or, when the host has no separate context, inline in the current one. Either way its skill is loaded first and its method followed; inline only changes the independence recorded with the result.
 
 - **A standing document changes in the activity that writes it.** The PRD changes in `define`, the SRS in `analyze`, the SDD, design specification, API specification and ADRs in `design`, the project plan in `plan` and the test plan in `test`; each type reference's `Written by` row names its writer. Editing one by hand from another activity skips that activity's impact analysis, expertise search and stop. The status lines `deliver` keeps in the project plan are bookkeeping, not content.
 - **Skipping a step is a change of route, said out loud.** When a step looks unnecessary, name it, say why and ask, or send the request back to `intake` to reclassify. Do not skip it silently.
 - **Expertise serves a step; it does not replace one.** A design, framework or writing skill loads inside the activity's [expertise search](composition.md#search-expertise-per-section). Loading it first and working from it, with no route stated, skips the route.
+
+## The work record
+
+Every piece of work that `intake` routes has one **work record**: the one record, among those its work type creates, that holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature, improvement or bug, the issue for a standard change, the research report for a spike, the project plan for an epic, the pull request for an emergency fix until its ECR is backfilled, and the incident record for an incident. Each ticket that [`deliver`](../../deliver/SKILL.md) runs has its own issue as its work record.
+
+It is not an extra document. It is a record the work writes anyway, created in its [home](../../artifacts/references/homes.md) by `intake` before the first step starts. Every type has a file home in the repository when no tracker or workspace is configured, so the state never lives only in the conversation.
+
+Its state is one line, directly under its title:
+
+```text
+Route: feature — intake ✓ → analyze ✓ → design ▸ proposed → implement → test → review → release
+```
+
+- `✓` marks a step done; `(with limits: …)` after it names what was not verified.
+- `▸` marks the current step. After it, `proposed` means a [`check` step](#how-each-step-stops) has shown its output and waits for the user's answer, and `blocked: …` names what it waits on.
+- A light check made inside another step reads `(checked)`, such as `analyze (checked)`. Steps repeated for each milestone carry its name, such as `M1: analyze ✓`.
+- The steps and depths are copied from the work type's route. `intake` does not lighten a full step on its own judgment: work that looks smaller than its type is reclassified, out loud, to the type that fits.
+- A route whose last step is done ends with `— closed`.
+
+Each step reads the line before its work and updates it at its stop, together with the sections of the record it owns. The phase is not written: it follows from the current activity. A tracker status, the pull request and the conversation show this state and do not replace it; when they disagree, the work record is right and the others are updated. For an epic, the PRD carries the line until `plan` writes the project plan, which then carries it with the milestone in focus.
 
 ## Parallel threads
 

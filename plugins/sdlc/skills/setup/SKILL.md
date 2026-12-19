@@ -24,7 +24,7 @@ Setup is technical foundation work, not a substitute for product discovery. Befo
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Load what applies.
 - **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands.
 - **Stops at:** the foundation change with its evidence. It builds no feature and writes no agent instruction file.
 - **Next:** Load the `intake` skill, which states the route for the product or feature work that follows.
@@ -48,11 +48,11 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../a
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 
-When work spans sessions before or across changes, such as a new product defining its standing documents, also record in the home map where the project's [engagement state](../system/references/engagement-state.md) lives (by default `docs/engagement-state.md`) and that a new session reads it, with the map, before starting. Create the file only when there is state to record.
+Every routed piece of work keeps its state in its [work record](../system/references/transitions.md#the-work-record), so the map must give each work record a home. When the project has no tracker, record the repository home for issues (by default `docs/issues/`); when it has no engineering workspace, record the one for research reports (by default `docs/research/`). Create a folder only when a record goes in it.
 
 ## Write no agent instruction files
 
-Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions. Whether the project has one is the owner's decision. The conventions setup establishes, such as commands, the artifact home map, the engagement-state location and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
+Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions. Whether the project has one is the owner's decision. The conventions setup establishes, such as commands, the artifact home map and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
 
 ## Connect the foundations and stop
 

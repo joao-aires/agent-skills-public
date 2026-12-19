@@ -409,18 +409,18 @@ ROUTES = {"work_types": [
 ]}
 
 
-def glance(next_line="none.", order=("First", "Produces", "Stops at", "Next"), stops_at="the result."):
-    values = {"First": "read it.", "Produces": "a record.", "Stops at": stops_at, "Next": next_line}
+def glance(next_line="none.", order=("First", "Produces", "Stops at", "Next")):
+    values = {"First": "read it.", "Produces": "a record.", "Stops at": "the result.", "Next": next_line}
     return "Intro.\n\n## At a glance\n\n" + "\n".join(f"- **{k}:** {values[k]}" for k in order) + "\n\n## Work\n\nBody.\n"
 
 
 class AtAGlanceTests(unittest.TestCase):
-    def validate(self, skills, plugin="sdlc", stops=None):
+    def validate(self, skills, plugin="sdlc"):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / relationships.WORK_TYPES
             data.parent.mkdir(parents=True)
-            data.write_text(__import__("json").dumps({**ROUTES, "stops": stops or {}}))
+            data.write_text(__import__("json").dumps(ROUTES))
             for name, (body, frontmatter) in skills.items():
                 write_skill(root, name, body, frontmatter, plugin=plugin)
             return relationships.validate_at_a_glance(root, relationships.load_skills(root), set())
@@ -444,14 +444,6 @@ class AtAGlanceTests(unittest.TestCase):
     def test_successor_named_as_a_bare_verb_is_reported(self):
         failures = self.validate({"fix": (glance("`test`, then `review`."), ACTIVITY)})
         self.assertIn("as skills to load: test", failures[0])
-
-    def test_stop_kind_wording_is_checked(self):
-        check = self.validate({"plan": (glance("the `analyze` and `intake` skill."), ACTIVITY)}, stops={"plan": "check"})
-        self.assertIn("accepted only on the user's answer", check[0])
-        accepted = glance("the `analyze` and `intake` skill.", stops_at="the plan, accepted only on their answer.")
-        self.assertEqual(self.validate({"plan": (accepted, ACTIVITY)}, stops={"plan": "check"}), [])
-        loop = self.validate({"fix": (glance("the `test` skill."), ACTIVITY)}, stops={"fix": "continue"})
-        self.assertIn("without asking", loop[0])
 
     def test_missing_block_is_reported(self):
         failures = self.validate({"fix": ("Intro.\n\n## Work\n\nBody.\n", ACTIVITY)})

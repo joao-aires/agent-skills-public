@@ -49,6 +49,21 @@ class WorkTypeTests(unittest.TestCase):
         found = errors(lambda d: d['stops'].update(fix='pause'))
         self.assertTrue(any('unknown kind' in e for e in found), found)
 
+    def test_work_type_without_a_work_record_is_rejected(self):
+        found = errors(lambda d: find(d, 'bug').pop('work_record'))
+        self.assertIn('work type bug: missing work_record', found)
+
+    def test_work_record_must_be_a_record_the_type_creates(self):
+        found = errors(lambda d: find(d, 'bug').update(work_record={'artifact': 'srs'}))
+        self.assertTrue(any("work_record 'srs' is not a record this type creates" in e for e in found), found)
+        found = errors(lambda d: find(d, 'epic')['returns_to'].update(work_record={'artifact': 'pr'}))
+        self.assertTrue(any("returns_to work_record 'pr'" in e for e in found), found)
+
+    def test_records_cell_starts_with_the_work_record(self):
+        names = work_types.artifact_names()
+        self.assertTrue(work_types.records_text(find(DATA, 'bug'), names).startswith('Work record: ECR.'))
+        self.assertIn('each ticket: issue', work_types.records_text(find(DATA, 'epic'), names))
+
     def test_unknown_phase_is_rejected(self):
         found = errors(lambda d: find(d, 'bug')['route'][3].update(phase='operations'))
         self.assertTrue(any('unknown phase' in e for e in found), found)

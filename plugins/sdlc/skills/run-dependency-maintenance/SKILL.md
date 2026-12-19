@@ -26,7 +26,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Read [project-co
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the dependency ecosystem and package manager, the runtime and framework in use, and the CI system. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the dependency ecosystem and package manager, the runtime and framework in use, and the CI system. Load what applies.
 - **Produces:** reviewed or updated dependency-update pull requests, each with its disposition, CI evidence and blockers.
 - **Stops at:** a verified change or a reported blocker. It does not merge without explicit policy, remediate vulnerabilities or authorize a release.
 - **Next:** The `intake` skill to record the update; the `run-security-maintenance` skill for vulnerability findings. Suggest `/release` to the user when the update should ship.

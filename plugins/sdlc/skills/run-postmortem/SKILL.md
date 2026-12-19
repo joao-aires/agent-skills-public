@@ -23,7 +23,7 @@ For writing the artifact this activity produces, read [postmortem reference](../
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack and platform behind the incident's timeline and contributing factors. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack and platform behind the incident's timeline and contributing factors. Load what applies.
 - **Produces:** the [postmortem](../artifacts/references/types/postmortem.md) with its evidence ledger and action register.
 - **Stops at:** supported actions with owners and verification criteria. It closes no action from a ticket status.
 - **Next:** The `intake` skill for each learning action and for the backfilled ECR of an emergency fix.

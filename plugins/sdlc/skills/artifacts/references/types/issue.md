@@ -8,9 +8,9 @@ An issue is intended work for someone who needs to pick it up without the origin
 | Standard | None; follow the tracker's fields and map this contract onto them |
 | Answers | What exactly should be done, and how will we know it is done? |
 | Absorbs | Acceptance checklist, dependencies and blockers, verification expectation, idea items before they are actionable |
-| Default home | Configured tracker; an application repository issue file only when explicitly agreed |
+| Default home | Configured tracker; application repository `docs/issues/` when the project has no tracker, otherwise only when explicitly agreed |
 | Status | Ready, in progress, blocked, done, cancelled |
-| Written by | `plan` or `analyze`; updated by the activity doing the work |
+| Written by | `intake` as a standard change's work record, or `plan` or `analyze`; updated by the activity doing the work |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). An issue is complete when a reader can pick it up without opening the ECR and still know what to do, what not to do, how success is observed and where the evidence lives.
 
@@ -28,9 +28,13 @@ An implementer must be able to answer without opening the ECR:
 
 ## Contract
 
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of a standard change and of each ticket `deliver` runs: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+
 Use this body when the work is ready or nearly ready to pick up. Adapt the headings to the tracker without dropping the content.
 
 ```markdown
+Route: standard-change — intake ✓ → implement ▸ → test → review → release
+
 ## Context
 Current behavior, who is affected, and the evidence link.
 

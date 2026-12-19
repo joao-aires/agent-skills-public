@@ -27,9 +27,13 @@ A reviewer must be able to answer:
 
 ## Contract
 
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of an emergency fix, until its ECR is backfilled: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+
 Use the repository's existing contribution template where present. If none exists, use this structure:
 
 ```markdown
+Route: emergency-fix — fix ✓ → test ▸ → release → run-postmortem
+
 ## Why
 The problem and the linked intent (ECR, issue or product brief).
 

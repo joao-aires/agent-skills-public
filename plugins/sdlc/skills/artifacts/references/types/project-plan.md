@@ -28,8 +28,12 @@ A delivery lead, developer or agent who was not in the conversation must be able
 
 ## Contract
 
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of an epic: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+
 ```markdown
 # <Product> project plan
+
+Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ✓ → design ▸ proposed → plan
 
 - **Status:** proposed | accepted
 - **Owner:**
@@ -46,7 +50,7 @@ For each milestone: outcome, slices, status, entry criteria, exit criteria, read
 - **Readiness:** ready | ready with limits | not ready; what is missing, loose ends, recommendation
 
 ## Work breakdown
-Milestone, then slices, then tickets. Each ticket: tracker link, SRS IDs, software design description sections, screens, predicted touched paths, interfaces consumed and produced, dependencies, capability tier and check. Without a tracker, the ticket index also carries each ticket's status.
+Milestone, then slices, then tickets. Each ticket: tracker link, SRS IDs, software design description sections, screens, predicted touched paths, interfaces consumed and produced, dependencies, capability tier and check. Without a tracker, each ticket is an issue file in `docs/issues/`, which carries its route line and status, and the index links it.
 Parallel plan: critical path, first ready batch, frontier width, a step-by-lane table, the trade-off chosen, and a note when sequential work is cheaper.
 
 ## Dependencies

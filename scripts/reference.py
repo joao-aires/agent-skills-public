@@ -142,12 +142,14 @@ def outcomes():
 
 def blocks():
     data, known = work_types.load(), work_types.activities()
-    routes = work_types.blocks(data, known)[work_types.REFERENCE]
+    generated = work_types.blocks(data, known)
+    routes = generated[work_types.REFERENCE]
     base = work_types.REFERENCE.parent
     return {
         'phases': activities(),
         'routes': relink(routes['work-type-routes'], base),
         'depth': routes['work-type-depth'],
+        'stops': generated[work_types.TRANSITIONS]['activity-stops'],
         'documents-by-phase': relink(artifact_registry.phase_table(), artifact_registry.ARTIFACTS),
         'documents': documents(),
         **outcomes(),

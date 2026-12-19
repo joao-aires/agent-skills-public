@@ -8,7 +8,7 @@ An **incident record** is the durable account of an incident: what was affected,
 | Standard | None; this reference is the shape. Severity follows the project's incident policy. |
 | Answers | What was the impact, what did responders do, and how do we know service recovered? |
 | Absorbs | Impact assessment, severity, response roles, the response timeline, mitigation log, recovery evidence and status updates |
-| Default home | The incident tool or operations workspace; linked from the ECR when the incident is part of a change |
+| Default home | The incident tool or operations workspace, or application repository `docs/operations/incidents/` when the project has neither; linked from the ECR when the incident is part of a change |
 | Status | `active`, `recovered` or `closed` |
 | Written by | `run-incident-response` |
 
@@ -28,8 +28,12 @@ A responder, reviewer or postmortem facilitator must be able to answer:
 
 ## Contract
 
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of an incident: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+
 ```markdown
 # <Incident title>
+
+Route: incident — run-incident-response ▸ → run-postmortem
 
 ## Impact and severity
 Customer/user impact, affected services, start/end (UTC), severity and policy source.

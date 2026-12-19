@@ -22,7 +22,7 @@ This activity answers "is this service ready to be depended on?" It does not ans
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the service's stack, its target platform, reliability and observability, and customer or commercial commitments when a cohort is involved. Load what applies, and record the list in the `## Sources and expertise` table the step hands in.
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the service's stack, its target platform, reliability and observability, and customer or commercial commitments when a cohort is involved. Load what applies.
 - **Produces:** an [assurance assessment](../artifacts/references/types/assurance-assessment.md) with a disposition: ready, ready with accepted limits, or not yet ready.
 - **Stops at:** the verdict with its evidence, gaps and owners. It is not certification, owner approval or permission to deploy.
 - **Next:** The `intake` skill for gaps that need work. Suggest `/release` to the user when the verdict supports the release.
