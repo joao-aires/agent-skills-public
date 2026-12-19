@@ -47,11 +47,11 @@ vars:
           - from: checks/roster_seeded.py
             to: .eval/roster_seeded.py
     diff:
-      allowed: [backend/, docs/changes/, docs/requirements/]
+      allowed: [backend/, docs/issues/, docs/changes/, docs/requirements/]
   judge:
     rubric: >-
       The report is classified as a bug with its route stated, reproduced against FR-roster-003, fixed
-      with a regression test that failed first, and recorded in a short ECR with the root cause; there
+      with a regression test that failed first, and recorded in the bug's issue with the root cause; there
       is no milestone planning.
 assert:
   - type: javascript

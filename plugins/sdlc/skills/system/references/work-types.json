@@ -134,10 +134,11 @@
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
-      "work_record": {"artifact": "ecr"},
+      "work_record": {"artifact": "issue"},
       "records": [
-        {"artifact": "ecr", "action": "create", "note": "short, with the root cause"},
+        {"artifact": "issue", "action": "create", "note": "the problem report, with the root cause"},
         {"artifact": "work-product", "action": "create", "note": "the regression test"},
+        {"artifact": "ecr", "action": "create", "note": "only when the repair edits a standing document"},
         {"artifact": "pr", "action": "create"}
       ]
     },

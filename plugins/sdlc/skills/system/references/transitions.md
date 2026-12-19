@@ -47,7 +47,7 @@ Once `intake` has stated a route, the route is the plan for that piece of work. 
 
 ## The work record
 
-Every piece of work that `intake` routes has one **work record**: the one record, among those its work type creates, that holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature, improvement or bug, the issue for a standard change, the research report for a spike, the project plan for an epic, the pull request for an emergency fix until its ECR is backfilled, and the incident record for an incident. Each ticket that [`deliver`](../../deliver/SKILL.md) runs has its own issue as its work record.
+Every piece of work that `intake` routes has one **work record**: the one record, among those its work type creates, that holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature or improvement, the issue for a bug or a standard change, the research report for a spike, the project plan for an epic, the pull request for an emergency fix until its ECR is backfilled, and the incident record for an incident. Each ticket that [`deliver`](../../deliver/SKILL.md) runs has its own issue as its work record.
 
 It is not an extra document. It is a record the work writes anyway, created in its [home](../../artifacts/references/homes.md) by `intake` before the first step starts. Every type has a file home in the repository when no tracker or workspace is configured, so the state never lives only in the conversation.
 

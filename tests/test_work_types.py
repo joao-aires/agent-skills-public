@@ -61,7 +61,7 @@ class WorkTypeTests(unittest.TestCase):
 
     def test_records_cell_starts_with_the_work_record(self):
         names = work_types.artifact_names()
-        self.assertTrue(work_types.records_text(find(DATA, 'bug'), names).startswith('Work record: ECR.'))
+        self.assertTrue(work_types.records_text(find(DATA, 'feature'), names).startswith('Work record: ECR.'))
         self.assertIn('each ticket: issue', work_types.records_text(find(DATA, 'epic'), names))
 
     def test_unknown_phase_is_rejected(self):

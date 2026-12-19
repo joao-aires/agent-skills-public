@@ -130,7 +130,7 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 Agents skip process when nothing reminds them of it, and forget where they were when a session ends. Two small mechanisms cover both.
 
 - **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; [installation](installation.md#session-bootstrap) covers the setup and the off switch.
-- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature, improvement or bug, the issue for a standard change, the research report for a spike and the project plan for an epic. `intake` opens it in its home before the first step, and its route line is the work's state:
+- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature or improvement, the issue for a bug or a standard change, the research report for a spike and the project plan for an epic. `intake` opens it in its home before the first step, and its route line is the work's state:
 
 ```text
 Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release

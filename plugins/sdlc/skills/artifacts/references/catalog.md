@@ -61,7 +61,7 @@ The [work type](../../system/references/work-types.md) a request is classified a
 | [Engineering change record (ECR)](types/ecr.md) | `epic`, `feature`, `improvement`, `bug`, `emergency-fix` | – |
 | [Research report](types/research-report.md) | `spike` | – |
 | [UX/UI design specification](types/design-spec.md) | `epic` | `epic`, `feature` |
-| [Issue](types/issue.md) | `epic`, `standard-change`, `spike`, `incident` | – |
+| [Issue](types/issue.md) | `epic`, `bug`, `standard-change`, `spike`, `incident` | – |
 | [Pull request](types/pr.md) | `feature`, `improvement`, `bug`, `standard-change`, `emergency-fix` | – |
 | [Test plan](types/test-plan.md) | `epic` | `epic` |
 | [Project plan](types/project-plan.md) | `epic` | `epic` |

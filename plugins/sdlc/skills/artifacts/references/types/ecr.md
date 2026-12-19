@@ -10,7 +10,7 @@ An ECR is the reader-oriented account of one coherent engineering change: why it
 | Absorbs | Change-specific requirements, target design summary, implementation plan, verification evidence, history |
 | Default home | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the project's home map says so |
 | Status | Per claim: proposed, accepted, implemented, verified, released, superseded |
-| Written by | Opened by `intake` as the work record of a feature, improvement or bug, otherwise by `plan` or `analyze` at the first buildable slice of a change, and always when change mode edits a standing document; every activity that works on the change updates its section |
+| Written by | Opened by `intake` as the work record of a feature or improvement, otherwise by `plan` or `analyze` at the first buildable slice of a change, and always when change mode edits a standing document; every activity that works on the change updates its section |
 
 Apply the [quality bar](../quality-bar.md), the shared [presentation guidance](../../SKILL.md#present-outcomes) and resolve the home with [artifact homes](../homes.md). The format is Markdown-like prose with stable headings. No YAML or JSON manifest and no prescribed file tree is required.
 
@@ -29,7 +29,7 @@ A change participant or reviewer must be able to answer:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of a feature, improvement or bug, and of an emergency fix once backfilled: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of a feature or improvement, and of an emergency fix once backfilled: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
 
 ### Full or compact
 

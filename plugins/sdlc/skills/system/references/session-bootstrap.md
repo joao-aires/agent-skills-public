@@ -1,9 +1,9 @@
 <conditor-session>
 This session has the Conditor skills installed: the `sdlc` activities and any expertise plugins added with them. Software work in this project follows those activities.
 
-- When the user names an activity, for example `/fix`, `/define` or "run intake", that activity runs.
+- When the user names an activity, for example `/fix` or "run intake", that activity runs.
 - An active production incident, such as a service that is down or degraded now, starts with `run-incident-response`.
-- Otherwise, a request to build, change, fix, investigate, set up or plan software starts with the `intake` skill, however small the request is, and before any file is edited or code is written. Load it with the client's skill tool, or read its `SKILL.md`.
+- Otherwise, a request to build, change, fix, investigate, set up or plan software starts with the `intake` skill, however small the request is, and before any file is edited or code is written. So does each work item a spike or review hands back. Load it with the client's skill tool, or read its `SKILL.md`.
 - `intake` stops once it has stated the route and opened the work record, a file such as the ECR or issue with a `Route:` line under its title, in the repository when there is no tracker, and asks before moving on. Each later step starts by loading its own activity skill, such as the `define`, `implement`, `fix`, `test` or `review` skill, and doing what its "At a glance" block says first; it stops where that block says. Running the tests is not the `test` step and reading the diff is not the `review` step: doing a step's work without loading its skill skips the route.
 - A step's expertise search: before writing code or a document, load each skill this session lists whose description covers a subject its First item names, and show that list.
 - Questions about the code, explanations, and work the user asks to do without the process do not need `intake`.

@@ -186,7 +186,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 > **You:** Support ticket: exports have been empty since Monday's release.
 >
-> **Agent (intake):** This is a bug, R1. It violates REQ-EXP-02 (exports include every row in the chosen range), and the repair changes no design decision. Both checks and the route are in the ECR, `docs/changes/0031-empty-exports.md`: `Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release`. Continue to `fix`?
+> **Agent (intake):** This is a bug, R1. It violates REQ-EXP-02 (exports include every row in the chosen range), and the repair changes no design decision. Both checks and the route are in the issue, `docs/issues/0031-empty-exports.md`: `Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release`. Continue to `fix`?
 >
 > **Agent (fix, test, review):** Reproduced: exports with a date filter return no rows, because the filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
 

@@ -505,8 +505,8 @@ test('work record: a file in its home carries the route line, and full steps are
   const workspace = tmp(t, 'work-record-');
   const expect = { route: { record: true }, diff: {} };
   const line = 'Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release';
-  write(workspace, { 'docs/changes/0001-empty-exports.md': `# Empty exports\n\n${line}\n` });
-  const good = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['docs/changes/0001-empty-exports.md'] });
+  write(workspace, { 'docs/issues/0001-empty-exports.md': `# Empty exports\n\n${line}\n` });
+  const good = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['docs/issues/0001-empty-exports.md'] });
   assert.equal(good.pass, true, good.reason);
 
   const none = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: [] });
@@ -514,7 +514,7 @@ test('work record: a file in its home carries the route line, and full steps are
 
   write(workspace, { 'notes/bug.md': `# Bug\n\n${line}\n` });
   const elsewhere = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['notes/bug.md'] });
-  assert.match(elsewhere.reason, /notes\/bug\.md: is the bug's work record \(ecr\)/);
+  assert.match(elsewhere.reason, /notes\/bug\.md: is the bug's work record \(issue\)/);
 
   write(workspace, { 'docs/changes/0002-share.md': '# Share\n\nRoute: feature — intake ✓ → analyze (checked) → design (checked) → implement ▸ → test → review → release\n' });
   const lightened = run({ workspace, expect, toolCalls: skill('intake', 'implement'), changedFiles: ['docs/changes/0002-share.md'] });
