@@ -125,6 +125,21 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 
 > One-liner: the work type picks the route; the mode and risk tier set the depth.
 
+## How does work enter, and where is it now?
+
+Agents skip process when nothing reminds them of it, and forget where they were when a session ends. Two small mechanisms cover both.
+
+- **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; [installation](installation.md#session-bootstrap) covers the setup and the off switch.
+- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature, improvement or bug, the issue for a standard change, the research report for a spike and the project plan for an epic. `intake` opens it in its home before the first step, and its route line is the work's state:
+
+```text
+Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release
+```
+
+Each step reads the line first and updates it at its stop. A tracker column, the pull request and the conversation show this state but do not replace it, so a new session or another agent resumes from the file. Steps and depths come from the route: work that looks smaller than its type is reclassified, not quietly shortened. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#the-work-record) owns the notation.
+
+> One-liner: `intake` is the way in, and the work record says where the work is.
+
 ## How do planned tickets get built?
 
 An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker or on the default branch, and stops after one integrated review. It asks once before any code, to start the first batch and confirm the model each tier uses, even when you already told `plan` to go ahead. Every ticket passes `test` and the light checks its `intake` makes, the review of the whole milestone runs without being asked, and it ends by asking whether to release, which you start with `/release`. It writes no code itself.
@@ -158,9 +173,9 @@ A signal from operation, users, suppliers or the business. The activity that pro
 
 ## Why stopping points, and why ask before moving on?
 
-An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. After `define`, `analyze` and `design` the stop is where you check the work: you see the documents and evidence such as the prototype, each open decision as options with a recommendation, and specific questions. A document becomes accepted only on your answer, and feedback is revised and shown again. `plan` asks whether its plan is the right way to execute the work. The implement, test and review loop asks once, when the change is verified.
+An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. Every activity opens with an **At a glance** block: what it does first (usually the expertise search), what it produces, where it stops and which skill comes next. Each stop is one of three kinds: a **check** waits until you accept the output, an **ask** lets you choose what comes next, and a **continue** hands on without asking inside the implement, test and review loop. After `define`, `analyze` and `design` the stop is where you check the work: you see the documents and evidence such as the prototype, each open decision as options with a recommendation, and specific questions. A document becomes accepted only on your answer, and feedback is revised and shown again. `plan` asks whether its plan is the right way to execute the work. The implement, test and review loop asks once, when the change is verified.
 
-Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time, and evidence can reopen an earlier decision. The [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, open threads and reopens, so a new session resumes where the work stands.
+Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time, and evidence can reopen an earlier decision. The [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md), kept in the work record under its route line, records the focus, open threads and reopens, so a new session resumes where the work stands.
 
 ![Parallel requirements, design, implementation, testing and operations threads with one focus and reopen paths](images/lifecycle-threads.svg)
 

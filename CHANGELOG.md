@@ -8,10 +8,14 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 - An *At a glance* block at the top of every activity, in `sdlc` 3.2.0, `strategy` 0.5.3 and `visualization` 0.1.7: **First** (usually the expertise search with the activity's own subjects), **Produces**, **Stops at** and **Next**. [Transitions](plugins/sdlc/skills/system/references/transitions.md#at-a-glance-each-activitys-entry-and-exit) owns the shape; `python scripts/validate_plugins.py` checks that every activity opens with it and that **Next** names every activity that follows it on a work-type route. `fix`, `review`, `plan` and `release` gain an expertise search; `plan` names `deliver` as the way to build tickets; a spike's `design` ends the route. In a lifecycle trial, agents often did a step's work without loading its skill, skipped its expertise and built after `plan` or a spike; the block puts each step's start and end where the agent reads first.
 - Route discipline in `sdlc` 3.2.0, from the lifecycle trial on Haiku and an OpenCode model:
-  - **Route line.** `intake` writes the route into the work's record (`Route: bug — intake ✓ → fix ▸ → test → review → release`), each step marks its progress there and starts by reading it, and a closed route sends new work back to `intake`. [Engagement state](plugins/sdlc/skills/system/references/engagement-state.md#route-line) owns the format.
+  - **The work record.** Each work type names one of the records it already creates as its work record (`work_record` in `work-types.json`): the ECR for a feature, improvement or bug, the issue for a standard change and for each ticket, the research report for a spike, the project plan for an epic (the PRD until it exists), the pull request for an emergency fix and the incident record for an incident. `intake` opens it in its home and writes the route line under its title (`Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release`); each step reads it first and updates it at its stop, and `proposed`, `blocked` and `(with limits)` carry the stage outcome. A tracker, the pull request and the conversation show this state without replacing it. Steps and depths are copied from the route: work that looks smaller than its type is reclassified, not lightened. [Transitions](plugins/sdlc/skills/system/references/transitions.md#the-work-record) owns the notation, and the routes tables start each Records cell with the work record.
+  - **Every work record has a file home.** Without a tracker, issues go in `docs/issues/` (a ticket is an issue file, linked from the project plan); without an engineering workspace, research reports go in `docs/research/`; incident records may use `docs/operations/incidents/`. `setup` records these in the home map.
+  - **Engagement state lives in the work record.** The project-level `docs/engagement-state.md` file is gone: for an epic, the project plan holds the focus and threads under its route line, and `deliver` keeps its focus there.
   - **Activities are skills to load.** Each *At a glance* Next names its successors as skills ("the `test` skill") or, for an activity only the user starts, as a command (`/release`), and the validator enforces it. Running the test suite is not the `test` step, and a step run inline, without a separate context, still loads its skill.
-  - **Stop kinds as data.** `work-types.json` gives each route activity a stop: `check` (the user accepts the shown output), `ask` (ask before moving on) or `continue` (the implement, test and review loop). The validator checks each *Stops at* and *Next* against it, `transitions.md` renders the table, and a standing go-ahead no longer accepts a `check` stop the user has not seen.
-  - **Expertise is part of the output.** The expertise search fills the `## Sources and expertise` table each step hands in, and the stop shows it.
+  - **Stop kinds as data.** `work-types.json` gives each route activity a stop: `check` (the user accepts the shown output), `ask` (ask before moving on) or `continue` (the implement, test and review loop). `transitions.md` and the reference page render the table, and a standing go-ahead no longer accepts a `check` stop the user has not seen.
+  - **Expertise is part of the output.** The expertise search fills the `## Sources and expertise` table each step hands in, and the stop shows it. The rule lives once, in the *At a glance* format, not in each activity.
+  - New eval check `route.record`: the work record is a file in its type's home with a route line, and no full step is marked `(checked)`; `route-plain-bug-report` and `route-follows-stated-steps` use it.
+  - Concepts gain "How does work enter, and where is it now?": the session bootstrap, `intake` and the work record.
   - Scratch files stay in an ignored folder inside the worktree, not in a system temporary directory.
 - A turn reminder in the session bootstrap: one line, from the same text file, asking the agent to load the current step's skill and start with its *At a glance* First item. Claude Code delivers it with a `UserPromptSubmit` hook, OpenCode and Pi with each request. The bootstrap also sends an active production incident to `run-incident-response` instead of `intake`.
 
@@ -128,6 +132,16 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### sdlc 3.2.0
+
+##### The work record replaces the engagement-state file
+
+`sdlc` 3.2.0 renames no skill. A project that kept `docs/engagement-state.md`:
+
+1. Move its focus, threads and decisions under the route line of the epic's project plan (`docs/plan/project-plan.md`), or of the PRD when no plan exists yet, and delete the file.
+2. Remove the engagement-state row from the docs home map. Without a tracker, add `docs/issues/` for issues; without an engineering workspace, add `docs/research/` for research reports.
+3. Without a tracker, give each planned ticket an issue file in `docs/issues/` and link it from the project plan's ticket index; the issue file now carries the ticket's status.
 
 #### sdlc 3.1.0
 

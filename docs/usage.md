@@ -49,7 +49,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** I want to build an app where nutritionists track their clients' progress between visits.
 >
-> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. Continue to `define`, or change something?
+> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. I opened `docs/product/prd.md` with the route line `Route: epic — intake ✓ → define ▸ → plan`; `plan` moves it to the project plan. Continue to `define`, or change something?
 >
 > **You:** Continue.
 >
@@ -116,7 +116,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
-| 1 | "Let users share a saved search read-only" | `intake` | Classification: feature, change mode, R1 | The route |
+| 1 | "Let users share a saved search read-only" | `intake` | Classification: feature, change mode, R1; the ECR opened with its route line | The route |
 | 2 | "Go on" | `analyze` | SRS edit in place; the ECR's requirements section | Agreed behavior and acceptance |
 | 3 | "Go on" | `design` | SDD edit in place; the ECR's design section | A recorded decision |
 | 4 | "Build it" | `implement`, `test`, `review` | Code, tests and a pull request | A pushed change with green checks and settled review comments |
@@ -127,11 +127,11 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** Users want to share a saved search with a colleague, read-only.
 >
-> **Agent (intake):** This is a feature in change mode, risk tier R1: it changes behavior inside one component and touches no stored data model. Continue to `analyze`?
+> **Agent (intake):** This is a feature in change mode, risk tier R1: it changes behavior inside one component and touches no stored data model. I opened the ECR, `docs/changes/0012-shared-search.md`, with `Route: feature — intake ✓ → analyze ▸ → design → implement → test → review → release`. Continue to `analyze`?
 >
 > **You:** Yes.
 >
-> **Agent (analyze):** Added REQ-SRCH-08 (shared link, read-only, revocable) to `docs/requirements/srs.md` and started the ECR. Should an expired link return 404 or a sign-in page?
+> **Agent (analyze):** Added REQ-SRCH-08 (shared link, read-only, revocable) to `docs/requirements/srs.md` and its delta to the ECR, whose route line now reads `analyze ▸ proposed`. Should an expired link return 404 or a sign-in page?
 >
 > **You:** Sign-in page.
 >
@@ -161,9 +161,9 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** Our webhook consumer processes some events twice after a restart. Can we dedupe across workers? Spend no more than a day.
 >
-> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? Continue to `analyze`?
+> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? I opened the research report, `docs/research/webhook-dedupe.md`, with its route line. Continue to `analyze`?
 >
-> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
+> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`, its route line at `design ▸ proposed`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
 
 </details>
 
@@ -175,7 +175,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
-| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1, with the light checks: the violated requirement and "no design impact", in the ECR | The route |
+| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1, with the light checks: the violated requirement and "no design impact"; the ECR opened with its route line | The route |
 | 2 | "Fix it" | `fix`, `test`, `review` | A reproduction, the fix, a regression test and a pull request; the root cause in the ECR | A verified repair |
 | 3 | "Release it" | `release` | Release note | The release you authorized |
 
@@ -186,7 +186,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 > **You:** Support ticket: exports have been empty since Monday's release.
 >
-> **Agent (intake):** This is a bug, R1: intake → fix → test → review → release. It violates REQ-EXP-02 (exports include every row in the chosen range), and the repair changes no design decision; both checks are recorded in the ECR. Continue to `fix`?
+> **Agent (intake):** This is a bug, R1. It violates REQ-EXP-02 (exports include every row in the chosen range), and the repair changes no design decision. Both checks and the route are in the ECR, `docs/changes/0031-empty-exports.md`: `Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release`. Continue to `fix`?
 >
 > **Agent (fix, test, review):** Reproduced: exports with a date filter return no rows, because the filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
 
@@ -288,7 +288,8 @@ These are the default homes. `setup` writes your project's own map, and that map
 | Test plan | `docs/testing/test-plan.md` |
 | Project plan | Engineering workspace or `docs/plan/`; tickets live in the tracker |
 | ECR | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the home map says so |
-| Issues and pull requests | The tracker and the Git provider |
+| Issues and pull requests | The tracker and the Git provider; issues in `docs/issues/` when there is no tracker |
+| Research reports | The engineering workspace, or `docs/research/` |
 | Incident record and postmortem | The incident tool or the operations home |
 | Runbooks | `ops/<application>/runbooks/` |
 | Release notes | The Git provider's release, or `CHANGELOG.md` |
