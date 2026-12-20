@@ -18,7 +18,7 @@ Deliver coordinates ready tickets, usually one milestone, until each is merged o
 
 Read [system](../system/SKILL.md) for scope and authority. [Delegation](../system/references/delegation.md) owns when work leaves this context and what the envelope carries. [Dispatch](../system/references/dispatch.md) owns the dispatch prompt, per-task review, the return record, retries, capability tiers, the conflict rule and what changes when the host is limited. Deliver links them and does not repeat them. [Implement](../implement/SKILL.md) remains the executor for a single ticket.
 
-When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and that the project plan, the work record, holds the current focus.
+When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and that the epic's issue, its work record, holds the current focus.
 
 Once loaded, deliver's steps hold whoever builds a ticket: a delegate, a worktree session, or you under the declared [inline fallback](#when-the-host-is-limited). The first-batch question comes before any code. Every ticket passes `test` and its light checks before it merges. The integrated review runs before any merge question, without being asked. The run ends with the release question.
 
@@ -39,9 +39,9 @@ Deliver adds no artifact of its own. Its state lives in the homes the project al
 | Rulings | A comment on the ticket; the ECR if it changes a standing document |
 | Decisions handed to the user | A decision request on the ticket, ticket marked blocked |
 | Milestone view (step, what's next, what's done) | The project plan's milestone status and ticket index on the default branch, which link the tracker rather than copy its status |
-| Current focus ("delivering M1, step 3, waiting on T7") | The epic's [work record](../system/references/transitions.md#the-work-record), the project plan: its route line and [engagement state](../system/references/engagement-state.md) on the default branch |
+| Current focus ("delivering M1, step 3, waiting on T7") | The epic's [work record](../system/references/transitions.md#the-work-record), its issue: the route line and [engagement state](../system/references/engagement-state.md) on the default branch |
 
-Without a tracker, each ticket's issue file in `docs/issues/` is its tracker entry and work record, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker and the project plan, with its route line and engagement state, on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
+Without a tracker, each ticket's issue file in `docs/issues/` is its tracker entry and work record, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, the epic's issue with its route line and engagement state, and the project plan on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
 
 ## Run the loop
 

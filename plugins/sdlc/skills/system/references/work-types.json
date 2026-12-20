@@ -53,8 +53,9 @@
           {"activity": "test", "depth": "full", "does": "with the ticket's check"}
         ]
       },
-      "work_record": {"artifact": "project-plan", "note": "the PRD carries the route line until `plan` writes the project plan"},
+      "work_record": {"artifact": "issue", "note": "the epic's own issue, linking the PRD and the project plan"},
       "records": [
+        {"artifact": "issue", "action": "create", "note": "the epic"},
         {"artifact": "prd", "action": "create or update", "note": "a feature PRD or section on an existing product"},
         {"artifact": "srs", "action": "create or update"},
         {"artifact": "sdd", "action": "create or update"},
@@ -173,30 +174,32 @@
         {"activity": "design", "depth": "full", "does": "always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one"}
       ],
       "returns_to": {"activity": "intake", "with": "the research report, the ADR and the new work items it implies, without being asked; nothing ships"},
-      "work_record": {"artifact": "research-report"},
+      "work_record": {"artifact": "issue"},
       "records": [
+        {"artifact": "issue", "action": "create", "note": "the spike, then the new work items it implies, always"},
         {"artifact": "adr", "action": "create", "note": "always"},
         {"artifact": "sdd", "action": "update", "note": "a design section, when the answer changes the design"},
-        {"artifact": "research-report", "action": "create", "note": "always: the question, sources and findings"},
-        {"artifact": "issue", "action": "create", "note": "the new work items, always"}
+        {"artifact": "research-report", "action": "create", "note": "always: the question, sources and findings"}
       ]
     },
     {
       "id": "hotfix",
       "name": "Hotfix",
       "standard_term": "Hotfix (Git flow); an emergency change (ITIL)",
-      "summary": "ship first, postmortem, backfilled ECR",
+      "summary": "repair, test and review fast, ship, then postmortem and backfilled ECR",
       "default_risk_tier": "R2",
       "route": [
         {"activity": "fix", "depth": "full", "does": "the smallest safe repair"},
         {"activity": "test", "depth": "full", "does": "smoke tests"},
+        {"activity": "review", "depth": "full", "does": "expedited: the repair, its blast radius and rollback"},
         {"activity": "release", "depth": "full", "does": "hotfix release"},
         {"activity": "run-postmortem", "depth": "full"}
       ],
       "returns_to": {"activity": "intake", "with": "the backfilled ECR and follow-ups"},
-      "work_record": {"artifact": "pr", "note": "until the ECR is backfilled, which then takes over"},
+      "work_record": {"artifact": "issue", "note": "opened by `fix`, where a hotfix starts"},
       "records": [
-        {"artifact": "pr", "action": "create", "note": "the hotfix"},
+        {"artifact": "issue", "action": "create", "note": "the hotfix"},
+        {"artifact": "pr", "action": "create", "note": "the repair, linked from the issue"},
         {"artifact": "release-note", "action": "create"},
         {"artifact": "postmortem", "action": "create"},
         {"artifact": "ecr", "action": "create", "note": "backfilled"}

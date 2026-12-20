@@ -49,7 +49,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** I want to build an app where nutritionists track their clients' progress between visits.
 >
-> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. I opened `docs/product/prd.md` with the route line `Route: epic — intake ✓ → define ▸ → plan`; `plan` moves it to the project plan. Continue to `define`, or change something?
+> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. I opened the epic's issue, `docs/issues/meal-planner.md`, with the route line `Route: epic — intake ✓ → define ▸ → plan`; the PRD and project plan will be linked from it. Continue to `define`, or change something?
 >
 > **You:** Continue.
 >
@@ -161,9 +161,9 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** Our webhook consumer processes some events twice after a restart. Can we dedupe across workers? Spend no more than a day.
 >
-> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? I opened the research report, `docs/research/webhook-dedupe.md`, with its route line. Continue to `analyze`?
+> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? I opened the spike's issue, `docs/issues/webhook-dedupe.md`, with its route line ending `→ intake`. Continue to `analyze`?
 >
-> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`, its route line at `design ▸ proposed`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
+> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`, linked from the spike's issue, whose route line reads `design ▸ proposed`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
 
 </details>
 
@@ -201,7 +201,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Checkout is returning 500s" | `run-incident-response` | Incident record in the incident tool | Service restored, or an escalation |
-| 2 | "Ship the hotfix" | `fix`, `test` (smoke tests), `release` | Hotfix pull request and release | A verified hotfix release |
+| 2 | "Ship the hotfix" | `fix`, `test` (smoke tests), `review`, `release` | The hotfix issue, its pull request and the release | A reviewed, verified hotfix release |
 | 3 | "Run the postmortem" | `run-postmortem` | Postmortem in the operations or documentation home | Accepted causes and actions |
 | 4 | — | `intake` | The backfilled ECR and follow-up work items | Each follow-up's own route |
 

@@ -28,13 +28,8 @@ A delivery lead, developer or agent who was not in the conversation must be able
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of an epic: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
-
 ```markdown
 # <Product> project plan
-
-Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ✓ → design ▸ proposed → plan
-Profile: web app and API (frontend, backend); all areas; TypeScript, PostgreSQL
 
 - **Status:** proposed | accepted
 - **Owner:**
@@ -66,9 +61,6 @@ Scope changes to milestones, with date and reason.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
-
-## Expertise by step
-One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 A ticket points at its sources instead of restating them: the [SRS](srs.md) IDs it implements, the [software design description](sdd.md) sections it follows and the [design spec](design-spec.md) screens it builds. A ticket that cannot name its sources is not ready.

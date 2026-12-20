@@ -10,7 +10,7 @@ A research report answers a bounded question and supports a decision. It owns th
 | Absorbs | Option comparison, probe results, source review, technology spikes |
 | Default home | Engineering workspace; application repository `docs/research/` when the project has no engineering workspace, or when the report is durable project knowledge and that home is authorized |
 | Status | Question, recommendation proposed, decision requested, accepted |
-| Written by | `research`; opened by `intake` as a spike's work record |
+| Written by | `research`, or `analyze` for a spike, which links it from the spike's issue |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). The report is complete when a reader can find the question, the recommendation, the strongest evidence, the alternatives and the remaining decision without reading the raw probe.
 
@@ -27,13 +27,8 @@ A decision owner must be able to answer:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of a spike: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
-
 ```markdown
 # Question
-
-Route: spike — intake ✓ → analyze ▸ → design
-Profile: browser page (frontend); data from an external API; TypeScript
 
 ## Recommendation
 The recommended option, its confidence, and what would change it.
@@ -56,9 +51,6 @@ Primary sources, runnable evidence, and the ECR if work follows.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
-
-## Expertise by step
-One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

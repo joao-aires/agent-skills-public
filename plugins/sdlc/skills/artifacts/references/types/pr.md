@@ -27,14 +27,9 @@ A reviewer must be able to answer:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of a hotfix, until its ECR is backfilled: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
-
 Use the repository's existing contribution template where present. If none exists, use this structure:
 
 ```markdown
-Route: hotfix — fix ✓ → test ▸ → release → run-postmortem
-Profile: API service (backend); API; Go, PostgreSQL
-
 ## Why
 The problem and the linked intent (ECR, issue or product brief).
 
@@ -51,9 +46,6 @@ limits. Evidence must be at the current head.
 
 ## Release and risk
 Migration, compatibility, observability, recovery, rollout, and remaining risk.
-
-## Expertise by step
-One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

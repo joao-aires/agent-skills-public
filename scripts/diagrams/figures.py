@@ -770,8 +770,8 @@ SCENARIOS = {
         'Monitoring raises an incident. Service is restored first, with a hotfix; the postmortem then '
         'sends the backfilled record and its follow-ups through intake.',
         [('maintenance', 'alert', 'signal'), ('maintenance', 'run-incident-response', 'incident record'),
-         ('implementation', 'fix', 'hotfix PR'), ('testing', 'test', 'smoke tests'),
-         ('deployment', 'release', 'hotfix release'), ('maintenance', 'run-postmortem', 'postmortem'),
+         ('implementation', 'fix', 'hotfix issue and PR'), ('testing', 'test', 'smoke tests'),
+         ('implementation', 'review', 'expedited review'), ('deployment', 'release', 'hotfix release'), ('maintenance', 'run-postmortem', 'postmortem'),
          ('planning', 'intake', 'backfilled ECR, follow-ups')], []),
     'scenario-security-advisory': (
         'Security advisory', ('chore',),
@@ -794,7 +794,7 @@ SCENARIOS = {
         'Spike', ('spike',),
         'A question that needs research or a decision before the work can be sized. The spike always ends '
         'with a research report, an ADR and new work items for intake, without being asked; nothing ships.',
-        [('planning', 'intake', 'spike, question and time box'), ('requirements', 'analyze', 'light: question, options, sources'),
+        [('planning', 'intake', 'spike issue, question, time box'), ('requirements', 'analyze', 'light: question, options, sources'),
          ('design', 'design', 'research report and ADR'), ('planning', 'intake', 'new work items')], []),
 }
 

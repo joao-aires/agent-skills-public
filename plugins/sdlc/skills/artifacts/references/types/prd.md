@@ -28,13 +28,8 @@ A product or engineering reader must be able to answer:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of an epic until `plan` writes the project plan: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
-
 ```markdown
 # Product outcome
-
-Route: epic — intake ✓ → define ▸ proposed → plan
-Profile: new product; components not chosen yet
 
 ## Problem and audience
 Who is affected, what is costly or missing today, and the evidence.
@@ -59,9 +54,6 @@ Research, strategy, roadmap, related briefs and any ECR that carries the work.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
-
-## Expertise by step
-One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

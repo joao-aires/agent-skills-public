@@ -29,7 +29,7 @@
 <text x="768.5" y="144.5" class="bg" font-size="13" font-weight="700" text-anchor="middle">4</text>
 <text x="34" y="430" class="mu" font-size="13" font-weight="700" text-anchor="middle">1</text>
 <text x="50" y="430" class="tx" font-size="13" font-weight="700" text-anchor="start">intake</text>
-<text x="112.7" y="430" class="mu" font-size="13" font-weight="400" text-anchor="start">spike, question and time box</text>
+<text x="112.7" y="430" class="mu" font-size="13" font-weight="400" text-anchor="start">spike issue, question, time box</text>
 <text x="34" y="452" class="mu" font-size="13" font-weight="700" text-anchor="middle">2</text>
 <text x="50" y="452" class="tx" font-size="13" font-weight="700" text-anchor="start">analyze</text>
 <text x="112.7" y="452" class="mu" font-size="13" font-weight="400" text-anchor="start">light: question, options, sources</text>

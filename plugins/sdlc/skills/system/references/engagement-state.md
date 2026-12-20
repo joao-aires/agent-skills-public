@@ -19,7 +19,7 @@ Do not use it for a one-shot question or a small fix. The route line of the [wor
 
 ## State block
 
-Keep it in the [work record](transitions.md#the-work-record), under its route line: the record its [work type](work-types.md) names for one piece of work, and the project plan for project-level work such as a new product writing its standing documents milestone by milestone (the PRD until `plan` has written the plan). A new session reads the work record first, resumes from its focus and keeps it current at each transition.
+Keep it in the [work record](transitions.md#the-work-record), under its route line: the record its [work type](work-types.md) names. For project-level work, such as a new product writing its standing documents milestone by milestone, that is the epic's issue. A new session reads the work record first, resumes from its focus and keeps it current at each transition.
 
 ```markdown
 ## Engagement state
@@ -57,7 +57,7 @@ Focus: frontend saved-searches design. Backend contract accepted; AI not affecte
 3. **Returning is a reopen, not a reset.** Check what evidence changed and which dependent decisions must be revisited.
 4. **Parallel phases are allowed.** Requirements and design, or frontend and backend design, can be active together. Each thread has its own stopping point and artifact.
 5. **Transitions are announcements, not gates.** "Moving from design to implementation preparation" is a state change. It needs the user's answer when [asking before moving on](transitions.md#ask-before-moving-on), and no other ceremony.
-6. **An epic plans in waves.** For an epic, the project plan's state block names the milestone in focus and where it is in its loop (`analyze`, `design`, then `plan` for readiness and tickets); each ticket cut from it becomes its own thread through `intake`. While [`deliver`](../../deliver/SKILL.md) runs the tickets, the focus names the milestone, the step and what it waits on, such as "delivering M1, step 3, waiting on T7"; ticket status stays in the tracker.
+6. **An epic plans in waves.** For an epic, the state block in the epic's issue names the milestone in focus and where it is in its loop (`analyze`, `design`, then `plan` for readiness and tickets); each ticket cut from it becomes its own thread through `intake`. While [`deliver`](../../deliver/SKILL.md) runs the tickets, the focus names the milestone, the step and what it waits on, such as "delivering M1, step 3, waiting on T7"; ticket status stays in the tracker.
 7. **Side topics are classified.** In-scope aside, blocking decision, new activity or out of scope. Park nonblocking asides with a return point.
 8. **Static labels are not runtime state.** A skill's `phase` says where it primarily belongs; the engagement state says what is happening now.
 9. **One thread does not silently change another.** If a frontend decision changes the API contract, reopen the backend/seam thread explicitly.

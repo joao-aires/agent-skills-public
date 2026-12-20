@@ -47,9 +47,9 @@ Once `intake` has stated a route, the route is the plan for that piece of work. 
 
 ## The work record
 
-Every piece of work that `intake` routes has one **work record**: the one record, among those its work type creates, that holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature or improvement, the issue for a bug or a chore, the research report for a spike, the project plan for an epic, the pull request for a hotfix until its ECR is backfilled, and the incident record for an incident. Each ticket that [`deliver`](../../deliver/SKILL.md) runs has its own issue as its work record.
+Every piece of work that `intake` routes has one **work record**: the work item itself, which holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature or improvement, the incident record for an incident, and an issue for everything else: an epic, a bug, a chore, a spike, a hotfix and each ticket that [`deliver`](../../deliver/SKILL.md) runs. The documents the steps write, such as the PRD, the project plan or a research report, are linked from it and stay with the activities that own them.
 
-It is not an extra document. It is a record the work writes anyway, created in its [home](../../artifacts/references/homes.md) by `intake` before the first step starts. Every type has a file home in the repository when no tracker or workspace is configured, so the state never lives only in the conversation.
+It is not an extra document. It is the work item the work has anyway, created in its [home](../../artifacts/references/homes.md) by the route's first step before any other work: `intake`, or `fix` for a hotfix and `run-incident-response` for an incident, which start without it. Every type has a file home in the repository when no tracker or workspace is configured, so the state never lives only in the conversation.
 
 Its state is one line, directly under its title:
 
@@ -61,11 +61,12 @@ Route: feature — intake ✓ → analyze ✓ → design ▸ proposed → implem
 - `▸` marks the current step. After it, `proposed` means a [`check` step](#how-each-step-stops) has shown its output and waits for the user's answer, and `blocked: …` names what it waits on.
 - A light check made inside another step reads `(checked)`, such as `analyze (checked)`. Steps repeated for each milestone carry its name, such as `M1: analyze ✓`.
 - The steps and depths are copied from the work type's route. `intake` does not lighten a full step on its own judgment: work that looks smaller than its type is reclassified, out loud, to the type that fits.
+- A route that hands its results back to `intake`, such as a spike's new work items or an incident's follow-ups, ends with `→ intake`. That step is the next one: the results enter there, never straight into `implement` or `fix`.
 - A route whose last step is done ends with `— closed`.
 
 Under the route line, a `Profile:` line states what the work is about, in plain words: the components and their software types, the areas it touches and the stack, such as `Profile: browser page (frontend); interface; TypeScript, tsc`. `intake` writes it from the request and the repository, and any step corrects it when the work shows more. It records facts about the work, not skills: each step builds its [expertise search](composition.md#search-expertise-per-section) from it, and adds what the search found under `## Expertise by step`.
 
-Each step reads the lines before its work and updates the route line at its stop, together with the sections of the record it owns. The phase is not written: it follows from the current activity. A tracker status, the pull request and the conversation show this state and do not replace it; when they disagree, the work record is right and the others are updated. For an epic, the PRD carries the line until `plan` writes the project plan, which then carries it with the milestone in focus.
+Each step reads the lines before its work and updates the route line at its stop, together with the sections of the record it owns. The phase is not written: it follows from the current activity. A tracker status, the pull request and the conversation show this state and do not replace it; when they disagree, the work record is right and the others are updated. For an epic, the epic's issue carries the line with the milestone in focus, and the project plan keeps the milestone status and ticket index.
 
 ## Parallel threads
 

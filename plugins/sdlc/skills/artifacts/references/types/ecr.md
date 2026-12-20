@@ -29,7 +29,7 @@ A change participant or reviewer must be able to answer:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of a feature or improvement, and of a hotfix once backfilled: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of a feature or improvement: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
 
 ### Full or compact
 

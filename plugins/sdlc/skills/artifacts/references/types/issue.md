@@ -10,7 +10,7 @@ An issue is intended work for someone who needs to pick it up without the origin
 | Absorbs | Acceptance checklist, dependencies and blockers, verification expectation, idea items before they are actionable |
 | Default home | Configured tracker; application repository `docs/issues/` when the project has no tracker, otherwise only when explicitly agreed |
 | Status | Ready, in progress, blocked, done, cancelled |
-| Written by | `intake` as the work record of a bug or a chore, or `plan` or `analyze`; updated by the activity doing the work |
+| Written by | `intake` as the work record of an epic, a bug, a chore or a spike, `fix` for a hotfix, or `plan` or `analyze`; updated by the activity doing the work |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). An issue is complete when a reader can pick it up without opening the ECR and still know what to do, what not to do, how success is observed and where the evidence lives.
 
@@ -28,7 +28,7 @@ An implementer must be able to answer without opening the ECR:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of a bug, a chore and each ticket `deliver` runs: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+This record is the [work record](../../../system/references/transitions.md#the-work-record) of an epic, a bug, a chore, a spike, a hotfix and each ticket `deliver` runs: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it. The issue of an epic or a spike stays short: the goal, links to the documents its steps write (the PRD and project plan, or the research report and ADR) and the work items it raises.
 
 Use this body when the work is ready or nearly ready to pick up. Adapt the headings to the tracker without dropping the content.
 

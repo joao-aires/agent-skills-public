@@ -45,6 +45,8 @@ Read [system](../system/SKILL.md) for scope and authority, and [review findings]
 | R2 | Both axes, independent, with callers and consumers of changed contracts traced and the [security diff review](../run-security-review/references/security-diff-review.md) when the change touches access, data or trust |
 | R3 | Everything for R2, the security diff review always, and an explicit note that merge needs human approval pinned to this head revision |
 
+A hotfix keeps its tier and is reviewed first, not less: put the repair, its blast radius and its rollback first in the findings, and turn whatever can wait into follow-up work through `intake` rather than a blocker.
+
 ## Keep the review independent
 
 The review must come from a context that did not write the change: a delegate dispatched with the diff range, the spec and the standards, or a fresh context the client allows. Rereading your own change, or a second pass in the same context, is not independent; when that is all the host allows, do it, label it "self-review" and say what it cannot catch. Read [dispatch](../system/references/dispatch.md) for starting a review delegate and degrading when the host limits nesting.
