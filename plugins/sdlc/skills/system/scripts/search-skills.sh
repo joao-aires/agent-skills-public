@@ -14,7 +14,10 @@
 # Plain POSIX sh, find and awk: no other runtime is needed.
 
 count=8
-if [ "$1" = "-n" ]; then count=$2; shift 2; fi
+if [ "$1" = "-n" ]; then
+  case $2 in ''|*[!0-9]*|0) echo "search-skills.sh: -n needs a positive number" >&2; exit 2 ;; esac
+  count=$2; shift 2
+fi
 if [ $# -eq 0 ]; then
   echo "usage: sh search-skills.sh [-n COUNT] WORDS..." >&2
   exit 2
@@ -39,7 +42,8 @@ roots="$roots:$HOME/.pi/agent/skills"
 list_files() {
   old_ifs=$IFS; IFS=:
   for root in $roots; do
-    [ -d "$root" ] && find "$root" -maxdepth 6 -name SKILL.md -path '*/skills/*' 2>/dev/null
+    # -L follows linked skill folders; depth 8 reaches <cache>/<marketplace>/<plugin>/<version>/skills/<name>.
+    [ -d "$root" ] && find -L "$root" -maxdepth 8 -name SKILL.md -path '*/skills/*' 2>/dev/null
   done
   IFS=$old_ifs
 }

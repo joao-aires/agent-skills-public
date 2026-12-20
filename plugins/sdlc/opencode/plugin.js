@@ -22,7 +22,7 @@ const block = (all, tag) => {
 const read = () => {
   if (cached === undefined) {
     // The text names the skill search script by a placeholder; give it this install's path.
-    try { cached = fs.readFileSync(TEXT_PATH, 'utf8').replaceAll('{{SKILL_SEARCH}}', path.resolve(here, '../skills/system/scripts/search-skills.sh')); } catch { cached = null; }
+    try { cached = fs.readFileSync(TEXT_PATH, 'utf8').split('{{SKILL_SEARCH}}').join(path.resolve(here, '../skills/system/scripts/search-skills.sh')); } catch { cached = null; }
   }
   return cached;
 };

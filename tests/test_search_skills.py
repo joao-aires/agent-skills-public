@@ -55,5 +55,20 @@ class SearchSkillsTests(unittest.TestCase):
         self.assertTrue(self.search('kubernetes').startswith('No installed skill matches'))
 
 
+    def test_follows_linked_skill_folders(self):
+        target = self.base / 'elsewhere'
+        skill(target, 'kit', 'kubernetes-operations', 'Kubernetes rollout and probes. Use when a cluster change is made.')
+        home_skills = self.base / 'no-home/.claude/skills'
+        home_skills.mkdir(parents=True)
+        (home_skills / 'kubernetes-operations').symlink_to(target / 'kit/skills/kubernetes-operations')
+        self.assertIn('kubernetes-operations  [skills folder]', self.search('kubernetes', 'rollout'))
+
+    def test_rejects_a_bad_count(self):
+        env = {**os.environ, 'HOME': str(self.base / 'no-home')}
+        run = subprocess.run(['sh', str(self.script), '-n', '0', 'popup'], cwd=self.base, env=env,
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 2)
+
+
 if __name__ == '__main__':
     unittest.main()

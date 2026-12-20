@@ -57,7 +57,7 @@ class SessionBootstrapTests(unittest.TestCase):
         self.assertIn('{{SKILL_SEARCH}}', block('conditor-session', resolved=False))
         out = run_hook(CLAUDE_PLUGIN_ROOT=str(SDLC))
         self.assertNotIn('{{SKILL_SEARCH}}', out)
-        self.assertIn(f'sh {SEARCH} ', out)
+        self.assertIn(f'sh "{SEARCH}" ', out)
         self.assertTrue(SEARCH.is_file())
         for adapter in ('opencode/plugin.js', 'pi/extension.ts'):
             source = (SDLC / adapter).read_text()
