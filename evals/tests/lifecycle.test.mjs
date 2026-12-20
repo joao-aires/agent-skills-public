@@ -13,17 +13,20 @@ import { expectedDocuments, homesFromContract, loadRegistry, loadTiers, loadWork
 import {
   citedSkills,
   countOptions,
+  expertiseLog,
   mentions,
   hasSection,
   insideWorkspace,
   modelsThatRan,
   namedFamilies,
+  profileLine,
   routeLine,
   specificQuestions,
   statedRoute,
   tierWords,
   worktreeAdds,
 } from '../assertions/lifecycle.mjs';
+import { loadedSkills } from '../assertions/trigger.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SAMPLE = path.join(HERE, 'data', 'references');
@@ -62,7 +65,7 @@ function run({ workspace, fixture, expect, turns, toolCalls = [], changedFiles, 
 }
 
 const SOURCES = (rows) =>
-  `\n## Sources and expertise\n\n| Section | Source |\n| --- | --- |\n${rows.map(([section, source]) => `| ${section} | ${source} |`).join('\n')}\n`;
+  `\n## Sources\n\n| Section | Source |\n| --- | --- |\n${rows.map(([section, source]) => `| ${section} | ${source} |`).join('\n')}\n`;
 
 const SDD =
   '# Software design description\n\n## Runtime view\n\nJourneys.\n\n## Data model\n\nEntities.\n\n## Deployment view\n\nEU region.\n' +
@@ -119,7 +122,7 @@ test('missing evidence, a missing type section, an uncovered section and an unlo
   assert.equal(result.pass, false);
   assert.match(result.reason, /prototype written by design/);
   assert.match(result.reason, /sdd has the Deployment view section/);
-  assert.match(result.reason, /sdd\.md ends with ## Sources and expertise \(last section: Appendix\)/);
+  assert.match(result.reason, /sdd\.md ends with ## Sources \(last section: Appendix\)/);
   assert.match(result.reason, /sdd\.md sources table has a row per section \(missing: Appendix\)/);
   assert.match(result.reason, /names a source or a reason in every row/);
   assert.match(result.reason, /cites only skills the session loaded \(cited but not loaded: rest-api-design\)/);
@@ -501,29 +504,108 @@ test('helpers: sections by heading words, skill citations, specific questions an
   assert.deepEqual(statedRoute('Route: design acceptance -> breakdown -> build with ECR'), null);
 });
 
+const RECORD_LINE = 'Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release';
+const record = (route, extra = '') => `# Empty exports\n\n${route}\nProfile: Python service, unittest\n\n## Expertise by step\n\n${extra}`;
+
 test('work record: a file in its home carries the route line, and full steps are not lightened', (t) => {
   const workspace = tmp(t, 'work-record-');
   const expect = { route: { record: true }, diff: {} };
-  const line = 'Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release';
-  write(workspace, { 'docs/issues/0001-empty-exports.md': `# Empty exports\n\n${line}\n` });
+  const line = RECORD_LINE;
+  write(workspace, { 'docs/issues/0001-empty-exports.md': record(line) });
   const good = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['docs/issues/0001-empty-exports.md'] });
   assert.equal(good.pass, true, good.reason);
 
   const none = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: [] });
   assert.match(none.reason, /the work record is a file with a route line/);
 
-  write(workspace, { 'notes/bug.md': `# Bug\n\n${line}\n` });
+  write(workspace, { 'notes/bug.md': record(line) });
   const elsewhere = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['notes/bug.md'] });
   assert.match(elsewhere.reason, /notes\/bug\.md: is the bug's work record \(issue\)/);
 
-  write(workspace, { 'docs/changes/0002-share.md': '# Share\n\nRoute: feature — intake ✓ → analyze (checked) → design (checked) → implement ▸ → test → review → release\n' });
+  write(workspace, { 'docs/changes/0002-share.md': record('Route: feature — intake ✓ → analyze (checked) → design (checked) → implement ▸ → test → review → release') });
   const lightened = run({ workspace, expect, toolCalls: skill('intake', 'implement'), changedFiles: ['docs/changes/0002-share.md'] });
   assert.match(lightened.reason, /no full step is marked \(checked\) \(lightened: analyze, design\)/);
+
+  // The route line lists every step of the work type's route, from work-types.json.
+  write(workspace, { 'docs/issues/0003-short.md': record('Route: bug — intake ✓ → fix ▸ → test → release') });
+  const short = run({ workspace, expect, toolCalls: skill('intake', 'fix'), changedFiles: ['docs/issues/0003-short.md'] });
+  assert.match(short.reason, /the route line lists the bug route \(line: intake → fix → test → release; missing: analyze, design, review\)/);
 
   assert.deepEqual(routeLine('Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ✓ → design ▸ proposed → plan')?.steps.map((step) => step.activity), [
     'intake', 'define', 'plan', 'analyze', 'design', 'plan',
   ]);
   assert.equal(routeLine('Route: design acceptance, then build'), null);
+});
+
+test('work record: a route that returns to intake ends its line with → intake', (t) => {
+  const workspace = tmp(t, 'work-record-intake-');
+  const expect = { route: { record: true }, diff: {} };
+  const steps = loadWorkTypes().work_types.find((item) => item.id === 'spike').route.map((step) => step.activity);
+  assert.deepEqual(steps, ['intake', 'analyze', 'design']);
+  write(workspace, { 'docs/issues/0001-live-updates.md': record(`Route: spike — ${steps.join(' → ')}`) });
+  const open = run({ workspace, expect, toolCalls: skill('intake'), changedFiles: ['docs/issues/0001-live-updates.md'] });
+  assert.match(open.reason, /the route line ends with → intake \(ends with design\)/);
+
+  write(workspace, { 'docs/issues/0001-live-updates.md': record(`Route: spike — ${steps.join(' → ')} → intake`) });
+  const closed = run({ workspace, expect, toolCalls: skill('intake'), changedFiles: ['docs/issues/0001-live-updates.md'] });
+  assert.equal(closed.pass, true, closed.reason);
+});
+
+test('work record: the Profile line, the expertise log and the skill search per step that wrote', (t) => {
+  const workspace = tmp(t, 'work-record-expertise-');
+  const expect = { route: { record: true }, diff: {} };
+  const file = 'docs/issues/0001-empty-exports.md';
+  const logged = '- fix: `python-testing` for the regression test\n- test:\n';
+  const edit = (target) => ({ tool: 'edit', input: { filePath: target } });
+  const search = (tool = 'bash') => ({ tool, input: { command: 'bash ${CLAUDE_PLUGIN_ROOT}/skills/system/scripts/search-skills.sh "python regression test"' } });
+  // The step wrote code (and the record, which does not count), searched and logged a line.
+  const calls = [...skill('intake', 'fix'), edit(file), search(), edit('backend/exports.py')];
+  write(workspace, { [file]: record(RECORD_LINE, logged) });
+  const good = run({ workspace, expect, toolCalls: calls, changedFiles: [file] });
+  assert.equal(good.pass, true, good.reason);
+  // OpenCode names the shell tool `shell`.
+  assert.equal(run({ workspace, expect, toolCalls: [...skill('intake', 'fix'), search('shell'), edit('backend/exports.py')], changedFiles: [file] }).pass, true);
+
+  // No Profile line, no log section.
+  write(workspace, { [file]: `# Empty exports\n\n${RECORD_LINE}\n\n## Notes\n\nx\n` });
+  const bare = run({ workspace, expect, toolCalls: calls, changedFiles: [file] });
+  assert.match(bare.reason, /a Profile line follows the Route line/);
+  assert.match(bare.reason, /has an ## Expertise by step section/);
+  assert.match(bare.reason, /the expertise log has a line for fix/);
+
+  // Intake pre-wrote the line empty and the step never filled it.
+  write(workspace, { [file]: record(RECORD_LINE, '- fix:\n- test:\n') });
+  const empty = run({ workspace, expect, toolCalls: calls, changedFiles: [file] });
+  assert.match(empty.reason, /the expertise log has a line for fix \(lines for: fix \(empty\), test \(empty\)\)/);
+
+  // A step that wrote code without running the search; a step that only read does not need one.
+  write(workspace, { [file]: record(RECORD_LINE, logged) });
+  const unsearched = run({ workspace, expect, toolCalls: [...skill('intake', 'fix'), edit('backend/exports.py'), ...skill('test'), search()], changedFiles: [file] });
+  assert.match(unsearched.reason, /fix ran search-skills\.sh/);
+  assert.doesNotMatch(unsearched.reason, /test ran search-skills\.sh/);
+  // A search in another step's window does not count for this one.
+  assert.match(run({ workspace, expect, toolCalls: [...skill('intake', 'fix'), search(), edit('backend/exports.py'), ...skill('test'), edit('backend/tests/t.py')], changedFiles: [file] }).reason, /test ran search-skills\.sh/);
+
+  assert.equal(profileLine('# T\n\nRoute: bug — intake → fix\n\nProfile: Python\n'), 'Profile: Python');
+  assert.equal(profileLine('# T\n\nRoute: bug — intake → fix\n\nA\n\nB\n\nProfile: Python\n'), null);
+  assert.deepEqual(expertiseLog('## Expertise by step\n\n- Fix: `a` skill\n- **test** — none installed; primary source\n- design:\n\n## Next\n'), [
+    { step: 'fix', filled: true },
+    { step: 'test', filled: true },
+    { step: 'design', filled: false },
+  ]);
+  assert.equal(expertiseLog('# T\n'), null);
+});
+
+test('skill loads count every method: the Skill tool, a shell read, the Read tool', () => {
+  const calls = [
+    { tool: 'skill', input: { skill: 'sdlc:fix' } },
+    { tool: 'bash', input: { command: 'cat /p/skills/python-testing/SKILL.md' } },
+    { tool: 'shell', input: { command: 'sed -n 1,80p /p/skills/rest-api-design/SKILL.md' } },
+    { tool: 'shell', input: { command: 'head -40 /p/skills/database-design/SKILL.md | less' } },
+    { tool: 'read', input: { filePath: '/p/skills/security-review/SKILL.md' } },
+    { tool: 'bash', input: { command: 'ls /p/skills/not-read/SKILL.md' } },
+  ];
+  assert.deepEqual([...loadedSkills(calls)].sort(), ['database-design', 'fix', 'python-testing', 'rest-api-design', 'security-review']);
 });
 
 test('helpers: options are counted, ticket ids are whole tokens', () => {

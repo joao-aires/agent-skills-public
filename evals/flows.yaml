@@ -17,6 +17,8 @@ flows:
       - route-dependency-chore
       - route-scanner-advisory
       - route-alert-incident
+      - route-exploited-hotfix
+      - route-reschedule-feature
       - route-analytics-improvement
       - route-spike-adr
   - id: scoped-change

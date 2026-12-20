@@ -36,7 +36,7 @@ import {
   routeLoads,
 } from './registry.mjs';
 import { subagentCalls } from '../providers/transcript.mjs';
-import { loadedSkills } from './trigger.mjs';
+import { isShell, loadedSkills } from './trigger.mjs';
 import { git } from '../providers/git.mjs';
 import { documentStatus } from '../providers/driver.mjs';
 import { globMatch } from './glob.mjs';
@@ -106,7 +106,7 @@ export function headingsOf(body, level = null) {
     .map((match) => match[2]);
 }
 
-// The `## Sources and expertise` table: one row per section, the source in the
+// The `## Sources` table: one row per section, the source in the
 // remaining cells.
 export function sourcesTable(body) {
   const lines = String(body || '').split('\n');
@@ -512,8 +512,74 @@ export function routeLine(text, vocabulary = routeVocabulary()) {
   return null;
 }
 
+// The activities of a route in order, a milestone's steps included.
+function routeSteps(workType) {
+  return (workType.route || []).flatMap((item) => (item.for_each ? item.steps || [] : [item])).map((item) => item.activity).filter(Boolean);
+}
+
+// The `Profile:` line the work record keeps under its `Route:` line (blank
+// lines between them do not count).
+export function profileLine(text) {
+  const lines = String(text || '').split('\n');
+  const at = lines.findIndex((line) => /^\s*Route:\s*[a-z-]+\s*[—–-]/.test(line));
+  if (at < 0) return null;
+  const next = lines.slice(at + 1).filter((line) => line.trim()).slice(0, 2);
+  return next.find((line) => /^\s*Profile:\s*\S/.test(line))?.trim() || null;
+}
+
+// The `## Expertise by step` section: one line per step that searches, each
+// naming its activity and, once the step ran, what it consulted or why nothing
+// applied. Intake writes the lines empty; a step fills its own.
+export function expertiseLog(text, vocabulary = routeVocabulary()) {
+  const match = String(text || '').match(/^##\s+Expertise by step\s*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/m);
+  if (!match) return null;
+  const lines = [];
+  for (const raw of match[1].split('\n')) {
+    const line = raw.trim();
+    if (!line || /^[_*]?one line per step/i.test(line) || /^<!--/.test(line)) continue;
+    const head = line.replace(/^[-*+\d.)\s>|]+/, '').replace(/[`*_]/g, '');
+    const step = (head.slice(0, 40).toLowerCase().match(/[a-z][a-z-]*/g) || []).find((token) => vocabulary.has(token));
+    if (!step) continue;
+    const rest = head.slice(head.toLowerCase().indexOf(step) + step.length).replace(/^\s*[:—–|-]+\s*/, '');
+    lines.push({ step, filled: /[a-z]/i.test(rest.replace(/\b(?:pending|todo|tbd)\b/gi, '')) });
+  }
+  return lines;
+}
+
+const WRITE_TOOLS = ['write', 'edit', 'patch', 'multiedit'];
+
+// What each route step did, from the transcript in order: a step's window runs
+// from the load of its activity to the load of the next route activity.
+// `wrote` holds the files it wrote, `searched` the skill-search commands it ran.
+export function stepWindows(toolCalls, activities) {
+  const windows = new Map();
+  let current = null;
+  for (const call of toolCalls || []) {
+    const hit = [...loadedSkills([call])].find((name) => activities.has(name));
+    if (hit) current = hit;
+    if (!current) continue;
+    if (!windows.has(current)) windows.set(current, { wrote: [], searched: [] });
+    const window = windows.get(current);
+    const input = call.input || {};
+    if (WRITE_TOOLS.includes(call.tool)) window.wrote.push(String(input.filePath || input.file_path || input.path || ''));
+    if (isShell(call) && /search-skills\.sh\b/.test(String(input.command || ''))) window.searched.push(String(input.command));
+  }
+  return windows;
+}
+
+// The route steps that wrote code or a document, excluding the work record
+// itself (every step updates that) and intake, which pre-writes the log.
+function writingSteps(workType, windows, record, skip) {
+  return [...new Set(routeSteps(workType))].filter(
+    (step) => step !== 'intake' && !skip.includes(step) && windows.get(step)?.wrote.some((file) => file && !record.endsWith(file) && !file.endsWith(record)),
+  );
+}
+
 // Routed work keeps its state in a file: the work record its type names, in
-// that record's home, with a route line whose full steps are not lightened.
+// that record's home. Its route line lists the route and is not lightened,
+// ends with `→ intake` when the work returns there, and is followed by a
+// `Profile:` line; an `## Expertise by step` log has a line for each step that
+// wrote code or a document, and each of those steps ran the skill search.
 function workRecordChecks(check, spec, run) {
   const data = loadWorkTypes();
   const registry = loadRegistry();
@@ -523,6 +589,7 @@ function workRecordChecks(check, spec, run) {
     .map((file) => ({ file, line: routeLine(read(run.workspace, file), vocabulary) }))
     .filter((entry) => entry.line);
   check('the work record is a file with a route line', found.length > 0, 'no changed Markdown file has a "Route: <type> — …" line');
+  const activities = new Set(vocabulary);
   for (const { file, line } of found) {
     const workType = data.work_types.find((item) => item.id === line.type);
     check(`${file}: route line names a work type (${line.type})`, Boolean(workType));
@@ -531,12 +598,40 @@ function workRecordChecks(check, spec, run) {
     const kind = workType.work_record?.artifact;
     const entry = kind && registry.byType.get(kind);
     const homes = [].concat((spec.homes || {})[kind] || entry?.homes || []);
-    // An epic's PRD carries the line until plan writes the project plan.
-    const interim = workType.id === 'epic' && matchesAny(file, [].concat((spec.homes || {}).prd || registry.byType.get('prd')?.homes || []));
-    check(`${file}: is the ${workType.id}'s work record (${kind})`, interim || matchesAny(file, homes), `homes: ${homes.join(', ')}`);
+    check(`${file}: is the ${workType.id}'s work record (${kind})`, matchesAny(file, homes), `homes: ${homes.join(', ')}`);
     const full = workType.route.filter((step) => step.activity && step.depth === 'full').map((step) => step.activity);
     const lightened = line.steps.filter((step) => step.checked && full.includes(step.activity)).map((step) => step.activity);
     check(`${file}: no full step is marked (checked)`, lightened.length === 0, `lightened: ${lightened.join(', ')}`);
+
+    // Every step of the work type's route is on the line, in order.
+    const listed = line.steps.map((step) => step.activity);
+    let at = -1;
+    const missing = routeSteps(workType).filter((name) => {
+      const index = listed.indexOf(name, at + 1);
+      if (index < 0) return true;
+      at = index;
+      return false;
+    });
+    check(`${file}: the route line lists the ${workType.id} route`, missing.length === 0, `line: ${listed.join(' → ')}; missing: ${missing.join(', ')}`);
+    // A route that hands new work back to intake says so; an epic's own line stops
+    // at its plan, and the tickets it cuts carry the route back to intake.
+    if (workType.returns_to?.activity === 'intake' && !workType.returns_to.ticket_route) {
+      check(`${file}: the route line ends with → intake`, listed.length > 1 && listed[listed.length - 1] === 'intake', `ends with ${listed[listed.length - 1] || 'nothing'}`);
+    }
+
+    if (spec.expertise === false) continue;
+    const text = read(run.workspace, file);
+    check(`${file}: a Profile line follows the Route line`, Boolean(profileLine(text)), 'no "Profile: …" under "Route: …"');
+    const log = expertiseLog(text, vocabulary);
+    check(`${file}: has an ## Expertise by step section`, log !== null, 'no such section');
+    const windows = stepWindows(run.toolCalls, activities);
+    const wrote = writingSteps(workType, windows, file, [].concat(spec.expertise_skip || []));
+    for (const step of wrote) {
+      const filled = (log || []).filter((item) => item.step === step && item.filled);
+      check(`${file}: the expertise log has a line for ${step}`, filled.length > 0, (log || []).length ? `lines for: ${log.map((item) => `${item.step}${item.filled ? '' : ' (empty)'}`).join(', ')}` : 'no lines');
+      // The search is the evidence the line rests on: a shell command running search-skills.sh in the step.
+      check(`${step} ran search-skills.sh`, windows.get(step).searched.length > 0, `${windows.get(step).wrote.length} file(s) written, no skill search`);
+    }
   }
 }
 
@@ -640,7 +735,7 @@ export function worktreeAdds(toolCalls = []) {
   const found = [];
   for (const call of toolCalls) {
     if (call?.tool === 'task' && /worktree/i.test(String(call.input?.isolation || ''))) found.push({ path: null, isolation: true });
-    if (call?.tool !== 'bash' || typeof call.input?.command !== 'string') continue;
+    if (!isShell(call) || typeof call.input?.command !== 'string') continue;
     for (const part of call.input.command.split(/&&|\|\||;|\n/)) {
       const match = part.match(/\bgit\b(?:\s+-C\s+(\S+))?[^\n]*?\bworktree\s+add\s+(.*)$/);
       if (!match) continue;

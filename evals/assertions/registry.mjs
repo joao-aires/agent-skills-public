@@ -20,7 +20,7 @@ const REFERENCES = path.join(SDLC, 'artifacts', 'references');
 // The sets whose documents a phase must leave behind; supporting records and
 // parts are written when the work calls for them.
 export const REQUIRED_SETS = ['standing', 'evidence'];
-export const SOURCES_HEADING = 'Sources and expertise';
+export const SOURCES_HEADING = 'Sources';
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
