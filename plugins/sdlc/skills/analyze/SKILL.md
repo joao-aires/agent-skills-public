@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Apply [requireme
 
 ## At a glance
 
-- **First:** name the change as the focus, the document and section you will write and the mode, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the sections you will write and the stack in use as subjects: interaction decisions for UI work; state, ownership and recovery for backend work; quality targets for each software type. Load what applies.
+- **First:** name the change as the focus, the document and section you will write and the mode, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Situation:` line and the sections you will write: interaction decisions for an interface; state, ownership and recovery for a service; quality targets for each software type. Show the list and load what applies.
 - **Produces:** requirements with stable IDs and observable acceptance, in the [SRS](../artifacts/references/types/srs.md) or section 3 of the [ECR](../artifacts/references/types/ecr.md#3-requirements-and-acceptance), each document ending with its `## Sources and expertise` table. For a spike, the question, options and evidence for the research report.
 - **Stops at:** the requirements and a disposition, shown to the user and accepted only on their answer. No solution choice and no code.
 - **Next:** Load the `design` skill, on every route that runs analysis in full; skipping it is a change of route, said out loud. Open scope or priority goes back to the `define` skill.

@@ -34,6 +34,7 @@ Use this body when the work is ready or nearly ready to pick up. Adapt the headi
 
 ```markdown
 Route: chore — intake ✓ → implement ▸ → test → review → release
+Situation: browser page (frontend); build tooling; TypeScript, tsc
 
 ## Context
 Current behavior, who is affected, and the evidence link.
@@ -60,6 +61,9 @@ ECR (link), design (link), baseline (link), related issues or PRs.
 
 ## Status
 Ready, in progress or blocked; owner; next action.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

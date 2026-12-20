@@ -34,6 +34,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # <Product> project plan
 
 Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ✓ → design ▸ proposed → plan
+Situation: web app and API (frontend, backend); all areas; TypeScript, PostgreSQL
 
 - **Status:** proposed | accepted
 - **Owner:**
@@ -65,6 +66,9 @@ Scope changes to milestones, with date and reason.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 A ticket points at its sources instead of restating them: the [SRS](srs.md) IDs it implements, the [software design description](sdd.md) sections it follows and the [design spec](design-spec.md) screens it builds. A ticket that cannot name its sources is not ready.

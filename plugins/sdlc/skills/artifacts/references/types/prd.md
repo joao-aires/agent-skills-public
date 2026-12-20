@@ -34,6 +34,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # Product outcome
 
 Route: epic — intake ✓ → define ▸ proposed → plan
+Situation: new product; components not chosen yet
 
 ## Problem and audience
 Who is affected, what is costly or missing today, and the evidence.
@@ -58,6 +59,9 @@ Research, strategy, roadmap, related briefs and any ECR that carries the work.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

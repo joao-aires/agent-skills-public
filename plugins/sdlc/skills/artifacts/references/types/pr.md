@@ -33,6 +33,7 @@ Use the repository's existing contribution template where present. If none exist
 
 ```markdown
 Route: hotfix — fix ✓ → test ▸ → release → run-postmortem
+Situation: API service (backend); API; Go, PostgreSQL
 
 ## Why
 The problem and the linked intent (ECR, issue or product brief).
@@ -50,6 +51,9 @@ limits. Evidence must be at the current head.
 
 ## Release and risk
 Migration, compatibility, observability, recovery, rollout, and remaining risk.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

@@ -33,6 +33,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # Question
 
 Route: spike — intake ✓ → analyze ▸ → design
+Situation: browser page (frontend); data from an external API; TypeScript
 
 ## Recommendation
 The recommended option, its confidence, and what would change it.
@@ -55,6 +56,9 @@ Primary sources, runnable evidence, and the ECR if work follows.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

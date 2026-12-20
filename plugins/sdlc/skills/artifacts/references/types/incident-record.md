@@ -34,6 +34,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # <Incident title>
 
 Route: incident — run-incident-response ▸ → run-postmortem
+Situation: API service (backend); infrastructure; Go, Kubernetes
 
 ## Impact and severity
 Customer/user impact, affected services, start/end (UTC), severity and policy source.
@@ -55,6 +56,9 @@ Durable repair, postmortem, runbook/SLO changes and links.
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 ### Status and evidence

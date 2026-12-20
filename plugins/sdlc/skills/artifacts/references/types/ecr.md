@@ -46,7 +46,8 @@ Use a **compact record** only when all are true: local and reversible; one compo
 ```markdown
 # <Change>
 
-Route: bug — intake ✓ → fix ▸ → test → review → release
+Route: feature — intake ✓ → analyze ✓ → design ✓ → implement ▸ → test → review → release
+Situation: web app (frontend, backend); interface, API; TypeScript, React, PostgreSQL
 
 ## Overview
 What changes, for whom, why and the current status.
@@ -64,6 +65,9 @@ affected with the update each needs (or "None affected").
 
 ## Sources and expertise
 One row per section above: the skill or source consulted, or "not applicable" and why.
+
+## Expertise by step
+One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 A compact record is still an ECR. If the change reveals a decision or a boundary, promote it to the full record and reopen the affected sections.
