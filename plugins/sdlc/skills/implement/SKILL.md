@@ -37,7 +37,7 @@ State the slice: what will be true afterward, what must not change and what is e
 
 ## Work in verifiable increments
 
-Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
+Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md).
 
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
 2. **Write the tests with the code.** Add the planned tests for the behavior in the same increment, at the narrowest faithful seam. Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim; add integration or journey tests where the plan crosses a boundary.
@@ -46,17 +46,17 @@ Before adding code, apply the [minimal-change ladder](../system/references/minim
 5. **Refactor in small, behavior-preserving steps.** For an improvement or a refactoring, keep regression checks green after each step, so the change to structure stays separate from any change to behavior.
 6. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
 
-When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
+When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches.
 
 ## Use the client when it exists
 
-When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
+When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks.
 
 ## Run the change, then test and review it
 
 At the end of an increment, start the application locally with the project's documented commands (README, AGENTS.md, task runner or the setup record) and load the [`test`](../test/SKILL.md) skill straight away, without asking the user. Local runs, local test data and local browsers are in scope; deployments, writes to shared or external systems, messages and paid or production services are not, unless separately authorized. If the application cannot start, that is a finding to diagnose and repair, not a reason to stop silently.
 
-Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then load the `review` skill for the verified change. Implementation, testing and review are one unit: the user is asked once, when the change is verified. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
+Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then load the `review` skill for the verified change. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
 
 When the host allows separate contexts, testing and review run as their own delegates and start from artifacts, not from this context; their brief names the `test` or `review` skill on its [`Activity:` line](../system/references/dispatch.md#dispatch-prompt), and hand them the revision, the requirement IDs, the design and the planned verification. Local checks you wrote are fast feedback, not certification. Without a separate context, load the `test` skill here and follow it, recording that it shares context; [where a step runs does not change which skill it uses](../system/references/transitions.md#follow-the-stated-route).
 
@@ -76,7 +76,7 @@ When testing and review have settled, present what changed, how it was tested (c
 
 Record the implemented behavior, deviations, checks and remaining gaps in the change record. Link implemented behavior to the requirement IDs it satisfies where the record cites them, and name the affected ID instead of silently changing a promise. Use the [artifact quality bar](../artifacts/references/quality-bar.md) for links. Commit only when the repository and authorization support it. In a non-versioned workspace, use the local revision form instead.
 
-Keep one small, append-only block in the change record or pull-request description: the revision, the slice statement, the commands run with their results, the environment and known-flaky checks, and each attempt against a failing check or review comment with its outcome. A resumed context reads that instead of your transcript, and it is what you return when the work stops.
+Keep the small, append-only [implementation state](../system/references/delegation.md#context-the-delegate-needs) in the change record or pull-request description; it is what you return when the work stops.
 
 ## Watch the pipeline to green
 
