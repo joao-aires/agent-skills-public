@@ -58,11 +58,11 @@ The [work type](../../system/references/work-types.md) a request is classified a
 | --- | --- | --- |
 | [Product requirements document (PRD)](types/prd.md) | `epic` | `epic` |
 | [Software requirements specification (SRS)](types/srs.md) | `epic` | `epic`, `feature` |
-| [Engineering change record (ECR)](types/ecr.md) | `epic`, `feature`, `improvement`, `bug`, `emergency-fix` | – |
+| [Engineering change record (ECR)](types/ecr.md) | `epic`, `feature`, `improvement`, `bug`, `hotfix` | – |
 | [Research report](types/research-report.md) | `spike` | – |
 | [UX/UI design specification](types/design-spec.md) | `epic` | `epic`, `feature` |
-| [Issue](types/issue.md) | `epic`, `bug`, `standard-change`, `spike`, `incident` | – |
-| [Pull request](types/pr.md) | `feature`, `improvement`, `bug`, `standard-change`, `emergency-fix` | – |
+| [Issue](types/issue.md) | `epic`, `bug`, `chore`, `spike`, `incident` | – |
+| [Pull request](types/pr.md) | `feature`, `improvement`, `bug`, `chore`, `hotfix` | – |
 | [Test plan](types/test-plan.md) | `epic` | `epic` |
 | [Project plan](types/project-plan.md) | `epic` | `epic` |
 | [Software design description (SDD)](types/sdd.md) | `epic` | `epic`, `feature`, `improvement`, `spike` |
@@ -70,9 +70,9 @@ The [work type](../../system/references/work-types.md) a request is classified a
 | [Security and privacy design](types/security-and-privacy.md) | `epic` | `epic`, `improvement` |
 | [Architecture decision record (ADR)](types/adr.md) | `epic`, `feature`, `improvement`, `spike` | – |
 | [Work product](types/work-product.md) | `bug` | – |
-| [Release note](types/release-note.md) | `feature`, `emergency-fix` | – |
+| [Release note](types/release-note.md) | `feature`, `hotfix` | – |
 | [Incident record](types/incident-record.md) | `incident` | – |
-| [Postmortem](types/postmortem.md) | `emergency-fix`, `incident` | – |
+| [Postmortem](types/postmortem.md) | `hotfix`, `incident` | – |
 
 <!-- END GENERATED: work-type-records -->
 

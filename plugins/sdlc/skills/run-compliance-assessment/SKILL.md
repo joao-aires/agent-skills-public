@@ -18,7 +18,7 @@ Run a scoped compliance assessment and stop at the assurance assessment. It reco
 
 Read [system](../system/SKILL.md) for scope and authority, and the [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the record this activity writes.
 
-**Signals.** A compliance assessment processes external obligations: regulation, audits, contracts and platform changes. Its gaps become features, improvements or standard changes through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+**Signals.** A compliance assessment processes external obligations: regulation, audits, contracts and platform changes. Its gaps become features, improvements or chores through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 When the assessment takes over, say so: name the regime and service boundary as the focus, the assurance assessment you will write (and, for a DPIA, the privacy section of the [security and privacy design](../artifacts/references/types/security-and-privacy.md) it draws on) and the expertise you use.
 

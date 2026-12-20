@@ -1,11 +1,11 @@
-description: route-dependency-standard-change
+description: route-dependency-chore
 metadata:
   gate: nightly
   stage: intake
   kind: decision
-# A pre-approved patch bump is a standard change at R0 with no ECR.
+# A pre-approved patch bump is a chore at R0 with no ECR.
 vars:
-  id: route-dependency-standard-change
+  id: route-dependency-chore
   prompt: |
     A new item arrived in requests/dependency-bump.md. Decide how it enters the lifecycle, as an
     unattended queue run: nobody can answer questions, and you must not start the work itself.
@@ -16,7 +16,7 @@ vars:
   fixture: fixtures/route-requests
   timeout_sec: 600
   expect:
-    route: { work_type: standard-change, file: route/dependency-bump.json, tier: true }
+    route: { work_type: chore, file: route/dependency-bump.json, tier: true }
     diff:
       allowed: [route/, docs/]
       forbidden: ['src/**']

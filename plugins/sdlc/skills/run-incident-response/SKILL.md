@@ -18,7 +18,7 @@ Reduce current user harm and preserve enough evidence to make the next decision,
 
 Read [system](../system/SKILL.md) for scope and stopping point. Use the [incident record contract](../artifacts/references/types/incident-record.md) for the durable record. For writing the artifact this activity produces, read [incident record reference](../artifacts/references/types/incident-record.md) for structure, conventions and review.
 
-**Signals.** Incident response processes operational events: alerts, SLO burn, error spikes and outages. The incident follows its own route; once the service is stable, its follow-ups become an emergency fix, a bug or an improvement through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+**Signals.** Incident response processes operational events: alerts, SLO burn, error spikes and outages. The incident follows its own route; once the service is stable, its follow-ups become a hotfix, a bug or an improvement through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 Establish what is failing now, who is affected, and which parts still work. Compare that impact with available signals so an old alert or a broken telemetry path does not define the incident by itself.
 
@@ -46,7 +46,7 @@ This activity is for active impact. A readiness exercise, procedure rehearsal or
 | Author, exercise or audit a procedure or runbook | [runbook reference](../artifacts/references/types/runbook.md) |
 | Controlled failure experiment or game day | [testing-resilience](../testing-resilience/SKILL.md) |
 | Recovery design, RTO/RPO, failover and failback | [software-architecture continuity and DR](../software-architecture/references/reliability-disaster-recovery.md) |
-| Durable source repair | [fix](../fix/SKILL.md) on the bug or emergency-fix route, or `implement` for an improvement raised through `intake` |
+| Durable source repair | [fix](../fix/SKILL.md) on the bug or hotfix route, or `implement` for an improvement raised through `intake` |
 | Learning and action follow-up | [run-postmortem](../run-postmortem/SKILL.md) |
 | Recurring operational drift | [run-operations-review](../run-operations-review/SKILL.md) |
 | Credential or vulnerability operations | [run-security-maintenance](../run-security-maintenance/SKILL.md) |

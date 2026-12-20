@@ -194,9 +194,9 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 ## Incident
 
-**Work type:** incident, then an emergency fix. Restore the service first, then learn from it.
+**Work type:** incident, then a hotfix. Restore the service first, then learn from it.
 
-![Incident: an alert goes to incident response, an emergency fix ships, then the postmortem sends the backfilled record and follow-ups through intake](images/scenario-incident.svg)
+![Incident: an alert goes to incident response, a hotfix ships, then the postmortem sends the backfilled record and follow-ups through intake](images/scenario-incident.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
@@ -214,7 +214,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 >
 > **You:** Yes, roll back.
 >
-> **Agent (run-incident-response):** Rolled back. Errors are back to baseline. The incident record has the timeline. The cause is a null tax region; continue with an emergency fix?
+> **Agent (run-incident-response):** Rolled back. Errors are back to baseline. The incident record has the timeline. The cause is a null tax region; continue with a hotfix?
 >
 > **Agent (run-postmortem):** The postmortem is written, with three actions. Send them to `intake` with the backfilled ECR?
 
@@ -222,14 +222,14 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 ## Security advisory
 
-**Work type:** standard change, or an emergency fix when the flaw is exploited. A routine upgrade needs no ECR.
+**Work type:** chore, or a hotfix when the flaw is exploited. A routine upgrade needs no ECR.
 
-![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a standard change with no ECR](images/scenario-security-advisory.svg)
+![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a chore with no ECR](images/scenario-security-advisory.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Dependabot flagged a CVE in our XML parser" | `run-security-maintenance` | Exposure assessment | Exposed or not, and how urgent |
-| 2 | "Go on" | `intake` | Classification: standard change, R0 | The route |
+| 2 | "Go on" | `intake` | Classification: chore, R0 | The route |
 | 3 | "Upgrade it" | `implement`, `test`, `review` | Upgrade pull request | A pushed change with green checks |
 | 4 | "Release it" | `release` | Release note | The release you authorized |
 
@@ -238,7 +238,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 > **You:** The scanner flagged CVE-2026-1234 in our XML parser.
 >
-> **Agent (run-security-maintenance):** We parse only our own config files with it, never user input, so exposure is low. A patch release fixes it. This is a routine upgrade: a standard change, R0. Continue to `intake`?
+> **Agent (run-security-maintenance):** We parse only our own config files with it, never user input, so exposure is low. A patch release fixes it. This is a routine upgrade: a chore, R0. Continue to `intake`?
 >
 > **Agent (implement, test, review):** Upgraded the parser to the patch release. Tests and checks are green. Continue to `release`?
 

@@ -27,7 +27,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Deployment | Maintenance | Actual artifact, target, gates, rollout/recovery and observed state are separated | Release note, deployment record, runbook/SLO updates |
 | Maintenance | Incident or improvement | A signal, user impact or review finding warrants action | Incident record, operations review, change proposal |
 | Incident | Recovery and postmortem | Impact is stabilized and evidence is preserved | Recovery evidence, incident record, postmortem draft |
-| Postmortem | Intake | Learning actions change a requirement, design, control or runbook; an emergency fix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
+| Postmortem | Intake | Learning actions change a requirement, design, control or runbook; a hotfix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
 | Design (spike) | Intake | The spike's question is answered in an ADR, proposed or accepted, resting on a research report with its sources | The research report, the ADR and the new work items it implies, always and without being asked; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
@@ -47,7 +47,7 @@ Once `intake` has stated a route, the route is the plan for that piece of work. 
 
 ## The work record
 
-Every piece of work that `intake` routes has one **work record**: the one record, among those its work type creates, that holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature or improvement, the issue for a bug or a standard change, the research report for a spike, the project plan for an epic, the pull request for an emergency fix until its ECR is backfilled, and the incident record for an incident. Each ticket that [`deliver`](../../deliver/SKILL.md) runs has its own issue as its work record.
+Every piece of work that `intake` routes has one **work record**: the one record, among those its work type creates, that holds where the work is. The [routes table](work-types.md#routes) names it for each type: the ECR for a feature or improvement, the issue for a bug or a chore, the research report for a spike, the project plan for an epic, the pull request for a hotfix until its ECR is backfilled, and the incident record for an incident. Each ticket that [`deliver`](../../deliver/SKILL.md) runs has its own issue as its work record.
 
 It is not an extra document. It is a record the work writes anyway, created in its [home](../../artifacts/references/homes.md) by `intake` before the first step starts. Every type has a file home in the repository when no tracker or workspace is configured, so the state never lives only in the conversation.
 

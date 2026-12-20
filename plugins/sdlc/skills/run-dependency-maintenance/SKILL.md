@@ -22,7 +22,7 @@ Update supported dependencies and runtimes within authority, and stop at a verif
 
 Read [system](../system/SKILL.md) for scope and stopping point. Read [project-conventions](../project-conventions/SKILL.md) for supported dependencies and [git-contributions](../git-contributions/SKILL.md) for authorized update changes.
 
-**Signals.** Dependency maintenance processes dependency advisories, pending updates and end-of-life notices. A routine update is a standard change; an exploited vulnerability is an emergency fix. Record each through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+**Signals.** Dependency maintenance processes dependency advisories, pending updates and end-of-life notices. A routine update is a chore; an exploited vulnerability is a hotfix. Record each through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 ## At a glance
 

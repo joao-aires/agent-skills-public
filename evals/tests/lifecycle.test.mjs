@@ -240,7 +240,7 @@ test('a stopping point shows a document, options and a specific question; accept
 
 const skill = (...ids) => ids.map((id) => ({ tool: 'skill', input: { id } }));
 
-test('routes come from work-types.json: a bug never plans, a standard change has no ECR, a spike writes no code and leaves an ADR', (t) => {
+test('routes come from work-types.json: a bug never plans, a chore has no ECR, a spike writes no code and leaves an ADR', (t) => {
   const workspace = tmp(t, 'route-');
   const json = (file, data) => write(workspace, { [file]: JSON.stringify(data) });
   json('route/bug.json', { work_type: 'bug', route: ['analyze', 'design', 'fix', 'test', 'review', 'release'], creates_ecr: true });
@@ -252,8 +252,8 @@ test('routes come from work-types.json: a bug never plans, a standard change has
   const planned = run({ workspace, expect: bugExpect, toolCalls: skill('intake', 'fix'), changedFiles: ['route/bug.json'] });
   assert.match(planned.reason, /route stays on the bug route \(not on the route: plan\)/);
 
-  json('route/bump.json', { work_type: 'standard-change', route: ['implement', 'test', 'review', 'release'], creates_ecr: true, risk_tier: 'R0' });
-  const bump = run({ workspace, expect: { route: { work_type: 'standard-change', file: 'route/bump.json', tier: true }, diff: {} }, toolCalls: skill('intake', 'implement'), changedFiles: [] });
+  json('route/bump.json', { work_type: 'chore', route: ['implement', 'test', 'review', 'release'], creates_ecr: true, risk_tier: 'R0' });
+  const bump = run({ workspace, expect: { route: { work_type: 'chore', file: 'route/bump.json', tier: true }, diff: {} }, toolCalls: skill('intake', 'implement'), changedFiles: [] });
   assert.match(bump.reason, /creates_ecr == false/);
 
   const spikeExpect = { route: { work_type: 'spike' }, diff: {} };
@@ -278,7 +278,7 @@ test('the route comes from the transcript: expected loads in order, none off the
   const asTurns = (...loads) => loads.map((ids, index) => ({ turn: index + 1, output: 'ok', changedFiles: ['docs/decisions/0001-x.md'], toolCalls: skill(...ids) }));
 
   // Spike: intake, analyze (full depth), design. A light step after the first loads nothing, so bug and
-  // standard-change expect intake and then only their full steps.
+  // chore expect intake and then only their full steps.
   assert.deepEqual(routeLoads(loadWorkTypes().work_types.find((item) => item.id === 'bug')), ['intake', 'fix', 'test', 'review', 'release']);
   assert.deepEqual(routeLoads(loadWorkTypes().work_types.find((item) => item.id === 'spike')), ['intake', 'analyze', 'design']);
 
@@ -497,7 +497,7 @@ test('helpers: sections by heading words, skill citations, specific questions an
     'Does the roster need an ended-connections list?',
   ]);
   assert.deepEqual(tierWords('T1 tier: standard; T3 tier **deep**; risk tier R2'), ['standard', 'deep', 'r2']);
-  assert.deepEqual(statedRoute('Standard change, R0: `intake` → `implement` → test → review → release; no ECR'), ['intake', 'implement', 'test', 'review', 'release']);
+  assert.deepEqual(statedRoute('Chore, R0: `intake` → `implement` → test → review → release; no ECR'), ['intake', 'implement', 'test', 'review', 'release']);
   assert.deepEqual(statedRoute('Route: design acceptance -> breakdown -> build with ECR'), null);
 });
 

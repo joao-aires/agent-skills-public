@@ -73,8 +73,8 @@ class WorkTypeTests(unittest.TestCase):
         self.assertTrue(any('unknown depth' in e for e in found), found)
 
     def test_signal_naming_an_unknown_work_type_is_rejected(self):
-        found = errors(lambda d: d['signals'][0]['becomes'].append('hotfix'))
-        self.assertTrue(any("unknown work type 'hotfix'" in e for e in found), found)
+        found = errors(lambda d: d['signals'][0]['becomes'].append('rewrite'))
+        self.assertTrue(any("unknown work type 'rewrite'" in e for e in found), found)
 
     def test_signal_text_must_name_each_work_type(self):
         found = errors(lambda d: d['signals'][2].update(becomes_text='Something else'))
@@ -98,7 +98,7 @@ class WorkTypeTests(unittest.TestCase):
     def test_depth_follows_the_deepest_step_per_phase(self):
         self.assertEqual(work_types.depth(find(DATA, 'bug'), KNOWN)['design'], 'light')
         self.assertEqual(work_types.depth(find(DATA, 'bug'), KNOWN)['implementation'], 'full')
-        self.assertIsNone(work_types.depth(find(DATA, 'standard-change'), KNOWN)['design'])
+        self.assertIsNone(work_types.depth(find(DATA, 'chore'), KNOWN)['design'])
 
 
 if __name__ == '__main__':

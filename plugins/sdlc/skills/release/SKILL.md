@@ -28,7 +28,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. For the artifact
 - **First:** name the release and target as the focus and the stopping point, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with the delivery platform, the artifact ecosystem and the target environment as subjects. Load what applies.
 - **Produces:** the [release note](../artifacts/references/types/release-note.md), the ECR's delivery section and, for an authorized action, the observed deployment outcome.
 - **Stops at:** the readiness assessment or the named authorized delivery action and its observed result. Nothing beyond the authority granted.
-- **Next:** Load the `run-postmortem` skill after an emergency fix; otherwise operation, whose signals raise new work at the `intake` skill.
+- **Next:** Load the `run-postmortem` skill after a hotfix; otherwise operation, whose signals raise new work at the `intake` skill.
 
 ## Establish the release boundary
 

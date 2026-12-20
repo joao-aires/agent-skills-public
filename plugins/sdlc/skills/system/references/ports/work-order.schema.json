@@ -114,9 +114,9 @@
         {"const": "feature", "description": "New or changed behavior that fits one ticket (perfective or adaptive change)"},
         {"const": "improvement", "description": "Better quality of existing behavior: performance, reliability, security or maintainability (perfective or preventive change)"},
         {"const": "bug", "description": "Behavior differs from an accepted requirement (corrective change)"},
-        {"const": "standard-change", "description": "Routine, low-risk change of a pre-approved kind; no ECR"},
+        {"const": "chore", "description": "Routine, low-risk change of a pre-approved kind; no ECR"},
         {"const": "spike", "description": "A time-boxed question answered by a document; nothing ships"},
-        {"const": "emergency-fix", "description": "A change shipped first to restore service, recorded and backfilled afterwards"},
+        {"const": "hotfix", "description": "A change shipped first to restore service, recorded and backfilled afterwards"},
         {"const": "incident", "description": "Restoring a degraded service; not a change"}
       ]
     },

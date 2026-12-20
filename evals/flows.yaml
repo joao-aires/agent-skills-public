@@ -14,7 +14,7 @@ flows:
       - entry-small-request
       - setup-then-epic-same-session
       - route-follows-stated-steps
-      - route-dependency-standard-change
+      - route-dependency-chore
       - route-scanner-advisory
       - route-alert-incident
       - route-analytics-improvement

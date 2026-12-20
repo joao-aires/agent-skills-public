@@ -17,18 +17,32 @@ Read this reference when `intake` classifies a request, when an activity needs t
 
 ## Choose the work type
 
-`intake` classifies every request, from a one-line bug to a new application, and states the route in one line before any work starts. Choose by what was asked, not by how large it feels:
+`intake` classifies every request, from a one-line bug to a new application, and states the route in one line before any work starts. `plan` gives each work item it cuts a work type the same way. Ask these questions in order and take the first yes. Only the epic question is about size; a small change users can see is still a feature.
 
-| Work type | Choose it when |
-| --- | --- |
-| `epic` | The request is too large for one ticket: a new product, a new area or an initiative that needs milestones |
-| `feature` | New or changed behavior that fits one ticket |
-| `improvement` | Existing behavior gets better: performance, reliability, security, maintainability or usability, with no new promise to users |
-| `bug` | Behavior differs from an accepted requirement or the intended behavior it rests on. A report that asks for behavior nobody specified is a feature. |
-| `standard-change` | A routine, low-risk change of a kind the project has pre-approved, such as a patch-level dependency update or a scheduled rotation. Without a pre-approved list, patch and minor updates with no breaking change are standard changes; a major version is an improvement |
-| `spike` | A question must be answered before the work can be decided or sized, such as "should we use X or Y? don't build it yet"; the answer is a document, and nothing ships |
-| `emergency-fix` | A live problem needs a change now; intake records it after the fact and backfills the ECR |
-| `incident` | The service is down or degraded; restore it first. An incident is not a change. |
+| # | Question | If yes |
+| --- | --- | --- |
+| 1 | Is the service down or degraded now? | `incident`: restore it first. An incident is not a change. |
+| 2 | Does a live problem need a change shipped now, before the usual route? | `hotfix`: ship first; intake records it afterwards and backfills the ECR. |
+| 3 | Must a question be answered before the work can be decided or sized, such as "should we use X or Y? don't build it yet"? | `spike`: the answer is a document, and nothing ships. |
+| 4 | Is it too large for one ticket: a new product, a new area, or an initiative that needs milestones? | `epic` |
+| 5 | Does behavior differ from an accepted requirement, or from the intended behavior it rests on? | `bug`. A report asking for behavior nobody specified is not a bug: go on to 6. |
+| 6 | Can users or callers do something new or different afterwards, however small? | `feature` |
+| 7 | Is the behavior the same but better: faster, more reliable, more secure, easier to maintain or to use? | `improvement` |
+| 8 | Otherwise: nothing users or callers see changes, as for a dependency update, configuration, tooling, build and CI, or a scheduled rotation | `chore` |
+
+A dependency update is a chore while callers see nothing change. A major version that changes behavior callers see is an improvement, or a feature when it adds something new. A project that pre-approves certain chores, such as patch updates with passing checks, gives them risk tier R0.
+
+### Where the names come from
+
+The names follow the vocabulary agile teams already use in their trackers, so a ticket reads the same in the tracker and in the route:
+
+- **Feature, bug and chore** are the story types of Pivotal Tracker, and the same split as Conventional Commits' `feat`, `fix` and its no-behavior-change types (`chore`, `build`, `ci`). The question that separates them is whether users or callers see a change, not how big it is.
+- **Epic** is the agile name for a body of work split into stories, and **spike** comes from Extreme Programming; SAFe calls a spike an exploration enabler.
+- **Improvement** is Jira's issue type for making existing behavior better, kept apart from new features.
+- **Hotfix** is the Git-flow name for a change shipped straight to production.
+- **Incident** keeps its ITIL meaning: restoring a service, not changing it.
+
+ITIL's standard, normal and emergency changes are approval classes, not kinds of work: here the [risk tier](../../intake/SKILL.md#risk-tiers) decides the approval, and a hotfix is the emergency path. The `standard_term` of each type in [`work-types.json`](work-types.json) names the matching ISO/IEC 14764 maintenance category or practice term.
 
 An open question about quality or security, such as "what should we improve next?" or "is this secure?", is not yet an improvement: `run-quality-review` or `run-security-review` answers it with work items, which come back to intake. A request that already names the change and its goal, such as "harden this endpoint against account enumeration", is an improvement now.
 
@@ -55,9 +69,9 @@ The route sets the depth for each phase; the mode decides whether that depth wri
 | `feature` | Perfective or adaptive change (ISO/IEC 14764) | `intake` (light) → `analyze` → `design` → `implement` → `test` → `review` → `release` | Work record: ECR. Creates: ECR, ADR (for a real decision), pull request, release note. Updates: SRS (in place), SDD (in place), API specification (in place), UX/UI design spec (in place). | R1 |
 | `improvement` | Perfective or preventive change (ISO/IEC 14764) | `intake` (light) → `analyze` (light: checked in intake: the quality goal) → `design` → `implement` → `test` → `review` → `release` | Work record: ECR. Creates: ECR (with the quality goal and evidence), ADR (for a real decision), pull request. Updates: SDD (in place), security and privacy design (for a security improvement). | R1 |
 | `bug` | Corrective change (ISO/IEC 14764), from a problem report | `intake` (light) → `analyze` (light: checked in intake: name the violated requirement) → `design` (light: checked in intake: design impact, often none) → `fix` → `test` → `review` → `release` | Work record: issue. Creates: issue (the problem report, with the root cause), work product (the regression test), ECR (only when the repair edits a standing document), pull request. | R1 |
-| `standard-change` | Standard change (ITIL): routine, low risk, pre-approved | `intake` (light: confirm it is routine) → `implement` → `test` → `review` → `release` | Work record: issue. Creates: issue (the work item), pull request. | R0 |
+| `chore` | Chore (Pivotal Tracker; Conventional Commits chore, build and ci); a standard change (ITIL) when the project pre-approves it | `intake` (light: confirm nothing users or callers see changes) → `implement` → `test` → `review` → `release` | Work record: issue. Creates: issue (the work item), pull request. | R0 |
 | `spike` | Spike (XP); exploration or architecture enabler (SAFe) | `intake` (light: set the question and time box) → `analyze` (question, options and the evidence from primary sources) → `design` (always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one); returns to `intake` with the research report, the ADR and the new work items it implies, without being asked; nothing ships | Work record: research report. Creates: ADR (always), research report (always: the question, sources and findings), issue (the new work items, always). Updates: SDD (a design section, when the answer changes the design). | R0 |
-| `emergency-fix` | Emergency change (ITIL) | `fix` (hotfix) → `test` (smoke tests) → `release` (hotfix release) → `run-postmortem`; returns to `intake` with the backfilled ECR and follow-ups | Work record: pull request (until the ECR is backfilled, which then takes over). Creates: pull request (the hotfix), release note, postmortem, ECR (backfilled). | R2 |
+| `hotfix` | Hotfix (Git flow); an emergency change (ITIL) | `fix` (the smallest safe repair) → `test` (smoke tests) → `release` (hotfix release) → `run-postmortem`; returns to `intake` with the backfilled ECR and follow-ups | Work record: pull request (until the ECR is backfilled, which then takes over). Creates: pull request (the hotfix), release note, postmortem, ECR (backfilled). | R2 |
 | `incident` | Incident (ITIL): restore the service; not a change | `run-incident-response` (restore the service) → `run-postmortem`; returns to `intake` with follow-up work items | Work record: incident record. Creates: incident record, postmortem, issue (the follow-ups). | not a change |
 
 <!-- END GENERATED: work-type-routes -->
@@ -79,9 +93,9 @@ The default tier is where intake starts. It raises the tier when the request tou
 | `feature` | ○ | ● | ● | ● | ● | ● | – |
 | `improvement` | ○ | ○ | ● | ● | ● | ● | – |
 | `bug` | ○ | ○ | ○ | ● | ● | ● | – |
-| `standard-change` | ○ | – | – | ● | ● | ● | – |
+| `chore` | ○ | – | – | ● | ● | ● | – |
 | `spike` | ○ | ● | ● | – | – | – | – |
-| `emergency-fix` | – | – | – | ● | ● | ● | ● |
+| `hotfix` | – | – | – | ● | ● | ● | ● |
 | `incident` | – | – | – | – | – | – | ● |
 
 <!-- END GENERATED: work-type-depth -->
@@ -92,8 +106,8 @@ Some routes end by sending work back to intake instead of shipping:
 
 - **Epic.** Each milestone loops through `analyze` and `design` back to `plan`, which cuts its tickets once the design is accepted (rolling-wave planning). Each ticket keeps its work type, such as feature or bug, but the milestone's analysis and design already cover it. So the [`deliver`](../../deliver/SKILL.md) workflow runs each ticket's `analyze` and `design` as light checks: the SRS IDs and design sections the ticket cites still hold. A real gap returns a decision request rather than being designed inside the ticket.
 - **Spike.** A spike always ends with three records, without being asked: a research report with the question, the sources and the findings; an ADR, proposed or accepted, that records the answer; and the work items it implies, each with a work type. All three go back to `intake`. A design section or prototype is added when the answer needs one. A recommendation in the conversation alone does not end a spike.
-- **Emergency fix.** Ship first, then `run-postmortem`; intake records the change afterwards and backfills its ECR.
-- **Incident.** `run-incident-response` restores the service and `run-postmortem` learns from it; their follow-ups enter `intake` as bugs, improvements or emergency fixes.
+- **Hotfix.** Ship first, then `run-postmortem`; intake records the change afterwards and backfills its ECR.
+- **Incident.** `run-incident-response` restores the service and `run-postmortem` learns from it; their follow-ups enter `intake` as bugs, improvements or hotfixes.
 
 ## Signals that start maintenance work
 
@@ -104,14 +118,14 @@ Maintenance work does not start on its own. A signal from operation, users, supp
 
 | Signal | Examples | Processed by | Becomes | Basis |
 | --- | --- | --- | --- | --- |
-| Operational events | alerts, SLO burn, error spikes, outages | `run-incident-response` | Incident; then an emergency fix, bug or improvement | ITIL event and incident management |
+| Operational events | alerts, SLO burn, error spikes, outages | `run-incident-response` | Incident; then a hotfix, bug or improvement | ITIL event and incident management |
 | User-reported problems | support tickets, bug reports | `intake` | Bug, or an incident when the service is down | ITIL incident management; ISO/IEC 14764 problem report |
 | Recurring causes | repeat incidents, postmortem findings, operations review trends | `run-postmortem`, `run-operations-review` | Bug or improvement | ITIL problem management |
-| Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Standard change; an emergency fix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
+| Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Chore; a hotfix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
 | Product signals | analytics, experiments, engagement, customer feedback and interviews | `run-product-feedback-analysis` | Improvement, feature or epic; or input to strategy | ISO/IEC 14764 perfective change; ITIL continual improvement |
-| External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or standard change | ISO/IEC 14764 adaptive change |
+| External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or chore | ISO/IEC 14764 adaptive change |
 | Internal quality | technical debt, slow or fragile areas, performance and resilience reviews | `run-quality-review` | Improvement; a bug when behavior violates a requirement | ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics |
-| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; an emergency fix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
+| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; a hotfix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
 | Business direction | strategy, roadmap bets, new products | Business strategy work; accepted bets arrive at intake | Epic | ISO/IEC/IEEE 15288 business or mission analysis |
 
 <!-- END GENERATED: work-type-signals -->

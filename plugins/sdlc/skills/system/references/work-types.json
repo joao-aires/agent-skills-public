@@ -143,13 +143,13 @@
       ]
     },
     {
-      "id": "standard-change",
-      "name": "Standard change",
-      "standard_term": "Standard change (ITIL): routine, low risk, pre-approved",
-      "summary": "routine and pre-approved: no ECR",
+      "id": "chore",
+      "name": "Chore",
+      "standard_term": "Chore (Pivotal Tracker; Conventional Commits chore, build and ci); a standard change (ITIL) when the project pre-approves it",
+      "summary": "nothing users or callers see changes: no ECR",
       "default_risk_tier": "R0",
       "route": [
-        {"activity": "intake", "depth": "light", "does": "confirm it is routine"},
+        {"activity": "intake", "depth": "light", "does": "confirm nothing users or callers see changes"},
         {"activity": "implement", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
@@ -182,13 +182,13 @@
       ]
     },
     {
-      "id": "emergency-fix",
-      "name": "Emergency fix",
-      "standard_term": "Emergency change (ITIL)",
+      "id": "hotfix",
+      "name": "Hotfix",
+      "standard_term": "Hotfix (Git flow); an emergency change (ITIL)",
       "summary": "ship first, postmortem, backfilled ECR",
       "default_risk_tier": "R2",
       "route": [
-        {"activity": "fix", "depth": "full", "does": "hotfix"},
+        {"activity": "fix", "depth": "full", "does": "the smallest safe repair"},
         {"activity": "test", "depth": "full", "does": "smoke tests"},
         {"activity": "release", "depth": "full", "does": "hotfix release"},
         {"activity": "run-postmortem", "depth": "full"}
@@ -224,21 +224,21 @@
   ],
   "signals": [
     {"signal": "Operational events", "examples": "alerts, SLO burn, error spikes, outages", "processed_by": ["run-incident-response"],
-     "becomes": ["incident", "emergency-fix", "bug", "improvement"], "becomes_text": "Incident; then an emergency fix, bug or improvement", "basis": "ITIL event and incident management"},
+     "becomes": ["incident", "hotfix", "bug", "improvement"], "becomes_text": "Incident; then a hotfix, bug or improvement", "basis": "ITIL event and incident management"},
     {"signal": "User-reported problems", "examples": "support tickets, bug reports", "processed_by": ["intake"],
      "becomes": ["bug", "incident"], "becomes_text": "Bug, or an incident when the service is down", "basis": "ITIL incident management; ISO/IEC 14764 problem report"},
     {"signal": "Recurring causes", "examples": "repeat incidents, postmortem findings, operations review trends", "processed_by": ["run-postmortem", "run-operations-review"],
      "becomes": ["bug", "improvement"], "becomes_text": "Bug or improvement", "basis": "ITIL problem management"},
     {"signal": "Security and dependency advisories", "examples": "CVE alerts, scanner findings, end-of-life notices", "processed_by": ["run-security-maintenance", "run-dependency-maintenance"],
-     "becomes": ["standard-change", "emergency-fix"], "becomes_text": "Standard change; an emergency fix when exploited", "basis": "ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management"},
+     "becomes": ["chore", "hotfix"], "becomes_text": "Chore; a hotfix when exploited", "basis": "ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management"},
     {"signal": "Product signals", "examples": "analytics, experiments, engagement, customer feedback and interviews", "processed_by": ["run-product-feedback-analysis"],
      "becomes": ["improvement", "feature", "epic"], "becomes_text": "Improvement, feature or epic; or input to strategy", "basis": "ISO/IEC 14764 perfective change; ITIL continual improvement"},
     {"signal": "External obligations", "examples": "regulation, audits, contracts, platform changes", "processed_by": ["run-compliance-assessment"],
-     "becomes": ["feature", "improvement", "standard-change"], "becomes_text": "Feature, improvement or standard change", "basis": "ISO/IEC 14764 adaptive change"},
+     "becomes": ["feature", "improvement", "chore"], "becomes_text": "Feature, improvement or chore", "basis": "ISO/IEC 14764 adaptive change"},
     {"signal": "Internal quality", "examples": "technical debt, slow or fragile areas, performance and resilience reviews", "processed_by": ["run-quality-review"],
      "becomes": ["improvement", "bug"], "becomes_text": "Improvement; a bug when behavior violates a requirement", "basis": "ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics"},
     {"signal": "Internal security weaknesses", "examples": "security concerns about existing code, review and scanner findings in the code", "processed_by": ["run-security-review"],
-     "becomes": ["improvement", "emergency-fix"], "becomes_text": "Improvement; an emergency fix when exploited", "basis": "ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management"},
+     "becomes": ["improvement", "hotfix"], "becomes_text": "Improvement; a hotfix when exploited", "basis": "ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management"},
     {"signal": "Business direction", "examples": "strategy, roadmap bets, new products", "processed_by": [], "processed_by_text": "Business strategy work; accepted bets arrive at intake",
      "becomes": ["epic"], "becomes_text": "Epic", "basis": "ISO/IEC/IEEE 15288 business or mission analysis"}
   ]

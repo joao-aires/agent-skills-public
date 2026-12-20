@@ -33,7 +33,8 @@ Coding agents change the economics but not the need. An agent can write requirem
 | IEEE 1016, arc42 and C4 | A design description organized in views | The SDD from `design` |
 | ISO/IEC 14764 and IEEE 828 | Kinds of change, impact analysis and change control | Feature, improvement and bug work types; change mode; the ECR |
 | ISO/IEC/IEEE 29119-3 | Test documentation | The test plan and test evidence |
-| ITIL | Incident, problem and change management, and continual improvement | Incident, emergency fix and standard change work types; maintenance signals |
+| ITIL | Incident, problem and change management, and continual improvement | The incident work type; standard and emergency changes as approval classes, carried by the risk tier and the hotfix route; maintenance signals |
+| Agile tracker vocabulary: Pivotal Tracker, Jira, Conventional Commits and Git flow | The names teams already give kinds of work, split by what users see change | The work type names: feature, bug, chore, improvement and hotfix |
 | ISO/IEC 25010, NIST SSDF, STRIDE, LINDDUN and ISO/IEC 27001 | Quality characteristics, secure development, threat and privacy analysis, vulnerability management | Quality and security reviews; the security and privacy design |
 | Nygard ADRs, XP spikes and rolling-wave planning | Lightweight decision records, time-boxed exploration and planning one wave at a time | ADRs, spikes and `plan` |
 
@@ -106,12 +107,14 @@ Agents and people need one place to look for each fact, so Conditor uses the doc
 
 ## What is a work type, and why does it pick the route?
 
-A bug and a new product need different amounts of work. The **work type** (epic, feature, improvement, bug, standard change, spike, emergency fix or incident) selects the **route**: which activities run, at what depth, and which documents they create or update.
+A bug and a new product need different amounts of work. The **work type** (epic, feature, improvement, bug, chore, spike, hotfix or incident) selects the **route**: which activities run, at what depth, and which documents they create or update.
 
 ```text
 request → intake: work type, mode, risk tier → route → activities → create or update documents
         → release → operation produces signals → new requests
 ```
+
+`intake` picks the work type by asking [ordered questions](../plugins/sdlc/skills/system/references/work-types.md#choose-the-work-type) and taking the first yes: is the service down, must a live fix ship now, is there a question to answer first, is it too big for one ticket, is it broken, can users do something new, is it the same but better, and otherwise a chore. Size decides only the epic. The names are the ones agile trackers already use: feature, bug and chore from Pivotal Tracker and Conventional Commits, epic and spike from agile and Extreme Programming practice, improvement from Jira, hotfix from Git flow and incident from ITIL. ITIL's standard and emergency changes are approval classes rather than kinds of work, so the risk tier carries them. `plan` types each ticket it cuts with the same questions.
 
 `intake` is the single front door and returns the route. A route runs a phase fully, checks it lightly, or skips it. The **mode** decides whether the work writes new standing documents (build) or edits them in place in the same pull request as the code (change). The **risk tier**, R0 to R3, sets how much review and evidence the later stages need.
 
@@ -130,7 +133,7 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 Agents skip process when nothing reminds them of it, and forget where they were when a session ends. Two small mechanisms cover both.
 
 - **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; [installation](installation.md#session-bootstrap) covers the setup and the off switch.
-- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature or improvement, the issue for a bug or a standard change, the research report for a spike and the project plan for an epic. `intake` opens it in its home before the first step, and its route line is the work's state:
+- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature or improvement, the issue for a bug or a chore, the research report for a spike and the project plan for an epic. `intake` opens it in its home before the first step, and its route line is the work's state:
 
 ```text
 Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release
@@ -157,14 +160,14 @@ A signal from operation, users, suppliers or the business. The activity that pro
 
 | Signal | Examples | Processed by | Becomes | Basis |
 | --- | --- | --- | --- | --- |
-| Operational events | alerts, SLO burn, error spikes, outages | `run-incident-response` | Incident; then an emergency fix, bug or improvement | ITIL event and incident management |
+| Operational events | alerts, SLO burn, error spikes, outages | `run-incident-response` | Incident; then a hotfix, bug or improvement | ITIL event and incident management |
 | User-reported problems | support tickets, bug reports | `intake` | Bug, or an incident when the service is down | ITIL incident management; ISO/IEC 14764 problem report |
 | Recurring causes | repeat incidents, postmortem findings, operations review trends | `run-postmortem`, `run-operations-review` | Bug or improvement | ITIL problem management |
-| Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Standard change; an emergency fix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
+| Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Chore; a hotfix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
 | Product signals | analytics, experiments, engagement, customer feedback and interviews | `run-product-feedback-analysis` | Improvement, feature or epic; or input to strategy | ISO/IEC 14764 perfective change; ITIL continual improvement |
-| External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or standard change | ISO/IEC 14764 adaptive change |
+| External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or chore | ISO/IEC 14764 adaptive change |
 | Internal quality | technical debt, slow or fragile areas, performance and resilience reviews | `run-quality-review` | Improvement; a bug when behavior violates a requirement | ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics |
-| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; an emergency fix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
+| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; a hotfix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
 | Business direction | strategy, roadmap bets, new products | Business strategy work; accepted bets arrive at intake | Epic | ISO/IEC/IEEE 15288 business or mission analysis |
 
 <!-- END GENERATED: work-type-signals -->

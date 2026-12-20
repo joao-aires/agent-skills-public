@@ -70,9 +70,9 @@ What kind of work was asked for; it selects the route. intake sets it, and a tra
 | `feature` | New or changed behavior that fits one ticket (perfective or adaptive change) |
 | `improvement` | Better quality of existing behavior: performance, reliability, security or maintainability (perfective or preventive change) |
 | `bug` | Behavior differs from an accepted requirement (corrective change) |
-| `standard-change` | Routine, low-risk change of a pre-approved kind; no ECR |
+| `chore` | Routine, low-risk change of a pre-approved kind; no ECR |
 | `spike` | A time-boxed question answered by a document; nothing ships |
-| `emergency-fix` | A change shipped first to restore service, recorded and backfilled afterwards |
+| `hotfix` | A change shipped first to restore service, recorded and backfilled afterwards |
 | `incident` | Restoring a degraded service; not a change |
 
 #### Capability tier

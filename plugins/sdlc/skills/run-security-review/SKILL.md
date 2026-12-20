@@ -22,7 +22,7 @@ Assess code, configuration and data flows for security and privacy weaknesses, a
 
 Read [system](../system/SKILL.md) for scope and stopping point. External signals are a different job: CVE alerts, dependency advisories and leaked, expiring or due credentials belong to [run-security-maintenance](../run-security-maintenance/SKILL.md).
 
-**Signals.** A security review processes internal security and privacy weaknesses found in code, configuration and reviews. It raises improvements, and an emergency fix when a weakness is being exploited. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+**Signals.** A security review processes internal security and privacy weaknesses found in code, configuration and reviews. It raises improvements, and a hotfix when a weakness is being exploited. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 "Harden this endpoint" with a known weakness and a clear goal can go straight to `intake` as an improvement. An open question, such as "is this secure?", starts here.
 
@@ -49,7 +49,7 @@ For each weakness worth acting on, write a work item that `intake` can classify 
 - **Evidence.** The trace, files, configuration or reproduction, and what is demonstrated versus theoretical.
 - **Threat.** The attacker's starting position, the path and the impact, with confidence.
 - **Verification.** The legitimate operation that must keep working and the attempt that must fail.
-- **Suggested work type and risk tier.** Usually an improvement; R3 when it touches authentication, personal data or money; an emergency fix when it is being exploited, with the live impact handed to [run-incident-response](../run-incident-response/SKILL.md).
+- **Suggested work type and risk tier.** Usually an improvement; R3 when it touches authentication, personal data or money; a hotfix when it is being exploited, with the live impact handed to [run-incident-response](../run-incident-response/SKILL.md).
 
 Order the items by consequence and evidence. Report residual risks and the boundaries you could not check: an unassessable area is not a clean bill of health. Dependency findings and credential authority go to `run-security-maintenance`. Fixing code, rotating credentials, rewriting authentication, accepting risk and certifying compliance each need their own scope and evidence.
 
