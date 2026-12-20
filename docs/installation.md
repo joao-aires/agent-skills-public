@@ -69,6 +69,8 @@ Alongside it, a one-line turn reminder asks the agent, on each later prompt, to 
 
 To drive activities by hand, set `CONDITOR_BOOTSTRAP=off` in the environment that starts the client. Activities still name the next step and ask before moving on.
 
+The bootstrap also gives the agent the path of `skills/system/scripts/search-skills.sh`, a plain shell script that each step's expertise search runs. It ranks every installed skill by name, description and metadata, across the plugins installed next to `sdlc` and the usual project and user skill folders of Claude Code, OpenCode, Cursor and Pi. To search other folders too, list them in `CONDITOR_SKILL_PATHS`, separated by colons. It needs only `sh`, `find` and `awk`.
+
 Exercised on 2026-12-17 with Claude Code (Haiku) and OpenCode 2.4.4 (`opencode/subq-savant-1.4-free`), on a small app, a bug report and a chore; see [evaluation limits](../evals/README.md#recorded-evidence-and-limits). The Cursor and Pi adapters follow those clients' documentation and are not exercised here. OpenCode 2.4.4 loaded the plugin from its `plugins` folder, not from a path in `opencode.json`.
 
 ## Build the bundles

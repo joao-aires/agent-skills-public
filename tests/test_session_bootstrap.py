@@ -18,10 +18,14 @@ def run_hook(*args, **env):
     return subprocess.run([str(HOOK), *args], env={**clean, **env}, capture_output=True, text=True, check=True).stdout
 
 
-def block(tag):
+SEARCH = SDLC / 'skills/system/scripts/search-skills.sh'
+
+
+def block(tag, resolved=True):
     text = TEXT.read_text()
     start, end = text.index(f'<{tag}>'), text.index(f'</{tag}>') + len(tag) + 3
-    return text[start:end] + '\n'
+    out = text[start:end] + '\n'
+    return out.replace('{{SKILL_SEARCH}}', str(SEARCH)) if resolved else out
 
 
 class SessionBootstrapTests(unittest.TestCase):
@@ -30,7 +34,7 @@ class SessionBootstrapTests(unittest.TestCase):
         self.assertTrue(text.startswith('<conditor-session>'))
         self.assertTrue(text.rstrip().endswith('</conditor-turn>'))
         # The session block is in every session's context, the turn block in every turn: keep them small.
-        self.assertLess(len(block("conditor-session")), 2000)
+        self.assertLess(len(block("conditor-session", resolved=False)), 2000)
         self.assertLess(len(block('conditor-turn')), 260)
 
     def test_claude_code_hook_prints_the_text(self):
@@ -48,6 +52,17 @@ class SessionBootstrapTests(unittest.TestCase):
         self.assertEqual(hooks['hooks']['sessionStart'][0]['command'], './hooks/session-start')
         output = json.loads(run_hook(CURSOR_PLUGIN_ROOT=str(SDLC)))
         self.assertEqual(output, {'additional_context': block('conditor-session')})
+
+    def test_the_skill_search_path_is_filled_in_and_exists(self):
+        self.assertIn('{{SKILL_SEARCH}}', block('conditor-session', resolved=False))
+        out = run_hook(CLAUDE_PLUGIN_ROOT=str(SDLC))
+        self.assertNotIn('{{SKILL_SEARCH}}', out)
+        self.assertIn(f'sh {SEARCH} ', out)
+        self.assertTrue(SEARCH.is_file())
+        for adapter in ('opencode/plugin.js', 'pi/extension.ts'):
+            source = (SDLC / adapter).read_text()
+            self.assertIn('{{SKILL_SEARCH}}', source, adapter)
+            self.assertIn('skills/system/scripts/search-skills.sh', source, adapter)
 
     def test_off_switch_prints_nothing(self):
         self.assertEqual(run_hook(CONDITOR_BOOTSTRAP='off', CLAUDE_PLUGIN_ROOT=str(SDLC)), '')

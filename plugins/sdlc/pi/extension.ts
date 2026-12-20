@@ -14,7 +14,8 @@ let cached: string | null | undefined;
 
 function block(tag: string): string | null {
 	if (cached === undefined) {
-		try { cached = readFileSync(TEXT_PATH, "utf8"); } catch { cached = null; }
+		// The text names the skill search script by a placeholder; give it this install's path.
+		try { cached = readFileSync(TEXT_PATH, "utf8").replaceAll("{{SKILL_SEARCH}}", resolve(dirname(fileURLToPath(import.meta.url)), "../skills/system/scripts/search-skills.sh")); } catch { cached = null; }
 	}
 	if (!cached) return null;
 	const start = cached.indexOf(`<${tag}>`);

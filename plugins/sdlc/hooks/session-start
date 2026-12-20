@@ -10,7 +10,9 @@ text="$root/skills/system/references/session-bootstrap.md"
 [ -r "$text" ] || exit 0
 tag=conditor-session
 [ "${1:-}" = turn ] && tag=conditor-turn
-block() { awk -v tag="$tag" '$0 == "<" tag ">" { on = 1 } on { print } $0 == "</" tag ">" { on = 0 }' "$text"; }
+search="$root/skills/system/scripts/search-skills.sh"
+# The text names the skill search script by a placeholder; give it this install's path.
+block() { awk -v tag="$tag" -v search="$search" '$0 == "<" tag ">" { on = 1 } on { gsub(/\{\{SKILL_SEARCH\}\}/, search); print } $0 == "</" tag ">" { on = 0 }' "$text"; }
 if [ -n "${CURSOR_PLUGIN_ROOT:-}" ] && [ -z "${CLAUDE_PLUGIN_ROOT:-}" ]; then
   # Cursor reads JSON only, with the snake_case field.
   block | awk 'BEGIN { printf "{\"additional_context\":\"" }
