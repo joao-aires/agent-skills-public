@@ -52,7 +52,7 @@ class SearchSkillsTests(unittest.TestCase):
         out = subprocess.run(['sh', str(self.script), 'desktop'], cwd=self.base, env=env,
                              capture_output=True, text=True, check=True).stdout
         self.assertIn('tauri-desktop', out)
-        self.assertEqual(self.search('kubernetes'), '')
+        self.assertTrue(self.search('kubernetes').startswith('No installed skill matches'))
 
 
 if __name__ == '__main__':

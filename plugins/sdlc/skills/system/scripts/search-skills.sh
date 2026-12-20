@@ -74,7 +74,7 @@ done | awk -F '\t' -v query="$query" -v count="$count" '
     split("a an and the for with of to in on or is be use when what how this that from by", s, " ")
     for (i in s) stop[s[i]] = 1
   }
-  $4 ~ /kind: (activity|workflow)/ { next }
+  $4 ~ /kind: (activity|workflow|system)/ { next }
   !seen[$1 "\t" $3]++ {
     rows++; name[rows] = $1; path[rows] = $2; desc[rows] = $3; meta[rows] = $4; user[rows] = $5
     text[rows] = tolower($1) " " tolower($3) " " tolower($4)
@@ -90,15 +90,22 @@ done | awk -F '\t' -v query="$query" -v count="$count" '
         score += weight; if (index(tolower(name[r]), w)) score += weight
       }
       if (hits == 0) continue
-      p = path[r]; sub(/\/skills\/[^\/]+\/SKILL\.md$/, "", p)
+      p = path[r]; if (!sub(/\/skills\/[^\/]+\/SKILL\.md$/, "", p)) sub(/\/[^\/]+\/SKILL\.md$/, "", p)
       k = split(p, parts, "/"); plugin = parts[k]
       if (plugin ~ /^[0-9]+\.[0-9]/ && k > 1) plugin = parts[k - 1]
-      if (plugin ~ /^\./) plugin = "user skills"
+      if (plugin ~ /^\./ || path[r] ~ /\/(\.claude|\.agents|opencode|\.opencode|\.cursor|\.pi(\/agent)?)\/skills\//) plugin = "skills folder"
       d = desc[r]; sub(/^ +/, "", d); if (length(d) > 220) d = substr(d, 1, 217) "..."
       note = (user[r] == 1 || meta[r] ~ /invocation: user/) ? " (the user starts it)" : ""
       printf "%.1f\t%s\t%s\t%s\t%s\t%s\n", score, name[r], plugin, note, d, path[r]
     }
   }
 ' | sort -t "$(printf '\t')" -k1,1gr -k2,2 | head -n "$count" | awk -F '\t' '
-  { printf "%s  %s  [%s]%s\n    %s\n    %s\n", $1, $2, $3, $4, $5, $6 }
+  NR == 1 { top = $1 }
+  $1 < top / 3 { next }
+  { shown++; printf "%s  %s  [%s]%s\n    %s\n    %s\n", $1, $2, $3, $4, $5, $6 }
+  END {
+    if (shown == 0) { print "No installed skill matches. Say \"none found\" for this subject and use primary sources."; exit }
+    print ""
+    print "Next: load each skill above that fits this step before writing (skip those the user starts), then add the list to the work record under ## Expertise by step: loaded, and found but not loaded with the reason."
+  }
 '

@@ -187,6 +187,8 @@ Each route activity has one stop kind, set in [`work-types.json`](work-types.jso
 
 <!-- END GENERATED: activity-stops -->
 
+**Every stop shows what the step consulted.** Whatever its kind, a step that wrote code or a document ends by showing its [expertise list](composition.md#search-expertise-per-section): the skills it loaded and those it found but did not load, with the reason. That is the line it adds under `## Expertise by step` in the work record. A search with nothing loaded shows up here, for the user and for any audit of the run.
+
 **A go-ahead covers what has been shown.** "Go ahead with your recommendations" accepts the output in front of the user and the next step it names. It does not accept a later `check` stop in advance: that step still shows its output and waits, because the user cannot accept what they have not seen. Under a standing go-ahead, `ask` and `continue` steps may carry on, each still loading its own skill.
 
 ## Handoff evidence
