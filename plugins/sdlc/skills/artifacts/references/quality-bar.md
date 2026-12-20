@@ -95,7 +95,7 @@ Every view agrees on scope, status, revision and next action. When one changes, 
 
 ### 7. Sources and expertise
 
-Every document ends with a section headed exactly `## Sources and expertise`. It is a table with one row per section of the document: the skill or source consulted for that section, or "not applicable" and why. It shows the reader how deep each section goes and where to look for more, and it shows the owner that no section was written without looking.
+Every document ends its body with a section headed exactly `## Sources and expertise`. A work record adds one more section after it, `## Expertise by step`: the search list each step showed, which is a log of the run rather than part of the document ([composition](../../system/references/composition.md#search-expertise-per-section)). It is a table with one row per section of the document: the skill or source consulted for that section, or "not applicable" and why. It shows the reader how deep each section goes and where to look for more, and it shows the owner that no section was written without looking.
 
 ```markdown
 ## Sources and expertise
@@ -119,7 +119,7 @@ Name the skill as the client lists it, and a source by link and version. "Genera
 - A diagram that does not parse or render and has no text equivalent.
 - A link to private content in a public artifact without an access check.
 - A one-line issue in a ready or todo state.
-- A document without a final `## Sources and expertise` table, or a section missing from it.
+- A document without its `## Sources and expertise` table, or a section missing from it.
 
 ## Review ownership
 

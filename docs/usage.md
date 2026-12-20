@@ -175,8 +175,8 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
-| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1, with the light checks: the violated requirement and "no design impact"; the ECR opened with its route line | The route |
-| 2 | "Fix it" | `fix`, `test`, `review` | A reproduction, the fix, a regression test and a pull request; the root cause in the ECR | A verified repair |
+| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1, with the light checks: the violated requirement and "no design impact"; the issue opened with its route line | The route |
+| 2 | "Fix it" | `fix`, `test`, `review` | A reproduction, the fix, a regression test and a pull request; the root cause in the issue | A verified repair |
 | 3 | "Release it" | `release` | Release note | The release you authorized |
 
 If the light check finds that the "bug" asks for behavior nobody specified, `intake` reclassifies it as a feature and returns the new route.

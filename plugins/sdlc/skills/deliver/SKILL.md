@@ -18,7 +18,7 @@ Deliver coordinates ready tickets, usually one milestone, until each is merged o
 
 Read [system](../system/SKILL.md) for scope and authority. [Delegation](../system/references/delegation.md) owns when work leaves this context and what the envelope carries. [Dispatch](../system/references/dispatch.md) owns the dispatch prompt, per-task review, the return record, retries, capability tiers, the conflict rule and what changes when the host is limited. Deliver links them and does not repeat them. [Implement](../implement/SKILL.md) remains the executor for a single ticket.
 
-When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and the engagement-state file that holds the current focus.
+When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and that the project plan, the work record, holds the current focus.
 
 Once loaded, deliver's steps hold whoever builds a ticket: a delegate, a worktree session, or you under the declared [inline fallback](#when-the-host-is-limited). The first-batch question comes before any code. Every ticket passes `test` and its light checks before it merges. The integrated review runs before any merge question, without being asked. The run ends with the release question.
 

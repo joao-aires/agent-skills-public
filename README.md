@@ -63,7 +63,9 @@ Open your repository, start a new session and say what you want:
 Users want to share a saved search with a colleague, read-only.
 ```
 
-`intake` classifies it as a feature; the agent updates the requirements and design, then builds, tests and reviews the change, asking before each new phase. Merging needs your go-ahead. [Usage](docs/usage.md) walks through eight scenarios.
+A short session bootstrap sends the request to `intake`, which classifies it as a feature and opens its work record, an ECR under `docs/changes/`. The agent then updates the requirements and design, stopping for you to check each, and builds, tests and reviews the change before asking you again. Merging needs your go-ahead. [Usage](docs/usage.md) walks through eight scenarios.
+
+The work record shows where the work is and, step by step, which skills the agent consulted. To drive activities yourself, set `CONDITOR_BOOTSTRAP=off` and name one, such as `/sdlc:intake`; on clients without the bootstrap, start that way. [Installation](docs/installation.md#session-bootstrap) covers each client.
 
 ## What you get and read more
 
@@ -73,7 +75,7 @@ Users want to share a saved search with a colleague, read-only.
 
 ## Status and limits
 
-A personal collection, published as is: instructions and resources only, with no applications, credentials or deployment automation. CI checks structure; agent behaviour has not yet been measured.
+A personal collection, published as is: instructions and resources only, with no applications, credentials or deployment automation. CI checks structure. Agent behaviour has been tried on small apps with Claude Code and OpenCode, not measured at scale; the [evaluation limits](evals/README.md#recorded-evidence-and-limits) record what was run.
 
 Issues are welcome; open one before a pull request. Report security problems through [private vulnerability reporting](https://github.com/joao-aires/agent-skills-public/security/advisories/new). See [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md) and the [CHANGELOG](CHANGELOG.md).
 

@@ -19,7 +19,7 @@ Do not use it for a one-shot question or a small fix. The route line of the [wor
 
 ## State block
 
-Keep it in the [work record](transitions.md#the-work-record), under its route line: the ECR for one change, and the project plan for project-level work such as a new product writing its standing documents milestone by milestone (the PRD until `plan` has written the plan). A new session reads the work record first, resumes from its focus and keeps it current at each transition.
+Keep it in the [work record](transitions.md#the-work-record), under its route line: the record its [work type](work-types.md) names for one piece of work, and the project plan for project-level work such as a new product writing its standing documents milestone by milestone (the PRD until `plan` has written the plan). A new session reads the work record first, resumes from its focus and keeps it current at each transition.
 
 ```markdown
 ## Engagement state

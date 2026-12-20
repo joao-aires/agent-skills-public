@@ -204,7 +204,7 @@
     },
     "claim": {
       "title": "Claim record",
-      "description": "Who holds a work order now. The orchestrator updates it on dispatch and on return, in the engagement state or the change record; a host's lease enforces it.",
+      "description": "Who holds a work order now. The orchestrator updates it on dispatch and on return, in the work record; a host's lease enforces it.",
       "type": "object",
       "required": ["work_order", "thread", "delegate", "state"],
       "properties": {

@@ -132,14 +132,19 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 
 Agents skip process when nothing reminds them of it, and forget where they were when a session ends. Two small mechanisms cover both.
 
-- **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; [installation](installation.md#session-bootstrap) covers the setup and the off switch.
-- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature or improvement, the issue for a bug or a chore, the research report for a spike and the project plan for an epic. `intake` opens it in its home before the first step, and its route line is the work's state:
+- **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; Claude Code and OpenCode have been run with it, and the Pi and Cursor hooks follow those clients' documentation. Clients without a hook, such as Codex, start with `/intake`. [Installation](installation.md#session-bootstrap) covers the setup and the off switch.
+- **Every routed piece of work has one work record.** It is a record the work type creates anyway: the ECR for a feature or improvement, the issue for a bug or a chore, the research report for a spike, the project plan for an epic, the pull request for a hotfix and the incident record for an incident. `intake` opens it in its home before the first step; without a tracker, its home is a folder such as `docs/issues/`, never the conversation. Its first two lines are the work's state and profile:
 
 ```text
 Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release
+Profile: web app (static frontend); interface; TypeScript, Vite, no backend
 ```
 
-Each step reads the line first and updates it at its stop. A tracker column, the pull request and the conversation show this state but do not replace it, so a new session or another agent resumes from the file. Steps and depths come from the route: work that looks smaller than its type is reclassified, not quietly shortened. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#the-work-record) owns the notation.
+Each step reads the route line first and updates it at its stop. The profile says what kind of software it is, which areas the work touches and the stack, and each step's expertise search starts from it. A tracker column, the pull request and the conversation show this state but do not replace it, so a new session or another agent resumes from the file. Steps and depths come from the route: work that looks smaller than its type is reclassified, not quietly shortened. [Transitions](../plugins/sdlc/skills/system/references/transitions.md#the-work-record) owns the notation.
+
+### How do I check what the agent did?
+
+Open the work record. The route line shows which steps ran and where the work stopped. Under `## Expertise by step`, each step lists the skills it searched for, loaded and skipped, with the reason. Each document it wrote ends with a `## Sources and expertise` table, one row per section. A step with no list, or a document with no table, skipped the search. These are the agent's own account; the [evaluation suite](../evals/README.md) checks the same things against session transcripts.
 
 > One-liner: `intake` is the way in, and the work record says where the work is.
 
@@ -191,7 +196,7 @@ Authority is separate from the activity: commit, push, merge, deploy and contact
 
 The agent **routes** to a skill from its description, or a person names it. An activity **composes** a method or outside expertise and keeps its own outcome, and **hands off** to the next activity at a phase boundary.
 
-Each section of a document an activity writes is a subject, and so is the stack in use. Before writing, the agent shows the search as a step: each subject, the skills this session lists for it or "none found", and what it loaded. It falls back to primary sources when nothing matches and records what it consulted in the document's `## Sources and expertise` table; a document without the table is not done. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
+Each section of a document an activity writes is a subject, and so is the stack in use. Before writing, each step runs the search: its subjects come from the work record's profile and from the step's own work, and a small script bundled with `sdlc` ranks every installed skill, from any plugin, by those words in its name, description and metadata. The step shows the list, loads what fits and adds the list to the work record. It falls back to primary sources when nothing matches and records what it consulted in the document's `## Sources and expertise` table; a document without the table is not done. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
 
 ![Route, compose and hand off; an activity reaching other plugins through the six connection types; and the fallback when nothing is installed](images/capabilities-connect.svg)
 

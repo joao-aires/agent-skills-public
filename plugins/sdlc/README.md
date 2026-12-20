@@ -24,9 +24,13 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 3. **A design decision:** read software types and the evidence each needs, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
 4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).
 
+## Session bootstrap and the work record
+
+A [session bootstrap](skills/system/references/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/transitions.md#the-work-record), whose route line is the work's state.
+
 ## Expertise and fallback
 
-A phase's subjects are the sections of the documents it writes for the components' software types. Before writing, each activity runs the [expertise search](skills/system/references/composition.md#search-expertise-per-section) as a visible step: it lists the sections and the stack in use, the installed skills whose descriptions match each one or "none found", loads what applies, falls back to primary sources and records the result in the document's `## Sources and expertise` table. A document without the table is not done. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
+Each step's subjects come from the work record's `Profile:` line (the kind of software, the areas touched and the stack) and from its own work, such as the sections it writes. Before writing, each step runs the [expertise search](skills/system/references/composition.md#search-expertise-per-section) as a visible step: the bundled [search script](skills/system/scripts/search-skills.sh) ranks every installed skill against those subjects, the step loads what applies or falls back to primary sources, and it records the list under the work record's `## Expertise by step` and each document's `## Sources and expertise` table. A document without the table is not done. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
 
 ## Documents and evidence by software type
 

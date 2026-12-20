@@ -147,7 +147,7 @@ Each level needs its own grant. Commit or push does not imply merge or deploy, a
 
 #### Claim record
 
-Who holds a work order now. The orchestrator updates it on dispatch and on return, in the engagement state or the change record; a host's lease enforces it.
+Who holds a work order now. The orchestrator updates it on dispatch and on return, in the work record; a host's lease enforces it.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |

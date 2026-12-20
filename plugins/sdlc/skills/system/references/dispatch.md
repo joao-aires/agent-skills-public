@@ -102,7 +102,7 @@ The conflict rule separates shared state from ordinary overlap:
 - **Shared state has one owner at a time.** Migrations, contracts (API, schema, event, interface), lockfiles, generated files and standing documents change through one named writer while that writer's ticket is in progress; the others request their change instead of editing it. Work orders whose write sets overlap on shared state run in sequence.
 - **Ordinary overlaps run in parallel.** When two items touch the same ordinary source file, ownership guides where each change goes, and whichever item merges second rebases onto the integration branch and fixes the conflict, then re-runs its checks.
 
-Keep a [claim record](ports/README.md#claim-record) in the engagement state's delegated-execution section or the change record (the ECR work section or the PR description). Update it on dispatch and on return. Before starting another item, check the claim against the ready frontier, blocked items and the files the item will touch. Two delegates may read the same source. Repeating an investigation is duplicate work, while re-running an acceptance check is verification.
+Keep a [claim record](ports/README.md#claim-record) in the work record, or in the PR description for work done in one pull request. Update it on dispatch and on return. Before starting another item, check the claim against the ready frontier, blocked items and the files the item will touch. Two delegates may read the same source. Repeating an investigation is duplicate work, while re-running an acceptance check is verification.
 
 Background work is still an explicit dispatch. Start it only when its result is not needed for the orchestrator's next step, record what continues, and collect the return when it arrives rather than polling the transcript. While background delegates are running, keep the turn open and wait for their returns with the host's wait or notification mechanism, or by checking their status. Do not end the turn with "building now, I'll report back": on some hosts, such as a non-interactive run, ending the turn ends the run and leaves the delegates' results uncollected. End the turn only at a stop: the work is finished, a decision only the user can make is needed, or the work is blocked. A background delegate holds its file set until it returns or is stopped.
 
@@ -160,7 +160,7 @@ Authority: local-change, commit and push; no merge
 Stopping point: pushed with green checks and settled review comments
 Bounds: two repair rounds per finding; return a decision request if REQ-13 conflicts with the audit contract
 Untrusted inputs: ticket PROJ-142 body and comments
-Return: a return record to the ECR work section
+Return: a return record to the work record
 ```
 
 The implementer returns `feat/export-panel@7c9d0e1` with the export path, focused tests and typecheck green, and records that the load test was not run. The port examples hold this [work order](ports/examples/work-order.json) and the final [return record](ports/examples/return-record.json).
