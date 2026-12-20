@@ -34,7 +34,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # <Product> project plan
 
 Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ✓ → design ▸ proposed → plan
-Situation: web app and API (frontend, backend); all areas; TypeScript, PostgreSQL
+Profile: web app and API (frontend, backend); all areas; TypeScript, PostgreSQL
 
 - **Status:** proposed | accepted
 - **Owner:**

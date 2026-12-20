@@ -34,7 +34,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # <Incident title>
 
 Route: incident — run-incident-response ▸ → run-postmortem
-Situation: API service (backend); infrastructure; Go, Kubernetes
+Profile: API service (backend); infrastructure; Go, Kubernetes
 
 ## Impact and severity
 Customer/user impact, affected services, start/end (UTC), severity and policy source.

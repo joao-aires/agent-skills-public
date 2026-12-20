@@ -33,7 +33,7 @@ Use the repository's existing contribution template where present. If none exist
 
 ```markdown
 Route: hotfix — fix ✓ → test ▸ → release → run-postmortem
-Situation: API service (backend); API; Go, PostgreSQL
+Profile: API service (backend); API; Go, PostgreSQL
 
 ## Why
 The problem and the linked intent (ECR, issue or product brief).

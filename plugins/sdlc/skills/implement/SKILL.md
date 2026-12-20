@@ -22,7 +22,7 @@ Implement builds one ticket. Given several tickets or a milestone, use [`deliver
 
 ## At a glance
 
-- **First:** name the ticket or change as the focus and the record you will update, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Situation:` line, test-driven development and the design sections it implements. Show the list and load what applies before the first increment; a brief from `deliver` names the subjects and the skills it found, and you check your own list as well.
+- **First:** name the ticket or change as the focus and the record you will update, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, test-driven development and the design sections it implements. Show the list and load what applies before the first increment; a brief from `deliver` names the subjects and the skills it found, and you check your own list as well.
 - **Produces:** the code and its tests in verified increments, the ECR implementation and verification sections or the pull-request description, with the expertise list recorded there.
 - **Stops at:** a change verified by the `test` and `review` skills, shown with its `## Sources and expertise` table, then pushed with green checks once the user agrees. No merge, deploy or publish.
 - **Next:** Load the `test` skill straight after each increment, without asking, then the `review` skill on the verified change; findings come back here. Once verified, suggest `/release` to the user when delivery is requested.

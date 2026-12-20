@@ -34,7 +34,7 @@ Use this body when the work is ready or nearly ready to pick up. Adapt the headi
 
 ```markdown
 Route: chore — intake ✓ → implement ▸ → test → review → release
-Situation: browser page (frontend); build tooling; TypeScript, tsc
+Profile: browser page (frontend); build tooling; TypeScript, tsc
 
 ## Context
 Current behavior, who is affected, and the evidence link.

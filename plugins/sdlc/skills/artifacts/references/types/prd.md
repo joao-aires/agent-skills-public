@@ -34,7 +34,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # Product outcome
 
 Route: epic — intake ✓ → define ▸ proposed → plan
-Situation: new product; components not chosen yet
+Profile: new product; components not chosen yet
 
 ## Problem and audience
 Who is affected, what is costly or missing today, and the evidence.

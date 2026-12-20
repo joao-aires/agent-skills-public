@@ -47,7 +47,7 @@ Use a **compact record** only when all are true: local and reversible; one compo
 # <Change>
 
 Route: feature — intake ✓ → analyze ✓ → design ✓ → implement ▸ → test → review → release
-Situation: web app (frontend, backend); interface, API; TypeScript, React, PostgreSQL
+Profile: web app (frontend, backend); interface, API; TypeScript, React, PostgreSQL
 
 ## Overview
 What changes, for whom, why and the current status.

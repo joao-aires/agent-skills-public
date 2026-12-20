@@ -33,7 +33,7 @@ This record is the [work record](../../../system/references/transitions.md#the-w
 # Question
 
 Route: spike — intake ✓ → analyze ▸ → design
-Situation: browser page (frontend); data from an external API; TypeScript
+Profile: browser page (frontend); data from an external API; TypeScript
 
 ## Recommendation
 The recommended option, its confidence, and what would change it.
