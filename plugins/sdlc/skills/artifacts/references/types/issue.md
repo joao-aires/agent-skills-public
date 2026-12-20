@@ -63,7 +63,7 @@ ECR (link), design (link), baseline (link), related issues or PRs.
 Ready, in progress or blocked; owner; next action.
 
 ## Expertise by step
-One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
+One line per route step, `- design: …`, pre-written empty by the step that opened the record and filled by that step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 Section rules:

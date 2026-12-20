@@ -50,8 +50,8 @@ A short prose explanation of the important relationships for non-rendering reade
 ## Evidence and uncertainty
 Source, contracts, runtime observation, decisions and unknown or inferred edges.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 A proposed view is not current architecture. A view does not establish that the implementation or runtime behavior exists; compare it with source, contracts and observed behavior.

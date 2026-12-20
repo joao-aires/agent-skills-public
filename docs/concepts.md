@@ -144,7 +144,7 @@ Each step reads the route line first and updates it at its stop. The profile say
 
 ### How do I check what the agent did?
 
-Open the work record. The route line shows which steps ran and where the work stopped. Under `## Expertise by step`, each step lists the skills it searched for, loaded and skipped, with the reason. Each document it wrote ends with a `## Sources and expertise` table, one row per section. A step with no list, or a document with no table, skipped the search. These are the agent's own account; the [evaluation suite](../evals/README.md) checks the same things against session transcripts.
+Open the work record. The route line shows which steps ran and where the work stopped. Under `## Expertise by step`, each step lists the skills it searched for, loaded and skipped, with the reason. Each document it wrote ends with `## Sources`, one row per section. A step whose line is still empty skipped the search. These are the agent's own account; the [evaluation suite](../evals/README.md) checks the same things against session transcripts.
 
 > One-liner: `intake` is the way in, and the work record says where the work is.
 
@@ -196,7 +196,7 @@ Authority is separate from the activity: commit, push, merge, deploy and contact
 
 The agent **routes** to a skill from its description, or a person names it. An activity **composes** a method or outside expertise and keeps its own outcome, and **hands off** to the next activity at a phase boundary.
 
-Each section of a document an activity writes is a subject, and so is the stack in use. Before writing, each step runs the search: its subjects come from the work record's profile and from the step's own work, and a small script bundled with `sdlc` ranks every installed skill, from any plugin, by those words in its name, description and metadata. The step shows the list, loads what fits and adds the list to the work record. It falls back to primary sources when nothing matches and records what it consulted in the document's `## Sources and expertise` table; a document without the table is not done. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
+Each section of a document an activity writes is a subject, and so is the stack in use. Before writing, each step runs the search: its subjects come from the work record's profile and from the step's own work, and a small script bundled with `sdlc` ranks every installed skill, from any plugin, by those words in its name, description and metadata. The step shows the list, loads what fits and adds the list to the work record. It falls back to primary sources when nothing matches and records what it consulted on its line in the work record. Each document ends with `## Sources`, what each section rests on. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
 
 ![Route, compose and hand off; an activity reaching other plugins through the six connection types; and the fallback when nothing is installed](images/capabilities-connect.svg)
 

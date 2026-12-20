@@ -43,7 +43,7 @@ class SearchSkillsTests(unittest.TestCase):
         self.assertIn('[browser-extension-development]', first)
 
     def test_activities_are_not_expertise(self):
-        self.assertNotIn('implement', self.search('implementation', 'change'))
+        self.assertNotRegex(self.search('implementation', 'change'), r'(?m)^\S+  implement  ')
 
     def test_extra_folders_and_no_match(self):
         extra = self.base / 'extra'

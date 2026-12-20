@@ -64,8 +64,8 @@ A request and response, or a message, for the main operations and at least one e
 ## Links
 SRS interface requirements, security and privacy design, software design description sections and ADRs.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 The machine-readable source is authoritative for structure (paths, fields, types). The prose is authoritative for meaning (semantics, permissions, retry guidance). When they disagree, the specification is not ready.

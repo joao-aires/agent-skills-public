@@ -21,7 +21,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Apply [requireme
 ## At a glance
 
 - **First:** name the change as the focus, the document and section you will write and the mode, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the sections you will write: interaction decisions for an interface; state, ownership and recovery for a service; quality targets for each software type. Show the list and load what applies.
-- **Produces:** requirements with stable IDs and observable acceptance, in the [SRS](../artifacts/references/types/srs.md) or section 3 of the [ECR](../artifacts/references/types/ecr.md#3-requirements-and-acceptance), each document ending with its `## Sources and expertise` table. For a spike, the question, options and evidence for the research report.
+- **Produces:** requirements with stable IDs and observable acceptance, in the [SRS](../artifacts/references/types/srs.md) or section 3 of the [ECR](../artifacts/references/types/ecr.md#3-requirements-and-acceptance), each document ending with its `## Sources`, and this step's line under `## Expertise by step`. For a spike, the question, options and evidence for the research report.
 - **Stops at:** the requirements and a disposition, shown to the user and accepted only on their answer. No solution choice and no code.
 - **Next:** Load the `design` skill, on every route that runs analysis in full; skipping it is a change of route, said out loud. Open scope or priority goes back to the `define` skill.
 
@@ -77,7 +77,7 @@ Keep unresolved design choices visible. Requirements can be ready for design whi
 
 ## Stopping point
 
-Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement. Each document you wrote ends with its `## Sources and expertise` table, a row per section; without it the requirements are not ready.
+Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement. Each document you wrote ends with its `## Sources`, a row per section, and your line under `## Expertise by step` is filled; without them the requirements are not ready.
 
 Return one disposition:
 

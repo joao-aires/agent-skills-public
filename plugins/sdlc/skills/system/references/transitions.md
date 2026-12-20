@@ -64,7 +64,7 @@ Route: feature — intake ✓ → analyze ✓ → design ▸ proposed → implem
 - A route that hands its results back to `intake`, such as a spike's new work items or an incident's follow-ups, ends with `→ intake`. That step is the next one: the results enter there, never straight into `implement` or `fix`.
 - A route whose last step is done ends with `— closed`.
 
-Under the route line, a `Profile:` line states what the work is about, in plain words: the components and their software types, the areas it touches and the stack, such as `Profile: browser page (frontend); interface; TypeScript, tsc`. `intake` writes it from the request and the repository, and any step corrects it when the work shows more. It records facts about the work, not skills: each step builds its [expertise search](composition.md#search-expertise-per-section) from it, and adds what the search found under `## Expertise by step`.
+Under the route line, a `Profile:` line states what the work is about, in plain words: the components and their software types, the areas it touches and the stack, such as `Profile: browser page (frontend); interface; TypeScript, tsc`. `intake` writes it from the request and the repository, and any step corrects it when the work shows more. It records facts about the work, not skills: each step builds its [expertise search](composition.md#search-expertise-per-section) from it. The step that opens the record also writes `## Expertise by step` with one empty line per later step that writes code or a document, `- design:`, and each step fills its own line with what its search found and loaded.
 
 Each step reads the lines before its work and updates the route line at its stop, together with the sections of the record it owns. The phase is not written: it follows from the current activity. A tracker status, the pull request and the conversation show this state and do not replace it; when they disagree, the work record is right and the others are updated. For an epic, the epic's issue carries the line with the milestone in focus, and the project plan keeps the milestone status and ticket index.
 
@@ -124,7 +124,7 @@ Every activity opens with an `## At a glance` block, right after its first parag
 ```markdown
 ## At a glance
 
-- **First:** the step to take before any other work, usually the expertise search with this activity's subjects, whose result fills the `## Sources and expertise` table the step produces.
+- **First:** the step to take before any other work, usually the expertise search with this activity's subjects, whose result fills the step's line under `## Expertise by step` in the work record.
 - **Produces:** the documents, sections or work products it writes, and where they live.
 - **Stops at:** the result it ends on, and what it does not do.
 - **Next:** the skill each route continues with after it, written as "the `name` skill" or, for an activity only the user starts, as a command to suggest; and where the route ends.
@@ -132,13 +132,13 @@ Every activity opens with an `## At a glance` block, right after its first parag
 
 The block is the activity's contract; its body explains how. The **Next** item names every activity that follows it on a [work-type route](work-types.md#routes), skipping light checks, and the **Stops at** item matches the activity's [stop kind](#how-each-step-stops). `python scripts/validate_plugins.py` checks both against [`work-types.json`](work-types.json).
 
-The expertise a step loaded is part of what it produces, not a private preparation: the step's documents, or the ECR or pull request for code, end with the `## Sources and expertise` table, and the stop shows it. A table that says the search found nothing is a valid result; a missing table means the search was skipped. The activity's `## Stopping point` section, the last before `## Composition`, says what to show and what to ask when it stops. A return reports the stop with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`. None of them silently merges, deploys or publishes.
+The expertise a step loaded is part of what it produces, not a private preparation: the step fills its own line under `## Expertise by step` in the work record, and the stop shows it. A line that says the search found nothing is a valid result; an empty line means the search was skipped. Each document the step wrote ends with its `## Sources`: what each section rests on. The activity's `## Stopping point` section, the last before `## Composition`, says what to show and what to ask when it stops. A return reports the stop with a [stage outcome](ports/README.md#stage-outcome): accepted, verified or implemented is `done`; limited or ready with limits is `done-with-limits`; blocked is `blocked`. None of them silently merges, deploys or publishes.
 
 ## Ask before moving on
 
 When an activity finishes its job, it:
 
-1. presents what it wrote and where: the artifact, section or revision, with links or paths, and its `## Sources and expertise` table;
+1. presents what it wrote and where: the artifact, section or revision, with links or paths, and its line under `## Expertise by step`;
 2. names the next activity that fits the result, and why;
 3. asks the user whether to continue to that activity or change something in what was just done.
 
@@ -152,7 +152,7 @@ Use the client's question tool when it has one. When the tool is missing, fails 
 
 After `define`, `analyze` and `design`, the stop is where the user checks the work, so it must give them something to judge:
 
-- **Show it.** The documents or sections written, with paths or links, each ending with its `## Sources and expertise` table, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
+- **Show it.** The documents or sections written, with paths or links, each ending with its `## Sources`, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
 - **Put decisions as options.** Each open decision with its options, their trade-offs and a recommendation.
 - **Ask specific questions.** "Should a viewer be able to export, or only the owner?" lets the user answer; "Any feedback?" does not.
 - **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
@@ -188,7 +188,7 @@ Each route activity has one stop kind, set in [`work-types.json`](work-types.jso
 
 <!-- END GENERATED: activity-stops -->
 
-**Every stop shows what the step consulted.** Whatever its kind, a step that wrote code or a document ends by showing its [expertise list](composition.md#search-expertise-per-section): the skills it loaded and those it found but did not load, with the reason. That is the line it adds under `## Expertise by step` in the work record. A search with nothing loaded shows up here, for the user and for any audit of the run.
+**Every stop shows what the step consulted.** Whatever its kind, a step that wrote code or a document ends by showing its [expertise list](composition.md#search-expertise-per-section): the skills it loaded and those it found but did not load, with the reason. That is its line under `## Expertise by step` in the work record, which the step that opened the record wrote empty for it. A search with nothing loaded shows up here, for the user and for any audit of the run.
 
 **A go-ahead covers what has been shown.** "Go ahead with your recommendations" accepts the output in front of the user and the next step it names. It does not accept a later `check` stop in advance: that step still shows its output and waits, because the user cannot accept what they have not seen. Under a standing go-ahead, `ask` and `continue` steps may carry on, each still loading its own skill.
 

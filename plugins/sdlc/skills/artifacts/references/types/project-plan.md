@@ -59,8 +59,8 @@ Delivery risks and assumptions that affect order or readiness, with owners.
 ## Changes
 Scope changes to milestones, with date and reason.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 A ticket points at its sources instead of restating them: the [SRS](srs.md) IDs it implements, the [software design description](sdd.md) sections it follows and the [design spec](design-spec.md) screens it builds. A ticket that cannot name its sources is not ready.

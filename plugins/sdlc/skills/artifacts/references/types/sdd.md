@@ -95,8 +95,8 @@ Known risks, debt and their consequences; unknown rationale and open questions.
 Domain and system terms used across the SDD and its parts; the ontology where
 the domain needs one.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Not every system needs every chapter at full depth. A small application may need only goals, a context view, a container view and one runtime sequence for its critical journey. Mark a chapter "not applicable" with a reason rather than filling it.

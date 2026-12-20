@@ -66,8 +66,8 @@ alternatives, revisit trigger and owner.
 What was inspected or probed, at which revision or target, and what remains
 unknown or undecided.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 End the proposal with a compact decision block that can be carried into an ADR or RFC:

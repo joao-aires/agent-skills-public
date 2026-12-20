@@ -23,7 +23,7 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact
 ## At a glance
 
 - **First:** name the decision as the focus and the record you will write, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the sections of each document and evidence you will write. An interface adds interface design and accessibility; a service adds its contracts and data; a design crossing a trust boundary adds security and privacy. Show the list and load what applies.
-- **Produces:** the design sections, edited in place or new ([SDD](../artifacts/references/types/sdd.md), API specification, design specification, security and privacy design), ADRs for real decisions, and the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for each type, such as a prototype. Each document ends with its `## Sources and expertise` table. A spike produces a research report, an ADR and work items.
+- **Produces:** the design sections, edited in place or new ([SDD](../artifacts/references/types/sdd.md), API specification, design specification, security and privacy design), ADRs for real decisions, and the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for each type, such as a prototype. Each document ends with its `## Sources`, and the step's expertise line goes in the work record. A spike produces a research report, an ADR and work items.
 - **Stops at:** the design and its evidence shown to the user with open decisions as options, accepted only on their answer. Nothing implemented.
 - **Next:** Load the `plan` skill for readiness and tickets when the design serves a milestone; the `implement` skill for a feature or improvement. A spike ends here: its work items go back to the `intake` skill, and nothing is built in this session. A requirement gap goes back to the `analyze` skill.
 
@@ -162,7 +162,7 @@ Before handing the design to implementation, apply [design review](references/de
 - is the seam consistent across the type sections;
 - are reuse, changed responsibilities and integration points named;
 - are open decisions and owners explicit;
-- does each document and evidence record end with its `## Sources and expertise` table, a row per section, matching the expertise search you showed.
+- does each document and evidence record end with its `## Sources`, a row per section, and is this step's line under `## Expertise by step` filled with the search you showed.
 
 A design document without that table is not ready to hand off or to show for acceptance.
 

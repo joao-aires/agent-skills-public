@@ -103,13 +103,18 @@ done | awk -F '\t' -v query="$query" -v count="$count" '
       printf "%.1f\t%s\t%s\t%s\t%s\t%s\n", score, name[r], plugin, note, d, path[r]
     }
   }
-' | sort -t "$(printf '\t')" -k1,1gr -k2,2 | head -n "$count" | awk -F '\t' '
+' | sort -t "$(printf '\t')" -k1,1gr -k2,2 | head -n "$count" | awk -F '\t' -v query="$query" '
   NR == 1 { top = $1 }
   $1 < top / 3 { next }
-  { shown++; printf "%s  %s  [%s]%s\n    %s\n    %s\n", $1, $2, $3, $4, $5, $6 }
+  { shown++; names = names (shown > 1 ? ", " : "") $2; printf "%s  %s  [%s]%s\n    %s\n    %s\n", $1, $2, $3, $4, $5, $6 }
   END {
-    if (shown == 0) { print "No installed skill matches. Say \"none found\" for this subject and use primary sources."; exit }
+    if (shown == 0) {
+      print "No installed skill matches. Use primary sources, and fill this step'"'"'s line under ## Expertise by step:"
+      print "  - <step>: searched " query "; none found; primary sources: <which>"
+      exit
+    }
     print ""
-    print "Next: load each skill above that fits this step before writing (skip those the user starts), then add the list to the work record under ## Expertise by step: loaded, and found but not loaded with the reason."
+    print "Next: read each skill above that fits this step before writing (skip those the user starts), then fill this step'"'"'s line under ## Expertise by step in the work record:"
+    print "  - <step>: searched " query "; loaded: <those read>; not loaded: <the rest of " names ", each with its reason>"
   }
 '

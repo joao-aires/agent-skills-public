@@ -50,8 +50,8 @@ What becomes easier, what becomes harder, and what must change as a result.
 ## Links
 Affected requirements, design, code, tests, diagrams and the ECR or RFC.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

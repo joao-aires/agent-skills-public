@@ -93,21 +93,21 @@ Keep one authoritative document per concern. Views are projections, not copies.
 
 Every view agrees on scope, status, revision and next action. When one changes, update the others only if their meaning changed and the edit is authorized. No issue, PR or page becomes a second ECR. Do not create a competing authority because the configured one is temporarily unavailable; report the blocker and preserve the original identity.
 
-### 7. Sources and expertise
+### 7. Sources
 
-Every document ends its body with a section headed exactly `## Sources and expertise`. A work record adds one more section after it, `## Expertise by step`: the search list each step showed, which is a log of the run rather than part of the document ([composition](../../system/references/composition.md#search-expertise-per-section)). It is a table with one row per section of the document: the skill or source consulted for that section, or "not applicable" and why. It shows the reader how deep each section goes and where to look for more, and it shows the owner that no section was written without looking.
+Every document ends its body with a section headed exactly `## Sources`: a table with one row per section of the document, naming what the section rests on (a requirement, a standard, official documentation at a version, research or project evidence), or "not applicable" and why. It shows the reader how deep each section goes and where to check it.
 
 ```markdown
-## Sources and expertise
+## Sources
 
-| Section | Consulted |
+| Section | Source |
 | --- | --- |
-| Accessibility | Installed interface-design skill; WCAG 2.2 |
+| Accessibility | WCAG 2.2; design specification §Screens |
 | Deployment view | Kubernetes documentation, v1.31 |
 | Glossary | Not applicable; terms come from the accepted SRS |
 ```
 
-Name the skill as the client lists it, and a source by link and version. "General knowledge" is an honest row; a missing row is not. The table records the expertise search the activity showed before writing, so a row that says nothing was installed holds only when that search read the session's skill list. The [expertise rule](../../system/references/composition.md#search-expertise-per-section) says how the activity searches for each section. Every document contract's template ends with the section, and `python scripts/artifact_registry.py --check` fails a template without it.
+Name a source by link and version. "General knowledge" is an honest row; a missing row is not. The skills an activity loaded are not sources of the document: the activity records them once, on its line under `## Expertise by step` in the [work record](../../system/references/transitions.md#the-work-record), following the [expertise rule](../../system/references/composition.md#search-expertise-per-section). Every document contract's template ends with the section, and `python scripts/artifact_registry.py --check` fails a template without it.
 
 ## Hard failures
 
@@ -119,7 +119,7 @@ Name the skill as the client lists it, and a source by link and version. "Genera
 - A diagram that does not parse or render and has no text equivalent.
 - A link to private content in a public artifact without an access check.
 - A one-line issue in a ready or todo state.
-- A document without its `## Sources and expertise` table, or a section missing from it.
+- A document without its `## Sources` table, or a section missing from it.
 
 ## Review ownership
 

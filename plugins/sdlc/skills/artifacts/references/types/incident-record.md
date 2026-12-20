@@ -61,11 +61,11 @@ Started, detected and how (alert, customer report, scan), mitigated, recovered a
 ## Related work
 The hotfix issue and PR, bugs and improvements raised through intake, the ECR when the incident belongs to a change, the postmortem, and runbook or SLO changes, each linked with its owner.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 
 ## Expertise by step
-One line per step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
+One line per route step, `- design: …`, pre-written empty by the step that opened the record and filled by that step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 ### Status and evidence

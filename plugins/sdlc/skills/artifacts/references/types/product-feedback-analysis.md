@@ -64,8 +64,8 @@ authorized next step needed to obtain it.
 Draft, current or superseded; owner; date and revision or source snapshot;
 superseded-by link when replaced.
 
-## Sources and expertise
-One row per section above: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

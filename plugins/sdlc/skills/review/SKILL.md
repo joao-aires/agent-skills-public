@@ -21,7 +21,7 @@ Read [system](../system/SKILL.md) for scope and authority, and [review findings]
 ## At a glance
 
 - **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, the stack in the diff and the risks its tier names, such as security, data or accessibility. Show the list and load what applies; a reviewer delegate runs the same search.
-- **Produces:** findings on the spec and standards axes, each in the [four-part shape](../system/references/review-findings.md#the-four-parts), with a **Not checked** section and a `## Sources and expertise` table.
+- **Produces:** findings on the spec and standards axes, each in the [four-part shape](../system/references/review-findings.md#the-four-parts), with a **Not checked** section, and this step's line under `## Expertise by step`.
 - **Stops at:** the findings. No source edits, posting or merge without their own authority.
 - **Next:** Inside the implement, test and review loop, findings go back to the `implement` or `fix` skill, and fixes are reviewed again. When nothing blocks, suggest `/release` to the user.
 
@@ -70,7 +70,7 @@ A review holds for the head it read. Fixes for its findings make a new head, so 
 
 ## Stopping point
 
-Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, a **Not checked** section and a `## Sources and expertise` table with a row per axis and type pass. Findings without that table are not complete. Do not edit source, push, merge or post comments unless that is separately authorized.
+Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, a **Not checked** section, and the step's line under `## Expertise by step` naming the expertise behind each axis and type pass. Findings without that line are not complete. Do not edit source, push, merge or post comments unless that is separately authorized.
 
 Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue with the next step named in [At a glance](#at-a-glance), or `test` when the gaps are in evidence rather than code, or change the review.
 

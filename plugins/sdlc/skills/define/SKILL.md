@@ -21,7 +21,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Requests reach d
 ## At a glance
 
 - **First:** name the product or initiative as the focus, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the PRD sections you will write: audience and problem, outcome and success signal, scope, and business or pricing questions when commercial direction is open. Show the list and load what applies.
-- **Produces:** the [PRD](../artifacts/references/types/prd.md), new or a section edited in place, ending with its `## Sources and expertise` table.
+- **Produces:** the [PRD](../artifacts/references/types/prd.md), new or a section edited in place, ending with its `## Sources`, and this step's line under `## Expertise by step`.
 - **Stops at:** the PRD shown to the user with each open decision as options; accepted only on their answer. No requirements, design, milestone plan or code.
 - **Next:** Load the `plan` skill for the milestone plan once the PRD is accepted; when the recommendation is to investigate, a spike starts at the `intake` skill.
 

@@ -21,7 +21,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. The [project pla
 ## At a glance
 
 - **First:** name the mode you are in (milestones, readiness or breakdown), then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, since the stack and platform change the size and order of the work. Show the list and load what applies.
-- **Produces:** the project plan's milestone or work breakdown section, ending with its `## Sources and expertise` table; a breakdown adds tickets in the work-order shape and a parallel plan.
+- **Produces:** the project plan's milestone or work breakdown section, ending with its `## Sources`, and this step's line under `## Expertise by step`; a breakdown adds tickets in the work-order shape and a parallel plan.
 - **Stops at:** the planning result shown to the user and accepted only on their answer. No requirements, design or code, and no tickets built.
 - **Next:** After a milestone plan, load the `analyze` skill and then the `design` skill for the first milestone. After a breakdown, the tickets are built with the [`deliver`](../deliver/SKILL.md) skill, never directly; each ticket enters through the `intake` skill. Open scope or priority goes back to the `define` skill.
 
