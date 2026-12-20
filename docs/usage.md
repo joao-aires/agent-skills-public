@@ -275,24 +275,7 @@ A quality or security review starts the same route. Ask "what should we improve 
 
 ## Where things live
 
-These are the default homes. `setup` writes your project's own map, and that map wins. [Artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) explains how a home is resolved, and the [reference](reference.md#documents-and-homes) lists every document type.
-
-| Document | Default home |
-| --- | --- |
-| PRD | Product workspace, or `docs/product/` |
-| SRS | `docs/requirements/srs.md` |
-| SDD | `docs/architecture/` |
-| API specification | Contract beside the code (`openapi/`, `asyncapi/`) plus prose in `docs/api/` |
-| ADRs | `docs/decisions/` |
-| Security and privacy design | `docs/security/` |
-| Test plan | `docs/testing/test-plan.md` |
-| Project plan | Engineering workspace or `docs/plan/`; tickets live in the tracker |
-| ECR | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the home map says so |
-| Issues and pull requests | The tracker and the Git provider; issues in `docs/issues/` when there is no tracker |
-| Research reports | The engineering workspace, or `docs/research/` |
-| Incident record and postmortem | The incident tool or the operations home |
-| Runbooks | `ops/<application>/runbooks/` |
-| Release notes | The Git provider's release, or `CHANGELOG.md` |
+Each document has a default home: a workspace or tracker when the project has one, otherwise a repository folder such as `docs/requirements/` for the SRS or `docs/issues/` for issues. `setup` writes your project's own map, and that map wins. The [reference](reference.md#documents-and-homes) lists every document type with its home, and [artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) explains how a home is resolved.
 
 The map lives in `docs/README.md` or `docs/artifact-homes.md`, linked from the README. `setup` writes it there and never into `AGENTS.md`, `CLAUDE.md` or another agent instruction file; it leaves an existing instruction file as it is unless you ask. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
 
