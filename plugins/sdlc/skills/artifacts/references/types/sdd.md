@@ -94,6 +94,9 @@ Known risks, debt and their consequences; unknown rationale and open questions.
 ## 12. Glossary
 Domain and system terms used across the SDD and its parts; the ontology where
 the domain needs one.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Not every system needs every chapter at full depth. A small application may need only goals, a context view, a container view and one runtime sequence for its critical journey. Mark a chapter "not applicable" with a reason rather than filling it.

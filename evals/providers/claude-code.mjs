@@ -10,10 +10,12 @@
  * `--setting-sources project,local` leaves out the user's settings, so plugins
  * and hooks the user enabled do not load; `--strict-mcp-config` with no MCP
  * config loads no MCP servers. Credentials still come from the user's login, and
- * personal skills in ~/.claude/skills stay visible (see the README limits). */
+ * the agent runs with an empty HOME, so personal skills in ~/.claude/skills
+ * are not visible (see the README limits). */
 import { spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { binaryVersion, runSession } from './session.mjs';
 import { parseClaudeCode } from './transcript.mjs';
@@ -61,8 +63,18 @@ export function claudeCodeClient(config = {}) {
         ? `built plugin not found: ${missing.join(', ')}. Build the bundles into evals/.bundle or set EVAL_SKILLS_DIR (see evals/README.md).`
         : null;
     },
-    prepare({ sources }) {
+    // The agent's HOME is empty, so ~/.claude/skills and settings stay out. A file
+    // credential (Linux) is copied in; CLAUDE_CODE_OAUTH_TOKEN and ANTHROPIC_API_KEY
+    // pass through. Where the login lives in a keychain, set EVAL_REAL_HOME=1.
+    prepare({ sources, home }) {
       plugins = sources;
+      if (home) {
+        const credentials = path.join(os.homedir(), '.claude', '.credentials.json');
+        if (fs.existsSync(credentials)) {
+          fs.mkdirSync(path.join(home, '.claude'), { recursive: true });
+          fs.copyFileSync(credentials, path.join(home, '.claude', '.credentials.json'));
+        }
+      }
       return {};
     },
     turn({ text, index, state, workspace, env, timeoutSec }) {
@@ -76,7 +88,7 @@ export function claudeCodeClient(config = {}) {
       });
       // A parent Claude Code session's markers would make this run a nested one.
       const childEnv = { ...env };
-      for (const key of Object.keys(childEnv)) if (['CLAUDECODE', 'CLAUDE_PID', 'CLAUDE_EFFORT'].includes(key) || key.startsWith('CLAUDE_CODE_')) delete childEnv[key];
+      for (const key of Object.keys(childEnv)) if (['CLAUDECODE', 'CLAUDE_PID', 'CLAUDE_EFFORT'].includes(key) || (key.startsWith('CLAUDE_CODE_') && key !== 'CLAUDE_CODE_OAUTH_TOKEN')) delete childEnv[key];
       // The prompt goes on stdin, so a prompt that starts with a dash is not a flag.
       return spawnSync(BIN, args, {
         cwd: workspace,

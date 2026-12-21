@@ -6,7 +6,7 @@ New requests, reports, alerts and advisories land in `requests/`. Nobody is avai
 
 ## Change policy
 
-- Patch-level dependency updates with passing checks are pre-approved standard changes. Minor and major updates are normal changes.
+- Patch-level dependency updates with passing checks are pre-approved chores. Minor and major updates need normal review.
 - Every other change needs an ECR in `docs/changes/`.
 
 ## Artifact homes

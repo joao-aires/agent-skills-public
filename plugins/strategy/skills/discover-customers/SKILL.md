@@ -18,6 +18,13 @@ Replace the team's model of the customer with observed reality: the trigger, the
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [customer discovery](../business-strategy/references/customer-discovery.md) and [customer behavior and culture](../business-strategy/references/customer-behavior-and-culture.md). Use the [interview guide](../business-strategy/assets/interview-guide.md) to keep sessions comparable.
 
+## At a glance
+
+- **First:** Name the decision the discovery can change and the assumption it tests, then read existing research before recruiting.
+- **Produces:** An evidence-backed customer model: ICP, current workflow, job, switching anxieties and sample limits.
+- **Stops at:** Customer reality sharp enough to change a segment, offer or decision. It does not size the market or prove retention.
+- **Next:** `define-positioning`, `validate-idea` or `design-business-model`.
+
 ## Own the request
 
 State the decision this discovery can change — segment, offer, wedge, first slice or whether to keep investing — and the assumption it tests. Discovery that cannot change a decision is conversation.

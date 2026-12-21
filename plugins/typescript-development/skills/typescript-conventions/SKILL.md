@@ -2,7 +2,8 @@
 name: typescript-conventions
 description: >-
   TypeScript libraries, services and clients: module and compiler configuration, public types,
-  runtime boundaries and packaging. Use when TypeScript is written or a type or build fails.
+  runtime boundaries and packaging. Use when TypeScript code, its compiler settings or its
+  dependencies change, or a type or build fails.
 license: MIT
 metadata:
   kind: method

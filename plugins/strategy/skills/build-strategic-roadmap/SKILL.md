@@ -18,6 +18,13 @@ Convert strategic choices into a small set of outcomes, initiatives and decision
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [operating plan](../business-strategy/references/operating-plan.md) and record the period with the [operating plan](../business-strategy/assets/operating-plan.md) asset. Reuse the accepted [strategy brief](../business-strategy/assets/strategy-brief.md) rather than restating it.
 
+## At a glance
+
+- **First:** Confirm the strategy is accepted and frame the period and decision owner; if the strategy is contested, return to `set-strategy`.
+- **Produces:** A strategic roadmap: outcomes, initiative portfolio, exclusions, capacity, cadence and decision rights.
+- **Stops at:** The roadmap. It does not produce a product roadmap, PRD, release plan or delivery commitment.
+- **Next:** `plan-go-to-market`, `validate-idea` or `review-strategy`; send each accepted bet to `intake` as an epic.
+
 ## Own the request
 
 Frame the period, the decision owner and the outcomes the strategy requires next. Establish that the strategy is accepted. If it is still contested, return to [set-strategy](../set-strategy/SKILL.md) instead of planning execution against an unresolved choice.

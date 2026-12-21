@@ -42,14 +42,14 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
 ![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver asks before any code, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and you start release with /release](images/deliver-milestone.svg)
 
-Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
+Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
 <details>
 <summary>Example conversation</summary>
 
 > **You:** I want to build an app where nutritionists track their clients' progress between visits.
 >
-> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. Continue to `define`, or change something?
+> **Agent (intake):** This is an epic in build mode: a new product with no accepted documents yet. Route: define, plan, then analyze, design and plan for each milestone. I opened the epic's issue, `docs/issues/meal-planner.md`, with the route line `Route: epic — intake ✓ → define ▸ → plan`; the PRD and project plan will be linked from it. Continue to `define`, or change something?
 >
 > **You:** Continue.
 >
@@ -104,7 +104,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 >
 > **You:** Go.
 >
-> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. This host lets me set the model per subagent, so I propose Haiku for light work, Sonnet for the standard tickets and Opus for T4 and every review. Leaving all of them on the default subagent model, which this host reports as Haiku, would cost less but risks rework on T4. Start, and is that model use right?
+> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. This host lets me set the model per subagent, so I propose the small model for light work, the mid model for the standard tickets and the strongest model for T4 and every review. Leaving all of them on the default subagent model, which this host reports as the small one, would cost less but risks rework on T4. Start, and is that model use right?
 
 </details>
 
@@ -116,7 +116,7 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
-| 1 | "Let users share a saved search read-only" | `intake` | Classification: feature, change mode, R1 | The route |
+| 1 | "Let users share a saved search read-only" | `intake` | Classification: feature, change mode, R1; the ECR opened with its route line | The route |
 | 2 | "Go on" | `analyze` | SRS edit in place; the ECR's requirements section | Agreed behavior and acceptance |
 | 3 | "Go on" | `design` | SDD edit in place; the ECR's design section | A recorded decision |
 | 4 | "Build it" | `implement`, `test`, `review` | Code, tests and a pull request | A pushed change with green checks and settled review comments |
@@ -127,11 +127,11 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** Users want to share a saved search with a colleague, read-only.
 >
-> **Agent (intake):** This is a feature in change mode, risk tier R1: it changes behavior inside one component and touches no stored data model. Continue to `analyze`?
+> **Agent (intake):** This is a feature in change mode, risk tier R1: it changes behavior inside one component and touches no stored data model. I opened the ECR, `docs/changes/0012-shared-search.md`, with `Route: feature — intake ✓ → analyze ▸ → design → implement → test → review → release`. Continue to `analyze`?
 >
 > **You:** Yes.
 >
-> **Agent (analyze):** Added REQ-SRCH-08 (shared link, read-only, revocable) to `docs/requirements/srs.md` and started the ECR. Should an expired link return 404 or a sign-in page?
+> **Agent (analyze):** Added REQ-SRCH-08 (shared link, read-only, revocable) to `docs/requirements/srs.md` and its delta to the ECR, whose route line now reads `analyze ▸ proposed`. Should an expired link return 404 or a sign-in page?
 >
 > **You:** Sign-in page.
 >
@@ -147,12 +147,12 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 **Work type:** spike. A question needs an answer before the work can be decided or sized. Nothing ships.
 
-![Spike: intake sets the question and time box, a light analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
+![Spike: intake sets the question and time box, analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
-| 2 | "Go on" | `analyze` (light) | The question, the options and the sources that decide | Options worth testing |
+| 2 | "Go on" | `analyze` | The question, the options and the sources that decide | Options worth testing |
 | 3 | "Go on" | `design` | A research report with its sources, an ADR in `docs/decisions/` (proposed or accepted) and the work items, without being asked; a design section or prototype when the answer needs one | The ADR, accepted on your answer |
 | 4 | — | `intake` | New work items from the ADR, always | Each item's own route |
 
@@ -161,9 +161,9 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 > **You:** Our webhook consumer processes some events twice after a restart. Can we dedupe across workers? Spend no more than a day.
 >
-> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? Continue to `analyze`?
+> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? I opened the spike's issue, `docs/issues/webhook-dedupe.md`, with its route line ending `→ intake`. Continue to `analyze`?
 >
-> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
+> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`, linked from the spike's issue, whose route line reads `design ▸ proposed`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
 
 </details>
 
@@ -175,11 +175,9 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
-| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1 | The route |
-| 2 | "Go on" | `analyze` (light) | A reproduction and the violated requirement, in the ECR | A confirmed defect |
-| 3 | "Go on" | `design` (light) | "No design impact" in the ECR | A checked design |
-| 4 | "Fix it" | `fix`, `test`, `review` | The fix, a regression test and a pull request; a short ECR with the root cause | A verified repair |
-| 5 | "Release it" | `release` | Release note | The release you authorized |
+| 1 | "A customer says exports are empty since Monday" | `intake` | Classification: bug, R1, with the light checks: the violated requirement and "no design impact"; the issue opened with its route line | The route |
+| 2 | "Fix it" | `fix`, `test`, `review` | A reproduction, the fix, a regression test and a pull request; the root cause in the issue | A verified repair |
+| 3 | "Release it" | `release` | Release note | The release you authorized |
 
 If the light check finds that the "bug" asks for behavior nobody specified, `intake` reclassifies it as a feature and returns the new route.
 
@@ -188,24 +186,22 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 > **You:** Support ticket: exports have been empty since Monday's release.
 >
-> **Agent (intake):** This is a bug, R1. Continue to `analyze` to reproduce it?
+> **Agent (intake):** This is a bug, R1. It violates REQ-EXP-02 (exports include every row in the chosen range), and the repair changes no design decision. Both checks and the route are in the issue, `docs/issues/0031-empty-exports.md`: `Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release`. Continue to `fix`?
 >
-> **Agent (analyze):** Reproduced: exports with a date filter return no rows. This violates REQ-EXP-02. Design check: no design impact, recorded in the ECR. Continue to `fix`?
->
-> **Agent (fix, test, review):** The date filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
+> **Agent (fix, test, review):** Reproduced: exports with a date filter return no rows, because the filter compared local time with UTC. I fixed it and added a regression test that failed before the fix. The pull request is pushed and green. Continue to `release`?
 
 </details>
 
 ## Incident
 
-**Work type:** incident, then an emergency fix. Restore the service first, then learn from it.
+**Work type:** incident, then a hotfix. Restore the service first, then learn from it.
 
-![Incident: an alert goes to incident response, an emergency fix ships, then the postmortem sends the backfilled record and follow-ups through intake](images/scenario-incident.svg)
+![Incident: an alert goes to incident response, a hotfix ships, then the postmortem sends the backfilled record and follow-ups through intake](images/scenario-incident.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Checkout is returning 500s" | `run-incident-response` | Incident record in the incident tool | Service restored, or an escalation |
-| 2 | "Ship the hotfix" | `fix`, `test` (smoke tests), `release` | Hotfix pull request and release | A verified hotfix release |
+| 2 | "Ship the hotfix" | `fix`, `test` (smoke tests), `review`, `release` | The hotfix issue, its pull request and the release | A reviewed, verified hotfix release |
 | 3 | "Run the postmortem" | `run-postmortem` | Postmortem in the operations or documentation home | Accepted causes and actions |
 | 4 | — | `intake` | The backfilled ECR and follow-up work items | Each follow-up's own route |
 
@@ -218,7 +214,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 >
 > **You:** Yes, roll back.
 >
-> **Agent (run-incident-response):** Rolled back. Errors are back to baseline. The incident record has the timeline. The cause is a null tax region; continue with an emergency fix?
+> **Agent (run-incident-response):** Rolled back. Errors are back to baseline. The incident record has the timeline. The cause is a null tax region; continue with a hotfix?
 >
 > **Agent (run-postmortem):** The postmortem is written, with three actions. Send them to `intake` with the backfilled ECR?
 
@@ -226,14 +222,14 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 ## Security advisory
 
-**Work type:** standard change, or an emergency fix when the flaw is exploited. A routine upgrade needs no ECR.
+**Work type:** chore, or a hotfix when the flaw is exploited. A routine upgrade needs no ECR.
 
-![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a standard change with no ECR](images/scenario-security-advisory.svg)
+![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a chore with no ECR](images/scenario-security-advisory.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Dependabot flagged a CVE in our XML parser" | `run-security-maintenance` | Exposure assessment | Exposed or not, and how urgent |
-| 2 | "Go on" | `intake` | Classification: standard change, R0 | The route |
+| 2 | "Go on" | `intake` | Classification: chore, R0 | The route |
 | 3 | "Upgrade it" | `implement`, `test`, `review` | Upgrade pull request | A pushed change with green checks |
 | 4 | "Release it" | `release` | Release note | The release you authorized |
 
@@ -242,7 +238,7 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 > **You:** The scanner flagged CVE-2026-1234 in our XML parser.
 >
-> **Agent (run-security-maintenance):** We parse only our own config files with it, never user input, so exposure is low. A patch release fixes it. This is a routine upgrade: a standard change, R0. Continue to `intake`?
+> **Agent (run-security-maintenance):** We parse only our own config files with it, never user input, so exposure is low. A patch release fixes it. This is a routine upgrade: a chore, R0. Continue to `intake`?
 >
 > **Agent (implement, test, review):** Upgraded the parser to the patch release. Tests and checks are green. Continue to `release`?
 
@@ -259,11 +255,10 @@ A quality or security review starts the same route. Ask "what should we improve 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Half of new users drop off at onboarding step 3" | `run-product-feedback-analysis` | Product feedback analysis in the engineering workspace | Findings and a recommended next decision |
-| 2 | "Act on it" | `intake` | Classification: improvement, R1 | The route |
-| 3 | "Go on" | `analyze` (light) | The quality goal in the ECR | A measurable goal |
-| 4 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
-| 5 | "Build it" | `implement`, `test`, `review` | Pull request | A verified change |
-| 6 | "Release it" | `release` | Release note | The release you authorized |
+| 2 | "Act on it" | `intake` | Classification: improvement, R1, with the light check: the quality goal in the ECR | The route |
+| 3 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
+| 4 | "Build it" | `implement`, `test`, `review` | Pull request | A verified change |
+| 5 | "Release it" | `release` | Release note | The release you authorized |
 
 <details>
 <summary>Example conversation</summary>
@@ -272,7 +267,7 @@ A quality or security review starts the same route. Ask "what should we improve 
 >
 > **Agent (run-product-feedback-analysis):** Step 3 asks for a payment method before users see any value. Session recordings and three support tickets agree. I recommend moving payment after the first project. Send it to `intake` as an improvement?
 >
-> **Agent (analyze):** Quality goal in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
+> **Agent (intake):** This is an improvement, R1. Quality goal, in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
 >
 > **Agent (design):** I updated the onboarding flow in the UX/UI design spec and SDD §4.1. Continue to `implement`?
 
@@ -280,23 +275,7 @@ A quality or security review starts the same route. Ask "what should we improve 
 
 ## Where things live
 
-These are the default homes. `setup` writes your project's own map, and that map wins. [Artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) explains how a home is resolved, and the [reference](reference.md#documents-and-homes) lists every document type.
-
-| Document | Default home |
-| --- | --- |
-| PRD | Product workspace, or `docs/product/` |
-| SRS | `docs/requirements/srs.md` |
-| SDD | `docs/architecture/` |
-| API specification | Contract beside the code (`openapi/`, `asyncapi/`) plus prose in `docs/api/` |
-| ADRs | `docs/decisions/` |
-| Security and privacy design | `docs/security/` |
-| Test plan | `docs/testing/test-plan.md` |
-| Project plan | Engineering workspace or `docs/plan/`; tickets live in the tracker |
-| ECR | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the home map says so |
-| Issues and pull requests | The tracker and the Git provider |
-| Incident record and postmortem | The incident tool or the operations home |
-| Runbooks | `ops/<application>/runbooks/` |
-| Release notes | The Git provider's release, or `CHANGELOG.md` |
+Each document has a default home: a workspace or tracker when the project has one, otherwise a repository folder such as `docs/requirements/` for the SRS or `docs/issues/` for issues. `setup` writes your project's own map, and that map wins. The [reference](reference.md#documents-and-homes) lists every document type with its home, and [artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) explains how a home is resolved.
 
 The map lives in `docs/README.md` or `docs/artifact-homes.md`, linked from the README. `setup` writes it there and never into `AGENTS.md`, `CLAUDE.md` or another agent instruction file; it leaves an existing instruction file as it is unless you ask. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
 

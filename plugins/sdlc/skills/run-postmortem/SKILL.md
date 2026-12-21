@@ -17,9 +17,16 @@ Run one learning loop for facilitation and follow-up, and stop at supported acti
 
 Read [system](../system/SKILL.md) for scope and stopping point. Reconstruct what happened from evidence, explain the conditions that allowed impact, derive specific actions, and verify them on the real target. The review can establish recovery while leaving part of the cause unknown.
 
-**Signals.** A postmortem processes recurring causes: repeat incidents and postmortem findings. Its actions become bugs or improvements through `intake`, which also backfills the ECR of an emergency fix. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+**Signals.** A postmortem processes recurring causes: repeat incidents and postmortem findings. Its actions become bugs or improvements through `intake`, which also backfills the ECR of a hotfix. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 For writing the artifact this activity produces, read [postmortem reference](../artifacts/references/types/postmortem.md) for structure, conventions and review.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack and platform behind the incident's timeline and contributing factors. Load what applies.
+- **Produces:** the [postmortem](../artifacts/references/types/postmortem.md) with its evidence ledger and action register.
+- **Stops at:** supported actions with owners and verification criteria. It closes no action from a ticket status.
+- **Next:** The `intake` skill for each learning action and for the backfilled ECR of a hotfix.
 
 ## Choose the mode
 

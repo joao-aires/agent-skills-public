@@ -390,5 +390,77 @@ class HandoffCoverageTests(unittest.TestCase):
             )
 
 
+ACTIVITY = ["metadata:", "  kind: activity"]
+ROUTES = {"work_types": [
+    {"id": "bug", "route": [
+        {"activity": "intake", "depth": "light"},
+        {"activity": "analyze", "depth": "light"},
+        {"activity": "fix", "depth": "full"},
+        {"activity": "test", "depth": "full"}]},
+    {"id": "epic", "route": [
+        {"activity": "intake", "depth": "full"},
+        {"for_each": "milestone", "steps": [
+            {"activity": "analyze", "depth": "full"},
+            {"activity": "plan", "depth": "full"}]}],
+     "returns_to": {"activity": "intake", "ticket_route": [
+         {"activity": "intake", "depth": "light"},
+         {"activity": "design", "depth": "light"},
+         {"activity": "implement", "depth": "full"}]}},
+]}
+
+
+def glance(next_line="none.", order=("First", "Produces", "Stops at", "Next")):
+    values = {"First": "read it.", "Produces": "a record.", "Stops at": "the result.", "Next": next_line}
+    return "Intro.\n\n## At a glance\n\n" + "\n".join(f"- **{k}:** {values[k]}" for k in order) + "\n\n## Work\n\nBody.\n"
+
+
+class AtAGlanceTests(unittest.TestCase):
+    def validate(self, skills, plugin="sdlc"):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / relationships.WORK_TYPES
+            data.parent.mkdir(parents=True)
+            data.write_text(__import__("json").dumps(ROUTES))
+            for name, (body, frontmatter) in skills.items():
+                write_skill(root, name, body, frontmatter, plugin=plugin)
+            return relationships.validate_at_a_glance(root, relationships.load_skills(root), set())
+
+    def test_successors_skip_light_checks_and_follow_loops(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / relationships.WORK_TYPES
+            data.parent.mkdir(parents=True)
+            data.write_text(__import__("json").dumps(ROUTES))
+            found = relationships.route_successors(root)
+        self.assertEqual(found["intake"], {"fix", "analyze", "implement"})
+        self.assertEqual(found["plan"], {"analyze", "intake"})
+        self.assertEqual(found["fix"], {"test"})
+
+    def test_block_naming_its_successors_passes(self):
+        self.assertEqual(self.validate({"fix": (glance("Load the `test` skill, then `review`."), ACTIVITY)}), [])
+        self.assertEqual(self.validate({"intake": (glance("the `fix`, `analyze` or `implement` skill."), ACTIVITY)}), [])
+        self.assertEqual(self.validate({"fix": (glance("suggest `/test` to the user."), ACTIVITY)}), [])
+
+    def test_successor_named_as_a_bare_verb_is_reported(self):
+        failures = self.validate({"fix": (glance("`test`, then `review`."), ACTIVITY)})
+        self.assertIn("as skills to load: test", failures[0])
+
+    def test_missing_block_is_reported(self):
+        failures = self.validate({"fix": ("Intro.\n\n## Work\n\nBody.\n", ACTIVITY)})
+        self.assertIn("first section must be ## At a glance", failures[0])
+
+    def test_items_out_of_order_are_reported(self):
+        failures = self.validate({"fix": (glance("`test`.", ("First", "Stops at", "Produces", "Next")), ACTIVITY)})
+        self.assertIn("must list First, Produces, Stops at, Next", failures[0])
+
+    def test_missing_successor_is_reported(self):
+        failures = self.validate({"intake": (glance("the `fix` skill."), ACTIVITY)})
+        self.assertIn("as skills to load: analyze, implement", failures[0])
+
+    def test_non_activities_and_other_packages_skip_the_route_check(self):
+        self.assertEqual(self.validate({"helper": ("Body.\n", ["metadata:", "  kind: method"])}), [])
+        self.assertEqual(self.validate({"intake": (glance(), ACTIVITY)}, plugin="strategy"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

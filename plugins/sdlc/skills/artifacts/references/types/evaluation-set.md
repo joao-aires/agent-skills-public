@@ -50,8 +50,8 @@ The failing cases, their cause, what changed, and the scores after the change.
 ## Limits
 What the set does not cover, and the conditions that would invalidate the scores.
 
-## Sources and expertise
-One row per section: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well
@@ -113,9 +113,9 @@ Grounded 0.93 (below bar), refusal 1.00, p95 3.1 s.
 ## Limits
 English only; no multi-turn cases.
 
-## Sources and expertise
-| Section | Consulted |
+## Sources
+| Section | Source |
 | --- | --- |
-| Graders | Installed AI evaluation skill; provider documentation on model judges |
-| Cases | The support ticket export; no installed skill covers case selection |
+| Graders | Provider documentation on model judges |
+| Cases | The support ticket export |
 ```

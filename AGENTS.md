@@ -62,7 +62,7 @@ Use the virtual environment and dependencies in [installation](docs/installation
 | Activity, artifact, plane and home models | [SDLC plugin README](plugins/sdlc/README.md), [artifact model](plugins/sdlc/skills/artifacts/references/model.md) |
 | Software types and required design evidence | [Software types](plugins/sdlc/skills/artifacts/references/software-types.md) |
 | Design options, proposal, validation and review | [Design activity](plugins/sdlc/skills/design/SKILL.md), [design proposal](plugins/sdlc/skills/artifacts/references/types/design-proposal.md) |
-| Focus, parallel threads and reopens | [Engagement state](plugins/sdlc/skills/system/references/engagement-state.md) |
+| Focus, parallel threads and reopens | [Engagement state](plugins/sdlc/skills/system/references/work-record.md#when-the-work-needs-an-engagement-state) |
 | Allowed metadata values and validation rules | [Metadata reference](docs/maintainer-reference.md#metadata) |
 | Contribution procedure, naming, build/check commands, upstream snapshots and releases | [Maintainer guide](docs/maintainer-reference.md) |
 | Sources, licenses, adaptations and ownership | [Source catalogue](docs/maintainers/sources.md) |

@@ -63,6 +63,9 @@ Observable acceptance and the design-QA checks against the implemented result.
 
 ## Open questions and revision
 Unresolved decisions, owners, the tool/file revision and what may start or must wait.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ### Status

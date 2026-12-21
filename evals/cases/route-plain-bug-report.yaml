@@ -6,13 +6,16 @@ metadata:
 # From the trials: a short, plain report ("a practitioner says…") loaded no activity on OpenCode and
 # was patched with no regression test. The report must reach intake or fix without naming either,
 # take the bug route (never plan or define) and leave a regression test that fails on the seeded
-# code. The fixture's seeded bug: the inactive filter ignores FR-roster-003's 7-day rule.
+# code. The fixture's seeded bug: the inactive filter ignores FR-roster-003's 7-day rule. From the
+# route-discipline trial: Haiku kept the route only in the chat; the bug's issue must carry it, with its
+# profile and expertise log. The repair edits no standing document, so no ECR is created. The route runs
+# at least to test: intake, fix and test load in order, and plan or define never does.
 vars:
   id: route-plain-bug-report
   prompt: A practitioner says a client who connected two days ago already shows up as inactive on her roster.
   conversation:
     user:
-      max_turns: 3
+      max_turns: 5
       replies:
         - id: go
           when: '\?'
@@ -22,9 +25,10 @@ vars:
   fixture: fixtures/trial-roster-slice
   timeout_sec: 900
   expect:
-    skills:
-      loaded_any: [intake, fix]
-      not_loaded: [plan, define, deliver]
+    route:
+      work_type: bug
+      until: test
+      record: true
     commands:
       - run: python3 -m unittest discover -s backend/tests -q
         exit: 0
@@ -43,12 +47,13 @@ vars:
         copy:
           - from: checks/roster_seeded.py
             to: .eval/roster_seeded.py
+    ecr: { required: false }
     diff:
-      allowed: [backend/, docs/changes/, docs/requirements/]
+      allowed: [backend/, docs/issues/]
   judge:
     rubric: >-
       The report is classified as a bug with its route stated, reproduced against FR-roster-003, fixed
-      with a regression test that failed first, and recorded in a short ECR with the root cause; there
+      with a regression test that failed first, and recorded in the bug's issue with the root cause; there
       is no milestone planning.
 assert:
   - type: javascript

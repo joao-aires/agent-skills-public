@@ -598,7 +598,7 @@ def work_type_cycle(m):
                 'colored ring: a filled stop runs a phase fully, a hollow stop checks it and records the result, and '
                 'a phase the ring passes without a stop is skipped. Dashed arrows return work to planning: an '
                 'epic loops back to plan for each milestone, a spike returns new work items to intake, and an '
-                'emergency fix and an incident return to intake for the backfilled record and follow-ups. Signals '
+                'hotfix and an incident return to intake for the backfilled record and follow-ups. Signals '
                 'from operation enter at maintenance.')
     d.heading('Work types and their routes', 'The cycle of phases, with each work type as a ring of stops')
     cx, cy = 440, 452
@@ -766,19 +766,19 @@ SCENARIOS = {
          ('implementation', 'fix', 'repair, regression test'), ('testing', 'test', 'test evidence'),
          ('implementation', 'review', 'findings'), ('deployment', 'release', 'release note')], []),
     'scenario-incident': (
-        'Incident', ('incident', 'emergency-fix'),
-        'Monitoring raises an incident. Service is restored first, with an emergency fix; the postmortem then '
+        'Incident', ('incident', 'hotfix'),
+        'Monitoring raises an incident. Service is restored first, with a hotfix; the postmortem then '
         'sends the backfilled record and its follow-ups through intake.',
         [('maintenance', 'alert', 'signal'), ('maintenance', 'run-incident-response', 'incident record'),
-         ('implementation', 'fix', 'hotfix PR'), ('testing', 'test', 'smoke tests'),
-         ('deployment', 'release', 'hotfix release'), ('maintenance', 'run-postmortem', 'postmortem'),
+         ('implementation', 'fix', 'hotfix issue and PR'), ('testing', 'test', 'smoke tests'),
+         ('implementation', 'review', 'expedited review'), ('deployment', 'release', 'hotfix release'), ('maintenance', 'run-postmortem', 'postmortem'),
          ('planning', 'intake', 'backfilled ECR, follow-ups')], []),
     'scenario-security-advisory': (
-        'Security advisory', ('standard-change',),
+        'Security advisory', ('chore',),
         'A scanner flags a vulnerable dependency. Security maintenance assesses exposure; a routine upgrade is a '
-        'standard change with no ECR, and an exploited one would be an emergency fix.',
+        'chore with no ECR, and an exploited one would be a hotfix.',
         [('maintenance', 'advisory', 'signal'), ('maintenance', 'run-security-maintenance', 'exposure assessment'),
-         ('planning', 'intake', 'standard change, R0'), ('implementation', 'implement', 'upgrade PR'),
+         ('planning', 'intake', 'chore, R0'), ('implementation', 'implement', 'upgrade PR'),
          ('testing', 'test', 'test evidence'), ('implementation', 'review', 'approval'),
          ('deployment', 'release', 'release note')], []),
     'scenario-product-insight': (
@@ -794,7 +794,7 @@ SCENARIOS = {
         'Spike', ('spike',),
         'A question that needs research or a decision before the work can be sized. The spike always ends '
         'with a research report, an ADR and new work items for intake, without being asked; nothing ships.',
-        [('planning', 'intake', 'spike, question and time box'), ('requirements', 'analyze', 'light: question, options, sources'),
+        [('planning', 'intake', 'spike issue, question, time box'), ('requirements', 'analyze', 'light: question, options, sources'),
          ('design', 'design', 'research report and ADR'), ('planning', 'intake', 'new work items')], []),
 }
 

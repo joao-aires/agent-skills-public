@@ -49,8 +49,8 @@ What the user said, what changed in response, and the revision shown again.
 ## Limits
 What the prototype fakes or omits, and what it does not prove.
 
-## Sources and expertise
-One row per section: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well
@@ -114,10 +114,10 @@ v2: user chose A and asked for a filter above 20 items. v3 adds the filter. Acce
 ## Limits
 No real persistence; delete always succeeds.
 
-## Sources and expertise
-| Section | Consulted |
+## Sources
+| Section | Source |
 | --- | --- |
 | Journeys covered | Design specification §Flow and screens |
-| Screens and states | Installed interface-design skill; WCAG 2.2 for focus and contrast |
+| Screens and states | WCAG 2.2 for focus and contrast; design specification §Screens |
 | Questions for the user | Not applicable; the questions come from the open decisions |
 ```

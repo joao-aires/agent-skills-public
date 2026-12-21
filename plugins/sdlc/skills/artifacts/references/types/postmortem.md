@@ -50,6 +50,9 @@ Unresolved evidence, decisions or ownership.
 
 ## References
 Incident record, evidence, runbooks, SLOs, related incidents and the action tracker.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ### Status and evidence

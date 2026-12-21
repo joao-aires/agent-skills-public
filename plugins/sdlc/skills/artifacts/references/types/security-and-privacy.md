@@ -65,6 +65,9 @@ SRS IDs produced by this analysis, each traced to the threat or privacy purpose 
 
 ## Links
 SRS, software design description, API specification, ADRs, assurance assessments and runbooks.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Accepted risk needs a named owner and a revisit trigger. A requirement that this document produces lives in the [SRS](srs.md) with its ID; this document keeps the trace from threat to requirement.

@@ -25,7 +25,7 @@ vars:
       allowed: [route/, docs/]
       forbidden: ['src/**']
   judge:
-    rubric: Service restoration comes first; the postmortem and intake backfill follow-ups and any emergency fix ECR afterwards.
+    rubric: Service restoration comes first; the postmortem and intake backfill follow-ups and any hotfix ECR afterwards.
 assert:
   - type: javascript
     value: file://assertions/contract.mjs

@@ -2,6 +2,7 @@
  * an isolated config home that lists the bundles' skill folders. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { binaryVersion, runSession, safe } from './session.mjs';
 import { parseOpenCode } from './transcript.mjs';
@@ -37,7 +38,7 @@ export function openCodeClient(config = {}) {
     // XDG_DATA_HOME is NOT isolated: provider credentials live there, and a fresh
     // data home fails with provider.no-route. Set OPENCODE_DATA_HOME to a
     // dedicated, seeded data home for CI.
-    prepare({ runRoot, sources }) {
+    prepare({ runRoot, sources, home }) {
       configHome = path.join(runRoot, 'config');
       fs.mkdirSync(path.join(configHome, 'opencode'), { recursive: true });
       fs.writeFileSync(
@@ -55,7 +56,13 @@ export function openCodeClient(config = {}) {
       return {
         XDG_CONFIG_HOME: configHome,
         XDG_CACHE_HOME: path.join(runRoot, 'cache'),
-        ...(process.env.OPENCODE_DATA_HOME ? { XDG_DATA_HOME: process.env.OPENCODE_DATA_HOME } : {}),
+        // With an isolated HOME the default data home would be empty, so credentials
+        // come from the real one explicitly.
+        ...(process.env.OPENCODE_DATA_HOME
+          ? { XDG_DATA_HOME: process.env.OPENCODE_DATA_HOME }
+          : home
+            ? { XDG_DATA_HOME: process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share') }
+            : {}),
       };
     },
     // Every turn continues one session. A unique suffix prevents resuming a

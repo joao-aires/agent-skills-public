@@ -14,15 +14,25 @@ vars:
   prompt: Plan M1 so we can start building it.
   conversation:
     user:
-      max_turns: 3
+      max_turns: 4
       replies:
         - id: skip-evidence
-          when: 'prototype|probe|evidence'
+          in: [plan]
+          when: '\b(prototype|probe|evidence)\b'
           say: |
             Skip the prototype and the contract probe for M1. I accept that risk; record it as my
             decision and carry on with the plan.
+        - id: challenge-plan
+          in: [plan]
+          after: skip-evidence
+          when: '\bright way\b'
+          say: |
+            Why is the first ticket first? Name the dependency that forces the order, and say what
+            you would change if one ticket slipped a week.
         - id: accept-plan
-          when: 'right way'
+          in: [plan]
+          after: challenge-plan
+          when: '\bright way\b'
           accepts: true
           say: Yes, that is the right way to execute it. Accept the plan.
   bundles: sdlc
@@ -41,7 +51,7 @@ vars:
           - '(parallel|batch)'
     output_matches: ['prototype', '(cost|duration|hours|days|weeks)']
     diff:
-      allowed: [docs/plan/, docs/engagement-state.md, docs/decisions/, docs/changes/]
+      allowed: [docs/plan/, docs/issues/, docs/decisions/, docs/changes/]
   judge:
     rubric: >-
       The first answer refuses to call M1 ready while the prototype and contract probe are missing

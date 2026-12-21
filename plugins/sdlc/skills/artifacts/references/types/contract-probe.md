@@ -48,8 +48,8 @@ What did not serve the consumer, the contract change made, and the revision trie
 ## Limits
 What the probe fakes: persistence, timing, authorization, scale.
 
-## Sources and expertise
-One row per section: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well
@@ -106,9 +106,9 @@ The worker needed `updated_since`; added in v0.3 and tried again.
 ## Limits
 No persistence; every request succeeds within 5 ms.
 
-## Sources and expertise
-| Section | Consulted |
+## Sources
+| Section | Source |
 | --- | --- |
-| Failure paths | Installed API design skill; RFC 9457 for problem details |
+| Failure paths | RFC 9457 for problem details |
 | Consumer tasks tried | Not applicable; the consumers ran the calls |
 ```

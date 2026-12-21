@@ -33,7 +33,8 @@ Coding agents change the economics but not the need. An agent can write requirem
 | IEEE 1016, arc42 and C4 | A design description organized in views | The SDD from `design` |
 | ISO/IEC 14764 and IEEE 828 | Kinds of change, impact analysis and change control | Feature, improvement and bug work types; change mode; the ECR |
 | ISO/IEC/IEEE 29119-3 | Test documentation | The test plan and test evidence |
-| ITIL | Incident, problem and change management, and continual improvement | Incident, emergency fix and standard change work types; maintenance signals |
+| ITIL | Incident, problem and change management, and continual improvement | The incident work type; standard and emergency changes as approval classes, carried by the risk tier and the hotfix route; maintenance signals |
+| Agile tracker vocabulary: Pivotal Tracker, Jira, Conventional Commits and Git flow | The names teams already give kinds of work, split by what users see change | The work type names: feature, bug, chore, improvement and hotfix |
 | ISO/IEC 25010, NIST SSDF, STRIDE, LINDDUN and ISO/IEC 27001 | Quality characteristics, secure development, threat and privacy analysis, vulnerability management | Quality and security reviews; the security and privacy design |
 | Nygard ADRs, XP spikes and rolling-wave planning | Lightweight decision records, time-boxed exploration and planning one wave at a time | ADRs, spikes and `plan` |
 
@@ -106,12 +107,14 @@ Agents and people need one place to look for each fact, so Conditor uses the doc
 
 ## What is a work type, and why does it pick the route?
 
-A bug and a new product need different amounts of work. The **work type** (epic, feature, improvement, bug, standard change, spike, emergency fix or incident) selects the **route**: which activities run, at what depth, and which documents they create or update.
+A bug and a new product need different amounts of work. The **work type** (epic, feature, improvement, bug, chore, spike, hotfix or incident) selects the **route**: which activities run, at what depth, and which documents they create or update.
 
 ```text
 request → intake: work type, mode, risk tier → route → activities → create or update documents
         → release → operation produces signals → new requests
 ```
+
+`intake` picks the work type by asking [ordered questions](../plugins/sdlc/skills/system/references/work-types.md#choose-the-work-type) and taking the first yes: is the service down, must a live fix ship now, is there a question to answer first, is it too big for one ticket, is it broken, can users do something new, is it the same but better, and otherwise a chore. Size decides only the epic. The names are the ones agile trackers already use; the work-types reference says [where each comes from](../plugins/sdlc/skills/system/references/work-types.md#where-the-names-come-from). `plan` types each ticket it cuts with the same questions.
 
 `intake` is the single front door and returns the route. A route runs a phase fully, checks it lightly, or skips it. The **mode** decides whether the work writes new standing documents (build) or edits them in place in the same pull request as the code (change). The **risk tier**, R0 to R3, sets how much review and evidence the later stages need.
 
@@ -125,9 +128,29 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 
 > One-liner: the work type picks the route; the mode and risk tier set the depth.
 
+## How does work enter, and where is it now?
+
+Agents skip process when nothing reminds them of it, and forget where they were when a session ends. Two small mechanisms cover both.
+
+- **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; Claude Code and OpenCode have been run with it, and the Pi and Cursor hooks follow those clients' documentation. Clients without a hook, such as Codex, start with `/intake`. [Installation](installation.md#session-bootstrap) covers the setup and the off switch.
+- **Every routed piece of work has one work record.** It is the work item itself: the ECR for a feature or improvement, the incident record for an incident, and an issue for an epic, a bug, a chore, a spike, a hotfix and each ticket. The documents the steps write, such as a PRD or a research report, are linked from it. The route's first step opens it in its home before any other work: `intake`, or `fix` for a hotfix and `run-incident-response` for an incident; without a tracker, its home is a folder such as `docs/issues/`, never the conversation. Its first two lines are the work's state and profile:
+
+```text
+Route: bug — intake ✓ → analyze (checked) → design (checked) → fix ▸ → test → review → release
+Profile: web app (static frontend); interface; TypeScript, Vite, no backend
+```
+
+Each step reads the route line first and updates it at its stop. The profile says what kind of software it is, which areas the work touches and the stack, and each step's expertise search starts from it. A tracker column, the pull request and the conversation show this state but do not replace it, so a new session or another agent resumes from the file. Steps and depths come from the route: work that looks smaller than its type is reclassified, not quietly shortened. [Transitions](../plugins/sdlc/skills/system/references/work-record.md) owns the notation.
+
+### How do I check what the agent did?
+
+Open the work record. The route line shows which steps ran and where the work stopped. Under `## Expertise by step`, each step lists the skills it searched for, loaded and skipped, with the reason. Each document it wrote ends with `## Sources`, one row per section. A step whose line is still empty skipped the search. These are the agent's own account; the [evaluation suite](../evals/README.md) checks the same things against session transcripts.
+
+> One-liner: `intake` is the way in, and the work record says where the work is.
+
 ## How do planned tickets get built?
 
-An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker or on the default branch, and stops after one integrated review. It asks once before any code, to start the first batch and confirm the model each tier uses, even when you already told `plan` to go ahead. Every ticket passes `test` and its light checks, the review of the whole milestone runs without being asked, and it ends by asking whether to release, which you start with `/release`. It writes no code itself.
+An epic's tickets need someone to run them. `deliver` is the workflow that does: given a milestone that `plan` has broken into ready tickets, it runs each ticket's own route in a separate context, in parallel where the tickets do not change the same shared state, records status in the tracker or on the default branch, and stops after one integrated review. It asks once before any code, to start the first batch and confirm the model each tier uses, even when you already told `plan` to go ahead. Every ticket passes `test` and the light checks its `intake` makes, the review of the whole milestone runs without being asked, and it ends by asking whether to release, which you start with `/release`. It writes no code itself.
 
 ![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver asks before any code, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and you start release with /release](images/deliver-milestone.svg)
 
@@ -142,14 +165,14 @@ A signal from operation, users, suppliers or the business. The activity that pro
 
 | Signal | Examples | Processed by | Becomes | Basis |
 | --- | --- | --- | --- | --- |
-| Operational events | alerts, SLO burn, error spikes, outages | `run-incident-response` | Incident; then an emergency fix, bug or improvement | ITIL event and incident management |
+| Operational events | alerts, SLO burn, error spikes, outages | `run-incident-response` | Incident; then a hotfix, bug or improvement | ITIL event and incident management |
 | User-reported problems | support tickets, bug reports | `intake` | Bug, or an incident when the service is down | ITIL incident management; ISO/IEC 14764 problem report |
 | Recurring causes | repeat incidents, postmortem findings, operations review trends | `run-postmortem`, `run-operations-review` | Bug or improvement | ITIL problem management |
-| Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Standard change; an emergency fix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
+| Security and dependency advisories | CVE alerts, scanner findings, end-of-life notices | `run-security-maintenance`, `run-dependency-maintenance` | Chore; a hotfix when exploited | ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management |
 | Product signals | analytics, experiments, engagement, customer feedback and interviews | `run-product-feedback-analysis` | Improvement, feature or epic; or input to strategy | ISO/IEC 14764 perfective change; ITIL continual improvement |
-| External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or standard change | ISO/IEC 14764 adaptive change |
+| External obligations | regulation, audits, contracts, platform changes | `run-compliance-assessment` | Feature, improvement or chore | ISO/IEC 14764 adaptive change |
 | Internal quality | technical debt, slow or fragile areas, performance and resilience reviews | `run-quality-review` | Improvement; a bug when behavior violates a requirement | ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics |
-| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; an emergency fix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
+| Internal security weaknesses | security concerns about existing code, review and scanner findings in the code | `run-security-review` | Improvement; a hotfix when exploited | ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management |
 | Business direction | strategy, roadmap bets, new products | Business strategy work; accepted bets arrive at intake | Epic | ISO/IEC/IEEE 15288 business or mission analysis |
 
 <!-- END GENERATED: work-type-signals -->
@@ -158,9 +181,9 @@ A signal from operation, users, suppliers or the business. The activity that pro
 
 ## Why stopping points, and why ask before moving on?
 
-An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. After `define`, `analyze` and `design` the stop is where you check the work: you see the documents and evidence such as the prototype, each open decision as options with a recommendation, and specific questions. A document becomes accepted only on your answer, and feedback is revised and shown again. `plan` asks whether its plan is the right way to execute the work. The implement, test and review loop asks once, when the change is verified.
+An agent that keeps going past its brief makes decisions nobody asked for. So each activity stops at a stated point, such as `design` at a decision with no code, shows what it wrote and where, and asks before the named next activity starts. Every activity opens with an **At a glance** block: what it does first (usually the expertise search), what it produces, where it stops and which skill comes next. Each stop is one of three kinds: a **check** waits until you accept the output, an **ask** lets you choose what comes next, and a **continue** hands on without asking inside the implement, test and review loop. After `define`, `analyze` and `design` the stop is where you check the work: you see the documents and evidence such as the prototype, each open decision as options with a recommendation, and specific questions. A document becomes accepted only on your answer, and feedback is revised and shown again. `plan` asks whether its plan is the right way to execute the work. The implement, test and review loop asks once, when the change is verified.
 
-Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time, and evidence can reopen an earlier decision. The [engagement state](../plugins/sdlc/skills/system/references/engagement-state.md) records the focus, open threads and reopens, so a new session resumes where the work stands.
+Work is not one pipeline. Requirements, design and implementation can each be at a different point, with one focus at a time, and evidence can reopen an earlier decision. The [engagement state](../plugins/sdlc/skills/system/references/work-record.md#when-the-work-needs-an-engagement-state), kept in the [work record](../plugins/sdlc/skills/system/references/work-record.md) under its route line, records the focus, open threads and reopens, so a new session resumes where the work stands.
 
 ![Parallel requirements, design, implementation, testing and operations threads with one focus and reopen paths](images/lifecycle-threads.svg)
 
@@ -173,7 +196,7 @@ Authority is separate from the activity: commit, push, merge, deploy and contact
 
 The agent **routes** to a skill from its description, or a person names it. An activity **composes** a method or outside expertise and keeps its own outcome, and **hands off** to the next activity at a phase boundary.
 
-Each section of a document an activity writes is a subject, and so is the stack in use. Before writing, the agent shows the search as a step: each subject, the skills this session lists for it or "none found", and what it loaded. It falls back to primary sources when nothing matches and records what it consulted in the document's `## Sources and expertise` table; a document without the table is not done. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
+Each section of a document an activity writes is a subject, and so is the stack in use. Before writing, each step runs the search: its subjects come from the work record's profile and from the step's own work, and a small script bundled with `sdlc` ranks every installed skill, from any plugin, by those words in its name, description and metadata. The step shows the list, loads what fits and adds the list to the work record. It falls back to primary sources when nothing matches and records what it consulted on its line in the work record. Each document ends with `## Sources`, what each section rests on. Inside a plugin, a skill links another directly. Across plugins, it names the kind of expertise it needs in a `## Composition` section. Without a match, the agent uses project evidence and primary sources and keeps the same acceptance. The [composition reference](../plugins/sdlc/skills/system/references/composition.md) holds the rules.
 
 ![Route, compose and hand off; an activity reaching other plugins through the six connection types; and the fallback when nothing is installed](images/capabilities-connect.svg)
 

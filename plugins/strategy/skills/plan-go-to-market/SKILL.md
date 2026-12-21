@@ -18,6 +18,13 @@ Make the chosen customer reachable, convincible and serviceable at a cost the bu
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [go-to-market](../business-strategy/references/go-to-market.md), use [market entry](../business-strategy/references/market-entry.md) for beachhead sequencing and [pricing and packaging](../business-strategy/references/pricing-and-packaging.md) for the commercial offer, and record the plan with the [GTM plan](../business-strategy/assets/gtm-plan.md).
 
+## At a glance
+
+- **First:** Frame which motion and channels should reach this buyer now, and gather segment, offer, price and funnel evidence.
+- **Produces:** A commercial plan: motion, channel scorecard, readiness gates, growth loop and decision rules.
+- **Stops at:** The commercial plan. It does not commit product scope or dates, or treat a launch date as a strategy milestone.
+- **Next:** `build-strategic-roadmap`, `model-finances` or `validate-idea`.
+
 ## Own the request
 
 Frame the decision: which motion and channels should reach this buyer now, what must be ready before widening access, and what result would make the plan scale, narrow or stop.

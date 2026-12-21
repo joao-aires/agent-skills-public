@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { git, initRepository } from '../providers/git.mjs';
+import { agentGitEnv, git, initRepository } from '../providers/git.mjs';
+import { agentEnv } from '../providers/session.mjs';
 
 test('a workspace repository ignores an inherited GIT_DIR and writes no configuration', (t) => {
   const outer = fs.mkdtempSync(path.join(os.tmpdir(), 'git-outer-'));
@@ -32,4 +33,19 @@ test('a workspace repository ignores an inherited GIT_DIR and writes no configur
   assert.equal(git(outer, ['log', '--format=%s']).stdout.trim(), 'outer');
   assert.equal(fs.readFileSync(path.join(outer, '.git', 'config'), 'utf8'), outerConfig);
   assert.doesNotMatch(outerConfig, /bare = true|user\./);
+});
+
+test('the agent environment drops every GIT_* variable but the two that isolate its configuration', () => {
+  const base = { PATH: '/bin', HOME: '/home/user', GIT_DIR: '/repo/.git', GIT_WORK_TREE: '/repo', GIT_INDEX_FILE: '/repo/.git/index', GIT_AUTHOR_NAME: 'x', GIT_CONFIG_GLOBAL: '/home/user/.gitconfig' };
+  for (const env of [agentGitEnv(base), agentEnv(base, { workspace: '/work', home: '/run/home', extra: { GIT_EXEC_PATH: '/x', XDG_CACHE_HOME: '/cache' } })]) {
+    assert.deepEqual(Object.keys(env).filter((key) => key.startsWith('GIT_')).sort(), ['GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM']);
+    assert.equal(env.GIT_CONFIG_NOSYSTEM, '1');
+    assert.equal(env.GIT_CONFIG_GLOBAL, '/dev/null');
+    assert.equal(env.PATH, '/bin');
+  }
+  const agent = agentEnv(base, { workspace: '/work', home: '/run/home', extra: { XDG_CACHE_HOME: '/cache' } });
+  assert.equal(agent.HOME, '/run/home');
+  assert.equal(agent.PWD, '/work');
+  assert.equal(agent.XDG_CACHE_HOME, '/cache');
+  assert.equal(agentEnv(base, { workspace: '/work' }).HOME, '/home/user', 'EVAL_REAL_HOME keeps the real home');
 });

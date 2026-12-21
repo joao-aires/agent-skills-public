@@ -20,9 +20,12 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use the [local i
 
 Implement builds one ticket. Given several tickets or a milestone, use [`deliver`](../deliver/SKILL.md), which runs this activity once per ticket.
 
-When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
+## At a glance
 
-**Search expertise before writing code.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the stack the ticket touches (language, framework, database, platform) and the design sections it implements are the subjects; for each, list the skills this session offers or "none found", then load what applies before the first increment. A brief from `deliver` names the subjects and the skills the coordinator found; check your own list as well. Record the result in the change record or the pull-request description.
+- **First:** name the ticket or change as the focus and the record you will update, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, test-driven development and the design sections it implements. Show the list and load what applies before the first increment; a brief from `deliver` names the subjects and the skills it found, and you check your own list as well.
+- **Produces:** the code and its tests in verified increments, the ECR implementation and verification sections or the pull-request description, with the expertise list recorded there.
+- **Stops at:** a change verified by the `test` and `review` skills, shown with this step's line under `## Expertise by step`, then pushed with green checks once the user agrees. No merge, deploy or publish.
+- **Next:** Load the `test` skill straight after each increment, without asking, then the `review` skill on the verified change. Each runs in full from its own **First** item, its own search included. Findings come back here. Once verified, suggest `/release` to the user when delivery is requested.
 
 ## Establish the starting point
 
@@ -30,11 +33,11 @@ Read the accepted requirements, design, affected code, tests and project command
 
 Read the planned verification with the acceptance cases: which tests, at which level, through which journeys, with which data and environments. When a change that needs more than a unit test arrives without that plan, draft it with [test design](../test/references/test-design.md) and record it before writing code.
 
-State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/deferral-ledger.md).
+State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../plan/references/breakdown.md#prepare-implementation) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/proportion.md#record-a-deliberate-shortcut).
 
 ## Work in verifiable increments
 
-Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md): do nothing, reuse, delete, simplify, then add the minimum that works. Safety, accessibility and evidence are not the parts to trim.
+Before adding code, apply the [minimal-change ladder](../system/references/proportion.md#add-the-least-solution).
 
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
 2. **Write the tests with the code.** Add the planned tests for the behavior in the same increment, at the narrowest faithful seam. Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim; add integration or journey tests where the plan crosses a boundary.
@@ -43,25 +46,25 @@ Before adding code, apply the [minimal-change ladder](../system/references/minim
 5. **Refactor in small, behavior-preserving steps.** For an improvement or a refactoring, keep regression checks green after each step, so the change to structure stays separate from any change to behavior.
 6. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
 
-When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches. Parallel agents and branches require explicit authorization. The mode changes neither the stopping point nor merge authority.
+When the authorized work contains independent slices, read [parallel increments](../plan/references/breakdown.md#run-increments-in-parallel) before starting workers or branches.
 
 ## Use the client when it exists
 
-When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks. A missing slash command is not permission to skip verification or review.
+When the client supports `/tdd`, a typechecker, a review command, a commit or a PR flow, use them within the granted authority. When it does not, use the local implementation flow and inline checks.
 
 ## Run the change, then test and review it
 
-At the end of an increment, start the application locally with the project's documented commands (README, AGENTS.md, task runner or the setup record) and go straight into [test](../test/SKILL.md) without asking the user. Local runs, local test data and local browsers are in scope; deployments, writes to shared or external systems, messages and paid or production services are not, unless separately authorized. If the application cannot start, that is a finding to diagnose and repair, not a reason to stop silently.
+At the end of an increment, start the application locally with the project's documented commands (README, AGENTS.md, task runner or the setup record) and load the [`test`](../test/SKILL.md) skill straight away, without asking the user. Local runs, local test data and local browsers are in scope; deployments, writes to shared or external systems, messages and paid or production services are not, unless separately authorized. If the application cannot start, that is a finding to diagnose and repair, not a reason to stop silently.
 
-Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then run review on the verified change. Implementation, testing and review are one unit: the user is asked once, when the change is verified. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
+Testing returns findings in the same shape as review findings. Decide whether each is valid, repair the valid ones and hand the new revision back until acceptance holds or a decision only the user can make is needed. Then load the `review` skill for the verified change. Read [verify before asking](references/verify-before-asking.md) for the loop, its bounds and what to present.
 
-When the host allows separate contexts, testing and review run as their own delegates and start from artifacts, not from this context; hand them the revision, the requirement IDs, the design and the planned verification. Local checks you wrote are fast feedback, not certification: without a separate testing context, run the testing pass inline and record that it shares context.
+When the host allows separate contexts, testing and review run as their own delegates and start from artifacts, not from this context; their brief names the `test` or `review` skill on its [`Activity:` line](../system/references/dispatch.md#dispatch-prompt), and hand them the revision, the requirement IDs, the design and the planned verification. Local checks you wrote are fast feedback, not certification. Without a separate context, load the `test` skill here and follow it, recording that it shares context; [where a step runs does not change which skill it uses](../system/references/transitions.md#follow-the-stated-route).
 
 When this activity runs as a delegated context, it is the implementation delegate for one thread and owns the change from the first slice to a pushed branch with green checks and every review comment settled. Keep the pipeline watch and the comment resolution here, because they continue work already in this phase.
 
 ## Review before pushing
 
-Run [review](../review/SKILL.md) on the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, review inline against the same axes, label it a self-review and record the limitation.
+Load the [`review`](../review/SKILL.md) skill for the diff after testing has verified it, with its depth set by the risk tier. The review comes from a context that did not write the change; hand it the diff range, the accepted requirement IDs and design, the standards, the verification result and the stopping point. When the host allows no independent context, load the `review` skill here and follow it, label the result a self-review and record the limitation.
 
 Use [artifact assurance](../artifacts/references/assurance.md) for convergence with the accepted documents. You decide whether each finding is valid and make the fixes; a finding is an argument, not authority over an accepted decision. A fix after review goes back through testing, then through [review again](../review/SKILL.md#review-the-fixes-again) for the changed surface before it merges.
 
@@ -73,7 +76,7 @@ When testing and review have settled, present what changed, how it was tested (c
 
 Record the implemented behavior, deviations, checks and remaining gaps in the change record. Link implemented behavior to the requirement IDs it satisfies where the record cites them, and name the affected ID instead of silently changing a promise. Use the [artifact quality bar](../artifacts/references/quality-bar.md) for links. Commit only when the repository and authorization support it. In a non-versioned workspace, use the local revision form instead.
 
-Keep one small, append-only block in the change record or pull-request description: the revision, the slice statement, the commands run with their results, the environment and known-flaky checks, and each attempt against a failing check or review comment with its outcome. A resumed context reads that instead of your transcript, and it is what you return when the work stops.
+Keep the small, append-only [implementation state](../system/references/delegation.md#context-the-delegate-needs) in the change record or pull-request description; it is what you return when the work stops.
 
 ## Watch the pipeline to green
 

@@ -114,9 +114,9 @@
         {"const": "feature", "description": "New or changed behavior that fits one ticket (perfective or adaptive change)"},
         {"const": "improvement", "description": "Better quality of existing behavior: performance, reliability, security or maintainability (perfective or preventive change)"},
         {"const": "bug", "description": "Behavior differs from an accepted requirement (corrective change)"},
-        {"const": "standard-change", "description": "Routine, low-risk change of a pre-approved kind; no ECR"},
+        {"const": "chore", "description": "Routine, low-risk change of a pre-approved kind; no ECR"},
         {"const": "spike", "description": "A time-boxed question answered by a document; nothing ships"},
-        {"const": "emergency-fix", "description": "A change shipped first to restore service, recorded and backfilled afterwards"},
+        {"const": "hotfix", "description": "A change shipped first to restore service, recorded and backfilled afterwards"},
         {"const": "incident", "description": "Restoring a degraded service; not a change"}
       ]
     },
@@ -204,7 +204,7 @@
     },
     "claim": {
       "title": "Claim record",
-      "description": "Who holds a work order now. The orchestrator updates it on dispatch and on return, in the engagement state or the change record; a host's lease enforces it.",
+      "description": "Who holds a work order now. The orchestrator updates it on dispatch and on return, in the work record; a host's lease enforces it.",
       "type": "object",
       "required": ["work_order", "thread", "delegate", "state"],
       "properties": {
@@ -228,5 +228,60 @@
         {"const": "released", "description": "Stopped or closed; the file set is free"}
       ]
     }
-  }
+  },
+  "examples": [
+    {
+      "id": "WO-T2-impl",
+      "source": "tracker:PROJ-142",
+      "type": "feature",
+      "depends_on": ["WO-T1-impl"],
+      "thread": {"item": "T2 export panel", "phase": "implementation"},
+      "activity": "implement",
+      "objective": "An authorized user exports the filtered result as CSV; an unauthorized request returns 403 and writes no audit row.",
+      "scope": {
+        "in": ["CSV export of the filtered result", "permission check on export"],
+        "out": ["export size limits", "other formats"],
+        "protected": ["existing audit rows for successful exports"]
+      },
+      "inputs": {
+        "requirements": ["REQ-12", "REQ-13"],
+        "design_sections": ["docs/design/sdd.md#8-exports"],
+        "screens": ["design-spec.md#export-panel"],
+        "ecr": "docs/ecr/0042-export-panel.md",
+        "artifacts": [{"ref": "docs/design/export-panel.md", "revision": "4f2a1c"}],
+        "standards": ["npm run typecheck", "npm run lint", "npm test -- exports"]
+      },
+      "read": ["accepted design for the export panel", "export contract", "T1 seam decision in the ECR"],
+      "acceptance": [
+        "export returns CSV for an authorized user",
+        "unauthorized export returns 403",
+        "no audit row on denial",
+        "typecheck and lint pass"
+      ],
+      "risk_tier": "R3",
+      "capability": "deep",
+      "check": "ci+grader",
+      "verify": ["npm run typecheck", "npm run lint", "npm test -- exports"],
+      "interfaces": {
+        "consumes": ["filtered result query from T1 (docs/design/sdd.md#8-exports)", "permission check API"],
+        "produces": ["GET /exports.csv (docs/api/openapi.yaml)"]
+      },
+      "workspace": {
+        "repository": "app",
+        "base_revision": "a1b2c3d",
+        "branch": "feat/export-panel",
+        "worktree": "wt/export-panel",
+        "write_paths": ["exports/", "tests/exports/"],
+        "leave_paths": ["router/", "audit/"]
+      },
+      "authority": ["local-change", "commit", "push"],
+      "stopping_point": "pushed with green checks and settled review comments",
+      "bounds": {
+        "attempt_limit": 2,
+        "decision_request_when": ["REQ-13 conflicts with the audit contract"]
+      },
+      "untrusted_inputs": [{"ref": "tracker:PROJ-142", "kind": "ticket"}],
+      "return": {"deliver_to": "docs/ecr/0042-export-panel.md#work", "expect": ["pull request link"]}
+    }
+  ]
 }

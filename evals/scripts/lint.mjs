@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { loadSkills } from './trigger-matrix.mjs';
-import { SOFTWARE_TYPES, loadWorkTypes } from '../assertions/registry.mjs';
+import { loadWorkTypes, routeLoads, softwareTypes } from '../assertions/registry.mjs';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CASES = path.join(ROOT, 'cases');
@@ -56,13 +56,19 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
     if (!activities.length) errors.push(`${where}: expect.documents needs activity or activities`);
     for (const name of activities) if (!skills.has(name)) errors.push(`${where}: expect.documents names unknown activity ${name}`);
     for (const type of [].concat(documents.software_types || [])) {
-      if (!SOFTWARE_TYPES.includes(type)) errors.push(`${where}: unknown software type ${type}; use ${SOFTWARE_TYPES.join(', ')}`);
+      if (!softwareTypes().includes(type)) errors.push(`${where}: unknown software type ${type}; use ${softwareTypes().join(', ')}`);
     }
   }
   if (expect?.route) {
     const known = loadWorkTypes().work_types.map((item) => item.id);
-    if (!expect.route.work_type && !expect.route.stated && !expect.route.owners) errors.push(`${where}: expect.route needs work_type, stated or owners`);
+    const record = expect.route.record;
+    if (!expect.route.work_type && !expect.route.stated && !expect.route.owners && !record) errors.push(`${where}: expect.route needs work_type, stated, owners or record`);
+    else if (record?.work_type !== undefined && !known.includes(record.work_type)) errors.push(`${where}: expect.route.record.work_type ${JSON.stringify(record.work_type)} is not in work-types.json`);
     else if (expect.route.work_type !== undefined && !known.includes(expect.route.work_type)) errors.push(`${where}: expect.route.work_type ${JSON.stringify(expect.route.work_type)} is not in work-types.json`);
+    else if (expect.route.until !== undefined) {
+      const workType = loadWorkTypes().work_types.find((item) => item.id === expect.route.work_type);
+      if (!workType || !routeLoads(workType).includes(expect.route.until)) errors.push(`${where}: expect.route.until ${JSON.stringify(expect.route.until)} is not a loaded step of the route`);
+    }
   }
   const user = data?.vars?.conversation?.user;
   if (user !== undefined) {
@@ -75,6 +81,13 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
       } catch {
         errors.push(`${where}: reply ${rule?.id} has an invalid when pattern`);
       }
+    }
+    const ruleIds = replies.map((rule) => rule?.id);
+    for (const rule of replies) {
+      for (const name of [].concat(rule?.in || [])) if (!skills.has(name)) errors.push(`${where}: reply ${rule.id} scopes to unknown skill ${name}`);
+      if (rule?.after && !ruleIds.includes(rule.after)) errors.push(`${where}: reply ${rule.id} runs after unknown reply ${rule.after}`);
+      if (rule?.after === rule?.id) errors.push(`${where}: reply ${rule.id} cannot run after itself`);
+      if (rule?.wrote !== undefined && ![].concat(rule.wrote).every((glob) => typeof glob === 'string' && glob)) errors.push(`${where}: reply ${rule.id} wrote must be globs`);
     }
     if (data?.vars?.conversation?.followups !== undefined) errors.push(`${where}: use followups or a simulated user, not both`);
     const ids = replies.map((rule) => rule?.id);

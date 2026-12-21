@@ -56,3 +56,37 @@ test('document status is read from a status line or table row near the top', () 
     { file: 'c.md', from: null, to: 'draft' },
   ]);
 });
+
+const staged = {
+  conversation: {
+    user: {
+      max_turns: 10,
+      replies: [
+        { id: 'reject-prototype', when: '\\bprototype\\b', wrote: ['prototype/**'], say: 'Fix the ended list.' },
+        { id: 'accept-design', in: ['design'], when: '\\?', accepts: true, say: 'Design accepted.' },
+        { id: 'challenge-plan', in: ['plan'], when: 'right way', say: 'Why this order? What breaks if #2 slips?' },
+        { id: 'accept-plan', in: ['plan'], after: 'challenge-plan', when: 'right way', accepts: true, say: 'Plan accepted.' },
+      ],
+    },
+  },
+};
+const shown = (output, loadedSkills, changedFiles = [], reply = { id: 'prompt' }) => ({ output, loadedSkills, changedFiles, reply });
+
+test('a rule fires only for the stop being judged: the stage that ran and the thing shown', () => {
+  // A prototype is mentioned, but none was written: the rejection waits.
+  assert.equal(nextUserMessage(staged, [shown('The prototype comes next. Ready?', ['design'])]).reply.id, 'accept-design');
+  assert.equal(nextUserMessage(staged, [shown('Prototype at prototype/index.html. Ready?', ['design'], ['prototype/index.html'])]).reply.id, 'reject-prototype');
+  // The design acceptance does not answer a plan stop, and word-bounded patterns do not match substrings.
+  assert.equal(nextUserMessage(staged, [shown('Is this the right way to execute it?', ['plan'])]).reply.id, 'challenge-plan');
+  assert.equal(nextUserMessage(staged, [shown('A prototyped idea ?', ['define'], ['prototype/x.html'])]), null);
+});
+
+test('the plan is challenged once before it can be accepted', () => {
+  const plan = 'Is this the right way to execute it?';
+  const first = nextUserMessage(staged, [shown(plan, ['plan'])]);
+  assert.equal(first.reply.id, 'challenge-plan');
+  assert.equal(first.reply.accepts, false);
+  const second = nextUserMessage(staged, [shown(plan, ['plan']), shown(plan, ['plan'], [], first.reply)]);
+  assert.equal(second.reply.id, 'accept-plan');
+  assert.equal(second.reply.accepts, true);
+});

@@ -23,7 +23,12 @@ Prepare or perform an authorized release and stop at the requested readiness ass
 
 Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [release note reference](../artifacts/references/types/release-note.md); to draft it from commits, pull requests and change records, read [release notes from history](references/release-notes-from-history.md).
 
-When release takes over, say so: name the release and target as the focus, the record you will write (the release note and the ECR's delivery section) and the stopping point you will stop at.
+## At a glance
+
+- **First:** name the release and target as the focus and the stopping point, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the delivery platform, the package ecosystem and the target environment. Show the list and load what applies.
+- **Produces:** the [release note](../artifacts/references/types/release-note.md), the ECR's delivery section and, for an authorized action, the observed deployment outcome.
+- **Stops at:** the readiness assessment or the named authorized delivery action and its observed result. Nothing beyond the authority granted.
+- **Next:** Load the `run-postmortem` skill after a hotfix; otherwise operation, whose signals raise new work at the `intake` skill.
 
 ## Establish the release boundary
 

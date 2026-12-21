@@ -10,7 +10,7 @@ import path from 'node:path';
 import { resolveBundles } from '../scripts/bundles.mjs';
 import { loadedSkills } from '../assertions/trigger.mjs';
 import { documentStatuses, nextUserMessage, statusChanges } from './driver.mjs';
-import { initRepository } from './git.mjs';
+import { agentGitEnv, configureIdentity, initRepository } from './git.mjs';
 
 export const EVALS_ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 export const REPO_ROOT = path.resolve(EVALS_ROOT, '..');
@@ -78,6 +78,15 @@ function writeTrace(id, stdout, stderr, metadata, excerpts) {
   return path.join(traceDir, `${base}.jsonl`);
 }
 
+// The environment of the agent process: the git sanitizer applied last, so
+// nothing a client adds can reintroduce a GIT_* variable, and a HOME inside the
+// run so personal skills, settings and git configuration do not leak in.
+export function agentEnv(base, { workspace, home = null, extra = {} }) {
+  const env = agentGitEnv({ ...base, PWD: workspace, ...extra });
+  if (home) env.HOME = home;
+  return env;
+}
+
 function addUsage(total, part) {
   for (const [model, row] of Object.entries(part || {})) {
     const into = total[model] || { input: 0, output: 0, cache_read: 0, cache_write: 0, cost_usd: 0 };
@@ -120,7 +129,12 @@ export async function runSession(client, prompt, context) {
   }
   // A case that checks commits or branches sets `vars.git: true`.
   const gitBase = vars.git ? initRepository(workspace) : null;
-  const env = { ...process.env, PWD: workspace, ...client.prepare({ runRoot, workspace, sources }) };
+  if (vars.git) configureIdentity(workspace);
+  // The agent's HOME is empty unless EVAL_REAL_HOME=1 keeps the user's own.
+  const home = process.env.EVAL_REAL_HOME === '1' ? null : path.join(runRoot, 'home');
+  if (home) fs.mkdirSync(home, { recursive: true });
+  const env = agentEnv(process.env, { workspace, home, extra: client.prepare({ runRoot, workspace, sources, home }) });
+  const caseBudget = Number(process.env.EVAL_MAX_CASE_USD || 0);
   const timeoutSec = Number(vars.timeout_sec || 300);
 
   const before = snapshot(workspace);
@@ -161,6 +175,11 @@ export async function runSession(client, prompt, context) {
     });
     statuses = nowStatuses;
     if (result.status !== 0) break;
+    const spent = turns.reduce((sum, turn) => sum + (turn.cost || 0), 0);
+    if (caseBudget > 0 && spent > caseBudget) {
+      result = { ...result, status: 1, stderr: `${result.stderr || ''}\ncase budget exceeded: $${spent.toFixed(2)} > $${caseBudget}` };
+      break;
+    }
     message = nextUserMessage(vars, turns);
   }
 
@@ -202,7 +221,7 @@ export async function runSession(client, prompt, context) {
     loadedSkills: [...loadedSkills(toolCalls)].sort(),
     usageByModel,
     inventory: turns[0]?.inventory || null,
-    turns: turns.map(({ output, inventory, ...turn }) => ({ ...turn, output: output.slice(0, 6000) })),
+    turns: turns.map(({ inventory, ...turn }) => turn),
     stderr: stderrs.join('\n').slice(-4000),
   };
   metadata.trace = writeTrace(id, stdouts.join(''), stderrs.join('\n'), metadata, excerpts);

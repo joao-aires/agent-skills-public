@@ -63,6 +63,9 @@ authorized next step needed to obtain it.
 ## Status, owner and revision
 Draft, current or superseded; owner; date and revision or source snapshot;
 superseded-by link when replaced.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

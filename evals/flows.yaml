@@ -14,9 +14,11 @@ flows:
       - entry-small-request
       - setup-then-epic-same-session
       - route-follows-stated-steps
-      - route-dependency-standard-change
+      - route-dependency-chore
       - route-scanner-advisory
       - route-alert-incident
+      - route-exploited-hotfix
+      - route-reschedule-feature
       - route-analytics-improvement
       - route-spike-adr
   - id: scoped-change

@@ -20,7 +20,7 @@ This skill owns the **analysis method**. The artifact shape is the [SRS](../arti
 
 Support the user-facing [analyze](../analyze/SKILL.md) activity. This skill owns the **quality of requirements analysis**, not product prioritization, solution architecture, implementation planning or a separate mandatory approval process. For a narrow, already-defined correction, use only the applicable checks rather than generating a specification.
 
-Requirements and design may run as parallel threads when a design question informs acceptance. Keep the open requirement explicit, mark the design as provisional and use [engagement state](../system/references/engagement-state.md); do not let a provisional design become an accepted requirement.
+Requirements and design may run as parallel threads when a design question informs acceptance. Keep the open requirement explicit, mark the design as provisional and use [engagement state](../system/references/work-record.md#when-the-work-needs-an-engagement-state); do not let a provisional design become an accepted requirement.
 
 ## Establish purpose, authorities and what is already known
 

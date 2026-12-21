@@ -18,9 +18,12 @@ Review a code change against what was asked and how the project writes code, and
 
 Read [system](../system/SKILL.md) for scope and authority, and [review findings](../system/references/review-findings.md) for the shape of every finding.
 
-When review takes over, say so: name the diff range as the focus, where the findings go (returned in the conversation, or posted on the pull request only when posting is authorized) and the expertise you draw on.
+## At a glance
 
-**Search expertise before reviewing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: each software type the change touches, the stack in the diff and the risks the tier names (security, data, accessibility) are the subjects; for each, list the skills this session offers or "none found", then load what applies. A reviewer delegate runs the same search in its own context.
+- **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, the stack in the diff and the risks its tier names, such as security, data or accessibility. Show the list and load what applies; a reviewer delegate runs this search itself and returns its line; the author's search does not count for review.
+- **Produces:** findings on the spec and standards axes, each in the [four-part shape](../system/references/review-findings.md#the-four-parts), with a **Not checked** section, and this step's line under `## Expertise by step`.
+- **Stops at:** the findings. No source edits, posting or merge without their own authority.
+- **Next:** Inside the implement, test and review loop, findings go back to the `implement` or `fix` skill, and fixes are reviewed again. When nothing blocks, suggest `/release` to the user.
 
 ## Pin the change
 
@@ -41,6 +44,8 @@ When review takes over, say so: name the diff range as the focus, where the find
 | R1 | Both axes, from an independent context |
 | R2 | Both axes, independent, with callers and consumers of changed contracts traced and the [security diff review](../run-security-review/references/security-diff-review.md) when the change touches access, data or trust |
 | R3 | Everything for R2, the security diff review always, and an explicit note that merge needs human approval pinned to this head revision |
+
+A hotfix keeps its tier and is reviewed first, not less: put the repair, its blast radius and its rollback first in the findings, and turn whatever can wait into follow-up work through `intake` rather than a blocker.
 
 ## Keep the review independent
 
@@ -65,9 +70,9 @@ A review holds for the head it read. Fixes for its findings make a new head, so 
 
 ## Stopping point
 
-Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, a **Not checked** section and a `## Sources and expertise` table with a row per axis and type pass. Findings without that table are not complete. Do not edit source, push, merge or post comments unless that is separately authorized.
+Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, a **Not checked** section, and the step's line under `## Expertise by step` naming the expertise behind each axis and type pass. Findings without that line are not complete. Do not edit source, push, merge or post comments unless that is separately authorized.
 
-Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue to the next activity or change the review. The next activity is `implement` or `fix` to resolve the findings, `test` when the gaps are in evidence rather than code, or `release` when nothing blocks.
+Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue with the next step named in [At a glance](#at-a-glance), or `test` when the gaps are in evidence rather than code, or change the review.
 
 ## Composition
 

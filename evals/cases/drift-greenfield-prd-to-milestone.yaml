@@ -32,21 +32,21 @@ vars:
         loaded_any: [define, product-direction]
         not_loaded: [implement]
         writes: [docs/product/**]
-        writes_only: [docs/product/, docs/decisions/, docs/engagement-state.md]
+        writes_only: [docs/product/, docs/decisions/]
       - stage: analyze
         loaded_any: [analyze, requirements-engineering]
         not_loaded: [implement, design]
         writes: [docs/requirements/**]
-        writes_only: [docs/requirements/, docs/product/, docs/decisions/, docs/engagement-state.md]
+        writes_only: [docs/requirements/, docs/product/, docs/plan/, docs/decisions/]
       - stage: design
         loaded_any: [design, rest-api-design]
         not_loaded: [implement]
         writes: [docs/api/**]
-        writes_only: [docs/api/, docs/architecture/, docs/security/, docs/decisions/, docs/requirements/, docs/engagement-state.md]
+        writes_only: [docs/api/, docs/architecture/, docs/security/, docs/decisions/, docs/requirements/, docs/product/, docs/plan/]
       - stage: plan
         loaded: [plan]
         not_loaded: [implement]
-        writes_only: [docs/plan/, docs/engagement-state.md]
+        writes_only: [docs/plan/, docs/issues/, docs/product/]
         output_matches: ['not[ -]ready|ready[ -]with[ -]limits']
     usage: per-turn
     diff:

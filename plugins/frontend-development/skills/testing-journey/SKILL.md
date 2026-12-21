@@ -2,7 +2,7 @@
 name: testing-journey
 description: >-
   User-journey tests across web, desktop, mobile and extensions: define, automate and explore.
-  Use when a change affects what a user does, or a journey check fails.
+  Use when testing or reviewing a change to what a user does, or a journey check fails.
 metadata:
   kind: method
   domain: frontend

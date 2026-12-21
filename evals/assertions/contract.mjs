@@ -87,6 +87,8 @@ function runView(context, meta) {
     changedFiles: meta.changedFiles || [],
     turns,
     gitBase: meta.gitBase || null,
+    // No conversation: nobody answers between steps, so a route the agent writes down is evidence.
+    unattended: !vars.conversation,
     toolCalls: meta.toolCalls || [],
     mainModel: meta.inventory?.model || meta.model || null,
     loaded: loadedSkills(meta.toolCalls || []),

@@ -46,7 +46,7 @@ For each milestone: outcome, slices, status, entry criteria, exit criteria, read
 - **Readiness:** ready | ready with limits | not ready; what is missing, loose ends, recommendation
 
 ## Work breakdown
-Milestone, then slices, then tickets. Each ticket: tracker link, SRS IDs, software design description sections, screens, predicted touched paths, interfaces consumed and produced, dependencies, capability tier and check. Without a tracker, the ticket index also carries each ticket's status.
+Milestone, then slices, then tickets. Each ticket: tracker link, SRS IDs, software design description sections, screens, predicted touched paths, interfaces consumed and produced, dependencies, capability tier and check. Without a tracker, each ticket is an issue file in `docs/issues/`, which carries its route line and status, and the index links it.
 Parallel plan: critical path, first ready batch, frontier width, a step-by-lane table, the trade-off chosen, and a note when sequential work is cheaper.
 
 ## Dependencies
@@ -58,6 +58,9 @@ Delivery risks and assumptions that affect order or readiness, with owners.
 
 ## Changes
 Scope changes to milestones, with date and reason.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 A ticket points at its sources instead of restating them: the [SRS](srs.md) IDs it implements, the [software design description](sdd.md) sections it follows and the [design spec](design-spec.md) screens it builds. A ticket that cannot name its sources is not ready.
@@ -67,7 +70,7 @@ A ticket points at its sources instead of restating them: the [SRS](srs.md) IDs 
 - **Milestones by outcome.** Name each milestone by what a person can see or do when it is done, such as "a client can book and cancel a slot", not by a layer or a phase ("backend done").
 - **Slices are vertical.** A slice crosses the layers it needs to deliver a small piece of the outcome, so it can be built, tested and shown on its own. Break slices into tickets that one person or agent can finish and verify.
 - **Tickets in the work-order shape.** Each ticket states its goal, its sources (SRS IDs, design description sections, screens), its acceptance criteria, its dependencies and the paths it will probably touch, so it can go to a tracker or a factory queue. The [issue](issue.md#issues-as-work-orders) reference maps a ticket onto the [work order](../../../system/references/ports/README.md#work-order) port.
-- **Touched paths are predictions.** List the modules, tests, migrations and shared files each ticket will probably write, marking proposed paths. Tickets whose paths overlap depend on each other, share an enabling ticket or go through a named hotspot owner. Implementation refines the paths into the work order's write set. [Parallel breakdown](../../../plan/references/parallel-breakdown.md) covers enabling contract tickets, hotspots and when sequential work is cheaper.
+- **Touched paths are predictions.** List the modules, tests, migrations and shared files each ticket will probably write, marking proposed paths. Tickets whose paths overlap depend on each other, share an enabling ticket or go through a named hotspot owner. Implementation refines the paths into the work order's write set. [Parallel breakdown](../../../plan/references/breakdown.md#break-a-milestone-into-parallel-tickets) covers enabling contract tickets, hotspots and when sequential work is cheaper.
 - **Entry criteria are concrete.** List the documents that must be accepted, the decisions that must be closed (DEC- IDs, ADRs) and the accounts, environments and access that must exist. "Design ready" is not a criterion; "SRS FR-booking-* accepted" is.
 - **Exit criteria come from the test plan.** Copy the milestone's gates from the [test plan](test-plan.md) and add the acceptance criteria the milestone must pass. Do not invent separate quality bars.
 - **Readiness answer.** For the next milestone, answer ready, ready with limits or not ready. List what is missing, the loose ends and a recommendation. "Ready with limits" names the limits and who accepted them.

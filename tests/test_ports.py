@@ -1,7 +1,6 @@
 """The factory port schemas, their examples and the generated field tables."""
 import copy
 import importlib.util
-import json
 import re
 from pathlib import Path
 import unittest
@@ -21,7 +20,8 @@ ports = load_module()
 
 
 def example(name):
-    return json.loads((ports.EXAMPLES / name).read_text())
+    """The first example a port schema carries inline."""
+    return copy.deepcopy(ports.examples(name)[0])
 
 
 def errors(name, instance):
@@ -50,7 +50,7 @@ class PortTests(unittest.TestCase):
         self.assertEqual(set(ports.ORDER), set(ports.load()))
 
     def test_work_order_requires_acceptance_and_scope_fields(self):
-        order = example('work-order.json')
+        order = example('work-order')
         for key in ('acceptance', 'risk_tier', 'authority', 'stopping_point', 'workspace'):
             broken = copy.deepcopy(order)
             del broken[key]
@@ -74,7 +74,7 @@ class PortTests(unittest.TestCase):
         self.assertTrue(errors('outcomes', {'outcome': 'ready', 'reason': 'x'}))
 
     def test_stage_outcomes_name_their_limits(self):
-        record = example('return-record.json')
+        record = example('return-record')
         del record['limits']
         self.assertTrue(errors('return-record', record))
         record['outcome'] = 'blocked'
@@ -83,14 +83,14 @@ class PortTests(unittest.TestCase):
         self.assertEqual(errors('return-record', record), [])
 
     def test_consequential_factors_force_r3(self):
-        assessment = example('risk-tier.json')
+        assessment = example('risk-tier')
         assessment['tier'] = 'R1'
         self.assertTrue(errors('risk-tier', assessment))
         assessment['factors'] = ['contained-behavior']
         self.assertEqual(errors('risk-tier', assessment), [])
 
     def test_decision_request_needs_two_options(self):
-        request = example('decision-request.json')
+        request = example('decision-request')
         request['options'] = request['options'][:1]
         self.assertTrue(errors('decision-request', request))
 
