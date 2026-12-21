@@ -1,10 +1,8 @@
 ---
 name: model-finances
 description: >-
-  Strategy activity that builds a driver-based financial model: revenue drivers, cost
-  structure, unit economics, runway, and conservative, base, upside and strategic-downside
-  scenarios. Applies when the discussion turns to projections, burn, runway, sensitivities or
-  what must be true for the numbers to work.
+  Builds a driver-based financial model: revenue, costs, unit economics, runway and scenarios.
+  Use for projections, burn, runway or what must be true for the numbers to work.
 user-invocable: true
 metadata:
   kind: activity

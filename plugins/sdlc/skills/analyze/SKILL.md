@@ -1,14 +1,8 @@
 ---
 name: analyze
 description: >-
-  Activity that turns a request, brief, ticket or conversation into testable requirements with
-  stable IDs and observable acceptance, written to the software requirements specification or
-  the ECR requirements section. It builds the SRS for a new area, edits it in place for a
-  change, or runs a light check that reproduces a bug, names the requirement it violates and
-  records "no requirement impact". Elicit mode draws out uncertain needs; synthesize mode
-  writes up what was already agreed. Applies when the discussion turns to what a feature must
-  do, who may do what, edge cases, failure behavior, acceptance criteria or quality targets, a
-  milestone needs its requirements, or a ready ticket or bug report still has loose ones.
+  Turns a request into testable requirements with stable IDs and acceptance in the SRS or ECR.
+  Use for what a feature must do, who may do what, edge cases or quality targets.
 user-invocable: true
 metadata:
   kind: activity
@@ -24,7 +18,7 @@ Turn a request into agreed behavior, constraints and observable acceptance, and 
 
 Read [system](../system/SKILL.md) for scope and stopping point. Apply [requirements-engineering](../requirements-engineering/SKILL.md) for the analysis method and [domain-modeling](../domain-modeling/SKILL.md) when acceptance depends on a term or a boundary.
 
-When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and the expertise you draw on.
+When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
 ## Choose the document
 
@@ -37,7 +31,7 @@ The [ECR reference](../artifacts/references/types/ecr.md#requirement-ids) owns t
 
 The request's [work type](../system/references/work-types.md) sets how deep analysis goes, and the accepted documents set the mode:
 
-- **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone.
+- **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone. Add the sections the components' software types require, from the requirements row of the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table, such as accessibility and performance targets for a frontend or quality thresholds for an AI component.
 - **Change.** The SRS covers the area. Find the requirement IDs the change adds or alters, edit them in place in the same pull request as the code, and list each edit in the ECR.
 - **Light check.** The route asks only for confirmation, as for a bug, an improvement or a ticket that `plan` cut from accepted milestone documents. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. For a planned ticket, confirm that the requirement IDs it cites still hold. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
 
@@ -71,7 +65,7 @@ Use [minimal change](../system/references/minimal-change.md) to prefer existing 
 
 For a consequential failure, establish what the consumer observes, whether effects may already have occurred and what recovery is allowed. These can produce both functional behavior and quality constraints. Use a matrix only when it makes several outcomes easier to compare.
 
-For UI work, identify interaction decisions with available interface design expertise. For backend work, use available service-contract expertise for state, ownership and recovery. When implementation follows, agree the test seam as [synthesis](references/synthesis.md#agree-the-test-seam) describes.
+For UI work, identify the interaction decisions; for backend work, the state, ownership and recovery. Find the expertise for each with the [expertise rule](../system/references/composition.md#search-expertise-per-section). When implementation follows, agree the test seam as [synthesis](references/synthesis.md#agree-the-test-seam) describes.
 
 Keep unresolved design choices visible. Requirements can be ready for design while still needing an architecture decision; they are not ready for implementation if that decision changes the promised behavior.
 
@@ -85,7 +79,7 @@ Return one disposition:
 - **Ready for implementation.** Also, the design choices that change that behavior are settled.
 - **Needs decisions.** Name the exact choice, why dependent work waits for it, its owner and the independent work that can continue.
 
-Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the requirements and where they live, and ask whether to continue to the next activity or change them. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `define` when scope or priority turned out to be open.
+Stop at the written requirements and the disposition. In unattended runs, return blockers instead of inventing product decisions. Then [ask the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): show the requirements and where they live, put each open choice (who may act, what happens on failure, which targets) as options with a recommendation, and ask specific questions. Requirements become `accepted` only on the user's answer; feedback revises them and you show them again. Then ask whether to continue to the next activity. The next activity is `design` when consequential choices remain, `implement` or `fix` when the work is ready to build, or `define` when scope or priority turned out to be open.
 
 ## Composition
 

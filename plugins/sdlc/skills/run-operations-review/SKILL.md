@@ -1,11 +1,8 @@
 ---
 name: run-operations-review
 description: >-
-  Activity that runs a recurring operations review and stops at accountable findings or
-  bounded remedies, covering capacity, artifact retention, backups, dependency queues,
-  expiring access, scheduled environments and runbook ownership. Applies when a periodic
-  review is due, the discussion turns to operational drift, expiry or cleanup, or someone asks
-  what needs attention in production.
+  Recurring review of capacity, retention, backups, expiring access and runbook ownership. Use
+  when a periodic operations review is due or production drift needs checking.
 metadata:
   kind: activity
   domain: operations

@@ -1,10 +1,8 @@
 ---
 name: performance-testing
 description: >-
-  Method for k6 performance testing: load and performance checks for application journeys, run
-  locally, on a CI runner or against a non-production environment. Applies when latency,
-  concurrency, throughput, saturation or a performance regression needs measured evidence, or
-  someone asks how the system behaves under load.
+  k6 load and performance tests for application journeys, locally, in CI or non-production. Use
+  when latency, throughput or a performance regression needs measured evidence.
 metadata:
   kind: method
   domain: tooling

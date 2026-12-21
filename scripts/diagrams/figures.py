@@ -727,12 +727,12 @@ SCENARIOS = {
         'and test. The milestone is reviewed once and released with your go-ahead.',
         [('strategy', 'strategy', 'roadmap bet'), ('planning', 'intake', 'epic, build mode'),
          ('planning', 'define', 'PRD'), ('planning', 'plan', 'rough milestones'),
-         ('requirements', 'analyze', 'SRS for the milestone'), ('design', 'design', 'SDD, API spec, ADRs'),
+         ('requirements', 'analyze', 'SRS for the milestone'), ('design', 'design', 'SDD, API spec, ADRs, evidence'),
          ('planning', 'plan', 'readiness, tickets, step table'), ('planning', 'deliver', 'first batch, asks you'),
          ('planning', 'intake', 'light: ready check'), ('requirements', 'analyze', 'light: cited SRS IDs hold'),
          ('design', 'design', 'light: cited sections hold'), ('implementation', 'implement', 'own worktree'),
          ('testing', 'test', 'CI; grader if R2–R3'),
-         ('implementation', 'review', 'whole milestone, once'), ('deployment', 'release', 'asks you'),
+         ('implementation', 'review', 'whole milestone, once'), ('deployment', 'release', 'you run /release'),
          ('maintenance', 'operate', 'signals back to intake')],
         [(4, 6, 'each milestone'), (7, 12, 'deliver: per ticket')]),
     'scenario-large-feature': (
@@ -1111,7 +1111,7 @@ def deliver_milestone(m):
                 f'capability tier: deep, standard or light. A grader also checks the R2 and R3 tickets. Two tickets '
                 f'that change the same migration run one after another. A ticket that needs a design decision is '
                 f'blocked and goes back to design or to you. After the last step, one review covers the whole '
-                f'milestone, and release asks you.')
+                f'milestone, and you start release with /release.')
     d.heading(f'{deliver}: a milestone\'s tickets, each on its own route',
               'The epic\'s build phases, run once per ticket and in parallel where tickets do not collide')
     lw, top, rh = 132, 92, 46
@@ -1211,10 +1211,10 @@ def deliver_milestone(m):
     # numbered list, as in the scenarios
     y = bottom + 44
     rows = [(1, 'plan', 'tickets, step table, a tier and check for each'),
-            (2, deliver, 'shows the first batch and asks you'),
+            (2, deliver, 'before any code, asks you to start and confirms model use'),
             (3, 'each ticket', 'light checks: ready, cited requirements and design hold; then implement and test'),
-            (4, 'review', 'the whole milestone, once, on the strongest model'),
-            (5, 'release', 'asks you')]
+            (4, 'review', 'the whole milestone, once, at the deep tier'),
+            (5, 'release', 'you start it with /release')]
     name_w = max(text_width(r[1], 13, 700) for r in rows) + 12
     for i, (n, label, out) in enumerate(rows):
         yy = y + i * 22
@@ -1240,7 +1240,8 @@ def deliver_milestone(m):
     y += 26
     note = (f'Dashed purple is {deliver} taking the ready tickets, recording each result and starting the next step. '
             'State stays where the project already keeps it: ticket status and rulings in the tracker, evidence in '
-            'the pull request, the step table in the project plan, the current focus in the engagement state.')
+            'the pull request, the step table in the project plan and the current focus in the engagement state, both on '
+            'the default branch. Only code waits on the integration branch.')
     d.lines(L, y, wrap(note, 13, R - L), 13, 'mu', step=18)
     d.h = int(y + 18 * len(wrap(note, 13, R - L)) + 4)
     return d

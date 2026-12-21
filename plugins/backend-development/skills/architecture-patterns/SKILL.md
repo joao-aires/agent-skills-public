@@ -1,11 +1,8 @@
 ---
 name: architecture-patterns
 description: >-
-  Method for backend architecture patterns: modular monolith, layered, hexagonal, clean, CQRS,
-  event sourcing, microservices and serverless, judged by the forces that justify them, their
-  costs and migration path. Applies when an architecture proposal needs pattern candidates, a
-  fit check or a tradeoff review, or the discussion turns to splitting a monolith or adopting
-  a named pattern.
+  Backend patterns judged by their forces and costs: modular monolith, hexagonal, CQRS, event
+  sourcing, microservices, serverless. Use to pick, check or migrate an architecture pattern.
 user-invocable: true
 metadata:
   kind: method

@@ -1,10 +1,9 @@
 ---
 name: browser-extension-security
 description: >-
-  Method for Chrome MV3 security: permissions and extension trust boundaries, covering
-  manifest grants, content-script messaging, privileged fetch and injection, extension storage
-  and browser-to-backend identity. Applies when an extension requests permissions, handles
-  page data or credentials, or talks to a backend.
+  Chrome MV3 security: permissions, content-script messaging, injection, storage and
+  extension-to-backend identity. Use when an extension asks for permissions or handles page
+  data.
 user-invocable: false
 metadata:
   kind: method

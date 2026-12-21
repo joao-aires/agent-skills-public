@@ -1,11 +1,8 @@
 ---
 name: run-product-feedback-analysis
 description: >-
-  Activity that turns existing user feedback and usage evidence into a product feedback analysis
-  for a named decision, and stops at recorded findings and their limits. Applies when a shipped
-  feature is reviewed, analytics, experiments or support themes show users dropping off or a
-  metric moving, the discussion turns to adoption, friction, churn or unmet needs, or priorities
-  should come from available evidence.
+  Turns user feedback and usage evidence into findings for a product decision. Use when
+  analytics, experiments or support themes show drop-off, churn or friction.
 metadata:
   kind: activity
   domain: development

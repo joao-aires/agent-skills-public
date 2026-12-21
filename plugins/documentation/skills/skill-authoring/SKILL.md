@@ -1,11 +1,8 @@
 ---
 name: skill-authoring
 description: >-
-  Method for skill authoring: creating, revising or reviewing a skill in this collection,
-  covering whether a new skill is warranted, SKILL.md, references and scripts, descriptions,
-  optional composition and whether the skill changes agent behavior. Applies when a capability
-  is added to the collection, a skill is too long or misfires, or someone asks how to write a
-  skill.
+  Creating, revising or reviewing a skill in this collection: whether it is warranted, SKILL.md,
+  references and descriptions. Use when a skill is added, too long or misfires.
 user-invocable: true
 metadata:
   kind: method

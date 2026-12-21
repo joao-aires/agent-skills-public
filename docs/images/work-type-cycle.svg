@@ -113,7 +113,7 @@
 <text x="54" y="974" class="mu" font-size="13" font-weight="400" text-anchor="start">routine and pre-approved: no ECR</text>
 <rect x="440" y="947" width="22" height="6" rx="3" class="w5f" stroke-width="0"/>
 <text x="470" y="955" class="tx" font-size="14" font-weight="700" text-anchor="start">Spike</text>
-<text x="470" y="974" class="mu" font-size="13" font-weight="400" text-anchor="start">stops at a decision; returns new work items</text>
+<text x="470" y="974" class="mu" font-size="13" font-weight="400" text-anchor="start">stops at an ADR; returns new work items</text>
 <rect x="24" y="993" width="22" height="6" rx="3" class="w6f" stroke-width="0"/>
 <text x="54" y="1001" class="tx" font-size="14" font-weight="700" text-anchor="start">Emergency fix</text>
 <text x="54" y="1020" class="mu" font-size="13" font-weight="400" text-anchor="start">ship first, postmortem, backfilled ECR</text>

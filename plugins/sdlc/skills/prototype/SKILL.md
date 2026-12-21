@@ -1,10 +1,8 @@
 ---
 name: prototype
 description: >-
-  Method for prototyping: a throwaway probe that answers one framed design question about
-  logic, state or a user interface, and a report of what it showed. Applies when a design
-  choice needs observed behavior or a rendered option rather than more discussion, or someone
-  asks to try an idea quickly.
+  Builds a throwaway probe that answers one design question about logic, state or a UI. Use when
+  a design choice needs observed behavior or an idea needs a quick try.
 user-invocable: true
 metadata:
   kind: method

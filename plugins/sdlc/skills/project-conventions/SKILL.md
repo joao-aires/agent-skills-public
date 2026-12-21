@@ -1,10 +1,8 @@
 ---
 name: project-conventions
 description: >-
-  Method for project conventions: an application repository's structure, stack constraints,
-  agent instruction files, local setup, quality checks and delivery conventions. Applies when
-  a project is started, organized or adopted, repository guidance, commands or agent
-  instructions need creating or auditing, or the same correction keeps recurring.
+  Repository structure, stack constraints, agent instruction files, commands and checks. Use
+  when a repository's instructions or commands need creating or auditing.
 metadata:
   kind: method
   domain: development
@@ -16,7 +14,7 @@ user-invocable: false
 
 # Establish and maintain project conventions
 
-Read [system](../system/SKILL.md) for scope and stopping point.
+Read [system](../system/SKILL.md) for scope and stopping point. This method writes conventions, instructions, commands and foundations; it never writes product code. Features, screens and endpoints are built on their own route through `implement`.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
@@ -53,7 +51,7 @@ Select verification through [verification](../test/SKILL.md) and establish the o
 ## Establish a small, navigable repository
 
 - Keep code, migrations, tests, dependencies, configuration and scoped instructions discoverable within actual application/component boundaries. Preserve an established layout; choose a simple documented structure for a new repository. Keep provider-required entrypoints in their required locations.
-- For new projects, put **canonical application knowledge** (implemented architecture, contracts, onboarding and operational docs) in the application's established `docs/`; preserve existing paths and indexes. Keep ECRs and **proposed target designs** in the separately authorized engineering workspace, and PRDs in their accepted product authority. Before adding a durable document, inspect existing authoritative homes and use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to avoid duplicate ownership.
+- For new projects, put **canonical application knowledge** (implemented architecture, contracts, onboarding and operational docs) in the application's established `docs/`; preserve existing paths and indexes. Keep ECRs in `docs/changes/` unless the home map names an engineering workspace, keep **proposed target designs** in the ECR or RFC until implementation is reconciled, and keep PRDs in their accepted product authority. Before adding a durable document, inspect existing authoritative homes and use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to avoid duplicate ownership.
 - Keep root AGENTS.md focused on purpose, stack, startup/test commands, shared conventions and a concise rule to discover the canonical documentation home before adding pages and to synchronize affected docs with code and decisions. Put component-specific commands and exceptions beside that component. Link authoritative information instead of duplicating it. For instruction-file creation, audit or pruning, read [repository instruction maintenance](references/repository-instructions.md) and seek available concise, scoped authoring expertise.
 - Record compatible dependencies and lockfiles, required configuration and a safe local setup. Make it possible to start and verify the first slice without guessing secrets or commands.
 - Add boundaries, services and infrastructure when a concrete requirement justifies them. Prefer domain-oriented code over layers with no present responsibility.

@@ -1,10 +1,8 @@
 ---
 name: saas-design
 description: >-
-  Method for SaaS design: tenancy, organization and customer lifecycle and administration,
-  independent of framework or billing provider. Applies when hosted-product behavior crosses
-  identity, commercial and operating boundaries, or the discussion turns to tenants,
-  workspaces, onboarding or account lifecycle.
+  SaaS tenancy, organizations, onboarding and account lifecycle, independent of framework. Use
+  when hosted-product behavior crosses identity, commercial and operating boundaries.
 license: MIT
 metadata:
   kind: method

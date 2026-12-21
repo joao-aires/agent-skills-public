@@ -1,10 +1,8 @@
 ---
 name: postgresql-development
 description: >-
-  Method for PostgreSQL (Postgres): schemas, transactions, indexes, migrations, access
-  policies, performance and diagnostics. Applies when design, implementation, testing or
-  operations involves PostgreSQL, or the discussion turns to Postgres features, row-level
-  security or migration behavior.
+  PostgreSQL (Postgres, psql, Supabase): schemas, transactions, indexes, migrations, row-level
+  security and diagnostics. Use for any work involving Postgres features or migrations.
 license: MIT
 metadata:
   kind: method

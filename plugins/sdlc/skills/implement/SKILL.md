@@ -1,11 +1,8 @@
 ---
 name: implement
 description: >-
-  Activity that implements one agreed change or ticket in small verified increments and stops
-  at a pushed change with green checks and every review comment settled. It prepares the work
-  inside the ticket, writes tests with the code, runs the change locally, loops through testing
-  and an independent review before pushing, watches the pipeline and resolves review comments. Applies when work is ready to build, a ticket is picked up, the
-  discussion turns from what to build to building it, or someone asks to make the change.
+  Builds one ready change or ticket in small verified increments, with tests and an independent
+  review, and stops at a pushed change with green checks. Use when work is ready to build.
 user-invocable: true
 metadata:
   kind: activity
@@ -23,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use the [local i
 
 Implement builds one ticket. Given several tickets or a milestone, use [`deliver`](../deliver/SKILL.md), which runs this activity once per ticket.
 
-When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and the expertise you draw on.
+When implement takes over, say so: name the ticket or change as the focus, the record you will update (the ECR implementation and verification sections, or the pull request when there is no ECR) and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
 ## Establish the starting point
 

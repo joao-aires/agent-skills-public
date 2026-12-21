@@ -21,12 +21,16 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks and goes to `fix`; an improvement sets its quality goal, gets a real design and goes to `implement`.
 2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
-3. **A design decision:** read software types, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
+3. **A design decision:** read software types and the evidence each needs, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
 4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).
 
-## Optional expertise and fallback
+## Expertise and fallback
 
-Activities reach stack, discipline, product, communication, platform and security expertise by capability through their `## Composition` sections. Without it, they keep the same outcome and acceptance, using project evidence and primary sources.
+A phase's subjects are the sections of the documents it writes for the components' software types. For each section, the [expertise rule](skills/system/references/composition.md#search-expertise-per-section) searches the installed skills by description, loads what applies, falls back to primary sources and records the result in the document's `## Sources and expertise` table. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
+
+## Documents and evidence by software type
+
+The [artifact registry](skills/artifacts/references/artifact-registry.json) says which skill writes each document, which software types need it and which sections a type requires. `design` produces validation evidence for each component type in a milestone (a prototype, contract probe, evaluation set or usage examples), and `plan` does not call the milestone ready without it.
 
 ## Authority and optional tools
 
@@ -38,4 +42,4 @@ No skill grants permission to create issues, publish, merge, deploy or contact a
 
 ## Maintenance
 
-Skill bodies and references are the owning sources. The artifact catalog tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).
+Skill bodies and references are the owning sources. The artifact catalog and software-type tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).

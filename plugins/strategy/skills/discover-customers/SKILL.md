@@ -1,11 +1,8 @@
 ---
 name: discover-customers
 description: >-
-  Strategy activity that establishes how a target customer behaves today, what the status quo
-  costs and where a new choice would fit, and returns the ICP, jobs, status quo and evidence
-  limits. Applies when the conversation turns to who has the problem, what they do now,
-  interviews, workflows or jobs to be done, or when demand and pricing claims rest on an
-  unverified customer.
+  Establishes how target customers behave today and what the status quo costs: ICP, jobs and
+  evidence limits. Use for who has the problem, interviews or jobs to be done.
 user-invocable: true
 metadata:
   kind: activity
