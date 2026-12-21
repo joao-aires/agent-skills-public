@@ -16,6 +16,13 @@ metadata:
 
 Deliver coordinates ready tickets, usually one milestone, until each is merged or blocked, then runs one integrated review and stops to ask before release. It is the coordinator, not a builder: each ticket runs its own route in its own context, and deliver writes no product code, tests or standing documents.
 
+## At a glance
+
+- **First:** name the milestone or ticket set as the focus, take the tickets that are ready, and show the first batch with its tiers, models and checks before any code.
+- **Produces:** merged tickets, each with its `test` result, light-check line and check, and status in the tracker and the project plan.
+- **Stops at:** the first-batch question, a decision that blocks every ready ticket, and the integrated review with the release question.
+- **Next:** suggest `/release` to the user. A gap in the tickets goes back to the `plan` skill, and an open design decision to the `design` skill.
+
 Read [system](../system/SKILL.md) for scope and authority. [Delegation](../system/references/delegation.md) owns when work leaves this context and what the envelope carries. [Dispatch](../system/references/dispatch.md) owns the dispatch prompt, per-task review, the return record, retries, capability tiers, the conflict rule and what changes when the host is limited. Deliver links them and does not repeat them. [Implement](../implement/SKILL.md) remains the executor for a single ticket.
 
 When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and that the epic's issue, its work record, holds the current focus.

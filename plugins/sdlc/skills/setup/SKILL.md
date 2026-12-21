@@ -24,10 +24,10 @@ Setup is technical foundation work, not a substitute for product discovery. Befo
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Load what applies.
+- **First:** name the foundations asked for as the focus and where they are recorded, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Show the list and load what applies.
 - **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands.
 - **Stops at:** the foundation change with its evidence. It builds no feature and writes no agent instruction file.
-- **Next:** Load the `intake` skill, which states the route for the product or feature work that follows.
+- **Next:** Load the route's next step when `intake` put `setup` on a route; otherwise load the `intake` skill, which states the route for the product or feature work that follows.
 
 ## Establish useful foundations
 
@@ -54,13 +54,15 @@ Every routed piece of work keeps its state in its [work record](../system/refere
 
 Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions. Whether the project has one is the owner's decision. The conventions setup establishes, such as commands, the artifact home map and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
 
-## Connect the foundations and stop
+## Connect the foundations
 
 Connect the foundations into a usable development path. A contributor should be able to obtain the required configuration, install dependencies, start the application and run its checks using the documented commands. Where persistence is part of the slice, include how the local data store is prepared and how schema changes are applied. Use sample configuration that explains required values without containing secrets.
 
 Ask about consequential product/platform choices, such as the stack, before writing anything that depends on them. If the client's question tool is unavailable or the question comes back cancelled, ask in plain text with the options and a recommendation, and stop: [a cancelled question is not an answer](../system/references/transitions.md#when-the-question-tool-is-unavailable). Then record the accepted choices and working commands in the README, `CONTRIBUTING.md` or the docs home map. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
-Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, say that the next piece of work, such as building the product, starts at [`intake`](../intake/SKILL.md), which states its route before any code, and ask whether to continue there or change something. A request that arrives in the same session after setup still goes through intake.
+## Stopping point
+
+Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded. When `intake` put setup on a route, name that route's next step. Otherwise say that the next piece of work, such as building the product, starts at [`intake`](../intake/SKILL.md), which states its route before any code. Ask whether to continue there or change something. A request that arrives in the same session after setup still goes through intake.
 
 ## Composition
 

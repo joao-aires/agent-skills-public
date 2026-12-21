@@ -19,7 +19,14 @@ metadata:
 
 The subject is the **working environment**, not the product and not the people. A retro finds the few changes that would make the next session need less correction and better evidence, then stops before applying them.
 
-Read [writing-for-agents](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/documentation/skills/writing-for-agents/SKILL.md) for how an instruction earns its place, and route durable repository changes through [project conventions](../project-conventions/SKILL.md). That skill owns the repository's instruction surface, structure and checks.
+## At a glance
+
+- **First:** name the session as the focus and read its transcript, tool calls, diffs and outputs, not the memory of them.
+- **Produces:** candidates ordered by severity, each with its evidence, owner, smallest change and cost, shown in the conversation.
+- **Stops at:** the candidates. No instruction, check, configuration, document or code is edited.
+- **Next:** nothing on its own. A candidate the user accepts is new work with its own scope.
+
+Route durable repository changes through [project conventions](../project-conventions/SKILL.md). That skill owns the repository's instruction surface, structure and checks.
 
 ## Fix the evidence
 
@@ -69,10 +76,10 @@ Do not assume a particular repository shape or agent topology. A repository may 
 
 Name the file or mechanism that exists. If the right home does not exist, the candidate is to establish it through [project conventions](../project-conventions/SKILL.md), with an owner, a cost and a verification path — not to invent a parallel standards file.
 
-For durable instruction changes, involve both owners:
+For durable instruction changes, settle both questions:
 
 - [project conventions](../project-conventions/SKILL.md) owns where the instruction, check or repository structure belongs;
-- [writing-for-agents](https://github.com/joao-aires/agent-skills-public/blob/main/plugins/documentation/skills/writing-for-agents/SKILL.md) owns whether the wording, pointer and information hierarchy will actually change behavior.
+- agent-instruction writing, named in [Composition](#composition), judges whether the wording, pointer and information hierarchy will actually change behavior.
 
 A check belongs to the toolchain or CI owner. A navigation entry belongs to the repository's docs index or the component that hides the dependency. A tool-economy change belongs to the command, tool or access owner. Do not create a new standards document or a new agent split merely to hold a candidate.
 
@@ -105,3 +112,9 @@ Do not recommend a change that requires authority the session does not have. Nam
 - **Assumed topology** — prescribing an implementation/reviewer split or a `CODING_STANDARDS.md` that the repository does not use.
 - **Uncosted advice** — recommending a change without saying who maintains it or what it costs.
 - **Applying during review** — editing the environment the retro is supposed to assess.
+
+## Composition
+
+- **Communication.** For how an instruction earns its place and how to word it for an agent, use installed agent-instruction writing expertise when it is available.
+
+Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point.
