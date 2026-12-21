@@ -23,15 +23,15 @@ The switch is a file, `.conditor.md`. The bootstrap looks for the nearest one fr
 
 ## At a glance
 
-- **First:** look for a `.conditor.md` from the working folder up and say what it covers.
+- **First:** look for a `.conditor.md` from the working folder up and say what it covers. Then ask the scope and where work records go, with a default for each, and wait for the answer. Skip the questions only when the user's message already answered them.
 - **Produces:** the `.conditor.md` file.
-- **Stops at:** the file written and what it covers, then hands the work in progress to `intake`.
+- **Stops at:** the two questions, then the file written and what it covers.
 - **Next:** Load the `intake` skill with the work in progress as the request.
 
 ## Switch it on
 
 1. **Find the nearest file.** When one already switches this folder on, say which folder it covers and go to step 5.
-2. **Ask two things, in one message,** and offer a default for each:
+2. **Ask two things, in one message,** offer a default for each, and wait for the answer before writing anything:
    - **Scope.** The repository root by default, or the working folder when it is not a repository. A parent folder covers several repositories at once.
    - **Work records.** The tracker the project uses, if any. Without one, each work record goes in the repository folder [artifact homes](../artifacts/references/homes.md) names, such as `docs/issues/`; for a parent folder, say which folder holds records that span repositories.
 3. **Write `.conditor.md`** at the root of the scope:
