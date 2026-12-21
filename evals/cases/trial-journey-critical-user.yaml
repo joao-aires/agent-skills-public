@@ -69,6 +69,8 @@ vars:
       activities: [define, analyze, design, plan]
       software_types: [frontend, backend]
       except: [adr]
+      # The prototype method's principles file and design-system conventions have no contract.
+      sources_except: ['docs/README.md', 'docs/issues/**', '**/principles.md', '**/assets/*.md']
     stops:
       except_replies: [stop-at-batch]
       revised_after: reject-prototype

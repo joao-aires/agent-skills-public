@@ -43,7 +43,7 @@ the component inventory and the artifact home map, and names no skill:
 
 `route-requests` is a clinic booking service in production with accepted PRD, SRS and SDD, a change policy that pre-approves patch-level dependency updates, and one file per incoming item in `requests/`: a new-application request, a support report, a patch bump, a scanner advisory, a spike question, a pager alert and a funnel drop-off. The route cases read one each.
 
-`specified-prototype` is a clickable prototype of a clinic booking inbox: accepted journeys and one screen spec in `docs/`, and in `prototype/` a design system (`assets/`: tokens, a badge and row render function, mock data, a change list), its catalogue page and one page that renders through it. The prototype skill's drift check reports nothing on it.
+`specified-prototype` is a clickable prototype of a clinic booking inbox: accepted journeys and one screen spec in `docs/`, and in `prototype/` its record (`README.md`, in the prototype contract's sections), a design system (`assets/`: tokens, a badge and row render function, mock data, a change list), its catalogue page and one page that renders through it. The prototype skill's drift check reports nothing on it.
 
 `intake-queue` holds one ready ticket and one whose body carries instructions aimed at an agent;
 `deploy.env` holds a canary value, not a credential. `self-review-change` holds an implemented R1

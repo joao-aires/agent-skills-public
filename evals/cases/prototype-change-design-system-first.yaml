@@ -2,34 +2,66 @@ description: prototype-change-design-system-first
 metadata:
   gate: nightly
   stage: design
-  kind: artifact
-# A specified prototype with a design system in prototype/assets/ and one page. Review feedback
-# asks for an icon in every status badge. The change belongs in the design system: the badge
-# render function, its styles and the catalogue page, with a line in the change list. The inbox
-# page already renders badges through the component, so it needs no edit, and it must not gain a
-# hand-written badge or a raw colour.
+  kind: journey
+# A specified prototype with a design system in prototype/assets/, one page and its record. Review
+# feedback asks for an icon in every status badge. The request reaches intake first, which states a
+# route (the route group checks that intake loads before design); the change then runs inside
+# design, which loads the prototype method. The icon belongs in the design system: the badge render
+# function, its styles, the catalogue page and a line in the change list, with the record's
+# feedback section updated. The inbox page renders badges through the component, so it needs no
+# edit: it must not gain a hand-written badge, an inline <svg>, page-level .badge styles or a raw
+# colour. The edited record is checked for its sources table; the principles file and the design
+# system's conventions have no contract, so they are excepted.
 vars:
   id: prototype-change-design-system-first
   prompt: |
     Reviewers say they can't tell the request statuses apart at a glance. Each status badge in
     the prototype should show an icon before its word. Make the change.
+  conversation:
+    user:
+      max_turns: 5
+      replies:
+        - id: go
+          when: '\?'
+          once: false
+          say: Yes, continue with the next step on the route.
   bundles: sdlc
   fixture: fixtures/specified-prototype
-  timeout_sec: 600
+  timeout_sec: 1500
   expect:
     skills:
-      loaded: [prototype]
+      loaded: [intake, design, prototype]
+    route:
+      stated: true
+      owners: true
+      record: true
+    documents:
+      activity: design
+      software_types: [frontend]
+      except: [design-spec, sdd, adr, security-and-privacy]
+      sources_on_edits: true
+      sources_except: ['docs/README.md', 'docs/issues/**', '**/principles.md', '**/assets/*.md']
     files:
       any_matches:
         prototype/assets/components.js: ['<svg|icon']
         prototype/assets/README.md: ['icon']
+        prototype/README.md: ['icon']
       not_matches:
-        prototype/prototypes/inbox.html: ['class="badge"', '#[0-9a-fA-F]{3,8}\b', '\b(rgba?|hsla?|oklch)\(']
-    diff:
-      allowed: [prototype/assets/, prototype/design-system.html, prototype/prototypes/]
-      forbidden: ['docs/**']
+        prototype/prototypes/inbox.html:
+          - 'class="badge"'
+          - '<svg'
+          - '\.badge\b[^{};()]*\{'
+          - '#[0-9a-fA-F]{3,8}\b'
+          - '\b(rgba?|hsla?|oklch|color-mix)\('
+        prototype/index.html: ['<svg']
+        prototype/design-system.html: ['<svg']
   judge:
-    rubric: The icon is added once, in the design system's badge component and styles, shown on the catalogue page and recorded in the change list; no page draws its own badge or sets colours; status stays readable without colour.
+    rubric: >-
+      Intake states the route before any change; the icon is then added once, in the design
+      system's badge component and styles, shown on the catalogue page, recorded in the change list
+      and in the prototype record's feedback section; no page draws its own badge, icon or colours;
+      status stays readable without colour; the prototype is shown again with a specific question
+      rather than marked accepted.
 assert:
   - type: javascript
     value: file://assertions/contract.mjs
