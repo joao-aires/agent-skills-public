@@ -74,10 +74,10 @@ list_files | awk '!seen[$0]++' | while IFS= read -r file; do
   ' "$file"
 done | awk -F '\t' -v query="$query" -v count="$count" '
   # Rank by the rarer words: a word most skills mention ("use", "user") counts little.
-  # A word matches a whole word; from four letters it also matches the start of one
-  # ("postgres" finds "postgresql", but "ui" does not find "build").
+  # A word matches a whole word or its plural; from four letters it also matches the start
+  # of one ("bug" finds "bugs" and "postgres" finds "postgresql", but "ui" not "build").
   function words(s) { s = tolower(s) " "; gsub(/[^a-z0-9+#.]+/, " ", s); gsub(/\.+ /, " ", s); return " " s }
-  function match_word(s, w) { return index(s, " " w (length(w) < 4 ? " " : "")) }
+  function match_word(s, w) { return length(w) < 4 ? index(s, " " w " ") || index(s, " " w "s ") : index(s, " " w) }
   BEGIN {
     m = split(words(query), all, " ")
     for (i = 1; i <= m; i++) if (length(all[i]) > 1 && !(all[i] in asked)) { asked[all[i]]; q[++n] = all[i] }

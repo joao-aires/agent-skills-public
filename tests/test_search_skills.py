@@ -61,6 +61,8 @@ class SearchSkillsTests(unittest.TestCase):
         self.assertNotIn('capacity-builds', self.search('ci'))
         self.assertIn('postgresql-tuning', self.search('postgres'))
         self.assertIn('ux-writing', self.search('ui'))
+        skill(self.base, 'mine', 'diagnosing-bugs', 'Find the cause. Use when something fails.')
+        self.assertIn('diagnosing-bugs', self.search('bug'))
         # Punctuation next to a word does not hide it, in the text or the query.
         self.assertIn('postgresql-tuning', self.search('plans.', 'slow,'))
 
