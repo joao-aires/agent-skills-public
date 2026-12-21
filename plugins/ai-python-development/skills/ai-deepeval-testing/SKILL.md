@@ -1,8 +1,9 @@
 ---
 name: ai-deepeval-testing
 description: >-
-  DeepEval suites in Python for model, retrieval, agent and conversation quality. Use when
-  DeepEval is chosen or a Python AI evaluation needs metrics, cases or CI wiring.
+  DeepEval suites in Python: test cases, metrics, runs and CI wiring for LLM, RAG, agent and
+  conversation evals. Use when DeepEval is chosen, or accepted evaluation criteria need a Python
+  runner.
 user-invocable: false
 metadata:
   kind: method
@@ -15,13 +16,13 @@ metadata:
 
 # Implement Python AI evaluations with DeepEval
 
-Use the accepted task, quality criteria and evaluation approach. This skill owns the selected DeepEval integration in Python, not the acceptance criteria, the evaluation method or the delivery decision; those stay with the evaluation activity and the project. The runner can be Python while the evaluated application uses another language.
+Use the accepted task, quality criteria and evaluation approach. This skill owns the selected DeepEval integration in Python, not the acceptance criteria, the datasets and graders those criteria call for, or the delivery decision; those stay with the evaluation activity and the project. The runner can be Python while the evaluated application uses another language.
 
 ## Reading path
 
 | Need | Read |
 | --- | --- |
-| Decide what to evaluate, what the evidence means, or run evaluation as a program | The AI evaluation connection under [Composition](#composition) |
+| Write criteria, choose cases and graders, decide what the evidence means, or run evaluation as a program | The AI evaluation connection under [Composition](#composition) |
 | Map the evaluation decision to cases, datasets, metrics and execution | [DeepEval playbook](references/deepeval-playbook.md) |
 | Wire the suite into CI and preserve result evidence | [CI and reporting](references/ci-and-reporting.md) |
 | Verify application behavior and persisted outcomes, or read traces | The connections under [Composition](#composition); project telemetry tooling |
