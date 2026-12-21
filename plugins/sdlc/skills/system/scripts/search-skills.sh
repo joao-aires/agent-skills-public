@@ -109,12 +109,12 @@ done | awk -F '\t' -v query="$query" -v count="$count" '
   { shown++; names = names (shown > 1 ? ", " : "") $2; printf "%s  %s  [%s]%s\n    %s\n    %s\n", $1, $2, $3, $4, $5, $6 }
   END {
     if (shown == 0) {
-      print "No installed skill matches. Use primary sources, and fill this step'"'"'s line under ## Expertise by step:"
+      print "No installed skill matches. Use primary sources, and copy this line into this step'"'"'s entry under ## Expertise by step:"
       print "  - <step>: searched " query "; none found; primary sources: <which>"
       exit
     }
     print ""
-    print "Next: read each skill above that fits this step before writing (skip those the user starts), then fill this step'"'"'s line under ## Expertise by step in the work record:"
+    print "Next: read each skill above that fits this step before writing (skip those the user starts), then copy this line into this step'"'"'s entry under ## Expertise by step in the work record and fill it in:"
     print "  - <step>: searched " query "; loaded: <those read>; not loaded: <the rest of " names ", each with its reason>"
   }
 '
