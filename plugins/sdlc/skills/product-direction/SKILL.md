@@ -57,7 +57,7 @@ Sequence the work around useful outcomes and unresolved assumptions:
 
 - Distinguish committed work, the next candidate and later possibilities.
 - Base dates on actual capacity or external commitments.
-- Use a bounded prototype or investigation when an evidence gap could change the product choice.
+- Use a bounded [prototype](../prototype/SKILL.md) or investigation when an evidence gap could change the product choice.
 
 Keep research findings, customer claims, forecasts and delivery promises tied to their actual sources or accepted assumptions.
 

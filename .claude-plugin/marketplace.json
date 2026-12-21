@@ -135,7 +135,7 @@
         "ref": "claude-marketplace"
       },
       "description": "Integrated interface design, UX research, visual craft, UX writing, usability research and UI journey testing across application types.",
-      "version": "0.8.2"
+      "version": "0.8.3"
     },
     {
       "name": "frontend-native-development",
@@ -201,7 +201,7 @@
         "ref": "claude-marketplace"
       },
       "description": "Full SDLC activities from intake to operations, the system and artifacts models with the standing documents, requirements, software architecture and security, product direction, delivery, operations and governance assurance.",
-      "version": "3.2.0"
+      "version": "3.3.0"
     },
     {
       "name": "strategy",

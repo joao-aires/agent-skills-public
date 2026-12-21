@@ -1,8 +1,8 @@
 ---
 name: prototype
 description: >-
-  Builds a throwaway probe that answers one design question about logic, state or a UI. Use when
-  a design choice needs observed behavior or an idea needs a quick try.
+  Builds a clickable prototype from journeys and screen specs on a design system built first, or a
+  throwaway probe of one rule or layout. Use for interactive or hand-off prototypes and quick tries.
 user-invocable: true
 metadata:
   kind: method
@@ -12,64 +12,58 @@ metadata:
   invocation: both
 ---
 
-# Prototype: build a throwaway probe
+# Prototype: show the specified product, or probe one question
 
 Read [system](../system/SKILL.md) for scope and stopping point.
 
-A prototype is disposable code that answers **one framed question**. It is not a first implementation, a design proposal or a demo worth keeping. [Design](../design/SKILL.md) owns the question, the option set, the evidence needed and the decision. This method owns the build craft: turn that question into the smallest runnable thing that produces an observation, then report what it showed.
+[Design](../design/SKILL.md) owns the decisions: what the product does, which options are credible and what counts as evidence. This method owns building what shows or tests them. The [prototype contract](../artifacts/references/types/prototype.md) defines the evidence a frontend needs and the record that goes with it; this method does not redefine it.
 
-Read [design validation](../design/references/design-validation.md) for the validation mode and evidence rules. Prototype covers the interactive or rendered part of that method; it does not replace the design record.
+Within the lifecycle, the method runs inside the `design` step, after `intake` has stated the route. It is a method that step uses, not a step of its own: the design step's expertise search, work record line and stop cover it. A request for a prototype that arrives as new work starts at `intake` like any other.
 
-## Boundaries
+## Choose the shape
 
-| Question | Owner |
-| --- | --- |
-| What are we deciding, and which options are credible? | [Design](../design/SKILL.md) |
-| What would count as evidence, and what does the result mean? | Design validation and the design owner |
-| How do we build the throwaway probe and observe it? | This method |
-| How do we implement and verify the accepted direction? | Implementation and `test` |
-
-Do not use a prototype to settle a decision design has not framed, or to claim implemented behavior. If the question is missing, return to design or analyze rather than inventing a question through code.
-
-## Choose the probe
-
-| Question | Probe | Read |
+| The request | Shape | Read |
 | --- | --- | --- |
-| Does this rule, state model or data shape survive realistic cases? | Logic probe | [Logic probe](references/logic-probe.md) |
-| Which structure, hierarchy or interaction direction is right? | UI probe | [UI probe](references/ui-probe.md) |
+| Show the whole product, or a set of journeys, screen by screen in every state, for review, sign-off or hand-off | **Specified prototype** | [Specified prototype](references/specified-prototype.md), then [prototype foundations](references/prototype-foundations.md) |
+| Check whether a rule, state model or data shape holds up before it is built | **Logic probe** | [Probes](references/probes.md) |
+| Compare a few layouts of one existing page inside the running application | **Layout probe** | [Probes](references/probes.md) |
 
-The two produce different artifacts, so choosing wrongly wastes the whole build. Use the question, the surrounding code and the accepted design record. A backend rule or data model usually points to a logic probe; a page, flow or component points to a UI probe. If the question is genuinely ambiguous and the user is unavailable, pick the better match, state the assumption at the top of the probe, and keep it visible.
+Most requests for "a prototype" of a product, a design system with pages, or "turn these specs into something clickable" are specified prototypes, and a milestone's validation evidence is one. Words like "quick", "try", "throwaway" or "before we decide" about one rule or one page point to a probe. When unsure and the user is available, ask which they want; otherwise state the assumption at the top of the work.
 
-## Rules that apply to both
+## A specified prototype
 
-1. **Throwaway from day one, and clearly marked.** Build it to be deleted. Put it near the work it informs so its context is obvious, but outside the production path, and name it so a casual reader sees it is a prototype. A UI route follows the project's existing routing convention instead of inventing a new top-level structure.
-2. **One command to run.** A logic probe opens as one self-contained file or runs through one project command. A UI probe starts from one existing task-runner command. There is no setup sequence, package installation or secret hunt between the owner and the running probe.
-3. **No persistence by default.** Keep state in memory. Persistence is the thing being checked, not a dependency of the check. If the question involves a database, use a scratch database or a clearly named "PROTOTYPE, wipe me" local file.
-4. **No production polish.** No tests, no abstractions, no error handling beyond what makes the probe runnable, no migration, no production hardening. Polish hides the question and makes the throwaway look keepable.
-5. **Surface the state.** After every action, show the full relevant state. On every UI variant switch, show which variant is active and what data or state drives it. The observation is the product; hidden state turns the probe into a guessing game.
-6. **Capture the answer, not the build.** Record the question, what was observed, the verdict, its confidence and the condition that would reverse it. Put it in the design record, ECR validation section or conversation that owns the decision. Do not create an artifact type for the prototype.
-7. **Keep it out of the main line.** Fold only the validated decision into the real code. Remove the probe shell, switcher and losing variants from the main branch. If the probe must be retained as evidence, put it in the project's scratch or throwaway branch and link it from the decision; never let it become a parallel implementation.
+Its quality comes from the order of work, and each step depends on the one before:
 
-## Work sequence
+1. **Inputs before markup.** Journeys or a PRD are required; without them, stop and ask. Screen specifications and data shapes are `design`'s documents: when they are missing or thin, the design step writes them in the design specification and the API specification or data model before anything is built. A made-up data canon and design principles are drafted for review when missing, and a missing visual direction is settled by proposing distinct directions. Nothing is built from a draft the user has not accepted.
+2. **The shared design system before any page.** One owner builds tokens, every component in every state, icons, mock data in the data shapes' exact form and a catalogue page. You inspect its screenshots before pages start.
+3. **Pages in parallel, each with owned files.** Builders compose from the system and the mock data. They never invent copy, data or states, and never restyle a component; gaps go back to the system owner.
+4. **Screenshot critique, then a fresh review.** Each page is captured in every state, in light, dark and narrow widths, inspected and repaired over several rounds. Fresh reviewers then report ranked findings with an owner.
+5. **Every later change in the design system first.** Review feedback, a new screen or a visual defect changes the shared system first; pages then adopt it and drop their local version. The drift check in [specified prototype](references/specified-prototype.md#make-every-change-in-the-design-system-first) catches pages that bypass it.
+6. **Feedback becomes numbered principles** that bind every later page.
 
-1. **State the question and the observable answer.** Write one paragraph at the top of the probe: the decision it informs, the claim being checked and what result would change the design. If the user is away, this paragraph is how they check later that the right thing was built.
-2. **Pick the smallest shape.** Choose logic or UI, then the least machinery that can produce the observation. A static rendered slice beats a full flow; a pure reducer beats a service; one route beats a navigation system.
-3. **Build with real content and the states that matter.** Use realistic names, values, volumes and permissions from the project. Cover the happy path plus the empty, busy, error, denied, stale, duplicate or conflicting cases the question actually reaches.
-4. **Run it yourself first.** Confirm it starts with one command and that the state or variant is visible. Fix only what prevents observation; do not turn the run into a test suite.
-5. **Hand it over or drive it.** Give the owner the command, URL and the scenarios worth trying. Ask for the moments where they say "that shouldn't be possible" or "I assumed it worked differently"; those are findings about the idea, not the code.
-6. **Record and dispose.** Write the answer where the decision lives, mark the probe as evidence or delete it, and return to design or implementation. The next step is not "polish the prototype."
+The prototype's subjects belong in the design step's [expertise search](../system/references/composition.md#search-expertise-per-section): interface and visual design, accessibility, the copy the specifications leave open, and the browser runner that takes the screenshots. A builder or reviewer working in its own context runs the same search there and names what it loaded in its return. Without matching expertise, follow the project's design evidence and primary sources; the order above still holds.
+
+## A probe
+
+A probe is disposable code that answers one question framed by design, then is deleted. Build the smallest runnable thing that shows the answer: realistic content, the states the question reaches, and the full relevant state visible after every action. No persistence, tests or polish. Record the question, what was observed, the verdict and what would reverse it where the decision lives; then delete the probe or park it on a throwaway branch. Do not extend it to a second question or promote its code.
 
 ## Stop
 
-Stop when the question has an answer, or when the probe cannot answer it and the limit is explicit. State what was observed, what was not, and what would settle the remainder. Do not extend the probe to cover a second question, and do not promote its code because it happens to run.
+A specified prototype stops when the user has the entry page and its record, every specified state renders, the review round's findings are resolved or listed, and what remains unverified is stated. A probe stops when its question has an answer, or when its limit is explicit.
+
+Then return to the design step, which [asks the user to check the work](../system/references/transitions.md#ask-the-user-to-check-the-work): the prototype to click through and its record, each open decision as options with a recommendation, and specific questions. The prototype becomes `accepted` only on the user's answer; feedback revises it, through the design system first, and it is shown again.
 
 ## Anti-patterns
 
-- building before the question is framed, or answering a different question than the design asked;
-- leaving the prototype in the production path, or letting its shell become the implementation;
-- tests, abstractions, migrations or error handling that make the throwaway expensive;
-- real persistence, production credentials or writes to shared data when the question did not require them;
-- a UI that hides its variant identity, or a logic probe that hides its state;
-- calling a happy-path click-through evidence of failure, denial or recovery behavior;
-- reporting a plan, a build or an opinion as an observation;
-- keeping the probe because deleting it feels wasteful.
+- building pages before the design system exists, or fixing a look inside one page "because it was quicker";
+- inventing a product, copy, data or states to fill a missing input;
+- drafting screen specifications or data shapes inside the prototype instead of in the design documents;
+- reporting a page as done without the screenshots that were reviewed;
+- calling a prototype or a probe evidence of implemented behavior;
+- a probe that hides its state or its active variant, or that stays in the main line.
+
+## Composition
+
+- **Discipline.** For interface design, visual craft, rendered checks, component and token audits and UX copy, use installed interface design and UX writing expertise when they are available.
+
+Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.

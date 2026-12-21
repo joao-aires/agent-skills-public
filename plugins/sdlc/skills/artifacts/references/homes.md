@@ -22,6 +22,7 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Software design description | Application repository `docs/architecture/` | Dedicated architecture repository for a multi-repo system |
 | Data model | Application repository `docs/architecture/data-model.md` | Database workspace or package-local docs when the model belongs to one database or package; link it from the software design description |
 | ADR / PDR | Application repository `docs/decisions/` | Engineering workspace while the decision is still proposed |
+| Prototype | Application repository `prototypes/<milestone>/`, linked from the design specification | The design workspace, when the team reviews designs there |
 | API specification | Contract file beside the code (`openapi/`, `asyncapi/`, schema) plus prose in `docs/api/` | Dedicated reference site generated from the contract |
 | Security and privacy design | Application repository `docs/security/` | A chapter of the software design description for a small system; restricted detail in a restricted home with a pointer |
 | Runbook | Operations repository `ops/<application>/runbooks/` | Application repository `docs/operations/` |

@@ -101,7 +101,7 @@ Work through the main user task before polishing a screen. Determine what the us
 
 Incorporate material domain/archetype guidance and the accepted platform constraints early. Reuse the existing design system, tokens and components. Do not invent a parallel one. Find interface, writing and usability expertise for each section of the design specification with the [expertise rule](../system/references/composition.md#search-expertise-per-section).
 
-Develop a representative part far enough to judge the direction, within the accepted scope: a screen for a feature outside it appears only as labelled exploration the user asked for, as the [prototype](../artifacts/references/types/prototype.md) reference describes. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
+Develop a representative part far enough to judge the direction, within the accepted scope: a screen for a feature outside it appears only as labelled exploration the user asked for, as the [prototype](../artifacts/references/types/prototype.md) reference describes. A wireframe may answer navigation. A rendered design may answer typography, density or visual identity. When the design must be shown as a clickable prototype, screen by screen in every state, or a rule or layout needs a quick throwaway test, build it with the [prototype](../prototype/SKILL.md) method. Carry the accepted layout, tokens and component behavior into the other affected surfaces.
 
 ### Backend
 
@@ -139,11 +139,11 @@ Do not create one proposal per software type. Create one record with a section p
 
 ## Produce the evidence for each type
 
-For a milestone, the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for every component type it touches is required, not optional: `plan` does not call the milestone ready without it. Build it from the draft documents, show it to the user and revise it on their feedback until they accept it. Skipping it needs the user's explicit decision, recorded as such in the design record and carried into the milestone's readiness answer. A change that alters a journey, contract, AI behavior or public interface updates the matching evidence.
+For a milestone, the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for every component type it touches is required, not optional: `plan` does not call the milestone ready without it. Build it from the draft documents, show it to the user and revise it on their feedback until they accept it. For a frontend, build the prototype with the [prototype](../prototype/SKILL.md) method. Skipping it needs the user's explicit decision, recorded as such in the design record and carried into the milestone's readiness answer. A change that alters a journey, contract, AI behavior or public interface updates the matching evidence.
 
 ## Validate when uncertainty is material
 
-Read [design validation](references/design-validation.md). Use the mode that matches the question: expert critique, rendered slice, prototype, usability observation, contract probe, bench/device observation, consumer test or AI evaluation set.
+Read [design validation](references/design-validation.md). Use the mode that matches the question: expert critique, rendered slice, [prototype](../prototype/SKILL.md), usability observation, contract probe, bench/device observation, consumer test or AI evaluation set.
 
 Record the target, revision, environment, observed result and limits. Validation ends at validated, limited or blocked. A validated design is still proposed relative to implementation and does not authorize building beyond the design request.
 
