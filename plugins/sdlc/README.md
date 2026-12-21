@@ -15,7 +15,7 @@ Two shared skills hold the models. [system](skills/system/SKILL.md) owns how wor
 
 The [activity catalog](skills/system/references/catalog.md) owns each activity's result and stopping point.
 
-Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
+Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `letsgo`, which switches a project on, `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
 
 ## Reading paths
 
@@ -26,7 +26,7 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 ## Session bootstrap and the work record
 
-A [session bootstrap](hooks/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
+The process is opt-in for each project. [`/letsgo`](skills/letsgo/SKILL.md) writes a `.conditor.md` file that switches a folder on, or a parent folder holding several repositories. There, a [session bootstrap](hooks/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. Elsewhere it only suggests `/letsgo` when the work looks meant to last. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off and `CONDITOR_BOOTSTRAP=on` acts as switched on. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
 
 ## Expertise and fallback
 

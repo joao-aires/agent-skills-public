@@ -40,7 +40,7 @@ A [work record](../../system/references/work-record.md) always gets a home, beca
 
 ## Resolve the home
 
-1. **Read project instructions and the existing documentation index.** Look for `AGENTS.md`, `CLAUDE.md`, the docs index, an artifact home map and explicit artifact links.
+1. **Read project instructions and the existing documentation index.** Look for `AGENTS.md`, `CLAUDE.md`, the docs index, an artifact home map, the `work records:` line of a `.conditor.md` file and explicit artifact links.
 2. **Identify the artifact type and primary plane** using the [catalog](catalog.md) and [model](model.md).
 3. **Use the established authoritative home** if one exists for that artifact and concern.
 4. **If none exists**, choose the type's default home from the table above, within authorized scope. Ask before creating a new durable root, provider project or repository.
