@@ -17,7 +17,7 @@ metadata:
 
 This skill is the shared model every activity relies on: which activity applies, what it produces, where it stops, who may authorize what, what the next phase needs and which methods may deepen the work. Read it to choose the activity for a request, to answer "what should I do next?", or when an activity points here for a shared rule.
 
-An **activity** is a requested engagement with an intent, entry conditions, an output, a stopping point, an authority boundary, the artifacts it produces or consumes, the supporting methods it may use, and the evidence that shows it is complete. The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs; this skill owns how work moves between them.
+An **activity** is a requested engagement with an intent, entry conditions, an output, a stopping point, an authority boundary, the artifacts it produces or consumes, the supporting methods it may use, and the evidence that shows it is complete. The [catalog](references/catalog.md) gives the short answers for each one. The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs; this skill owns how work moves between them.
 
 ## Reading path
 
@@ -46,24 +46,6 @@ The **work type** says what kind of work was asked for. It selects the route: wh
 
 `intake` is the front door: it classifies every request and returns its route. The process is opt-in for each project: in a folder that the user switched on with [`/letsgo`](../letsgo/SKILL.md), a short session bootstrap from the `sdlc` hooks sends software work there. Elsewhere the bootstrap only suggests `/letsgo` once the work looks meant to last, and a named activity still runs. `CONDITOR_BOOTSTRAP=off` turns the bootstrap off. Once `plan` has cut an epic's milestone into ready tickets, the [`deliver`](../deliver/SKILL.md) workflow runs each ticket's own route.
 
-## What every activity defines
-
-Each activity skill answers these questions. The [catalog](references/catalog.md) gives the short answers for each one.
-
-| Field | Question |
-| --- | --- |
-| Identity | What activity is this? |
-| Intent | What outcome does the requester want? |
-| Entry conditions | What must be known or decided before it starts? |
-| Output | What does the requester have afterward? |
-| Stopping point | Where does this activity deliberately stop? |
-| Authority | What may it read, write, publish, merge or deploy? |
-| Artifacts | Which artifact types does it produce or consume? |
-| Supporting methods | Which disciplines may deepen the work? |
-| Evidence | What shows the activity is complete? |
-| Transitions | What can follow, and what must not be silently invoked? |
-| Invocation | User-facing, agent-support or explicit-only? |
-
 ## Route the work
 
 1. **Read the requested outcome**, project instructions and accepted decisions. Treat the request as the scope; do not infer a larger engagement.
@@ -86,6 +68,6 @@ When the request is for help, command discovery or "what should I do next", use 
 
 `system` does not grant permission to create issues, publish documents, send messages, merge, deploy or access providers. The requested activity, existing policy and host controls own authorization. Planning, design, review and assessment do not silently authorize implementation.
 
-Keep everything a task creates, such as data, logs, build output and test artifacts, inside the project workspace, in ignored folders, never in system or shared locations. [Authority](references/authority.md#working-boundaries) owns the other working boundaries.
+[Authority](references/authority.md#working-boundaries) owns the working boundaries, including where what a task creates may go.
 
 Explicit-only upstream workflows remain explicit. Selecting a supporting discipline does not start a full lifecycle. The entry point and [Git contributions](../git-contributions/SKILL.md) own authorized publishing; the artifact system owns contracts, quality and assurance.
