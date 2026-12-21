@@ -139,7 +139,7 @@ Do not create one proposal per software type. Create one record with a section p
 
 ## Produce the evidence for each type
 
-For a milestone, the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for every component type it touches is required, not optional: `plan` does not call the milestone ready without it. Build it from the draft documents, show it to the user and revise it on their feedback until they accept it. Skipping it needs the user's explicit decision, recorded as such in the design record and carried into the milestone's readiness answer. A change that alters a journey, contract, AI behavior or public interface updates the matching evidence.
+For a milestone, the [validation evidence](../artifacts/references/software-types.md#validation-evidence) for every component type it touches is required, not optional: `plan` does not call the milestone ready without it. Build it from the draft documents, show it to the user and revise it on their feedback until they accept it. For a frontend, build the prototype with the [prototype](../prototype/SKILL.md) method. Skipping it needs the user's explicit decision, recorded as such in the design record and carried into the milestone's readiness answer. A change that alters a journey, contract, AI behavior or public interface updates the matching evidence.
 
 ## Validate when uncertainty is material
 

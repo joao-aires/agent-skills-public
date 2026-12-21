@@ -2,9 +2,9 @@
 
 Read when the request is a multi-screen clickable prototype of a product: for review, sign-off or hand-off, a design system with its pages, or specified screens turned into something people can click through. For a quick test of one rule or one layout, read [probes](probes.md) instead.
 
-The prototype's job is to show every specified screen, in every state, with consistent data, so that reviewers judge the design and not the gaps. Quality comes mostly from the order of work: inputs before markup, one design system before any page, and every later change made in that system first.
+The [prototype contract](../../artifacts/references/types/prototype.md) says what the evidence must let the user judge. This reference covers how to build it so that every specified screen shows in every state with consistent data, and reviewers judge the design rather than the gaps. Quality comes mostly from the order of work: inputs before markup, one design system before any page, and every later change made in that system first.
 
-Keep it to plain HTML, CSS and JavaScript that opens from a local file, with no build step and no network requests, in a folder outside the production code. Reviewers can then open it anywhere, and it cannot become the implementation by accident.
+Keep it to plain HTML, CSS and JavaScript that opens from a local file, with no build step and no network requests, in the prototype's [home](../../artifacts/references/homes.md), outside the production code. Reviewers can then open it anywhere, and it cannot become the implementation by accident.
 
 ## Settle the inputs before building
 
@@ -12,20 +12,20 @@ A prototype built without inputs invents copy, data and states, and each page in
 
 | Input | Present when | If missing or thin |
 | --- | --- | --- |
-| Journeys or a PRD | Personas, journeys with a trigger, steps and an outcome, and the surfaces they cross | **Stop and ask.** The product, its users and its journeys are the user's decision; [define](../../define/SKILL.md) owns a PRD. |
-| Screen specifications | One per screen a journey visits: layout, the data used, every state (loading, empty, error, partial or withheld, success) with its exact copy, interactions and acceptance | Draft, then stop for review |
+| Journeys or a PRD | Personas, journeys with a trigger, steps and an outcome, and the surfaces they cross | **Stop and ask.** The product, its users and its journeys are the user's decision. The design step returns the gap: to [define](../../define/SKILL.md) when there is no PRD, to [analyze](../../analyze/SKILL.md) when the requirements lack the journeys. |
+| Screen specifications | One per screen a journey visits: layout, the data used, every state (loading, empty, error, partial or withheld, success) with its exact copy, interactions and acceptance | **Back to design.** They are the screens of the [design specification](../../artifacts/references/types/design-spec.md), which the design step writes and the user accepts before pages are built. |
+| Data shapes | Field names, enums, nullability, list and pagination form, and the error, withheld and partial variants | **Back to design.** They are the [API specification](../../artifacts/references/types/api-spec.md) or the [data model](../../artifacts/references/types/data-model.md), written in the design step. |
 | Data canon | A made-up organisation, named people with roles and access, identifier patterns, a fixed "today", several storylines with exact records and quotes | Draft, then stop for review |
-| Data shapes | Field names, enums, nullability, list and pagination form, and the error, withheld and partial variants, as prose, OpenAPI or types | Draft, then stop for review |
 | Visual starting point | Brand tokens, an existing application or stylesheet, a named reference with what to take and avoid, or an accepted direction | Propose directions, then stop for a choice |
 | Design principles | A project principles file, or agreement to start from a general set | Propose a starting set |
 
-When the project already keeps a [design specification](../../artifacts/references/types/design-spec.md) or an [API specification](../../artifacts/references/types/api-spec.md), use it as the screen specifications or the data shapes rather than writing a parallel document.
+The prototype never keeps its own copy of the screen specifications or data shapes. A gap found while building goes back to the design documents, and the pages follow them once they change.
 
 Check consistency across the inputs: every journey step has a screen, every entity a screen uses exists in the data shapes, and every person or identifier a screen cites exists in the canon. Resolve mismatches before building.
 
-**Drafting a missing input.** Derive drafts from the journeys and from each other: data shapes from the journeys' nouns or an existing API, then canon records in those shapes, then screen states that use canon records. Mark each draft as proposed, list its assumptions at the top, and trace each screen, field and record to the journey step that needs it. Where the journeys leave a question open, list it rather than answering it. Send the user the drafts, the assumptions and the open questions in one round, and build nothing from a draft until they accept it.
+**Drafting the canon.** Build canon records in the exact form of the data shapes, so that every screen state in the specification has the records it shows. Mark the draft as proposed, list its assumptions at the top, and trace each record to the journey step and screen state that needs it. Where the journeys leave a question open, list it rather than answering it. Send the user the canon, the direction proposals and the starting principles with the open questions in one round, and build nothing from a draft until they accept it.
 
-**Choosing a visual direction.** When none is given, propose three directions that differ in substance, each grounded in the product's users, content and density rather than in a generic software look: named colours with roles, a type pair and why, shape and density, and the one memorable moment. Installed interface-design capability, when present, owns how to develop and compare them. The user picks one or combines parts; record the choice and what was rejected.
+**Choosing a visual direction.** When none is given, propose three directions that differ in substance, each grounded in the product's users, content and density rather than in a generic software look: named colours with roles, a type pair and why, shape and density, and the one memorable moment. Interface design expertise found by the design step's search, when there is some, guides how to develop and compare them. The user picks one or combines parts; record the choice and what was rejected.
 
 **Starting principles.** When the project has none, propose a short set the user can accept or change, for example: three levels of detail, with only what matters at a glance shown by default; one primary action per item; lists that scan, grouped under real headings with counts; no system vocabulary on user surfaces; quiet states that still say what was checked; copy taken from the specification, never improvised; one template per kind of screen, with optional features filling slots instead of adding screens; and prototype controls kept outside the product frame. Each principle gets a rule, a reason and a check.
 
@@ -46,11 +46,11 @@ Each page builder:
 - puts prototype controls (journey name, previous and next links, a state selector listing every specified state) outside the product frame, so the frame shows exactly what a user would see;
 - reports missing components, states, fixtures or copy instead of inventing them.
 
-Follow the [dispatch protocol](../../system/references/dispatch.md) for briefs and returns. Every brief names the goal, the quality bar, the files to read in order, the owned files and the report format, with absolute paths, because the builder has no other context.
+Follow the [dispatch protocol](../../system/references/dispatch.md) for briefs and returns. Every brief names the goal, the quality bar, the files to read in order, the owned files, the subjects of the [expertise search](../../system/references/composition.md#search-expertise-per-section) with the skills already found, and the report format, with absolute paths, because the builder has no other context. The builder runs the search in its own context and names what it loaded in its return.
 
 ## Critique every page from its screenshots
 
-Each builder works in rounds until the page meets its acceptance. A round: capture the first view and every specified state in light, dark and narrow widths with the project's browser runner (for example Playwright, setting the colour scheme and a theme parameter per capture so the result does not depend on the machine), open every image, list defects against the specification, the principles and measured contrast, repair, and capture again. One round rarely suffices; expect several. Installed interface-design capability, when present, owns the detail of rendered checks and visual review. Two further checks help a builder see its own page:
+Each builder works in rounds until the page meets its acceptance. A round: capture the first view and every specified state in light, dark and narrow widths with the project's browser runner (for example Playwright, setting the colour scheme and a theme parameter per capture so the result does not depend on the machine), open every image, list defects against the specification, the principles and measured contrast, repair, and capture again. One round rarely suffices; expect several. Interface design expertise found by the search, when there is some, guides the detail of rendered checks and visual review. Two further checks help a builder see its own page:
 
 - **Three-second test.** After a quick look at the first view, write down what the page is for and what to do next, then compare that with what the specification says a user should grasp.
 - **Weakest element.** Ask whether a strong product team would ship the page, name its weakest element and fix that.
@@ -75,7 +75,7 @@ A page builder who needs something new mid-build builds the rest of the page and
 
 ## Turn feedback into principles
 
-Show the user the entry page and how to reach each state, dark mode and narrow layouts. Collect feedback in their words. Turn each point into a numbered principle in the project's principles file: the rule, the feedback that produced it, and a check someone can run. Write it generally enough to cover pages the user has not seen yet, and show the user the wording. Then classify the change as above and rerun the affected critique loops.
+At the design step's [stop](../../system/references/transitions.md#ask-the-user-to-check-the-work), show the user the entry page, the record and how to reach each state, dark mode and narrow layouts. Collect feedback in their words. Turn each point into a numbered principle in the project's principles file: the rule, the feedback that produced it, and a check someone can run. Write it generally enough to cover pages the user has not seen yet, and show the user the wording. Then classify the change as above and rerun the affected critique loops.
 
 Two dials are often confused. A first round of feedback often says "too crowded"; the cure is levels of detail, where only what someone needs at a glance shows by default and the rest is one step away. Overcorrected, the next round says "too plain". Richness (structure drawn rather than described, recognisable logos and avatars, colour per kind of item, a sense of place in empty states, one memorable moment per surface) is a separate dial from the amount shown. Adjust them separately.
 

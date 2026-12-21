@@ -1,6 +1,6 @@
 # Prototype foundations
 
-Read when building or changing the design system of a [specified prototype](specified-prototype.md). It lists what the system needs so that page builders can compose every specified screen without styling anything themselves. Choices of palette, type and shape come from the product and its chosen direction; installed interface-design capability, when present, owns how to make them.
+Read when building or changing the design system of a [specified prototype](specified-prototype.md). It lists what the system needs so that page builders can compose every specified screen without styling anything themselves. Choices of palette, type and shape come from the product and its chosen direction; interface design expertise found by the design step's search, when there is some, guides how to make them.
 
 ## Files and ownership
 

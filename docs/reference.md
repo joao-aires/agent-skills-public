@@ -317,7 +317,7 @@ The overview counts the plugins and skills on each line from the manifests and t
 | [plan](../plugins/sdlc/skills/plan/SKILL.md) | sdlc | activity | planning | Plans delivery: milestones from the PRD, then readiness and tickets per milestone once its design is accepted |
 | [product-direction](../plugins/sdlc/skills/product-direction/SKILL.md) | sdlc | method | planning | Turns user problems and evidence into priorities, first slices and success measures |
 | [project-conventions](../plugins/sdlc/skills/project-conventions/SKILL.md) | sdlc | method | cross-phase | Repository structure, stack constraints, contributor docs, commands and checks |
-| [prototype](../plugins/sdlc/skills/prototype/SKILL.md) | sdlc | method | design | Method for prototyping: a clickable, multi-screen prototype of a product built from its journeys or PRD and screen specifications, on a shared design… |
+| [prototype](../plugins/sdlc/skills/prototype/SKILL.md) | sdlc | method | design | Builds a clickable prototype from journeys and screen specs on a design system built first, or a throwaway probe of one rule or layout |
 | [release](../plugins/sdlc/skills/release/SKILL.md) | sdlc | activity | deployment | Activity that prepares, reviews or verifies an application release or deployment, whether merge-triggered continuous deployment or an explicitly… |
 | [requirements-engineering](../plugins/sdlc/skills/requirements-engineering/SKILL.md) | sdlc | method | requirements | Eliciting and validating verifiable functional and quality requirements |
 | [research](../plugins/sdlc/skills/research/SKILL.md) | sdlc | method | cross-phase | Investigates a question against primary sources and returns traceable findings |
