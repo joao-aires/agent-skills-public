@@ -97,7 +97,7 @@ A skill that relies on another plugin's expertise ends with `## Composition`: on
 
 ## Keep guidance focused
 
-Each rule has one owner, and others link to it: request scope and project fit in `system`, repository foundations in `project-conventions`, worktrees and pull requests in `git-contributions`, verification evidence in `test`, domain methods in the specialist skill. Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts.
+Each rule has one owner, and others link to it: request scope and proportion in `system`, repository foundations in `project-conventions`, worktrees and pull requests in `git-contributions`, verification evidence in `test`, domain methods in the specialist skill. Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts.
 
 When revising a skill, start from the decision it helps make and the evidence that marks completion. State the desired behavior directly. Reserve strict sequences for real dependencies. There is no required template or target length. Judge each skill by five questions: can someone select it for the right work, perform the work, make a different choice when appropriate, find the detail they need, and judge the result?
 

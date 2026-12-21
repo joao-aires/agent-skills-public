@@ -4,7 +4,7 @@ The `sdlc` plugin is the default Conditor bundle. It takes a product from an inc
 
 ## Skills
 
-Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes, stopping points, transitions, [engagement state](skills/system/references/work-record.md#when-the-work-needs-an-engagement-state), delegation, composition and fallback, authority, the greenfield path, run review and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
+Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes with the greenfield path, stopping points and transitions, the [work record](skills/system/references/work-record.md) with its engagement state, handoff, composition and fallback, proportion, authority, delegation and dispatch, and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
 
 | Group | Activities |
 | --- | --- |
