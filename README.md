@@ -57,7 +57,7 @@ Then run `/sdlc:setup` once in your repository. [Installation](docs/installation
 
 ## First request
 
-Open your repository, start a new session and say what you want:
+Open your repository and switch the process on for it with `/letsgo`. It writes a small `.conditor.md` file, so throwaway scripts elsewhere stay quick and free of process. Then say what you want:
 
 ```text
 Users want to share a saved search with a colleague, read-only.
@@ -65,7 +65,7 @@ Users want to share a saved search with a colleague, read-only.
 
 A short session bootstrap sends the request to `intake`, which classifies it as a feature and opens its work record, an ECR under `docs/changes/`. The agent then updates the requirements and design, stopping for you to check each, and builds, tests and reviews the change before asking you again. Merging needs your go-ahead. [Usage](docs/usage.md) walks through eight scenarios.
 
-The work record shows where the work is and, step by step, which skills the agent consulted. To drive activities yourself, set `CONDITOR_BOOTSTRAP=off` and name one, such as `/sdlc:intake`; on clients without the bootstrap, start that way. [Installation](docs/installation.md#session-bootstrap) covers each client.
+The work record shows where the work is and, step by step, which skills the agent consulted. Without `/letsgo`, the agent works as usual and suggests it once the work looks meant to last. To drive activities yourself, set `CONDITOR_BOOTSTRAP=off` and name one, such as `/sdlc:intake`; on clients without the bootstrap, start that way. [Installation](docs/installation.md#session-bootstrap) covers each client.
 
 ## What you get and read more
 

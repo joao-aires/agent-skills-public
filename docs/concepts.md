@@ -81,7 +81,7 @@ People ask for outcomes, such as "fix this defect", not for phases. So the unit 
 | --- | --- | --- |
 | `activity` | A requested engagement and where it stops | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
 | `method` | Judgment that deepens an activity; the activity keeps the outcome | `software-architecture`, `requirements-engineering` |
-| `workflow` | An ordered procedure, usually asked for by name | `deliver`, `git-contributions`, `grill-me`, `retro` |
+| `workflow` | An ordered procedure, usually asked for by name | `letsgo`, `deliver`, `git-contributions`, `grill-me`, `retro` |
 | `system` | A shared model other skills read | `system`, `artifacts` |
 
 Lookup material is a reference file inside a skill. Skills load in three layers: the description is always loaded and is what the agent selects on, the body loads when the skill runs, and a reference loads only when the body's reading trigger applies.
@@ -132,7 +132,7 @@ The [work-types reference](../plugins/sdlc/skills/system/references/work-types.m
 
 Agents skip process when nothing reminds them of it, and forget where they were when a session ends. Two small mechanisms cover both.
 
-- **Every request enters at `intake`.** When the `sdlc` plugin is installed, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; Claude Code and OpenCode have been run with it, and the Pi and Cursor hooks follow those clients' documentation. Clients without a hook, such as Codex, start with `/intake`. [Installation](installation.md#session-bootstrap) covers the setup and the off switch.
+- **The process is opt-in, and then every request enters at `intake`.** A project is switched on when the user types `/letsgo`, which writes a `.conditor.md` file at its root, or in a parent folder that holds several repositories. A throwaway script elsewhere gets no process: the agent works as usual and suggests `/letsgo` once the work looks meant to last. In a switched-on folder, a short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. Claude Code, OpenCode, Pi and Cursor each get the same text through their own hook; Claude Code and OpenCode have been run with it, and the Pi and Cursor hooks follow those clients' documentation. Clients without a hook, such as Codex, start with `/intake`. [Installation](installation.md#session-bootstrap) covers the setup and the off switch.
 - **Every routed piece of work has one work record.** It is the work item itself: the ECR for a feature or improvement, the incident record for an incident, and an issue for an epic, a bug, a chore, a spike, a hotfix and each ticket. The documents the steps write, such as a PRD or a research report, are linked from it. The route's first step opens it in its home before any other work: `intake`, or `fix` for a hotfix and `run-incident-response` for an incident; without a tracker, its home is a folder such as `docs/issues/`, never the conversation. Its first two lines are the work's state and profile:
 
 ```text
