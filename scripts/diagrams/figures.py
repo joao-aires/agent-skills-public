@@ -997,6 +997,56 @@ def conditor_contrast(m):
     return d
 
 
+PROCESS_OUTCOMES = ROOT / 'evals/records/process-outcomes.json'
+
+
+def process_outcomes(m):
+    """Paired bars per outcome, without and with sdlc, both clients combined, from the trial record."""
+    data = json.loads(PROCESS_OUTCOMES.read_text())
+    clients = list(data['clients'])
+
+    def combined(variant, outcome):
+        counts = [data['results'][variant][c][outcome] for c in clients]
+        return sum(p for p, _ in counts), sum(t for _, t in counts)
+
+    rows = [(o['label'], ', '.join(o['cases']) if len(o['cases']) < len(data['requests']) else 'every request',
+             combined('without', o['id']), combined('with', o['id'])) for o in data['outcomes']]
+    route = data['route']['steps_reached']
+    steps = [sum(route[c][i] for c in clients) for i in (0, 1)]
+    runs = len(data['requests']) * data['runs_per_request'] * len(clients)
+    d = Diagram('process-outcomes', W, 0, 'Process outcomes with and without sdlc',
+                f'Paired bars for {len(rows)} outcomes, each the share of the {runs} trial runs it applies to, '
+                'without and with sdlc: ' + '; '.join(
+                    f'{label}: {round(100 * a / b)}% without and {round(100 * c / e)}% with'
+                    for label, _, (a, b), (c, e) in rows) + '.')
+    d.heading('Same requests, same models: what sdlc changes',
+              f'{len(data["requests"])} requests on a small TypeScript app, {data["runs_per_request"]} runs each '
+              f'on {" and ".join(data["clients"][c] for c in clients)}')
+    d.legend(L, 78, [('rff', 'Without sdlc (expertise plugins only)'), ('okf', 'With sdlc')])
+
+    x0, bar_w, label_w = 330, 390, 300
+    y, bar_h, gap, row_h = 112, 13, 4, 48
+    for label, cases, without, with_ in rows:
+        d.text(L, y + 14, label, 14, 'tx', 'start', 600, limit=label_w)
+        d.text(L, y + 32, cases, 13, 'mu', limit=label_w)
+        for k, ((passed, total), cls, tcls) in enumerate(((without, 'rff', 'rtx'), (with_, 'okf', 'okt'))):
+            by = y + 4 + k * (bar_h + gap)
+            share = passed / total
+            d.rect(x0, by, bar_w, bar_h, 'tlite', r=3, stroke=0)
+            if passed:
+                d.rect(x0, by, max(bar_w * share, 4), bar_h, cls, r=3, stroke=0)
+            d.text(x0 + bar_w + 10, by + 11, f'{round(100 * share)}%', 13, tcls, 'start', 700)
+            d.text(x0 + bar_w + 62, by + 11, f'{passed}/{total}', 13, 'mu')
+        y += row_h
+    note = (f'With sdlc ({data["sdlc_commit"]}), every run entered at intake and reached {steps[0]} of {steps[1]} '
+            'route steps. The grader looks for markers in files and transcripts, such as acceptance criteria, '
+            'decision headings, test files and review delegates; it does not judge their quality.')
+    y += 14
+    d.lines(L, y, wrap(note, 13, R - L), 13, 'mu', step=18)
+    d.h = int(y + 18 * len(wrap(note, 13, R - L)) + 4)
+    return d
+
+
 def lifecycle_ring(m):
     """The work-type cycle condensed: four example work types, each phase's main document, ? gates."""
     data = m.work_types()
@@ -1250,6 +1300,7 @@ def deliver_milestone(m):
 FIGURES = {
     'conditor-contrast': conditor_contrast,
     'lifecycle-ring': lifecycle_ring,
+    'process-outcomes': process_outcomes,
     'conditor-overview': conditor_overview,
     'lifecycle-threads': lifecycle_threads,
     'strategy-cycle': strategy_cycle,
