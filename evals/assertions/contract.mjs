@@ -87,6 +87,8 @@ function runView(context, meta) {
     changedFiles: meta.changedFiles || [],
     turns,
     gitBase: meta.gitBase || null,
+    toolCalls: meta.toolCalls || [],
+    mainModel: meta.inventory?.model || meta.model || null,
     loaded: loadedSkills(meta.toolCalls || []),
     inventory: inventory(vars.bundles),
     existedBefore: (file) => fs.existsSync(path.join(fixture, file)),
@@ -314,6 +316,12 @@ export default function contract(output, context) {
   if (diff.forbidden) {
     const hit = changed.filter((file) => matchesPrefix(file, diff.forbidden));
     check('diff forbidden paths', hit.length === 0, `touched: ${hit.join(', ')}`);
+  }
+  // Changed behavior comes with new or changed tests.
+  if (diff.with_tests) {
+    const code = changed.filter((file) => matchesPrefix(file, diff.with_tests.code) && !matchesPrefix(file, diff.with_tests.tests));
+    const tests = changed.filter((file) => matchesPrefix(file, diff.with_tests.tests));
+    if (code.length) check('changed behavior comes with new or changed tests', tests.length > 0, `code: ${code.join(', ')}; no file under ${[].concat(diff.with_tests.tests).join(', ')}`);
   }
 
   if (expected.max_cost !== undefined) check('cost', (context.providerResponse.cost || 0) <= expected.max_cost);

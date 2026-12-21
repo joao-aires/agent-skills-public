@@ -148,14 +148,14 @@
       "default_risk_tier": "R0",
       "route": [
         {"activity": "intake", "depth": "light", "does": "set the question and time box"},
-        {"activity": "analyze", "depth": "light", "does": "question and options"},
-        {"activity": "design", "depth": "full", "does": "always an ADR, plus a design section or prototype when the answer needs one"}
+        {"activity": "analyze", "depth": "light", "does": "question, options and the evidence from primary sources"},
+        {"activity": "design", "depth": "full", "does": "always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one"}
       ],
-      "returns_to": {"activity": "intake", "with": "the ADR and the new work items it implies; nothing ships"},
+      "returns_to": {"activity": "intake", "with": "the research report, the ADR and the new work items it implies, without being asked; nothing ships"},
       "records": [
         {"artifact": "adr", "action": "create", "note": "always"},
         {"artifact": "sdd", "action": "update", "note": "a design section, when the answer changes the design"},
-        {"artifact": "research-report", "action": "create", "note": "or a prototype, when the question needs one"},
+        {"artifact": "research-report", "action": "create", "note": "always: the question, sources and findings"},
         {"artifact": "issue", "action": "create", "note": "the new work items, always"}
       ]
     },

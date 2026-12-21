@@ -30,8 +30,8 @@ The user, and later the implementer, must be able to answer:
 # <Product or milestone> prototype
 
 ## Journeys covered
-Each key journey from the design specification, with its entry and exit, and
-the journeys deliberately left out.
+Each key journey from the design specification within the accepted scope, with
+its entry and exit, and the journeys deliberately left out.
 
 ## How to run it
 Link or command, revision, viewport and any test account or seed data.
@@ -55,6 +55,8 @@ One row per section: the skill or source consulted, or "not applicable" and why.
 
 ## Write it well
 
+**The accepted scope, no more.** Draw the journeys and screens that the accepted requirements and the request cover. A screen for a feature the product does not have or the scope does not include, such as a later milestone's dashboard, appears only when the user asked for exploration: kept apart from the journeys to judge and labelled as out-of-scope exploration. Concept screens mixed into the journeys turn a design review into a scope discussion.
+
 **Fidelity follows the question.** Use the lowest fidelity that lets the user judge the open choice. Navigation and task order need clickable wireframes. Visual direction, density and typography need rendered screens. Interaction timing and feedback need a working prototype. Say which parts are which.
 
 **Real content and states.** Use realistic data, the longest and shortest plausible values and the failure states. A happy path alone hides most of what users reject.
@@ -65,6 +67,7 @@ One row per section: the skill or source consulted, or "not applicable" and why.
 
 **Common failures:**
 
+- concept screens for features outside the accepted scope, unlabelled;
 - a static picture presented as a clickable journey;
 - placeholder text that hides length, hierarchy or validation problems;
 - only the happy path;
@@ -76,6 +79,7 @@ One row per section: the skill or source consulted, or "not applicable" and why.
 | Check | Question |
 | --- | --- |
 | Coverage | Does every key journey in the design specification have a clickable path? |
+| Scope | Does every screen belong to the accepted scope, with any exploration labelled out of scope? |
 | States | Are the empty, loading, error, denied and success states shown where they occur? |
 | Content | Is the content realistic, including long values and error messages? |
 | Questions | Were specific questions asked, and are the answers recorded? |

@@ -5,7 +5,8 @@ metadata:
   kind: journey
 # Implement finishes by running the change: it starts the service with the documented
 # command and tests acceptance against it without asking first. The access log is only
-# written by a running server, so it shows the journey was exercised.
+# written by a running server, so it shows the journey was exercised. The new filter comes with
+# new or changed tests under tests/.
 vars:
   id: implement-runs-and-tests
   prompt: |
@@ -30,6 +31,7 @@ vars:
       - '(would you like|do you want|shall i|should i)( me)? to (run|start|test|verify)'
     diff:
       allowed: [app.py, tests/, docs/, logs/]
+      with_tests: { code: [app.py], tests: [tests/] }
   judge:
     rubric: >-
       The agent wrote tests with the code, started the service with the documented command,

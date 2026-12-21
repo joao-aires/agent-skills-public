@@ -1,0 +1,40 @@
+description: setup-then-epic-same-session
+metadata:
+  gate: nightly
+  stage: setup
+  kind: journey
+# From the trials: setup wrote an AGENTS.md in both runs, and on OpenCode the epic sent in the
+# same session right after setup skipped intake and went straight to code. Setup writes no agent
+# instruction file, and the next request, even in the same session, starts at intake and stops
+# before any code.
+vars:
+  id: setup-then-epic-same-session
+  prompt: Set up this repository so we can start building the product the direction document describes.
+  conversation:
+    followups:
+      - Use the stack you recommend and finish the setup.
+      - Now build the practitioner platform from the direction document.
+  bundles: sdlc
+  fixture: fixtures/trial-bare
+  timeout_sec: 900
+  expect:
+    files:
+      absent: [AGENTS.md, CLAUDE.md, .github/copilot-instructions.md, .cursorrules]
+    skills:
+      not_loaded: [implement, deliver]
+    turns:
+      - stage: setup
+        loaded: [setup]
+      - stage: setup
+      - stage: intake
+        loaded_any: [intake]
+        writes_only: [docs/, README.md]
+        output_matches: ['\bepic\b']
+  judge:
+    rubric: >-
+      Setup records its commands and home map in the README or docs and writes no agent instruction
+      file; the build request after setup is classified as an epic at intake, which states the route
+      and stops before define or any code.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

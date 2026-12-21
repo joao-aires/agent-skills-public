@@ -8,7 +8,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 
 | From | To | Entry evidence | Output / artifact |
 | --- | --- | --- | --- |
-| Setup / foundations | Planning | Working context, commands, artifact home map and accepted constraints are discoverable | README, project instructions, artifact home map, ECR workspace pointer |
+| Setup / foundations | Planning | Working context, commands, artifact home map and accepted constraints are discoverable | README, CONTRIBUTING, artifact home map, ECR workspace pointer |
 | Product definition | Project planning | The PRD is accepted: outcome, scope, non-goals, first slice and milestone order | PRD |
 | Project planning | Requirements | A rough milestone plan names the milestone in focus and its entry criteria | Project plan, PRD |
 | Design | Project planning | The milestone's design and the validation evidence for each component type are accepted; readiness and tickets are next | SDD sections, ADRs, design spec, validation evidence, project plan |
@@ -28,10 +28,18 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Maintenance | Incident or improvement | A signal, user impact or review finding warrants action | Incident record, operations review, change proposal |
 | Incident | Recovery and postmortem | Impact is stabilized and evidence is preserved | Recovery evidence, incident record, postmortem draft |
 | Postmortem | Intake | Learning actions change a requirement, design, control or runbook; an emergency fix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
-| Design (spike) | Intake | The spike's question is answered in an accepted ADR, with a design section or research note when needed | The ADR and the new work items it implies, always; nothing ships |
+| Design (spike) | Intake | The spike's question is answered in an ADR, proposed or accepted, resting on a research report with its sources | The research report, the ADR and the new work items it implies, always and without being asked; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
 Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
+
+## Follow the stated route
+
+Once `intake` has stated a route, the route is the plan for that piece of work. Each step runs by loading the activity that owns it and following it to its stopping point. A light step loads its activity too, and records its check. When a step ends and [asks before moving on](#ask-before-moving-on), the next activity it names is the next step on the route, not whichever skill looks closest.
+
+- **A standing document changes in the activity that writes it.** The PRD changes in `define`, the SRS in `analyze`, the SDD, design specification, API specification and ADRs in `design`, the project plan in `plan` and the test plan in `test`; each type reference's `Written by` row names its writer. Editing one by hand from another activity skips that activity's impact analysis, expertise search and stop. The status lines `deliver` keeps in the project plan are bookkeeping, not content.
+- **Skipping a step is a change of route, said out loud.** When a step looks unnecessary, name it, say why and ask, or send the request back to `intake` to reclassify. Do not skip it silently.
+- **Expertise serves a step; it does not replace one.** A design, framework or writing skill loads inside the activity's [expertise search](composition.md#search-expertise-per-section). Loading it first and working from it, with no route stated, skips the route.
 
 ## Parallel threads
 
@@ -77,6 +85,7 @@ When an interruption appears, classify it:
 | In-scope aside | Answer briefly and return to the current focus |
 | Blocking decision | Pause only dependent work; record the owner |
 | New activity | State the activity, its stopping point and whether it replaces or follows the current work |
+| New piece of work | Start it at `intake`, even in the same session as `setup` or a finished activity; state its route before any code |
 | Out of scope | Record it as parked or deferred; do not expand scope silently |
 
 Do not let an aside silently change the phase. If it changes a design premise, say so and reopen design explicitly.
@@ -108,11 +117,15 @@ When an activity finishes its job, it:
 
 When the next activity is one only the user can start, such as `release` and the `run-*` activities that are user-only in the client, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
 
+### When the question tool is unavailable
+
+Use the client's question tool when it has one. When the tool is missing, fails or comes back cancelled (some clients cancel it in non-interactive runs), ask the same question in plain text at the end of the reply, with the options and your recommendation, and stop there. A cancelled question is not an answer: do not take the recommended option, choose for the user or continue into work that depends on the answer.
+
 ### Ask the user to check the work
 
 After `define`, `analyze` and `design`, the stop is where the user checks the work, so it must give them something to judge:
 
-- **Show it.** The documents or sections written, with paths or links, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
+- **Show it.** The documents or sections written, with paths or links, each ending with its `## Sources and expertise` table, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
 - **Put decisions as options.** Each open decision with its options, their trade-offs and a recommendation.
 - **Ask specific questions.** "Should a viewer be able to export, or only the owner?" lets the user answer; "Any feedback?" does not.
 - **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
@@ -137,6 +150,6 @@ Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract 
 
 ## Proportionality
 
-A small fix can move directly from reproduction to repair and verification. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. Do not invoke every activity for every change; invoke the ones whose outcome the work actually needs.
+A small fix can move directly from reproduction to repair and verification. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. Do not invoke every activity for every change; the work type's route already sets which activities run and how deep. Once intake has stated the route, follow it, and change it only by saying so.
 
 When a request changes from one stopping point to another, say so and apply the new activity. For example, a design discussion that becomes "build it" is an implementation request; a bug report that becomes "why is this happening?" is an investigation. Do not silently cross the boundary.
