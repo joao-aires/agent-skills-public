@@ -6,6 +6,14 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Added
 
+- A specified prototype in `prototype`, `sdlc` 3.3.0: a clickable, multi-screen prototype built from the journeys and the design documents, for review and hand-off. It runs inside `design` after `intake` has stated the route, as the method that builds a frontend's [prototype evidence](plugins/sdlc/skills/artifacts/references/types/prototype.md). It is not a route step.
+  - **Inputs before markup.** Journeys or a PRD are required, and a gap goes back to `define` or `analyze`. Screen specifications and data shapes are `design`'s documents (the design specification and the API specification or data model), so missing ones go back to the design step rather than being drafted inside the prototype. A data canon and starting principles are drafted for review, and a missing visual direction gets three proposals.
+  - **Order of work.** One owner builds the design system first, pages follow in parallel with owned files, each page is critiqued from screenshots over several rounds, and fresh reviewers rank findings. Every later change goes to the design system first, and feedback becomes numbered principles.
+  - **Drift check.** [`scripts/drift_check.py`](plugins/sdlc/skills/prototype/scripts/drift_check.py) reports pages that bypass the design system: colours written in pages (hex, colour functions including `color-mix()`, named colours), page rules and style attributes that change how a design-system class looks, stylesheets linked from outside the design system's folder and inline records. A `drift-ok` comment inside a rule or on the line above it records an exception, and the docstring lists what the check cannot see.
+  - **One contract.** The prototype type reference stays the only definition. Its standard is a first slice (the design system and the key journeys of the accepted scope), its default home `prototypes/<milestone>/` has a row in [artifact homes](plugins/sdlc/skills/artifacts/references/homes.md), and its feedback section records the principle each point became. The method writes that record as its completion evidence.
+  - The two probe references become one short [probes](plugins/sdlc/skills/prototype/references/probes.md) reference, and the description covers both shapes. Expertise comes from the design step's search, and the method declares it in `## Composition` without naming skills.
+  - `interface-design` in `frontend-development` 0.8.3 points to installed prototyping expertise for a prototype's change flow instead of restating it.
+  - Evals: nightly cases `prototype-change-design-system-first`, a conversation on the new `specified-prototype` fixture that starts at `intake`, and `prototype-no-journeys-stops`, which stops at intake's epic route with nothing built. `sources_except` keeps the principles file and design-system conventions out of the sources check in these and the two design trial cases.
 - An *At a glance* block at the top of every activity, in `sdlc` 3.2.0, `strategy` 0.5.3 and `visualization` 0.1.7: **First** (usually the expertise search with the activity's own subjects), **Produces**, **Stops at** and **Next**. [Transitions](plugins/sdlc/skills/system/references/transitions.md#at-a-glance-each-activitys-entry-and-exit) owns the shape; `python scripts/validate_plugins.py` checks that every activity opens with it and that **Next** names every activity that follows it on a work-type route. `fix`, `review`, `plan` and `release` gain an expertise search; `plan` names `deliver` as the way to build tickets; a spike's `design` ends the route. In a lifecycle trial, agents often did a step's work without loading its skill, skipped its expertise and built after `plan` or a spike; the block puts each step's start and end where the agent reads first.
 - Route discipline in `sdlc` 3.2.0, from lifecycle trials on Claude Code (Haiku) and OpenCode:
   - **The work record is the work item.** The ECR for a feature or improvement, the incident record for an incident, and an issue for an epic, bug, chore, spike, hotfix or ticket (`work_record` in `work-types.json`). The route's first step opens it in its home, a repository folder such as `docs/issues/` when there is no tracker: `intake`, or `fix` for a hotfix and `run-incident-response` for an incident. The PRD, project plan and research report are linked from it by the activities that write them. The project-level `docs/engagement-state.md` is gone; an epic's focus lives in its issue.
@@ -134,6 +142,19 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### sdlc 3.3.0
+
+##### Prototype references merged
+
+`sdlc` 3.3.0 renames no skill. The `prototype` references were reorganized; update private links and saved prompts that name the old paths:
+
+| Old path | New home |
+| --- | --- |
+| `prototype/references/logic-probe.md` | [`prototype/references/probes.md`](plugins/sdlc/skills/prototype/references/probes.md#logic-probe-does-the-rule-hold-up), "Logic probe" |
+| `prototype/references/ui-probe.md` | [`prototype/references/probes.md`](plugins/sdlc/skills/prototype/references/probes.md#layout-probe-which-structure-works-for-this-page), "Layout probe" |
+
+A prototype that a project keeps under its own folder stays there; new ones default to `prototypes/<milestone>/`. A specified prototype's screen specifications and data shapes live in the design specification and the API specification or data model, not in the prototype folder.
 
 #### sdlc 3.2.0
 

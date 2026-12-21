@@ -84,7 +84,7 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed in the Conditor restructure (`sdlc` 2.0.0). |
 | diagnosing-bugs | Keep | Reproduction, hypothesis tests, regression evidence and cleanup. |
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
-| prototype | Replace with local method | Now a specified prototype built from journeys and screen specifications on a design system built first, plus short logic and layout probes; composes with interface design and UX writing by capability. |
+| prototype | Replace with local method | A specified prototype, built inside `design` from the journeys and design documents on a design system built first, plus short logic and layout probes; interface design and UX writing expertise comes from the expertise search. |
 | codebase-design | Keep | Module/interface design technique; project vocabulary takes precedence over its terminology preferences. |
 | Architecture scan | Integrate into `run-quality-review` | The scan becomes an optional reference; no HTML/CDN/interview requirement. |
 | retro | Replace with local method | Keeps session learning but drops foreign repository and reviewer-agent assumptions. |
