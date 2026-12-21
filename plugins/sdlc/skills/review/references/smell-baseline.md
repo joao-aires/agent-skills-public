@@ -20,7 +20,7 @@ Use this list on the standards axis of a review when the repository documents li
 | Middle man | A class or function that mostly delegates onward | Remove it and call the real target |
 | Refused bequest | A subclass or implementer that ignores most of what it inherits | Replace inheritance with composition |
 
-Speculative generality also connects to [minimal change](../../system/references/minimal-change.md): code the requirements do not need is a finding even when it is well written.
+Speculative generality also connects to [minimal change](../../system/references/proportion.md#add-the-least-solution): code the requirements do not need is a finding even when it is well written.
 
 ## Attribution
 

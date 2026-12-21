@@ -41,9 +41,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Know how a session enters the activities, or turn that off to start activities by hand | [Session bootstrap](references/session-bootstrap.md) |
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
 | Start a new product from an idea | [Greenfield foundation path](references/greenfield.md) |
-| Keep the work proportionate to the project | [Project fit](references/project-fit.md) |
-| Decide how much solution to add | [Minimal change](references/minimal-change.md) |
-| Record a deliberate shortcut and when to revisit it | [Deferral ledger](references/deferral-ledger.md) |
+| Scale the work to the project, decide how much solution to add, or record a deliberate shortcut | [Proportion](references/proportion.md) |
 | Understand an artifact type, home or contract | [artifacts](../artifacts/SKILL.md) |
 | Persist a coordination artifact | [Coordination storage](../artifacts/references/storage/coordination.md) |
 
@@ -95,4 +93,4 @@ Keep everything a task creates — data, logs, build output, test artifacts — 
 
 Explicit-only upstream workflows remain explicit. Selecting a supporting discipline does not start a full lifecycle. Read [authority](references/authority.md) for unattended execution, consequential findings and working boundaries.
 
-Use [composition](references/composition.md) to search expertise for each section, write a skill's `## Composition` section and preserve the outcome when a specialist is absent. Use [project fit](references/project-fit.md) to scale the work to the project and the requested change. The entry point and [Git contributions](../git-contributions/SKILL.md) own authorized publishing; the artifact system owns contracts, quality and assurance.
+Use [composition](references/composition.md) to search expertise for each section, write a skill's `## Composition` section and preserve the outcome when a specialist is absent. Use [proportion](references/proportion.md) to scale the work to the project and the requested change. The entry point and [Git contributions](../git-contributions/SKILL.md) own authorized publishing; the artifact system owns contracts, quality and assurance.

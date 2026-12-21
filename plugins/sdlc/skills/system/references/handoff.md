@@ -110,6 +110,4 @@ The reviewer must know impact, response, recovery evidence and what remains unkn
 - Keep one authority per concern; do not create a second copy because a handoff is convenient.
 - When a handoff changes, reopen the dependent decision rather than silently updating a summary.
 
-## Proportionality
-
-A small fix may hand off in one paragraph with a revision and a test result. A boundary-changing design needs a decision, linked artifacts, a seam and validation evidence. The test is whether the next reader can act, not whether a handoff template was filled.
+A small fix hands off in far less than a boundary-changing design; [proportion](proportion.md#scale-the-activity-to-the-project) says how much each needs.

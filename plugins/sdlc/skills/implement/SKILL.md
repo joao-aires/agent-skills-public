@@ -33,11 +33,11 @@ Read the accepted requirements, design, affected code, tests and project command
 
 Read the planned verification with the acceptance cases: which tests, at which level, through which journeys, with which data and environments. When a change that needs more than a unit test arrives without that plan, draft it with [test design](../test/references/test-design.md) and record it before writing code.
 
-State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/deferral-ledger.md).
+State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/proportion.md#record-a-deliberate-shortcut).
 
 ## Work in verifiable increments
 
-Before adding code, apply the [minimal-change ladder](../system/references/minimal-change.md).
+Before adding code, apply the [minimal-change ladder](../system/references/proportion.md#add-the-least-solution).
 
 1. **Build one behavior at a time.** Keep the change inside the accepted scope and the repository's existing structure and conventions.
 2. **Write the tests with the code.** Add the planned tests for the behavior in the same increment, at the narrowest faithful seam. Prefer a focused test, command or request over a broad end-to-end run when the narrower check proves the claim; add integration or journey tests where the plan crosses a boundary.

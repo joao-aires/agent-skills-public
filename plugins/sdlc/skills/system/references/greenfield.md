@@ -8,7 +8,7 @@ Use this path when a new product starts from an idea, with no code and few docum
 - **Just in time, per milestone.** Write the sections the next milestone depends on, not the whole set up front. A section no milestone needs yet stays a heading with "not yet needed" and the milestone that will need it.
 - **ECRs start with the first buildable slice.** Before that, decisions live in the standing documents and ADRs. Each change after that has an ECR that points at SRS IDs and design sections and updates the standing documents it affects.
 - **No topic documents.** A topic that comes up, such as a permission model, an ontology or an integration, goes into the standard document the [routing table](../../artifacts/references/catalog.md#topic-to-document-routing) names.
-- **Scale the depth.** A personal tool needs a short purpose and constraints note, not a business plan. Use [project fit](project-fit.md).
+- **Scale the depth.** A personal tool needs a short purpose and constraints note, not a business plan. Use [project fit](proportion.md).
 
 ## The path
 

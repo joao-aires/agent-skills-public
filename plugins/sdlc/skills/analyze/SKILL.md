@@ -62,7 +62,7 @@ Resolve implementation facts from the repository. Ask the user only about choice
 
 ## Write the requirements
 
-Use [minimal change](../system/references/minimal-change.md) to prefer existing behavior over new surface. Write requirements another contributor could implement without the conversation:
+Use [minimal change](../system/references/proportion.md#add-the-least-solution) to prefer existing behavior over new surface. Write requirements another contributor could implement without the conversation:
 
 - the action, the conditions in which it is available, and the visible or stored result;
 - what happens when the action is denied, cannot finish or is repeated, where that changes the promise;

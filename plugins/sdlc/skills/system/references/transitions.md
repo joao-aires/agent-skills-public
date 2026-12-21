@@ -89,8 +89,6 @@ Each route activity has one stop kind, set in [`work-types.json`](work-types.jso
 
 **A go-ahead covers what has been shown.** "Go ahead with your recommendations" accepts the output in front of the user and the next step it names. It does not accept a later `check` stop in advance: that step still shows its output and waits, because the user cannot accept what they have not seen. Under a standing go-ahead, `ask` and `continue` steps may carry on, each still loading its own skill.
 
-## Proportionality
+## When the request changes
 
-A small fix can move directly from reproduction to repair and verification. A new product needs enough outcome, feasibility, requirements and design evidence before irreversible commitments. Do not invoke every activity for every change; the work type's route already sets which activities run and how deep. Once intake has stated the route, follow it, and change it only by saying so.
-
-When a request changes from one stopping point to another, say so and apply the new activity. For example, a design discussion that becomes "build it" is an implementation request; a bug report that becomes "why is this happening?" is an investigation. Do not silently cross the boundary.
+When a request changes from one stopping point to another, say so and apply the new activity. For example, a design discussion that becomes "build it" is an implementation request; a bug report that becomes "why is this happening?" is an investigation. Do not silently cross the boundary. [Proportion](proportion.md) covers how deep each step goes.

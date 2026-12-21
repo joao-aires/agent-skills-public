@@ -38,7 +38,7 @@ Use the conversation, accepted strategy and product direction, repository facts 
 
 - **Problem and audience.** The intended users, their job and current workaround, and what is missing. Separate observed facts from demand or revenue hypotheses. Use [product-direction](../product-direction/SKILL.md) for priorities, first slices and success measures.
 - **Outcome and success signal.** What changes for the user when it works, and how that will be recognized.
-- **Scope and first slice.** What is in, what is explicitly out, and the smallest slice that is useful on its own. Use [minimal change](../system/references/minimal-change.md) before adding scope.
+- **Scope and first slice.** What is in, what is explicitly out, and the smallest slice that is useful on its own. Use [minimal change](../system/references/proportion.md#add-the-least-solution) before adding scope.
 - **Feasibility.** Engineering takes part in the decision, not after it: constraints, dependencies and consequential claims such as licensing, pricing, platform or protocol. Verify the claims that could change the decision with [research](../research/SKILL.md). When feasibility depends on a question only evidence can answer, propose a time-boxed spike and keep the dependent commitment open.
 - **Order of milestones.** The outcomes in the order they should be delivered, first slice first. `plan` turns them into the milestone plan; define names the order and the reason for it.
 
