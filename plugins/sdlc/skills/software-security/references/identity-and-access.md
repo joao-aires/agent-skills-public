@@ -31,7 +31,28 @@ Separate browser, native, service and delegated-agent clients; their credential 
 
 Compare required recovery, MFA/passkeys, enterprise federation and provisioning, data location, cost and operating capability across the candidates. Reuse mature protocol and cryptographic implementations. A provider feature or starter is not evidence that the complete application boundary is protected.
 
-Read [identity and access pattern selection](patterns-and-selection.md) for client/authority matching and candidate implementation families.
+### Match the client and authority
+
+| Situation | Compare | Questions that change the choice |
+| --- | --- | --- |
+| Server-backed browser application | Opaque server sessions; federation with an application session | Cookie scope, CSRF/origin protections, session fixation/rotation, server-side revocation and cache staleness |
+| Browser SPA or native client | Current OAuth/OIDC client guidance; browser backend mediation where suitable | Public-client secrets, PKCE, redirect binding, token exposure/storage, refresh and logout; native external user-agent and deep-link ownership |
+| Enterprise users | OIDC/SAML federation and provisioning where required | Identity-provider ownership, organization mapping, joiner/mover/leaver lifecycle, SSO enforcement, break-glass and purchased edition |
+| Services and automation | Workload identities, short-lived tokens, client credentials or scoped API keys | Issuer/audience, credential owner, least privilege, rotation, environment separation and delegation |
+| User-delegated tools/agents | Resource-scoped delegated authority | Consent/scope, confused-deputy prevention, per-action resource checks and durable audit context |
+| Collaboration and sharing | RBAC, ABAC, relationship-based permissions | Domain relationships, role explosion, contextual rules, consistency and centralized policy cost |
+
+### Compare implementation families
+
+Check actual versions and editions; these examples are starting points for comparison, not installed dependencies or endorsements for every project.
+
+- Existing framework-native accounts/sessions are often sufficient when their lifecycle and security support meet the need. For Django, inspect [django-allauth](https://docs.allauth.org/en/latest/); for compatible TypeScript applications, inspect [Better Auth](https://better-auth.com/docs). Check the selected adapter, plugins, edition and application authorization separately.
+- A standards-based broker such as [Keycloak](https://www.keycloak.org/securing-apps/overview) can centralize federation and identity administration across stacks. Evaluate hosting, upgrades, recovery, protocol/client configuration and organizational mapping.
+- Composable identity services such as [Ory Kratos](https://www.ory.com/docs/kratos/self-service) provide identity/account flows; that component alone is not an OAuth/OIDC authorization server. Establish which additional components and responsibilities the architecture actually needs.
+- A relationship authorization service such as [OpenFGA](https://openfga.dev/docs/authorization-concepts) can express resource sharing and inherited relationships. It complements authentication; model tests, policy versioning, relationship updates, consistency and fail behavior remain application decisions.
+- A managed service can reduce some operating work while adding pricing, data handling, service availability, export/migration and contractual constraints. Verify actual required capabilities and editions from primary sources before selection.
+
+Choose by project requirements and supported versions, not a universal preferred vendor. Preserve an adequate accepted solution. Seek technical implementation expertise by capability; missing a matching specialist does not require installing one or weakening verification.
 
 ## Federation and account linking
 
@@ -110,5 +131,7 @@ Authority changes in more places than the next sign-in: membership removal, role
 - Role, membership and entitlement changes against existing sessions and caches.
 - Service credential rotation, provider key rotation and provider outage behavior.
 - Replay of a used token, code or invitation, and a repeated request after an uncertain result.
+
+For the mechanics, consult [OWASP authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) and [WebAuthn](https://www.w3.org/TR/webauthn-3/) on login, recovery and factors, and [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) on resource authority. Check recommendation status and actual platform support. For a selected implementation, also review maintenance, advisories, licensing, editions and interoperability.
 
 Record the authority and lifecycle contract, the accepted revocation window and the evidence actually observed. Leave unresolved identity choices — enterprise requirements, recovery policy, provider selection — with the owner who can decide them.

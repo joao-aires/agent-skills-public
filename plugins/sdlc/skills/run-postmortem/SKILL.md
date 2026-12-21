@@ -30,8 +30,8 @@ For writing the artifact this activity produces, read [postmortem reference](../
 
 ## Choose the mode
 
-- **Facilitation:** build the timeline and evidence ledger, interview only where a gap matters, and draft the review. Read [facilitation](references/facilitation.md) and the [facilitation guide](references/facilitation-guide.md). For proxy/security or detection-gap incidents, use the [worked review](references/proxy-security-review.md) when useful.
-- **Follow-up:** turn the supported failure pathway into actions, owners and verification criteria, then track implementation and effect. Read [follow-up](references/followup.md) and the [follow-up guide](references/followup-guide.md).
+- **Facilitation:** build the timeline and evidence ledger, interview only where a gap matters, and draft the review. Read [facilitation](references/facilitation.md). For proxy/security or detection-gap incidents, use the [worked review](references/proxy-security-review.md) when useful.
+- **Follow-up:** turn the supported failure pathway into actions, owners and verification criteria, then track implementation and effect. Read [follow-up](references/followup.md).
 - **Recurring review:** compare incident histories, action states, overdue controls and recurring patterns. Do not auto-close an action from a ticket status.
 
 ## Working rules
