@@ -1247,10 +1247,73 @@ def deliver_milestone(m):
     return d
 
 
+def opt_in(m):
+    d = Diagram('opt-in', W, 388, 'The process is opt-in: switch a project on with /letsgo',
+                'Three columns. Not switched on: the agent works as usual, expertise skills still load, a named '
+                'activity still runs, and it suggests /letsgo once when the work looks meant to last. /letsgo, '
+                'which only you start, asks the scope and where work records go, writes .conditor.md and hands '
+                'the work to intake. Switched on: every request starts at intake and follows its route, with a '
+                'work record, stops that ask and an expertise search at each step. Below, a folder named work '
+                'holds a .conditor.md that switches on the repositories under it, one subfolder has a file that '
+                'says process: off, and a sketches folder with no file is not switched on.')
+    d.text(20, 26, 'The process is opt-in. You switch a project on with /letsgo.', 16, 'tx', 'start', 700)
+    top, h = 76, 184
+    for x, label in ((20, 'Not switched on'), (330, 'Only you start it'), (568, 'Switched on')):
+        d.text(x, 62, label, 13.5, 'mu', 'start', 700)
+
+    # not switched on: the agent works as usual
+    d.rect(20, top, 284, h, 'card', r=12, stroke=1.2)
+    d.text(36, top + 30, 'The agent works as usual', 14, 'tx', 'start', 700)
+    d.lines(36, top + 56, ['expertise skills still load', 'a named activity still runs'], 13, 'mu', step=20)
+    ask_stop(d, 45, top + 124)
+    d.text(62, top + 128, 'suggests /letsgo once,', 13, 'askt', 'start', 700)
+    d.text(62, top + 148, 'when the work looks meant to last', 13, 'mu', limit=304 - 62)
+
+    # /letsgo
+    cx = 436
+    d.line([(304, top + h / 2), (560, top + h / 2)], 'ln', width=2)
+    w = text_width('/letsgo', 15, 700) + 28
+    d.rect(cx - w / 2, top + h / 2 - 17, w, 34, 'wf', r=8, stroke=1.6)
+    d.text(cx, top + h / 2 + 5.5, '/letsgo', 15, 'tx', 'middle', 700)
+    ask_stop(d, 344, top + 22)
+    d.lines(360, top + 26, ['asks the scope and', 'where records go'], 13, 'tx', step=18)
+    d.lines(330, top + 140, ['writes .conditor.md,', 'hands the work to intake'], 13, 'tx', step=18)
+
+    # switched on: every request starts at intake
+    d.rect(560, top, 300, h, 'okbg', r=12, stroke=0)
+    d.text(576, top + 30, 'Every request starts at intake', 14, 'okt', 'start', 700)
+    rows = flow([(n, chip_class(m, n)) for n in ('intake', 'analyze', 'design', 'implement', 'test', 'review')],
+                268)
+    end = draw_flow(d, 576, top + 46, rows)
+    for k, label in enumerate(('a work record for every request', 'stops that ask before moving on',
+                               'an expertise search at each step')):
+        yy = end + 26 + k * 20
+        tick(d, 582, yy - 4, r=6)
+        d.text(594, yy + 1, label, 13, 'okt', 'start', 500, limit=R - 594)
+
+    # where the file sits decides what it covers
+    y = 300
+    d.text(20, y - 10, 'Where the file sits decides what it covers', 13.5, 'mu', 'start', 700)
+    d.rect(20, y, 560, 70, 'zact', r=10, stroke=1.4)
+    d.text(36, y + 28, 'work/', 14, 'tx', 'start', 700)
+    d.text(36, y + 50, '.conditor.md: process: on', 13, 'mu')
+    px = 212
+    for label in ('api/', 'web/'):
+        px += d.pill(px, y + 21, label, 'act', 13, 28) + 8
+    d.rect(366, y + 11, 200, 48, 'card', r=8, stroke=1.2)
+    d.text(380, y + 31, 'scratch/', 13.5, 'tx', 'start', 700)
+    d.text(380, y + 50, '.conditor.md: process: off', 13, 'mu', limit=566 - 380)
+    d.rect(600, y, 260, 70, 'gen', r=10, stroke=1.4)
+    d.text(616, y + 28, 'sketches/', 14, 'tx', 'start', 700)
+    d.text(616, y + 50, 'no file: not switched on', 13, 'mu')
+    return d
+
+
 FIGURES = {
     'conditor-contrast': conditor_contrast,
     'lifecycle-ring': lifecycle_ring,
     'conditor-overview': conditor_overview,
+    'opt-in': opt_in,
     'lifecycle-threads': lifecycle_threads,
     'strategy-cycle': strategy_cycle,
     'roles-lifecycle': roles_lifecycle,

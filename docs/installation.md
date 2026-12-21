@@ -60,7 +60,7 @@ The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state 
 - **Switched on.** `/letsgo` writes a `.conditor.md` file at the repository root, or in a parent folder to cover several repositories. In any folder under it, the agent starts software work with `intake` and follows the route it states, even for a small request.
 - **Not switched on.** The agent works without the activities, so a throwaway script or page stays quick. Expertise skills still load. When the work starts to look meant to last, the agent suggests `/letsgo` once and never writes the file itself.
 
-A named activity, such as `/fix`, runs either way. Questions and explanations don't go through `intake`. A `.conditor.md` that says `process: off` switches its folder off, including a subfolder under a switched-on parent; `/letsgo off` writes it. Commit the file so everyone working in the repository gets the same process.
+[Switch a project on](usage.md#switch-a-project-on) shows it step by step. A named activity, such as `/fix`, runs either way. Questions and explanations don't go through `intake`. A `.conditor.md` that says `process: off` switches its folder off, including a subfolder under a switched-on parent; `/letsgo off` writes it. Commit the file so everyone working in the repository gets the same process.
 
 | Client | How it arrives | Setup |
 | --- | --- | --- |
