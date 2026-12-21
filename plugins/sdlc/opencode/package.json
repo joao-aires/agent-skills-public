@@ -1,0 +1,6 @@
+{
+  "name": "conditor-sdlc-opencode",
+  "private": true,
+  "type": "module",
+  "main": "plugin.js"
+}
