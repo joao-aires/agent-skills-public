@@ -29,7 +29,7 @@ function switchedOn(): boolean {
 	for (;;) {
 		const file = resolve(dir, ".conditor.md");
 		try {
-			if (statSync(file).isFile()) return !/^\s*process:\s*off/im.test(readFileSync(file, "utf8"));
+			if (statSync(file).isFile()) return !/^[ \t]*process:[ \t]*off[ \t]*\r?$/im.test(readFileSync(file, "utf8"));
 		} catch { /* no marker here */ }
 		const up = dirname(dir);
 		if (up === dir) return false;
@@ -56,7 +56,8 @@ export default function conditorSession(pi: any) {
 			const message = { role: "user", content: [{ type: "text", text: body }], timestamp: Date.now() };
 			messages = [...messages.slice(0, at), message, ...messages.slice(at)];
 		}
-		// The short turn reminder goes at the end of this request only.
+		// The short turn reminder goes at the end of this request only, from the second
+		// message on: the count includes the block above.
 		const turn = on ? block("conditor-turn") : null;
 		const users = messages.filter((m) => (m as { role?: string }).role === "user").length;
 		if (turn && users > 2) messages = [...messages, { role: "user", content: [{ type: "text", text: turn }], timestamp: Date.now() }];

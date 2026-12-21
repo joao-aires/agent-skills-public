@@ -50,10 +50,11 @@ list_files() {
 
 list_files | awk '!seen[$0]++' | while IFS= read -r file; do
   awk -v file="$file" '
+    { sub(/\r$/, "") }
     NR == 1 && $0 != "---" { exit }
     NR > 1 && $0 == "---" { done = 1 }
     done { exit }
-    /^name:/ { sub(/^name:[ ]*/, ""); name = $0; key = ""; next }
+    /^name:/ { sub(/^name:[ ]*/, ""); gsub(/^["\047]|["\047][ ]*$/, ""); name = $0; key = ""; next }
     /^description:/ {
       sub(/^description:[ ]*/, ""); sub(/^[>|]-?[ ]*/, ""); desc = $0; key = "d"; next
     }
@@ -67,31 +68,36 @@ list_files | awk '!seen[$0]++' | while IFS= read -r file; do
     /^user-invocable:/ { key = "" ; next }
     /^[a-z-]+:/ { key = "" }
     END {
-      gsub(/\t/, " ", desc); gsub(/^"|"$/, "", desc)
+      gsub(/\t/, " ", desc); gsub(/^["\047]|["\047]$/, "", desc)
       if (name != "") printf "%s\t%s\t%s\t%s\t%s\n", name, file, desc, meta, user
     }
   ' "$file"
 done | awk -F '\t' -v query="$query" -v count="$count" '
   # Rank by the rarer words: a word most skills mention ("use", "user") counts little.
+  # A word matches a whole word; from four letters it also matches the start of one
+  # ("postgres" finds "postgresql", but "ui" does not find "build").
+  function words(s) { s = tolower(s) " "; gsub(/[^a-z0-9+#.]+/, " ", s); gsub(/\.+ /, " ", s); return " " s }
+  function match_word(s, w) { return index(s, " " w (length(w) < 4 ? " " : "")) }
   BEGIN {
-    n = split(tolower(query), q, /[^a-z0-9+#.]+/)
+    m = split(words(query), all, " ")
+    for (i = 1; i <= m; i++) if (length(all[i]) > 1 && !(all[i] in asked)) { asked[all[i]]; q[++n] = all[i] }
     split("a an and the for with of to in on or is be use when what how this that from by", s, " ")
     for (i in s) stop[s[i]] = 1
   }
   $4 ~ /kind: (activity|workflow|system)/ { next }
   !seen[$1 "\t" $3]++ {
     rows++; name[rows] = $1; path[rows] = $2; desc[rows] = $3; meta[rows] = $4; user[rows] = $5
-    text[rows] = tolower($1) " " tolower($3) " " tolower($4)
-    for (i = 1; i <= n; i++) if (q[i] != "" && index(text[rows], q[i])) df[q[i]]++
+    title[rows] = words($1); text[rows] = words($1 " " $3 " " $4)
+    for (i = 1; i <= n; i++) if (match_word(text[rows], q[i])) df[q[i]]++
   }
   END {
     for (r = 1; r <= rows; r++) {
       score = 0; hits = 0
       for (i = 1; i <= n; i++) {
         w = q[i]
-        if (w == "" || length(w) < 2 || (w in stop) || !index(text[r], w)) continue
+        if ((w in stop) || !match_word(text[r], w)) continue
         weight = log((rows + 1) / df[w]); hits++
-        score += weight; if (index(tolower(name[r]), w)) score += weight
+        score += weight; if (match_word(title[r], w)) score += weight
       }
       if (hits == 0) continue
       p = path[r]; if (!sub(/\/skills\/[^\/]+\/SKILL\.md$/, "", p)) sub(/\/[^\/]+\/SKILL\.md$/, "", p)

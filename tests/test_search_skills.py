@@ -54,6 +54,24 @@ class SearchSkillsTests(unittest.TestCase):
         self.assertIn('tauri-desktop', out)
         self.assertTrue(self.search('kubernetes').startswith('No installed skill matches'))
 
+    def test_short_words_match_whole_words_and_long_ones_a_start(self):
+        skill(self.base, 'mine', 'capacity-builds', 'Build capacity planning. Use when load grows.')
+        skill(self.base, 'mine', 'postgresql-tuning', 'Query plans, indexes. Use when a query is slow.')
+        self.assertNotIn('capacity-builds', self.search('ui'))
+        self.assertNotIn('capacity-builds', self.search('ci'))
+        self.assertIn('postgresql-tuning', self.search('postgres'))
+        self.assertIn('ux-writing', self.search('ui'))
+        # Punctuation next to a word does not hide it, in the text or the query.
+        self.assertIn('postgresql-tuning', self.search('plans.', 'slow,'))
+
+    def test_reads_windows_line_ends_and_quoted_names(self):
+        folder = self.base / 'mine/skills/tauri'
+        folder.mkdir(parents=True)
+        (folder / 'SKILL.md').write_bytes(
+            b'---\r\nname: "tauri"\r\ndescription: \'Tauri desktop apps.\'\r\nmetadata:\r\n  kind: method\r\n---\r\n')
+        first = self.search('tauri').splitlines()
+        self.assertRegex(first[0], r'^\S+  tauri  \[mine\]$')
+        self.assertEqual(first[1].strip(), 'Tauri desktop apps.')
 
     def test_follows_linked_skill_folders(self):
         # outside the sibling-plugin root, so the skill is reachable only through the link
