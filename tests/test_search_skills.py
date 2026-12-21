@@ -56,7 +56,9 @@ class SearchSkillsTests(unittest.TestCase):
 
 
     def test_follows_linked_skill_folders(self):
-        target = self.base / 'elsewhere'
+        # outside the sibling-plugin root, so the skill is reachable only through the link
+        target = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, target)
         skill(target, 'kit', 'kubernetes-operations', 'Kubernetes rollout and probes. Use when a cluster change is made.')
         home_skills = self.base / 'no-home/.claude/skills'
         home_skills.mkdir(parents=True)
