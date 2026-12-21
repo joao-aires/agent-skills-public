@@ -61,7 +61,7 @@ Keep that state append-only and small, in the change record or the pull-request 
 
 ## What comes back
 
-A result, not a narrative: a [return record](ports/README.md#return-record) with the output, the [evidence](ports/README.md#evidence-block) at a named revision, the stage outcome, deviations from the envelope and open questions. Keep it short enough to act on without reading the whole transcript.
+A result, not a narrative: a [return record](ports/README.md#return-record) with the output, the [evidence](ports/README.md#evidence-block) at a named revision, the stage outcome, deviations from the envelope and open questions. When the delegate ran a whole route step, the return includes that step's expertise line from its own search, and the delegator copies it into the work record unchanged. Keep it short enough to act on without reading the whole transcript.
 
 When the delegate is blocked by a decision, it returns a [decision request](ports/README.md#decision-request) and stops there. It does not choose, and it does not implement the option it prefers.
 

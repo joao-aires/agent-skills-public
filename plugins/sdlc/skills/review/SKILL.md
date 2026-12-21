@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and authority, and [review findings]
 
 ## At a glance
 
-- **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, the stack in the diff and the risks its tier names, such as security, data or accessibility. Show the list and load what applies; a reviewer delegate runs the same search.
+- **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, the stack in the diff and the risks its tier names, such as security, data or accessibility. Show the list and load what applies; a reviewer delegate runs this search itself and returns its line; the author's search does not count for review.
 - **Produces:** findings on the spec and standards axes, each in the [four-part shape](../system/references/review-findings.md#the-four-parts), with a **Not checked** section, and this step's line under `## Expertise by step`.
 - **Stops at:** the findings. No source edits, posting or merge without their own authority.
 - **Next:** Inside the implement, test and review loop, findings go back to the `implement` or `fix` skill, and fixes are reviewed again. When nothing blocks, suggest `/release` to the user.
