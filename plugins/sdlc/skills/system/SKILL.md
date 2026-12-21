@@ -27,9 +27,9 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | --- | --- |
 | Classify a request, find its route and depth, or turn a signal into work | [Work types](references/work-types.md) |
 | Choose an activity and see its default result | [Activity catalog](references/catalog.md) |
-| Understand transitions, stopping points and asking before moving on | [Transitions](references/transitions.md) |
+| Read or update the work record: route line, profile, expertise by step, focus, threads and reopens | [Work record](references/work-record.md) |
+| Start or stop a step, and ask before moving on | [Transitions](references/transitions.md) |
 | Know what the next phase needs at a boundary | [Phase handoff](references/handoff.md) |
-| Track focus, parallel threads and re-entry | [Engagement state](references/engagement-state.md) |
 | Decide whether to hand bounded work to another context | [Delegation](references/delegation.md) |
 | Start a delegate, review it per task and close it | [Dispatch](references/dispatch.md) |
 | Build a set of ready tickets or a milestone | [`deliver`](../deliver/SKILL.md) |
@@ -81,17 +81,7 @@ Three concepts describe any piece of work: the **activity** (what is done), the 
 
 ## Engagement state
 
-The lifecycle is a graph, not a pipeline. A person may design a UI, implement part of it, return to design, and keep a backend contract and a requirements question open at the same time.
-
-For multi-step or interleaved work, keep a short state block: current focus, active threads, accepted and open decisions, parked asides, next transition and authority. Use [engagement state](references/engagement-state.md) for the block, the reopen protocol and the side-topic rules.
-
-- **One focus, many threads.** Do not pretend an inactive thread is finished.
-- **Returning is a reopen.** Check changed evidence and dependent decisions.
-- **Parallel phases are allowed.** Requirements and design, or frontend and backend design, may run together.
-- **A transition is an announcement and a question, not a gate.** Ask before moving on; add no other ceremony.
-- **Static `phase` metadata is not runtime state.** The skill label says where a skill belongs; the engagement state says what is happening now.
-
-Do not use the state block for a small bounded task. A one-line note is enough.
+The lifecycle is a graph, not a pipeline: threads can run in parallel, one has the focus, and returning to an earlier activity is a reopen. Each routed piece of work keeps its route line, and for multi-step or interleaved work a short engagement state, in its [work record](references/work-record.md). A small bounded task needs only the route line.
 
 ## Help mode
 

@@ -35,7 +35,7 @@ Use this reference to resolve the home before creating, moving or linking an art
 
 The table gives a default, not a mandate. Preserve an established home. A second copy is not allowed to become a competing authority.
 
-A [work record](../../system/references/transitions.md#the-work-record) always gets a home, because it holds where the work is. When its default home is not configured, use the repository alternate above and record the choice in the home map; the conversation is never its home.
+A [work record](../../system/references/work-record.md) always gets a home, because it holds where the work is. When its default home is not configured, use the repository alternate above and record the choice in the home map; the conversation is never its home.
 
 ## Resolve the home
 

@@ -28,7 +28,7 @@ An implementer must be able to answer without opening the ECR:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of an epic, a bug, a chore, a spike, a hotfix and each ticket `deliver` runs: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it. The issue of an epic or a spike stays short: the goal, links to the documents its steps write (the PRD and project plan, or the research report and ADR) and the work items it raises.
+This record is the [work record](../../../system/references/work-record.md) of an epic, a bug, a chore, a spike, a hotfix and each ticket `deliver` runs: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it. The issue of an epic or a spike stays short: the goal, links to the documents its steps write (the PRD and project plan, or the research report and ADR) and the work items it raises.
 
 Use this body when the work is ready or nearly ready to pick up. Adapt the headings to the tracker without dropping the content.
 

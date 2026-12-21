@@ -4,7 +4,7 @@ The `sdlc` plugin is the default Conditor bundle. It takes a product from an inc
 
 ## Skills
 
-Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes, stopping points, transitions, [engagement state](skills/system/references/engagement-state.md), delegation, composition and fallback, authority, the greenfield path, run review and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
+Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes, stopping points, transitions, [engagement state](skills/system/references/work-record.md#when-the-work-needs-an-engagement-state), delegation, composition and fallback, authority, the greenfield path, run review and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
 
 | Group | Activities |
 | --- | --- |
@@ -26,7 +26,7 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 ## Session bootstrap and the work record
 
-A [session bootstrap](skills/system/references/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/transitions.md#the-work-record), whose route line is the work's state.
+A [session bootstrap](skills/system/references/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
 
 ## Expertise and fallback
 

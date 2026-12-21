@@ -40,7 +40,7 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact
 | Recovery or operating procedure the design establishes | [Runbook guide](../artifacts/references/types/runbook.md) |
 | Architecture decisions and boundaries | [software-architecture](../software-architecture/SKILL.md) |
 | Proposed versus current C4 and sequence views | [Diagram lifecycle](../artifacts/references/diagram-lifecycle.md) |
-| Parallel design threads and reopens | [Engagement state](../system/references/engagement-state.md) |
+| Parallel design threads and reopens | [Engagement state](../system/references/work-record.md#when-the-work-needs-an-engagement-state) |
 | Consistency across artifacts | [Artifact assurance](../artifacts/references/assurance.md) |
 
 ## Follow the route's depth
@@ -151,7 +151,7 @@ Record the target, revision, environment, observed result and limits. Validation
 
 A small local change may need only a short explanation beside its acceptance criteria. A cross-component or expensive-to-reverse change benefits from an option set, linked artifacts, a seam decision and a recorded owner. Invoke only the design modes whose evidence the decision needs. Do not invoke every mode for every change.
 
-If new evidence invalidates the chosen direction, [reopen](../system/references/transitions.md#re-entry-and-reopens) the design decision.
+If new evidence invalidates the chosen direction, [reopen](../system/references/work-record.md#reopen-an-earlier-decision) the design decision.
 
 ## Stopping point
 

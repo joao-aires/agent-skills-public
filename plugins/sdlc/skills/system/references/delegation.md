@@ -13,9 +13,11 @@ It exists for three reasons: work that would otherwise flood the current context
 | Repetitive verification across revisions, targets or environments | The claim about what the evidence supports |
 | Background work that can proceed while you continue elsewhere | The stopping point and the report to the user |
 
-Split by thread and phase. A delegate is one thread in one phase: the phase owns its repair loop, and the next phase is a new delegate with a new context. One exception: a repair that changes production behavior belongs to the phase managing that behavior, so testing reopens implementation instead of repairing and certifying its own fix. Handing a phase's internal loop to someone else creates a context that must rebuild state it never had; reusing a phase's context for the next phase hides what the handoff is supposed to prove.
+Split by thread and phase. A delegate is one thread in one phase, such as `T1 · implementation` or `T2 · testing`, and it starts from artifacts rather than from another delegate's context. Two threads can sit at different phases at once; the coordinator tracks which is where in the [work record](work-record.md#threads). The phase owns its repair loop, and the next phase, or a decision reopened by later evidence, is a new delegate with a new context for the affected phase. One exception: a repair that changes production behavior belongs to the phase managing that behavior, so testing reopens implementation instead of repairing and certifying its own fix. Handing a phase's internal loop to someone else creates a context that must rebuild state it never had; reusing a phase's context for the next phase hides what the handoff is supposed to prove.
 
 Fresh context per phase is also the test of the handoff. If testing can only proceed by asking the implementer what it meant, the artifacts are incomplete; fix the handoff rather than the delegate.
+
+Use a single session end-to-end when the work is small or the client has no separate contexts, and record that the phases shared context.
 
 Do not delegate an acceptance, a scope change, the authorization for a merge or release, work that changes shared state an active writer owns, or a task whose only output would be a transcript.
 

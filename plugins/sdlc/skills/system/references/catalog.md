@@ -52,7 +52,7 @@ Design is one activity with several modes. They are not separate activities or p
 | Validate | Material uncertainty remains about behavior, feasibility or quality | Validated, limited or blocked evidence |
 | Review / hand off | Implementation or another reviewer will depend on the design | Findings, accepted design, seam, open decisions and authority |
 
-Use the modes proportionately. A small local change may need only a short decision and review. Read [engagement state](engagement-state.md) when design threads run in parallel with requirements or implementation.
+Use the modes proportionately. A small local change may need only a short decision and review. Read [engagement state](work-record.md#when-the-work-needs-an-engagement-state) when design threads run in parallel with requirements or implementation.
 
 ## Artifact references
 
@@ -102,5 +102,5 @@ These are named workflows, not default activities. They require an explicit requ
 - The **supporting methods** deepen a concern; they do not silently start another activity.
 - The **artifacts** column uses the [artifact catalog](../../artifacts/references/catalog.md) types. Resolve their homes with [artifact homes](../../artifacts/references/homes.md).
 - If the request spans several activities, move through them in turn: each stops at its own result and [asks before moving on](transitions.md#ask-before-moving-on) to the next. A new product follows the [greenfield foundation path](greenfield.md).
-- Several activities may run as parallel threads, especially requirements and design or frontend and backend design. Use [engagement state](engagement-state.md); report the current focus and do not pretend an inactive thread is finished.
+- Several activities may run as parallel threads, especially requirements and design or frontend and backend design. Use [engagement state](work-record.md#when-the-work-needs-an-engagement-state); report the current focus and do not pretend an inactive thread is finished.
 - If the request is for help, explain the matching activity and its result; do not start it.

@@ -29,7 +29,7 @@ A responder, reviewer or postmortem facilitator must be able to answer:
 
 ## Contract
 
-This record is the [work record](../../../system/references/transitions.md#the-work-record) of an incident: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+This record is the [work record](../../../system/references/work-record.md) of an incident: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
 
 ```markdown
 # INC-<id>: <Incident title>

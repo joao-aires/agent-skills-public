@@ -76,7 +76,7 @@ The route sets the depth for each phase; the mode decides whether that depth wri
 
 <!-- END GENERATED: work-type-routes -->
 
-Each Records cell starts with the [work record](transitions.md#the-work-record): the record that holds the work's route line and state.
+Each Records cell starts with the [work record](work-record.md): the record that holds the work's route line and state.
 
 The default tier is where intake starts. It raises the tier when the request touches data, money, security or an irreversible change, as the [risk-tier port](ports/README.md#risk-assessment) defines.
 

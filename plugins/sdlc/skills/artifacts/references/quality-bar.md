@@ -107,7 +107,7 @@ Every document ends its body with a section headed exactly `## Sources`: a table
 | Glossary | Not applicable; terms come from the accepted SRS |
 ```
 
-Name a source by link and version. "General knowledge" is an honest row; a missing row is not. The skills an activity loaded are not sources of the document: the activity records them once, on its line under `## Expertise by step` in the [work record](../../system/references/transitions.md#the-work-record), following the [expertise rule](../../system/references/composition.md#search-expertise-per-section). Every document contract's template ends with the section, and `python scripts/artifact_registry.py --check` fails a template without it.
+Name a source by link and version. "General knowledge" is an honest row; a missing row is not. The skills an activity loaded are not sources of the document: the activity records them once, on its line under `## Expertise by step` in the [work record](../../system/references/work-record.md), following the [expertise rule](../../system/references/composition.md#search-expertise-per-section). Every document contract's template ends with the section, and `python scripts/artifact_registry.py --check` fails a template without it.
 
 ## Hard failures
 

@@ -55,6 +55,7 @@ WORK_ORDER = [
 WORK_LABELS = {
     "planning": "planning",
     "intake": "planning",
+    "setup": "planning",
     "product definition": "planning",
     "project planning": "planning",
     "requirements": "requirements",

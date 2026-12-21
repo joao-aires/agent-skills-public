@@ -23,7 +23,7 @@ Use this path when a new product starts from an idea, with no code and few docum
 | 7. Readiness for the first milestone | `plan` | Readiness answer in the project plan | Ready, ready with limits or not ready, with what is missing, the loose ends and a recommendation. |
 | 8. First buildable slice | `implement`, then `test` | The first [ECR](../../artifacts/references/types/ecr.md), work products, verification evidence; accepted documents updated with what was built | A verified slice. Implemented-state SDD views are reconciled with what was actually built. |
 
-Steps 1 to 6 often overlap. Requirements and design can run as parallel threads; keep them straight with [engagement state](engagement-state.md). The order shows dependencies, not required meetings, invocations or files. A file named after a phase does not prove the phase happened.
+Steps 1 to 6 often overlap. Requirements and design can run as parallel threads; keep them straight with [engagement state](work-record.md#when-the-work-needs-an-engagement-state). The order shows dependencies, not required meetings, invocations or files. A file named after a phase does not prove the phase happened.
 
 ## Ready for the first milestone
 

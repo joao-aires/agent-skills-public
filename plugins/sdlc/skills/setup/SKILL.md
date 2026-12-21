@@ -48,7 +48,7 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../a
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 
-Every routed piece of work keeps its state in its [work record](../system/references/transitions.md#the-work-record), so the map must give each work record a home. When the project has no tracker, record the repository home for issues (by default `docs/issues/`); when it has no engineering workspace, record the one for research reports (by default `docs/research/`). Create a folder only when a record goes in it.
+Every routed piece of work keeps its state in its [work record](../system/references/work-record.md), so the map must give each work record a home. When the project has no tracker, record the repository home for issues (by default `docs/issues/`); when it has no engineering workspace, record the one for research reports (by default `docs/research/`). Create a folder only when a record goes in it.
 
 ## Write no agent instruction files
 

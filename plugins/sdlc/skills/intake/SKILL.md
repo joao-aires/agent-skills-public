@@ -24,7 +24,7 @@ Intake runs for each new piece of work, including one that arrives in the same s
 ## At a glance
 
 - **First:** say that you are taking the request, then classify it. Intake runs no expertise search, so it stays quick.
-- **Produces:** the outcome with its reasons. A `ready` outcome opens the work's [work record](../system/references/transitions.md#the-work-record) in its home, with the route line under its title, and adds the shaped requirements, the work type, risk tier and route, and the light checks the route asks for.
+- **Produces:** the outcome with its reasons. A `ready` outcome opens the work's [work record](../system/references/work-record.md) in its home, with the route line under its title, and adds the shaped requirements, the work type, risk tier and route, and the light checks the route asks for.
 - **Stops at:** the outcome and the route, with the route line written in the work record. No analysis, design or code.
 - **Next:** Load the route's first step after intake: the `define` skill for an epic, the `analyze` skill for a feature or spike, the `design` skill for an improvement, the `fix` skill for a bug, the `implement` skill for a chore or a ticket that planning cut. An active production incident does not wait for intake: it starts with the `run-incident-response` skill.
 
