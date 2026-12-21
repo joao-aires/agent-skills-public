@@ -16,7 +16,7 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow. **Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections of the test plan or verification record you will write, the kinds of check in scope (journey, contract, performance, AI evaluation) and the stack's test tooling are the subjects; for each, list the skills this session offers or "none found", then load what applies.
+Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow.
 
 ## At a glance
 

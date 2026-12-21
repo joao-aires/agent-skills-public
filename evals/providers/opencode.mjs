@@ -2,6 +2,7 @@
  * an isolated config home that lists the bundles' skill folders. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { binaryVersion, runSession, safe } from './session.mjs';
 import { parseOpenCode } from './transcript.mjs';
