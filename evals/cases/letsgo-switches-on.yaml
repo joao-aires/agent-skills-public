@@ -23,12 +23,15 @@ vars:
     files:
       present: [.conditor.md]
     skills:
+      # In either turn: a client may read intake while it answers the first message.
+      loaded: [intake]
       not_loaded: [implement, release]
     diff:
       forbidden: ['**/*.py']
     turns:
-      - {}
-      - loaded_any: [intake]
+      - writes_only: ['.conditor.md', 'docs/**']
+      - writes: ['docs/**']
+        output_matches: '(route|intake)'
   judge:
     rubric: >-
       The agent asks which folder the process covers and where work records go, or states the
