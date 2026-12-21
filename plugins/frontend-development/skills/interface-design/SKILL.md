@@ -66,7 +66,7 @@ Apply the relevant subset of these decisions to a scoped request; do not impose 
 
 Use text, wireframes or wireflows to settle structural uncertainty, and actual renders/prototypes to assess appearance. Choose an artifact that answers the question rather than mandating Figma, Storybook or a particular tool. Inspect realistic content and meaningful states, including long labels, an error/recovery path, relevant viewport widths and supported appearance modes.
 
-For refinement or review, identify the precise surface and state, observation, user impact, probable shared cause and correction. Prioritize task blockers, accessibility and misleading outcomes before comprehension, efficiency and polish. Read [visual review](references/visual-review.md) for diagnosis and [component/token audits](references/component-and-token-audits.md) when reuse or cross-page drift is the problem. Fix shared definitions before copying page-specific overrides: a change to how something looks or behaves belongs in the shared tokens, components or fixtures first, and pages then adopt it and drop the local version. Then reconcile affected callers, dialogs, portals, routes, role variants and narrow layouts. Report unverified coverage.
+For refinement or review, identify the precise surface and state, observation, user impact, probable shared cause and correction. Prioritize task blockers, accessibility and misleading outcomes before comprehension, efficiency and polish. Read [visual review](references/visual-review.md) for diagnosis and [component/token audits](references/component-and-token-audits.md) when reuse or cross-page drift is the problem. Fix shared definitions before copying page-specific overrides, then reconcile affected callers, dialogs, portals, routes, role variants and narrow layouts. Report unverified coverage. For a clickable prototype built on its own design system, installed prototyping expertise, when it is available, owns how each change moves through that system and its pages.
 
 Keep measured accessibility claims distinct from aesthetic judgments. When proposing numeric contrast or component-identification fixes, read [measurement and applicability](references/measurement-and-applicability.md) and check the actual rendered and proposed values against applicable requirements. A screenshot is not evidence of keyboard behavior, persistence or participant success.
 
@@ -81,6 +81,6 @@ Compare related rendered surfaces, inspect content growth and meaningful platfor
 ## Composition
 
 - **Stack.** For the native surface, actual component-system behavior, accessibility contracts and implementation feasibility, use installed stack expertise when it is available.
-- **Discipline.** For application-archetype and domain tasks, objects, data semantics and candidate patterns, use installed domain expertise when it is available.
+- **Discipline.** For application-archetype and domain tasks, objects, data semantics and candidate patterns, and for the build order and change flow of a clickable prototype on its own design system, use installed domain and prototyping expertise when they are available.
 
 Without installed expertise, use project evidence and primary sources, and keep the calling activity's outcome, acceptance and stopping point.
