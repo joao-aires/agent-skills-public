@@ -25,6 +25,8 @@ Read [system](../system/SKILL.md) for scope and authority, and [review findings]
 - **Stops at:** the findings. No source edits, posting or merge without their own authority.
 - **Next:** Inside the implement, test and review loop, findings go back to the `implement` or `fix` skill, and fixes are reviewed again. When nothing blocks, suggest `/release` to the user.
 
+**Search expertise before reviewing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: each software type the change touches, the stack in the diff and the risks the tier names (security, data, accessibility) are the subjects; for each, list the skills this session offers or "none found", then load what applies. A reviewer delegate runs the same search in its own context.
+
 ## Pin the change
 
 1. **Fix the base.** Take the commit, branch, tag or merge base the requester names; if none is named and the change is a branch, use its merge base with the default branch. Confirm the reference resolves and the diff is not empty before going further.

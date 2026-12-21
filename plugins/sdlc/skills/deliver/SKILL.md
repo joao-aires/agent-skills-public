@@ -22,6 +22,8 @@ When deliver takes over, say so: name the milestone or ticket set as the focus, 
 
 Once loaded, deliver's steps hold whoever builds a ticket: a delegate, a worktree session, or you under the declared [inline fallback](#when-the-host-is-limited). The first-batch question comes before any code. Every ticket passes `test` and its light checks before it merges. The integrated review runs before any merge question, without being asked. The run ends with the release question.
 
+Once loaded, deliver's steps hold whoever builds a ticket: a delegate, a worktree session, or you under the declared [inline fallback](#when-the-host-is-limited). The first-batch question comes before any code. Every ticket passes `test` and its light checks before it merges. The integrated review runs before any merge question, without being asked. The run ends with the release question.
+
 ## Entry
 
 The tickets are ready when `plan` cut them in the [work-order](../system/references/ports/README.md#work-order) shape. Each one cites its sources (SRS IDs, design sections, screens, ADRs), and has acceptance, dependencies, predicted touched paths, a risk tier and, when `plan` assigned them, a capability tier and a check. A ticket without its sources goes back to `plan` or `intake`. Do not fill the gap with a guess.
