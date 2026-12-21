@@ -1,11 +1,8 @@
 ---
 name: ux-research
 description: >-
-  Method for UX research on interface precedent: researching shipped products, flows and visual
-  directions, separating observation from inference within access and privacy limits, and
-  feeding a comparable option set. Works without paid reference services. Applies when the
-  discussion turns to how comparable products handle a task, competitive or reference research,
-  design benchmarks, or evidence for an interface pattern before a direction is chosen.
+  Research on how shipped products handle a task, separating observation from inference. Use for
+  competitive or reference research and design benchmarks before a direction is chosen.
 user-invocable: false
 metadata:
   kind: method

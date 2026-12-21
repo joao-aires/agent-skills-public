@@ -1,10 +1,8 @@
 ---
 name: ai-conventions
 description: >-
-  Method for Python AI implementation: model and provider adapters, Gemini integration and
-  standalone FastMCP interfaces with version-matched APIs, keeping established providers and
-  frameworks. Applies when Python code calls a model provider, an MCP server is built or
-  changed in Python, or an AI integration in a Python codebase needs implementation or review.
+  Python AI implementation: model and provider adapters, Gemini and FastMCP servers with
+  version-matched APIs. Use when Python code calls a model provider or builds an MCP server.
 user-invocable: false
 metadata:
   kind: method

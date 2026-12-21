@@ -10,7 +10,7 @@ The API specification describes an interface that other code depends on: an HTTP
 | Absorbs | Operation semantics, authentication and permissions per operation, error catalogue, idempotency, pagination, rate limits, versioning and deprecation policy, compatibility promise, examples |
 | Default home | Application repository: the machine-readable contract beside the code, and the prose in `docs/api/` |
 | Status | `proposed`, then `accepted`; each operation or version may be marked `deprecated` |
-| Written by | `design`, with available API or interface design expertise; the change that alters the contract updates it |
+| Written by | `design`; the change that alters the contract updates it |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 

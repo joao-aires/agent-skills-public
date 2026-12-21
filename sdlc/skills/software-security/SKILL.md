@@ -1,11 +1,8 @@
 ---
 name: software-security
 description: >-
-  Method for software security and privacy design: trust boundaries, data flows, authority
-  placement, identity, sessions, federation, machine identity, tenant and resource access,
-  threat analysis and abuse resistance, recorded in the security and privacy design. Applies
-  when a change introduces identities, personal or sensitive data, external inputs, integrations
-  or new authority, or the discussion turns to who may do what, threats, permissions or privacy.
+  Security and privacy design: trust boundaries, identity, permissions, tenant access and threat
+  analysis. Use when a change adds identities, personal data, external input or authority.
 metadata:
   kind: method
   domain: security

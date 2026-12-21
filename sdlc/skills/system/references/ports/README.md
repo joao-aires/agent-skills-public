@@ -41,7 +41,7 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | `read` |  | list of text | A short index of the accepted decisions and evidence to open first: a map, not a summary |
 | `acceptance` | yes | list of text (1+) | The commands, checks and observable criteria that will judge the result |
 | `risk_tier` | yes | [Tier](#tier) | How consequential the change is. The tier sets the minimum review and evidence; project policy may ask for more. |
-| `capability` |  | [Capability tier](#capability-tier) | The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching. |
+| `capability` |  | [Capability tier](#capability-tier) | The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: every tier runs on the host's default subagent model unless the user mapped tiers to models. |
 | `check` |  | [Check](#check) | What judges the result before it merges |
 | `verify` |  | list of text | The commands that check the result, such as the project's test, lint and build commands, run by CI and by the delegate |
 | `interfaces` |  | object | The contracts the work relies on and the ones it delivers, so parallel work orders can be checked against each other |
@@ -77,13 +77,13 @@ What kind of work was asked for; it selects the route. intake sets it, and a tra
 
 #### Capability tier
 
-The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching.
+The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: every tier runs on the host's default subagent model unless the user mapped tiers to models.
 
 | Value | Meaning |
 | --- | --- |
-| `deep` | Judgement, gate-deciding or high-risk work: the strongest model, at high effort |
-| `standard` | Exact, well-specified work: a mid-tier model |
-| `light` | Lookups, searches and mechanical edits: a small model, usually as a subagent |
+| `deep` | Judgement, gate-deciding or high-risk work |
+| `standard` | Exact, well-specified work |
+| `light` | Lookups, searches and mechanical edits |
 
 #### Check
 

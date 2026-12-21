@@ -1,10 +1,8 @@
 ---
 name: usability-research
 description: >-
-  Method for usability research: task-based studies and analysis of supplied observations for
-  an interface or flow, separating proposed studies, heuristic review and participant
-  findings. Applies when the discussion turns to whether users can complete a task, a study,
-  discussion guide or participant tasks are needed, or session notes need synthesis.
+  Task-based usability studies and analysis of observations. Use when the question is whether
+  users can complete a task, or a study, guide or session notes are needed.
 user-invocable: true
 metadata:
   kind: method

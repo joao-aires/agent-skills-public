@@ -1,10 +1,8 @@
 ---
 name: run-postmortem
 description: >-
-  Activity that runs an incident postmortem and stops at supported learning actions with owners
-  and verification criteria: evidence reconstructed, causes and response analysed, and controls
-  checked on the real target. Applies after an incident is mitigated, when incidents repeat,
-  when someone asks what went wrong or how to prevent it, or postmortem actions need follow-up.
+  Runs an incident postmortem and stops at learning actions with owners. Use after an incident
+  is mitigated, when incidents repeat, or to ask how to prevent one.
 metadata:
   kind: activity
   scope: generic

@@ -1,10 +1,8 @@
 ---
 name: postgresql-operations
 description: >-
-  Method for PostgreSQL operations: backup and recovery, maintenance, replication and upgrades
-  for the actual hosting model, recovery objectives and authorized target. Applies when a
-  Postgres database needs a backup or restore plan, a version upgrade, replication or routine
-  maintenance.
+  PostgreSQL operations: backup and restore, maintenance, replication and upgrades. Use when a
+  Postgres database needs a recovery plan, version upgrade or routine maintenance.
 license: MIT
 metadata:
   kind: method

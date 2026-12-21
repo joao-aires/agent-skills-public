@@ -1,10 +1,8 @@
 ---
 name: ux-writing
 description: >-
-  Method for UX writing: interface labels, instructions, validation, errors, empty states and
-  confirmations in their task context, keeping behavior, voice, localization and meaning.
-  Applies when UI copy is written or reviewed, a design or implementation adds user-facing
-  text, or messages confuse users.
+  Interface copy: labels, instructions, validation, errors, empty states and confirmations. Use
+  when UI text is written or reviewed, or messages confuse users.
 user-invocable: true
 metadata:
   kind: method

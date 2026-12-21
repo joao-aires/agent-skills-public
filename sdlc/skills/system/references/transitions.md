@@ -11,7 +11,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Setup / foundations | Planning | Working context, commands, artifact home map and accepted constraints are discoverable | README, project instructions, artifact home map, ECR workspace pointer |
 | Product definition | Project planning | The PRD is accepted: outcome, scope, non-goals, first slice and milestone order | PRD |
 | Project planning | Requirements | A rough milestone plan names the milestone in focus and its entry criteria | Project plan, PRD |
-| Design | Project planning | The milestone's design is accepted; readiness and tickets are next | SDD sections, ADRs, design spec, project plan |
+| Design | Project planning | The milestone's design and the validation evidence for each component type are accepted; readiness and tickets are next | SDD sections, ADRs, design spec, validation evidence, project plan |
 | Requirements | Design | Actors, permissions, behavior, quality constraints and observable acceptance are sufficient | ECR requirements and acceptance, or a decision blocker |
 | Requirements | Design (parallel) | A material design question can be explored while requirements settle; the open requirement is named | Parallel threads, provisional design options, open decision |
 | Design | Design validation | The chosen direction still carries material uncertainty about behavior, feasibility or quality | Validation evidence, revised option or explicit limit |
@@ -28,7 +28,7 @@ A phase can also reopen an earlier decision when new evidence invalidates its pr
 | Maintenance | Incident or improvement | A signal, user impact or review finding warrants action | Incident record, operations review, change proposal |
 | Incident | Recovery and postmortem | Impact is stabilized and evidence is preserved | Recovery evidence, incident record, postmortem draft |
 | Postmortem | Intake | Learning actions change a requirement, design, control or runbook; an emergency fix needs its ECR backfilled | Postmortem, action register, follow-up work items, backfilled ECR |
-| Design (spike) | Intake | The spike's question is answered in an accepted ADR, design section or research note | The document and the new work items it implies; nothing ships |
+| Design (spike) | Intake | The spike's question is answered in an accepted ADR, with a design section or research note when needed | The ADR and the new work items it implies, always; nothing ships |
 | Maintenance / postmortem | Design (reopen) | A signal, incident or review changes an assumption or reveals a gap | Incident/postmortem, ECR update, new decision |
 
 Signals from operation start maintenance work, and the activity that processes each signal raises a work item at `intake`; [work types](work-types.md#signals-that-start-maintenance-work) maps each signal to the work types it raises. Maintenance activities notice problems and raise work; delivery activities carry it out. `run-quality-review` and `run-security-review` stop at work items, and `fix` and `implement` make the change on the route `intake` returns. `run-dependency-maintenance` also starts during delivery when an update is due. None of them requires a full lifecycle. `review` closes implementation: it is the gate before merge, on the way to testing. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
@@ -106,7 +106,19 @@ When an activity finishes its job, it:
 2. names the next activity that fits the result, and why;
 3. asks the user whether to continue to that activity or change something in what was just done.
 
-Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+When the next activity is one only the user can start, such as `release` and the `run-*` activities that are user-only in the client, suggest the command instead, for example "Run `/release` when you want to release M1". Continue only on the user's answer. A suggestion is not the question, and an available skill is not consent. A change request reopens the work just finished. In an unattended run with no one to ask, return the result and the proposed next activity without starting it.
+
+### Ask the user to check the work
+
+After `define`, `analyze` and `design`, the stop is where the user checks the work, so it must give them something to judge:
+
+- **Show it.** The documents or sections written, with paths or links, and for `design` the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each type, such as the prototype to click through.
+- **Put decisions as options.** Each open decision with its options, their trade-offs and a recommendation.
+- **Ask specific questions.** "Should a viewer be able to export, or only the owner?" lets the user answer; "Any feedback?" does not.
+- **Accept on the answer.** A document becomes `accepted` only on the user's answer. Silence, an unattended run or the agent's own review leaves it `proposed`.
+- **Revise and show again.** Feedback reopens the work: revise the documents or evidence, then show the new revision with the questions that remain. Repeat until the user accepts or stops.
+
+`plan` stops the same way, with the plan as the thing to judge. Its question is whether this is the right way to execute the work. Later stops ask narrower questions: [`deliver`](../../deliver/SKILL.md) asks only for the go-ahead and model use for the first batch, and `release` names the exact action and target it asks to perform.
 
 **Exception:** `implement`, `test` and `review` run as one loop. Inside it, the activities hand off to each other without asking; the loop asks once the change is verified.
 

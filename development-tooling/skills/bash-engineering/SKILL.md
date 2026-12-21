@@ -1,10 +1,8 @@
 ---
 name: bash-engineering
 description: >-
-  Method for Bash engineering: CLI utilities, build and operations scripts and CI entrypoints
-  with safe argument handling, explicit failure semantics, portability, testable side effects
-  and documentation. Applies when a shell script is written, refactored or audited, or a
-  script fails in ways that depend on quoting, exit codes or environment.
+  Bash scripts and CI entrypoints with safe arguments, explicit failure, portability and tests.
+  Use when a shell script is written or audited, or fails on quoting or exit codes.
 metadata:
   kind: method
   domain: tooling

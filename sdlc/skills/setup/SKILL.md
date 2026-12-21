@@ -1,26 +1,22 @@
 ---
 name: setup
 description: >-
-  Activity that establishes or repairs a project's technical foundations and stops at the
-  requested foundation change with its evidence: working commands, accepted constraints,
-  repository layout, the artifact home map and a useful first slice. Applies when a new
-  repository is started, an existing one is adopted, commands do not work from a clean
-  checkout, or foundations need repair.
+  Establishes or repairs a project's foundations: commands, layout and the artifact home map.
+  Use for "set up this repo", adopting a repository, or commands that fail on a clean checkout.
 user-invocable: true
-disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
   phase: planning
   scope: generic
-  invocation: user
+  invocation: both
 ---
 
 # Setup
 
 Establish or repair the technical foundations a project needs, and stop at the requested foundation change with its evidence.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Seek available delivery expertise for CI, artifact and recovery decisions. Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Find delivery expertise for CI, artifact and recovery decisions, and for each section of the README and instructions you write, with the [expertise rule](../system/references/composition.md#search-expertise-per-section). Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 

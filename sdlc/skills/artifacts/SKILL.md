@@ -1,18 +1,8 @@
 ---
 name: artifacts
 description: >-
-  Shared artifact model: one reference per artifact type with its contract,
-  writing guide and example. Standing documents: PRD, software requirements
-  specification (SRS), software design description (SDD, arc42) with C4, sequence,
-  state-machine and data-model views, API specification (OpenAPI, AsyncAPI,
-  GraphQL SDL, MCP schema), security and privacy design with threat analysis, test
-  plan, UX/UI design spec, ADRs, project plan, and the developer guide (README and
-  CONTRIBUTING). Change records: ECR, issue, pull request, release note. Also
-  roadmap, product feedback analysis, research report, RFC, design proposal,
-  compatibility matrix, assurance assessment, guide, runbook, incident record and
-  postmortem. Owns homes, storage, the quality bar, assurance, the catalog, diagram
-  lifecycle and software types. Use it to choose, write, place or check any of
-  these documents, or when a discussion produces a topic that needs a home in one.
+  Contract, guide and home for every document type (PRD, SRS, SDD, API spec, ADR, ECR, test
+  plan, prototype) and the quality bar. Use to choose, write, place or check a document.
 user-invocable: false
 metadata:
   kind: system
@@ -27,7 +17,7 @@ metadata:
 
 An **engineering artifact** is a durable, addressable unit of engineering intent, knowledge, implementation or evidence. PRDs, requirements specifications, design descriptions, API specifications, ADRs, ECRs, issues, PRs, runbooks, READMEs, code and tests are all artifacts.
 
-Artifacts fall into two sets. **Standing documents** describe the product as a whole and stay current. **Change records** describe one change; the ECR is the working record of a change, and a change updates the standing documents it affects. Supporting and operations records sit beside them.
+Artifacts fall into two sets. **Standing documents** describe the product as a whole and stay current. **Change records** describe one change; the ECR is the working record of a change, and a change updates the standing documents it affects. Supporting and operations records sit beside them, and **validation evidence** (a prototype, contract probe, evaluation set or usage examples, one per software type) lets the user judge a design before it is built.
 
 Use [system](../system/SKILL.md) for activity selection. The requested activity sets the stopping point and write authority; this skill decides the artifact's type, content, home and evidence.
 
@@ -51,7 +41,7 @@ Read the type reference before authoring. Resolve the home before creating or mo
 ## The core model
 
 - **Artifact type** determines the reference: its contract, guide and example.
-- **Set** says whether it is a standing document, a change record, part of a standing document, a supporting record or an operations record.
+- **Set** says whether it is a standing document, a change record, part of a standing document, a supporting record, an operations record or validation evidence.
 - **Plane** describes the primary role: intent, coordination, system knowledge, implementation, delivery or entry. It is not a storage location.
 - **Software type** describes the component, not the artifact: frontend, backend, AI or library/CLI. It decides which sections and evidence a design needs. Read [software types](references/software-types.md).
 - **Home** is where the authoritative copy lives: engineering workspace, application repository, tracker, git provider or operations repository. A type can move homes without changing its reference.
@@ -66,7 +56,7 @@ Read [the artifact model](references/model.md) for the fields and planes. Do not
 1. **Discover** existing artifacts, their authorities, homes and links before creating anything. Read project instructions and the repository artifact home map. Never create an unrelated second authority.
 2. **Classify** the artifact type, set and primary plane with the [catalog](references/catalog.md). Do not create a topic document; place a topic in the standard type that owns it.
 3. **Resolve the home** with [artifact homes](references/homes.md). Use the established home; if none exists, choose the type default within authorized scope and record a portable pointer.
-4. **Read the type reference.** Fill each section to its sufficiency floor, not just its heading. A section that only links elsewhere for its substance is an index, not a record. Use the domain method for the subject and available writing-craft expertise for the prose.
+4. **Read the type reference.** Fill each section to its sufficiency floor, not just its heading. A section that only links elsewhere for its substance is an index, not a record. Find the expertise for each section with the [expertise rule](../system/references/composition.md#search-expertise-per-section), and end the document with the `## Sources and expertise` table the [quality bar](references/quality-bar.md#7-sources-and-expertise) requires.
 5. **Apply the [quality bar](references/quality-bar.md)**: self-contained context, explicit maturity and evidence, reader sufficiency, resolvable links, render fidelity and one authority.
 6. **Run the readiness checks** in the type reference before marking a document accepted or handing it on, and check the artifact graph with [artifact assurance](references/assurance.md) at handoffs.
 7. **Persist and report** the actual home, revision and access. A tool call is not proof that the reader can open the artifact.
@@ -76,7 +66,7 @@ For a change, the ECR remains the evolving account and points at standing docume
 ## The authoritative layers
 
 1. **Standing documents** live in the application repository or the product's documentation home: requirements, design description, decisions, contracts and the README. Distinguish implemented from proposed.
-2. **Engineering change record** lives in the configured engineering workspace, parallel to the code. It records the intended change, requirement deltas, proposed target views, alternatives, plan, evidence and history.
+2. **Engineering change record** lives in `docs/changes/` in the application repository by default, or in the engineering workspace the home map names. It is required whenever change mode edits a standing document. It records the intended change, requirement deltas, proposed target views, alternatives, plan, evidence and history.
 3. **Coordination and review views** (issues, PRs, project updates) communicate selected facts to their audiences. They do not become divergent copies of the ECR.
 4. **Work products** (code, tests, migrations, configuration) implement and verify the change. They are artifacts with their own authority and evidence.
 

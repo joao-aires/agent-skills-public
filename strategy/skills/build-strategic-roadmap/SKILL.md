@@ -1,10 +1,8 @@
 ---
 name: build-strategic-roadmap
 description: >-
-  Strategy activity that turns an accepted strategy into a bounded operating period:
-  observable outcomes, strategic initiatives, OKRs, capacity, dependencies, cadence and
-  decision rights. Applies when an accepted strategy needs objectives, initiative priorities,
-  OKRs or a plan for the next period.
+  Turns an accepted strategy into a period plan: outcomes, initiatives, OKRs, capacity and
+  decision rights. Use when a strategy needs objectives, initiative priorities or OKRs.
 user-invocable: true
 metadata:
   kind: activity

@@ -1,11 +1,8 @@
 ---
 name: requirements-engineering
 description: >-
-  Method for requirements engineering: eliciting, analyzing, validating and maintaining
-  verifiable functional and quality requirements with stable IDs and observable acceptance,
-  for features, refactors, new systems and architecture changes. Applies when stakeholder
-  needs conflict, behavior or failure cases are unclear, a quality target needs a number and a
-  way to observe it, or acceptance cannot yet tell success from failure.
+  Eliciting and validating verifiable functional and quality requirements. Use when needs
+  conflict, failure cases are unclear or a quality target needs a number.
 user-invocable: false
 metadata:
   kind: method

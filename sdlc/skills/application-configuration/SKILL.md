@@ -1,11 +1,8 @@
 ---
 name: application-configuration
 description: >-
-  Method for application configuration: how an application loads, validates and changes
-  configuration and secrets across local, CI and production, covering source precedence, typed
-  settings, environment parity, reload, multi-tenant defaults, feature-flag boundaries and
-  secret-consumption failures. Applies when settings, environment variables, secrets or
-  feature flags are added, or behave differently between environments.
+  How an application loads configuration, secrets and feature flags across local, CI and
+  production. Use when settings or env vars are added or differ between environments.
 metadata:
   kind: method
   domain: development
