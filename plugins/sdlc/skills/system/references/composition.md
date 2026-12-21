@@ -28,7 +28,7 @@ Say "none found" or "none installed" only after reading this session's skill lis
 
 Never skip a section silently. A section the activity writes from general knowledge alone still gets a row that says so, which tells the reader where to look for depth. Keep the search to this run: do not write the skills you found into `AGENTS.md`, `CLAUDE.md` or other project instruction files, because the installed set changes and the descriptions already do the selection.
 
-Scale the search to the work. A light check that records "no design impact" consults nothing new. A milestone that builds a new frontend and backend searches every section the two types require.
+Scale the search to the work, but only a light check skips it: a light check that records "no design impact" consults nothing new. Every step that runs in full searches with its own subjects, however small the change. A small change finds fewer skills that apply, and the line says why the others do not; it is never "no expertise applies" without a search. A milestone that builds a new frontend and backend searches every section the two types require.
 
 ## Select by capability
 
