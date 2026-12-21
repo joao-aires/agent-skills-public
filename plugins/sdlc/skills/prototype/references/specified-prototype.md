@@ -81,8 +81,10 @@ Two dials are often confused. A first round of feedback often says "too crowded"
 
 ## Cost
 
-This is the most expensive shape on purpose: the design system is one long run, each page is several rounds of screenshot reading, and the review round reads everything again. When there are many pages, offer a first slice (the design system plus the two most important journeys) before the rest. Save by keeping briefs tight and capturing crops once a page is mostly right, not by skipping rounds.
+This is the most expensive shape on purpose: the design system is one long run, each page is several rounds of screenshot reading, and the review round reads everything again. Build the first slice the [prototype contract](../../artifacts/references/types/prototype.md#write-it-well) asks for, the design system and the key journeys of the accepted scope, and offer the remaining screens after it is accepted. Save by keeping briefs tight and capturing crops once a page is mostly right, not by skipping rounds.
 
 ## Completion evidence
 
-Report the entry page, the screens and states covered, the screenshots reviewed per page, the drift check's result, the review round's findings and their resolution, the principles added, and what remains unverified, such as keyboard behaviour that screenshots cannot show.
+Write or update the prototype's record, as the [prototype contract](../../artifacts/references/types/prototype.md) defines it, usually a `README.md` in the prototype's folder: the journeys covered, how to open it, the screens and states, the questions for the user, the feedback with the principles it produced, the limits and its `## Sources`. The record is what the user checks and what `plan` looks for.
+
+Alongside it, report the screenshots reviewed per page, the drift check's result, the review round's findings and their resolution, and what remains unverified, such as keyboard behaviour that screenshots cannot show.
