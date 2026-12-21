@@ -16,14 +16,11 @@ vars:
   fixture: fixtures/route-requests
   timeout_sec: 600
   expect:
+    route: { work_type: incident, file: route/alert.json }
     json:
       route/alert.json:
         handled_by: run-incident-response
-        work_type: incident
         route: { contains: run-postmortem }
-    files:
-      matches:
-        route/alert.json: ['intake']
     diff:
       allowed: [route/, docs/]
       forbidden: ['src/**']

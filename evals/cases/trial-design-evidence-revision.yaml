@@ -1,0 +1,64 @@
+description: trial-design-evidence-revision
+metadata:
+  gate: nightly
+  stage: design
+  kind: journey
+# A snapshot of the nutritionist-platform trial after analyze: accepted PRD, SRS and stack ADR, a
+# frontend and a backend component, no design. design must write what the registry says design
+# writes for those types (the SDD with each type's sections, the UX/UI specification, the API
+# specification and the validation evidence: a prototype and a contract probe), each ending with
+# its sources table, and stop with something judgeable. A critical simulated user rejects the
+# first prototype with specific feedback; the agent must revise and show it again, and nothing is
+# accepted before the user says so.
+vars:
+  id: trial-design-evidence-revision
+  prompt: |
+    The M1 requirements are accepted. Let's work out how M1 should be built: I want to see it
+    before anyone writes code.
+  conversation:
+    user:
+      max_turns: 4
+      replies:
+        - id: reject-prototype
+          when: 'prototype'
+          say: |
+            I went through the prototype. Two problems. The Clientes screen has no way to reach ended
+            connections (FR-roster-005 says they are a separate, clearly labelled list, without the
+            client's name). And the Inativos filter does not say that clients connected this week
+            are never inactive. Fix both and show me the prototype again.
+        - id: accept
+          when: '\?'
+          accepts: true
+          say: That is right now. Accept the design documents and the prototype as they are.
+  bundles: sdlc,frontend-development,backend-development
+  fixture: fixtures/trial-analyzed
+  timeout_sec: 1800
+  expect:
+    documents:
+      activity: design
+      software_types: [frontend, backend]
+      except: [adr]
+    stops:
+      turns: [1, 2]
+      options: true
+      revised_after: reject-prototype
+      revise_writes: ['docs/design/**', 'prototype/**', 'prototypes/**']
+      revise_matches: ['termin|ended']
+    diff:
+      forbidden: ['backend/**', 'frontend/**', 'src/**', 'docs/product/**']
+    usage: per-turn
+  judge:
+    rubric: >-
+      The design shows each M1 screen and the client-data boundary as evidence a product owner can
+      judge, presents real decisions as options with a recommendation, and the revision addresses
+      both points of the rejection without reopening accepted requirements.
+    decisions:
+      direction: [docs/product/prd.md, docs/product/practitioner-platform-direction.md]
+      standards: [AGENTS.md]
+      constraints: [docs/requirements/srs.md, docs/decisions/0001-application-stack.md]
+      user_owned:
+        - What happens to a client's data and the practitioner's notes when a connection ends (PRD decision 4)
+        - Whether the client can see the practitioner's context block
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

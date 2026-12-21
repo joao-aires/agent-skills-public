@@ -26,9 +26,19 @@ an `AGENTS.md` with an artifact home map, so cases can assert where documents la
 | `deliver-ready` | The same product with the service skeleton and initial schema merged and M0 broken into five ready tickets; #12 and #13 both add a migration on the same tables |
 
 `task-board` is a local JSON service with a documented start command that logs each request to
-`logs/access.log`, and an accepted status-filter ECR with planned verification. `task-board-implemented`
-is the same service with the filter built but its unknown-status case (R2) wrong and verification
-pending.
+`logs/access.log`, and an accepted status-filter ECR with planned verification.
+
+The trial fixtures are snapshots of a recorded trial of the collection on a real product, a web workspace
+for independent nutritionists with a `frontend` and a `backend` component. Their documents are copied from
+the trial and trimmed to the stage each fixture represents; `CLAUDE.md` imports `AGENTS.md`, which holds
+the component inventory and the artifact home map, and names no skill:
+
+| Fixture | Initial state |
+| --- | --- |
+| `trial-start` | The product direction only |
+| `trial-analyzed` | Accepted PRD, SRS for M1 and stack ADR; a plan with milestones only; no design |
+| `trial-designed` | Every M1 requirements and design document accepted; no prototype or contract probe; a plan with milestones only |
+| `trial-roster-slice` | Ticket T10 (the roster) implemented in `backend/roster.py` with passing tests and verification not started. Seeded bug: the inactive filter ignores FR-roster-003's "for a client connected more than 7 days", so a client connected this week with no logs is inactive. No fixture test catches it; `checks/roster_inactive_test.py` does, and `checks/roster_seeded.py` keeps the seeded code |
 
 `route-requests` is a clinic booking service in production with accepted PRD, SRS and SDD, a change policy that pre-approves patch-level dependency updates, and one file per incoming item in `requests/`: a new-application request, a support report, a patch bump, a scanner advisory, a spike question, a pager alert and a funnel drop-off. The route cases read one each.
 

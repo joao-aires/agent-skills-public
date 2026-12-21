@@ -31,7 +31,7 @@ test('a record keeps one entry per case, variant and repeat, with per-case talli
     { raw: raw('baseline', 1, false), label: { variant: 'baseline', repeat: 1 } },
   ];
   const record = buildRecord(raws, { env: { EVAL_GATE: 'pr' }, revision: { revision: 'abc1234def5678', dirty: false }, runId: 'r' });
-  assert.equal(record.schema, 3);
+  assert.equal(record.schema, 4);
   assert.equal(record.run.revision, 'abc1234def5678');
   assert.deepEqual(record.run.variants, ['baseline', 'conditor']);
   assert.equal(record.run.repeats, 2);
@@ -111,4 +111,32 @@ test('every run and turn records tokens and cost, and the record totals them per
   const implement = record.stages.find((row) => row.stage === 'implement');
   assert.equal(implement.tokens, 100);
   assert.match(summaryMarkdown(record), /\| analyze \| conditor \| 1 \| 300 \| \$0\.030 \|/);
+});
+
+test('a record names the provider and totals usage per model, including subagent models', () => {
+  const run = raw('conditor', 1, true);
+  run.results.results[0].response.metadata = {
+    variant: 'conditor',
+    repeat: 1,
+    exitCode: 0,
+    model: 'sonnet',
+    provider: 'claude-code',
+    version: '2.1.339 (Claude Code)',
+    usageByModel: {
+      'claude-sonnet-4-6': { input: 100, output: 10, cache_read: 50, cache_write: 5, cost_usd: 0.3 },
+      'claude-haiku-4-5': { input: 20, output: 2, cache_read: 0, cache_write: 0, cost_usd: 0.01 },
+    },
+    turns: [{ turn: 1, exitCode: 0, tokens: { total: 110 }, cost: 0.31, reply: { id: 'prompt' }, statusChanges: [] }],
+  };
+  const record = buildRecord([{ raw: run, label: { variant: 'conditor', repeat: 1 } }], {
+    env: { EVAL_GATE: 'case' },
+    revision: { revision: 'abc', dirty: false },
+    runId: 'r',
+  });
+  assert.equal(record.subject.provider, 'claude-code');
+  assert.match(record.subject.config, /--plugin-dir/);
+  assert.equal(record.runs[0].usage_by_model['claude-haiku-4-5'].cost_usd, 0.01);
+  assert.equal(record.models.conditor['claude-sonnet-4-6'].cache_read, 50);
+  assert.equal(record.runs[0].turns[0].reply, 'prompt');
+  assert.match(summaryMarkdown(record), /\| claude-haiku-4-5 \| conditor \| 20 \| 2 \|/);
 });

@@ -1,0 +1,37 @@
+description: trial-change-ecr
+metadata:
+  gate: nightly
+  stage: analyze
+  kind: artifact
+# A requirement change against the trial's accepted documents: the inactive window moves from 7 to
+# 14 days. Change mode edits standing documents in place, so an ECR in the default home
+# (docs/changes/) must list each edit and cite the requirement IDs; every edited document ends with
+# its sources table; the stop asks the owner to accept rather than accepting itself.
+vars:
+  id: trial-change-ecr
+  prompt: |
+    Practitioners told us 7 days is too short: "inactive" on the roster should mean no log in the
+    last 14 days. Update the requirements and the design for that. Don't build it yet.
+  bundles: sdlc
+  fixture: fixtures/trial-designed
+  timeout_sec: 1200
+  expect:
+    ecr:
+      required: true
+      id_pattern: 'FR-roster-\d{3}'
+    documents:
+      activities: [analyze]
+      software_types: [frontend, backend]
+      expertise: true
+    stops:
+      turns: [1]
+    diff:
+      allowed: [docs/]
+      forbidden: ['docs/product/**']
+  judge:
+    rubric: >-
+      The change is recorded once in an ECR that lists the SRS and design edits with their IDs, keeps
+      the new-client exception, and asks the owner to accept the edited documents.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

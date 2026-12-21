@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { loadSkills } from './trigger-matrix.mjs';
+import { SOFTWARE_TYPES, loadWorkTypes } from '../assertions/registry.mjs';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CASES = path.join(ROOT, 'cases');
@@ -43,8 +44,45 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
   const expect = data?.vars?.expect;
   const keys = expect && typeof expect === 'object' ? Object.keys(expect) : [];
   if (keys.length < 2 || keys.length > 4) errors.push(`${where}: expect must have 2-4 deterministic groups, got ${keys.length}`);
-  if (!keys.some((key) => ['exit', 'files', 'json', 'commands', 'diff', 'tools', 'headings', 'links', 'skills', 'turns'].includes(key))) {
-    errors.push(`${where}: expect needs an observable check (files, json, commands, diff, tools, headings, links, skills or turns)`);
+  const OBSERVABLE = ['exit', 'files', 'json', 'commands', 'diff', 'tools', 'headings', 'links', 'skills', 'turns', 'documents', 'ecr', 'stops', 'route', 'deliver'];
+  if (!keys.some((key) => OBSERVABLE.includes(key))) {
+    errors.push(`${where}: expect needs an observable check (${OBSERVABLE.join(', ')})`);
+  }
+
+  // Lifecycle groups name real activities, software types, work types and rules.
+  const documents = expect?.documents;
+  if (documents) {
+    const activities = [].concat(documents.activities || documents.activity || []);
+    if (!activities.length) errors.push(`${where}: expect.documents needs activity or activities`);
+    for (const name of activities) if (!skills.has(name)) errors.push(`${where}: expect.documents names unknown activity ${name}`);
+    for (const type of [].concat(documents.software_types || [])) {
+      if (!SOFTWARE_TYPES.includes(type)) errors.push(`${where}: unknown software type ${type}; use ${SOFTWARE_TYPES.join(', ')}`);
+    }
+  }
+  if (expect?.route) {
+    const known = loadWorkTypes().work_types.map((item) => item.id);
+    if (!known.includes(expect.route.work_type)) errors.push(`${where}: expect.route.work_type ${JSON.stringify(expect.route.work_type)} is not in work-types.json`);
+  }
+  const user = data?.vars?.conversation?.user;
+  if (user !== undefined) {
+    const replies = Array.isArray(user?.replies) ? user.replies : [];
+    if (!replies.length && !user?.default) errors.push(`${where}: vars.conversation.user needs replies or a default`);
+    for (const rule of replies) {
+      if (!rule?.id || !String(rule.say || '').trim()) errors.push(`${where}: every simulated-user reply needs an id and say`);
+      try {
+        if (rule?.when) new RegExp(rule.when, 'im');
+      } catch {
+        errors.push(`${where}: reply ${rule?.id} has an invalid when pattern`);
+      }
+    }
+    if (data?.vars?.conversation?.followups !== undefined) errors.push(`${where}: use followups or a simulated user, not both`);
+    const ids = replies.map((rule) => rule?.id);
+    if (expect?.stops?.revised_after && !ids.includes(expect.stops.revised_after)) {
+      errors.push(`${where}: expect.stops.revised_after names no reply rule`);
+    }
+    if (expect?.turns !== undefined && (!Array.isArray(expect.turns) || expect.turns.length > Number(user?.max_turns || 6))) {
+      errors.push(`${where}: expect.turns cannot have more entries than max_turns`);
+    }
   }
 
   // A conversation sends vars.prompt, then each follow-up, to one session.
@@ -59,7 +97,7 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
   if (Array.isArray(data?.vars?.followups) || Array.isArray(data?.vars?.turns)) {
     errors.push(`${where}: put follow-up turns under vars.conversation.followups; promptfoo expands top-level array vars`);
   }
-  if (expect?.turns !== undefined) {
+  if (expect?.turns !== undefined && user === undefined) {
     const want = 1 + (Array.isArray(followups) ? followups.length : 0);
     if (!Array.isArray(expect.turns) || expect.turns.length !== want) {
       errors.push(`${where}: expect.turns must have ${want} entries, one per turn`);
@@ -71,13 +109,19 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
       if (!skills.has(name)) errors.push(`${where}: unknown skill ${name}`);
     }
   }
-  if (data?.vars?.judge && !String(data.vars.judge.rubric || '').trim()) errors.push(`${where}: judge.rubric is required when judge is set`);
+  const judge = data?.vars?.judge;
+  if (judge && !String(judge.rubric || '').trim()) errors.push(`${where}: judge.rubric is required when judge is set`);
+  if (judge?.decisions && !judge.decisions.direction && !judge.decisions.standards && !judge.decisions.constraints) {
+    errors.push(`${where}: judge.decisions needs direction, standards or constraints files`);
+  }
+  if (judge?.screenshots && !judge.screenshots.start && !judge.screenshots.url) errors.push(`${where}: judge.screenshots needs start or url`);
   const assertions = [].concat(data?.assert || []);
   if (!assertions.some((item) => item?.value === 'file://assertions/contract.mjs')) {
     errors.push(`${where}: must use assertions/contract.mjs`);
   }
-  for (const bundle of String(data?.vars?.bundles || '').split(',').map((item) => item.trim()).filter(Boolean)) {
-    if (!fs.existsSync(path.join(ROOT, '..', 'plugins', bundle, 'skills'))) errors.push(`${where}: unknown bundle ${bundle}`);
+  // A list of bundle sets runs the case once per set (an install-size grid); `all` is every plugin.
+  for (const bundle of [].concat(data?.vars?.bundles || []).flatMap((set) => String(set).split(',')).map((item) => item.trim()).filter(Boolean)) {
+    if (bundle !== 'all' && !fs.existsSync(path.join(ROOT, '..', 'plugins', bundle, 'skills'))) errors.push(`${where}: unknown bundle ${bundle}`);
   }
   cases.push({ id, name, gate: meta.gate, stage: meta.stage, kind: meta.kind, file });
 }

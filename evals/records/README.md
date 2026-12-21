@@ -9,7 +9,7 @@ records (see [legacy/README.md](legacy/README.md)).
 
 ```text
 evals/records/<date>-<revision>[-<gate>]/
-  record.json   machine-readable record (schema 3)
+  record.json   machine-readable record (schema 4)
   summary.md    the same run as tables
 ```
 
@@ -20,8 +20,8 @@ unreviewed agent output.
 
 ## Produce a record
 
-A model run needs OpenCode, a model and a seeded data home; see
-[provider constraints](../README.md#provider-constraints).
+A model run needs a client (OpenCode or Claude Code), a model and, for OpenCode, a seeded data home; see
+[providers](../README.md#providers).
 
 ```sh
 # Three repeats (the default) of the PR gate, with and without Conditor skills.
@@ -39,7 +39,7 @@ then does not reproduce it. Never edit a record by hand or write one without a r
 
 ## Fields
 
-`record.json` has six parts.
+`record.json` has seven parts.
 
 | Part | Field | Meaning |
 | --- | --- | --- |
@@ -47,12 +47,13 @@ then does not reproduce it. Never edit a record by hand or write one without a r
 | | `gate` | Run mode: `pr`, `ci`, `nightly`, `full` or `case` |
 | | `revision`, `dirty` | Commit under test (`EVAL_BUILD` or `git rev-parse HEAD`) and whether the tree had uncommitted changes |
 | | `variants`, `repeats` | Variants run and the number of repeats per case and variant |
-| `subject` | `provider`, `provider_version` | Client harness (`opencode`) and its reported version |
+| `subject` | `provider`, `provider_version` | Client harness (`opencode` or `claude-code`) and its reported version |
 | | `model` | Model id passed to the client |
 | | `build`, `data_home`, `config` | Build label, data-home mode and configuration isolation |
 | `totals` | per variant | `runs`, `pass`, `fail`, `error`, `tokens`, `cost_usd`, `duration_ms` |
 | `cases` | per case and variant | The same tallies across repeats |
 | `stages` | per stage and variant | `turns`, `tokens`, `cost_usd`, `duration_ms`, summed from each run's turns; a turn takes its `expect.turns[].stage` label or the case stage |
+| `models` | per variant and model | `input`, `output`, `cache_read`, `cache_write`, `cost_usd` summed over runs; subagents on another model get their own row |
 | `runs` | one entry per case, variant and repeat | See below |
 
 Each entry in `runs`:
@@ -66,11 +67,13 @@ Each entry in `runs`:
 | `score`, `reason` | Contract score and the failing checks, or the error |
 | `exit` | Client exit code |
 | `tokens`, `cost_usd`, `duration_ms` | Usage reported by the client and wall time |
-| `model`, `provider_version` | As run |
+| `model`, `provider`, `provider_version` | As run |
+| `usage_by_model` | Tokens and cost per model the run used, as the client reported them |
+| `bundles` | The bundles installed; an install-size case runs once per entry |
 | `skills` | Skill source directories configured for the session (empty for `baseline`) |
 | `tools`, `changed_files` | Tools used and files changed in the workspace |
 | `loaded_skills` | Skills the session loaded, read from skill-tool calls and `SKILL.md` reads in the trace |
-| `turns` | One entry per turn (one for a single-prompt case): `turn`, `stage`, `exit`, `tokens`, `cost_usd`, `duration_ms`, `loaded_skills`, `changed_files` |
+| `turns` | One entry per turn (one for a single-prompt case): `turn`, `stage`, `exit`, `tokens`, `cost_usd`, `duration_ms`, `loaded_skills`, `changed_files`, `reply` (the simulated user's rule that started the turn), `status_changes` (document statuses the turn changed) and `usage_by_model` |
 | `output` | First 3000 characters of the final text |
 | `judge` | Advisory judge result when the case has a rubric and the judge ran |
 | `workspace`, `trace` | Local paths at run time; they do not exist on another machine |
