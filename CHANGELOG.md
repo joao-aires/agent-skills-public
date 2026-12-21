@@ -136,6 +136,16 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Bundle versions are bumped for every bundle whose packaged content changed: a major version for `sdlc` and a minor version for `frontend-development`, because skills were renamed or removed; a minor version for `strategy`; patch versions for `ai-development`, `ai-python-development`, `backend-development`, `backend-python-development`, `development-tooling`, `documentation`, `operations-platforms`, `saas-development` and `visualization`, whose references and READMEs follow the new names.
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
+### Fixed
+
+- Session bootstrap and skill search, in `sdlc` 3.4.1:
+  - Only a line that says exactly `process: off` switches a folder off; `process: office hours` no longer does.
+  - Claude Code records which sessions have had the session text (an empty file per session id under `$TMPDIR`) instead of searching the transcript, so a session that merely read the bootstrap file still gets the text after `/letsgo`.
+  - The OpenCode plugin gives the text it adds its own part id, and keeps a message sent as a plain string.
+  - The skill search matches whole words, and the start of a word from four letters: `ui` no longer finds "build". It also reads files with Windows line ends and quoted names.
+- Evals: the OpenCode provider loads the session bootstrap plugin as an installation does, so its entry cases measure the installed behaviour; `CONDITOR_*` variables in the caller's shell no longer reach the agent; the new nightly case `letsgo-switches-on` covers the opt-in, and a `setup` prompt in the trigger matrix is now a near-miss for it.
+- Repository checks: a build fails on files no source accounts for and on a stale Cursor manifest; the session bootstrap may name only current skills; work-type validation fails, rather than passing, when the work-order schema lists no types; upstream errors name their source.
+
 ### Migration
 
 Renamed and removed skills ship without aliases. To upgrade an installation:
