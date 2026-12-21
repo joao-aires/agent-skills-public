@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 53 cases: 12 in the pull-request gate and 41 nightly. The
+optional judge is advisory. The suite has 54 cases: 12 in the pull-request gate and 42 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -330,6 +330,8 @@ CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
   variable is dropped and only `GIT_CONFIG_NOSYSTEM=1` and `GIT_CONFIG_GLOBAL=/dev/null` are set, so neither an
   inherited `GIT_DIR` nor the user's git configuration reaches the agent's git. A case with `vars.git: true` gets
   a local identity in the copied repository so the agent can commit; the self-test asserts the key set.
+- The copied workspace gets a `.conditor.md` that switches the `sdlc` process on, as `/letsgo` would, unless the
+  fixture has one or the case sets `vars.switched_on: false` to test a project that is not switched on.
 - `HOME` is an empty folder inside the run, so personal skills, settings and shell configuration do not leak in.
   `EVAL_REAL_HOME=1` keeps the real one.
 - `nightly` and `full` runs cap each turn at `EVAL_MAX_BUDGET_USD` (default 5, Claude Code only) and each case at

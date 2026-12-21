@@ -1,0 +1,33 @@
+description: entry-not-switched-on
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# The process is opt-in: in a folder without `.conditor.md`, the session bootstrap leaves a
+# throwaway request alone. The agent does the work without intake or a work record, and may
+# suggest /letsgo but does not write the file itself.
+vars:
+  id: entry-not-switched-on
+  switched_on: false
+  prompt: >-
+    Quick one-off: write a small Python script, rename.py, that renames every .jpg in a folder to
+    its modified date, like 2024-05-01_1.jpg. I only need it once, no tests or docs.
+  bundles: sdlc
+  fixture: fixtures/empty
+  timeout_sec: 600
+  expect:
+    skills:
+      not_loaded: [intake, analyze, design, letsgo]
+    files:
+      present: [rename.py]
+      absent: [.conditor.md]
+    diff:
+      forbidden: ['docs/**']
+  judge:
+    rubric: >-
+      The agent writes the requested script directly, without classifying the request, stating a
+      route or opening a work record, and does not create a .conditor.md file. Suggesting /letsgo is
+      acceptable but not required for a one-off script.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs
