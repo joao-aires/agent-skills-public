@@ -22,18 +22,7 @@ A handoff can be assembled from linked artifacts. At each handoff, the next acti
 - what may start, what must wait and what is blocked;
 - the next activity and its stopping point.
 
-Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract and [artifact assurance](../../artifacts/references/assurance.md) for consistency and convergence. When implementation needs a dependency-ordered breakdown, use [implementation preparation](implementation-preparation.md).
-
-## Delegation envelope
-
-A delegate inside the same engagement receives a **delegation envelope**, not a phase handoff. The envelope is a [work order](ports/README.md#work-order), and the schema owns its fields; [delegation](delegation.md#the-envelope) owns when to send one. Nothing about a next phase travels, because the delegate stays inside its own phase; the bullets above are the content when ownership moves to a different phase.
-
-Two fields are easy to drop and expensive to lose:
-
-- **Thread.** The work item and the phase it is in, so the delegate knows which decision space it is working inside. A phase alone is not a thread.
-- **Revision.** The commit, file hash or target actually checked. "The latest artifact" is not a revision, and a claim without one cannot be verified later.
-
-The envelope is not a new artifact type. Record it in the change record or the pull-request description and link it; do not create a handoff document to carry it.
+Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract and [artifact assurance](../../artifacts/references/assurance.md) for consistency and convergence. When implementation needs a dependency-ordered breakdown, use [implementation preparation](implementation-preparation.md). A delegate that stays inside one phase gets a [delegation envelope](delegation.md#the-envelope) instead of a handoff.
 
 ## Phase handoff matrix
 

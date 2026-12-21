@@ -23,11 +23,18 @@ Do not delegate an acceptance, a scope change, the authorization for a merge or 
 
 ## The envelope
 
-Send pointers and permissions, not a transcription. The delegate reads the sources itself. The envelope is a [work order](ports/README.md#work-order): thread and phase, objective, inputs at a named revision, acceptance, risk tier, workspace and write scope, authority, stopping point and the return expected. The schema owns the full field list.
+A delegate inside the same engagement receives a **delegation envelope**, not a phase handoff. Nothing about a next phase travels, because the delegate stays inside its own phase; the [handoff](handoff.md#the-rule) content applies when ownership moves to a different phase.
 
-An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope. [Handoff](handoff.md#delegation-envelope) explains why thread and revision are the fields most often lost.
+The envelope is a [work order](ports/README.md#work-order): thread and phase, objective, inputs at a named revision, acceptance, risk tier, workspace and write scope, authority, stopping point and the return expected. The schema owns the full field list. Send pointers and permissions, not a transcription: the delegate reads the sources itself.
 
-Execution mechanics — the dispatch prompt, per-task review and return record — are in [dispatch](dispatch.md).
+Two fields are easy to drop and expensive to lose:
+
+- **Thread.** The work item and the phase it is in, so the delegate knows which decision space it is working inside. A phase alone is not a thread.
+- **Revision.** The commit, file hash or target actually checked. "The latest artifact" is not a revision, and a claim without one cannot be verified later. An envelope that says "the latest artifact is here" is incomplete: it must name the revision, the acceptance and the write scope.
+
+The envelope is not a new artifact type. Record it in the change record or the pull-request description and link it; do not create a handoff document to carry it.
+
+Execution mechanics, such as the dispatch prompt, per-task review and the return record, are in [dispatch](dispatch.md).
 
 ## Context the delegate needs
 

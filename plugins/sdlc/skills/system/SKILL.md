@@ -34,7 +34,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Start a delegate, review it per task and close it | [Dispatch](references/dispatch.md) |
 | Build a set of ready tickets or a milestone | [`deliver`](../deliver/SKILL.md) |
 | Write or read a work order, return record, evidence block, decision request, outcome or risk tier | [Factory ports](references/ports/README.md) |
-| Learn from an agent run that went wrong or stopped early, or decide what to watch when managing agents | [Run review](references/run-review.md) |
+| Learn from an agent run that went wrong or stopped early, or decide what to watch when managing agents | [Dispatch: when a run goes wrong](references/dispatch.md#when-a-run-goes-wrong) |
 | Order implementation work and its checks | [Implementation preparation](references/implementation-preparation.md) |
 | Report review findings | [Review findings](references/review-findings.md) |
 | Search expertise for each section, select supporting methods and handle absent expertise | [Composition](references/composition.md) |
