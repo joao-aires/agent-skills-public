@@ -1,8 +1,10 @@
-// Session bootstrap for OpenCode: puts the text in
-// hooks/session-bootstrap.md at the start of the first user message,
-// so the agent starts software work with the Conditor activities. Delegate (child)
-// sessions are skipped: they follow their brief. Set CONDITOR_BOOTSTRAP=off to drive
-// activities by hand. Works with the V1 (named export) and V2 ({ id, setup }) plugin hosts.
+// Session bootstrap for OpenCode: puts a block of hooks/session-bootstrap.md at the
+// start of the first user message: <conditor-session> when the nearest .conditor.md
+// above the project folder switches the process on, otherwise <conditor-dormant>.
+// It is checked on each request, so /letsgo takes effect on the next message. Delegate
+// (child) sessions are skipped: they follow their brief. CONDITOR_BOOTSTRAP=off sends
+// nothing; CONDITOR_BOOTSTRAP=on acts as switched on. Works with the V1 (named export)
+// and V2 ({ id, setup }) plugin hosts.
 // The injection shape follows obra/superpowers' OpenCode plugin (MIT).
 import fs from 'fs';
 import path from 'path';
@@ -10,10 +12,11 @@ import { fileURLToPath } from 'url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TEXT_PATH = path.resolve(here, '../hooks/session-bootstrap.md');
-const MARKER = '<conditor-session>';
+const SESSION = 'conditor-session';
+const DORMANT = 'conditor-dormant';
+const TURN = 'conditor-turn';
 let cached;
 
-const TURN = '<conditor-turn>';
 const block = (all, tag) => {
   const start = all.indexOf(`<${tag}>`);
   const end = all.indexOf(`</${tag}>`);
@@ -26,13 +29,30 @@ const read = () => {
   }
   return cached;
 };
-// The session block goes once at the start; the short turn reminder goes on the latest
-// user message of each request, which the host does not store.
-const text = () => (read() ? block(read(), 'conditor-session') : null);
-const turnText = () => (read() ? block(read(), 'conditor-turn') : null);
-const hasTurn = (parts) => (parts || []).some((p) => p && p.type === 'text' && typeof p.text === 'string' && p.text.startsWith(TURN));
+const text = (tag) => (read() ? block(read(), tag) : null);
 const disabled = () => process.env.CONDITOR_BOOTSTRAP === 'off';
-const hasMarker = (parts) => (parts || []).some((p) => p && p.type === 'text' && typeof p.text === 'string' && p.text.startsWith(MARKER));
+// On when the nearest .conditor.md, from the folder up, does not say "process: off".
+const switchedOn = (dir) => {
+  if (process.env.CONDITOR_BOOTSTRAP === 'on') return true;
+  let d = path.resolve(dir || process.cwd());
+  for (;;) {
+    const file = path.join(d, '.conditor.md');
+    try {
+      if (fs.statSync(file).isFile()) return !/^\s*process:\s*off/im.test(fs.readFileSync(file, 'utf8'));
+    } catch { /* no marker here */ }
+    const up = path.dirname(d);
+    if (up === d) return false;
+    d = up;
+  }
+};
+const isBlock = (tag) => (p) => p && p.type === 'text' && typeof p.text === 'string' && p.text.startsWith(`<${tag}>`);
+const has = (parts, tag) => (parts || []).some(isBlock(tag));
+// The session or dormant block goes once at the start; the short turn reminder goes on
+// the latest user message of each request, which the host does not store.
+const plan = (dir) => {
+  const on = switchedOn(dir);
+  return { on, tag: on ? SESSION : DORMANT, body: text(on ? SESSION : DORMANT), turn: on ? text(TURN) : null };
+};
 
 const children = new Map();
 const isChild = async (lookup, sessionID) => {
@@ -49,18 +69,18 @@ const isChild = async (lookup, sessionID) => {
 };
 
 // V1 host (OpenCode 1.x)
-export const ConditorPlugin = async ({ client }) => ({
+export const ConditorPlugin = async ({ client, directory } = {}) => ({
   'experimental.chat.messages.transform': async (_input, output) => {
-    const body = text();
+    const { on, tag, body, turn } = plan(directory);
     if (disabled() || !body || !output.messages?.length) return;
     const first = output.messages.find((m) => m.info?.role === 'user');
     if (!first || !first.parts?.length) return;
     if (client && await isChild((id) => client.session.get({ path: { id } }), first.info.sessionID)) return;
-    if (!hasMarker(first.parts)) first.parts.unshift({ ...first.parts[0], type: 'text', text: body });
+    if (on) first.parts = first.parts.filter((p) => !isBlock(DORMANT)(p));
+    if (!has(first.parts, tag)) first.parts.unshift({ ...first.parts[0], type: 'text', text: body });
     const users = output.messages.filter((m) => m.info?.role === 'user');
     const last = users[users.length - 1];
-    const turn = turnText();
-    if (turn && last && last !== first && last.parts?.length && !hasTurn(last.parts)) {
+    if (turn && last && last !== first && last.parts?.length && !has(last.parts, TURN)) {
       last.parts.push({ ...last.parts[last.parts.length - 1], type: 'text', text: turn });
     }
   },
@@ -71,17 +91,17 @@ async function setup(ctx) {
   if (!ctx?.session || typeof ctx.session.hook !== 'function') return;
   const inject = async (event) => {
     try {
-      const body = text();
+      const { on, tag, body, turn } = plan(ctx.directory);
       if (disabled() || !body || !event.messages?.length) return;
       const first = event.messages.find((m) => m.role === 'user');
       if (await isChild(ctx.session.get ? (id) => ctx.session.get({ sessionID: id }) : null, event.sessionID)) return;
-      if (first && hasMarker(first.content)) { /* already carries the session block */ }
+      if (on && first && Array.isArray(first.content)) first.content = first.content.filter((p) => !isBlock(DORMANT)(p));
+      if (first && has(first.content, tag)) { /* already carries the block */ }
       else if (first && Array.isArray(first.content)) first.content.unshift({ type: 'text', text: body });
       else event.messages.push({ role: 'user', content: [{ type: 'text', text: body }] });
       const users = event.messages.filter((m) => m.role === 'user');
       const last = users[users.length - 1];
-      const turn = turnText();
-      if (turn && last && last !== first && Array.isArray(last.content) && !hasTurn(last.content)) {
+      if (turn && last && last !== first && Array.isArray(last.content) && !has(last.content, TURN)) {
         last.content.push({ type: 'text', text: turn });
       }
     } catch (err) {

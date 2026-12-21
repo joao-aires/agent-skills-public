@@ -44,7 +44,7 @@ An **activity** is a requested engagement with an intent, entry conditions, an o
 
 The **work type** says what kind of work was asked for. It selects the route: which activities run, at what depth, and which artifacts they create or update. [Work types](references/work-types.md) owns the eight types, their routes and depth per phase, the build, change and light-check modes, the greenfield path and the signals that raise maintenance work. Activities point at that reference instead of restating routes.
 
-`intake` is the front door: it classifies every request and returns its route. Where the client supports it, a short session bootstrap from the `sdlc` hooks sends software work there; set `CONDITOR_BOOTSTRAP=off` to start activities by hand. Once `plan` has cut an epic's milestone into ready tickets, the [`deliver`](../deliver/SKILL.md) workflow runs each ticket's own route.
+`intake` is the front door: it classifies every request and returns its route. The process is opt-in for each project: in a folder that the user switched on with [`/letsgo`](../letsgo/SKILL.md), a short session bootstrap from the `sdlc` hooks sends software work there. Elsewhere the bootstrap only suggests `/letsgo` once the work looks meant to last, and a named activity still runs. `CONDITOR_BOOTSTRAP=off` turns the bootstrap off. Once `plan` has cut an epic's milestone into ready tickets, the [`deliver`](../deliver/SKILL.md) workflow runs each ticket's own route.
 
 ## What every activity defines
 
