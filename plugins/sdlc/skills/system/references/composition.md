@@ -1,6 +1,8 @@
 # Composition: select expertise without losing the outcome
 
-The requested activity owns its outcome, scope and stopping point. Supporting methods deepen the work; they do not replace the activity or become prerequisites.
+This reference covers how an activity finds and uses supporting expertise: the expertise search each step runs, how skills are selected by capability, how a skill declares cross-plugin expertise, and what to do when none is installed. Read it before a step writes code or a document, or when you write a skill's `## Composition` section.
+
+The requested activity owns its outcome, scope and stopping point. Supporting methods deepen the work; they do not replace the activity or become prerequisites. The [`artifacts`](../../artifacts/SKILL.md) skill owns artifact contracts, homes and quality.
 
 ## Search expertise per section
 
@@ -50,6 +52,8 @@ A skill that relies on expertise from another plugin declares it in a `## Compos
 | Security and privacy | Threat, identity, supply-chain and compliance depth |
 
 Each line reads `- **<Type>.** For <need>, use installed <capability> expertise when it is available.` The section ends with: "Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point." A method, workflow or system skill writes "the calling activity's". The repository validator checks the labels, the wording, the fallback and that a skill relying on installed expertise has the section.
+
+## Typical needs and the expertise to seek
 
 | Need encountered during work | Expertise to seek | Fit to establish |
 | --- | --- | --- |
@@ -101,5 +105,3 @@ Optional guidance is not authority over the accepted project. Apply these rules:
 - Preserve required internal links and package resources. Optional cross-package guidance is selected by capability, not by a resolver.
 - Keep reference atlases, pattern libraries and blueprints separate from execution tasks; do not copy their whole contents into a generic skill.
 - Respect native invocation controls and the requested stopping point. Help may name observed activities; it must not fire them.
-
-The [`artifacts`](../../artifacts/SKILL.md) skill owns artifact contracts, homes and quality. This reference owns how supporting expertise composes around the activity.

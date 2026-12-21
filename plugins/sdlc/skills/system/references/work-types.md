@@ -1,5 +1,7 @@
 # Work types: what kind of work was asked for, and its route
 
+This reference classifies a request into a work type and gives the route that type follows: which activities run, at what depth, and which records they write. Read it when `intake` classifies a request, when an activity needs the depth its route sets, when a new product starts from an idea, or when a signal from operation has to become work.
+
 Three concepts describe any piece of work:
 
 - An **activity** says what is done, such as `analyze`, `implement` or `run-postmortem`.
@@ -13,7 +15,7 @@ request → intake: work type, mode, risk tier → route → activities → crea
         → release → operation produces signals → new requests
 ```
 
-Read this reference when `intake` classifies a request, when an activity needs the depth its route sets, or when a signal from operation has to become work. The tables are generated from [`work-types.json`](work-types.json) by `python scripts/work_types.py --write`; change the data, not the tables.
+The tables below are generated from [`work-types.json`](work-types.json) by `python scripts/work_types.py --write`; change the data, not the tables.
 
 ## Choose the work type
 

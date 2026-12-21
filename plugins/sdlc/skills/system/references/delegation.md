@@ -1,6 +1,8 @@
 # Delegation: hand work to another context
 
-Delegation starts a second context, gives it bounded work and takes back a result. It is the [hand-off](handoff.md) move inside a phase: a unit of work changes hands, while the requested activity keeps accountability, scope and stopping point. [Composition](composition.md) is the other case — expertise is consulted, but no work changes hands.
+Delegation starts a second context, gives it bounded work and takes back a result. This reference covers when to delegate, what goes into the envelope, what comes back, how independent the result is, and how the contract adapts to a limited host. Read it before you hand work to another context; [dispatch](dispatch.md) covers how to run the delegate once you do.
+
+Delegation is the [hand-off](handoff.md) move inside a phase: a unit of work changes hands, while the requested activity keeps accountability, scope and stopping point. [Composition](composition.md) is the other case: expertise is consulted, but no work changes hands.
 
 It exists for three reasons: work that would otherwise flood the current context with logs, diffs or search results; depth that needs a specialist pass; and review that must not share the author's reasoning.
 
@@ -75,10 +77,11 @@ The contract needs one host capability: a context that can be started without th
 
 | Missing | Adaptation |
 | --- | --- |
-| Subagent surface | Run the pass in the current context and record that it shares context |
-| Nesting beyond the first level | The delegate runs its own sub-steps instead of starting further agents |
-| Background execution | Run it in the foreground and keep the current work stopped |
-| Separate workspace | Narrow the write scope and serialize writers by file set |
+| Subagent surface | Run the pass in the current context, label it as sharing context, and do not call it independent review |
+| Nesting beyond the first level | The delegate runs its own sub-steps instead of starting further agents: the orchestrator starts implementation and review as separate top-level dispatches, and the implementer runs its checks and repairs inside its own context |
+| Background execution | Run the delegate in the foreground, keep the current work stopped, and do not claim parallel progress |
+| Separate workspace | Narrow the write scope, serialize writers by file set, name file hashes as the revision, and review the working-tree diff |
+| Commit or push not authorized | Return the working tree and its hashes; review and verify that revision and record that it is uncommitted |
 
 A missing capability changes the evidence, not the acceptance standard. Record the adaptation where the result is recorded.
 

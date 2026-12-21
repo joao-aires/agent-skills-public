@@ -1,6 +1,8 @@
 # Factory ports
 
-The ports are the contracts Conditor gives to whatever carries the work: a person in a terminal, a tracker, a code host or a factory queue. The JSON Schemas in this folder (JSON Schema 2020-12) are the source of truth. The tables below are generated from them, and the `system` references link here instead of repeating fields.
+The ports are the contracts Conditor gives to whatever carries the work: a person in a terminal, a tracker, a code host or a factory queue. Read this page when you write or read a work order, return record, evidence block, decision request, outcome or risk assessment.
+
+The JSON Schemas in this folder (JSON Schema 2020-12) are the source of truth, and each one carries worked examples in its `examples` array. The tables below are generated from them by `python scripts/ports.py --write`, and the `system` references link here instead of repeating fields.
 
 | Port | Use it when |
 | --- | --- |

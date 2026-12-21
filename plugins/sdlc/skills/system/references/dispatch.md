@@ -1,14 +1,16 @@
 # Dispatch: start a delegate, review it and close it
 
-Dispatch is the execution half of [delegation](delegation.md). Delegation owns when work leaves the current context, what context the delegate needs, how independence is judged and how the contract degrades. The [ports](ports/README.md) own the fields of the work order and the return record. This reference owns the mechanics: what to send, how to review it per task, how to run the final pass and what the orchestrator keeps.
+Dispatch is the execution half of [delegation](delegation.md). This reference covers the mechanics: what to send, how to choose the capability tier, how to review each task and run the final pass, how parallel delegates stay out of each other's way, what the orchestrator keeps, and what to learn when a run goes wrong. Read it when you start, review or close a delegate.
+
+Delegation owns when work leaves the current context, what context the delegate needs, how independence is judged and how the contract degrades on a limited host. The [ports](ports/README.md) own the fields of the work order and the return record.
 
 When the orchestrator runs a set of ready tickets, such as a milestone, its lead loop is the [`deliver`](../../deliver/SKILL.md) workflow: frontier, batch, dispatch, check, record and the integrated review. This reference owns the mechanics each of those steps uses.
 
 ## One implementing delegate per thread per phase
 
-Dispatch one implementing delegate per thread per phase. The thread is the **work item** — an endpoint, a migration, a screen, a document — not the activity inside it. The implementer for that item writes the code and its tests, runs the checks and repairs its own red pipeline. Splitting code, tests and checks into separate delegates for the same item creates contexts that each rebuild the others' state. The rule bounds implementers, not passes: a per-task review, an integrated review and a verification are additional bounded passes on the same artifact, and they read the artifact rather than the implementer's work.
+Dispatch one implementing delegate per thread per phase. The thread is the **work item**, such as an endpoint, a migration, a screen or a document, not the activity inside it. The implementer for that item writes the code and its tests, runs the checks and repairs its own red pipeline. Splitting code, tests and checks into separate delegates for the same item creates contexts that each rebuild the others' state. The rule bounds implementers, not passes: a per-task review, an integrated review and a verification are additional bounded passes on the same artifact, and they read the artifact rather than the implementer's work.
 
-A new phase is a new delegate with a new context. `T1 · implementation` and `T1 · testing` are separate dispatches, even when the same person or host starts both. Reusing the implementation context for testing hides whether the handoff was complete.
+A new phase is a new delegate with a new context: `T1 · implementation` and `T1 · testing` are separate dispatches, even when the same person or host starts both. [Delegation](delegation.md#when-to-delegate) explains why the phase boundary matters.
 
 Split by work item, not by activity inside it, and only where items are independent. Items that change the same shared state or an unsettled decision run sequentially or wait for the frontier; the [conflict rule](#isolation-and-duplicate-work) says what counts as shared. [Parallel increments](../../plan/references/breakdown.md#run-increments-in-parallel) owns the dependency graph and merge rule.
 
@@ -24,7 +26,7 @@ Review each task when its slice reaches a reviewable revision, then run one fina
 
 Reviewers run at least at the `standard` [capability tier](#choose-the-capability-tier), on the stronger model where the host lets you choose; the integrated review over a milestone or other multi-ticket diff runs at `deep`.
 
-Never self-certify. The delegate that wrote the change is not its reviewer or verifier, and a second pass in the same context is a re-read rather than assurance. Say which kind of pass happened where the result is recorded.
+Never self-certify: the delegate that wrote the change is not its reviewer or verifier. [Independence](delegation.md#independence) says how to judge and record which kind of pass happened.
 
 ## The envelope in practice
 
@@ -125,6 +127,8 @@ Stop and return a decision request when:
 - the same failure repeats without new evidence;
 - merge, deploy, publish or release authorization is being requested.
 
+When the host lacks a capability, adapt as [delegation](delegation.md#degradation) lists, and record the adaptation with the result.
+
 The orchestrator keeps the decisions that do not travel: which findings are valid, how conflicting findings resolve, scope and authority, integration and conflict resolution, the final claim about what the evidence supports, merge/deploy/publish, the user report and the engagement state.
 
 ## When a run goes wrong
@@ -172,20 +176,6 @@ People who manage agents own the parts that cannot be delegated: what is accepte
 - **Own the gates.** Accepting a risk tier above the default, approving a commit, merging and releasing stay with named people. Check that the host enforces them, and that no agent approves its own work.
 - **Watch the signals.** Blocked rate, rework (findings per change), runs with self-assessed evidence only, cost per stage, and decision requests that keep returning on the same topic. A recurring decision request usually means a missing product or design decision, not an agent problem.
 
-## When the host is limited
-
-[Delegation](delegation.md#degradation) owns the capability list. The mechanics change as follows, and the adaptation is recorded with the result.
-
-| Missing | Run this way |
-| --- | --- |
-| Nesting beyond the first level | The orchestrator starts implementation and review as separate top-level dispatches; the implementer runs its checks and repairs inside its own context instead of starting another delegate |
-| Background execution | Run the delegate in the foreground, keep the current thread stopped, and do not claim parallel progress |
-| Separate workspace | Serialize writers by file set, name file hashes as the revision, and review the working-tree diff |
-| Subagent surface | Run the pass in the current context, label it as sharing context, and do not call it independent review |
-| Commit or push not authorized | Return the working tree and its hashes; review and verify that revision and record that it is uncommitted |
-
-A missing capability changes the evidence, not the acceptance standard.
-
 ## Worked example
 
 `T2 export panel · implementation` is ready on top of merged `T1`. The orchestrator creates `feat/export-panel` from `main@a1b2c3d` and dispatches:
@@ -210,6 +200,6 @@ Return: a return record to the work record
 
 The implementer returns `feat/export-panel@7c9d0e1` with the export path, focused tests and typecheck green, and records that the load test was not run. The `examples` arrays of the [work order](ports/work-order.schema.json) and [return record](ports/return-record.schema.json) schemas hold this work order and the final return record.
 
-Reviewer R1 gets the range `a1b2c3d...7c9d0e1`, the accepted design, REQ-12 and REQ-13, the repository standards and the checks already run — not the implementer's reasoning. It reports one high finding: in `exports/handler.ts:54`, the audit row is written before the permission check, so a denied export leaves a record. The orchestrator checks the finding against REQ-13, accepts it, and asks the implementer to fix it. The implementer moves the check, adds a denial regression test, re-runs the affected checks and returns `@8d1e2f3`.
+Reviewer R1 gets the range `a1b2c3d...7c9d0e1`, the accepted design, REQ-12 and REQ-13, the repository standards and the checks already run, but not the implementer's reasoning. It reports one high finding: in `exports/handler.ts:54`, the audit row is written before the permission check, so a denied export leaves a record. The orchestrator checks the finding against REQ-13, accepts it, and asks the implementer to fix it. The implementer moves the check, adds a denial regression test, re-runs the affected checks and returns `@8d1e2f3`.
 
 Final reviewer R2 reads the integrated diff `a1b2c3d...8d1e2f3` and finds no material defects. It records one open question about the maximum export size. The verifier V1 starts from the requirements, the design and `@8d1e2f3`, runs the permission and export checks itself, exports ten thousand rows and observes the CSV and the absent audit row. It reports the stated acceptance verified, with a coverage gap for the hundred-thousand-row case, and does not repair the size limit. The orchestrator records the evidence and gap, closes the thread, and leaves merge to the owner.

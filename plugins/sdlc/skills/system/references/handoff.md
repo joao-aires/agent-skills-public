@@ -2,7 +2,7 @@
 
 This reference says what crosses a phase boundary: what the next activity needs to start safely, and where it comes from. Read it when one phase hands work to another, or when you check what you received before depending on it.
 
-The lifecycle is a graph of outcomes, not a compulsory pipeline. A request can start at any activity and stop at its result. When several activities are carried forward, each hands off accepted decisions, artifacts and evidence to the next, and the next activity checks what it received before depending on it.
+The lifecycle is a graph of outcomes, not a compulsory pipeline. A request can start at any activity and stop at its result. When several activities are carried forward, each hands off accepted decisions, artifacts and evidence to the next, and the next one checks what it received before depending on it.
 
 A **handoff** is the set of accepted outcomes, decisions, evidence and open questions the next phase needs to start safely. It is not a document type and not an approval gate. One phase may satisfy a handoff with several artifacts: an ECR section, a design proposal, a design specification, a C4 view, a contract, a test result or a runbook.
 
@@ -62,40 +62,20 @@ Signals from operation start maintenance work, and the activity that processes e
 
 `review` closes implementation: it follows testing and is the gate before merge. Security, privacy and governance are **methods** that attach to the activity that owns the decision and evidence; they do not form a separate phase.
 
-## What each handoff must make visible
+## Where handoffs usually fall short
 
-### Requirements to design
+- **Requirements to design.** The designer must know who acts, what they may do, what observable result is promised, which quality constraints matter and which decisions are still open. A list of features is not enough.
+- **Design to implementation.** The implementer must know the accepted decision, the affected components and types, the alternatives that were rejected, the linked design artifacts that define the behavior, the seam between components, what evidence validated the direction and what may start or must wait. A design specification usually carries the interface handoff: flows, screens, states, content, components, tokens, responsive behavior, accessibility, motion and assets. C4, sequence and state views carry the system handoff. A design proposal carries the decision and the rejected alternatives.
+- **Implementation to testing.** The verifier must know the actual revision, the behavior that changed, the behavior that must not change, the checks already planned or run and any deviations from the accepted design. A summary of intentions is not evidence.
+- **Testing to deployment.** Whoever performs the deployment must know what was actually checked, at which revision and target, what failed or was skipped, what risk remains and whether readiness is ready, limited or blocked.
+- **Deployment to maintenance.** The operator must know the target, rollout state, recovery path, signals, runbook changes and what was observed after release. A merge or build is not a deployment.
+- **Maintenance to learning.** The reviewer must know impact, response, recovery evidence and what remains unknown. Do not collapse customer impact into response duration.
 
-The designer must know who acts, what they may do, what observable result is promised, which quality constraints matter and which decisions are still open. A list of features is not enough.
-
-### Design to implementation
-
-The implementer must know the accepted decision, the affected components and types, the alternatives that were rejected, the linked design artifacts that define the behavior, the seam between components, what evidence validated the direction and what may start or must wait.
-
-A design specification is the usual carrier for the interface handoff: flows, screens, states, content, components, tokens, responsive behavior, accessibility, motion and assets. C4, sequence and state views carry the system handoff. A design proposal carries the decision and the rejected alternatives.
-
-### Implementation to testing
-
-The verifier must know the actual revision, the behavior that changed, the behavior that must not change, the checks already planned or run and any deviations from the accepted design. A summary of intentions is not evidence.
-
-### Testing to deployment
-
-Whoever performs the deployment must know what was actually checked, at which revision and target, what failed or was skipped, what risk remains and whether readiness is ready, limited or blocked.
-
-### Deployment to maintenance
-
-The operator must know the target, rollout state, recovery path, signals, runbook changes and what was observed after release. A merge or build is not a deployment.
-
-### Maintenance to learning
-
-The reviewer must know impact, response, recovery evidence and what remains unknown. Do not collapse customer impact into response duration.
-
-## Recording the handoff
+## Record the handoff
 
 - Put the summary in the owning artifact (ECR, design proposal, release note, incident record) and link the source.
 - State the revision or target for every claim that depends on one.
 - Separate confirmed evidence, plan and unknown.
-- Name what may start and what is blocked.
 - Keep one authority per concern; do not create a second copy because a handoff is convenient.
 - When a handoff changes, reopen the dependent decision rather than silently updating a summary.
 

@@ -92,7 +92,7 @@ Then stop. Report what merged, what is blocked and on which decision, the ruling
 
 ## When the host is limited
 
-Build inline only as a named fallback, when the host has no separate contexts at all. Say so before the first batch ("inline fallback: no subagents available") and record it on each ticket. Run the tickets one at a time, each still on its own branch with its own commits, its light checks and its light-check line in the PR description. Without worktrees, serialize writers. [Dispatch](../system/references/dispatch.md#when-the-host-is-limited) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
+Build inline only as a named fallback, when the host has no separate contexts at all. Say so before the first batch ("inline fallback: no subagents available") and record it on each ticket. Run the tickets one at a time, each still on its own branch with its own commits, its light checks and its light-check line in the PR description. Without worktrees, serialize writers. [Delegation](../system/references/delegation.md#degradation) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
 
 ## Anti-patterns
 

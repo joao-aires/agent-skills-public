@@ -1,12 +1,14 @@
 # Authority: what the activity may do
 
+This reference covers what an activity may do: its working boundaries, how unattended runs behave, when a finding needs a person's decision, and how to report what happened. Read it before an action that writes outside the workspace, publishes, merges, deploys or contacts someone, when the work runs unattended, or when a finding may change the product or its operating constraints.
+
 The requested activity, project policy and host controls own authorization. Selecting a skill, installing a plugin or being able to access a resource does not grant permission to publish, merge, deploy, send messages or mutate a provider.
 
-Authority comes in levels — read-only, local change, commit, push, merge, deploy and contact — and each needs its own grant. The [authority levels](ports/README.md#authority-level) in the work order port define them.
+Authority comes in levels (read-only, local change, commit, push, merge, deploy and contact), and each needs its own grant. The [authority levels](ports/README.md#authority-level) in the work order port define them.
 
 ## Working boundaries
 
-- Keep everything a task creates — data, logs, build output, test artifacts — inside the project workspace, in ignored folders, never in system or shared locations.
+- Keep everything a task creates, such as data, logs, build output and test artifacts, inside the project workspace, in ignored folders, never in system or shared locations.
 - Keep outputs and discovery inside the supplied scope, including during read-only assessment.
 - Use the permitted destination for authored scripts, screenshots and reports. Disclose a host-enforced conflict before substituting another location.
 - Client-managed caches are distinct from outputs the agent chooses to write.
