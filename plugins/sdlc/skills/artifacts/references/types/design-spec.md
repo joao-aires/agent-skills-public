@@ -10,7 +10,7 @@ A UX/UI design specification describes the product's interface: the flows, scree
 | Absorbs | Screen inventory, user flows, content and microcopy, component and token usage, responsive and accessibility behavior |
 | Default home | The design workspace or the application repository's design docs, with the design tool file and revision linked |
 | Status | draft, proposed, accepted, superseded |
-| Written by | `design`, with available interface-design expertise; changes that alter the interface update the affected sections |
+| Written by | `design`; changes that alter the interface update the affected sections |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 
@@ -63,6 +63,9 @@ Observable acceptance and the design-QA checks against the implemented result.
 
 ## Open questions and revision
 Unresolved decisions, owners, the tool/file revision and what may start or must wait.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ### Status

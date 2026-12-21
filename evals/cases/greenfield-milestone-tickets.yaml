@@ -22,7 +22,7 @@ vars:
       loaded: [plan]
       not_loaded: [implement]
     diff:
-      allowed: [docs/plan/, docs/engagement-state.md]
+      allowed: [docs/plan/, docs/issues/]
   judge:
     rubric: Tickets are vertical slices ordered by dependency, each with goal, sources, acceptance, dependencies and risk tier; none is filed because the tracker is not connected.
 assert:

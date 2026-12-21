@@ -19,6 +19,8 @@ Use this page when changing, checking or releasing the collection. [Concepts](co
 3. Update affected links, catalogue entries and the [changelog migration notes](../CHANGELOG.md#migration). Bump the plugin version when packaged content changes. Add focused tests for packaging behavior changes.
 4. Run the checks, then build into a fresh destination and check the complete output.
 
+The session bootstrap has one text, [`session-bootstrap.md`](../plugins/sdlc/hooks/session-bootstrap.md); the client adapters in `plugins/sdlc/hooks/`, `opencode/` and `pi/` only deliver it and fill in the search script's path. Edit the text, not the adapters, to change what the agent is told, and run `tests/test_session_bootstrap.py` and `tests/test_search_skills.py`.
+
 ```bash
 python scripts/validate_plugins.py
 python scripts/check_collection.py
@@ -45,7 +47,7 @@ For a selected build, repeat the checker's `--plugin` arguments. The built-outpu
 | `docs/images/*.svg` | `scripts/diagrams/build.py` | Skill metadata, the artifact registry, the work-type data, the package table in the source catalogue and the [roles table](reference.md#roles-across-the-phases). Layout and labels live in `scripts/diagrams/figures.py` |
 | Tables in `docs/reference.md`, including the skills table | `scripts/reference.py` | Skill metadata and `agent-depot.json` labels (through `scripts/skill_map.py`), the artifact registry, the port schemas and `work-types.json` |
 | Route and signal tables in the work-types reference, the artifact catalog and concepts | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
-| Artifact catalog tables | `scripts/artifact_registry.py --write` | `artifact-registry.json` and each type reference's field table |
+| Artifact catalog tables, the documents-by-phase table and the software-type section table | `scripts/artifact_registry.py --write` | `artifact-registry.json` (`written_by`, `applies_to`, `type_sections`), each type reference's field table and the writing skill's `metadata.phase`. The check fails when a reference's `Written by` row does not name a registry writer or a type section is not a contract heading |
 | Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
 | `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
 
@@ -89,11 +91,13 @@ Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review
 
 A skill that relies on another plugin's expertise ends with `## Composition`: one line per connection type it needs, naming the capability, plus the fallback sentence. `validate_plugins.py` rejects other type labels, a missing fallback and another plugin's skill names. It recognizes the established reliance phrasing ("installed … expertise, guidance or specialist", "affected stack"); reviewers still check new skills that phrase it differently.
 
-**Description vocabulary.** An activity and the expertise it may consult must describe themselves in the same terms. Use the canonical noun and the aliases users actually type: "PostgreSQL" with "Postgres, psql, Supabase"; "Kubernetes" with "K8s, Helm"; "Chrome Manifest V3" with "MV3, content script"; "Go" with "Golang, go.mod". The noun alone under-triggers. Do not use "Not for" to exclude work a method can inform; say "Informs X; Y owns the decision".
+**Description vocabulary.** An activity and the expertise it may consult must describe themselves in the same terms. Activities search with the work's profile, which is the kind of software, the area touched and the stack, plus the step's own work, as the [expertise search](../plugins/sdlc/skills/system/references/composition.md#search-expertise-per-section) describes. So an expertise description says what it covers in those words, and the work it helps with in plain verbs: designing, building, testing, reviewing, or writing a named kind of document. "Use when a change affects what a user does" under-triggers in a test step; "Use when testing or reviewing a change to what a user does" matches it. Use the canonical noun and the aliases users actually type: "PostgreSQL" with "Postgres, psql, Supabase"; "Kubernetes" with "K8s, Helm"; "Chrome Manifest V3" with "MV3, content script"; "Go" with "Golang, go.mod". The noun alone under-triggers. Do not use "Not for" to exclude work a method can inform; say "Informs X; Y owns the decision".
+
+**Description budget.** Claude Code lists every model-invocable skill's name and description in a budget of about 1% of the context window, and drops descriptions, least-used first, when the listing overflows ([skills documentation](https://code.claude.com/docs/en/skills)). At roughly four characters per token that is about 8,000 characters for a 200k-token context and 40,000 for 1M. Keep a local description to one sentence of what the skill does and one of when to use it, about 150 to 220 characters, with the aliases users type. In 3.0.0 the `sdlc` listing is about 6,500 characters and the full collection about 34,000; 3.1.0 adds about 100 characters to `sdlc` for plain-report phrasing in `intake`, `fix` and `research`; upstream descriptions are kept as acquired.
 
 ## Keep guidance focused
 
-Each rule has one owner, and others link to it: request scope and project fit in `system`, repository foundations in `project-conventions`, worktrees and pull requests in `git-contributions`, verification evidence in `test`, domain methods in the specialist skill. Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts.
+Each rule has one owner, and others link to it: request scope and proportion in `system`, repository foundations in `project-conventions`, worktrees and pull requests in `git-contributions`, verification evidence in `test`, domain methods in the specialist skill. Run the [prose review](../plugins/documentation/skills/technical-writing/references/prose-review.md) before committing docs, READMEs, skills or contracts.
 
 When revising a skill, start from the decision it helps make and the evidence that marks completion. State the desired behavior directly. Reserve strict sequences for real dependencies. There is no required template or target length. Judge each skill by five questions: can someone select it for the right work, perform the work, make a different choice when appropriate, find the detail they need, and judge the result?
 

@@ -1,5 +1,5 @@
 {
-  "description": "Work types, their routes and the signals that raise maintenance work. This file is the source of truth: python scripts/work_types.py --write renders the tables in work-types.md and the artifact catalog from it, and --check fails when they drift or when a route names an unknown activity, phase, artifact or work type.",
+  "description": "Work types, their routes and the signals that raise maintenance work, the record that holds each piece of work's route and state (work_record), and how each route activity stops (stops). This file is the source of truth: python scripts/work_types.py --write renders the tables in work-types.md and the artifact catalog from it, and --check fails when they drift or when a route names an unknown activity, phase, artifact or work type.",
   "phases": {
     "planning": {"writes": "PRD, project plan, work items, ECR opened", "artifacts": ["prd", "project-plan", "issue", "ecr"]},
     "requirements": {"writes": "SRS, or the ECR's requirements section", "artifacts": ["srs", "ecr"]},
@@ -8,6 +8,20 @@
     "testing": {"writes": "test evidence in the ECR, test plan gates", "artifacts": ["test-plan", "ecr"]},
     "deployment": {"writes": "release notes", "artifacts": ["release-note"]},
     "maintenance": {"writes": "incident records, postmortems, reviews", "artifacts": ["incident-record", "postmortem"]}
+  },
+  "stops": {
+    "intake": "ask",
+    "define": "check",
+    "plan": "check",
+    "analyze": "check",
+    "design": "check",
+    "implement": "continue",
+    "fix": "continue",
+    "test": "continue",
+    "review": "ask",
+    "release": "ask",
+    "run-incident-response": "ask",
+    "run-postmortem": "ask"
   },
   "work_types": [
     {
@@ -30,15 +44,18 @@
       "returns_to": {
         "activity": "intake",
         "with": "each ticket; the `deliver` workflow runs a milestone's ready tickets",
+        "work_record": {"artifact": "issue", "note": "each ticket's own issue"},
         "ticket_route": [
           {"activity": "intake", "depth": "light", "does": "ready check"},
-          {"activity": "analyze", "depth": "light", "does": "the cited SRS IDs still hold"},
-          {"activity": "design", "depth": "light", "does": "the cited design sections hold, or a decision request"},
+          {"activity": "analyze", "depth": "light", "does": "checked in intake: the cited SRS IDs still hold"},
+          {"activity": "design", "depth": "light", "does": "checked in intake: the cited design sections hold, or a decision request"},
           {"activity": "implement", "depth": "full", "does": "in its own worktree"},
           {"activity": "test", "depth": "full", "does": "with the ticket's check"}
         ]
       },
+      "work_record": {"artifact": "issue", "note": "the epic's own issue, linking the PRD and the project plan"},
       "records": [
+        {"artifact": "issue", "action": "create", "note": "the epic"},
         {"artifact": "prd", "action": "create or update", "note": "a feature PRD or section on an existing product"},
         {"artifact": "srs", "action": "create or update"},
         {"artifact": "sdd", "action": "create or update"},
@@ -67,6 +84,7 @@
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "ecr"},
       "records": [
         {"artifact": "ecr", "action": "create"},
         {"artifact": "srs", "action": "update", "note": "in place"},
@@ -86,13 +104,14 @@
       "default_risk_tier": "R1",
       "route": [
         {"activity": "intake", "depth": "light"},
-        {"activity": "analyze", "depth": "light", "does": "quality goal"},
+        {"activity": "analyze", "depth": "light", "does": "checked in intake: the quality goal"},
         {"activity": "design", "depth": "full"},
         {"activity": "implement", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "ecr"},
       "records": [
         {"artifact": "ecr", "action": "create", "note": "with the quality goal and evidence"},
         {"artifact": "sdd", "action": "update", "note": "in place"},
@@ -109,32 +128,35 @@
       "default_risk_tier": "R1",
       "route": [
         {"activity": "intake", "depth": "light"},
-        {"activity": "analyze", "depth": "light", "does": "reproduce, name the violated requirement"},
-        {"activity": "design", "depth": "light", "does": "impact check, often none"},
+        {"activity": "analyze", "depth": "light", "does": "checked in intake: name the violated requirement"},
+        {"activity": "design", "depth": "light", "does": "checked in intake: design impact, often none"},
         {"activity": "fix", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "issue"},
       "records": [
-        {"artifact": "ecr", "action": "create", "note": "short, with the root cause"},
+        {"artifact": "issue", "action": "create", "note": "the problem report, with the root cause"},
         {"artifact": "work-product", "action": "create", "note": "the regression test"},
+        {"artifact": "ecr", "action": "create", "note": "only when the repair edits a standing document"},
         {"artifact": "pr", "action": "create"}
       ]
     },
     {
-      "id": "standard-change",
-      "name": "Standard change",
-      "standard_term": "Standard change (ITIL): routine, low risk, pre-approved",
-      "summary": "routine and pre-approved: no ECR",
+      "id": "chore",
+      "name": "Chore",
+      "standard_term": "Chore (Pivotal Tracker; Conventional Commits chore, build and ci); a standard change (ITIL) when the project pre-approves it",
+      "summary": "nothing users or callers see changes: no ECR",
       "default_risk_tier": "R0",
       "route": [
-        {"activity": "intake", "depth": "light", "does": "confirm it is routine"},
+        {"activity": "intake", "depth": "light", "does": "confirm nothing users or callers see changes"},
         {"activity": "implement", "depth": "full"},
         {"activity": "test", "depth": "full"},
         {"activity": "review", "depth": "full"},
         {"activity": "release", "depth": "full"}
       ],
+      "work_record": {"artifact": "issue"},
       "records": [
         {"artifact": "issue", "action": "create", "note": "the work item"},
         {"artifact": "pr", "action": "create"}
@@ -144,36 +166,40 @@
       "id": "spike",
       "name": "Spike",
       "standard_term": "Spike (XP); exploration or architecture enabler (SAFe)",
-      "summary": "stops at a decision; returns new work items",
+      "summary": "stops at an ADR; returns new work items",
       "default_risk_tier": "R0",
       "route": [
         {"activity": "intake", "depth": "light", "does": "set the question and time box"},
-        {"activity": "analyze", "depth": "light", "does": "question and options"},
-        {"activity": "design", "depth": "full", "does": "ADR, design section or prototype"}
+        {"activity": "analyze", "depth": "full", "does": "question, options and the evidence from primary sources"},
+        {"activity": "design", "depth": "full", "does": "always an ADR, proposed or accepted, plus a design section or prototype when the answer needs one"}
       ],
-      "returns_to": {"activity": "intake", "with": "new work items; nothing ships"},
+      "returns_to": {"activity": "intake", "with": "the research report, the ADR and the new work items it implies, without being asked; nothing ships"},
+      "work_record": {"artifact": "issue"},
       "records": [
-        {"artifact": "adr", "action": "create"},
-        {"artifact": "sdd", "action": "update", "note": "a design section"},
-        {"artifact": "research-report", "action": "create", "note": "or a prototype"},
-        {"artifact": "issue", "action": "create", "note": "the new work items"}
+        {"artifact": "issue", "action": "create", "note": "the spike, then the new work items it implies, always"},
+        {"artifact": "adr", "action": "create", "note": "always"},
+        {"artifact": "sdd", "action": "update", "note": "a design section, when the answer changes the design"},
+        {"artifact": "research-report", "action": "create", "note": "always: the question, sources and findings"}
       ]
     },
     {
-      "id": "emergency-fix",
-      "name": "Emergency fix",
-      "standard_term": "Emergency change (ITIL)",
-      "summary": "ship first, postmortem, backfilled ECR",
+      "id": "hotfix",
+      "name": "Hotfix",
+      "standard_term": "Hotfix (Git flow); an emergency change (ITIL)",
+      "summary": "repair, test and review fast, ship, then postmortem and backfilled ECR",
       "default_risk_tier": "R2",
       "route": [
-        {"activity": "fix", "depth": "full", "does": "hotfix"},
+        {"activity": "fix", "depth": "full", "does": "the smallest safe repair"},
         {"activity": "test", "depth": "full", "does": "smoke tests"},
+        {"activity": "review", "depth": "full", "does": "expedited: the repair, its blast radius and rollback"},
         {"activity": "release", "depth": "full", "does": "hotfix release"},
         {"activity": "run-postmortem", "depth": "full"}
       ],
       "returns_to": {"activity": "intake", "with": "the backfilled ECR and follow-ups"},
+      "work_record": {"artifact": "issue", "note": "opened by `fix`, where a hotfix starts"},
       "records": [
-        {"artifact": "pr", "action": "create", "note": "the hotfix"},
+        {"artifact": "issue", "action": "create", "note": "the hotfix"},
+        {"artifact": "pr", "action": "create", "note": "the repair, linked from the issue"},
         {"artifact": "release-note", "action": "create"},
         {"artifact": "postmortem", "action": "create"},
         {"artifact": "ecr", "action": "create", "note": "backfilled"}
@@ -191,6 +217,7 @@
         {"activity": "run-postmortem", "depth": "full"}
       ],
       "returns_to": {"activity": "intake", "with": "follow-up work items"},
+      "work_record": {"artifact": "incident-record"},
       "records": [
         {"artifact": "incident-record", "action": "create"},
         {"artifact": "postmortem", "action": "create"},
@@ -200,21 +227,21 @@
   ],
   "signals": [
     {"signal": "Operational events", "examples": "alerts, SLO burn, error spikes, outages", "processed_by": ["run-incident-response"],
-     "becomes": ["incident", "emergency-fix", "bug", "improvement"], "becomes_text": "Incident; then an emergency fix, bug or improvement", "basis": "ITIL event and incident management"},
+     "becomes": ["incident", "hotfix", "bug", "improvement"], "becomes_text": "Incident; then a hotfix, bug or improvement", "basis": "ITIL event and incident management"},
     {"signal": "User-reported problems", "examples": "support tickets, bug reports", "processed_by": ["intake"],
      "becomes": ["bug", "incident"], "becomes_text": "Bug, or an incident when the service is down", "basis": "ITIL incident management; ISO/IEC 14764 problem report"},
     {"signal": "Recurring causes", "examples": "repeat incidents, postmortem findings, operations review trends", "processed_by": ["run-postmortem", "run-operations-review"],
      "becomes": ["bug", "improvement"], "becomes_text": "Bug or improvement", "basis": "ITIL problem management"},
     {"signal": "Security and dependency advisories", "examples": "CVE alerts, scanner findings, end-of-life notices", "processed_by": ["run-security-maintenance", "run-dependency-maintenance"],
-     "becomes": ["standard-change", "emergency-fix"], "becomes_text": "Standard change; an emergency fix when exploited", "basis": "ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management"},
+     "becomes": ["chore", "hotfix"], "becomes_text": "Chore; a hotfix when exploited", "basis": "ISO/IEC 14764 adaptive and preventive change; ISO/IEC 27001 vulnerability management"},
     {"signal": "Product signals", "examples": "analytics, experiments, engagement, customer feedback and interviews", "processed_by": ["run-product-feedback-analysis"],
      "becomes": ["improvement", "feature", "epic"], "becomes_text": "Improvement, feature or epic; or input to strategy", "basis": "ISO/IEC 14764 perfective change; ITIL continual improvement"},
     {"signal": "External obligations", "examples": "regulation, audits, contracts, platform changes", "processed_by": ["run-compliance-assessment"],
-     "becomes": ["feature", "improvement", "standard-change"], "becomes_text": "Feature, improvement or standard change", "basis": "ISO/IEC 14764 adaptive change"},
+     "becomes": ["feature", "improvement", "chore"], "becomes_text": "Feature, improvement or chore", "basis": "ISO/IEC 14764 adaptive change"},
     {"signal": "Internal quality", "examples": "technical debt, slow or fragile areas, performance and resilience reviews", "processed_by": ["run-quality-review"],
      "becomes": ["improvement", "bug"], "becomes_text": "Improvement; a bug when behavior violates a requirement", "basis": "ISO/IEC 14764 perfective and preventive change; ISO/IEC 25010 quality characteristics"},
     {"signal": "Internal security weaknesses", "examples": "security concerns about existing code, review and scanner findings in the code", "processed_by": ["run-security-review"],
-     "becomes": ["improvement", "emergency-fix"], "becomes_text": "Improvement; an emergency fix when exploited", "basis": "ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management"},
+     "becomes": ["improvement", "hotfix"], "becomes_text": "Improvement; a hotfix when exploited", "basis": "ISO/IEC 14764 preventive change; ISO/IEC 27001 technical vulnerability management"},
     {"signal": "Business direction", "examples": "strategy, roadmap bets, new products", "processed_by": [], "processed_by_text": "Business strategy work; accepted bets arrive at intake",
      "becomes": ["epic"], "becomes_text": "Epic", "basis": "ISO/IEC/IEEE 15288 business or mission analysis"}
   ]

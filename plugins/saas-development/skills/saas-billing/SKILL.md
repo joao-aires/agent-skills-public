@@ -1,10 +1,8 @@
 ---
 name: saas-billing
 description: >-
-  Method for SaaS billing: commercial state, entitlements and billing-provider integration,
-  covering plans, prices, trials, upgrades, dunning, cancellation, refunds, tax and the event,
-  reconciliation and entitlement contracts behind paid access. Applies when the discussion
-  turns to pricing plans, paid access, subscriptions or a billing provider.
+  SaaS billing: plans, prices, trials, upgrades, dunning, refunds, tax and entitlements with the
+  billing provider. Use for pricing plans, subscriptions or paid access.
 license: MIT
 metadata:
   kind: method

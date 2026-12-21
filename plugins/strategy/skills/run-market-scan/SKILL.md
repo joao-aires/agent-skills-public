@@ -1,10 +1,8 @@
 ---
 name: run-market-scan
 description: >-
-  Strategy activity that scans a market, segment, competitor set or trend to the depth a
-  decision needs, and returns the strategic implication, decision-relevant competitor profiles
-  and evidence gaps. Applies when the conversation turns to market size, entry, competitors,
-  substitutes, alternatives or what is changing in a market.
+  Scans a market, segment, competitors or trend to the depth a decision needs. Use for market
+  size, entry, competitors, substitutes or what is changing in a market.
 user-invocable: true
 metadata:
   kind: activity
@@ -19,6 +17,13 @@ metadata:
 Establish the market reality a decision depends on: who buys, what they spend, who competes, what is changing and where a real opening exists. Stop at the depth the decision needs and record what remains uncertain.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Load [market entry](../business-strategy/references/market-entry.md) for beachheads and competitor profiles, [market system mapping](../business-strategy/references/market-system-mapping.md) for actors and profit pools, [competitive dynamics](../business-strategy/references/competitive-dynamics.md) for the three levels of competition, and [research protocol](../business-strategy/references/research-protocol.md) for evidence discipline. When the decision needs a competitor section, shape it with the [competitive analysis guide](references/competitive-analysis-guide.md).
+
+## At a glance
+
+- **First:** State the decision the scan serves and the market definition, then choose light or deep depth.
+- **Produces:** The market scan: actors, budgets, competitor profiles, trends, the opening and its limits.
+- **Stops at:** The market and competitive implication. It does not position, choose strategy or commit to entry.
+- **Next:** `define-positioning`, `design-business-model`, `set-strategy` or `validate-idea`.
 
 ## Own the request
 

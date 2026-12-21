@@ -1,10 +1,8 @@
 ---
 name: infra-jvm-optimization
 description: >-
-  Method for JVM resource optimization: resource efficiency, JVM memory and garbage
-  collection, startup and shutdown, autoscaling, scheduling and resilience, measured before
-  and after. Applies when a JVM service is set up, changes its resource profile, runs out of
-  memory, scales poorly or is due for an optimization review.
+  JVM resource optimization: memory, garbage collection, startup, autoscaling, measured before
+  and after. Use when a JVM service runs out of memory, scales poorly or needs tuning.
 metadata:
   kind: method
   domain: platform

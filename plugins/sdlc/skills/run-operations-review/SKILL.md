@@ -1,11 +1,8 @@
 ---
 name: run-operations-review
 description: >-
-  Activity that runs a recurring operations review and stops at accountable findings or
-  bounded remedies, covering capacity, artifact retention, backups, dependency queues,
-  expiring access, scheduled environments and runbook ownership. Applies when a periodic
-  review is due, the discussion turns to operational drift, expiry or cleanup, or someone asks
-  what needs attention in production.
+  Recurring review of capacity, retention, backups, expiring access and runbook ownership. Use
+  when a periodic operations review is due or production drift needs checking.
 metadata:
   kind: activity
   domain: operations
@@ -24,6 +21,13 @@ Read [system](../system/SKILL.md) for scope and stopping point. Cover capacity, 
 **Signals.** An operations review processes recurring causes and drift: trends across incidents, capacity, expiry and ownership. Its findings become bugs or improvements through `intake`. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 Compare the current observation with the previous finding and local policy. Preserve unresolved age, exceptions and ownership so a repeated run follows work through rather than rediscovering it as new. Keep the review finite and return accountable findings. Deeper remediation can be a separate scoped action.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the platform and services under review (registry, databases, backups, scheduled environments) and the project's stack. Load what applies.
+- **Produces:** a review record in the [review register](references/review-register.md): per check the measured value, window, result, action, owner and due date.
+- **Stops at:** accountable findings or bounded remedies. Without a configured target and action policy it returns candidates and patches and deletes nothing.
+- **Next:** The `intake` skill for each finding that needs a bug or improvement; the `run-incident-response` skill when a check shows active impact.
 
 ## Modes and general purpose
 

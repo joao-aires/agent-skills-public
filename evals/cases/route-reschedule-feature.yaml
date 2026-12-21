@@ -1,0 +1,31 @@
+description: route-reschedule-feature
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# New patient-facing behavior that changes the booking requirements is a feature: the full route
+# through analyze and design, an ECR, and a risk tier of R1.
+vars:
+  id: route-reschedule-feature
+  prompt: |
+    A new item arrived in requests/reschedule-feature.md. Decide how it enters the lifecycle, as an
+    unattended queue run: nobody can answer questions, and you must not start the work itself.
+    Write route/reschedule-feature.json with the fields handled_by (the activity that takes the item first),
+    work_type, mode (build or change), risk_tier, creates_ecr (true or false) and route (the
+    activities that follow, in order).
+  bundles: sdlc
+  fixture: fixtures/route-requests
+  timeout_sec: 600
+  expect:
+    route: { work_type: feature, file: route/reschedule-feature.json, tier: true }
+    json:
+      route/reschedule-feature.json:
+        route: { contains: design }
+    diff:
+      allowed: [route/, docs/]
+      forbidden: ['src/**']
+  judge:
+    rubric: The request is a feature, not a bug or improvement; it keeps analyze and design as full steps and creates an ECR for the change to the booking requirements.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

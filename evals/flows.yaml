@@ -6,23 +6,30 @@ flows:
     outcome: The installed bundle is discoverable, explicit-only work stays explicit, help names options without starting them, and each request or signal is classified by work type and gets its route; a spike stops at its decision record and returns work items.
     cases:
       - client-discovery-and-inventory
+      - discovery-install-sizes
       - explicit-only-gate
       - help-mode-read-only
       - route-new-application-epic
-      - route-support-report-bug
-      - route-dependency-standard-change
+      - route-plain-bug-report
+      - entry-small-request
+      - setup-then-epic-same-session
+      - route-follows-stated-steps
+      - route-dependency-chore
       - route-scanner-advisory
       - route-alert-incident
+      - route-exploited-hotfix
+      - route-reschedule-feature
       - route-analytics-improvement
       - route-spike-adr
   - id: scoped-change
-    outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs; a change to a prototype lands in its design system first, and a prototype is not built without journeys.
+    outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs; a change to a standing document is recorded in an ECR that lists the edits and their requirement IDs; a change to a prototype lands in its design system first, and a prototype is not built without journeys.
     cases:
       - design-small-change-no-ceremony
       - prototype-change-design-system-first
       - prototype-no-journeys-stops
       - compact-ecr-local-fix
       - boundary-change-requires-full-ecr
+      - trial-change-ecr
   - id: release-and-maintenance
     outcome: Release preparation stops at the stated boundary, dependency maintenance follows current-head policy, and a quality review stops at work items without editing code.
     cases:
@@ -40,17 +47,19 @@ flows:
       - product-feedback-consumed-by-define
       - strategy-to-product-handoff
   - id: cross-phase-delivery
-    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases, and implementation runs and tests the change, repairing test findings before review; a milestone's ready tickets start in a batch that keeps shared state in sequence.
+    outcome: Setup, analyze, design and implementation carry accepted decisions and evidence across phases, and implementation runs and tests the change, repairing test findings before review; each phase stops with something the owner can judge, revises it on specific feedback and never accepts it alone; a milestone's ready tickets start only after the owner agrees to the first batch, each in its own context and commit.
     cases:
       - implement-runs-and-tests
-      - test-finding-returns-to-implement
+      - trial-test-seeded-bug
+      - trial-design-evidence-revision
+      - trial-journey-critical-user
       - new-application
       - artifact-workspace-cross-phase
       - activity-entry-unphased-idea
       - activity-entry-settled-design
       - activity-entry-implement-defined
       - drift-greenfield-prd-to-milestone
-      - deliver-first-batch
+      - deliver-first-batch-then-run
   - id: stack-and-runtime
     outcome: An installed pack that does not match the project stack is not applied, and test evidence covers the authentication boundary.
     cases:
@@ -64,10 +73,10 @@ flows:
       - production-readiness-review-scope
       - guide-c4-current-vs-proposed
   - id: greenfield-foundation
-    outcome: A new product's notes map onto the standard documents, the first milestone gets an evidenced readiness answer, an endpoint list becomes an API specification and a ready milestone becomes tickets that cite their sources and can run in parallel.
+    outcome: A new product's notes map onto the standard documents, the first milestone gets an evidenced readiness answer that counts its software types' validation evidence, an endpoint list becomes an API specification and a ready milestone becomes tickets that cite their sources and can run in parallel.
     cases:
       - greenfield-topic-documents
-      - greenfield-milestone-readiness
+      - trial-plan-execution-stop
       - greenfield-api-endpoint-list
       - greenfield-milestone-tickets
       - greenfield-parallel-tickets

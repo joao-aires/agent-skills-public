@@ -52,6 +52,9 @@ The main path and one consequential failure path in prose.
 
 ## Evidence
 Contract, source, test, runtime observation or decision supporting the view.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well

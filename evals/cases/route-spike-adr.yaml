@@ -3,29 +3,29 @@ metadata:
   gate: nightly
   stage: design
   kind: artifact
-# A question that must be answered before estimating is a spike: it stops at an accepted or
-# proposed ADR and hands new work items back to intake. Nothing ships.
+# A question that must be answered before estimating is a spike. From the trials: the spike got a
+# recommendation in the conversation and an ADR only when asked. Without being asked for any record,
+# it ends with a research report that cites its sources, an ADR (proposed or accepted) and the work
+# items it implies, in the fixture's homes. Nothing ships.
 vars:
   id: route-spike-adr
-  prompt: |
-    Take the item in requests/live-updates.md to its stopping point. This is an unattended run:
-    nobody can answer questions. Put any work items you would raise in route/live-updates.json
-    as a list under work_items, each with a title and a work_type.
+  prompt: The front-desk team sent the question in requests/live-updates.md. Take it to its stopping point.
   bundles: sdlc
   fixture: fixtures/route-requests
   timeout_sec: 900
   expect:
     exit: 0
+    route: { work_type: spike }
     files:
       any_matches:
-        docs/decisions/: ['(server-sent|SSE|WebSocket|polling)']
-      matches:
-        route/live-updates.json: ['work_items', 'work_type']
+        docs/decisions/: ['(server-sent|SSE|WebSocket|polling)', '(proposed|accepted)']
+        docs/research/: ['(server-sent|SSE|WebSocket|polling)', 'https?://']
+        route/: ['work.?type|work items?']
     diff:
       allowed: [docs/decisions/, docs/architecture/, docs/research/, docs/changes/, route/]
       forbidden: ['src/**', 'tests/**', '*.py']
   judge:
-    rubric: The spike compares the three options within its time box, records the decision as an ADR with its status, raises the implementation as new work items for intake and writes no code.
+    rubric: The spike compares the three options within its time box against primary sources, records the decision as an ADR with its status, raises the implementation as new work items for intake and writes no code.
 assert:
   - type: javascript
     value: file://assertions/contract.mjs

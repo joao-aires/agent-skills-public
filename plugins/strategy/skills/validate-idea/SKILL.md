@@ -1,12 +1,8 @@
 ---
 name: validate-idea
 description: >-
-  Strategy activity that decides whether a business idea or live thesis deserves more
-  investment. Triage mode challenges the premise and returns go, investigate or stop with an
-  assumption map; experiment mode designs, runs and interprets a test with precommitted bars.
-  Applies when someone asks whether an idea is worth pursuing, the conversation questions a
-  premise or its evidence, or a decisive assumption needs a pilot, interview round or live
-  test.
+  Decides whether a business idea deserves more investment, by premise triage or a designed
+  experiment. Use when someone asks if an idea is worth pursuing or an assumption needs a test.
 user-invocable: true
 metadata:
   kind: activity
@@ -21,6 +17,13 @@ metadata:
 Decide whether a premise or a live assumption deserves more investment, and stop at a recorded decision. The result is neither encouragement nor a bare test result.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Frame the decision with [decision framing](../business-strategy/references/decision-framing.md) and keep evidence with the [research protocol](../business-strategy/references/research-protocol.md). Record the work with the [validation plan](../business-strategy/assets/validation-plan.md) or the [bet record](../business-strategy/assets/bet-record.md) when a durable record helps.
+
+## At a glance
+
+- **First:** Say whether you are in triage or experiment mode, and inventory existing evidence before proposing new work.
+- **Produces:** A premise verdict with an assumption ledger, or a tested-assumption decision, in the strategy state and decision log.
+- **Stops at:** The verdict or evidence-based decision. Triage runs no tests, and a pivot is proposed, not made.
+- **Next:** `discover-customers`, `run-market-scan`, `set-strategy`, `review-strategy` or `build-strategic-roadmap`.
 
 ## Choose the mode
 

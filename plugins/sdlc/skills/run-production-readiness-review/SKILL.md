@@ -1,11 +1,8 @@
 ---
 name: run-production-readiness-review
 description: >-
-  Activity that assesses whether named consumers can depend on a service for a launch, change
-  or resumption, and stops at a readiness decision with evidence and gaps across reliability
-  and SLOs, observability, security, capacity, recovery, runbooks and on-call. Applies when a
-  launch or cutover approaches, someone asks whether a service is production ready, or a new
-  dependency on a service is planned.
+  Decides whether a service is ready for a launch or change: SLOs, observability, security,
+  capacity, recovery and on-call. Use before a launch or for "is this production ready?".
 metadata:
   kind: activity
   domain: operations
@@ -22,6 +19,13 @@ Assess whether named consumers can depend on a service for a bounded launch, cha
 Read [system](../system/SKILL.md) for scope and stopping point. Readiness is a claim that named consumers can depend on a named service for a bounded launch, change or resumption. Establish the service or capability, consumers and traffic population, environment, launch mode and requested decision before assessing anything. A new internal service, a public launch, a migration or cutover and a material change to an existing service carry different promises. Assess the actual commitment rather than a universal maturity score.
 
 This activity answers "is this service ready to be depended on?" It does not answer "may we perform this release?" or "is this SaaS offering ready for this customer cohort?".
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the service's stack, its target platform, reliability and observability, and customer or commercial commitments when a cohort is involved. Load what applies.
+- **Produces:** an [assurance assessment](../artifacts/references/types/assurance-assessment.md) with a disposition: ready, ready with accepted limits, or not yet ready.
+- **Stops at:** the verdict with its evidence, gaps and owners. It is not certification, owner approval or permission to deploy.
+- **Next:** The `intake` skill for gaps that need work. Suggest `/release` to the user when the verdict supports the release.
 
 ## Separate the readiness questions
 

@@ -1,6 +1,6 @@
 # Engineering change record (ECR): the working record of one change
 
-An ECR is the reader-oriented account of one coherent engineering change: why it exists, what it must do, how it is designed and built, and what evidence supports each claim. It is not a commit log, a ticket dump or the current architecture of the application. The standing documents describe the product as a whole; the ECR describes one change and updates the standing documents it affects instead of forking them. The engineering workspace owns the ECR's location; the application repository owns the implementation and the canonical current-state documentation.
+An ECR is the reader-oriented account of one coherent engineering change: why it exists, what it must do, how it is designed and built, and what evidence supports each claim. It is not a commit log, a ticket dump or the current architecture of the application. The standing documents describe the product as a whole; the ECR describes one change and updates the standing documents it affects instead of forking them. By default the ECR lives in the application repository under `docs/changes/`, so it travels in the same pull request as the code and the standing-document edits it lists. A project that keeps a separate engineering workspace records that choice in its artifact home map.
 
 | Field | Value |
 | --- | --- |
@@ -8,9 +8,9 @@ An ECR is the reader-oriented account of one coherent engineering change: why it
 | Standard | None; this reference is the shape (seven sections) |
 | Answers | What is this change, what must it do, how is it built, and what evidence supports each claim? |
 | Absorbs | Change-specific requirements, target design summary, implementation plan, verification evidence, history |
-| Default home | Engineering workspace, `../engineering/changes/<name>/ecr.md` |
+| Default home | Application repository, `docs/changes/<NNNN>-<name>.md`; the engineering workspace when the project's home map says so |
 | Status | Per claim: proposed, accepted, implemented, verified, released, superseded |
-| Written by | Opened by `plan` or `analyze` at the first buildable slice of a change; every activity that works on the change updates its section |
+| Written by | Opened by `intake` as the work record of a feature or improvement, otherwise by `plan` or `analyze` at the first buildable slice of a change, and always when change mode edits a standing document; every activity that works on the change updates its section |
 
 Apply the [quality bar](../quality-bar.md), the shared [presentation guidance](../../SKILL.md#present-outcomes) and resolve the home with [artifact homes](../homes.md). The format is Markdown-like prose with stable headings. No YAML or JSON manifest and no prescribed file tree is required.
 
@@ -29,6 +29,8 @@ A change participant or reviewer must be able to answer:
 
 ## Contract
 
+This record is the [work record](../../../system/references/work-record.md) of a feature or improvement: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
+
 ### Full or compact
 
 Use a **full record** when any of these apply:
@@ -44,6 +46,9 @@ Use a **compact record** only when all are true: local and reversible; one compo
 ```markdown
 # <Change>
 
+Route: feature — intake ✓ → analyze ✓ → design ✓ → implement ▸ → test → review → release
+Profile: web app (frontend, backend); interface, API; TypeScript, React, PostgreSQL
+
 ## Overview
 What changes, for whom, why and the current status.
 
@@ -57,6 +62,12 @@ What ran, at which revision, with what result and what remains unverified.
 ## Decisions and open items
 Any decision made, its owner, what remains open, and the standing documents
 affected with the update each needs (or "None affected").
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
+
+## Expertise by step
+One line per route step, `- design: …`, pre-written empty by the step that opened the record and filled by that step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 A compact record is still an ECR. If the change reveals a decision or a boundary, promote it to the full record and reopen the affected sections.

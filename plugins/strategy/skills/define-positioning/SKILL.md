@@ -1,11 +1,8 @@
 ---
 name: define-positioning
 description: >-
-  Strategy activity that decides who the offer is for, what it is compared with, why the
-  customer should switch and why the claim is credible, and returns a positioning argument
-  with proof gaps and exclusions. Applies when the discussion turns to category,
-  differentiation, value proposition, the comparison set or why customers would choose the
-  offer.
+  Decides who the offer is for, what it is compared with and why customers would switch. Use for
+  category, differentiation, value proposition or the comparison set.
 user-invocable: true
 metadata:
   kind: activity
@@ -20,6 +17,13 @@ metadata:
 Make the choice obvious relative to the alternatives the customer already understands: for whom, against what, with what magnitude of difference and at what switching cost. Stop at a recorded positioning choice product, pricing and sales can use.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [positioning and category](../business-strategy/references/positioning-and-category.md) and [value proposition](../business-strategy/references/value-proposition.md). Use [competitive dynamics](../business-strategy/references/competitive-dynamics.md) and the [competitive analysis guide](../run-market-scan/references/competitive-analysis-guide.md) for the comparison set.
+
+## At a glance
+
+- **First:** Frame which customer, comparison set and value claim the positioning must govern, and gather discovery evidence in the customer's words.
+- **Produces:** A positioning argument: best-fit customer, alternatives, category frame, value claim, proof gaps and falsifier.
+- **Stops at:** The positioning argument. It does not write campaign copy, a brand system or a pricing decision.
+- **Next:** `design-business-model`, `plan-go-to-market`, `validate-idea` or `set-strategy`.
 
 ## Own the request
 

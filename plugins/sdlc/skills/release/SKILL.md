@@ -23,7 +23,12 @@ Prepare or perform an authorized release and stop at the requested readiness ass
 
 Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [release note reference](../artifacts/references/types/release-note.md); to draft it from commits, pull requests and change records, read [release notes from history](references/release-notes-from-history.md).
 
-When release takes over, say so: name the release and target as the focus, the record you will write (the release note and the ECR's delivery section) and the stopping point you will stop at.
+## At a glance
+
+- **First:** name the release and target as the focus and the stopping point, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the delivery platform, the package ecosystem and the target environment. Show the list and load what applies.
+- **Produces:** the [release note](../artifacts/references/types/release-note.md), the ECR's delivery section and, for an authorized action, the observed deployment outcome.
+- **Stops at:** the readiness assessment or the named authorized delivery action and its observed result. Nothing beyond the authority granted.
+- **Next:** Load the `run-postmortem` skill after a hotfix; otherwise operation, whose signals raise new work at the `intake` skill.
 
 ## Establish the release boundary
 
@@ -64,7 +69,9 @@ Keep a usable rollback or roll-forward route: the previous artifact and configur
 
 ## Report
 
-Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration. After a release, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the release record and where it lives, and ask whether to continue to the operating activity that follows or change something. That activity is `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
+Report configured, prepared, released, deployed and target-verified states separately, with the artifact identity, target identity and remaining gaps. A generic release request does not automatically authorize merging, production deployment or data restoration.
+
+When readiness is established and the action is not yet authorized, ask one explicit question that names the action, the artifact and the target, for example "Deploy `web@4f1c2e9` to production now, with rollback to `web@a1b2c3d`?" Do not ask "Shall I proceed?". After a release, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the release record and where it lives, and ask whether to continue to the operating activity that follows or change something. That activity is `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
 
 Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or connected-provider authority. Resolve and update the mapped release note, changelog, runbook or SLO using [artifact homes](../artifacts/references/homes.md) and the repository artifact home map. This does not require an issue or permit unrelated writes. Do not invent provider syntax or claim unverified recovery.
 

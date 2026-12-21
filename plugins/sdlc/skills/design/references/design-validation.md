@@ -16,7 +16,7 @@ Validate when the cost of being wrong is material:
 - an AI behavior needs an evaluation set before it is trusted;
 - a device, hardware or platform limit is unverified.
 
-Do not turn every design into a study. A reversible local change may proceed on review alone.
+Do not turn every design into a study. A reversible local change may proceed on review alone. A milestone is different: the [validation evidence](../../artifacts/references/software-types.md#validation-evidence) for each component type it touches (a prototype, contract probe, evaluation set or usage examples) is required before `plan` calls it ready, and the modes below produce it.
 
 ## Modes
 

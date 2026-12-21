@@ -1,10 +1,8 @@
 ---
 name: explain
 description: >-
-  Method for concept explanation: helping a specific reader predict, apply or decide, through
-  intuition, bounded analogy, mechanism, a worked example, boundary cases and a comprehension
-  check. Applies when someone asks how or why something works, wants intuition or a deep
-  mechanism, needs code explained or holds a misconception.
+  Explains a concept so a reader can predict, apply or decide: intuition, mechanism, worked
+  example and boundary cases. Use when someone asks how or why something works.
 user-invocable: true
 metadata:
   kind: method

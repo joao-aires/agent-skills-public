@@ -1,10 +1,8 @@
 ---
 name: raise-capital
 description: >-
-  Strategy activity that prepares a fundraise around a specific milestone: readiness, round
-  size from the cash model, instrument trade-offs, investor pipeline, data room and runway.
-  Applies when the conversation turns to raising money, round size, investors, dilution or
-  whether to fund growth externally.
+  Prepares a fundraise around a milestone: round size, instruments, investor pipeline, data room
+  and runway. Use for raising money, investors or dilution.
 user-invocable: true
 metadata:
   kind: activity
@@ -19,6 +17,13 @@ metadata:
 Decide whether to raise, how much, for which proof and on what terms the company can live with. Stop at a capital decision with its milestone, evidence and terms. Capital is a strategic constraint, not a scoreboard.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [capital and finance](../business-strategy/references/capital-and-finance.md). Connect the round to [financial scenario modeling](../business-strategy/references/financial-scenario-modeling.md), [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md) and, where valuation matters, [valuation framework](../business-strategy/references/valuation-framework.md). Record it with the [capital plan](../business-strategy/assets/capital-plan.md).
+
+## At a glance
+
+- **First:** Frame whether to raise, how much and for which milestone, and gather cash, runway, the accepted strategy and the cap table.
+- **Produces:** A capital plan: readiness gaps, milestone, round size, use of funds, runway, instruments and investor pipeline.
+- **Stops at:** The capital plan and readiness decision. It gives no legal, tax or securities advice, and contacts no investors without authorization.
+- **Next:** `model-finances`, `set-strategy` or `build-strategic-roadmap`.
 
 ## Own the request
 

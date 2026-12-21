@@ -47,6 +47,9 @@ Ready, ready with limitations or blocked; named decision owner; what is not clai
 
 ## References
 Policies, architecture, data flows, provider commitments, tickets and prior assessments.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ### Status and evidence

@@ -1,10 +1,9 @@
 ---
 name: backend-design
 description: >-
-  Method for backend design: application-service behavior, authority, state, transactions and
-  interface contracts, independent of framework. Applies when a change adds or alters an API,
-  a durable job, stored data or an integration, or the discussion turns to who may change
-  what, what happens on failure or retry, or what a caller can rely on.
+  Framework-independent backend design: service behavior, authority, state, transactions and
+  contracts. Use when an API, job, stored data or integration changes, or failure and retry
+  matter.
 user-invocable: true
 metadata:
   kind: method

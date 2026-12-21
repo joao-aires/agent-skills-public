@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA = 3;
+export const SCHEMA = 4;
 
 function git(args) {
   const out = spawnSync('git', args, { encoding: 'utf8' });
@@ -32,7 +32,6 @@ export function runEntries(raw, label) {
     const vars = result.testCase?.vars || {};
     const testMeta = result.testCase?.metadata || {};
     const meta = result.response?.metadata || {};
-    const rubric = vars.judge?.rubric;
     const stage = testMeta.stage || vars.stage;
     const turnSpecs = [].concat(vars.expect?.turns || []);
     return {
@@ -50,7 +49,12 @@ export function runEntries(raw, label) {
       cost_usd: result.cost || 0,
       tokens: result.tokenUsage?.total || 0,
       model: meta.model,
+      provider: meta.provider || 'opencode',
       provider_version: meta.version,
+      // Tokens and cost per model, including subagents on other models.
+      usage_by_model: meta.usageByModel || {},
+      // Install-size grids run one case with several bundle sets.
+      bundles: vars.bundles || 'sdlc',
       skills: meta.skills || [],
       tools: [...new Set((meta.toolCalls || []).map((call) => call.tool))],
       changed_files: meta.changedFiles || [],
@@ -66,13 +70,30 @@ export function runEntries(raw, label) {
         duration_ms: turn.durationMs || 0,
         loaded_skills: turn.loadedSkills || [],
         changed_files: turn.changedFiles || [],
+        reply: turn.reply?.id || null,
+        status_changes: turn.statusChanges || [],
+        usage_by_model: turn.usageByModel || {},
       })),
       workspace: meta.workingDir,
       trace: meta.trace || null,
       output: String(result.response?.output || '').slice(0, 3000),
-      ...(rubric ? { judge: { status: 'not-run', rubric } } : {}),
+      // The advisory judge's inputs: rubric, decisions and screenshots.
+      ...(vars.judge ? { judge: { status: 'not-run', ...vars.judge } } : {}),
     };
   });
+}
+
+// Sum usage_by_model across runs: one row per model.
+export function modelUsage(entries) {
+  const total = {};
+  for (const entry of entries) {
+    for (const [model, row] of Object.entries(entry.usage_by_model || {})) {
+      const into = total[model] || { input: 0, output: 0, cache_read: 0, cache_write: 0, cost_usd: 0 };
+      for (const key of Object.keys(into)) into[key] += row[key] || 0;
+      total[model] = into;
+    }
+  }
+  return total;
 }
 
 function tally(entries) {
@@ -119,6 +140,7 @@ export function buildRecord(raws, { env = process.env, revision = revisionInfo(e
     }
   }
   const first = raws[0]?.raw || {};
+  const provider = runs[0]?.provider || env.EVAL_PROVIDER || 'opencode';
   return {
     schema: SCHEMA,
     run: {
@@ -130,18 +152,30 @@ export function buildRecord(raws, { env = process.env, revision = revisionInfo(e
       variants,
       repeats: Math.max(0, ...runs.map((item) => item.repeat)),
     },
-    subject: {
-      provider: 'opencode',
-      provider_bin: env.OPENCODE_BIN || 'opencode',
-      provider_version: runs[0]?.provider_version || 'unknown',
-      model: runs[0]?.model || env.OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash',
-      build: env.EVAL_BUILD || 'working-tree',
-      data_home: env.OPENCODE_DATA_HOME ? 'seeded XDG_DATA_HOME' : 'inherited XDG_DATA_HOME',
-      config: 'isolated XDG_CONFIG_HOME; only opencode/opencode.json; web and search denied',
-    },
+    subject:
+      provider === 'claude-code'
+        ? {
+            provider,
+            provider_bin: env.CLAUDE_BIN || 'claude',
+            provider_version: runs[0]?.provider_version || 'unknown',
+            model: runs[0]?.model || env.CLAUDE_MODEL || 'sonnet',
+            build: env.EVAL_BUILD || 'working-tree',
+            data_home: 'signed-in user login; user settings not loaded',
+            config: 'bundles as --plugin-dir; --setting-sources project,local; no MCP servers; web fetch and search disallowed',
+          }
+        : {
+            provider,
+            provider_bin: env.OPENCODE_BIN || 'opencode',
+            provider_version: runs[0]?.provider_version || 'unknown',
+            model: runs[0]?.model || env.OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash',
+            build: env.EVAL_BUILD || 'working-tree',
+            data_home: env.OPENCODE_DATA_HOME ? 'seeded XDG_DATA_HOME' : 'inherited XDG_DATA_HOME',
+            config: 'isolated XDG_CONFIG_HOME; only opencode/opencode.json; web and search denied',
+          },
     totals: Object.fromEntries(variants.map((variant) => [variant, tally(runs.filter((item) => item.variant === variant))])),
     cases,
     stages: stageUsage(runs),
+    models: Object.fromEntries(variants.map((variant) => [variant, modelUsage(runs.filter((item) => item.variant === variant))])),
     runs,
   };
 }
@@ -166,6 +200,13 @@ export function summaryMarkdown(record) {
   const stageRows = (record.stages || [])
     .map((item) => `| ${item.stage} | ${item.variant} | ${item.turns} | ${item.tokens} | $${item.cost_usd.toFixed(3)} | ${Math.round(item.duration_ms / 100) / 10}s |`)
     .join('\n');
+  const modelRows = Object.entries(record.models || {})
+    .flatMap(([variant, models]) =>
+      Object.entries(models).map(
+        ([model, row]) => `| ${cell(model)} | ${variant} | ${row.input} | ${row.output} | ${row.cache_read} | ${row.cache_write} | $${row.cost_usd.toFixed(3)} |`,
+      ),
+    )
+    .join('\n');
   return `# Eval run ${record.run.id}
 
 - Started: ${record.run.timestamp}
@@ -188,6 +229,12 @@ ${caseRows}
 | Stage | Variant | Turns | Tokens | Cost | Time |
 | --- | --- | ---: | ---: | ---: | ---: |
 ${stageRows}
+
+## Per model
+
+| Model | Variant | Input | Output | Cache read | Cache write | Cost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+${modelRows}
 
 ## Per run
 

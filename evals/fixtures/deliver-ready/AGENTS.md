@@ -17,5 +17,4 @@ M0 work merges into the integration branch `m0`. Merging to `main` and deploying
 | ADRs | `docs/decisions/NNNN-title.md` |
 | Test plan | `docs/testing/test-plan.md` |
 | Project plan | `docs/plan/project-plan.md` |
-| Tickets | Tracker, not connected yet; keep the ticket index in the project plan |
-| Engagement state | `docs/engagement-state.md` |
+| Tickets | Tracker, not connected yet; one issue file per ticket in `docs/issues/`, indexed in the project plan |

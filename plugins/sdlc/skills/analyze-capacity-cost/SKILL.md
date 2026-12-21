@@ -1,10 +1,8 @@
 ---
 name: analyze-capacity-cost
 description: >-
-  Method for capacity and cost analysis: measured demand and saturation, sizing, unit
-  economics, FinOps allocation, forecasting and evidence for optimization claims. Applies when
-  a system's load, headroom or cloud bill is in question, someone asks whether to scale up or
-  down, or a cost or capacity claim needs measurement.
+  Capacity and cost analysis: demand, saturation, sizing, unit economics, FinOps. Use when load,
+  headroom or the cloud bill is in question.
 metadata:
   kind: method
   domain: operations

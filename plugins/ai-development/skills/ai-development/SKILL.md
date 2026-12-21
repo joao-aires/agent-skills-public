@@ -1,11 +1,9 @@
 ---
 name: ai-development
 description: >-
-  Method for provider-independent AI application development: model and tool workflows,
-  context and retrieval, skills, harnesses, MCP, agent interaction and generated UI, with
-  their evaluation and delivery. Applies when a feature calls a model or an agent, the
-  discussion turns to prompts, tools, retrieval or agent behavior, or an AI integration needs
-  a design or review.
+  Provider-independent AI application development: model and tool workflows, context and
+  retrieval, MCP and agents. Use when a feature calls a model or agent, or prompts, tools or
+  retrieval need design or review.
 metadata:
   kind: method
   domain: ai

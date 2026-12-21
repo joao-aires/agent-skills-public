@@ -1,10 +1,8 @@
 ---
 name: build-strategic-roadmap
 description: >-
-  Strategy activity that turns an accepted strategy into a bounded operating period:
-  observable outcomes, strategic initiatives, OKRs, capacity, dependencies, cadence and
-  decision rights. Applies when an accepted strategy needs objectives, initiative priorities,
-  OKRs or a plan for the next period.
+  Turns an accepted strategy into a period plan: outcomes, initiatives, OKRs, capacity and
+  decision rights. Use when a strategy needs objectives, initiative priorities or OKRs.
 user-invocable: true
 metadata:
   kind: activity
@@ -19,6 +17,13 @@ metadata:
 Convert strategic choices into a small set of outcomes, initiatives and decision rules the organization can run without re-deriving the strategy. Stop at an accepted roadmap with its period, owners and decision rules.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [operating plan](../business-strategy/references/operating-plan.md) and record the period with the [operating plan](../business-strategy/assets/operating-plan.md) asset. Reuse the accepted [strategy brief](../business-strategy/assets/strategy-brief.md) rather than restating it.
+
+## At a glance
+
+- **First:** Confirm the strategy is accepted and frame the period and decision owner; if the strategy is contested, return to `set-strategy`.
+- **Produces:** A strategic roadmap: outcomes, initiative portfolio, exclusions, capacity, cadence and decision rights.
+- **Stops at:** The roadmap. It does not produce a product roadmap, PRD, release plan or delivery commitment.
+- **Next:** `plan-go-to-market`, `validate-idea` or `review-strategy`; send each accepted bet to `intake` as an epic.
 
 ## Own the request
 

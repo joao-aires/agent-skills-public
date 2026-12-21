@@ -17,6 +17,8 @@ Software that serves other software: APIs, services, workers, cron jobs, queue c
 
 ## Typical artifacts
 
+The validation evidence for a milestone is a [contract probe](../types/contract-probe.md), which consumers call before the component is built. `design` produces it and `plan` checks it is accepted; see [validation evidence](../software-types.md#validation-evidence).
+
 Use the guide for the view that answers the question:
 
 - [C4 view](../types/c4-view.md) for boundaries and responsibilities;
@@ -62,7 +64,7 @@ These are constraints, not separate software types.
 
 ## Optional specialists
 
-Service-contract design, the backend language, database and operations platform expertise in use, [software security](../../../software-security/SKILL.md), the [observability](../../../software-architecture/references/observability-and-monitoring.md) and [recovery](../../../software-architecture/references/reliability-disaster-recovery.md) design references and the [runbook reference](../types/runbook.md), as applicable. If absent, retain the contract, ownership, failure and evidence reasoning.
+Service-contract design, the backend language, database and operations platform expertise in use, [software security](../../../software-security/SKILL.md), the [observability](../../../software-architecture/references/observability-and-monitoring.md) and [recovery](../../../software-architecture/references/reliability-disaster-recovery.md) design references and the [runbook reference](../types/runbook.md), as applicable. If absent, retain the contract, ownership, failure and evidence reasoning. Find them for each section with the [expertise rule](../../../system/references/composition.md#search-expertise-per-section).
 
 ## Not required
 

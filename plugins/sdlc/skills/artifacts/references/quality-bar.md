@@ -4,7 +4,7 @@ Apply this bar to every engineering artifact: ECR, issue, pull request, research
 
 A compact artifact can pass. A long artifact can fail. The test is whether the reader can decide and act, not whether every heading exists. Length is not the measure; answers are.
 
-## The six properties
+## The seven properties
 
 ### 1. Self-contained context
 
@@ -93,6 +93,22 @@ Keep one authoritative document per concern. Views are projections, not copies.
 
 Every view agrees on scope, status, revision and next action. When one changes, update the others only if their meaning changed and the edit is authorized. No issue, PR or page becomes a second ECR. Do not create a competing authority because the configured one is temporarily unavailable; report the blocker and preserve the original identity.
 
+### 7. Sources
+
+Every document ends its body with a section headed exactly `## Sources`: a table with one row per section of the document, naming what the section rests on (a requirement, a standard, official documentation at a version, research or project evidence), or "not applicable" and why. It shows the reader how deep each section goes and where to check it.
+
+```markdown
+## Sources
+
+| Section | Source |
+| --- | --- |
+| Accessibility | WCAG 2.2; design specification §Screens |
+| Deployment view | Kubernetes documentation, v1.31 |
+| Glossary | Not applicable; terms come from the accepted SRS |
+```
+
+Name a source by link and version. "General knowledge" is an honest row; a missing row is not. The skills an activity loaded are not sources of the document: the activity records them once, on its line under `## Expertise by step` in the [work record](../../system/references/work-record.md), following the [expertise rule](../../system/references/composition.md#search-expertise-per-section). Every document contract's template ends with the section, and `python scripts/artifact_registry.py --check` fails a template without it.
+
 ## Hard failures
 
 - A bare short or long SHA without a link or an explicit local-only label.
@@ -103,6 +119,7 @@ Every view agrees on scope, status, revision and next action. When one changes, 
 - A diagram that does not parse or render and has no text equivalent.
 - A link to private content in a public artifact without an access check.
 - A one-line issue in a ready or todo state.
+- A document without its `## Sources` table, or a section missing from it.
 
 ## Review ownership
 
@@ -112,7 +129,7 @@ The review layers have different jobs. Do not duplicate the same checklist acros
 | --- | --- | --- |
 | Contract | Required content, status and sufficiency floor | Craft preferences or cross-artifact convergence |
 | Guide | Artifact-specific structure, examples, common failures and review questions | Shared quality properties or change-level code review |
-| Quality bar | Shared properties: self-contained context, evidence, navigation, render fidelity, one authority | Artifact-specific sections or code standards |
+| Quality bar | Shared properties: self-contained context, evidence, navigation, render fidelity, one authority, sources and expertise | Artifact-specific sections or code standards |
 | Artifact assurance | Cross-artifact consistency, dependency checks, convergence and readiness | Artifact-specific craft or code-diff review |
 | `review` | Code-diff standards and spec axes, stopping at findings | Design/artifact convergence or release readiness |
 | In-review step of `implement` | Review findings, test evidence, PR accuracy and remaining risk before pushing | Rewriting source, posting, merging or deploying without authority |
@@ -126,6 +143,5 @@ Use the guide for “is this artifact good?” Use assurance for “do these art
 - Home resolution and the repository map: [artifact homes](homes.md).
 - Artifact sections, status vocabulary and examples: the artifact's [contract](types/README.md).
 - Cross-artifact readiness and convergence: [artifact assurance](assurance.md).
-- Prose, explanation and document order: use available reader-oriented writing expertise.
-- Current architecture and ADR coverage: use available architecture documentation expertise.
+- Expertise for each section, including prose and architecture documentation: the [expertise rule](../../system/references/composition.md#search-expertise-per-section).
 - Publication mechanics and provider limits: [engineering workspace](storage/coordination.md) and its [provider reference](storage/providers.md).

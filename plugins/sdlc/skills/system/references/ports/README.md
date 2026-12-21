@@ -1,6 +1,8 @@
 # Factory ports
 
-The ports are the contracts Conditor gives to whatever carries the work: a person in a terminal, a tracker, a code host or a factory queue. The JSON Schemas in this folder (JSON Schema 2020-12) are the source of truth. The tables below are generated from them, and the `system` references link here instead of repeating fields.
+The ports are the contracts Conditor gives to whatever carries the work: a person in a terminal, a tracker, a code host or a factory queue. Read this page when you write or read a work order, return record, evidence block, decision request, outcome or risk assessment.
+
+The JSON Schemas in this folder (JSON Schema 2020-12) are the source of truth, and each one carries worked examples in its `examples` array. The tables below are generated from them by `python scripts/ports.py --write`, and the `system` references link here instead of repeating fields.
 
 | Port | Use it when |
 | --- | --- |
@@ -22,7 +24,7 @@ Hosts may add fields whose names start with `x-`. Every other field is defined h
 
 One bounded piece of work for one activity in one thread and phase, with the scope, authority, inputs and acceptance an agent needs to act without an interview. It is the delegation envelope and the shape of a ticket bound for a queue. Send pointers at named revisions, not pasted copies. If a required field cannot be filled, the work is not ready to dispatch.
 
-Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`examples/work-order.json`](examples/work-order.json).
+Schema: [`work-order.schema.json`](work-order.schema.json), with one example in its `examples` array.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |
@@ -41,7 +43,7 @@ Schema and examples: [`work-order.schema.json`](work-order.schema.json) · [`exa
 | `read` |  | list of text | A short index of the accepted decisions and evidence to open first: a map, not a summary |
 | `acceptance` | yes | list of text (1+) | The commands, checks and observable criteria that will judge the result |
 | `risk_tier` | yes | [Tier](#tier) | How consequential the change is. The tier sets the minimum review and evidence; project policy may ask for more. |
-| `capability` |  | [Capability tier](#capability-tier) | The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching. |
+| `capability` |  | [Capability tier](#capability-tier) | The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: where the host lets the dispatcher set a model per delegate, it proposes one per tier and the user accepts or changes the mapping; otherwise every tier runs on the host's default subagent model. |
 | `check` |  | [Check](#check) | What judges the result before it merges |
 | `verify` |  | list of text | The commands that check the result, such as the project's test, lint and build commands, run by CI and by the delegate |
 | `interfaces` |  | object | The contracts the work relies on and the ones it delivers, so parallel work orders can be checked against each other |
@@ -70,20 +72,20 @@ What kind of work was asked for; it selects the route. intake sets it, and a tra
 | `feature` | New or changed behavior that fits one ticket (perfective or adaptive change) |
 | `improvement` | Better quality of existing behavior: performance, reliability, security or maintainability (perfective or preventive change) |
 | `bug` | Behavior differs from an accepted requirement (corrective change) |
-| `standard-change` | Routine, low-risk change of a pre-approved kind; no ECR |
+| `chore` | Routine, low-risk change of a pre-approved kind; no ECR |
 | `spike` | A time-boxed question answered by a document; nothing ships |
-| `emergency-fix` | A change shipped first to restore service, recorded and backfilled afterwards |
+| `hotfix` | A change shipped first to restore service, recorded and backfilled afterwards |
 | `incident` | Restoring a degraded service; not a change |
 
 #### Capability tier
 
-The model capability the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. Name the model when dispatching.
+The capability tier the work needs, chosen before dispatch by the likely total cost to finish it, including retries and review rounds, not by price per token. A tier is not a model: where the host lets the dispatcher set a model per delegate, it proposes one per tier and the user accepts or changes the mapping; otherwise every tier runs on the host's default subagent model.
 
 | Value | Meaning |
 | --- | --- |
-| `deep` | Judgement, gate-deciding or high-risk work: the strongest model, at high effort |
-| `standard` | Exact, well-specified work: a mid-tier model |
-| `light` | Lookups, searches and mechanical edits: a small model, usually as a subagent |
+| `deep` | Judgement, gate-deciding or high-risk work |
+| `standard` | Exact, well-specified work |
+| `light` | Lookups, searches and mechanical edits |
 
 #### Check
 
@@ -147,7 +149,7 @@ Each level needs its own grant. Commit or push does not imply merge or deploy, a
 
 #### Claim record
 
-Who holds a work order now. The orchestrator updates it on dispatch and on return, in the engagement state or the change record; a host's lease enforces it.
+Who holds a work order now. The orchestrator updates it on dispatch and on return, in the work record; a host's lease enforces it.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |
@@ -173,7 +175,7 @@ Who holds a work order now. The orchestrator updates it on dispatch and on retur
 
 What comes back from a work order: a result, not a transcript. It carries the stage outcome, the artifact at a revision, the evidence, deviations and any decision request. When the outcome is blocked, it names the blockers and, where a person must choose, the decision request.
 
-Schema and examples: [`return-record.schema.json`](return-record.schema.json) · [`examples/return-record.json`](examples/return-record.json).
+Schema: [`return-record.schema.json`](return-record.schema.json), with one example in its `examples` array.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |
@@ -202,7 +204,7 @@ Schema and examples: [`return-record.schema.json`](return-record.schema.json) ·
 
 What was checked, at which revision, by whom, with what result, and what was not checked. Evidence is stated as observed: a check that did not run is not-run, and green checks prove the checks passed at a revision, not that the behavior is correct.
 
-Schema and examples: [`evidence-block.schema.json`](evidence-block.schema.json) · [`examples/evidence-block.json`](examples/evidence-block.json).
+Schema: [`evidence-block.schema.json`](evidence-block.schema.json), with one example in its `examples` array.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |
@@ -266,7 +268,7 @@ One review finding. A finding missing any of what, problem, fix or if_skipped is
 
 A question only a person with authority can answer, returned instead of a guess. The agent that raises it stops the dependent work: it does not choose an option or start the one it prefers. Independent authorized work may continue.
 
-Schema and examples: [`decision-request.schema.json`](decision-request.schema.json) · [`examples/decision-request.json`](examples/decision-request.json).
+Schema: [`decision-request.schema.json`](decision-request.schema.json), with one example in its `examples` array.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |
@@ -288,7 +290,7 @@ Schema and examples: [`decision-request.schema.json`](decision-request.schema.js
 
 The two outcome vocabularies. An intake result says whether a ticket may enter delivery. A stage result says where an activity stopped. Every activity's stopping-point words map onto the stage outcomes: accepted or verified is done, limited or ready with limits is done-with-limits, blocked is blocked.
 
-Schema and examples: [`outcomes.schema.json`](outcomes.schema.json) · [`examples/outcomes.intake.json`](examples/outcomes.intake.json) · [`examples/outcomes.stage.json`](examples/outcomes.stage.json).
+Schema: [`outcomes.schema.json`](outcomes.schema.json), with two examples in its `examples` array.
 
 One of: [Intake result](#intake-result) or [Stage result](#stage-result).
 
@@ -396,7 +398,7 @@ The answer plan gives when it checks a milestone's entry criteria. It maps onto 
 
 The risk tier assigned to one ticket or work order, with the factors that set it. Intake assigns it; later stages read it to decide how much review and evidence they need. A host may raise a tier but should not lower one without a recorded reason.
 
-Schema and examples: [`risk-tier.schema.json`](risk-tier.schema.json) · [`examples/risk-tier.json`](examples/risk-tier.json).
+Schema: [`risk-tier.schema.json`](risk-tier.schema.json), with one example in its `examples` array.
 
 | Field | Required | Value | Meaning |
 | --- | --- | --- | --- |

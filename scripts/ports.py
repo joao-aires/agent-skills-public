@@ -3,7 +3,8 @@
 
 The JSON Schemas in the system skill's ports folder are the source of truth
 for the work order, return record, evidence block, decision request, outcome
-vocabularies and risk tiers. This script checks each schema and its examples,
+vocabularies and risk tiers. Each schema carries its examples inline, in a JSON
+Schema `examples` array. This script checks each schema and its examples,
 and writes the readable field tables into the ports README between generated
 markers. Prose elsewhere links to those tables instead of repeating fields.
 """
@@ -18,7 +19,6 @@ from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTS = ROOT / 'plugins/sdlc/skills/system/references/ports'
-EXAMPLES = PORTS / 'examples'
 README = PORTS / 'README.md'
 # The order a reader meets the ports: the order goes out, the record comes back.
 ORDER = ('work-order', 'return-record', 'evidence-block', 'decision-request', 'outcomes', 'risk-tier')
@@ -39,8 +39,9 @@ def registry(schemas):
         (f'{name}.schema.json', Resource.from_contents(schema)) for name, schema in schemas.items())
 
 
-def examples(name):
-    return sorted(EXAMPLES.glob(f'{name}.json')) + sorted(EXAMPLES.glob(f'{name}.*.json'))
+def examples(name, schemas=None):
+    """Return the examples a port schema carries inline."""
+    return list((schemas or load())[name].get('examples', ()))
 
 
 def validator(name, schemas):
@@ -153,10 +154,10 @@ class Renderer:
 
     def port(self, name):
         schema = self.schemas[name]
-        files = [f'[`{name}.schema.json`]({name}.schema.json)']
-        files += [f'[`examples/{p.name}`](examples/{p.name})' for p in examples(name)]
+        count = len(schema.get('examples', ()))
         lines = [f'### {schema["title"]}', '', cell(schema['description']), '',
-                 'Schema and examples: ' + ' · '.join(files) + '.', '']
+                 f'Schema: [`{name}.schema.json`]({name}.schema.json), with '
+                 + {1: 'one example', 2: 'two examples', 3: 'three examples'}.get(count, f'{count} examples') + ' in its `examples` array.', '']
         lines += self.section(name, schema, '###')
         for definition in schema.get('$defs', {}).values():
             lines += ['', f'#### {definition["title"]}', ''] + self.section(name, definition)
@@ -186,11 +187,12 @@ def validate(schemas=None):
         for definition, value in schema.get('$defs', {}).items():
             if not value.get('title'):
                 errors.append(f'{name}: $defs/{definition} needs a title for its heading')
-        if not examples(name):
-            errors.append(f'{name}: no example in examples/')
-        for example in examples(name):
-            for error in validator(name, schemas).iter_errors(json.loads(example.read_text())):
-                errors.append(f'{example.relative_to(ROOT)}: {"/".join(map(str, error.path)) or "(root)"}: {error.message}')
+        if not examples(name, schemas):
+            errors.append(f'{name}: no example in its examples array')
+        for number, example in enumerate(examples(name, schemas)):
+            for error in validator(name, schemas).iter_errors(example):
+                errors.append(f'{name}.schema.json examples[{number}]: '
+                              f'{"/".join(map(str, error.path)) or "(root)"}: {error.message}')
     renderer = Renderer(schemas)
     renderer.render()
     errors += renderer.errors

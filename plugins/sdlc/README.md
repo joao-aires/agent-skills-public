@@ -4,7 +4,7 @@ The `sdlc` plugin is the default Conditor bundle. It takes a product from an inc
 
 ## Skills
 
-Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes, stopping points, transitions, [engagement state](skills/system/references/engagement-state.md), delegation, composition and fallback, authority, the greenfield path, run review and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
+Two shared skills hold the models. [system](skills/system/SKILL.md) owns how work moves: work types and routes with the greenfield path, stopping points and transitions, the [work record](skills/system/references/work-record.md) with its engagement state, handoff, composition and fallback, proportion, authority, delegation and dispatch, and the factory ports. [artifacts](skills/artifacts/SKILL.md) owns what work leaves behind: the artifact model, homes, one reference per document type, [software types](skills/artifacts/references/software-types.md), the quality bar and assurance.
 
 | Group | Activities |
 | --- | --- |
@@ -19,14 +19,22 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 ## Reading paths
 
-1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks and goes to `fix`; an improvement sets its quality goal, gets a real design and goes to `implement`.
-2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
-3. **A design decision:** read software types, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
+1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks inside `intake` and goes to `fix`; an improvement has its quality goal set in `intake`, gets a real design and goes to `implement`. Every activity opens with an *At a glance* block: what it does first, what it produces, where it stops and what comes next.
+2. **A new product:** follow the [greenfield foundation path](skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
+3. **A design decision:** read software types and the evidence each needs, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
 4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).
 
-## Optional expertise and fallback
+## Session bootstrap and the work record
 
-Activities reach stack, discipline, product, communication, platform and security expertise by capability through their `## Composition` sections. Without it, they keep the same outcome and acceptance, using project evidence and primary sources.
+A [session bootstrap](hooks/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
+
+## Expertise and fallback
+
+Each step's subjects come from the work record's `Profile:` line (the kind of software, the areas touched and the stack) and from its own work, such as the sections it writes. Before writing, each step runs the [expertise search](skills/system/references/composition.md#search-expertise-per-section) as a visible step: the bundled [search script](skills/system/scripts/search-skills.sh) ranks every installed skill against those subjects, the step loads what applies or falls back to primary sources, and it fills its own line under the work record's `## Expertise by step`, which the step that opened the record wrote empty for each route step. Each document ends with `## Sources`: what each section rests on. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
+
+## Documents and evidence by software type
+
+The [artifact registry](skills/artifacts/references/artifact-registry.json) says which skill writes each document, which software types need it and which sections a type requires. `design` produces validation evidence for each component type in a milestone (a prototype, contract probe, evaluation set or usage examples), and `plan` does not call the milestone ready without it.
 
 ## Authority and optional tools
 
@@ -38,4 +46,4 @@ No skill grants permission to create issues, publish, merge, deploy or contact a
 
 ## Maintenance
 
-Skill bodies and references are the owning sources. The artifact catalog tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).
+Skill bodies and references are the owning sources. The artifact catalog and software-type tables come from `artifact-registry.json` (`scripts/artifact_registry.py`), and the route tables from `work-types.json` (`scripts/work_types.py`). Bump `version` in `plugin.json` when packaged content changes. Update this README when a skill is added, removed or renamed, and record renames in the [changelog migration notes](https://github.com/joao-aires/agent-skills-public/blob/main/CHANGELOG.md#migration).

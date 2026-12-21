@@ -1,11 +1,8 @@
 ---
 name: discover-customers
 description: >-
-  Strategy activity that establishes how a target customer behaves today, what the status quo
-  costs and where a new choice would fit, and returns the ICP, jobs, status quo and evidence
-  limits. Applies when the conversation turns to who has the problem, what they do now,
-  interviews, workflows or jobs to be done, or when demand and pricing claims rest on an
-  unverified customer.
+  Establishes how target customers behave today and what the status quo costs: ICP, jobs and
+  evidence limits. Use for who has the problem, interviews or jobs to be done.
 user-invocable: true
 metadata:
   kind: activity
@@ -20,6 +17,13 @@ metadata:
 Replace the team's model of the customer with observed reality: the trigger, the current workflow, its cost, who pays and what would have to change. Stop at an evidence-backed customer model and its sample limits.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [customer discovery](../business-strategy/references/customer-discovery.md) and [customer behavior and culture](../business-strategy/references/customer-behavior-and-culture.md). Use the [interview guide](../business-strategy/assets/interview-guide.md) to keep sessions comparable.
+
+## At a glance
+
+- **First:** Name the decision the discovery can change and the assumption it tests, then read existing research before recruiting.
+- **Produces:** An evidence-backed customer model: ICP, current workflow, job, switching anxieties and sample limits.
+- **Stops at:** Customer reality sharp enough to change a segment, offer or decision. It does not size the market or prove retention.
+- **Next:** `define-positioning`, `validate-idea` or `design-business-model`.
 
 ## Own the request
 

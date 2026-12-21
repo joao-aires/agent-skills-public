@@ -1,0 +1,15 @@
+{
+  "description": "Self-test sample in the shape of the sdlc registry with the written_by, applies_to and type_sections fields and the evidence set. Not the product registry.",
+  "artifacts": [
+    { "type": "issue", "name": "Issue", "set": "change", "plane": "coordination", "reference": "types/issue.md", "written_by": ["intake", "plan"], "applies_to": "all" },
+    { "type": "prd", "name": "Product requirements document (PRD)", "set": "standing", "plane": "intent", "reference": "types/prd.md", "written_by": ["define"], "applies_to": "all" },
+    { "type": "srs", "name": "Software requirements specification (SRS)", "set": "standing", "plane": "intent", "reference": "types/srs.md", "written_by": ["analyze"], "applies_to": "all" },
+    { "type": "sdd", "name": "Software design description (SDD)", "set": "standing", "plane": "system-knowledge", "reference": "types/sdd.md", "written_by": ["design"], "applies_to": "all",
+      "type_sections": { "frontend": ["Runtime view"], "backend": ["Data model", "Deployment view"] } },
+    { "type": "design-spec", "name": "UX/UI design specification", "set": "standing", "plane": "coordination", "reference": "types/design-spec.md", "written_by": ["design"], "applies_to": ["frontend"] },
+    { "type": "adr", "name": "Architecture decision record (ADR)", "set": "standing", "plane": "system-knowledge", "reference": "types/adr.md", "written_by": ["design"], "applies_to": "all" },
+    { "type": "prototype", "name": "Prototype", "set": "evidence", "plane": "coordination", "reference": "types/prototype.md", "written_by": ["design"], "applies_to": ["frontend"] },
+    { "type": "contract-probe", "name": "Contract probe", "set": "evidence", "plane": "coordination", "reference": "types/contract-probe.md", "written_by": ["design"], "applies_to": ["backend"] },
+    { "type": "ecr", "name": "Engineering change record (ECR)", "set": "change", "plane": "coordination", "reference": "types/ecr.md", "written_by": ["plan", "analyze"], "applies_to": "all" }
+  ]
+}

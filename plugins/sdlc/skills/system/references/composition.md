@@ -1,6 +1,36 @@
 # Composition: select expertise without losing the outcome
 
-The requested activity owns its outcome, scope and stopping point. Supporting methods deepen the work; they do not replace the activity or become prerequisites.
+This reference covers how an activity finds and uses supporting expertise: the expertise search each step runs, how skills are selected by capability, how a skill declares cross-plugin expertise, and what to do when none is installed. Read it before a step writes code or a document, or when you write a skill's `## Composition` section.
+
+The requested activity owns its outcome, scope and stopping point. Supporting methods deepen the work; they do not replace the activity or become prerequisites. The [`artifacts`](../../artifacts/SKILL.md) skill owns artifact contracts, homes and quality.
+
+## Search expertise per section
+
+This is the expertise rule every activity follows before it writes code or a document. `intake` is the one exception: it classifies and routes, writes only the work record, and searches nothing. Its subjects come from two places: the **profile** of the work, which is the same for every step, and **the step's own work**, which changes from step to step. For a step that writes a document, its own work is the sections it writes, for the software types of the components in scope. The [documents by phase and software type](../../artifacts/references/catalog.md#documents-by-phase-and-software-type) table lists them: what every product needs, plus what each type adds. Each section answers a reader question, and that question is the subject to find expertise for.
+
+Run the search as a step of the activity, before writing, and show its result, so the user can see a skipped search. Each step searches again for its own work: a skill an earlier step loaded counts only when its description covers this step's subjects.
+
+1. **List the subjects.** Take the profile from the `Profile:` line of the [work record](work-record.md): the components and their [software types](../../artifacts/references/software-types.md), described in plain words such as "browser extension", "desktop app" or "Python CLI"; the areas the work touches, such as the interface, an API, data, infrastructure or documents; and the stack: language, framework, database, platform and build. Correct the line when the work shows more. Then add the step's own work: the sections you are about to write, or the craft the step's First item names, such as journey testing or reviewing a diff. Each subject is a phrase a skill description could contain.
+2. **Search the installed skills.** Run the [skill search script](../scripts/search-skills.sh) with the subject words, such as `sh <this skill's folder>/scripts/search-skills.sh browser extension popup testing`; the session bootstrap gives its full path. It reads every installed skill's name, description and metadata, from any plugin, and ranks them by how many of the rarer words they contain. It also finds skills whose descriptions the client dropped from its list to save space. Read the descriptions it returns and pick those that cover each subject, whatever they are named and whichever package they come from. Where the script cannot run, read the descriptions of the skills the client shows in this session instead. A design-specification section on accessibility looks for interface or accessibility expertise; an SDD deployment view looks for the platform in use; a backend on a given framework looks for that framework by name. Search by the subject in plain words, not by a fixed category list. Skip skills marked for the user to start: suggest them instead of loading them.
+3. **Show the result before writing.** Give a short list: each subject, the skills found for it, or "none found".
+
+    ```text
+    Expertise search: design for M1 (frontend, backend)
+    - Design spec, layout and accessibility: <interface design skill>, <accessibility skill>, loaded
+    - API specification: <API design skill>, loaded
+    - Data model: <the database's skill>, loaded
+    - Deployment view: none found; the platform's official documentation
+    ```
+
+4. **Load what applies.** Read each matching skill, check that it fits the project and the request, and carry its conclusions into the section. A skill found and not loaded needs a reason in the list.
+5. **Without a matching skill, research.** Say which subjects found no installed skill. Use current primary sources: the standard, the official documentation of the technology in use, or the project's own accepted decisions. The [research](../../research/SKILL.md) method covers source quality.
+6. **Record it.** Fill this step's line under `## Expertise by step` in the work record, which the step that opened the record wrote empty for each route step. Start from the line the search script printed for this step's own run: it repeats the words searched and names every skill found. Add the skills loaded, and those found but not loaded with the reason, such as `- design: searched interface, API, PostgreSQL; loaded interface-design, api-design; not loaded: postgres-performance (no query work)`. Expertise belongs to the activity, so it is recorded once, here, including the skills delegates loaded, which their returns name. An empty line, or one that reuses an earlier step's search instead of running this step's, means the step skipped the search, and the activity's completion check fails. Where the script cannot run, the line says so and names the session list it read instead. The documents the step wrote end with `## Sources` instead: what each section rests on, owned by the [quality bar](../../artifacts/references/quality-bar.md#7-sources).
+
+Say "none found" or "none installed" only after reading this session's skill list for that subject. Skills from every installed package count, not only this one. A delegate that writes code or a document runs the same search in its own context: the brief names the subjects and the skills the coordinator found, and the delegate checks its own list as well.
+
+Never skip a section silently. A section the activity writes from general knowledge alone still gets a row that says so, which tells the reader where to look for depth. Keep the search to this run: do not write the skills you found into `AGENTS.md`, `CLAUDE.md` or other project instruction files, because the installed set changes and the descriptions already do the selection.
+
+Scale the search to the work, but only a light check skips it: a light check that records "no design impact" consults nothing new. Every step that runs in full searches with its own subjects, however small the change. A small change finds fewer skills that apply, and the line says why the others do not; it is never "no expertise applies" without a search. A milestone that builds a new frontend and backend searches every section the two types require.
 
 ## Select by capability
 
@@ -22,6 +52,8 @@ A skill that relies on expertise from another plugin declares it in a `## Compos
 | Security and privacy | Threat, identity, supply-chain and compliance depth |
 
 Each line reads `- **<Type>.** For <need>, use installed <capability> expertise when it is available.` The section ends with: "Without installed expertise, use project evidence and primary sources, and keep the activity's outcome, acceptance and stopping point." A method, workflow or system skill writes "the calling activity's". The repository validator checks the labels, the wording, the fallback and that a skill relying on installed expertise has the section.
+
+## Typical needs and the expertise to seek
 
 | Need encountered during work | Expertise to seek | Fit to establish |
 | --- | --- | --- |
@@ -73,5 +105,3 @@ Optional guidance is not authority over the accepted project. Apply these rules:
 - Preserve required internal links and package resources. Optional cross-package guidance is selected by capability, not by a resolver.
 - Keep reference atlases, pattern libraries and blueprints separate from execution tasks; do not copy their whole contents into a generic skill.
 - Respect native invocation controls and the requested stopping point. Help may name observed activities; it must not fire them.
-
-The [`artifacts`](../../artifacts/SKILL.md) skill owns artifact contracts, homes and quality. This reference owns how supporting expertise composes around the activity.

@@ -8,9 +8,9 @@ A research report answers a bounded question and supports a decision. It owns th
 | Standard | None; this reference is the shape |
 | Answers | What do we recommend for this question, and how well does the evidence support it? |
 | Absorbs | Option comparison, probe results, source review, technology spikes |
-| Default home | Engineering workspace; application repository only when the report is durable project knowledge and that home is authorized |
+| Default home | Engineering workspace; application repository `docs/research/` when the project has no engineering workspace, or when the report is durable project knowledge and that home is authorized |
 | Status | Question, recommendation proposed, decision requested, accepted |
-| Written by | `research` |
+| Written by | `research`, or `analyze` for a spike, which links it from the spike's issue |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). The report is complete when a reader can find the question, the recommendation, the strongest evidence, the alternatives and the remaining decision without reading the raw probe.
 
@@ -48,6 +48,9 @@ The decision still needed, the owner, and the next evidence that would settle it
 
 ## References
 Primary sources, runnable evidence, and the ECR if work follows.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

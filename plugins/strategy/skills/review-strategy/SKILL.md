@@ -1,10 +1,8 @@
 ---
 name: review-strategy
 description: >-
-  Strategy activity that re-tests an existing strategy against new evidence and records a
-  continue, narrow, park, pivot or kill verdict. Applies at a scheduled strategy review, when
-  a tripwire fires, when results diverge from the plan, or when someone asks whether the
-  strategy still holds or wants it challenged.
+  Re-tests a strategy against new evidence and records continue, narrow, park, pivot or kill.
+  Use at a strategy review, when a tripwire fires or results diverge from the plan.
 user-invocable: true
 metadata:
   kind: activity
@@ -19,6 +17,13 @@ metadata:
 Ask whether the current choices still deserve their cost, and stop at a keep, change, pause or stop decision with its evidence. A review is not a status report, a budget exercise or an occasion to relitigate preferences.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [strategy review and pivot](../business-strategy/references/strategy-review-and-pivot.md) and [strategy stress testing](../business-strategy/references/strategy-stress-testing.md). Record the session with the [strategy review](../business-strategy/assets/strategy-review.md) asset and the outcome in the [decision log](../business-strategy/assets/decision-log-template.md).
+
+## At a glance
+
+- **First:** Set the review's scope, decision owner and quorum, and circulate evidence in advance, including failed tests.
+- **Produces:** A recorded verdict per unit (continue, narrow, park, pivot or kill), tripwire results and next tests in the strategy review and decision log.
+- **Stops at:** The recorded verdict. It does not replan tasks or write a new strategy.
+- **Next:** `set-strategy` for a changed thesis; otherwise `validate-idea`, `design-business-model`, `model-finances`, `plan-go-to-market` or `build-strategic-roadmap`.
 
 ## Own the request
 

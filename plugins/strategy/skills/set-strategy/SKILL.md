@@ -1,11 +1,8 @@
 ---
 name: set-strategy
 description: >-
-  Strategy activity that commits to one integrated strategy: it compares at least three
-  materially different options and produces an accepted or explicitly proposed strategy brief
-  with choices, exclusions, economics, falsifiers and opportunity cost. Applies when the
-  discussion turns to what the company should become, where to play and how to win, a choice
-  between directions, or a pivot.
+  Commits to one strategy after comparing at least three options: where to play, how to win,
+  exclusions and falsifiers. Use for company direction, a choice between directions or a pivot.
 user-invocable: true
 metadata:
   kind: activity
@@ -20,6 +17,13 @@ metadata:
 Resolve analysis into one coherent set of choices that a competent operator can execute and a skeptic can challenge, and stop at the accepted strategy brief.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [choice cascade and strategy brief](../business-strategy/references/choice-cascade-and-strategy-brief.md), compare options with [strategy option set](../business-strategy/references/strategy-option-set.md), stress the result with [strategy stress testing](../business-strategy/references/strategy-stress-testing.md), and use [frameworks](../business-strategy/references/frameworks.md) only when a named lens is requested. Write the [strategy brief](../business-strategy/assets/strategy-brief.md) with the [strategy brief guide](../business-strategy/references/strategy-brief-guide.md).
+
+## At a glance
+
+- **First:** Frame what must be chosen, by whom and by when, and gather the thesis, assumption ledger and findings.
+- **Produces:** A strategy brief with rejected options, exclusions, falsifiers and a decision-log entry, marked proposed or accepted.
+- **Stops at:** The accepted or explicitly proposed strategy. It does not produce a product roadmap, PRD or operating plan.
+- **Next:** `build-strategic-roadmap`, `plan-go-to-market`, `design-business-model`, `model-finances` or `validate-idea`.
 
 ## Own the request
 

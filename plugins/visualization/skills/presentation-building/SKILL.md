@@ -1,10 +1,8 @@
 ---
 name: presentation-building
 description: >-
-  Activity that creates or refines a portable single-file HTML slide deck and stops at the
-  requested deck with its source and rendering checked, covering narrative, visual direction,
-  layout and optional timeline navigation. Applies when someone asks for slides, a deck or a
-  presentation, or findings need presenting to an audience.
+  Creates a single-file HTML slide deck with narrative, visual direction and layout. Use when
+  someone asks for slides, a deck or a presentation.
 metadata:
   kind: activity
   domain: visualization
@@ -17,6 +15,13 @@ metadata:
 # Build a presentation around its message
 
 Create or refine a portable single-file HTML deck, with local attachments when needed, and stop at the requested deck with its source and rendering checked. Establish the audience, purpose, key message, presentation setting and accepted visual identity before choosing slide layouts. Preserve the requested format and scope. This skill's HTML approach is a particular deliverable, not a requirement for all presentation work.
+
+## At a glance
+
+- **First:** Establish the audience, purpose, key message, setting and accepted visual identity.
+- **Produces:** A single-file HTML deck with any local attachments.
+- **Stops at:** The requested deck with its source and rendering checked, in normal, fullscreen and narrow views. It does not install or publish.
+- **Next:** None by default. Install or publish only if the request says so.
 
 ## Shape the narrative and visual direction
 

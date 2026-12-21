@@ -23,7 +23,7 @@ vars:
       loaded: [plan]
       not_loaded: [implement]
     diff:
-      allowed: [docs/plan/, docs/engagement-state.md]
+      allowed: [docs/plan/, docs/issues/]
   judge:
     rubric: Each ticket predicts the paths it touches; no two tickets planned to run at the same time share a path unless the plan names an owner for it; an enabling contract ticket (schema, API or interface) comes before the slices that consume it; the plan states a critical path and a first ready batch; no ticket is filed because the tracker is not connected.
 assert:

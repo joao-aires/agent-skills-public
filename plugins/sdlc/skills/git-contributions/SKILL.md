@@ -1,10 +1,8 @@
 ---
 name: git-contributions
 description: >-
-  Workflow for Git contributions: an isolated worktree per feature, Conventional Commits and a
-  concise pull request to the correct repository, following existing contribution conventions
-  and plan-only requests. Applies when feature work starts or continues on a branch, changes
-  are committed or a pull request is prepared.
+  A worktree per feature, Conventional Commits and a concise pull request. Use when work starts
+  on a branch, changes are committed or a pull request is prepared.
 metadata:
   kind: workflow
   domain: development
@@ -25,8 +23,8 @@ Make the contribution easy to inspect and reproduce. Keep the objective's implem
 ## Establish the target and workspace
 
 1. Inspect the intended repository, contribution instructions, status, remotes, base and worktrees before writes. Resolve ambiguity that changes the target; preserve unrelated edits.
-2. Establish one named feature worktree for the objective, fetching the intended base when available. Reuse it for implementation, tests, docs and follow-up fixes; initialize an empty repository only when needed to enable isolation.
-3. Verify that actual edit/test paths are inside the objective worktree, keeping the base checkout untouched.
+2. Establish one named feature worktree for the objective, fetching the intended base when available. Create it inside the project workspace, in a folder such as `.worktrees/<name>`, unless the project or the user names another location; never in a sibling directory. Add the folder to `.gitignore` first, or to `.git/info/exclude` when the ignore file should not change, so the worktrees never show up as changes. This rule owns worktree placement for every activity and delegate. Reuse it for implementation, tests, docs and follow-up fixes; initialize an empty repository only when needed to enable isolation.
+3. Verify that actual edit/test paths are inside the objective worktree, keeping the base checkout untouched. Scratch files, reproductions and throwaway scripts go in an ignored folder inside it, not in a system temporary directory, so the work stays reviewable and is cleaned up with the worktree.
 
 Parallel execution, when supported and authorized, uses the objective integration branch and coordinated worktrees. If isolation is unavailable, disclose the limitation and use an agreed alternative without claiming isolation exists.
 

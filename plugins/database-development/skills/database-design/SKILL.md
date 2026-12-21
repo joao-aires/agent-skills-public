@@ -1,10 +1,8 @@
 ---
 name: database-design
 description: >-
-  Method for database design: stored data, constraints, transactions, consistency boundaries,
-  migrations and data lifecycle, independent of engine. Applies when a change adds or alters
-  stored data, the discussion turns to schema, persistence choice or data ownership, or a
-  migration must stay safe for running code.
+  Engine-independent database design: schema, constraints, transactions, migrations and data
+  lifecycle. Use when stored data changes or a migration must stay safe for running code.
 license: MIT
 metadata:
   kind: method

@@ -69,21 +69,21 @@ class DesignSystemTests(unittest.TestCase):
     def test_design_skill_links_the_new_references(self):
         text = (DESIGN / 'SKILL.md').read_text()
         for target in ('software-types.md', 'design-proposal.md', 'option-set.md',
-                       'design-validation.md', 'design-review.md', 'engagement-state.md'):
+                       'design-validation.md', 'design-review.md', 'work-record.md'):
             with self.subTest(target=target):
                 self.assertIn(target, text)
         self.assertIn('not implement', text.lower())
 
-    def test_engagement_state_supports_parallel_threads_and_reopen(self):
-        text = (ACTIVITY / 'references/engagement-state.md').read_text()
-        for marker in ('## State block', 'Threads', 'Reopen protocol',
+    def test_work_record_supports_parallel_threads_and_reopen(self):
+        text = (ACTIVITY / 'references/work-record.md').read_text()
+        for marker in ('## Engagement state', 'Threads', 'Reopen an earlier decision',
                        'Side topics', 'One focus, many threads'):
             with self.subTest(marker=marker):
                 self.assertIn(marker, text)
         self.assertIn('parallel', text.lower())
 
-    def test_transitions_include_reentry(self):
-        text = (ACTIVITY / 'references/transitions.md').read_text()
+    def test_handoff_includes_reentry(self):
+        text = (ACTIVITY / 'references/handoff.md').read_text()
         self.assertIn('reopen', text.lower())
         self.assertIn('parallel', text.lower())
         self.assertIn('Design validation', text)
@@ -97,7 +97,7 @@ class DesignSystemTests(unittest.TestCase):
         readme = (ROOT / 'plugins/sdlc/README.md').read_text()
         self.assertIn('software-types.md', readme)
         self.assertIn('design-proposal.md', readme)
-        self.assertIn('engagement-state.md', readme)
+        self.assertIn('work-record.md', readme)
         guide = (ROOT / 'docs/reference.md').read_text()
         self.assertIn('software-types.md', guide)
         self.assertIn('design-proposal.md', guide)

@@ -1,12 +1,8 @@
 ---
 name: review
 description: >-
-  Activity that reviews a code change from a context that did not write it and stops at
-  findings. It reviews the standards and spec axes separately and reports each finding with
-  what the code does, the problem, the smallest fix and the cost of skipping it, plus what was
-  not checked; the risk tier sets the depth. Applies when someone asks to review a branch,
-  pull request or diff, asks whether a change is ready to merge, or an implementation reaches
-  its review step.
+  Reviews a code change from a context that did not write it and stops at findings. Use to
+  review a branch, pull request or diff, or before merge.
 user-invocable: true
 metadata:
   kind: activity
@@ -22,7 +18,12 @@ Review a code change against what was asked and how the project writes code, and
 
 Read [system](../system/SKILL.md) for scope and authority, and [review findings](../system/references/review-findings.md) for the shape of every finding.
 
-When review takes over, say so: name the diff range as the focus, where the findings go (returned in the conversation, or posted on the pull request only when posting is authorized) and the expertise you draw on.
+## At a glance
+
+- **First:** name the diff range as the focus and where the findings go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line, the stack in the diff and the risks its tier names, such as security, data or accessibility. Show the list and load what applies; a reviewer delegate runs this search itself and returns its line; the author's search does not count for review.
+- **Produces:** findings on the spec and standards axes, each in the [four-part shape](../system/references/review-findings.md#the-four-parts), with a **Not checked** section, and this step's line under `## Expertise by step`.
+- **Stops at:** the findings. No source edits, posting or merge without their own authority.
+- **Next:** Inside the implement, test and review loop, findings go back to the `implement` or `fix` skill, and fixes are reviewed again. When nothing blocks, suggest `/release` to the user.
 
 ## Pin the change
 
@@ -44,6 +45,8 @@ When review takes over, say so: name the diff range as the focus, where the find
 | R2 | Both axes, independent, with callers and consumers of changed contracts traced and the [security diff review](../run-security-review/references/security-diff-review.md) when the change touches access, data or trust |
 | R3 | Everything for R2, the security diff review always, and an explicit note that merge needs human approval pinned to this head revision |
 
+A hotfix keeps its tier and is reviewed first, not less: put the repair, its blast radius and its rollback first in the findings, and turn whatever can wait into follow-up work through `intake` rather than a blocker.
+
 ## Keep the review independent
 
 The review must come from a context that did not write the change: a delegate dispatched with the diff range, the spec and the standards, or a fresh context the client allows. Rereading your own change, or a second pass in the same context, is not independent; when that is all the host allows, do it, label it "self-review" and say what it cannot catch. Read [dispatch](../system/references/dispatch.md) for starting a review delegate and degrading when the host limits nesting.
@@ -55,15 +58,21 @@ Give the reviewer the diff range, the spec or its absence, the standards files, 
 - **Standards.** Where the diff breaks a documented rule (cite the file and the rule), and which baseline smells appear (name the smell and quote the hunk). Documented breaches can be hard findings; baseline smells are always judgement calls.
 - **Spec.** Requirements missing or partly done; behavior nobody asked for; requirements that look implemented but behave wrongly. Quote the requirement ID or spec line for each.
 
+For each software type the change touches, add a pass with that type's concerns, using expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) finds for it: for a frontend, the user experience against the design specification and prototype (states, accessibility, content, consistency with the design system); for a backend, the contract, authority, data and failure paths against the API specification; for an AI component, prompts, tool authority and evaluation coverage; for a library or CLI, the public surface, compatibility and error behavior. Report each type pass under the axis it belongs to.
+
 Run both in one context by default. Split them into parallel contexts only when the client supports it and the diff is large enough to justify it, and say which happened. Report the axes separately and do not merge or rerank across them: code can follow every standard and do the wrong thing, or do exactly what was asked and break the project's conventions.
 
 Read the changed behavior from caller to result, not only the added lines. A finding is an argument with evidence, not authority over an accepted decision: when it conflicts with one, raise it as a decision request.
 
+## Review the fixes again
+
+A review holds for the head it read. Fixes for its findings make a new head, so review the changed surface again before merge, from a context that did not write the fixes: check that each finding is resolved and read what the fixes touched. Repeat until a round finds nothing blocking. After two rounds on the same finding without new evidence, return a decision request instead. This holds for a ticket's review, for the integrated review and for a late change after either.
+
 ## Stopping point
 
-Stop at the findings: one section per axis, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, and a **Not checked** section. Do not edit source, push, merge or post comments unless that is separately authorized.
+Stop at the findings: one section per axis, with the type passes inside them, each finding in the [four-part shape](../system/references/review-findings.md#the-four-parts), a one-line summary per axis with its worst finding, a **Not checked** section, and the step's line under `## Expertise by step` naming the expertise behind each axis and type pass. Findings without that line are not complete. Do not edit source, push, merge or post comments unless that is separately authorized.
 
-Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue to the next activity or change the review. The next activity is `implement` or `fix` to resolve the findings, `test` when the gaps are in evidence rather than code, or `release` when nothing blocks.
+Inside the implement, test and review loop, return the findings to the loop; it asks once the change is verified. A standalone review follows [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the findings are, and ask whether to continue with the next step named in [At a glance](#at-a-glance), or `test` when the gaps are in evidence rather than code, or change the review.
 
 ## Composition
 

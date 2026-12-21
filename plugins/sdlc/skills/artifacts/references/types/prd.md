@@ -51,6 +51,9 @@ What still needs a product decision, the owner, and the next evidence.
 
 ## Links
 Research, strategy, roadmap, related briefs and any ECR that carries the work.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

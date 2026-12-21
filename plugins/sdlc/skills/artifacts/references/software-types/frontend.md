@@ -18,6 +18,8 @@ A frontend design record does not need a C4 diagram or an API contract unless th
 
 ## Typical artifacts
 
+The validation evidence for a milestone is a [prototype](../types/prototype.md) of the key journeys, which the user clicks through before the component is built. `design` produces it and `plan` checks it is accepted; see [validation evidence](../software-types.md#validation-evidence).
+
 Use a linked artifact at comparable fidelity for each option. Read [design specification](../types/design-spec.md) for flows, wireframes, mockups, prototypes, states, content, accessibility and handoff.
 
 A design specification can be carried by wireframes, mockups, Figma frames, rendered slices, interactive prototypes or component-state views. [Prototype](../../../prototype/SKILL.md) owns building a clickable prototype from the specification and its design system. A text description alone is not sufficient when layout, hierarchy, interaction or visual direction is the question.
@@ -55,7 +57,7 @@ These are constraints on the frontend baseline, not separate software types.
 
 ## Optional specialists
 
-Interface design expertise for structure, interaction and visual craft; UX writing expertise for consequential copy; usability research expertise for participant evidence; the matching frontend framework expertise for implementation constraints. If a specialist is absent, use the generic method, project evidence and primary sources; do not lower the evidence standard.
+Interface design expertise for structure, interaction and visual craft; UX writing expertise for consequential copy; usability research expertise for participant evidence; the matching frontend framework expertise for implementation constraints. If a specialist is absent, use the generic method, project evidence and primary sources; do not lower the evidence standard. Find them for each section with the [expertise rule](../../../system/references/composition.md#search-expertise-per-section).
 
 ## Not required
 

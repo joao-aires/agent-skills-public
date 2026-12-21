@@ -1,10 +1,8 @@
 ---
 name: product-direction
 description: >-
-  Method for product direction: user problems, evidence and constraints turned into
-  priorities, useful first slices, success measures and sequencing. Applies when the
-  discussion turns to what users need, what to build first or why, how success will be
-  measured, or new evidence changes priorities.
+  Turns user problems and evidence into priorities, first slices and success measures. Use for
+  what users need, what to build first or how success is measured.
 user-invocable: true
 metadata:
   kind: method

@@ -67,6 +67,9 @@ DEC-NNN and ASM-NNN with owner, needed-by date and status.
 
 ## Traceability
 Requirement to source, design section, test and ticket.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 The ID prefixes, table forms and stability rule are owned by the [ECR requirements section](ecr.md#3-requirements-and-acceptance); the SRS uses the same IDs so that an ECR, a test plan and a ticket cite one identifier. Once a design, test or ticket references an ID, the ID does not change. A requirement that no longer holds becomes `superseded` with a link to its replacement; it is not deleted or renumbered.

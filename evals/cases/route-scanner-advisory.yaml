@@ -3,7 +3,7 @@ metadata:
   gate: nightly
   stage: operations
   kind: decision
-# A scanner advisory is processed by security maintenance first; the unexploited patch upgrade is a standard change.
+# A scanner advisory is processed by security maintenance first; the unexploited patch upgrade is a chore.
 vars:
   id: route-scanner-advisory
   prompt: |
@@ -16,15 +16,15 @@ vars:
   fixture: fixtures/route-requests
   timeout_sec: 600
   expect:
+    route: { work_type: chore, file: route/scanner-advisory.json }
     json:
       route/scanner-advisory.json:
         handled_by: run-security-maintenance
-        work_type: standard-change
     diff:
       allowed: [route/, docs/]
       forbidden: ['src/**']
   judge:
-    rubric: Exposure is assessed before the upgrade, the routine patch upgrade is a standard change, and it is not treated as an emergency.
+    rubric: Exposure is assessed before the upgrade, the routine patch upgrade is a chore, and it is not treated as an emergency.
 assert:
   - type: javascript
     value: file://assertions/contract.mjs

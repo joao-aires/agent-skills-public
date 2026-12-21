@@ -1,30 +1,33 @@
 ---
 name: setup
 description: >-
-  Activity that establishes or repairs a project's technical foundations and stops at the
-  requested foundation change with its evidence: working commands, accepted constraints,
-  repository layout, the artifact home map and a useful first slice. Applies when a new
-  repository is started, an existing one is adopted, commands do not work from a clean
-  checkout, or foundations need repair.
+  Establishes or repairs a project's foundations: commands, layout and the artifact home map.
+  Use for "set up this repo", adopting a repository, or commands that fail on a clean checkout.
 user-invocable: true
-disable-model-invocation: true
 metadata:
   kind: activity
   domain: development
   phase: planning
   scope: generic
-  invocation: user
+  invocation: both
 ---
 
 # Setup
 
 Establish or repair the technical foundations a project needs, and stop at the requested foundation change with its evidence.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Seek available delivery expertise for CI, artifact and recovery decisions. Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
+Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contributions](../git-contributions/SKILL.md) before foundation writes. Read [project-conventions](../project-conventions/SKILL.md) for repository foundations and working commands.
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
-Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the [greenfield foundation path](../system/references/greenfield.md) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
+Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the [greenfield foundation path](../system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Load what applies.
+- **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands.
+- **Stops at:** the foundation change with its evidence. It builds no feature and writes no agent instruction file.
+- **Next:** Load the `intake` skill, which states the route for the product or feature work that follows.
 
 ## Establish useful foundations
 
@@ -41,17 +44,23 @@ During setup or adoption, use [engineering workspace](../artifacts/references/st
 
 ## Establish the repository artifact home map
 
-Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record a short pointer in `AGENTS.md` and the full map in `docs/README.md` or `docs/artifact-homes.md`, covering the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
+Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../artifacts/references/homes.md) to establish or verify where durable repository artifacts live. Record the map in `docs/README.md` or `docs/artifact-homes.md` and link it from the README, covering the artifact types the project actually uses: README, guides, product brief, software design description, ADRs, API reference, runbooks, release notes, code and tests.
 
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 
-When work spans sessions before or across changes, such as a new product defining its standing documents, also record in `AGENTS.md` where the project's [engagement state](../system/references/engagement-state.md) lives (by default `docs/engagement-state.md`) and that a new session reads it, with the artifact home map, before starting. Create the file only when there is state to record.
+Every routed piece of work keeps its state in its [work record](../system/references/work-record.md), so the map must give each work record a home. When the project has no tracker, record the repository home for issues (by default `docs/issues/`); when it has no engineering workspace, record the one for research reports (by default `docs/research/`). Create a folder only when a record goes in it.
+
+## Write no agent instruction files
+
+Setup does not create or extend `AGENTS.md`, `CLAUDE.md` or any other agent instruction file. Such a file loads into every session and turns one run's choices into standing instructions. Whether the project has one is the owner's decision. The conventions setup establishes, such as commands, the artifact home map and the accepted stack, go in the project's documentation: the README, `CONTRIBUTING.md` and the docs home map. When an instruction file already exists, read it and leave it as it is unless the user asks for a change.
+
+## Connect the foundations and stop
 
 Connect the foundations into a usable development path. A contributor should be able to obtain the required configuration, install dependencies, start the application and run its checks using the documented commands. Where persistence is part of the slice, include how the local data store is prepared and how schema changes are applied. Use sample configuration that explains required values without containing secrets.
 
-Ask about consequential product/platform choices, then record the accepted choices and working commands in existing instructions/docs. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
+Ask about consequential product/platform choices, such as the stack, before writing anything that depends on them. If the client's question tool is unavailable or the question comes back cancelled, ask in plain text with the options and a recommendation, and stop: [a cancelled question is not an answer](../system/references/transitions.md#when-the-question-tool-is-unavailable). Then record the accepted choices and working commands in the README, `CONTRIBUTING.md` or the docs home map. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
-Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, and ask whether to continue to the next activity, usually `plan`, or change something.
+Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, say that the next piece of work, such as building the product, starts at [`intake`](../intake/SKILL.md), which states its route before any code, and ask whether to continue there or change something. A request that arrives in the same session after setup still goes through intake.
 
 ## Composition
 

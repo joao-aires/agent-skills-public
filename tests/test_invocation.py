@@ -24,7 +24,7 @@ class InvocationTests(unittest.TestCase):
             (skill / 'agents').mkdir(parents=True)
             (root / 'plugins/example/plugin.json').write_text('{"name":"example","extensions":{"com.joao-aires.agent-skills":{"pack":"sdlc"}}}')
             (root / 'plugins/example/LICENSE').write_text('MIT License\n')
-            (skill / 'SKILL.md').write_text('---\nname: start-work\ndescription: Start a workflow on request.\ndisable-model-invocation: true\nmetadata:\n  scope: generic\n  invocation: user\n  kind: activity\n  domain: development\n  phase: planning\n---\nStart the requested work.\n')
+            (skill / 'SKILL.md').write_text('---\nname: start-work\ndescription: Start a workflow on request.\ndisable-model-invocation: true\nmetadata:\n  scope: generic\n  invocation: user\n  kind: activity\n  domain: development\n  phase: planning\n---\nStart the requested work.\n\n## At a glance\n\n- **First:** read the request.\n- **Produces:** the work.\n- **Stops at:** the result.\n- **Next:** none.\n')
             settings = skill / 'agents/openai.yaml'
             settings.write_text('policy:\n  allow_implicit_invocation: false\n')
             with patch.object(validator, 'ROOT', root):

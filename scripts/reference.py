@@ -5,7 +5,8 @@
     python scripts/reference.py --check    fail if a generated table is stale
 
 Activities by phase and the skill lookup come from skill metadata (through
-`skill_map.build_rows`), documents and homes from the
+`skill_map.build_rows`), documents by phase and software type from the
+registry's writers and types, documents and homes from the
 artifact registry and each type reference's field table, outcomes and risk
 tiers from the port schemas, and routes from the work-type data. The page's
 hand-written tables (roles, software factory) sit outside the generated blocks.
@@ -141,12 +142,15 @@ def outcomes():
 
 def blocks():
     data, known = work_types.load(), work_types.activities()
-    routes = work_types.blocks(data, known)[work_types.REFERENCE]
+    generated = work_types.blocks(data, known)
+    routes = generated[work_types.REFERENCE]
     base = work_types.REFERENCE.parent
     return {
         'phases': activities(),
         'routes': relink(routes['work-type-routes'], base),
         'depth': routes['work-type-depth'],
+        'stops': generated[work_types.TRANSITIONS]['activity-stops'],
+        'documents-by-phase': relink(artifact_registry.phase_table(), artifact_registry.ARTIFACTS),
         'documents': documents(),
         **outcomes(),
         'skills': skills(),

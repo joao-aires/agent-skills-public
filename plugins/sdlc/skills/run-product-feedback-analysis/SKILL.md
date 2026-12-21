@@ -1,11 +1,8 @@
 ---
 name: run-product-feedback-analysis
 description: >-
-  Activity that turns existing user feedback and usage evidence into a product feedback analysis
-  for a named decision, and stops at recorded findings and their limits. Applies when a shipped
-  feature is reviewed, analytics, experiments or support themes show users dropping off or a
-  metric moving, the discussion turns to adoption, friction, churn or unmet needs, or priorities
-  should come from available evidence.
+  Turns user feedback and usage evidence into findings for a product decision. Use when
+  analytics, experiments or support themes show drop-off, churn or friction.
 metadata:
   kind: activity
   domain: development
@@ -22,6 +19,13 @@ Turn user evidence into a product-feedback analysis that supports a named decisi
 Read [system](../system/SKILL.md) for scope and stopping point. For the artifact this activity produces, read the [product-feedback-analysis contract](../artifacts/references/types/product-feedback-analysis.md) and [product feedback analysis reference](../artifacts/references/types/product-feedback-analysis.md). Resolve its home with [artifact homes](../artifacts/references/homes.md) before writing.
 
 **Signals.** Feedback analysis processes product signals: analytics, experiments, engagement, customer feedback and interviews. Its recommendation becomes an improvement, a feature or an epic through `intake`, or input to strategy. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the product's analytics and event data, user research methods (interviews, surveys, usability), and the stack's instrumentation. Load what applies.
+- **Produces:** a `product-feedback-analysis` artifact, at the home given by [artifact homes](../artifacts/references/homes.md).
+- **Stops at:** findings, limits, a recommended action and a follow-up measure. It contacts no users and adds no tracking or experiments without a request.
+- **Next:** The `intake` skill to classify the recommended work; the `plan` skill for the next product decision, or the `analyze` skill when the direction needs detailed requirements.
 
 ## Ask a decision question
 

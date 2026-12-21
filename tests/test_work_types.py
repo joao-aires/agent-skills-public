@@ -41,6 +41,29 @@ class WorkTypeTests(unittest.TestCase):
         found = errors(lambda d: find(d, 'feature')['route'].append({'activity': 'deploy-everything', 'depth': 'full'}))
         self.assertTrue(any('unknown activity' in e for e in found), found)
 
+    def test_route_activity_without_a_stop_kind_is_rejected(self):
+        found = errors(lambda d: d['stops'].pop('fix'))
+        self.assertTrue(any('fix has no stop kind' in e for e in found), found)
+
+    def test_unknown_stop_kind_is_rejected(self):
+        found = errors(lambda d: d['stops'].update(fix='pause'))
+        self.assertTrue(any('unknown kind' in e for e in found), found)
+
+    def test_work_type_without_a_work_record_is_rejected(self):
+        found = errors(lambda d: find(d, 'bug').pop('work_record'))
+        self.assertIn('work type bug: missing work_record', found)
+
+    def test_work_record_must_be_a_record_the_type_creates(self):
+        found = errors(lambda d: find(d, 'bug').update(work_record={'artifact': 'srs'}))
+        self.assertTrue(any("work_record 'srs' is not a record this type creates" in e for e in found), found)
+        found = errors(lambda d: find(d, 'epic')['returns_to'].update(work_record={'artifact': 'pr'}))
+        self.assertTrue(any("returns_to work_record 'pr'" in e for e in found), found)
+
+    def test_records_cell_starts_with_the_work_record(self):
+        names = work_types.artifact_names()
+        self.assertTrue(work_types.records_text(find(DATA, 'feature'), names).startswith('Work record: ECR.'))
+        self.assertIn('each ticket: issue', work_types.records_text(find(DATA, 'epic'), names))
+
     def test_unknown_phase_is_rejected(self):
         found = errors(lambda d: find(d, 'bug')['route'][3].update(phase='operations'))
         self.assertTrue(any('unknown phase' in e for e in found), found)
@@ -50,8 +73,8 @@ class WorkTypeTests(unittest.TestCase):
         self.assertTrue(any('unknown depth' in e for e in found), found)
 
     def test_signal_naming_an_unknown_work_type_is_rejected(self):
-        found = errors(lambda d: d['signals'][0]['becomes'].append('hotfix'))
-        self.assertTrue(any("unknown work type 'hotfix'" in e for e in found), found)
+        found = errors(lambda d: d['signals'][0]['becomes'].append('rewrite'))
+        self.assertTrue(any("unknown work type 'rewrite'" in e for e in found), found)
 
     def test_signal_text_must_name_each_work_type(self):
         found = errors(lambda d: d['signals'][2].update(becomes_text='Something else'))
@@ -75,7 +98,7 @@ class WorkTypeTests(unittest.TestCase):
     def test_depth_follows_the_deepest_step_per_phase(self):
         self.assertEqual(work_types.depth(find(DATA, 'bug'), KNOWN)['design'], 'light')
         self.assertEqual(work_types.depth(find(DATA, 'bug'), KNOWN)['implementation'], 'full')
-        self.assertIsNone(work_types.depth(find(DATA, 'standard-change'), KNOWN)['design'])
+        self.assertIsNone(work_types.depth(find(DATA, 'chore'), KNOWN)['design'])
 
 
 if __name__ == '__main__':

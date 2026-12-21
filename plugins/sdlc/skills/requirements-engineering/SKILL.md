@@ -1,11 +1,8 @@
 ---
 name: requirements-engineering
 description: >-
-  Method for requirements engineering: eliciting, analyzing, validating and maintaining
-  verifiable functional and quality requirements with stable IDs and observable acceptance,
-  for features, refactors, new systems and architecture changes. Applies when stakeholder
-  needs conflict, behavior or failure cases are unclear, a quality target needs a number and a
-  way to observe it, or acceptance cannot yet tell success from failure.
+  Eliciting and validating verifiable functional and quality requirements. Use when needs
+  conflict, failure cases are unclear or a quality target needs a number.
 user-invocable: false
 metadata:
   kind: method
@@ -23,7 +20,7 @@ This skill owns the **analysis method**. The artifact shape is the [SRS](../arti
 
 Support the user-facing [analyze](../analyze/SKILL.md) activity. This skill owns the **quality of requirements analysis**, not product prioritization, solution architecture, implementation planning or a separate mandatory approval process. For a narrow, already-defined correction, use only the applicable checks rather than generating a specification.
 
-Requirements and design may run as parallel threads when a design question informs acceptance. Keep the open requirement explicit, mark the design as provisional and use [engagement state](../system/references/engagement-state.md); do not let a provisional design become an accepted requirement.
+Requirements and design may run as parallel threads when a design question informs acceptance. Keep the open requirement explicit, mark the design as provisional and use [engagement state](../system/references/work-record.md#when-the-work-needs-an-engagement-state); do not let a provisional design become an accepted requirement.
 
 ## Establish purpose, authorities and what is already known
 

@@ -1,10 +1,8 @@
 ---
 name: interface-design
 description: >-
-  Method for interface design: complete user interfaces across navigation, visual hierarchy,
-  behavior, shared composition and accessibility, within accepted product direction. Applies
-  when new UI is designed, a change crosses screens, a visual refinement or design review is
-  asked for, or a design is handed to implementation.
+  Interface design: navigation, visual hierarchy, behavior, composition and accessibility. Use
+  when UI is designed, a change crosses screens, or a design review or handoff is asked for.
 user-invocable: true
 metadata:
   kind: method

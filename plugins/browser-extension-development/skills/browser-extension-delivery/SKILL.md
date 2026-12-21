@@ -1,10 +1,8 @@
 ---
 name: browser-extension-delivery
 description: >-
-  Method for Chrome MV3 delivery: release packages and Chrome Web Store readiness, covering
-  ZIP contents, listing and privacy evidence, update compatibility and authorized upload,
-  submission or publication. Applies when an extension is packaged, submitted or updated in
-  the store, or the discussion turns to store review or listing requirements.
+  Chrome MV3 release packages and Chrome Web Store readiness: ZIP contents, listing, privacy and
+  updates. Use when an extension is packaged, submitted or updated in the store.
 user-invocable: false
 metadata:
   kind: method

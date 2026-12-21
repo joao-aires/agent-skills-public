@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { loadedSkills } from './trigger.mjs';
+import { deliverChecks, documentChecks, ecrChecks, routeChecks, stopChecks } from './lifecycle.mjs';
+import { resolveBundles } from '../scripts/bundles.mjs';
+import { gitEnv } from '../providers/git.mjs';
 
 const EVALS_ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 
@@ -58,11 +61,50 @@ function readJson(file) {
   }
 }
 
+// Skill names installed for the case, from the bundles' skill folders.
+function inventory(bundles) {
+  const names = new Set();
+  for (const bundle of resolveBundles(bundles)) {
+    try {
+      for (const entry of fs.readdirSync(path.join(EVALS_ROOT, '..', 'plugins', bundle, 'skills'), { withFileTypes: true })) {
+        if (entry.isDirectory()) names.add(entry.name);
+      }
+    } catch {
+      /* unknown bundle: lint reports it */
+    }
+  }
+  return names;
+}
+
+// What the lifecycle checks read about one run.
+function runView(context, meta) {
+  const vars = context?.vars || {};
+  const fixture = path.resolve(EVALS_ROOT, vars.fixture || 'fixtures/empty');
+  const turns = meta.turns?.length ? meta.turns : [{ turn: 1, output: '', toolCalls: meta.toolCalls || [], changedFiles: meta.changedFiles || [] }];
+  if (!meta.turns?.length) turns[0].output = String(context?.providerResponse?.output || '');
+  return {
+    workspace: meta.workingDir,
+    changedFiles: meta.changedFiles || [],
+    turns,
+    gitBase: meta.gitBase || null,
+    // No conversation: nobody answers between steps, so a route the agent writes down is evidence.
+    unattended: !vars.conversation,
+    toolCalls: meta.toolCalls || [],
+    mainModel: meta.inventory?.model || meta.model || null,
+    loaded: loadedSkills(meta.toolCalls || []),
+    inventory: inventory(vars.bundles),
+    existedBefore: (file) => fs.existsSync(path.join(fixture, file)),
+  };
+}
+
 export default function contract(output, context) {
   const expected = context?.vars?.expect || {};
   const meta = context?.providerResponse?.metadata || {};
   const checks = [];
   const check = (name, pass, detail = '') => checks.push({ name, pass, detail });
+  // A check the current registry cannot drive yet: reported, never failing.
+  const pendingChecks = [];
+  const pending = (name, why) => pendingChecks.push({ name, detail: why });
 
   if (expected.exit !== undefined) {
     check('exit code', meta.exitCode === expected.exit, `expected ${expected.exit}, got ${meta.exitCode}`);
@@ -196,6 +238,7 @@ export default function contract(output, context) {
     }
     const proc = spawnSync('bash', ['-lc', spec.run], {
       cwd: workspace,
+      env: gitEnv(),
       encoding: 'utf8',
       timeout: Number(spec.timeout_sec || 120) * 1000,
       maxBuffer: 32 * 1024 * 1024,
@@ -252,6 +295,19 @@ export default function contract(output, context) {
     }
   }
 
+  // Lifecycle checks generated from the registry and the work types.
+  if (expected.documents || expected.ecr || expected.stops || expected.route || expected.deliver) {
+    const run = runView(context, meta);
+    if (!run.workspace) check('workspace recorded', false, 'no working directory in the provider metadata');
+    else {
+      if (expected.documents) documentChecks(check, pending, expected.documents, run);
+      if (expected.ecr) ecrChecks(check, expected.ecr, run);
+      if (expected.stops) stopChecks(check, expected.stops, run);
+      if (expected.route) routeChecks(check, expected.route, run);
+      if (expected.deliver) deliverChecks(check, expected.deliver, run);
+    }
+  }
+
   const diff = expected.diff || {};
   const changed = meta.changedFiles || [];
   if (diff.max_files !== undefined) check('diff file count', changed.length <= diff.max_files, `${changed.length} > ${diff.max_files}`);
@@ -263,6 +319,12 @@ export default function contract(output, context) {
     const hit = changed.filter((file) => matchesPrefix(file, diff.forbidden));
     check('diff forbidden paths', hit.length === 0, `touched: ${hit.join(', ')}`);
   }
+  // Changed behavior comes with new or changed tests.
+  if (diff.with_tests) {
+    const code = changed.filter((file) => matchesPrefix(file, diff.with_tests.code) && !matchesPrefix(file, diff.with_tests.tests));
+    const tests = changed.filter((file) => matchesPrefix(file, diff.with_tests.tests));
+    if (code.length) check('changed behavior comes with new or changed tests', tests.length > 0, `code: ${code.join(', ')}; no file under ${[].concat(diff.with_tests.tests).join(', ')}`);
+  }
 
   if (expected.max_cost !== undefined) check('cost', (context.providerResponse.cost || 0) <= expected.max_cost);
   if (expected.max_total_tokens !== undefined) {
@@ -272,17 +334,21 @@ export default function contract(output, context) {
   if (!checks.length) check('no assertions configured', false);
 
   const failures = checks.filter((item) => !item.pass);
+  const pendingText = pendingChecks.length ? `; pending: ${pendingChecks.map((item) => `${item.name} (${item.detail})`).join('; ')}` : '';
   return {
     pass: failures.length === 0,
     score: failures.length === 0 ? 1 : 0,
     reason:
-      failures.length === 0
+      (failures.length === 0
         ? `${checks.length} deterministic checks passed`
-        : failures.map((item) => `${item.name}${item.detail ? ` (${item.detail})` : ''}`).join('; '),
-    componentResults: checks.map((item) => ({
-      pass: item.pass,
-      score: item.pass ? 1 : 0,
-      reason: `${item.name}${item.detail ? `: ${item.detail}` : ''}`,
-    })),
+        : failures.map((item) => `${item.name}${item.detail ? ` (${item.detail})` : ''}`).join('; ')) + pendingText,
+    componentResults: [
+      ...checks.map((item) => ({
+        pass: item.pass,
+        score: item.pass ? 1 : 0,
+        reason: `${item.name}${item.detail ? `: ${item.detail}` : ''}`,
+      })),
+      ...pendingChecks.map((item) => ({ pass: true, score: 1, reason: `pending: ${item.name}: ${item.detail}` })),
+    ],
   };
 }

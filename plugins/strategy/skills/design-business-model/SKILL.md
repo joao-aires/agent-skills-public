@@ -1,10 +1,8 @@
 ---
 name: design-business-model
 description: >-
-  Strategy activity that decides how the business captures value: who pays, for what outcome,
-  on what metric and packaging, with what unit economics and what makes the position durable.
-  Applies when the conversation turns to pricing, packaging, monetization, margins, the
-  revenue model or whether the economics work.
+  Decides how the business captures value: who pays, pricing metric, packaging and unit
+  economics. Use for pricing, monetization, margins or the revenue model.
 user-invocable: true
 metadata:
   kind: activity
@@ -19,6 +17,13 @@ metadata:
 Turn customer value into a commercially viable business: a payer, a price metric, a package, economics that survive and a reason the position persists. Stop at a model with its assumptions and the evidence that would confirm or refute them.
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply [pricing and packaging](../business-strategy/references/pricing-and-packaging.md), [revenue quality and unit economics](../business-strategy/references/revenue-quality-and-unit-economics.md), [economic power and value capture](../business-strategy/references/economic-power-and-value-capture.md) and [moats and control points](../business-strategy/references/moats-and-control-points.md). Record economics with the [unit economics record](../business-strategy/assets/unit-economics-record.md).
+
+## At a glance
+
+- **First:** Frame the model, pricing and packaging decision, and gather willingness-to-pay and cost evidence.
+- **Produces:** The chosen model, payer, price metric, packaging and unit economics with assumptions and sensitivities.
+- **Stops at:** The model and its economics. It does not build the full financial model, launch or change live prices.
+- **Next:** `model-finances`, `plan-go-to-market`, `validate-idea` or `set-strategy`.
 
 ## Own the request
 

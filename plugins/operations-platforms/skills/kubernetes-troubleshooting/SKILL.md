@@ -1,10 +1,8 @@
 ---
 name: kubernetes-troubleshooting
 description: >-
-  Method for Kubernetes troubleshooting: diagnosing a running workload or cluster from
-  observed state, covering pod lifecycle, events, logs, probes, resources and scheduling, DNS
-  and Service endpoints, network policy, storage and managed-cluster differences. Applies when
-  pods crash, stay pending, fail probes or cannot reach each other.
+  Diagnoses Kubernetes (K8s) workloads from observed state: pods, events, probes, scheduling,
+  DNS, network policy and storage. Use when pods crash, stay pending or cannot connect.
 metadata:
   kind: method
   domain: platform

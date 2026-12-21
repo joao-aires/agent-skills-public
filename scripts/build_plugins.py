@@ -32,6 +32,19 @@ def claude_manifest(manifest):
     return {key: manifest[key] for key in CLAUDE_MANIFEST_FIELDS if key in manifest}
 
 
+def cursor_manifest(manifest, package):
+    """Return the manifest Cursor reads from .cursor-plugin/plugin.json.
+
+    It names the skills folder and, when the package ships one, the hook file
+    (hooks/hooks-cursor.json runs the same session-start script as Claude Code).
+    """
+    result = {key: manifest[key] for key in ('name', 'version', 'description') if key in manifest}
+    result['skills'] = './skills/'
+    if (package / 'hooks/hooks-cursor.json').is_file():
+        result['hooks'] = './hooks/hooks-cursor.json'
+    return result
+
+
 def select_plugins(root, requested=None, all_plugins=False):
     available = {p.parent.name for p in (root / 'plugins').glob('*/plugin.json')}
     if all_plugins and requested:
@@ -182,6 +195,11 @@ def build(root, selected, destination):
             manifest = json.loads((package / 'plugin.json').read_text())
             (package / '.claude-plugin/plugin.json').write_text(
                 json.dumps(claude_manifest(manifest), indent=2, ensure_ascii=False) + '\n')
+            if (package / '.cursor-plugin').exists():
+                raise ValueError('Package reserves the generated .cursor-plugin directory: ' + name)
+            (package / '.cursor-plugin').mkdir()
+            (package / '.cursor-plugin/plugin.json').write_text(
+                json.dumps(cursor_manifest(manifest, package), indent=2, ensure_ascii=False) + '\n')
         import jsonschema
         for package in output.iterdir():
             jsonschema.validate(json.loads((package / "plugin.json").read_text()),
