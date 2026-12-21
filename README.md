@@ -27,6 +27,12 @@ A feature edits the requirements and design in place, then is built, tested, rev
 
 </details>
 
+## What the evals show
+
+![Same four requests on Claude Code with Haiku and OpenCode with hy4-flash, without and with sdlc: checking in before code went from 0% to 100%, requirements before code from 0% to 100%, a recorded design decision from 17% to 100%, loading the installed expertise from 0% to 79%, tests with the change from 8% to 83%, an independent review from 0% to 61%, a durable record from 8% to 100%, and a spike that stays an investigation from 0% to 67%](docs/images/process-outcomes.svg)
+
+Without `sdlc`, both agents changed the code in their first turn, rarely left a record or tests, never had the change reviewed and never loaded the TypeScript and testing skills they had installed. With it, the same models asked before coding, wrote down the requirements and the design decision, used the expertise for the stack in scope, and tested and reviewed the change in most runs on both clients. Agreeing on the change first and following the same steps each time leaves less to correct in a second round. The [method, per-client results and limits](evals/README.md#process-outcomes-with-and-without-sdlc) are with the evaluation suite.
+
 ## Why use it
 
 - **A proven process every time.** The phases, documents and change control come from software engineering standards, not from whatever the agent improvises in a session.

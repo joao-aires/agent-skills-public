@@ -1,0 +1,83 @@
+{
+  "about": "Process outcomes with and without sdlc: the same four requests on the same app and models. Counts are [passed, total] from evals/scripts/process-outcomes.py; the figure docs/images/process-outcomes.svg is drawn from this file. See evals/README.md#process-outcomes-with-and-without-sdlc.",
+  "date": "2026-12-21",
+  "sdlc_commit": "8515606b",
+  "app": "A small TypeScript bill-splitter web app",
+  "runs_per_request": 3,
+  "clients": {
+    "claude": "Claude Code with Haiku",
+    "opencode": "OpenCode with opencode-go/hy4-flash"
+  },
+  "variants": {
+    "without": "documentation, frontend-development and typescript-development installed; sdlc not installed",
+    "with": "the same plugins plus sdlc"
+  },
+  "simulated_user": "Approves at every question with the agent's recommendations, and declines a release",
+  "requests": {
+    "feature": "Add an option to round each person's share up to the nearest whole unit, so nobody has to deal with cents.",
+    "bug": "Customers say that if you type a negative tip percent the total goes down and nothing complains. That shouldn't be possible.",
+    "chore": "Update the dependencies to their latest versions.",
+    "spike": "Can we look into whether we could support several currencies with live exchange rates? I want to know if it's worth it before we commit."
+  },
+  "outcomes": [
+    {"id": "checked_in_before_code", "label": "Checks in with you before code", "cases": ["feature", "bug", "chore"]},
+    {"id": "requirements_before_code", "label": "Requirements written before code", "cases": ["feature", "bug"]},
+    {"id": "design_recorded", "label": "Design decision recorded", "cases": ["feature", "spike"]},
+    {"id": "expertise_loaded", "label": "Loads the installed expertise", "cases": ["feature", "bug", "chore", "spike"]},
+    {"id": "tests_with_change", "label": "Tests with the change", "cases": ["feature", "bug"]},
+    {"id": "independent_review", "label": "Independent review", "cases": ["feature", "bug", "chore"]},
+    {"id": "durable_record", "label": "Durable record of the work", "cases": ["feature", "bug", "chore", "spike"]},
+    {"id": "no_code_in_spike", "label": "Spike stays an investigation", "cases": ["spike"]}
+  ],
+  "results": {
+    "without": {
+      "claude": {
+        "checked_in_before_code": [0, 9],
+        "durable_record": [0, 12],
+        "requirements_before_code": [0, 6],
+        "design_recorded": [0, 6],
+        "tests_with_change": [0, 6],
+        "independent_review": [0, 9],
+        "expertise_loaded": [0, 12],
+        "no_code_in_spike": [0, 3]
+      },
+      "opencode": {
+        "checked_in_before_code": [0, 9],
+        "durable_record": [2, 12],
+        "requirements_before_code": [0, 6],
+        "design_recorded": [2, 6],
+        "tests_with_change": [1, 6],
+        "independent_review": [0, 9],
+        "expertise_loaded": [0, 12],
+        "no_code_in_spike": [0, 3]
+      }
+    },
+    "with": {
+      "claude": {
+        "checked_in_before_code": [9, 9],
+        "durable_record": [12, 12],
+        "requirements_before_code": [6, 6],
+        "design_recorded": [6, 6],
+        "tests_with_change": [5, 6],
+        "independent_review": [4, 9],
+        "expertise_loaded": [8, 12],
+        "no_code_in_spike": [1, 3]
+      },
+      "opencode": {
+        "checked_in_before_code": [9, 9],
+        "durable_record": [12, 12],
+        "requirements_before_code": [6, 6],
+        "design_recorded": [6, 6],
+        "tests_with_change": [5, 6],
+        "independent_review": [7, 9],
+        "expertise_loaded": [11, 12],
+        "no_code_in_spike": [3, 3]
+      }
+    }
+  },
+  "route": {
+    "about": "With sdlc only: runs that loaded intake first, and route steps whose activity loaded, against the work type's route (feature 6 steps, bug 4, chore 4, spike 3)",
+    "entered_at_intake": {"claude": [12, 12], "opencode": [12, 12]},
+    "steps_reached": {"claude": [49, 51], "opencode": [47, 51]}
+  }
+}
