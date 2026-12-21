@@ -1,0 +1,6 @@
+{
+  "name": "ai-python-development",
+  "version": "0.3.8",
+  "description": "Python provider/FastMCP integration, DeepEval evaluation suites and Python OpenTelemetry observability.",
+  "skills": "./skills/"
+}

@@ -1,9 +1,9 @@
 ---
 name: intake
 description: >-
-  Front door for new work: classifies it and states the route before any work starts. Use for a
-  request to build, change, redesign or fix something: a ticket, idea, epic or chore, "users say X
-  happens", "can we look into…" or backlog triage.
+  Classifies new work and states its route. Use first, before editing files, for any request to
+  build, change, fix or plan software, however small: a ticket, idea, chore, "users say X happens"
+  or "can we look into…".
 user-invocable: true
 metadata:
   kind: activity

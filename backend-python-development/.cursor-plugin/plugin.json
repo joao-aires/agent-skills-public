@@ -1,0 +1,6 @@
+{
+  "name": "backend-python-development",
+  "version": "0.1.6",
+  "description": "Python, FastAPI, SQLAlchemy, Alembic, persistence and Python automation implementation.",
+  "skills": "./skills/"
+}

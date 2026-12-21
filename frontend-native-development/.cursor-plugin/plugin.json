@@ -1,0 +1,6 @@
+{
+  "name": "frontend-native-development",
+  "version": "0.1.5",
+  "description": "TypeScript/Tauri and React Native/Expo clients, platform lifecycle, packaging and native verification.",
+  "skills": "./skills/"
+}

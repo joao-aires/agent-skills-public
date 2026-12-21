@@ -1,0 +1,6 @@
+{
+  "name": "database-postgresql-development",
+  "version": "0.2.4",
+  "description": "PostgreSQL schema, transactions, performance and operations, plus an acquired Supabase Postgres best-practices skill and reviewed upstream references.",
+  "skills": "./skills/"
+}

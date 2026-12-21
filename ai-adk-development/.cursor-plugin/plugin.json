@@ -1,0 +1,6 @@
+{
+  "name": "ai-adk-development",
+  "version": "0.2.1",
+  "description": "Google ADK architecture and agent implementation.",
+  "skills": "./skills/"
+}
