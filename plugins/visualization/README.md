@@ -10,6 +10,8 @@ The `visualization` plugin turns an explanation into a self-contained artifact: 
 | [presentation-building](skills/presentation-building/SKILL.md) | activity | Audience and message, argument structure, slide contribution, visual direction and slide inspection | A delivered deck with actual checks and remaining gaps |
 | [system-flow-explorer](skills/system-flow-explorer/SKILL.md) | workflow | Scenario model, actors, messages, C4 depth, JSON schema, rendering and structural validation | A validated model and rendered explorer with cited evidence |
 
+You start each of these by name, such as `/visualization:presentation-building` in Claude Code. The agent does not pick them on its own (`disable-model-invocation: true`), so describing the deck or diagram you want is not enough on clients that honor that setting.
+
 Each skill decides meaning before layout and rendering, and inspects the delivered artifact rather than trusting the source or a successful write.
 
 ## Optional expertise and fallback
