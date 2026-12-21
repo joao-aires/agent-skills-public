@@ -37,6 +37,6 @@ Leave out internal refactoring, test and CI changes, and dependency bumps with n
 - Each entry describes the effect on the reader, not the code change.
 - Verification states what was checked at the release revision and what was not.
 - Links point at the pull requests, change records or advisories.
-- Deferred shortcuts still open in the range are reconciled with the [deferral ledger](../../system/references/deferral-ledger.md).
+- Deferred shortcuts still open in the range are reconciled with the [deferral ledger](../../system/references/proportion.md#record-a-deliberate-shortcut).
 
 Drafting a note does not publish it. Publishing follows the release's authority.

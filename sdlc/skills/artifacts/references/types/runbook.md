@@ -55,6 +55,9 @@ Related incident, postmortem, decision, SLO, or preventive work.
 
 ## References
 Architecture view, SLO, dashboard, alert, source revision and evidence.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

@@ -16,6 +16,13 @@ metadata:
 
 Create a responsive, self-contained HTML diagram when that is the requested artifact, and stop at a rendered diagram that answers the named question. Choose a view that answers the reader's structural, runtime, data or deployment question. For an existing project, preserve its accepted notation and visual direction. A diagramming request alone does not authorize application changes.
 
+## At a glance
+
+- **First:** Identify the audience, question, scope and source evidence; separate implemented, deployed, proposed and unknown.
+- **Produces:** A responsive HTML architecture diagram that answers the named question.
+- **Stops at:** The rendered diagram. It does not change the application or show a proposed system as implemented.
+- **Next:** None by default. Application changes need their own request.
+
 ## Establish meaning before layout
 
 Identify the audience, question, scope and source evidence. Distinguish implemented architecture, observed deployment, proposed design and unknowns. Trace important relationships to supplied context or source. Use current-system mapping expertise or evidence-backed architecture explanation expertise when available for deeper discovery and semantic coverage. Keep technology lists and invented components from standing in for an explanation.

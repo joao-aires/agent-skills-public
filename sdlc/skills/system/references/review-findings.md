@@ -1,6 +1,6 @@
-# Review findings
+# Review findings: the shape of a finding
 
-Use this reference when a review produces findings. It is the shared shape for code review, artifact assurance, verification gaps and guide-specific review. It adds a contract to the existing review axes.
+This reference gives every review finding one shape, and every review one closing limit. Read it when a code review, artifact assurance, a verification pass or an artifact's readiness check produces findings. It adds a contract to the existing review axes.
 
 ## The four parts
 
@@ -35,6 +35,8 @@ If a missing check could hide a release-blocking problem, say so explicitly and 
 | Code-diff standards | [review](../../review/SKILL.md) | Standards findings, each in the four-part shape |
 | Code-diff spec | [review](../../review/SKILL.md) | Spec findings, each in the four-part shape |
 | Verification evidence and gaps | [test](../../test/SKILL.md) | Missing or weak evidence, stated as a gap and its consequence |
+| Requirements documents | [analyze](../../analyze/SKILL.md) | Requirement gaps and conflicts, in the same shape |
+| Design records | [design](../../design/SKILL.md) | Design review findings, in the same shape |
 | Cross-artifact convergence | [Artifact assurance](../../artifacts/references/assurance.md) | Contradictions, stale claims and missing handoffs |
 | Shared artifact properties | [Quality bar](../../artifacts/references/quality-bar.md) | Broken links, unsupported claims and incomplete records |
 | Artifact-specific questions | The readiness checks in the artifact's type reference | Findings in the same shape |

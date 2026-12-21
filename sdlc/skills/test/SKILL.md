@@ -16,7 +16,14 @@ metadata:
 
 Testing connects the requested outcome to observable acceptance and selects checks that can observe it. It reports what was actually established at the stated boundary, and owns acceptance evidence, suite health, the delivery consequences of the result, and the remaining gaps.
 
-Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow. **Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections of the test plan or verification record you will write, the kinds of check in scope (journey, contract, performance, AI evaluation) and the stack's test tooling are the subjects; for each, list the skills this session offers or "none found", then load what applies.
+Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contributions](../git-contributions/SKILL.md) for the objective worktree and contribution flow.
+
+## At a glance
+
+- **First:** run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and this step's own checks: the kinds in scope, such as user journeys in a browser or app, contracts, performance or AI evaluation, the stack's test tooling and the test plan sections you will write. Show the list and load what applies before writing tests.
+- **Produces:** tests for the new behavior, the verification result mapped to requirement IDs at the checked revision, and the test plan for larger work, each record ending with its `## Sources`, and this step's line under `## Expertise by step`.
+- **Stops at:** the verification result and its gaps; findings go back to implementation, and certifying is not repairing.
+- **Next:** Load the `review` skill on the verified change, without asking, inside the implement, test and review loop. It runs in full from its own **First** item, its own search included. Findings return to the `implement` or `fix` skill.
 
 ## Design the tests with the requirements
 
@@ -85,13 +92,13 @@ Use isolated test data and controlled providers. Mocks demonstrate application h
 
 When a check or exploration shows the change does not meet acceptance, return a test finding to implementation in the same four-part shape as a review finding. Implementation repairs, testing verifies the changed surface again, and the loop repeats until acceptance holds or a decision only a person can make is needed. Read [test findings and the repair loop](references/test-findings.md) for the finding shape, failure classification, repair bounds and escalation.
 
-When implement hands a change to testing, continue without asking the user: the implement, test and review loop is one unit that asks once, when the change is verified. Repeated failure without new evidence calls for diagnosis, not retries. Human decisions resolve product and taste questions; agent self-rating cannot supply that acceptance.
+When implement hands a change to testing, continue without asking the user: the loop asks once, when the change is verified, as [how each step stops](../system/references/transitions.md#how-each-step-stops) describes. Repeated failure without new evidence calls for diagnosis, not retries. Human decisions resolve product and taste questions; agent self-rating cannot supply that acceptance.
 
 ## Start from artifacts, not from the implementer's context
 
-When this activity runs as a delegated context, it is the testing delegate for one thread. Start from the accepted requirements, the design and the actual revision, and read the evidence yourself. Testing is independent when it did not write the change and did not inherit its reasoning. If the change can only be verified by asking the implementer what it meant, the handoff is incomplete: name the missing artifact. The [delegation](../system/references/delegation.md) envelope is what should have carried it.
+When this activity runs as a delegated context, it is the testing delegate for one thread. Start from the accepted requirements, the design and the actual revision, and read the evidence yourself. If the change can only be verified by asking the implementer what it meant, the handoff is incomplete: name the missing artifact. The [delegation](../system/references/delegation.md) envelope is what should have carried it.
 
-A verifier that repairs what it just certified removes the independence it was created for. Repair to diagnose (a fixture, a harness, a reproduction) and report the finding. A repair that changes production behavior goes back to implementation, and the changed surface is verified again in a fresh pass. Without a separate context, run the pass inline and say that it shares context.
+A verifier that repairs what it just certified removes the independence it was created for. Repair to diagnose (a fixture, a harness, a reproduction) and report the finding. A repair that changes production behavior goes back to implementation, and the changed surface is verified again in a fresh pass.
 
 ## Carry delivery consequences forward
 
@@ -105,13 +112,13 @@ Keep local and CI checks aligned, permissions and secrets protected and dependen
 
 Diagnose flaky checks before changing waits or retries. A necessary quarantine records owner, reason, replacement evidence and repair condition as an explicit coverage gap. Remove redundant tests only after equivalent coverage exists. Choose tests by behavior and risk rather than a coverage percentage. Keep affected knowledge current. For deprecation or removal, read [retiring behavior](references/retiring-behavior.md) before removing consumers, data or operating resources.
 
-## Record the verification result
+## Stopping point
 
 Apply [artifact assurance](../artifacts/references/assurance.md) to compare checked behavior with accepted requirements, protected existing behavior and the proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not a green result.
 
-Record observations at the checked revision and target: the tests added or changed for the new behavior, the command or scenario, environment, result, evidence path, failed, skipped and unavailable checks, findings with their repair rounds, coverage gaps and design differences. Write them to the change record when authorized, or return a structured record. A test plan or verification record ends with its `## Sources and expertise` table, a row per section; without it the result is not complete. Map each acceptance row to the requirement IDs it establishes; a requirement with no row is a coverage gap, not a pass. Distinguish planned, implemented, verified and deployed states, and the initial implementation, later repairs, independent review and the revision actually exercised. An interrupted run is not proof it would never have completed. Return results, artifacts, boundaries and the next action.
+Record observations at the checked revision and target: the tests added or changed for the new behavior, the command or scenario, environment, result, evidence path, failed, skipped and unavailable checks, findings with their repair rounds, coverage gaps and design differences. Write them to the change record when authorized, or return a structured record. A test plan or verification record ends with its [`## Sources`](../artifacts/references/quality-bar.md#7-sources), and the step fills its line under `## Expertise by step`; without them the result is not complete. Map each acceptance row to the requirement IDs it establishes; a requirement with no row is a coverage gap, not a pass. Distinguish planned, implemented, verified and deployed states, and the initial implementation, later repairs, independent review and the revision actually exercised. An interrupted run is not proof it would never have completed. Return results, artifacts, boundaries and the next action.
 
-Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or provider. Read [project conventions](../project-conventions/SKILL.md) for the project's checks and run commands. Publish or execute remote actions only within established authority.
+Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or provider. Read [project conventions](../project-conventions/SKILL.md) for the project's checks and run commands.
 
 ## Composition
 

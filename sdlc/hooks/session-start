@@ -1,17 +1,24 @@
 #!/bin/sh
-# Session bootstrap for Claude Code and Cursor: prints the text in
-# skills/system/references/session-bootstrap.md so the agent starts software work
-# with the Conditor activities. Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
+# Session bootstrap for Claude Code and Cursor. With no argument it prints the
+# <conditor-session> block of hooks/session-bootstrap.md, so the
+# agent starts software work with the Conditor activities. With "turn" it prints the
+# short <conditor-turn> reminder, for a hook that runs on every prompt.
+# Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
 [ "${CONDITOR_BOOTSTRAP:-}" = off ] && exit 0
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-text="$root/skills/system/references/session-bootstrap.md"
+text="$root/hooks/session-bootstrap.md"
 [ -r "$text" ] || exit 0
+tag=conditor-session
+[ "${1:-}" = turn ] && tag=conditor-turn
+search="$root/skills/system/scripts/search-skills.sh"
+# The text names the skill search script by a placeholder; give it this install's path.
+block() { SEARCH="$search" awk -v tag="$tag" '$0 == "<" tag ">" { on = 1 } on { while ((i = index($0, "{{SKILL_SEARCH}}")) > 0) $0 = substr($0, 1, i - 1) ENVIRON["SEARCH"] substr($0, i + 16); print } $0 == "</" tag ">" { on = 0 }' "$text"; }
 if [ -n "${CURSOR_PLUGIN_ROOT:-}" ] && [ -z "${CLAUDE_PLUGIN_ROOT:-}" ]; then
   # Cursor reads JSON only, with the snake_case field.
-  awk 'BEGIN { printf "{\"additional_context\":\"" }
+  block | awk 'BEGIN { printf "{\"additional_context\":\"" }
        { gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\r/, ""); printf "%s\\n", $0 }
-       END { print "\"}" }' "$text"
+       END { print "\"}" }'
 else
-  # Claude Code adds a SessionStart hook's plain stdout to the context.
-  cat "$text"
+  # Claude Code adds a SessionStart or UserPromptSubmit hook's plain stdout to the context.
+  block
 fi

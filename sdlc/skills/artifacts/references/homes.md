@@ -15,9 +15,9 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Test plan | Application repository `docs/testing/test-plan.md` | Engineering workspace while proposed |
 | Project plan | Engineering workspace or application repository `docs/plan/` | Tracker project with milestones; tickets stay in the tracker |
 | ECR | Application repository `docs/changes/` | Engineering workspace, connected document provider or Git-backed workspace, when the project's home map says so |
-| Research report | Engineering workspace | Application repository only when the report is durable project knowledge and that home is authorized |
+| Research report | Engineering workspace | Application repository `docs/research/` when the project has no engineering workspace, or when the report is durable project knowledge and that home is authorized |
 | RFC | Engineering workspace | Application repository `docs/decisions/` or `docs/rfcs/` when the proposal is durable project knowledge |
-| Issue | Configured tracker | Application repository issue file only when explicitly agreed |
+| Issue | Configured tracker | Application repository `docs/issues/` when the project has no tracker; otherwise only when explicitly agreed |
 | PR | Git provider | — |
 | Software design description | Application repository `docs/architecture/` | Dedicated architecture repository for a multi-repo system |
 | Data model | Application repository `docs/architecture/data-model.md` | Database workspace or package-local docs when the model belongs to one database or package; link it from the software design description |
@@ -26,6 +26,7 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Security and privacy design | Application repository `docs/security/` | A chapter of the software design description for a small system; restricted detail in a restricted home with a pointer |
 | Runbook | Operations repository `ops/<application>/runbooks/` | Application repository `docs/operations/` |
 | SLO | Monitoring system or operations repository | Application repository `docs/operations/` |
+| Incident record | Incident tool or operations workspace | Application repository `docs/operations/incidents/` when the project has neither |
 | Release note / changelog | Git provider release or `CHANGELOG.md` | Application repository `docs/releases/` |
 | README and CONTRIBUTING | Application repository root | Repo root plus component READMEs |
 | Guide / tutorial | Application repository `docs/guides/` | Dedicated docs site |
@@ -33,6 +34,8 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Code / tests / migrations | Application repository | Monorepo path or package repository |
 
 The table gives a default, not a mandate. Preserve an established home. A second copy is not allowed to become a competing authority.
+
+A [work record](../../system/references/work-record.md) always gets a home, because it holds where the work is. When its default home is not configured, use the repository alternate above and record the choice in the home map; the conversation is never its home.
 
 ## Resolve the home
 

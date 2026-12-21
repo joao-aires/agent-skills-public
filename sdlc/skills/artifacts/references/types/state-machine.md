@@ -55,6 +55,9 @@ The main path and one denied or failure path in prose.
 
 ## Evidence
 Source, contract, test or decision supporting the model.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well

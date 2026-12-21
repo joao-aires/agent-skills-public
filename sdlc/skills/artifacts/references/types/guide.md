@@ -47,6 +47,9 @@ Common failures, how to diagnose them and how to return to a safe state.
 
 ## Next
 Related guides, reference, architecture or decisions.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Section rules:

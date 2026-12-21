@@ -18,6 +18,13 @@ Decide whether a premise or a live assumption deserves more investment, and stop
 
 Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Frame the decision with [decision framing](../business-strategy/references/decision-framing.md) and keep evidence with the [research protocol](../business-strategy/references/research-protocol.md). Record the work with the [validation plan](../business-strategy/assets/validation-plan.md) or the [bet record](../business-strategy/assets/bet-record.md) when a durable record helps.
 
+## At a glance
+
+- **First:** Say whether you are in triage or experiment mode, and inventory existing evidence before proposing new work.
+- **Produces:** A premise verdict with an assumption ledger, or a tested-assumption decision, in the strategy state and decision log.
+- **Stops at:** The verdict or evidence-based decision. Triage runs no tests, and a pivot is proposed, not made.
+- **Next:** `discover-customers`, `run-market-scan`, `set-strategy`, `review-strategy` or `build-strategic-roadmap`.
+
 ## Choose the mode
 
 | Mode | Use when | Stops at |

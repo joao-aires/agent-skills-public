@@ -1,8 +1,8 @@
 ---
 name: deliver
 description: >-
-  Runs a milestone's ready tickets, each on its own route and context, in parallel where safe.
-  Use for "build milestone M1" or "work through the ready tickets".
+  Coordinates a milestone's ready tickets, each on its own route and context, and builds nothing
+  itself. Use for "build milestone M1" or "work through the ready tickets".
 user-invocable: true
 metadata:
   kind: workflow
@@ -18,7 +18,7 @@ Deliver coordinates ready tickets, usually one milestone, until each is merged o
 
 Read [system](../system/SKILL.md) for scope and authority. [Delegation](../system/references/delegation.md) owns when work leaves this context and what the envelope carries. [Dispatch](../system/references/dispatch.md) owns the dispatch prompt, per-task review, the return record, retries, capability tiers, the conflict rule and what changes when the host is limited. Deliver links them and does not repeat them. [Implement](../implement/SKILL.md) remains the executor for a single ticket.
 
-When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and the engagement-state file that holds the current focus.
+When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and that the epic's issue, its work record, holds the current focus.
 
 Once loaded, deliver's steps hold whoever builds a ticket: a delegate, a worktree session, or you under the declared [inline fallback](#when-the-host-is-limited). The first-batch question comes before any code. Every ticket passes `test` and its light checks before it merges. The integrated review runs before any merge question, without being asked. The run ends with the release question.
 
@@ -39,9 +39,9 @@ Deliver adds no artifact of its own. Its state lives in the homes the project al
 | Rulings | A comment on the ticket; the ECR if it changes a standing document |
 | Decisions handed to the user | A decision request on the ticket, ticket marked blocked |
 | Milestone view (step, what's next, what's done) | The project plan's milestone status and ticket index on the default branch, which link the tracker rather than copy its status |
-| Current focus ("delivering M1, step 3, waiting on T7") | The [engagement-state](../system/references/engagement-state.md) file on the default branch |
+| Current focus ("delivering M1, step 3, waiting on T7") | The epic's [work record](../system/references/work-record.md), its issue: the route line and [engagement state](../system/references/work-record.md#when-the-work-needs-an-engagement-state) on the default branch |
 
-Without a tracker, the project plan's ticket index carries a status column, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, the project plan and engagement state on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
+Without a tracker, each ticket's issue file in `docs/issues/` is its tracker entry and work record, following the [artifact homes](../artifacts/references/homes.md) for the project. To recover after a context compaction or in a new session, reread the tracker, the epic's issue with its route line and engagement state, and the project plan on the default branch and `git log` on the integration branch, and resume from them. Do not resume from memory of the conversation.
 
 ## Run the loop
 
@@ -49,7 +49,7 @@ Without a tracker, the project plan's ticket index carries a status column, foll
 2. **Decide parallel or sequential** for each frontier ticket. Run it in parallel when its write paths are disjoint from the active tickets' paths and it changes no shared state that an active ticket also changes: migrations, contracts, lockfiles, generated files, standing documents. When write sets overlap on shared state, sequence it after the current owner. An overlap in ordinary source files may still run in parallel under the [conflict rule](../system/references/dispatch.md#isolation-and-duplicate-work): ownership guides where each change goes, and the ticket that merges second rebases and fixes the conflict.
 3. **Assign the tier and the check** before dispatch (below).
 4. **Brief the ticket** with its work order. Point at the PRD, SRS IDs, design sections and ADRs at a named revision, and list the interfaces it consumes and produces. Name the document sections the ticket implements and the validation evidence it must match: the prototype screens, the contract-probe calls, the evaluation cases and thresholds or the usage examples. Name the subjects of its [expertise search](../system/references/composition.md#search-expertise-per-section), the stack it touches and the sections it implements, with the skills you found for them in this session's list or "none found", and tell the worker to search its own list and load what applies before writing code. Do not paste history or the conversation.
-5. **Run the ticket's own route** from the [work-type data](../system/references/work-types.md) in a separate context per ticket (a subagent or a worktree session), on its own branch and worktree. Create the worktrees inside the project workspace, in an ignored folder such as `.worktrees/`, as [dispatch](../system/references/dispatch.md#parallel-work-in-worktrees) describes; never in a sibling directory or a system temporary folder. That means a quick `intake` check (tickets cut by `plan` arrive ready), light `analyze` and `design` checks that the SRS IDs and design sections the ticket cites still hold, then `implement`, `test` and the ticket's check. The builder loads each activity on the route and runs it; a ticket without its test result and its light-check line does not merge. The epic's ticket route in the work-type data owns this sequence. The ticket merges into the integration branch or through the project's normal flow once its check passes.
+5. **Run the ticket's own route** from the [work-type data](../system/references/work-types.md) in a separate context per ticket (a subagent or a worktree session), on its own branch and worktree. Place the worktrees where [Git contributions](../git-contributions/SKILL.md#establish-the-target-and-workspace) says. That means a quick `intake` check (tickets cut by `plan` arrive ready) in which intake also makes the light checks that the SRS IDs and design sections the ticket cites still hold, then `implement`, `test` and the ticket's check. The builder loads each activity the route runs, starting with what its At a glance block says first; a ticket without its test result and its light-check line does not merge. The epic's ticket route in the work-type data owns this sequence. The ticket merges into the integration branch or through the project's normal flow once its check passes.
 6. **Record the result** in the homes above. When a result changes something a dependent ticket relies on, such as an interface, a path or an accepted assumption, update that ticket before it starts.
 7. **Repeat** from the new frontier until every ticket is merged or blocked.
 
@@ -73,7 +73,7 @@ Use only these three names. A tier is not a model. When the host lets you set th
 
 - **CI and the project's checks on every ticket.** They are the referee. A worker's report that the change works is not enough.
 - **`test` on every ticket.** The ticket's result names the tests it added or changed for its behavior and the verification result at its head revision.
-- **A light-check line in each ticket's PR description.** One line per light check the route ran, such as "analyze (light): FR-booking-002 still holds; no requirement impact" and "design (light): SDD §5.2 holds; no design impact".
+- **A light-check line in each ticket's PR description.** One line per light check intake made, such as "analyze (light): FR-booking-002 still holds; no requirement impact" and "design (light): SDD §5.2 holds; no design impact".
 - **An independent grader for R2 and R3 tickets and gate-deciding tickets.** It runs read-only in a fresh context and checks each acceptance criterion against the ticket's head revision. It reports and does not fix.
 - **Fixes reviewed again before merge.** A ticket whose review findings were fixed merges only after the fixes pass [review again](../review/SKILL.md#review-the-fixes-again); so does a late change, and the fixes for the integrated review's findings.
 - **[Review](../review/SKILL.md) stays the gate.** The integrated review at the end covers the seams between tickets that no single check sees.
@@ -92,7 +92,7 @@ Then stop. Report what merged, what is blocked and on which decision, the ruling
 
 ## When the host is limited
 
-Build inline only as a named fallback, when the host has no separate contexts at all. Say so before the first batch ("inline fallback: no subagents available") and record it on each ticket. Run the tickets one at a time, each still on its own branch with its own commits, its light checks and its light-check line in the PR description. Without worktrees, serialize writers. [Dispatch](../system/references/dispatch.md#when-the-host-is-limited) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
+Build inline only as a named fallback, when the host has no separate contexts at all. Say so before the first batch ("inline fallback: no subagents available") and record it on each ticket. Run the tickets one at a time, each still on its own branch with its own commits, its light checks and its light-check line in the PR description. Without worktrees, serialize writers. [Delegation](../system/references/delegation.md#degradation) owns the adaptations. A missing capability changes the evidence and the speed, not the checks.
 
 ## Anti-patterns
 

@@ -19,13 +19,20 @@ metadata:
 
 # Run quality review
 
-Assess the codebase and the running software for quality problems, and stop at evidence-backed work items. The review does not change code: each item enters `intake`, usually as an improvement, and `implement` carries it out on the improvement route.
+Assess the codebase and the running software for quality problems, and stop at evidence-backed work items.
 
 Read [system](../system/SKILL.md) for scope and stopping point. The quality characteristics of ISO/IEC 25010 (performance efficiency, reliability, maintainability, usability, compatibility and portability among them) are a checklist for what to look at, not a report structure. Security and privacy weaknesses belong to [run-security-review](../run-security-review/SKILL.md).
 
 **Signals.** A quality review processes internal quality signals: technical debt, slow or fragile areas, performance and resilience reviews. It raises improvements, and sometimes a bug when the evidence shows behavior that differs from what was intended. The [signals table](../system/references/work-types.md#signals-that-start-maintenance-work) owns the mapping.
 
 A request that already names the change and its goal, such as "make the export twice as fast", needs no review: it goes to `intake` as an improvement.
+
+## At a glance
+
+- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack's profiling and testing tools, architecture, and interface design or observability where the concern calls for them. Load what applies.
+- **Produces:** prioritized work items in the [issue](../artifacts/references/types/issue.md) shape: problem, evidence, quality goal, suggested work type and risk tier.
+- **Stops at:** the work items, or the finding that nothing is worth changing. It changes no code and creates no tickets.
+- **Next:** The `intake` skill for each item, usually as an improvement; the improvement route then continues with the `implement` skill.
 
 ## Find problems that matter
 

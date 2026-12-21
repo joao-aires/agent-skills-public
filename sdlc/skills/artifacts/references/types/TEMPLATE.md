@@ -36,6 +36,9 @@ A <reader> must be able to answer:
 
 ## <Required section>
 <What it must answer.>
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well
@@ -58,7 +61,7 @@ A <reader> must be able to answer:
 Rules:
 
 - The field table, reader questions, `## Contract` block, status rules and `## Handoff` are normative.
-- Every document ends with `## Sources and expertise`, which the [quality bar](../quality-bar.md#7-sources-and-expertise) adds; a contract may omit it from its template.
+- Every document ends with `## Sources`, which the [quality bar](../quality-bar.md#7-sources) adds; a contract may omit it from its template.
 - `## Write it well`, `## Readiness checks` and `## Example` are guidance. Readiness checks are what an owning activity uses to accept the document.
 - One reference per artifact type. Do not create a reference per software type or per tool. A topic such as a permission model or an ontology is a section of a standard type, not a new type; the [catalog](../catalog.md) routes topics to documents.
 - A type may keep a companion reference for a long technique, named `<type>-<topic>.md` and linked from its type reference with a reading trigger.

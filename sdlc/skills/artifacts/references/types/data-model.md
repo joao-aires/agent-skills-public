@@ -73,6 +73,9 @@ limits; link the migration plan for expand, migrate and contract steps.
 ## Evidence and open decisions
 Schema, migrations, constraints, tests, observed data and decisions at a named
 revision; unresolved choices and owners.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 Physical schema detail (column types, indexes, partitioning, engine constraints and DDL) belongs to database and implementation guidance. Link the schema or migration at a named revision instead of duplicating it. Available database design expertise owns logical and physical design method, keys and migration mechanics; this reference owns the artifact.

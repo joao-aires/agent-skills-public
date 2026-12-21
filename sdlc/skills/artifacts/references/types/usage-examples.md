@@ -47,8 +47,8 @@ What the reviewer found awkward or missing, what changed, and the revision.
 ## Limits
 What the stub fakes, and the platforms or versions not tried.
 
-## Sources and expertise
-One row per section: the skill or source consulted, or "not applicable" and why.
+## Sources
+One row per section: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
 ```
 
 ## Write it well
@@ -107,9 +107,9 @@ Reviewer wanted `--since` to accept dates; added in revision 2.
 ## Limits
 Windows not tried.
 
-## Sources and expertise
-| Section | Consulted |
+## Sources
+| Section | Source |
 | --- | --- |
-| Failure examples | Installed Go skill; the CLI Guidelines (clig.dev) for exit codes |
+| Failure examples | The CLI Guidelines (clig.dev) for exit codes |
 | How they run | Not applicable; the project's existing Makefile |
 ```

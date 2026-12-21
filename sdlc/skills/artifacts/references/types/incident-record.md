@@ -5,12 +5,12 @@ An **incident record** is the durable account of an incident: what was affected,
 | Field | Value |
 | --- | --- |
 | Set | Operations record |
-| Standard | None; this reference is the shape. Severity follows the project's incident policy. |
+| Standard | The incident record of ISO/IEC 20000-1 (8.6.1) and ITIL 4 incident management: recorded, classified, prioritized by impact and urgency, resolved and closed. NIST SP 800-61 adds evidence handling for a security incident. Severity follows the project's incident policy. |
 | Answers | What was the impact, what did responders do, and how do we know service recovered? |
 | Absorbs | Impact assessment, severity, response roles, the response timeline, mitigation log, recovery evidence and status updates |
-| Default home | The incident tool or operations workspace; linked from the ECR when the incident is part of a change |
+| Default home | The incident tool or operations workspace, or application repository `docs/operations/incidents/` when the project has neither; linked from the ECR when the incident is part of a change |
 | Status | `active`, `recovered` or `closed` |
-| Written by | `run-incident-response` |
+| Written by | `run-incident-response`, which opens it as the incident's work record when the response starts |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 
@@ -25,14 +25,23 @@ A responder, reviewer or postmortem facilitator must be able to answer:
 5. How was recovery verified independently?
 6. What is still temporary, unresolved or at risk?
 7. What durable repair or follow-up is linked?
+8. When did it start, when was it detected and how, and when was the service mitigated and recovered?
 
 ## Contract
 
-```markdown
-# <Incident title>
+This record is the [work record](../../../system/references/work-record.md) of an incident: when it is, the route line shown in the template sits directly under its title, and every step on the route updates it.
 
-## Impact and severity
-Customer/user impact, affected services, start/end (UTC), severity and policy source.
+```markdown
+# INC-<id>: <Incident title>
+
+Route: incident — run-incident-response ▸ → run-postmortem → intake
+Profile: API service (backend); infrastructure; Go, Kubernetes
+
+## Classification
+Status, category, affected services or components, impact and urgency, and the severity they give under the policy.
+
+## Impact
+Customer/user impact, who was affected and from when to when (UTC).
 
 ## Response ownership
 Incident lead, roles, escalation and communication cadence.
@@ -46,8 +55,17 @@ Actions, authority, expected effect, actual result, stop/rollback conditions and
 ## Current state
 Recovered, mitigated, monitoring or blocked; temporary controls; next update and owner.
 
-## Follow-up
-Durable repair, postmortem, runbook/SLO changes and links.
+## Key times
+Started, detected and how (alert, customer report, scan), mitigated, recovered and closed, all in UTC.
+
+## Related work
+The hotfix issue and PR, bugs and improvements raised through intake, the ECR when the incident belongs to a change, the postmortem, and runbook or SLO changes, each linked with its owner.
+
+## Sources
+One row per section above: what it rests on, such as a requirement, a standard, official documentation, research or project evidence, or "not applicable" and why.
+
+## Expertise by step
+One line per route step, `- design: …`, pre-written empty by the step that opened the record and filled by that step: the subjects it searched, the skills it loaded, and any found but not loaded, with the reason.
 ```
 
 ### Status and evidence
@@ -55,6 +73,7 @@ Durable repair, postmortem, runbook/SLO changes and links.
 - **Active** while response continues. **Recovered** when the user outcome is verified. **Closed** after follow-up is linked or explicitly dispositioned.
 - A closed or recovered incident is not proof that the cause or control is resolved.
 - Separate customer impact from response or ticket duration. Use absolute UTC timestamps.
+- Keep the key times exact. Postmortems and trend reviews across incidents compute time to detect, mitigate and recover from them, and compare detection sources.
 - Classify each statement as fact, hypothesis or unavailable information. Missing or sampled telemetry is unknown, not healthy.
 - Record the target, time and result of each consequential action. Do not present a simulated or planned action as executed.
 - Recovery requires the original user or business path and independent signals, not only an alert clearing.
@@ -99,8 +118,11 @@ The postmortem facilitator and repair owner need the impact, timeline, mitigatio
 ```markdown
 # INC-412: Checkout errors after database failover
 
-## Impact and severity
-2026-11-03 14:02–14:41 UTC. About 18% of checkout attempts failed with 5xx. SEV-2 under the incident policy.
+## Classification
+Recovered. Availability; checkout API and its database. High impact, high urgency: SEV-2 under the incident policy.
+
+## Impact
+2026-11-03 14:02–14:41 UTC. About 18% of checkout attempts failed with 5xx.
 
 ## Response ownership
 Lead: on-call SRE. Comms: support lead, updates every 15 minutes in #inc-412.
@@ -117,6 +139,9 @@ Restart per the failover runbook. Synthetic order succeeded at 14:24; 5xx rate b
 ## Current state
 Recovered. Temporary control: manual restart remains the only remedy. Next update: postmortem draft by 2026-11-06, owner checkout team.
 
-## Follow-up
-Postmortem PM-412; pool DNS refresh fix tracked in CHK-881.
+## Key times
+Started 14:02, detected 14:02 by alert `checkout-5xx-rate`, mitigated 14:19, recovered 14:31, closed 2026-11-06 after the postmortem.
+
+## Related work
+Postmortem PM-412, owner checkout team. Pool DNS refresh: bug CHK-881 through intake, owner checkout team.
 ```

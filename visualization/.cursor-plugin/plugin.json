@@ -1,6 +1,6 @@
 {
   "name": "visualization",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Architecture diagrams, interactive system explanation and presentations.",
   "skills": "./skills/"
 }
