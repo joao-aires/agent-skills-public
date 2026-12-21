@@ -40,7 +40,7 @@ TIERS = ('R0', 'R1', 'R2', 'R3')
 STOPS = {
     'check': 'shows its output and stops; only the user\'s answer accepts it, and a standing go-ahead does not',
     'ask': 'presents its result, names the next step and asks before moving on',
-    'continue': 'hands off to the next step without asking, inside the implement, test and review loop',
+    'continue': 'hands off to the next step without asking, inside the implement, test and review loop; the next step still runs in full, from its own first item',
 }
 TRANSITIONS = SYSTEM / 'transitions.md'
 MARK = {'full': '●', 'light': '○', None: '–'}

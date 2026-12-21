@@ -23,7 +23,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Use [Git contrib
 - **First:** run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and this step's own checks: the kinds in scope, such as user journeys in a browser or app, contracts, performance or AI evaluation, the stack's test tooling and the test plan sections you will write. Show the list and load what applies before writing tests.
 - **Produces:** tests for the new behavior, the verification result mapped to requirement IDs at the checked revision, and the test plan for larger work, each record ending with its `## Sources`, and this step's line under `## Expertise by step`.
 - **Stops at:** the verification result and its gaps; findings go back to implementation, and certifying is not repairing.
-- **Next:** Load the `review` skill on the verified change, without asking, inside the implement, test and review loop; findings return to the `implement` or `fix` skill.
+- **Next:** Load the `review` skill on the verified change, without asking, inside the implement, test and review loop. It runs in full from its own **First** item, its own search included. Findings return to the `implement` or `fix` skill.
 
 ## Design the tests with the requirements
 

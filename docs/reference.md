@@ -78,9 +78,9 @@ Each routed piece of work keeps its route line in its work record, named first i
 | `plan` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
 | `analyze` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
 | `design` | `check` | shows its output and stops; only the user's answer accepts it, and a standing go-ahead does not |
-| `implement` | `continue` | hands off to the next step without asking, inside the implement, test and review loop |
-| `fix` | `continue` | hands off to the next step without asking, inside the implement, test and review loop |
-| `test` | `continue` | hands off to the next step without asking, inside the implement, test and review loop |
+| `implement` | `continue` | hands off to the next step without asking, inside the implement, test and review loop; the next step still runs in full, from its own first item |
+| `fix` | `continue` | hands off to the next step without asking, inside the implement, test and review loop; the next step still runs in full, from its own first item |
+| `test` | `continue` | hands off to the next step without asking, inside the implement, test and review loop; the next step still runs in full, from its own first item |
 | `review` | `ask` | presents its result, names the next step and asks before moving on |
 | `release` | `ask` | presents its result, names the next step and asks before moving on |
 | `run-incident-response` | `ask` | presents its result, names the next step and asks before moving on |
