@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import os
 from pathlib import Path
 import tempfile
@@ -12,6 +14,12 @@ SPEC.loader.exec_module(SYNC)
 
 
 class SyncTests(unittest.TestCase):
+    def setUp(self):
+        # The script lists every link it changes.
+        output = contextlib.redirect_stdout(io.StringIO())
+        output.__enter__()
+        self.addCleanup(output.__exit__, None, None, None)
+
     def test_updates_legacy_links_and_preserves_unrelated_links(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory)
