@@ -208,7 +208,7 @@ Untrusted inputs: ticket PROJ-142 body and comments
 Return: a return record to the work record
 ```
 
-The implementer returns `feat/export-panel@7c9d0e1` with the export path, focused tests and typecheck green, and records that the load test was not run. The port examples hold this [work order](ports/examples/work-order.json) and the final [return record](ports/examples/return-record.json).
+The implementer returns `feat/export-panel@7c9d0e1` with the export path, focused tests and typecheck green, and records that the load test was not run. The `examples` arrays of the [work order](ports/work-order.schema.json) and [return record](ports/return-record.schema.json) schemas hold this work order and the final return record.
 
 Reviewer R1 gets the range `a1b2c3d...7c9d0e1`, the accepted design, REQ-12 and REQ-13, the repository standards and the checks already run — not the implementer's reasoning. It reports one high finding: in `exports/handler.ts:54`, the audit row is written before the permission check, so a denied export leaves a record. The orchestrator checks the finding against REQ-13, accepts it, and asks the implementer to fix it. The implementer moves the check, adds a denial regression test, re-runs the affected checks and returns `@8d1e2f3`.
 
