@@ -1,8 +1,8 @@
 ---
 name: saas-readiness
 description: >-
-  Assesses whether a SaaS product is ready for a customer, cohort or enterprise deal against
-  actual commitments. Use before a launch, rollout or enterprise deal.
+  SaaS launch readiness for a customer, cohort or enterprise deal, assessed against actual
+  commitments. Use before a hosted product takes on customers, a rollout or an enterprise deal.
 license: MIT
 metadata:
   kind: method
@@ -15,6 +15,8 @@ user-invocable: true
 ---
 
 # Assess readiness for the intended customers
+
+This narrows the project's general production-readiness method to what a hosted product promises its customers; service operation, recovery and release approval stay with that method.
 
 Establish the proposed release/customer cohort, promises, supported journeys, environments and requested decision. Reuse accepted requirements, risk decisions and verification records. A personal pilot, self-service subscription and enterprise deployment have different needs; assess the actual commitment rather than a universal maturity score. Read the [source review](../../references/sources.md) for illustrative starters and their evidence limits.
 
