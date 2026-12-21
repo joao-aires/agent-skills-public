@@ -35,12 +35,11 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 | Build a set of ready tickets or a milestone | [`deliver`](../deliver/SKILL.md) |
 | Write or read a work order, return record, evidence block, decision request, outcome or risk tier | [Factory ports](references/ports/README.md) |
 | Learn from an agent run that went wrong or stopped early, or decide what to watch when managing agents | [Dispatch: when a run goes wrong](references/dispatch.md#when-a-run-goes-wrong) |
-| Order implementation work and its checks | [Implementation preparation](references/implementation-preparation.md) |
+| Order implementation work and its checks | [Implementation preparation](../plan/references/breakdown.md#prepare-implementation) |
 | Report review findings | [Review findings](references/review-findings.md) |
 | Search expertise for each section, select supporting methods and handle absent expertise | [Composition](references/composition.md) |
-| Know how a session enters the activities, or turn that off to start activities by hand | [Session bootstrap](references/session-bootstrap.md) |
 | Check action scope, unattended work and consequential decisions | [Authority](references/authority.md) |
-| Start a new product from an idea | [Greenfield foundation path](references/greenfield.md) |
+| Start a new product from an idea | [Greenfield foundation path](references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) |
 | Scale the work to the project, decide how much solution to add, or record a deliberate shortcut | [Proportion](references/proportion.md) |
 | Understand an artifact type, home or contract | [artifacts](../artifacts/SKILL.md) |
 | Persist a coordination artifact | [Coordination storage](../artifacts/references/storage/coordination.md) |
@@ -49,7 +48,7 @@ The [`artifacts`](../artifacts/SKILL.md) skill owns the durable outputs. This sk
 
 Three concepts describe any piece of work: the **activity** (what is done), the **artifact** (what is written, and where) and the **work type** (what kind of work was asked for). The work type selects the route: which activities run, at what depth, and which artifacts they create or update. The **mode** (build a baseline, or change one that accepted documents already cover) and the **risk tier** set the depth inside the route.
 
-`intake` is the front door: it classifies every request and returns its route. Once `plan` has cut an epic's milestone into ready tickets, the [`deliver`](../deliver/SKILL.md) workflow runs each ticket's own route. Read [work types](references/work-types.md) for the eight types, their routes and depth per phase, the build, change and light-check modes, and the signals that raise maintenance work. Activities point at that reference instead of restating routes.
+`intake` is the front door. Where the client supports it, a short session bootstrap from the `sdlc` hooks sends software work there; set `CONDITOR_BOOTSTRAP=off` to start activities by hand. `intake` classifies every request and returns its route. Once `plan` has cut an epic's milestone into ready tickets, the [`deliver`](../deliver/SKILL.md) workflow runs each ticket's own route. Read [work types](references/work-types.md) for the eight types, their routes and depth per phase, the build, change and light-check modes, and the signals that raise maintenance work. Activities point at that reference instead of restating routes.
 
 ## Activity model
 

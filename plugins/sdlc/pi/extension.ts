@@ -1,5 +1,5 @@
 // Session bootstrap for Pi: adds the text in
-// skills/system/references/session-bootstrap.md before the conversation on each request,
+// hooks/session-bootstrap.md before the conversation on each request,
 // so the agent starts software work with the Conditor activities, also after compaction,
 // and the short turn reminder at the end of each later request.
 // Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TEXT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../skills/system/references/session-bootstrap.md");
+const TEXT_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../hooks/session-bootstrap.md");
 const MARKER = "<conditor-session>";
 let cached: string | null | undefined;
 

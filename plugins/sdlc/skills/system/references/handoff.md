@@ -22,7 +22,7 @@ A handoff can be assembled from linked artifacts. At each handoff, the next acti
 - what may start, what must wait and what is blocked;
 - the next activity and its stopping point.
 
-Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract and [artifact assurance](../../artifacts/references/assurance.md) for consistency and convergence. When implementation needs a dependency-ordered breakdown, use [implementation preparation](implementation-preparation.md). A delegate that stays inside one phase gets a [delegation envelope](delegation.md#the-envelope) instead of a handoff.
+Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract and [artifact assurance](../../artifacts/references/assurance.md) for consistency and convergence. When implementation needs a dependency-ordered breakdown, use [implementation preparation](../../plan/references/breakdown.md#prepare-implementation). A delegate that stays inside one phase gets a [delegation envelope](delegation.md#the-envelope) instead of a handoff.
 
 ## Phase handoff matrix
 

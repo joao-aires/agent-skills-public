@@ -33,7 +33,7 @@ Read the accepted requirements, design, affected code, tests and project command
 
 Read the planned verification with the acceptance cases: which tests, at which level, through which journeys, with which data and environments. When a change that needs more than a unit test arrives without that plan, draft it with [test design](../test/references/test-design.md) and record it before writing code.
 
-State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../system/references/implementation-preparation.md) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/proportion.md#record-a-deliberate-shortcut).
+State the slice: what will be true afterward, what must not change and what is explicitly deferred. When the ticket needs ordering before edits, use [implementation preparation](../plan/references/breakdown.md#prepare-implementation) inside this ticket; breaking a milestone into tickets is `plan` work. A deliberate shortcut goes in the [deferral ledger](../system/references/proportion.md#record-a-deliberate-shortcut).
 
 ## Work in verifiable increments
 
@@ -46,7 +46,7 @@ Before adding code, apply the [minimal-change ladder](../system/references/propo
 5. **Refactor in small, behavior-preserving steps.** For an improvement or a refactoring, keep regression checks green after each step, so the change to structure stays separate from any change to behavior.
 6. **Keep unrelated cleanup out.** If you find an unrelated defect, report it or create a separate change. Do not bundle it silently.
 
-When the authorized work contains independent slices, read [parallel increments](../system/references/implementation-preparation.md#parallel-increments-optional) before starting workers or branches.
+When the authorized work contains independent slices, read [parallel increments](../plan/references/breakdown.md#run-increments-in-parallel) before starting workers or branches.
 
 ## Use the client when it exists
 

@@ -42,7 +42,7 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
 ![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver asks before any code, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and you start release with /release](images/deliver-milestone.svg)
 
-Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/greenfield.md) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
+Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
 <details>
 <summary>Example conversation</summary>

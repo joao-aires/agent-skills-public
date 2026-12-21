@@ -33,7 +33,7 @@ The work type's route sets which activities run and how deep; do not invoke ever
 
 ### New and existing projects
 
-- For a new application, follow the [greenfield foundation path](greenfield.md); `setup` covers technical foundations.
+- For a new application, follow the [greenfield foundation path](work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline); `setup` covers technical foundations.
 - For an existing project, preserve the established layout, stack, identity, UI and operating constraints. Identify the affected boundary and update only that part.
 - A named stack or starter kit does not supply missing product or design decisions.
 - Keep docs discoverable: `setup` establishes the artifact home map; implementation reads it and updates it when a type, home or owner changes.

@@ -1,5 +1,5 @@
 // Session bootstrap for OpenCode: puts the text in
-// skills/system/references/session-bootstrap.md at the start of the first user message,
+// hooks/session-bootstrap.md at the start of the first user message,
 // so the agent starts software work with the Conditor activities. Delegate (child)
 // sessions are skipped: they follow their brief. Set CONDITOR_BOOTSTRAP=off to drive
 // activities by hand. Works with the V1 (named export) and V2 ({ id, setup }) plugin hosts.
@@ -9,7 +9,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const TEXT_PATH = path.resolve(here, '../skills/system/references/session-bootstrap.md');
+const TEXT_PATH = path.resolve(here, '../hooks/session-bootstrap.md');
 const MARKER = '<conditor-session>';
 let cached;
 

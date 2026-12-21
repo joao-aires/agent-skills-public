@@ -10,7 +10,7 @@ Dispatch one implementing delegate per thread per phase. The thread is the **wor
 
 A new phase is a new delegate with a new context. `T1 · implementation` and `T1 · testing` are separate dispatches, even when the same person or host starts both. Reusing the implementation context for testing hides whether the handoff was complete.
 
-Split by work item, not by activity inside it, and only where items are independent. Items that change the same shared state or an unsettled decision run sequentially or wait for the frontier; the [conflict rule](#isolation-and-duplicate-work) says what counts as shared. [Parallel increments](implementation-preparation.md#parallel-increments-optional) owns the dependency graph and merge rule.
+Split by work item, not by activity inside it, and only where items are independent. Items that change the same shared state or an unsettled decision run sequentially or wait for the frontier; the [conflict rule](#isolation-and-duplicate-work) says what counts as shared. [Parallel increments](../../plan/references/breakdown.md#run-increments-in-parallel) owns the dependency graph and merge rule.
 
 ## Roles and review points
 
@@ -110,7 +110,7 @@ Background work is still an explicit dispatch. Start it only when its result is 
 
 1. Create each item's worktree and branch from the current integration head where [Git contributions](../../git-contributions/SKILL.md#establish-the-target-and-workspace) places worktrees, and name both in the work order's `workspace`.
 2. The delegate writes only inside its worktree and pushes only its branch.
-3. When the item's checks pass, merge it into the integration branch under the granted authority. The next item to merge rebases first, and generated files are regenerated on the integration branch rather than merged by hand ([parallel increments](implementation-preparation.md#parallel-increments-optional)).
+3. When the item's checks pass, merge it into the integration branch under the granted authority. The next item to merge rebases first, and generated files are regenerated on the integration branch rather than merged by hand ([parallel increments](../../plan/references/breakdown.md#run-increments-in-parallel)).
 4. Recompute the frontier after each merge, and remove merged worktrees.
 
 ## Failure, retry and stop

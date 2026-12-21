@@ -20,13 +20,13 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 ## Reading paths
 
 1. **A request arrives:** `intake` returns the [route](skills/system/references/work-types.md). A feature runs `analyze`, `design`, `implement`, `test`, `review` and `release`. A bug gets light checks inside `intake` and goes to `fix`; an improvement has its quality goal set in `intake`, gets a real design and goes to `implement`. Every activity opens with an *At a glance* block: what it does first, what it produces, where it stops and what comes next.
-2. **A new product:** follow the [greenfield foundation path](skills/system/references/greenfield.md) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
+2. **A new product:** follow the [greenfield foundation path](skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) from `define` to the first milestone's tickets, which [`deliver`](skills/deliver/SKILL.md) runs.
 3. **A design decision:** read software types and the evidence each needs, compare options with the [option set](skills/design/references/option-set.md) and record the [design proposal](skills/artifacts/references/types/design-proposal.md).
 4. **A document:** resolve its home with [artifact homes](skills/artifacts/references/homes.md), then follow its [type reference](skills/artifacts/references/types/README.md).
 
 ## Session bootstrap and the work record
 
-A [session bootstrap](skills/system/references/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
+A [session bootstrap](hooks/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
 
 ## Expertise and fallback
 

@@ -20,7 +20,7 @@ Notable changes to the repository and its bundles. This file records unreleased 
   - Scratch files stay in an ignored folder inside the worktree, not in a system temporary directory.
 - A turn reminder in the session bootstrap: one line, from the same text file, asking the agent to load the current step's skill and start with its *At a glance* First item. Claude Code delivers it with a `UserPromptSubmit` hook, OpenCode and Pi with each request. The bootstrap also sends an active production incident to `run-incident-response` instead of `intake`.
 
-- A session bootstrap in `sdlc`: a short [text](plugins/sdlc/skills/system/references/session-bootstrap.md), owned by `system`, that each new session receives so the agent starts software work with `intake` and loads each later activity, even for a small request. A named activity still runs directly, and `CONDITOR_BOOTSTRAP=off` turns it off for those who drive activities by hand. One text, delivered unchanged by a thin adapter per client: a `SessionStart` hook for Claude Code, a `sessionStart` hook and a generated `.cursor-plugin/plugin.json` for Cursor, a plugin for OpenCode (linked into its plugins folder) and an extension for Pi. See [session bootstrap](docs/installation.md#session-bootstrap). In a trial, small requests that entered `intake` went from 0 of 9 to 9 of 9 on both Claude Code (Haiku) and OpenCode ([results](evals/README.md#recorded-evidence-and-limits)); the shape follows obra/superpowers.
+- A session bootstrap in `sdlc`: a short [text](plugins/sdlc/hooks/session-bootstrap.md), owned by `system`, that each new session receives so the agent starts software work with `intake` and loads each later activity, even for a small request. A named activity still runs directly, and `CONDITOR_BOOTSTRAP=off` turns it off for those who drive activities by hand. One text, delivered unchanged by a thin adapter per client: a `SessionStart` hook for Claude Code, a `sessionStart` hook and a generated `.cursor-plugin/plugin.json` for Cursor, a plugin for OpenCode (linked into its plugins folder) and an extension for Pi. See [session bootstrap](docs/installation.md#session-bootstrap). In a trial, small requests that entered `intake` went from 0 of 9 to 9 of 9 on both Claude Code (Haiku) and OpenCode ([results](evals/README.md#recorded-evidence-and-limits)); the shape follows obra/superpowers.
 - Expertise per section in `sdlc` 3.0.0. A phase's subjects are the sections of the documents its activity writes, for the software types of the components in scope. For each section the [expertise rule](plugins/sdlc/skills/system/references/composition.md#search-expertise-per-section) searches the installed skills by description, loads what applies, researches primary sources when nothing matches and never skips a section silently. Every document ends with a `## Sources` table, one row per section, which the quality bar now requires; the expertise each step loaded goes on its line in the work record. Activities point at the rule instead of seeking capability by description, and nothing is written into project instruction files.
 - Validation evidence for each software type: four new artifact types in the new `evidence` set, written by `design`: a [prototype](plugins/sdlc/skills/artifacts/references/types/prototype.md) (frontend), a [contract probe](plugins/sdlc/skills/artifacts/references/types/contract-probe.md) (backend), an [evaluation set](plugins/sdlc/skills/artifacts/references/types/evaluation-set.md) (AI) and [usage examples](plugins/sdlc/skills/artifacts/references/types/usage-examples.md) (library or CLI). `design` produces and revises them with the user, `plan` does not call a milestone ready without them unless the user decides to skip and that is recorded, `test` checks the build against them and `deliver` briefs name the evidence each ticket must match.
 - The artifact registry owns who writes each document (`written_by`), which software types need it (`applies_to`) and which sections a type requires (`type_sections`). `python scripts/artifact_registry.py --check` validates them, checks each contract's `Written by` row and each type section against the contract headings, and generates a documents-by-phase-and-software-type table in the catalog and the reference page and the required-sections table in software types.
@@ -209,7 +209,7 @@ A prompt such as "improve the export performance" or "harden this endpoint" that
 | Previous behavior | Current owner |
 | --- | --- |
 | `plan` in Decide mode: whether to pursue work, its first slice and feasibility | `define`, which writes the PRD and stops at an accepted one. `plan` keeps milestones, readiness and breakdown, planned in rolling waves. |
-| "Use plan to start a new product" | Start at `intake` or `define`; the [greenfield foundation path](plugins/sdlc/skills/system/references/greenfield.md) begins with `define`. |
+| "Use plan to start a new product" | Start at `intake` or `define`; the [greenfield foundation path](plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) begins with `define`. |
 | A single feature or bug routed through `plan` | `intake`, then the route for its work type; only epics use `plan`. |
 | Work orders and intake results without a work type | An optional `type` on the [work order](plugins/sdlc/skills/system/references/ports/README.md#work-order), and `work_type`, `mode` and `route` on the intake result. Hosts that map tickets can carry the type as a Plane work item type, a GitHub issue type or a `type:` label. |
 
@@ -229,7 +229,7 @@ The collection is named **Conditor**. It was briefly published as Staff, which p
 | `artifact-system` | `artifacts` |
 | `refine` | `analyze`, for requirements analysis; deciding whether a ticket is ready is the new `intake` activity |
 | `write-spec` | `analyze` in synthesize mode; the synthesis checklist is a reference of `analyze` |
-| `develop` | No single replacement. Move through the phase activities (`plan`, `analyze`, `design`, `implement`, `test`, `review`), each with its own stopping point. A new product follows the [greenfield foundation path](plugins/sdlc/skills/system/references/greenfield.md). The local implementation flow is a reference of `implement`, and the deferral ledger a reference of `system`. |
+| `develop` | No single replacement. Move through the phase activities (`plan`, `analyze`, `design`, `implement`, `test`, `review`), each with its own stopping point. A new product follows the [greenfield foundation path](plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline). The local implementation flow is a reference of `implement`, and the deferral ledger a reference of `system`. |
 | `code-review` (upstream) | `review`, an authored activity that stops at findings; `test` still owns verification evidence. The acquired `tdd` still says "see the `code-review` skill"; acquired files are not edited, so an agent finds `review` by its description |
 | `grill-with-docs`, `to-questionnaire` | `grill-me` for an explicit interview; `analyze` elicit mode for interviews grounded in project documents and for asynchronous questionnaires |
 | `design-system` | `software-architecture` |
@@ -267,7 +267,7 @@ The `guide-*` skills and the artifact contracts are merged into the `artifacts` 
 | `guide-state-machine` | [State machine](plugins/sdlc/skills/artifacts/references/types/state-machine.md) |
 | `guide-system-documentation` | [Software design description](plugins/sdlc/skills/artifacts/references/types/sdd.md), with the [current-state mapping](plugins/sdlc/skills/artifacts/references/types/sdd-current-state-mapping.md) companion |
 | `architecture-set` (artifact) | [Software design description](plugins/sdlc/skills/artifacts/references/types/sdd.md) |
-| New-application flow of the former end-to-end activity | [Greenfield foundation path](plugins/sdlc/skills/system/references/greenfield.md) in `system` |
+| New-application flow of the former end-to-end activity | [Greenfield foundation path](plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) in `system` |
 
 `kind: guide` is retired from the metadata vocabulary. The generated guide registry is replaced by the type tables in the [artifact catalog](plugins/sdlc/skills/artifacts/references/catalog.md).
 
@@ -283,7 +283,7 @@ The `strategy` plugin keeps its activities and folds its supporting skills into 
 
 ##### Implementation preparation
 
-`plan` breaks a milestone into slices and tickets in the work-order shape and records them in the project plan. Preparation inside one ticket stays with `implement`, through the [preparation method](plugins/sdlc/skills/system/references/implementation-preparation.md). Update saved prompts that asked `plan` to order the tasks inside a single change: ask `implement` for an implementation breakdown and say where it should stop.
+`plan` breaks a milestone into slices and tickets in the work-order shape and records them in the project plan. Preparation inside one ticket stays with `implement`, through the [preparation method](plugins/sdlc/skills/plan/references/breakdown.md#prepare-implementation). Update saved prompts that asked `plan` to order the tasks inside a single change: ask `implement` for an implementation breakdown and say where it should stop.
 
 ##### Repository pages
 
@@ -396,7 +396,7 @@ The acquired SDLC set was reviewed against the local activity, artifact and meth
 | Former | Use instead |
 | --- | --- |
 | `agents-md` | [Project conventions](plugins/sdlc/skills/project-conventions/references/repository-instructions.md) |
-| `implement-spec` | [implement](plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](plugins/sdlc/skills/system/references/implementation-preparation.md) |
+| `implement-spec` | [implement](plugins/sdlc/skills/implement/SKILL.md) with optional parallel increments in [implementation preparation](plugins/sdlc/skills/plan/references/breakdown.md#prepare-implementation) |
 | `improve-codebase-architecture` | [run-quality-review](plugins/sdlc/skills/run-quality-review/SKILL.md) with optional [architecture scan](plugins/sdlc/skills/run-quality-review/references/architecture-scan.md) |
 | `to-spec` | [analyze](plugins/sdlc/skills/analyze/SKILL.md) in synthesize mode |
 | `property-based-testing` | [Property-based testing reference](plugins/sdlc/skills/test/references/property-based.md) |

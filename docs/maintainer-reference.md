@@ -19,7 +19,7 @@ Use this page when changing, checking or releasing the collection. [Concepts](co
 3. Update affected links, catalogue entries and the [changelog migration notes](../CHANGELOG.md#migration). Bump the plugin version when packaged content changes. Add focused tests for packaging behavior changes.
 4. Run the checks, then build into a fresh destination and check the complete output.
 
-The session bootstrap has one text, [`session-bootstrap.md`](../plugins/sdlc/skills/system/references/session-bootstrap.md); the client adapters in `plugins/sdlc/hooks/`, `opencode/` and `pi/` only deliver it and fill in the search script's path. Edit the text, not the adapters, to change what the agent is told, and run `tests/test_session_bootstrap.py` and `tests/test_search_skills.py`.
+The session bootstrap has one text, [`session-bootstrap.md`](../plugins/sdlc/hooks/session-bootstrap.md); the client adapters in `plugins/sdlc/hooks/`, `opencode/` and `pi/` only deliver it and fill in the search script's path. Edit the text, not the adapters, to change what the agent is told, and run `tests/test_session_bootstrap.py` and `tests/test_search_skills.py`.
 
 ```bash
 python scripts/validate_plugins.py

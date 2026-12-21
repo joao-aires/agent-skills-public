@@ -55,7 +55,7 @@ The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state 
 
 ## Session bootstrap
 
-`sdlc` adds a short [session bootstrap](../plugins/sdlc/skills/system/references/session-bootstrap.md) to each new session, so the agent starts software work with `intake` and follows the route it states, even for a small request. A named activity, such as `/fix`, still runs directly. Questions and explanations don't go through `intake`.
+`sdlc` adds a short [session bootstrap](../plugins/sdlc/hooks/session-bootstrap.md) to each new session, so the agent starts software work with `intake` and follows the route it states, even for a small request. A named activity, such as `/fix`, still runs directly. Questions and explanations don't go through `intake`.
 
 | Client | How it arrives | Setup |
 | --- | --- | --- |

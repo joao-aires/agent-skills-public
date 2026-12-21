@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SDLC = ROOT / 'plugins/sdlc'
-TEXT = SDLC / 'skills/system/references/session-bootstrap.md'
+TEXT = SDLC / 'hooks/session-bootstrap.md'
 HOOK = SDLC / 'hooks/session-start'
 
 
@@ -70,7 +70,7 @@ class SessionBootstrapTests(unittest.TestCase):
         self.assertEqual(run_hook('turn', CONDITOR_BOOTSTRAP='off', CLAUDE_PLUGIN_ROOT=str(SDLC)), '')
 
     def test_adapters_read_the_same_text(self):
-        relative = 'skills/system/references/session-bootstrap.md'
+        relative = 'hooks/session-bootstrap.md'
         for adapter in ('opencode/plugin.js', 'pi/extension.ts'):
             self.assertIn(relative, (SDLC / adapter).read_text(), adapter)
         pi = json.loads((SDLC / 'package.json').read_text())['pi']

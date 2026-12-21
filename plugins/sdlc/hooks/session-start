@@ -1,12 +1,12 @@
 #!/bin/sh
 # Session bootstrap for Claude Code and Cursor. With no argument it prints the
-# <conditor-session> block of skills/system/references/session-bootstrap.md, so the
+# <conditor-session> block of hooks/session-bootstrap.md, so the
 # agent starts software work with the Conditor activities. With "turn" it prints the
 # short <conditor-turn> reminder, for a hook that runs on every prompt.
 # Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
 [ "${CONDITOR_BOOTSTRAP:-}" = off ] && exit 0
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-text="$root/skills/system/references/session-bootstrap.md"
+text="$root/hooks/session-bootstrap.md"
 [ -r "$text" ] || exit 0
 tag=conditor-session
 [ "${1:-}" = turn ] && tag=conditor-turn

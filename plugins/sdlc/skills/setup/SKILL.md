@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Read [git-contri
 
 For writing the artifact this activity produces, read [repository README reference](../artifacts/references/types/repository-readme.md) for structure, conventions and review.
 
-Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the [greenfield foundation path](../system/references/greenfield.md) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
+Setup is technical foundation work, not a substitute for product discovery. Before architecture-dependent writes, establish the intended usage, bounded journey and material platform/licensing/budget constraints. For a rough idea needing end-to-end development, use the [greenfield foundation path](../system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) within the requested scope. A setup-only request does not authorize feature implementation or an unsolicited full business study.
 
 ## At a glance
 
@@ -60,7 +60,7 @@ Connect the foundations into a usable development path. A contributor should be 
 
 Ask about consequential product/platform choices, such as the stack, before writing anything that depends on them. If the client's question tool is unavailable or the question comes back cancelled, ask in plain text with the options and a recommendation, and stop: [a cancelled question is not an answer](../system/references/transitions.md#when-the-question-tool-is-unavailable). Then record the accepted choices and working commands in the README, `CONTRIBUTING.md` or the docs home map. Run the available startup, migration and test paths far enough to expose missing dependencies or mismatched configuration. Distinguish artifacts prepared for a future target from a path actually exercised on that target. Name unresolved targets, missing prerequisites and unavailable tools.
 
-Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/greenfield.md). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, say that the next piece of work, such as building the product, starts at [`intake`](../intake/SKILL.md), which states its route before any code, and ask whether to continue there or change something. A request that arrives in the same session after setup still goes through intake.
+Setup does not establish that an application feature is complete. Building the application moves through the phase activities; a new product follows the [greenfield foundation path](../system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline). When setup is done, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the foundations and where they are recorded, say that the next piece of work, such as building the product, starts at [`intake`](../intake/SKILL.md), which states its route before any code, and ask whether to continue there or change something. A request that arrives in the same session after setup still goes through intake.
 
 ## Composition
 
