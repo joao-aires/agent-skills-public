@@ -1,15 +1,46 @@
 #!/bin/sh
-# Session bootstrap for Claude Code and Cursor. With no argument it prints the
-# <conditor-session> block of hooks/session-bootstrap.md, so the
-# agent starts software work with the Conditor activities. With "turn" it prints the
-# short <conditor-turn> reminder, for a hook that runs on every prompt.
-# Set CONDITOR_BOOTSTRAP=off to drive activities by hand.
+# Session bootstrap for Claude Code and Cursor. It prints a block of
+# hooks/session-bootstrap.md: <conditor-session> when the nearest .conditor.md
+# above the working folder switches the process on, otherwise <conditor-dormant>.
+# With "turn" it runs on every prompt: in a switched-on folder it prints the short
+# <conditor-turn> reminder, or the session block if this session has not had it yet,
+# as after /letsgo; elsewhere it prints nothing.
+# CONDITOR_BOOTSTRAP=off prints nothing; CONDITOR_BOOTSTRAP=on acts as switched on.
 [ "${CONDITOR_BOOTSTRAP:-}" = off ] && exit 0
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 text="$root/hooks/session-bootstrap.md"
 [ -r "$text" ] || exit 0
-tag=conditor-session
-[ "${1:-}" = turn ] && tag=conditor-turn
+
+# On when the nearest .conditor.md, from the working folder up, does not say "process: off".
+switched_on() {
+  [ "${CONDITOR_BOOTSTRAP:-}" = on ] && return 0
+  d=$(pwd -P)
+  while :; do
+    if [ -f "$d/.conditor.md" ]; then
+      ! grep -Eiq '^[[:space:]]*process:[[:space:]]*off' "$d/.conditor.md"
+      return
+    fi
+    [ "$d" = / ] && return 1
+    d=$(dirname "$d")
+  done
+}
+
+if switched_on; then
+  tag=conditor-session
+  if [ "${1:-}" = turn ]; then
+    tag=conditor-turn
+    # Claude Code passes the transcript path on stdin. A session that started before
+    # /letsgo has not had the session block yet: send it once.
+    transcript=$([ -t 0 ] || sed -n 's/.*"transcript_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' 2>/dev/null | head -n 1)
+    if [ -n "$transcript" ] && [ -r "$transcript" ] && ! grep -q '<conditor-session>' "$transcript"; then
+      tag=conditor-session
+    fi
+  fi
+else
+  [ "${1:-}" = turn ] && exit 0
+  tag=conditor-dormant
+fi
+
 search="$root/skills/system/scripts/search-skills.sh"
 # The text names the skill search script by a placeholder; give it this install's path.
 block() { SEARCH="$search" awk -v tag="$tag" '$0 == "<" tag ">" { on = 1 } on { while ((i = index($0, "{{SKILL_SEARCH}}")) > 0) $0 = substr($0, 1, i - 1) ENVIRON["SEARCH"] substr($0, i + 16); print } $0 == "</" tag ">" { on = 0 }' "$text"; }

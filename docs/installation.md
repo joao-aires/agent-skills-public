@@ -55,7 +55,12 @@ The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state 
 
 ## Session bootstrap
 
-`sdlc` adds a short [session bootstrap](../plugins/sdlc/hooks/session-bootstrap.md) to each new session, so the agent starts software work with `intake` and follows the route it states, even for a small request. A named activity, such as `/fix`, still runs directly. Questions and explanations don't go through `intake`.
+`sdlc` adds a short [session bootstrap](../plugins/sdlc/hooks/session-bootstrap.md) to each new session. What it says depends on whether the project is switched on:
+
+- **Switched on.** `/letsgo` writes a `.conditor.md` file at the repository root, or in a parent folder to cover several repositories. In any folder under it, the agent starts software work with `intake` and follows the route it states, even for a small request.
+- **Not switched on.** The agent works without the activities, so a throwaway script or page stays quick. Expertise skills still load. When the work starts to look meant to last, the agent suggests `/letsgo` once and never writes the file itself.
+
+[Switch a project on](usage.md#switch-a-project-on) shows it step by step. A named activity, such as `/fix`, runs either way. Questions and explanations don't go through `intake`. A `.conditor.md` that says `process: off` switches its folder off, including a subfolder under a switched-on parent; `/letsgo off` writes it. Commit the file so everyone working in the repository gets the same process.
 
 | Client | How it arrives | Setup |
 | --- | --- | --- |
@@ -65,9 +70,9 @@ The optional [sdlc-mod](../integrations/sdlc-mod/) integration is a local state 
 | Pi | Extension added before the conversation on each request | Install the built `sdlc` folder as a Pi package; its `package.json` lists the extension and the skills |
 | Others | Not delivered | Start with `/intake` or name an activity |
 
-Alongside it, a one-line turn reminder asks the agent, on each later prompt, to load the current step's skill, start with its *At a glance* First item and stop where the block says. Claude Code delivers it with a `UserPromptSubmit` hook; OpenCode and Pi add it to the latest request. Cursor gets only the session text.
+In a switched-on folder, a one-line turn reminder asks the agent, on each later prompt, to load the current step's skill, start with its *At a glance* First item and stop where the block says. Claude Code delivers it with a `UserPromptSubmit` hook, which also sends the full session text once when `/letsgo` ran mid-session; OpenCode and Pi check the file on each request. Cursor gets only the session text, so it picks up `/letsgo` in the next session.
 
-To drive activities by hand, set `CONDITOR_BOOTSTRAP=off` in the environment that starts the client. Activities still name the next step and ask before moving on.
+To drive activities by hand, set `CONDITOR_BOOTSTRAP=off` in the environment that starts the client. Activities still name the next step and ask before moving on. `CONDITOR_BOOTSTRAP=on` acts as switched on without the file, for automated runs.
 
 The bootstrap also gives the agent the path of `skills/system/scripts/search-skills.sh`, a plain shell script that each step's expertise search runs. It ranks every installed skill by name, description and metadata, across the plugins installed next to `sdlc` and the usual project and user skill folders of Claude Code, OpenCode, Cursor and Pi. To search other folders too, list them in `CONDITOR_SKILL_PATHS`, separated by colons. It needs only `sh`, `find` and `awk`.
 

@@ -2,7 +2,7 @@
 
 This page walks through eight common situations, from the largest piece of work to the smallest, then the work that operation starts. Each one has a diagram, a table of the steps, and an example conversation you can expand. [Concepts](concepts.md) explains why it works this way, and the [reference](reference.md) has every route.
 
-[Before you start](#before-you-start) · [New application](#new-application) · [Large feature](#large-feature-on-an-existing-product) · [Feature](#feature) · [Spike](#spike) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [Security advisory](#security-advisory) · [Product insight](#product-insight) · [Where things live](#where-things-live)
+[Before you start](#before-you-start) · [Switch a project on](#switch-a-project-on) · [New application](#new-application) · [Large feature](#large-feature-on-an-existing-product) · [Feature](#feature) · [Spike](#spike) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [Security advisory](#security-advisory) · [Product insight](#product-insight) · [Where things live](#where-things-live)
 
 ## Before you start
 
@@ -14,12 +14,43 @@ This page walks through eight common situations, from the largest piece of work 
    ```
 
    [Installation](installation.md) covers Codex, VS Code and other clients.
-2. **Run `/sdlc:setup`** once in your repository, or ask the agent to set it up. It checks that the build and test commands work and writes the artifact home map, where each document lives in this project, into the project's docs. It writes no `AGENTS.md` or `CLAUDE.md`. Your next request, even in the same session, starts at `intake`, which states the route before any code.
-3. **Talk to your coding agent** in plain language. You do not need to name skills. `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
+2. **Switch the project on with `/letsgo`** in a session in your repository. It asks two questions, writes a `.conditor.md` file and hands the work to `intake`. [Switch a project on](#switch-a-project-on) shows what changes. When the project lacks working build and test commands or a map of where each document lives, `intake` puts `setup` first on the route. `setup` writes no `AGENTS.md` or `CLAUDE.md`.
+3. **Talk to your coding agent** in plain language. You do not need to name skills. In a switched-on project, `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
 
 In every scenario, each activity stops at its result, shows what it wrote and where, and asks before the next one starts. Merging, deploying and contacting people each need your explicit go-ahead.
 
 Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
+
+## Switch a project on
+
+The process is opt-in for each project, so a throwaway script or a quick page stays quick. Without the file, the agent works as usual. Expertise skills still load, and an activity you name still runs. When the work starts to look meant to last, the agent suggests `/letsgo` once and leaves the choice to you. Only you start it: the agent never writes the file itself.
+
+![The process is opt-in: not switched on, the agent works as usual and suggests /letsgo once the work looks meant to last; /letsgo, which only you start, asks the scope and where records go, writes .conditor.md and hands the work to intake; switched on, every request starts at intake with a work record, stops and an expertise search at each step. A .conditor.md in a parent folder covers the repositories under it, and one that says process: off switches its folder off](images/opt-in.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | "Make me a page to list my clients" | none | The code you asked for | Your next request, with one suggestion to type `/letsgo` if the work looks meant to last |
+| 2 | `/letsgo` | `letsgo` | Nothing yet | Two questions: the scope, and where work records go |
+| 3 | "This repository, no tracker" | `letsgo`, then `intake` | `.conditor.md` at the root of the scope; then the work record, with what already exists as input | The route |
+
+The file says `process: on` and where work records go. It covers its folder and every folder under it, so one file in a parent folder covers several repositories. A `.conditor.md` that says `process: off`, which `/letsgo off` writes, switches its folder off again, including a subfolder of a switched-on parent. Commit the file so everyone who works in the repository gets the same process. Claude Code, OpenCode and Pi follow it from your next message; Cursor follows it from the next session.
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** I'm starting a small invoicing app for my freelance work. I'll keep using it and deploy it on a VPS. Can you start with a page to add and list clients?
+>
+> **Agent:** I built the clients page in `invoicing/`, with a README that says how to run it. Since you'll keep and deploy this, you might want to type `/letsgo` to follow the full process from here.
+>
+> **You:** /letsgo
+>
+> **Agent (letsgo):** Two questions before I switch it on. Scope: this repository? Work records: is there a tracker, or should they go in `docs/issues/`?
+>
+> **You:** This repository, no tracker.
+>
+> **Agent (intake):** I wrote `.conditor.md` at the repository root. This is an epic in build mode: the clients page is recorded as an input, and the open questions are invoices, PDF export and sharing. I opened `docs/issues/0001-invoicing-app.md` with its route line. Continue to `define` for the PRD?
+
+</details>
 
 ## New application
 

@@ -127,6 +127,12 @@ export async function runSession(client, prompt, context) {
       metadata: { caseId: id, provider: client.name, variant, repeat, exitCode: null, skills: sources, changedFiles: [], toolCalls: [] },
     };
   }
+  // Conditor runs in a project switched on with /letsgo, unless the case tests one that is
+  // not (`vars.switched_on: false`) or the fixture brings its own `.conditor.md`.
+  const marker = path.join(workspace, '.conditor.md');
+  if (variant === 'conditor' && vars.switched_on !== false && !fs.existsSync(marker)) {
+    fs.writeFileSync(marker, '# Conditor\n\nprocess: on\n');
+  }
   // A case that checks commits or branches sets `vars.git: true`.
   const gitBase = vars.git ? initRepository(workspace) : null;
   if (vars.git) configureIdentity(workspace);

@@ -6,6 +6,11 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Added
 
+- **The `sdlc` process is opt-in for each project**, in `sdlc` 3.4.0. A throwaway script or a quick page stays quick, and the full process starts only when the user asks for it.
+  - **`/letsgo`**, a new workflow that only the user starts. It asks the scope (the repository by default, or a parent folder that holds several repositories) and where work records go, writes a `.conditor.md` file there, and hands the work in progress to `intake`. Existing code and notes become inputs. `/letsgo off`, or a `.conditor.md` that says `process: off`, switches a folder off, including a subfolder under a switched-on parent.
+  - **The session bootstrap follows the nearest `.conditor.md`**, from the working folder up. In a switched-on folder it sends the session text and turn reminder as before. Elsewhere it sends a short dormant text: no `intake` and no route on the agent's own initiative, expertise skills as usual, a named activity still runs, and one suggestion to type `/letsgo` once the work looks meant to last. The agent never writes the file itself. OpenCode and Pi check on each request and the Claude Code turn hook sends the session text once after a mid-session `/letsgo`; Cursor picks it up in the next session. `CONDITOR_BOOTSTRAP=on` acts as switched on, for automated runs.
+  - `intake` puts `setup` first on a route that needs foundations the project lacks, which is common right after `/letsgo`. [Artifact homes](plugins/sdlc/skills/artifacts/references/homes.md) read the file's `work records:` line as a configured home.
+  - Evals: workspaces get a switched-on `.conditor.md` unless a case sets `vars.switched_on: false`; the new nightly case `entry-not-switched-on` checks that a one-off script is written without `intake` or a work record.
 - A specified prototype in `prototype`, `sdlc` 3.3.0: a clickable, multi-screen prototype built from the journeys and the design documents, for review and hand-off. It runs inside `design` after `intake` has stated the route, as the method that builds a frontend's [prototype evidence](plugins/sdlc/skills/artifacts/references/types/prototype.md). It is not a route step.
   - **Inputs before markup.** Journeys or a PRD are required, and a gap goes back to `define` or `analyze`. Screen specifications and data shapes are `design`'s documents (the design specification and the API specification or data model), so missing ones go back to the design step rather than being drafted inside the prototype. A data canon and starting principles are drafted for review, and a missing visual direction gets three proposals.
   - **Order of work.** One owner builds the design system first, pages follow in parallel with owned files, each page is critiqued from screenshots over several rounds, and fresh reviewers rank findings. Every later change goes to the design system first, and feedback becomes numbered principles.
@@ -142,6 +147,12 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### sdlc 3.4.0
+
+##### Switch projects on with `/letsgo`
+
+The session bootstrap no longer sends software work to `intake` in every folder. In each project that should follow the process, type `/letsgo` once, or add a `.conditor.md` containing `process: on` at the repository root (or a parent folder for several repositories), and commit it. Automated runs that relied on the bootstrap can set `CONDITOR_BOOTSTRAP=on` instead.
 
 #### sdlc 3.3.0
 

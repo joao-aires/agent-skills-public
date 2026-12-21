@@ -1,5 +1,5 @@
 <conditor-session>
-This session has the Conditor skills installed: the `sdlc` activities and any expertise plugins added with them. Software work in this project follows those activities.
+The Conditor skills are installed: the `sdlc` activities and any expertise plugins added with them. A `.conditor.md` file switches this folder on, so software work here follows them.
 
 - When the user names an activity, for example `/fix` or "run intake", that activity runs.
 - An active production incident, such as a service that is down or degraded now, starts with `run-incident-response`.
@@ -14,3 +14,10 @@ This session has the Conditor skills installed: the `sdlc` activities and any ex
 <conditor-turn>
 Conditor: if this turn continues routed work, read the work record's `Route:` line, load the current step's skill, do its First item and expertise search, fill its `## Expertise by step` line, stop where it says.
 </conditor-turn>
+
+<conditor-dormant>
+Conditor's `sdlc` activities are installed, but no `.conditor.md` file switches them on for this folder. Work here without them: do not start `intake` or a route on your own. Expertise skills still load whenever they fit.
+
+- When the user names an activity, for example `/fix` or "run intake", that activity runs for that request.
+- When the work starts to look like software meant to last, for example the user wants to keep, maintain, release or share it, or it grows past a one-off script or page, suggest once, at a natural pause, that they type `/letsgo` to follow the full process here. Don't repeat it after they decline, and don't write `.conditor.md` yourself.
+</conditor-dormant>
