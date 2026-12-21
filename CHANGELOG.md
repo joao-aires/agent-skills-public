@@ -77,6 +77,13 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Changed
 
+- **Shorter documentation with one owner per topic.** [Usage](docs/usage.md) keeps the new application, feature, bug and incident in full and lists the large feature, spike, security advisory and product insight in one table with their diagrams. [Concepts](docs/concepts.md) gains "Why does the process hold?", which lists each mechanism, what to inspect and what the trials measured, and turns the opt-in, work record and stops into short sections. The standards and signals tables move to the [reference](docs/reference.md), so `scripts/work_types.py` writes the signals table there. The README, installation and `sdlc` README link to the opt-in and expertise rules instead of restating them, the first step is `/letsgo` everywhere, [CONTRIBUTING](CONTRIBUTING.md) points to the maintainer guide for the full check list, and [docs](docs/README.md) opens with a reading order. The [evaluation suite](evals/README.md#recorded-evidence-and-limits) records the opt-in trial.
+- **Descriptions use the words people type**, so clients and the skill search find them: E2E, Playwright and Cypress; Terraform, OpenTofu and Pulumi; SQL, slow query and EXPLAIN; LLM, RAG, evals and OTel; React Native and Expo; Tailwind and shadcn; Dockerfiles; READMEs and tutorials; Node.js and tsconfig. The CI/CD, repository tooling, infrastructure and SaaS descriptions say which part each one covers.
+- **`ai-evaluation` owns cases, datasets and graders** in `ai-development` 0.16.0. `ai-testing` keeps the levels an AI feature is checked at and what each level proves, and links to it. The evaluation references move with the ownership.
+- **The three `visualization` skills are started only by the user**, in 0.2.0: `disable-model-invocation: true` now enforces the `invocation: user` label they already had. Type the skill's name to start one.
+- `business-strategy` in `strategy` 0.5.4 moves the six questions and the deep output shape into references read when needed, and drops from 533 to 308 lines.
+- Skills outside `sdlc` no longer name its `intake` activity or assume its ECR; they refer to the delivery process and the project's design or change record. Eight stack plugin READMEs follow the README template. Local skills drop the unused `version` metadata, and two operations skills state that users can invoke them.
+
 - The `system` references in `sdlc` 3.2.0 are reorganized so each concept lives in one file: the new [work record](plugins/sdlc/skills/system/references/work-record.md) and [proportion](plugins/sdlc/skills/system/references/proportion.md) references absorb six others, `plan` owns the [breakdown](plugins/sdlc/skills/plan/references/breakdown.md), the session bootstrap text sits with the hooks, and each port schema carries its examples. No rule changes; the [migration notes](#system-references-reorganized) map old files to new ones.
 - Light checks no longer load their activity: the step before them makes the check at its own stop. For a bug, `intake` names the violated requirement and checks the design impact, and `fix` reproduces it; for an improvement, `intake` states the quality goal; inside `deliver`, a ticket's `intake` confirms that its cited requirement IDs and design sections still hold. Routes still show the light steps as hollow stops. A spike's `analyze` is now a full step, since it gathers the evidence.
 - Every document contract's template ends with `## Sources`, and `python scripts/artifact_registry.py --check` fails a template without it.
@@ -147,6 +154,14 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### visualization 0.2.0
+
+Start `architecture-diagramming`, `presentation-building` and `system-flow-explorer` by name, such as `/visualization:presentation-building` in Claude Code. A request like "make me a deck" no longer loads them where the client honors `disable-model-invocation`.
+
+#### ai-development 0.16.0
+
+`ai-testing/references/evaluation-program.md` moved to `ai-evaluation/references/`, and `ai-testing/references/evaluation-references.md` is split into `ai-testing/references/evidence-levels.md` and `ai-evaluation/references/cases-and-comparisons.md`.
 
 #### sdlc 3.4.0
 
@@ -515,7 +530,7 @@ The documentation is now the README plus three pages: concepts, usage and refere
 | `docs/visualizations/` (skill graph and relationship board) | Removed; the [reference](docs/reference.md) and the [concepts](docs/concepts.md#how-do-skills-find-each-other) diagrams show how skills connect |
 | `docs/migration.md` | These migration notes |
 | `docs/decisions/0001-conditor-restructure.md` | Removed; the rationale is in [concepts](docs/concepts.md), the history in Git |
-| `docs/artifact-workflow.md` | [Usage: where things live](docs/usage.md#where-things-live), the [reference](docs/reference.md#documents-and-homes) and the `artifacts` skill |
+| `docs/artifact-workflow.md` | [Documents and homes](docs/reference.md#documents-and-homes) and the `artifacts` skill |
 | `docs/factory.md` | [Concepts](docs/concepts.md#how-does-conditor-fit-a-software-factory) and the [reference](docs/reference.md#software-factory) |
 | `docs/evidence.md` | [Evaluation suite](evals/README.md) |
 | `docs/creative-interface.md` | `creative-interface.md` in the `frontend-development` plugin |
