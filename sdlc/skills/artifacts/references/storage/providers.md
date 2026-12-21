@@ -10,7 +10,7 @@ Existing project/user instructions may specify:
 - Preferred storage for editable Mermaid/C4/sequence diagrams, who may read them, and versioning expectations.
 - Existing tracker for issues, git host for PRs and permissions for each kind of write.
 
-These can be written as prose in `AGENTS.md`, an existing project convention or user-provided instructions. No required YAML adapter config; do not automatically connect, subscribe to, publish to or mutate third-party systems based on their names.
+These can be written as prose in the docs home map, an existing project convention or user-provided instructions. No required YAML adapter config; do not automatically connect, subscribe to, publish to or mutate third-party systems based on their names.
 
 ## Mapping without false equivalence
 

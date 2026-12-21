@@ -20,6 +20,8 @@ Read [system](../system/SKILL.md) for scope and stopping point. Apply [requireme
 
 When analyze takes over, say so: name the change as the focus, the document and section you will write (an SRS section, or section 3 of the ECR), the mode you are using and, for each section you write, the expertise the [expertise rule](../system/references/composition.md#search-expertise-per-section) found.
 
+**Search expertise before writing.** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) as a step and show its result: the sections you will write and the stack in use are the subjects; for each, list the skills this session offers or "none found", then load what applies. Claim that nothing is installed only after reading the skill list.
+
 ## Choose the document
 
 - **SRS.** Write to the [software requirements specification](../artifacts/references/types/srs.md) when the product has one, or when it is warranted: a new product, a requirement other changes will cite, or a set of quality targets that outlives one change. The ECR then cites the SRS IDs and records only the deltas.
@@ -33,7 +35,7 @@ The request's [work type](../system/references/work-types.md) sets how deep anal
 
 - **Build.** No accepted SRS covers the area, as for an epic's milestone. Elicit and specify, and write or extend the SRS; its requirements start proposed and are accepted milestone by milestone. Add the sections the components' software types require, from the requirements row of the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) table, such as accessibility and performance targets for a frontend or quality thresholds for an AI component.
 - **Change.** The SRS covers the area. Find the requirement IDs the change adds or alters, edit them in place in the same pull request as the code, and list each edit in the ECR.
-- **Light check.** The route asks only for confirmation, as for a bug, an improvement or a ticket that `plan` cut from accepted milestone documents. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. For a planned ticket, confirm that the requirement IDs it cites still hold. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
+- **Light check.** The route asks only for confirmation, as for a bug, an improvement or a ticket that `plan` cut from accepted milestone documents. Reproduce the bug or state the quality goal, name the requirement it violates or serves, and record "no requirement impact" in the ECR when nothing changes. For a planned ticket, confirm that the requirement IDs it cites still hold. For a spike, state the question, the options and the evidence that would decide between them, and gather it with [research](../research/SKILL.md) for the report `design` closes the spike with. Real impact goes back to `intake` to reclassify the request; inside `deliver`, it comes back as a decision request on the ticket.
 
 ## Choose the mode
 
@@ -71,7 +73,7 @@ Keep unresolved design choices visible. Requirements can be ready for design whi
 
 ## Readiness and stopping point
 
-Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement.
+Apply the requirement-quality boundary from [artifact assurance](../artifacts/references/assurance.md): each consequential actor, permission, failure or quality constraint and acceptance has coherent evidence, and nothing contradicts accepted decisions. Do not treat a proposed solution as a requirement. Each document you wrote ends with its `## Sources and expertise` table, a row per section; without it the requirements are not ready.
 
 Return one disposition:
 

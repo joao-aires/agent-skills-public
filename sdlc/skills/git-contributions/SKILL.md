@@ -23,7 +23,7 @@ Make the contribution easy to inspect and reproduce. Keep the objective's implem
 ## Establish the target and workspace
 
 1. Inspect the intended repository, contribution instructions, status, remotes, base and worktrees before writes. Resolve ambiguity that changes the target; preserve unrelated edits.
-2. Establish one named feature worktree for the objective, fetching the intended base when available. Reuse it for implementation, tests, docs and follow-up fixes; initialize an empty repository only when needed to enable isolation.
+2. Establish one named feature worktree for the objective, fetching the intended base when available. Create it inside the project workspace, in an ignored folder such as `.worktrees/<name>` that `.gitignore` lists, unless the project or the user names another location; never in a sibling directory or a system temporary folder. Reuse it for implementation, tests, docs and follow-up fixes; initialize an empty repository only when needed to enable isolation.
 3. Verify that actual edit/test paths are inside the objective worktree, keeping the base checkout untouched.
 
 Parallel execution, when supported and authorized, uses the objective integration branch and coordinated worktrees. If isolation is unavailable, disclose the limitation and use an agreed alternative without claiming isolation exists.

@@ -6,12 +6,25 @@ The requested activity owns its outcome, scope and stopping point. Supporting me
 
 This is the expertise rule every activity that writes a document follows. A phase's subjects are the sections of the documents its activity writes, for the software types of the components in scope. The [documents by phase and software type](../../artifacts/references/catalog.md#documents-by-phase-and-software-type) table lists them: what every product needs, plus what each type adds. Each section answers a reader question, and that question is the subject to find expertise for.
 
-For each section the activity writes:
+Run the search as a step of the activity, before writing, and show its result, so the user can see a skipped search.
 
-1. **Search the available skills.** Read the descriptions of the skills the client lists, whatever they are named and whichever package they come from, and pick those whose description covers the section's subject. A design-specification section on accessibility looks for interface or accessibility expertise; an SDD deployment view looks for the platform in use. Search by the subject in plain words, not by a fixed category list.
-2. **Load what applies.** Read the matching skill, check that it fits the project and the request, and carry its conclusions into the section.
-3. **Without a matching skill, research.** Use current primary sources: the standard, the official documentation of the technology in use, or the project's own accepted decisions. The [research](../../research/SKILL.md) method covers source quality.
-4. **Record it.** Every document ends with `## Sources and expertise`, a table with one row per section naming the skill or source consulted, or "not applicable" and why. The [quality bar](../../artifacts/references/quality-bar.md#7-sources-and-expertise) owns the table.
+1. **List the subjects.** Name the sections you are about to write, for each document and each software type in scope. When the project has a stack, chosen in this work or already in the repository, add it as a subject too: its language, framework, database and platform.
+2. **Search the skills this session lists.** Read the descriptions of the skills the client shows in this session, whatever they are named and whichever package they come from, and pick those whose description covers each subject. A design-specification section on accessibility looks for interface or accessibility expertise; an SDD deployment view looks for the platform in use; a backend on a given framework looks for that framework by name. Search by the subject in plain words, not by a fixed category list.
+3. **Show the result before writing.** Give a short list: each subject, the skills found for it, or "none found".
+
+    ```text
+    Expertise search: design for M1 (frontend, backend)
+    - Design spec, layout and accessibility: <interface design skill>, <accessibility skill>, loaded
+    - API specification: <API design skill>, loaded
+    - Data model: <the database's skill>, loaded
+    - Deployment view: none found; the platform's official documentation
+    ```
+
+4. **Load what applies.** Read each matching skill, check that it fits the project and the request, and carry its conclusions into the section. A skill found and not loaded needs a reason in the list.
+5. **Without a matching skill, research.** Use current primary sources: the standard, the official documentation of the technology in use, or the project's own accepted decisions. The [research](../../research/SKILL.md) method covers source quality.
+6. **Record it.** Every document ends with `## Sources and expertise`, a table with one row per section naming the skill or source consulted, or "not applicable" and why. A one-line "expertise consulted" note is not the table. The rows include the skills delegates loaded for the work behind a section, which their returns name. The [quality bar](../../artifacts/references/quality-bar.md#7-sources-and-expertise) owns the table, and a document without it is not done: the activity's completion check fails.
+
+Say "none found" or "none installed" only after reading this session's skill list for that subject. Skills from every installed package count, not only this one. A delegate that writes code or a document runs the same search in its own context: the brief names the subjects and the skills the coordinator found, and the delegate checks its own list as well.
 
 Never skip a section silently. A section the activity writes from general knowledge alone still gets a row that says so, which tells the reader where to look for depth. Keep the search to this run: do not write the skills you found into `AGENTS.md`, `CLAUDE.md` or other project instruction files, because the installed set changes and the descriptions already do the selection.
 
