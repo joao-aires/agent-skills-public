@@ -91,7 +91,7 @@ Read [quality attributes](quality-attributes.md) to select only the dimensions t
 - **Reliability and continuity.** Failure domains, RTO/RPO, dependency order, strategy and failover authority; read [reliability](reliability.md) and [disaster recovery](reliability-disaster-recovery.md).
 - **Performance.** Structural choices such as synchronous fan-out, data locality, region placement and isolation; the latency budget and tail detail belong to [performance](performance.md) and [capacity planning](capacity-planning.md).
 - **Security and privacy.** Trust boundaries, authority placement, data classes and provider exposure; read [security](security.md).
-- **Cost.** Structural cost drivers, fixed versus variable shape, attribution and exit cost; read [cost planning](cost-planning.md).
+- **Cost.** Structural cost drivers, fixed versus variable shape, attribution and exit cost; read [cost planning](cost.md).
 - **Maintainability and operability.** Whether the structure can be changed, diagnosed and operated by its owners; read [maintainability](maintainability.md).
 - **Observability.** Whether the structure can produce the outcome signals its operation depends on; read [observability and monitoring](observability-and-monitoring.md).
 

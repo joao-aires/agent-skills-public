@@ -1,6 +1,6 @@
 # Event contract checklist
 
-Use this when reviewing a proposed or changed event with its producer and at least one real consumer. It is a set of decisions to resolve, not a document template. Record the result in the existing design proposal/ECR, schema or AsyncAPI file; do not create a second contract of record.
+Use this when reviewing a proposed or changed event with its producer and at least one real consumer. It is a set of decisions to resolve, not a document template. Record the result in the project's existing design or change record, schema or AsyncAPI file; do not create a second contract of record.
 
 ## Meaning and ownership
 

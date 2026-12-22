@@ -1,8 +1,9 @@
 ---
 name: testing-journey
 description: >-
-  User-journey tests across web, desktop, mobile and extensions: define, automate and explore.
-  Use when testing or reviewing a change to what a user does, or a journey check fails.
+  User-journey and end-to-end (E2E) tests, with drivers such as Playwright or Cypress, for web,
+  desktop, mobile and extensions: define, automate and explore. Use when testing or reviewing a
+  change to what a user does, or a journey check fails.
 metadata:
   kind: method
   domain: frontend

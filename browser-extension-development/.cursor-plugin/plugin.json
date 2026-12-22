@@ -1,6 +1,6 @@
 {
   "name": "browser-extension-development",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Chrome Manifest V3 architecture, permissions, extension UI, runtime testing and store delivery; preserve accepted frameworks and design.",
   "skills": "./skills/"
 }

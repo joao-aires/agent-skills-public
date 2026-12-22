@@ -1,6 +1,6 @@
 {
   "name": "backend-python-development",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Python, FastAPI, SQLAlchemy, Alembic, persistence and Python automation implementation.",
   "author": {
     "name": "João Aires"

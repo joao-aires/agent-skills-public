@@ -1,8 +1,9 @@
 ---
 name: tooling-conventions
 description: >-
-  Selected repository tools: GitHub Actions, Docker and Compose, linters, telemetry backends and
-  web test drivers. Use when one of these is configured or fixed.
+  Configuration of selected repository tools: GitHub Actions workflow files, Dockerfiles and
+  Compose, linters, telemetry backends and web test drivers. Use when one of these is written,
+  configured or fixed.
 user-invocable: false
 metadata:
   kind: method

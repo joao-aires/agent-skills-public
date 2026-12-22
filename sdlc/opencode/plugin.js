@@ -38,7 +38,7 @@ const switchedOn = (dir) => {
   for (;;) {
     const file = path.join(d, '.conditor.md');
     try {
-      if (fs.statSync(file).isFile()) return !/^\s*process:\s*off/im.test(fs.readFileSync(file, 'utf8'));
+      if (fs.statSync(file).isFile()) return !/^[ \t]*process:[ \t]*off[ \t]*\r?$/im.test(fs.readFileSync(file, 'utf8'));
     } catch { /* no marker here */ }
     const up = path.dirname(d);
     if (up === d) return false;
@@ -46,6 +46,15 @@ const switchedOn = (dir) => {
   }
 };
 const isBlock = (tag) => (p) => p && p.type === 'text' && typeof p.text === 'string' && p.text.startsWith(`<${tag}>`);
+// A V1 text part of our own: a copy of `ref` would reuse its id and any file fields.
+const part = (ref, tag, body) => ({
+  id: `${ref.id || 'prt'}_${tag}`, sessionID: ref.sessionID, messageID: ref.messageID, type: 'text', text: body,
+});
+// A V2 message may carry its text as a plain string; make it a list so a block can be added.
+const listed = (message) => {
+  if (message && typeof message.content === 'string') message.content = [{ type: 'text', text: message.content }];
+  return message;
+};
 const has = (parts, tag) => (parts || []).some(isBlock(tag));
 // The session or dormant block goes once at the start; the short turn reminder goes on
 // the latest user message of each request, which the host does not store.
@@ -77,11 +86,11 @@ export const ConditorPlugin = async ({ client, directory } = {}) => ({
     if (!first || !first.parts?.length) return;
     if (client && await isChild((id) => client.session.get({ path: { id } }), first.info.sessionID)) return;
     if (on) first.parts = first.parts.filter((p) => !isBlock(DORMANT)(p));
-    if (!has(first.parts, tag)) first.parts.unshift({ ...first.parts[0], type: 'text', text: body });
+    if (!has(first.parts, tag)) first.parts.unshift(part(first.parts[0], tag, body));
     const users = output.messages.filter((m) => m.info?.role === 'user');
     const last = users[users.length - 1];
     if (turn && last && last !== first && last.parts?.length && !has(last.parts, TURN)) {
-      last.parts.push({ ...last.parts[last.parts.length - 1], type: 'text', text: turn });
+      last.parts.push(part(last.parts[last.parts.length - 1], TURN, turn));
     }
   },
 });
@@ -93,14 +102,14 @@ async function setup(ctx) {
     try {
       const { on, tag, body, turn } = plan(ctx.directory);
       if (disabled() || !body || !event.messages?.length) return;
-      const first = event.messages.find((m) => m.role === 'user');
+      const first = listed(event.messages.find((m) => m.role === 'user'));
       if (await isChild(ctx.session.get ? (id) => ctx.session.get({ sessionID: id }) : null, event.sessionID)) return;
       if (on && first && Array.isArray(first.content)) first.content = first.content.filter((p) => !isBlock(DORMANT)(p));
       if (first && has(first.content, tag)) { /* already carries the block */ }
       else if (first && Array.isArray(first.content)) first.content.unshift({ type: 'text', text: body });
       else event.messages.push({ role: 'user', content: [{ type: 'text', text: body }] });
       const users = event.messages.filter((m) => m.role === 'user');
-      const last = users[users.length - 1];
+      const last = listed(users[users.length - 1]);
       if (turn && last && last !== first && Array.isArray(last.content) && !has(last.content, TURN)) {
         last.content.push({ type: 'text', text: turn });
       }

@@ -1,6 +1,6 @@
 {
   "name": "development-tooling",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Selected Bash, CLI design, provider-neutral CI/CD pipeline design, browser/load testing, container/registry, diagnostics and supply-chain tooling.",
   "author": {
     "name": "João Aires"

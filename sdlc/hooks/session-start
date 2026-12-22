@@ -17,7 +17,7 @@ switched_on() {
   d=$(pwd -P)
   while :; do
     if [ -f "$d/.conditor.md" ]; then
-      ! grep -Eiq '^[[:space:]]*process:[[:space:]]*off' "$d/.conditor.md"
+      ! grep -Eiq '^[[:space:]]*process:[[:space:]]*off[[:space:]]*$' "$d/.conditor.md"
       return
     fi
     [ "$d" = / ] && return 1
@@ -25,16 +25,22 @@ switched_on() {
   done
 }
 
+# An empty file per session that has had the session block. Claude Code passes the
+# session id on stdin; without an id, nothing is recorded.
+sent=
+session=$([ -t 0 ] || sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_-]*\)".*/\1/p' 2>/dev/null | head -n 1)
+[ -n "$session" ] && sent="${TMPDIR:-/tmp}/conditor-sessions-$(id -u)/$session"
+record() { [ -n "$sent" ] && mkdir -p "$(dirname "$sent")" 2>/dev/null && : 2>/dev/null >"$sent"; }
+
 if switched_on; then
   tag=conditor-session
   if [ "${1:-}" = turn ]; then
     tag=conditor-turn
-    # Claude Code passes the transcript path on stdin. A session that started before
-    # /letsgo has not had the session block yet: send it once.
-    transcript=$([ -t 0 ] || sed -n 's/.*"transcript_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' 2>/dev/null | head -n 1)
-    if [ -n "$transcript" ] && [ -r "$transcript" ] && ! grep -q '<conditor-session>' "$transcript"; then
-      tag=conditor-session
-    fi
+    # A session that started before /letsgo has not had the session block: send it once.
+    # If that cannot be recorded, keep the short reminder rather than resend it each turn.
+    [ -n "$sent" ] && [ ! -f "$sent" ] && record && tag=conditor-session
+  else
+    record
   fi
 else
   [ "${1:-}" = turn ] && exit 0

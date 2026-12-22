@@ -1,6 +1,6 @@
 {
   "name": "frontend-reactjs-development",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "React, Next.js, shadcn and Tailwind implementation guidance.",
   "skills": "./skills/"
 }

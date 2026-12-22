@@ -1,6 +1,6 @@
 {
   "name": "ai-langchain-development",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "LangChain and LangGraph implementation, dependencies and persistence.",
   "skills": "./skills/"
 }

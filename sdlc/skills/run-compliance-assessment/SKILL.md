@@ -26,10 +26,10 @@ When the assessment takes over, say so: name the regime and service boundary as 
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the regime in scope (such as GDPR, CCPA or SOC 2), the service's data flows and providers, and its security controls. Load what applies.
+- **First:** name the regime and the boundary in scope as the focus and the assessment you will write, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the regime in scope (such as GDPR, CCPA or SOC 2), the service's data flows and providers, and its security controls. Show the list and load what applies.
 - **Produces:** an [assurance assessment](../artifacts/references/types/assurance-assessment.md): applicability, scope, controls, evidence, gaps, disposition and owner.
 - **Stops at:** the assessment and what it does not claim. It is not certification, legal advice or an external submission.
-- **Next:** The `intake` skill for gaps that need engineering work; the `design` skill when a gap needs a protection designed.
+- **Next:** Load the `intake` skill for gaps that need engineering work; the `design` skill when a gap needs a protection designed.
 
 ## Establish applicability and scope
 

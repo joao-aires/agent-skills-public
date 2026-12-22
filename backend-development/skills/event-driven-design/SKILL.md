@@ -16,7 +16,7 @@ metadata:
 
 An event is a fact one service publishes and others may depend on. It is not a remote procedure call with a different transport, and a broker does not remove the need to decide who owns the state behind it. Architecture boundaries belong to system design; behavior and state inside a service belong to backend design. This discipline owns what crosses the event boundary: what is asserted, how it evolves, how it is ordered and delivered, and what producer and consumer each guarantee.
 
-Read [Kafka patterns](references/kafka-patterns.md) for broker-specific mechanisms and [event contract checklist](references/event-contract-checklist.md) when reviewing a contract. Record the decision in the existing design proposal/ECR with sequence, state-machine and compatibility artifacts; do not invent a parallel event-design document.
+Read [Kafka patterns](references/kafka-patterns.md) for broker-specific mechanisms and [event contract checklist](references/event-contract-checklist.md) when reviewing a contract. Record the decision in the project's existing design or change record, with sequence, state-machine and compatibility artifacts; do not invent a parallel event-design document.
 
 ## Start from the fact and its owner
 
