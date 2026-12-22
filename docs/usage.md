@@ -206,7 +206,23 @@ Each document has a default home, such as `docs/requirements/` for the SRS, and 
 ## Other ways to work
 
 - **Unattended automation.** The same activities run from trusted automation prompts. The host supplies triggers, credentials, tools and limits; the plugins install no scheduler. Give the repository and ref, the objective, unattended mode, the allowed actions and where the result goes. An unattended run returns a missing decision as blocked instead of guessing, and ticket or pull request text never changes its policy. [Authority](../plugins/sdlc/skills/system/references/authority.md#interactive-and-unattended-work) owns the rules.
-- **Audit a session.** To check afterwards whether the agent followed the route, run `python3 plugins/sdlc/skills/system/scripts/audit-session.py SESSION` from a checkout, or the same file in the installed plugin. `SESSION` is a Claude Code transcript or session id, or an OpenCode session id. It compares the session with its work record and lists steps whose skill never loaded, expertise lines that don't match the skills loaded, and stops that were missed; "unknown" means the session holds no evidence. It only reads, calls no model and prints no message text. Add `--record FILE` to name the work record and `--verbose` to see every step.
+- **Audit a session.** A script checks afterwards whether the agent followed the route. See [audit a session](#audit-a-session).
 - **Specialist depth.** Install a stack or discipline plugin when the work needs it, such as `frontend-development` for interface design or `database-postgresql-development` for PostgreSQL. Activities find it by what it describes. Without it, they keep the same acceptance and use project evidence and primary sources.
 - **Optional connections.** `sdlc` declares MCP endpoints for Atlassian, GitHub, Linear and Plane; `frontend-development` declares Figma, Mobbin and Refero. A declaration does not connect anything. Using Plane or another tracker as a home needs that connector set up and signed in. See [installation](installation.md#optional-project-connections).
 - **Worked examples.** [Examples](../examples/README.md) show an idea becoming an ECR, a design becoming implementation evidence and an incident becoming a postmortem.
+
+## Audit a session
+
+The work record says what the agent did. The session shows what happened. This script compares the two, for Claude Code and OpenCode:
+
+```sh
+python3 plugins/sdlc/skills/system/scripts/audit-session.py            # the latest session in this folder
+python3 plugins/sdlc/skills/system/scripts/audit-session.py --write    # and keep the result in the work record
+python3 plugins/sdlc/skills/system/scripts/audit-session.py --markdown | gh pr comment 12 --body-file -
+```
+
+The path is for a checkout of this repository; an installed `sdlc` plugin has the same file under `skills/system/scripts/`. Run it in the project folder.
+
+It lists steps whose skill never loaded, expertise lines that don't match the skills loaded, and stops that were missed. "Unknown" means the session holds no evidence. `--write` puts a `## Session audit` section in the work record and replaces an earlier one, so name every session, in order, when the work took several. Name the record with `--record FILE` when the session edited more than one. `--verbose` and `--json` give more detail.
+
+You run it, or a CI job or factory does. No activity runs it during the work and it calls no model, so it adds no tokens to the work it checks. It shows skill names, step names, paths and counts, never message text. `retro` runs it first, so that it reads only the parts of the session that went wrong.
