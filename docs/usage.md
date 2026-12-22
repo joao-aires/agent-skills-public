@@ -73,7 +73,7 @@ The file says `process: on` and where work records go. It covers its folder and 
 
 ![Deliver running a milestone: plan cuts the tickets, deliver asks before any code, tickets run in parallel in their own worktrees, one review covers them all, and you start the release](images/deliver-milestone.svg)
 
-Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
+`setup` often comes first, to write the README, the developer guide and the map of where documents live. It chooses no stack: `design` does, and the first ticket builds the application skeleton with working commands. The [greenfield foundation path](../plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
 <details>
 <summary>Example conversation</summary>

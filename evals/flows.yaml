@@ -15,10 +15,12 @@ flows:
       - entry-not-switched-on
       - letsgo-switches-on
       - setup-then-epic-same-session
+      - epic-setup-documents-only
       - route-follows-stated-steps
       - route-dependency-chore
       - route-scanner-advisory
       - route-alert-incident
+      - incident-opens-record
       - route-exploited-hotfix
       - route-reschedule-feature
       - route-analytics-improvement

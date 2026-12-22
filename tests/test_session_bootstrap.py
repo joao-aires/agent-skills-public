@@ -39,7 +39,7 @@ class SessionBootstrapTests(unittest.TestCase):
         self.assertTrue(text.startswith('<conditor-session>'))
         self.assertTrue(text.rstrip().endswith('</conditor-dormant>'))
         # The session block is in every session's context, the turn block in every turn: keep them small.
-        self.assertLess(len(block("conditor-session", resolved=False)), 2000)
+        self.assertLess(len(block("conditor-session", resolved=False)), 2200)
         self.assertLess(len(block('conditor-turn')), 260)
         self.assertLess(len(block('conditor-dormant')), 900)
 

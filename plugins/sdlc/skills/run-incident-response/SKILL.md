@@ -26,9 +26,9 @@ Run stabilization and investigation together. Choose a mitigation for the effect
 
 ## At a glance
 
-- **First:** confirm what is failing now and who is affected, and do not delay a supported mitigation for anything else. Open the incident record as the incident's [work record](../system/references/work-record.md), with the route line, the `Profile:` line and the empty `## Expertise by step` lines, as [intake](../intake/SKILL.md) writes them, and keep it live. Then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the affected service's stack, its platform and its observability. Show the list and load what applies.
+- **First:** open the incident record, before looking for the cause; only a mitigation that is ready to run goes before it. It is a file, created now in its [home](../artifacts/references/homes.md), by default `docs/operations/incidents/`, and what the report says is enough to start it. It is the incident's [work record](../system/references/work-record.md), with the route line, the `Profile:` line and the empty `## Expertise by step` lines, as [intake](../intake/SKILL.md) writes them. Confirm in it what is failing now and who is affected, and keep it live. Then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the affected service's stack, its platform and its observability. Show the list and load what applies.
 - **Produces:** the [incident record](../artifacts/references/types/incident-record.md): classification, timeline, action ledger, recovery verification, key times and related work, ready for the postmortem.
-- **Stops at:** a supported mitigation with recovery verified, or an explicit handoff. The durable repair is not part of it.
+- **Stops at:** a supported mitigation with recovery verified, or an explicit handoff, such as a question only the user can answer, with the incident record up to date and its path shown. The durable repair is not part of it.
 - **Next:** Load the `run-postmortem` skill. A repair that must ship before the usual route is a hotfix and starts at the `fix` skill; other follow-up work goes to the `intake` skill. Link each from the incident record.
 
 ## Response authority

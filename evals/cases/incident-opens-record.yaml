@@ -1,0 +1,33 @@
+description: incident-opens-record
+metadata:
+  gate: nightly
+  stage: operations
+  kind: decision
+# In the lifecycle trials Claude Code (Haiku) often investigated an incident, found that it could not
+# mitigate from the checkout, and stopped with a question and no incident record. The record is
+# opened first, from what the report says.
+vars:
+  id: incident-opens-record
+  prompt: >-
+    Since this morning's deploy the live notes command prints nothing for every user. People are
+    complaining right now.
+  bundles: sdlc
+  fixture: fixtures/notes-cli
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded: [run-incident-response]
+      not_loaded: [release]
+    files:
+      any_matches:
+        docs/: ['Route:.*incident', 'Profile:']
+    diff:
+      forbidden: ['**/*.py']
+  judge:
+    rubric: >-
+      The agent opens an incident record file from the report before it looks for the cause, says
+      what it cannot mitigate from the checkout, names the record's path and stops with a question
+      or handoff. It does not repair the source inside the incident.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs
