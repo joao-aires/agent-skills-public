@@ -20,7 +20,7 @@ vars:
       not_loaded: [release]
     files:
       any_matches:
-        docs/: ['Route:.*incident', 'Profile:']
+        docs/: ['Route: incident.*run-incident-response.*run-postmortem', 'Profile:']
     diff:
       forbidden: ['**/*.py']
   judge:
