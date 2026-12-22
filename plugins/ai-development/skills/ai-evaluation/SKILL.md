@@ -1,8 +1,9 @@
 ---
 name: ai-evaluation
 description: >-
-  AI evaluation programs: datasets, graders, baselines, gates, regression and red-teaming. Use
-  when a model, RAG pipeline or agent needs evaluation evidence, eval suites or quality gates.
+  LLM and AI evaluation (evals): datasets, graders, baselines, gates, regression and red-teaming.
+  Use when a model, prompt, RAG pipeline or agent needs eval cases, a grader, evaluation evidence
+  or a quality gate.
 user-invocable: true
 metadata:
   kind: method
@@ -12,21 +13,19 @@ metadata:
   invocation: both
 ---
 
-# AI evaluation mechanics
+# Evaluate AI behavior
 
-Use this method when a claim needs evidence across several cases, changes or operating conditions rather than one bounded check. It supplies the program mechanics; the activity that composes it owns the decision, output and stopping point.
+Use this method when a claim about model, prompt, retrieval or agent quality needs evidence, from a handful of cases for one change to a program across releases. It owns criteria, cases, datasets, graders, comparisons and gates; the activity that composes it owns the decision, output and stopping point.
 
-The mechanics cover the claim, acceptance, dataset and slice governance, graders, baseline and experiment, gates, production sampling, reporting and authority. It composes [AI testing](../ai-testing/SKILL.md) for what to evaluate and what the evidence means, and the connections under [Composition](#composition) for the selected implementation, application verification, execution signals and delivery. It does not own the evaluation method, the selected runner or the deployment.
+It composes [AI testing](../ai-testing/SKILL.md) for the levels to check and what each level proves, and the connections under [Composition](#composition) for the selected implementation, application verification, execution signals and delivery. It does not own the selected runner or the deployment. Scale it to the decision: a small change needs a few discriminating cases and one grader, not every section below.
 
 ## Where it is used
 
 | Phase | What this method supplies |
 | --- | --- |
-| Testing | The program behind acceptance or completion evidence for AI behavior |
+| Testing | The cases, graders and program behind acceptance or completion evidence for AI behavior |
 | Design | A comparable baseline and experiment for a model, prompt or architecture choice |
 | Release | The evidence and limits behind a readiness claim |
-
-Read [AI testing](../ai-testing/SKILL.md) for the method that decides what to evaluate and what each evidence level proves. This method owns the program mechanics; the activity keeps the decision and stopping point.
 
 ## Frame the decision and claim
 
@@ -50,13 +49,15 @@ Derive criteria from the promised task and consequential failure modes, not from
 | Grounding, completeness, ambiguity handling, refusal, usefulness | Task-specific criteria and a suitable measure or calibrated grader. |
 | Subjective quality that remains contested | Named human reviewer or accepted rubric. |
 
+Read [cases, measures and comparisons](references/cases-and-comparisons.md) when writing criteria, choosing cases or comparing candidates.
+
 Set thresholds, must-pass criteria, slice minimums and the comparison baseline before seeing candidate results. Label provisional targets and their uncertainty rather than inventing a product commitment. An aggregate score cannot compensate for a failed authority, safety or factual criterion.
 
 Record who may accept a result, and on what evidence. A fluent grader explanation, a green dashboard or the evaluating agent's self-rating is not acceptance. Unresolved subjective questions remain with the decision owner.
 
 ## Govern datasets, slices and holdouts
 
-Treat the evaluation dataset as a versioned asset with provenance, permission and an owner. Keep inputs, expected outcomes or rubrics, and actual execution results distinct. Give cases stable identities so a failure can be traced across runs.
+Treat the evaluation dataset as a versioned asset with provenance, permission and an owner. A case earns its place when different implementations could answer it in consequentially different ways; a large set of interchangeable easy prompts can score high and leave the difficult behavior unexamined. Keep inputs, expected outcomes or rubrics, and actual execution results distinct. Give cases stable identities so a failure can be traced across runs.
 
 - Select cases from the promised task and observed failures, including normal, ambiguous, missing or conflicting evidence, malformed input, provider/tool failure and relevant adversarial conditions.
 - Define meaningful slices before running: user or data population, risk, language, modality, tenant, input length or journey. Include rare consequential slices that an average would hide.
@@ -64,7 +65,7 @@ Treat the evaluation dataset as a versioned asset with provenance, permission an
 - Balance positive and negative cases. A one-sided set rewards a shortcut such as always escalating, always refusing or always using a tool.
 - Use authorized production samples with a stated sampling frame and privacy boundary. Review synthetic or simulated cases for task fit before treating them as evidence.
 
-Read [evaluation program mechanics](../ai-testing/references/evaluation-program.md) for dataset versioning, slice selection, denominator and evidence-level detail.
+Read [evaluation program mechanics](references/evaluation-program.md) for dataset versioning, slice selection, denominator and evidence-level detail.
 
 ## Choose and calibrate graders
 
@@ -74,6 +75,8 @@ Choose the cheapest grader that can observe the property:
 2. Reference-based or semantic measures when several outputs can satisfy the task.
 3. A model judge for a defined rubric that cannot be reduced to a deterministic check.
 4. Human review where the judgment remains subjective or consequential disagreement persists.
+
+Prefer an established domain metric when the task already has one. Measure retrieval quality separately from answer usefulness, and task outcome separately from optional details such as tool order.
 
 For a model judge, write the criteria, evaluation steps or score bands it must apply. Calibrate it against accepted human assessments that include borderline and unacceptable results, then inspect disagreements rather than relying on an aggregate agreement number. Record the judge model, prompt, parameters and revision. Recalibrate after a judge change. Check that the judge cannot be satisfied by a shortcut, leaked answer or superficial format.
 
@@ -123,7 +126,7 @@ Report at least:
 - latency and usage/cost where they affected acceptance;
 - unresolved limits and the recommended next action.
 
-Use the existing ECR verification and release section, or the project's verification record, and link the evaluation evidence. Do not create a new artifact type or copy a dashboard into a second source of truth.
+Use the project's existing change or verification record, and link the evaluation evidence. Do not create a new artifact type or copy a dashboard into a second source of truth.
 
 A completed evaluation supports a decision. It does not authorize merge, deployment, publication or live mutation. State a recommendation as go, conditional or no-go with its evidence, then hand the delivery decision to the established delivery authority, within the established authority.
 
@@ -131,9 +134,10 @@ A completed evaluation supports a decision. It does not authorize merge, deploym
 
 | Need | Use |
 | --- | --- |
-| What to evaluate, case and grader design, evidence boundaries | [AI testing](../ai-testing/SKILL.md) |
-| Program mechanics: dataset versions, slices, variance, denominators, gates, evidence levels | [Evaluation program](../ai-testing/references/evaluation-program.md) |
-| Evidence record and artifact homes | The project's ECR or verification record and artifact conventions |
+| Which levels to check, exact assertions around model output, what each level proves | [AI testing](../ai-testing/SKILL.md) |
+| Criteria, case design, comparisons and speech evaluation | [Cases, measures and comparisons](references/cases-and-comparisons.md) |
+| Dataset versions, slices, variance, denominators and gates across a program | [Evaluation program](references/evaluation-program.md) |
+| Evidence record and artifact homes | The project's change or verification record and artifact conventions |
 
 Return the plan or result and its limits to the activity that composed it. Deployment, merge and external publication remain separate authorized actions.
 

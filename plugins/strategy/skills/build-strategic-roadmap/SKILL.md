@@ -23,7 +23,7 @@ Use [business strategy](../business-strategy/SKILL.md) as the logic owner. Apply
 - **First:** Confirm the strategy is accepted and frame the period and decision owner; if the strategy is contested, return to `set-strategy`.
 - **Produces:** A strategic roadmap: outcomes, initiative portfolio, exclusions, capacity, cadence and decision rights.
 - **Stops at:** The roadmap. It does not produce a product roadmap, PRD, release plan or delivery commitment.
-- **Next:** `plan-go-to-market`, `validate-idea` or `review-strategy`; send each accepted bet to `intake` as an epic.
+- **Next:** `plan-go-to-market`, `validate-idea` or `review-strategy`; hand each accepted bet to the delivery process as an epic.
 
 ## Own the request
 

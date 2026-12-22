@@ -1,8 +1,9 @@
 ---
 name: infra-delivery
 description: >-
-  Infrastructure as code and GitOps (Argo CD, Flux): repository structure, promotion, policy,
-  drift and recovery. Use when infrastructure is defined in code or live state drifts.
+  Infrastructure as code (Terraform, OpenTofu, Pulumi) and GitOps (Argo CD, Flux): repository
+  structure, promotion of infrastructure changes, policy, drift and recovery. Use when
+  infrastructure is defined in code or live state drifts.
 metadata:
   kind: method
   domain: platform

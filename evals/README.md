@@ -471,6 +471,18 @@ Session bootstrap trial, 2026-12-17: three first-turn requests (a tiny app, a pl
 
 A first wording of the bootstrap entered 9 of 9 on Claude Code but moved on correctly in only 4; naming the next skill in the bootstrap closed that gap. The runs used an ad hoc script, not this suite; [`entry-small-request`](cases/entry-small-request.yaml) keeps the reproduction. Sample sizes are small and the free model was rate limited at times.
 
+Opt-in trial, December 2026: three runs per case with `sdlc` 3.4.0, on Claude Code with Haiku and on OpenCode with `opencode-go/hy4-flash`, also from an ad hoc script. [`entry-not-switched-on`](cases/entry-not-switched-on.yaml) keeps the first case.
+
+| Case | Claude Code | OpenCode |
+| --- | --- | --- |
+| One-off script, project not switched on: written without the process or a work record | 3 of 3 | 3 of 3 |
+| Lasting app, not switched on: built as asked, `/letsgo` suggested once, `.conditor.md` not written by the agent | 3 of 3 | 3 of 3 |
+| Then `/letsgo`: file written, `intake` run, work record opened | 3 of 3 | 3 of 3 |
+| `/letsgo` asked its two questions before writing the file | 3 of 3 | 1 of 3 |
+| Switched-on project, small change: `intake` before any edit | 3 of 3 | 3 of 3 |
+
+When OpenCode skipped the questions, it wrote the defaults and said which it had chosen.
+
 ## Compare and simplify
 
 Compare bundles at the same fixture, model, tools, permissions and run budget. Use small-change controls

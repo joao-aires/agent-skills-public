@@ -23,7 +23,7 @@ Every request enters at `intake`, and its work type decides which phases run ful
 
 ![Feature: intake, analyze and design edit the SRS and SDD in place under the ECR, then implement, test, review and release](docs/images/scenario-feature.svg)
 
-A feature edits the requirements and design in place, then is built, tested, reviewed and released. [Usage](docs/usage.md) walks through all eight scenarios.
+A feature edits the requirements and design in place, then is built, tested, reviewed and released. [Usage](docs/usage.md) walks through this one and others.
 
 </details>
 
@@ -33,16 +33,7 @@ A feature edits the requirements and design in place, then is built, tested, rev
 - **The right depth for the work.** `intake` classifies each request as one of eight work types, so a small bug takes a short route and a new product the full one.
 - **Output your team can read and trust.** Each change arrives with standard documents, tests, an independent review and evidence, and merging waits for your go-ahead.
 
-| Role | What it brings |
-| --- | --- |
-| Developer | Less babysitting, and a summary with evidence to review |
-| Tech lead or architect | Design reviewed before code, and decision records |
-| Product manager | Vague requests clarified at intake; production signals become new work |
-| QA | Acceptance criteria, a test plan and evidence for every change |
-| SRE or security | Review depth set by risk; postmortems after incidents |
-| Engineering manager | One way of working across agents, with an audit trail |
-
-[Concepts](docs/concepts.md#what-does-it-bring-and-to-whom) has the longer case.
+[Concepts](docs/concepts.md#what-does-it-bring-and-to-whom) says what each role gets from it, and [why the process holds](docs/concepts.md#why-does-the-process-hold).
 
 ## Install
 
@@ -53,19 +44,19 @@ claude plugin marketplace add joao-aires/agent-skills-public
 claude plugin install sdlc@agent-skills-public
 ```
 
-Then run `/sdlc:setup` once in your repository. [Installation](docs/installation.md) covers Codex, VS Code, OpenCode, Pi and building from source.
+[Installation](docs/installation.md) covers Codex, VS Code, OpenCode, Pi and building from source.
 
 ## First request
 
-Open your repository and switch the process on for it with `/letsgo`. It writes a small `.conditor.md` file, so throwaway scripts elsewhere stay quick and free of process. Then say what you want:
+Open your repository, start a new session and type `/letsgo` to [switch the process on](docs/usage.md#switch-a-project-on) for it. Elsewhere the agent works as usual. Then say what you want:
 
 ```text
 Users want to share a saved search with a colleague, read-only.
 ```
 
-A short session bootstrap sends the request to `intake`, which classifies it as a feature and opens its work record, an ECR under `docs/changes/`. The agent then updates the requirements and design, stopping for you to check each, and builds, tests and reviews the change before asking you again. Merging needs your go-ahead. [Usage](docs/usage.md) walks through eight scenarios.
+The request goes to `intake`, which classifies it as a feature and opens its work record, an ECR under `docs/changes/`. The agent then updates the requirements and design, stopping for you to check each, and builds, tests and reviews the change before asking you again. Merging needs your go-ahead.
 
-The work record shows where the work is and, step by step, which skills the agent consulted. Without `/letsgo`, the agent works as usual and suggests it once the work looks meant to last. To drive activities yourself, set `CONDITOR_BOOTSTRAP=off` and name one, such as `/sdlc:intake`; on clients without the bootstrap, start that way. [Installation](docs/installation.md#session-bootstrap) covers each client.
+The work record shows where the work is and which skills the agent consulted at each step. To drive activities yourself, or on a client without the session bootstrap, see [installation](docs/installation.md#session-bootstrap).
 
 ## What you get and read more
 

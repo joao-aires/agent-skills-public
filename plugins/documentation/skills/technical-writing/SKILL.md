@@ -1,9 +1,9 @@
 ---
 name: technical-writing
 description: >-
-  Technical writing: reader fit, structure, examples and presentation for PRDs, requirements,
-  design records and ADRs, change records, research reports, guides and runbooks. Use when a
-  document is drafted, revised or made clearer.
+  Technical writing: reader fit, structure, examples and presentation for READMEs, tutorials,
+  PRDs, requirements, design records and ADRs, change records, research reports, guides and
+  runbooks. Use when a document is drafted, revised or made clearer.
 metadata:
   kind: method
   domain: documentation

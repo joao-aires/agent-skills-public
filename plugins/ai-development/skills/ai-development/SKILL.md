@@ -1,9 +1,9 @@
 ---
 name: ai-development
 description: >-
-  Provider-independent AI application development: model and tool workflows, context and
-  retrieval, MCP and agents. Use when a feature calls a model or agent, or prompts, tools or
-  retrieval need design or review.
+  Provider-independent LLM and AI application development: model and tool workflows, context,
+  retrieval (RAG), MCP and agents. Use when a feature calls a model or agent, or prompts, tools
+  or retrieval need design or review.
 metadata:
   kind: method
   domain: ai
@@ -122,7 +122,7 @@ Read [interaction contracts](references/interaction-protocols.md).
 
 ## Verify behavior and quality
 
-Use [AI testing](../ai-testing/SKILL.md) when defining or changing quality criteria, cases, evaluation levels or regression evidence. Keep deterministic authority/service checks, actual peer interoperability and live model quality distinct. Verify the boundaries the accepted task needs; a mock, attractive output or aggregate score does not establish a working user journey. Missing execution access remains an explicit evidence gap.
+Use [AI evaluation](../ai-evaluation/SKILL.md) when defining or changing quality criteria, cases, graders or regression evidence, and [AI testing](../ai-testing/SKILL.md) for the levels to check. Keep deterministic authority/service checks, actual peer interoperability and live model quality distinct. Verify the boundaries the accepted task needs; a mock, attractive output or aggregate score does not establish a working user journey. Missing execution access remains an explicit evidence gap.
 
 ## Deliver, observe and improve
 

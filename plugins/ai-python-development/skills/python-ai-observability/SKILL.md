@@ -1,8 +1,9 @@
 ---
 name: python-ai-observability
 description: >-
-  OpenTelemetry tracing and metrics for Python AI tasks, tools and retrieval, with usage,
-  latency and privacy settings. Use when an agent's actions or cost must be seen in telemetry.
+  OpenTelemetry (OTel) tracing and metrics for Python LLM and AI tasks, tools and retrieval, with
+  usage, latency and privacy settings. Use when an agent's actions or cost must be seen in
+  telemetry.
 user-invocable: false
 metadata:
   kind: method

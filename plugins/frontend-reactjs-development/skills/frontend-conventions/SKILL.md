@@ -1,8 +1,9 @@
 ---
 name: frontend-conventions
 description: >-
-  React and Next.js interfaces with the selected component system and styling: navigation, forms
-  and frontend architecture. Use when a React or Next.js interface is built or reviewed.
+  React and Next.js interfaces with Tailwind, shadcn or another selected component system:
+  navigation, forms and frontend architecture. Use when a React or Next.js interface is built or
+  reviewed.
 metadata:
   kind: method
   domain: frontend
