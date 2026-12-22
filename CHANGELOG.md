@@ -83,6 +83,12 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - **The three `visualization` skills are started only by the user**, in 0.2.0: `disable-model-invocation: true` now enforces the `invocation: user` label they already had. Type the skill's name to start one.
 - `business-strategy` in `strategy` 0.5.4 moves the six questions and the deep output shape into references read when needed, and drops from 533 to 308 lines.
 - Skills outside `sdlc` no longer name its `intake` activity or assume its ECR; they refer to the delivery process and the project's design or change record. Eight stack plugin READMEs follow the README template. Local skills drop the unused `version` metadata, and two operations skills state that users can invoke them.
+- **Consistency pass over the `sdlc` activities and references**, in `sdlc` 3.5.0.
+  - **One shape for the activities.** The `run-*` activities and `setup` open with the same *At a glance* items as the route activities: name the focus, search expertise, show the list. Their **Next** items name skills to load. Every activity that lacked one has a `## Stopping point` heading. `deliver` and `retro` gain an *At a glance* block.
+  - **Next steps match the route.** `setup` continues with the route's next step when `intake` put it on a route. `fix` suggests `/release` for a bug as well as a hotfix.
+  - **`intake`** splits its two longest steps into lists, says that it runs in folders switched on with `/letsgo` or when asked, and links the [risk-tier port](plugins/sdlc/skills/system/references/ports/README.md#risk-assessment) for examples and required evidence.
+  - **One owner per rule.** Overlapping references are merged; [migration](#sdlc-350) lists the files. `deliver` and the breakdown reference link [dispatch](plugins/sdlc/skills/system/references/dispatch.md) for tiers, isolation and merging. The table of what an activity defines moves to the [maintainer guide](docs/maintainer-reference.md#what-an-activity-defines).
+  - **Contradictions fixed.** The `work records:` line of `.conditor.md` sets the home of issue records only, unless it names others. `intake` makes every light check. Shared coordination uses the work record the route names, not always an ECR. Sequence-view links open the sequence guide.
 
 - The `system` references in `sdlc` 3.2.0 are reorganized so each concept lives in one file: the new [work record](plugins/sdlc/skills/system/references/work-record.md) and [proportion](plugins/sdlc/skills/system/references/proportion.md) references absorb six others, `plan` owns the [breakdown](plugins/sdlc/skills/plan/references/breakdown.md), the session bootstrap text sits with the hooks, and each port schema carries its examples. No rule changes; the [migration notes](#system-references-reorganized) map old files to new ones.
 - Light checks no longer load their activity: the step before them makes the check at its own stop. For a bug, `intake` names the violated requirement and checks the design impact, and `fix` reproduces it; for an improvement, `intake` states the quality goal; inside `deliver`, a ticket's `intake` confirms that its cited requirement IDs and design sections still hold. Routes still show the light steps as hollow stops. A spike's `analyze` is now a full step, since it gathers the evidence.
@@ -143,6 +149,16 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Bundle versions are bumped for every bundle whose packaged content changed: a major version for `sdlc` and a minor version for `frontend-development`, because skills were renamed or removed; a minor version for `strategy`; patch versions for `ai-development`, `ai-python-development`, `backend-development`, `backend-python-development`, `development-tooling`, `documentation`, `operations-platforms`, `saas-development` and `visualization`, whose references and READMEs follow the new names.
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
+### Fixed
+
+- Session bootstrap and skill search, in `sdlc` 3.4.1:
+  - Only a line that says exactly `process: off` switches a folder off; `process: office hours` no longer does.
+  - Claude Code records which sessions have had the session text (an empty file per session id under `$TMPDIR`) instead of searching the transcript, so a session that merely read the bootstrap file still gets the text after `/letsgo`.
+  - The OpenCode plugin gives the text it adds its own part id, and keeps a message sent as a plain string.
+  - The skill search matches whole words and their plurals, and the start of a word from four letters: `ui` no longer finds "build". It also reads files with Windows line ends and quoted names.
+- Evals: the OpenCode provider loads the session bootstrap plugin as an installation does, so its entry cases measure the installed behaviour; `CONDITOR_*` variables in the caller's shell no longer reach the agent; the new nightly case `letsgo-switches-on` covers the opt-in, and a `setup` prompt in the trigger matrix is now a near-miss for it.
+- Repository checks: a build fails on files no source accounts for and on a stale Cursor manifest; the session bootstrap may name only current skills; work-type validation fails, rather than passing, when the work-order schema lists no types; upstream errors name their source.
+
 ### Migration
 
 Renamed and removed skills ship without aliases. To upgrade an installation:
@@ -162,6 +178,21 @@ Start `architecture-diagramming`, `presentation-building` and `system-flow-explo
 #### ai-development 0.16.0
 
 `ai-testing/references/evaluation-program.md` moved to `ai-evaluation/references/`, and `ai-testing/references/evaluation-references.md` is split into `ai-testing/references/evidence-levels.md` and `ai-evaluation/references/cases-and-comparisons.md`.
+
+#### sdlc 3.5.0
+
+##### References merged
+
+Update saved links to these files. The skills and their commands are unchanged.
+
+| Removed | Now in |
+| --- | --- |
+| `run-postmortem/references/facilitation-guide.md` | `run-postmortem/references/facilitation.md` |
+| `run-postmortem/references/followup-guide.md` | `run-postmortem/references/followup.md` |
+| `software-architecture/references/cost-planning.md` | `software-architecture/references/cost.md` |
+| `software-security/references/patterns-and-selection.md` | `software-security/references/identity-and-access.md` |
+| `software-security/references/sources.md` | [Identity and access sources](docs/maintainers/sources.md#identity-and-access-sources) |
+| `artifacts/references/storage/filesystem.md` | `artifacts/references/storage/coordination.md` |
 
 #### sdlc 3.4.0
 

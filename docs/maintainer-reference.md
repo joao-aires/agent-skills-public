@@ -85,6 +85,24 @@ Native controls are separate. `user-invocable: false` hides a slash command but 
 
 Moving a skill to another plugin changes its pack. Update local links, `agent-depot.json` and lock destinations for acquired skills, package counts, migration notes and the generated inventory with it.
 
+## What an activity defines
+
+Each activity skill answers these questions. The [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) gives the short answers for each one, and its [At a glance block](../plugins/sdlc/skills/system/references/transitions.md#at-a-glance-each-activitys-entry-and-exit) states the entry, output, stop and next step.
+
+| Field | Question |
+| --- | --- |
+| Identity | What activity is this? |
+| Intent | What outcome does the requester want? |
+| Entry conditions | What must be known or decided before it starts? |
+| Output | What does the requester have afterward? |
+| Stopping point | Where does this activity deliberately stop? |
+| Authority | What may it read, write, publish, merge or deploy? |
+| Artifacts | Which artifact types does it produce or consume? |
+| Supporting methods | Which disciplines may deepen the work? |
+| Evidence | What shows the activity is complete? |
+| Transitions | What can follow, and what must not be silently invoked? |
+| Invocation | User-facing, agent-support or explicit-only? |
+
 ## Naming and invocation
 
 Use lowercase kebab-case: short activities for tasks (`analyze`, `test`, `review`) and recognizable disciplines for support (`interface-design`, `performance-testing`). Preserve upstream names and established operations terminology. Rename folders, frontmatter and maintained references together, and record the old name in the [changelog migration notes](../CHANGELOG.md#migration) and in `scripts/retired-skill-names.txt`, which `check_collection.py` uses to flag the old name in maintained documents and diagrams, without a duplicate alias. Some support skills set `user-invocable: false` to keep the command surface small; `product-direction`, `interface-design`, `backend-design`, `ux-writing` and `usability-research` stay directly selectable, with the same body for people and agents.

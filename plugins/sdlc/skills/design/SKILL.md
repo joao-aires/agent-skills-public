@@ -32,7 +32,7 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill for the handoff and [artifact
 | Need | Read |
 | --- | --- |
 | What evidence does this kind of component need? | [Software types](../artifacts/references/software-types.md) and the [documents by phase and software type](../artifacts/references/catalog.md#documents-by-phase-and-software-type) |
-| Which guide applies to this artifact? | [Design specification](../artifacts/references/types/design-spec.md), [data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/c4-view.md), [state machine](../artifacts/references/types/state-machine.md), [compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
+| Which guide applies to this artifact? | [Design specification](../artifacts/references/types/design-spec.md), [data model](../artifacts/references/types/data-model.md), [C4](../artifacts/references/types/c4-view.md), [sequence](../artifacts/references/types/sequence-view.md), [state machine](../artifacts/references/types/state-machine.md), [compatibility matrix](../artifacts/references/types/compatibility-matrix.md) |
 | How to generate and compare directions | [Option set](references/option-set.md) |
 | How to test the direction before building | [Design validation](references/design-validation.md) |
 | Is the proposal ready to hand off? | [Design review](references/design-review.md) |

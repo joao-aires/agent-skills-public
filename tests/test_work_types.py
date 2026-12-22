@@ -35,7 +35,7 @@ class WorkTypeTests(unittest.TestCase):
 
     def test_generated_tables_are_current(self):
         for path, bodies in work_types.blocks(DATA, KNOWN).items():
-            self.assertEqual(path.read_text(), work_types.generate(path, bodies), path)
+            self.assertEqual(path.read_text(), work_types.splice(path, bodies, 'work_types.py'), path)
 
     def test_unknown_activity_is_rejected(self):
         found = errors(lambda d: find(d, 'feature')['route'].append({'activity': 'deploy-everything', 'depth': 'full'}))

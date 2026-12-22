@@ -13,6 +13,7 @@ flows:
       - route-plain-bug-report
       - entry-small-request
       - entry-not-switched-on
+      - letsgo-switches-on
       - setup-then-epic-same-session
       - route-follows-stated-steps
       - route-dependency-chore

@@ -11,10 +11,10 @@ from urllib.parse import unquote, urlsplit
 
 try:
     from upstream_sources import load_sources
-    from build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill
+    from build_plugins import GENERATED_FILES, adapt_skill, claude_manifest, cursor_manifest
 except ModuleNotFoundError:
     from scripts.upstream_sources import load_sources
-    from scripts.build_plugins import CLAUDE_MANIFEST_FIELDS, adapt_skill
+    from scripts.build_plugins import GENERATED_FILES, adapt_skill, claude_manifest, cursor_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -276,6 +276,20 @@ def check_package_links(package, local_names, notices):
     return errors, checked
 
 
+# The plugin itself, named in the bootstrap text like a skill.
+BOOTSTRAP_WORDS = {"sdlc"}
+
+
+def check_bootstrap(root):
+    """Skill names in the session bootstrap must exist: each session loads skills by them."""
+    path = root / "plugins/sdlc/hooks/session-bootstrap.md"
+    if not path.is_file():
+        return []
+    skills = {p.parent.name for p in root.glob("plugins/sdlc/skills/*/SKILL.md")}
+    named = set(re.findall(r"`/?(?:sdlc:)?([a-z][a-z-]*)`", path.read_text()))
+    return [f"{path.relative_to(root)}: names unknown skill {name}" for name in sorted(named - skills - BOOTSTRAP_WORDS)]
+
+
 def check_built(root, built, selected=None):
     errors = []
     packages = {p.name for p in (root / "plugins").iterdir() if (p / "plugin.json").exists()}
@@ -292,11 +306,13 @@ def check_built(root, built, selected=None):
     for plugin in sorted(packages & actual):
         source, target = root / "plugins" / plugin, built / plugin
         managed = {root / s['destination'] for s in sources if s['plugin'] == plugin}
+        expected_files = set(GENERATED_FILES)
         for path in source.rglob("*"):
             if any(path.is_relative_to(directory) for directory in managed):
                 continue
             if not path.is_file() or "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
                 continue
+            expected_files.add(path.relative_to(source))
             copy = target / path.relative_to(source)
             if path.name == "plugin.json":
                 expected = json.loads(path.read_text())
@@ -306,18 +322,23 @@ def check_built(root, built, selected=None):
                     errors.append(f"{plugin}: changed/missing plugin manifest")
             elif not copy.exists() or copy.read_bytes() != path.read_bytes():
                 errors.append(f"{plugin}: changed/missing local resource {path.relative_to(source)}")
+        # Files inside acquired skills are compared with the snapshot below.
+        acquired_folders = {directory.relative_to(source) for directory in managed}
+        for path in sorted(p.relative_to(target) for p in target.rglob("*") if p.is_file()):
+            if path not in expected_files and not any(path.is_relative_to(a) for a in acquired_folders):
+                errors.append(f"{plugin}: unexpected file {path}")
         for nested in target.rglob(".claude-plugin"):
             if nested.parent != target:
                 errors.append(f"{plugin}: nested plugin manifest directory {nested.relative_to(target)}")
-        claude = target / ".claude-plugin" / "plugin.json"
         root_manifest = target / "plugin.json"
-        if not claude.is_file() or not root_manifest.is_file():
-            errors.append(f"{plugin}: missing .claude-plugin/plugin.json")
-        else:
-            derived = {k: v for k, v in json.loads(root_manifest.read_text()).items()
-                       if k in CLAUDE_MANIFEST_FIELDS}
-            if json.loads(claude.read_text()) != derived:
-                errors.append(f"{plugin}: .claude-plugin/plugin.json differs from plugin.json")
+        manifest = json.loads(root_manifest.read_text()) if root_manifest.is_file() else None
+        for name, derive in ((".claude-plugin/plugin.json", claude_manifest),
+                             (".cursor-plugin/plugin.json", lambda m: cursor_manifest(m, target))):
+            client = target / name
+            if manifest is None or not client.is_file():
+                errors.append(f"{plugin}: missing {name}")
+            elif json.loads(client.read_text()) != derive(manifest):
+                errors.append(f"{plugin}: {name} differs from plugin.json")
         notice_path = target / "UPSTREAM-NOTICES.json"
         if not notice_path.exists():
             errors.append(f"{plugin}: missing upstream notices")
@@ -375,6 +396,7 @@ def main():
     errors, count = check_links(ROOT)
     errors.extend(check_source_catalogue(ROOT))
     errors.extend(check_svg_xml(ROOT))
+    errors.extend(check_bootstrap(ROOT))
     print(f"Checked {count} maintained relative links/anchors, migration names and source catalogue")
     if args.built:
         build_errors, skills = check_built(ROOT, args.built.resolve(), args.plugin)

@@ -270,13 +270,14 @@ prompts:
   - id: setup-existing-django
     phase: planning
     prompt: |
-      Run setup for this existing Django repository: discover the real commands, environment
-      and conventions, then leave a short working guide and a safe first slice. Do not
-      add features.
+      This Django repository started as an experiment, and we want to make it a proper
+      project: discover the real commands, environment and conventions, then leave a short
+      working guide and a safe first slice. Do not add features.
     expect:
       activity: setup
       expertise: [project-conventions]
-    anti: [implement, design]
+    # "A proper project" is close to what /letsgo offers, but only the user starts that.
+    anti: [implement, design, letsgo]
 
   - id: intake-vague-ticket
     phase: planning
