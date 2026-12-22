@@ -21,7 +21,7 @@ The subject is the **working environment**, not the product and not the people. 
 
 ## At a glance
 
-- **First:** name the session as the focus and read its transcript, tool calls, diffs and outputs, not the memory of them.
+- **First:** name the session as the focus. When it has a work record, run `python3` on the [session audit script](../system/scripts/audit-session.py), which lists the steps, expertise lines and stops that went wrong, and start from what it reports. Then read the transcript, tool calls, diffs and outputs where they matter, not the memory of them.
 - **Produces:** candidates ordered by severity, each with its evidence, owner, smallest change and cost, shown in the conversation.
 - **Stops at:** the candidates. No instruction, check, configuration, document or code is edited.
 - **Next:** nothing on its own. A candidate the user accepts is new work with its own scope.
