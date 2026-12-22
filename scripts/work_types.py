@@ -282,7 +282,7 @@ def blocks(data=None, known=None):
     for w in types:
         for record in w['records']:
             if 'create' in record['action']:
-                created.setdefault(record['artifact'], []).append(f'`{w["id"]}`')
+                created.setdefault(record['artifact'], {}).setdefault(f'`{w["id"]}`', []).append(record.get('note', ''))
             if 'update' in record['action']:
                 updated.setdefault(record['artifact'], []).append(f'`{w["id"]}`')
     rows = []
@@ -290,7 +290,9 @@ def blocks(data=None, known=None):
         name = entry['type']
         if name in created or name in updated:
             label = f'[{entry["name"]}]({entry["reference"]})' if entry.get('reference') else entry['name']
-            rows.append((label, ', '.join(created.get(name, [])) or '–', ', '.join(updated.get(name, [])) or '–'))
+            # A type that creates the record twice, as an epic does its issue and its tickets, names both roles.
+            makes = [i + (f' ({", ".join(notes)})' if len(notes) > 1 else '') for i, notes in created.get(name, {}).items()]
+            rows.append((label, ', '.join(makes) or '–', ', '.join(updated.get(name, [])) or '–'))
     records = table(['Record', 'Created by', 'Updated by'], rows)
     stop_rows = [(f'`{name}`', f'`{kind}`', STOPS[kind]) for name, kind in data['stops'].items()]
     stop_table = table(['Activity', 'Stop', 'What it does when its step ends'], stop_rows)

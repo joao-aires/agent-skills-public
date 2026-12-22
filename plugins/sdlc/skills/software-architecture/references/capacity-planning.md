@@ -2,7 +2,7 @@
 
 Capacity planning asks whether the design can serve accepted demand with the accepted latency and failure behavior. At design time it produces a demand model, a headroom and scaling decision, a saturation and failure story, and the resource shape those imply. It is a planning reference: measuring the workload, computing a bill and executing a scaling change belong to the capacity and cost method.
 
-Read [performance](performance.md) for the response-time budget and tail behavior, [reliability](reliability.md) for outcome targets and error budgets, and [cost planning](cost-planning.md) for the cost consequence of the capacity you choose.
+Read [performance](performance.md) for the response-time budget and tail behavior, [reliability](reliability.md) for outcome targets and error budgets, and [cost planning](cost.md) for the cost consequence of the capacity you choose.
 
 ## Start from demand
 
@@ -67,7 +67,7 @@ Translate the plan into design-level resource shape:
 - provider quotas, account limits and per-tenant ceilings that bound the plan;
 - the capacity held for redundancy, backups, observability and the recovery environment.
 
-Reliability has standing cost: headroom, extra replicas, cross-region copies, retained telemetry and a recovery site are paid for continuously. State the benefit that justifies each and the demand assumption that would change the answer. Read [cost planning](cost-planning.md) for the tradeoff and attribution; do not put prices or provider fee tables in the design.
+Reliability has standing cost: headroom, extra replicas, cross-region copies, retained telemetry and a recovery site are paid for continuously. State the benefit that justifies each and the demand assumption that would change the answer. Read [cost planning](cost.md) for the tradeoff and attribution; do not put prices or provider fee tables in the design.
 
 ## Evidence and handoff
 

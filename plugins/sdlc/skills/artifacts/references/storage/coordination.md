@@ -11,7 +11,37 @@ The engineering workspace is the **authoritative home for change-oriented engine
 5. **Without interactive feedback** (unattended/event task) or when the user has not yet answered, continue independent authorized analysis, return the structured outcome **unpersisted**, and surface the precise storage-choice blocker; do not claim durable completion or write to a guessed root. If a configured authority is temporarily unavailable, preserve that authority and ask about restoring access rather than silently migrating providers.
 6. Distinguish authority (where the primary record is edited) from visibility (links/previews in tickets, PRs or docs). Never silently switch authorities on provider failure, or create divergent authoritative copies.
 
-Read [filesystem workspace](filesystem.md) for discovery and minimal layout; read [provider-neutral integrations](providers.md) when using external documents, trackers or mixed backends. After a first-time choice in **setup or any SDLC phase**, establish a **portable discovery pointer** in the repository's docs home map (not in an agent instruction file) when authorized: chosen backend, how to resolve/access the root from a fresh checkout, record discovery convention and history/permissions. Prefer relative-to-shared-root references or stable remote URLs over personal machine paths. The pointer only describes an existing authorized authority; it is not a request to create or synchronize a second authority.
+Read [filesystem workspace](#filesystem-workspace) for its layout and updates; read [provider-neutral integrations](providers.md) when using external documents, trackers or mixed backends. After a first-time choice in **setup or any SDLC phase**, establish a **portable discovery pointer** in the repository's docs home map (not in an agent instruction file) when authorized: chosen backend, how to resolve/access the root from a fresh checkout, record discovery convention and history/permissions. Prefer relative-to-shared-root references or stable remote URLs over personal machine paths. The pointer only describes an existing authorized authority; it is not a request to create or synchronize a second authority.
+
+## Filesystem workspace
+
+Choose this when the project has an authorized directory separate from the application's source tree: a sibling folder, a subfolder of a wider parent work area outside the app repository, or a standalone Git repository (preferred for collaboration). A sibling under a known authorized parent can be suggested; never create it, write outside allowed roots or infer an arbitrary path before authorization.
+
+- **Start small.** Establish only the smallest discoverable parent or index needed, and create a real record only for performed work. No empty stubs or placeholder diagrams.
+- **Follow the project's layout.** Use its folder conventions, naming, Markdown linking and index. The project's own [ECR layout](../homes.md#repository-artifact-home-map) decides whether a change is one file or a folder. If an ECR exists, update it; never regenerate it under a new name because the title changed.
+- **Keep source control separate.** The application's current-state `docs/` hold implemented knowledge; change records, in `docs/changes/` or here, stay apart from them. A file in an untracked folder has no automatic revision history.
+- **Keep identities stable.** A folder path or existing change slug can identify the change. For a large project, use a parent document linked to feature ECRs, not a forest of duplicate copies. Link the application baseline by repo/ref and actual path/commit; a relative path between unrelated roots is not a durable identifier.
+- **Update in place.** Inspect current content and working changes, update the existing sections and preserve concurrent edits. In a Git-backed workspace, respect its branch, revision and publication rules; do not push merely because a file was saved. If filesystem access is unavailable, say so and return the content inline.
+- **Keep diagram source editable,** and render and verify it with the available tools.
+
+An example layout, for a workspace that keeps a folder per change; it is not a required schema:
+
+```text
+work/
+├── app/                     # application's repository: code/tests/current docs
+└── engineering/             # independent artifact workspace, optionally a Git repo
+    ├── product/
+    │   └── product-brief.md
+    └── changes/
+        └── async-exports/
+            ├── ecr.md       # seven standard sections
+            ├── design.md    # optional deeper RFC
+            └── diagrams/
+                ├── target-containers.mmd
+                └── export-sequence.mmd
+```
+
+A `design` activity here reads `app/docs/architecture/containers.md` at the actual base revision and the ECR, then updates the ECR's `4. Solution design` with an accepted/proposed distinction and a link to `diagrams/target-containers.mmd`. The canonical implemented documentation changes only when an authorized implementation changes the application.
 
 ## Portable operations — semantics, not an invented API
 

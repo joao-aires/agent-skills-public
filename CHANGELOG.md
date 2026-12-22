@@ -77,6 +77,13 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Changed
 
+- **Consistency pass over the `sdlc` activities and references**, in `sdlc` 3.5.0.
+  - **One shape for the activities.** The `run-*` activities and `setup` open with the same *At a glance* items as the route activities: name the focus, search expertise, show the list. Their **Next** items name skills to load. Every activity that lacked one has a `## Stopping point` heading. `deliver` and `retro` gain an *At a glance* block.
+  - **Next steps match the route.** `setup` continues with the route's next step when `intake` put it on a route. `fix` suggests `/release` for a bug as well as a hotfix.
+  - **`intake`** splits its two longest steps into lists, says that it runs in folders switched on with `/letsgo` or when asked, and links the [risk-tier port](plugins/sdlc/skills/system/references/ports/README.md#risk-assessment) for examples and required evidence.
+  - **One owner per rule.** Overlapping references are merged; [migration](#sdlc-350) lists the files. `deliver` and the breakdown reference link [dispatch](plugins/sdlc/skills/system/references/dispatch.md) for tiers, isolation and merging. The table of what an activity defines moves to the [maintainer guide](docs/maintainer-reference.md#what-an-activity-defines).
+  - **Contradictions fixed.** The `work records:` line of `.conditor.md` sets the home of issue records only, unless it names others. `intake` makes every light check. Shared coordination uses the work record the route names, not always an ECR. Sequence-view links open the sequence guide.
+
 - The `system` references in `sdlc` 3.2.0 are reorganized so each concept lives in one file: the new [work record](plugins/sdlc/skills/system/references/work-record.md) and [proportion](plugins/sdlc/skills/system/references/proportion.md) references absorb six others, `plan` owns the [breakdown](plugins/sdlc/skills/plan/references/breakdown.md), the session bootstrap text sits with the hooks, and each port schema carries its examples. No rule changes; the [migration notes](#system-references-reorganized) map old files to new ones.
 - Light checks no longer load their activity: the step before them makes the check at its own stop. For a bug, `intake` names the violated requirement and checks the design impact, and `fix` reproduces it; for an improvement, `intake` states the quality goal; inside `deliver`, a ticket's `intake` confirms that its cited requirement IDs and design sections still hold. Routes still show the light steps as hollow stops. A spike's `analyze` is now a full step, since it gathers the evidence.
 - Every document contract's template ends with `## Sources`, and `python scripts/artifact_registry.py --check` fails a template without it.
@@ -157,6 +164,21 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### sdlc 3.5.0
+
+##### References merged
+
+Update saved links to these files. The skills and their commands are unchanged.
+
+| Removed | Now in |
+| --- | --- |
+| `run-postmortem/references/facilitation-guide.md` | `run-postmortem/references/facilitation.md` |
+| `run-postmortem/references/followup-guide.md` | `run-postmortem/references/followup.md` |
+| `software-architecture/references/cost-planning.md` | `software-architecture/references/cost.md` |
+| `software-security/references/patterns-and-selection.md` | `software-security/references/identity-and-access.md` |
+| `software-security/references/sources.md` | [Identity and access sources](docs/maintainers/sources.md#identity-and-access-sources) |
+| `artifacts/references/storage/filesystem.md` | `artifacts/references/storage/coordination.md` |
 
 #### sdlc 3.4.0
 

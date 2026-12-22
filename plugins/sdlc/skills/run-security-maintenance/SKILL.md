@@ -23,10 +23,10 @@ Both surfaces follow the same operating loop: establish the authoritative invent
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the secret manager and credential stores, the scanners and package ecosystems, and the deployment platform. Load what applies.
+- **First:** name the credentials or findings in scope as the focus and where the record goes, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the secret manager and credential stores, the scanners and package ecosystems, and the deployment platform. Show the list and load what applies.
 - **Produces:** remediation in the authoritative systems (detector, secret manager) and metadata-only records; the durable summary goes in the ECR or an operations review.
 - **Stops at:** verified remediation or retained residual risk with an owner. Rotation, rollout and risk acceptance stay within the job's authority.
-- **Next:** The `intake` skill to record a chore or hotfix; the `run-incident-response` skill when impact is live.
+- **Next:** Load the `intake` skill to record a chore or hotfix; the `run-incident-response` skill when impact is live.
 
 ## Choose the work
 
@@ -43,7 +43,7 @@ Both surfaces follow the same operating loop: establish the authoritative invent
 - Verify the replacement credential or fixed artifact is actually used by every affected consumer or target. A successful update, build or scan is not proof of closure.
 - Hand an exposed credential or active exploitation path to [run-incident-response](../run-incident-response/SKILL.md) when impact is live.
 
-## Completion evidence
+## Stopping point
 
 Report the inventory scope, findings by target, actions, verification, overdue or blocked work, residual risk and owner. Distinguish discovered, issued, migrated, verified, revoked, fixed, deployed and closed states. Use the ECR or [Run operations review](../run-operations-review/SKILL.md) for the durable summary. Keep the detector and secret manager as the operational authorities. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show what you changed and recorded, and ask whether to continue to the next activity or change something.
 

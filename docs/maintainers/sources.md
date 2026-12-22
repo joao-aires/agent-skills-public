@@ -255,7 +255,16 @@ Database methods are original and engine-independent. The three original Postgre
 
 ## Identity and access sources
 
-Original identity/access guidance uses inspected Keycloak, Better Auth, Ory Kratos and OpenFGA paths plus current protocol/OWASP references. The [package source review](../../plugins/sdlc/skills/software-security/references/sources.md) records revisions, applicability and limitations. No identity framework or external connection is installed. Security/privacy design lives in sdlc; the lifecycle retains essential reasoning and capability-based selection.
+Original identity/access guidance uses inspected Keycloak, Better Auth, Ory Kratos and OpenFGA paths plus current protocol/OWASP references. The table records the revisions inspected and what each informed; no source code, upstream instructions or product defaults are copied. No identity framework or external connection is installed. Security/privacy design lives in sdlc; the lifecycle retains essential reasoning and capability-based selection.
+
+| Project and reviewed revision | Inspected boundary | Guidance informed |
+| --- | --- | --- |
+| [Keycloak](https://github.com/keycloak/keycloak/blob/7c62788efa63ebe99531f29de41ba9c7bf753c5c/docs/documentation/server_admin/topics/identity-broker/first-login-flow.adoc) | First-broker-login and account-linking flow; Apache-2.0 repository | Account linking needs ownership proof and an explicit identity mapping; email coincidence alone is insufficient. |
+| [Better Auth](https://github.com/better-auth/better-auth/blob/fb48619083d292639797eaa3c7168a010f1e3308/packages/better-auth/src/plugins/organization/routes/crud-invites.ts) | Organization invitations and verification conditions; MIT repository | Separate invitation capability, recipient identity, membership and role-grant authority. Defaults vary with configuration. |
+| [Ory Kratos](https://github.com/ory/kratos/blob/b86338da04a040247a07f46100a86dcfb3875909/examples/go/session/tosession/main.go) | Session-validation example and first-party self-service documentation; Apache-2.0 repository | Validate sessions through the actual supported boundary and distinguish identity flows from OAuth authorization-server responsibilities. |
+| [OpenFGA](https://github.com/openfga/openfga/blob/fb8e7df866742a0c947e3066919ee59ac9e70eea/docs/check/README.md) | Relationship-check semantics; Apache-2.0 repository | Model resource authorization independently of login and reason about inherited relationships and policy evaluation. |
+
+A reference example is not a complete security audit or a reason to select its stack. The OWASP authentication, session and authorization cheat sheets, WebAuthn, the OAuth Security BCP and OpenID Connect Core are the primary references.
 
 ## SaaS research sources
 
