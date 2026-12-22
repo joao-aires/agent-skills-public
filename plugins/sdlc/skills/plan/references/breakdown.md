@@ -65,7 +65,9 @@ Also record the interfaces each ticket consumes and produces: the APIs, schemas,
 
 When several slices depend on the same API, schema, event, interface or data model, make that contract its own enabling ticket and put it first. Its acceptance is the contract merged and checkable, such as the schema migrated, the interface compiled or the API specification validated, with stubs or fakes where consumers need them. The slices that consume it fan out once it merges. A contract each slice invents for itself becomes a merge conflict or an integration defect.
 
-Do this only for contracts that are actually shared and settled enough to write down. An open design decision goes to `design`, not into an enabling ticket.
+For a new product, the application skeleton is the first enabling ticket: the manifest, build, test and start commands on the stack the accepted design chose.
+
+Write an enabling ticket only for contracts that are actually shared and settled enough to write down. An open design decision goes to `design`, not into an enabling ticket.
 
 Put evidence enablers first as well: a starter fixture, an answer key for expected results, a smoke eval or test harness that later tickets use to show they work. Without them each ticket invents its own evidence, and the checks disagree.
 

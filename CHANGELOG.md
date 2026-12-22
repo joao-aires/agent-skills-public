@@ -152,6 +152,11 @@ Notable changes to the repository and its bundles. This file records unreleased 
 
 ### Fixed
 
+- Stops, incident records and new-product foundations, in `sdlc` 3.6.1, from lifecycle trials on Claude Code (Haiku) and OpenCode:
+  - **A cancelled question no longer counts as a yes.** The session bootstrap says that a step that asks waits for the user, and asks in the reply when the client's question tool is missing or cancelled. The rule was only in a reference that some runs never opened.
+  - **`run-incident-response` opens the incident record first**, from what the report says, before it looks for the cause. A handoff or a question to the user also ends with the record up to date.
+  - **On a new product's route, `setup` writes only documents**: the README and `CONTRIBUTING.md` with planned commands, and the artifact home map. `design` chooses the stack, and the application skeleton is the first enabling ticket that `plan` cuts.
+  - Evals: new nightly cases `epic-setup-documents-only` and `incident-opens-record`.
 - Session bootstrap and skill search, in `sdlc` 3.4.1:
   - Only a line that says exactly `process: off` switches a folder off; `process: office hours` no longer does.
   - Claude Code records which sessions have had the session text (an empty file per session id under `$TMPDIR`) instead of searching the transcript, so a session that merely read the bootstrap file still gets the text after `/letsgo`.
