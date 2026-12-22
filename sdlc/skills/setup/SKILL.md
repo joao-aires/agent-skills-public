@@ -25,7 +25,7 @@ Setup is technical foundation work, not a substitute for product discovery. Befo
 ## At a glance
 
 - **First:** name the foundations asked for as the focus and where they are recorded, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: CI and delivery, artifacts and recovery, each README and contributor-doc section, and the stack. Show the list and load what applies.
-- **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands.
+- **Produces:** the requested foundations: README, `CONTRIBUTING.md`, the artifact home map, accepted choices and working commands. For a new product whose design is not accepted yet, only the documents, with the commands marked as planned.
 - **Stops at:** the foundation change with its evidence. It builds no feature and writes no agent instruction file.
 - **Next:** Load the route's next step when `intake` put `setup` on a route; otherwise load the `intake` skill, which states the route for the product or feature work that follows.
 
@@ -35,7 +35,8 @@ Use project-conventions to discover the repository, accepted stack, commands, id
 
 | Project context | Foundation work |
 | --- | --- |
-| New project | Establish useful foundations for the requested first slice. Satisfy the [applicable foundation contract](../project-conventions/SKILL.md#complete-new-project-foundations), including authored onboarding, checks/tests, packaging and delivery artifacts. |
+| New product on an epic's route, design not accepted yet | Write the documents only, as the [greenfield path](../system/references/work-types.md#the-path) lists them: the README and `CONTRIBUTING.md`, proposed, with planned commands marked, and the artifact home map. Choose no stack and create no manifest, configuration or application file: `design` decides the stack, and the first ticket builds the skeleton. |
+| New project whose stack the user or an accepted design has settled | Establish useful foundations for the requested first slice. Satisfy the [applicable foundation contract](../project-conventions/SKILL.md#complete-new-project-foundations), including authored onboarding, checks/tests, packaging and delivery artifacts. |
 | Existing project | Preserve working foundations, identify missing context and address the requested gaps without restructuring the application. |
 
 ## Select a durable engineering workspace (only if not already configured)
