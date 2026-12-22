@@ -1,9 +1,9 @@
 ---
 name: ci-cd-pipelines
 description: >-
-  Provider-neutral CI/CD: verification, artifact promotion, environments, gates, release flow
-  and recovery. Use when a pipeline is designed or audited, or a gate or promotion is in
-  question.
+  CI/CD pipeline design for any provider: verification stages, artifact promotion, environments,
+  gates, release flow and recovery. Use when a pipeline is designed or audited, or a gate or
+  promotion is in question.
 user-invocable: true
 metadata:
   kind: method

@@ -3,11 +3,11 @@ name: architecture-diagramming
 description: >-
   Creates a responsive, theme-aware HTML architecture diagram that answers a named question. Use
   when someone asks for an architecture diagram or how a system fits together.
+disable-model-invocation: true
 metadata:
   kind: activity
   domain: visualization
   phase: design
-  version: '2.0'
   scope: generic
   invocation: user
 ---

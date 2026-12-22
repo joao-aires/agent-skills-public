@@ -22,10 +22,10 @@ This activity answers "is this service ready to be depended on?" It does not ans
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the service's stack, its target platform, reliability and observability, and customer or commercial commitments when a cohort is involved. Load what applies.
+- **First:** name the service and the requested decision as the focus and the assessment you will write, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the service's stack, its target platform, reliability and observability, and customer or commercial commitments when a cohort is involved. Show the list and load what applies.
 - **Produces:** an [assurance assessment](../artifacts/references/types/assurance-assessment.md) with a disposition: ready, ready with accepted limits, or not yet ready.
 - **Stops at:** the verdict with its evidence, gaps and owners. It is not certification, owner approval or permission to deploy.
-- **Next:** The `intake` skill for gaps that need work. Suggest `/release` to the user when the verdict supports the release.
+- **Next:** Load the `intake` skill for gaps that need work. Suggest `/release` to the user when the verdict supports the release.
 
 ## Separate the readiness questions
 
@@ -92,6 +92,8 @@ State blockers, decision ownership, excluded populations and the condition that 
 Use the [assurance assessment contract](../artifacts/references/types/assurance-assessment.md) for a durable scoped judgment: applicability and scope, criteria or controls, evidence, gaps and disposition. Reuse an existing launch review or operations-readiness record and preserve those fields. Do not create a parallel artifact type. Read [assurance assessment reference](../artifacts/references/types/assurance-assessment.md) for the writing conventions of that record.
 
 Keep readiness evidence distinct from release authorization. Update an SLO, runbook, alert or release note only through its owning artifact and authority. Do not relax a target, mute an alert or waive a finding to make the verdict pass. Hand remediation to the owning activity and re-assess after a material change, incident, scale or provider change.
+
+## Stopping point
 
 Report the verdict, scope, evidence inspected at its revision/target/window, material gaps and owners, accepted limits, what is not claimed and the next action. State inspected, exercised and observed states separately. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show where the assessment lives, and ask whether to continue to the next activity or change the assessment.
 

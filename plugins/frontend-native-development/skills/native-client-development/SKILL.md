@@ -1,8 +1,9 @@
 ---
 name: native-client-development
 description: >-
-  Tauri desktop and iOS or Android clients: shell integration, lifecycle, secure storage,
-  packaging and native tests. Use when a desktop or mobile client is built or changed.
+  Tauri desktop and React Native or Expo mobile clients for iOS and Android: shell integration,
+  lifecycle, secure storage, packaging and native tests. Use when a desktop or mobile client is
+  built or changed.
 user-invocable: false
 metadata:
   kind: method

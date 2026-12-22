@@ -46,7 +46,7 @@ For a selected build, repeat the checker's `--plugin` arguments. The built-outpu
 | --- | --- | --- |
 | `docs/images/*.svg` | `scripts/diagrams/build.py` | Skill metadata, the artifact registry, the work-type data, the package table in the source catalogue and the [roles table](reference.md#roles-across-the-phases). Layout and labels live in `scripts/diagrams/figures.py` |
 | Tables in `docs/reference.md`, including the skills table | `scripts/reference.py` | Skill metadata and `agent-depot.json` labels (through `scripts/skill_map.py`), the artifact registry, the port schemas and `work-types.json` |
-| Route and signal tables in the work-types reference, the artifact catalog and concepts | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
+| Route tables in the work-types reference, record tables in the artifact catalog and the signals table in `docs/reference.md` | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
 | Artifact catalog tables, the documents-by-phase table and the software-type section table | `scripts/artifact_registry.py --write` | `artifact-registry.json` (`written_by`, `applies_to`, `type_sections`), each type reference's field table and the writing skill's `metadata.phase`. The check fails when a reference's `Written by` row does not name a registry writer or a type section is not a contract heading |
 | Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
 | `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
@@ -84,6 +84,24 @@ Native controls are separate. `user-invocable: false` hides a slash command but 
 **Software type is not skill metadata.** Do not add a `software_type` field to `SKILL.md` or to acquired labels. The type belongs to a component and is recorded in the change; [software types](../plugins/sdlc/skills/artifacts/references/software-types.md) own the four types. Artifact types are not skill metadata either; the [artifact catalog](../plugins/sdlc/skills/artifacts/references/catalog.md) lists them.
 
 Moving a skill to another plugin changes its pack. Update local links, `agent-depot.json` and lock destinations for acquired skills, package counts, migration notes and the generated inventory with it.
+
+## What an activity defines
+
+Each activity skill answers these questions. The [activity catalog](../plugins/sdlc/skills/system/references/catalog.md) gives the short answers for each one, and its [At a glance block](../plugins/sdlc/skills/system/references/transitions.md#at-a-glance-each-activitys-entry-and-exit) states the entry, output, stop and next step.
+
+| Field | Question |
+| --- | --- |
+| Identity | What activity is this? |
+| Intent | What outcome does the requester want? |
+| Entry conditions | What must be known or decided before it starts? |
+| Output | What does the requester have afterward? |
+| Stopping point | Where does this activity deliberately stop? |
+| Authority | What may it read, write, publish, merge or deploy? |
+| Artifacts | Which artifact types does it produce or consume? |
+| Supporting methods | Which disciplines may deepen the work? |
+| Evidence | What shows the activity is complete? |
+| Transitions | What can follow, and what must not be silently invoked? |
+| Invocation | User-facing, agent-support or explicit-only? |
 
 ## Naming and invocation
 

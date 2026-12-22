@@ -26,7 +26,12 @@ Use the [`artifacts`](../../artifacts/SKILL.md) skill for the artifact contract 
 
 ## Phase handoff matrix
 
-Each row is a boundary the work can cross: what the next phase needs before it starts, and the artifacts that usually carry it.
+Each row is a boundary the work can cross: what the next phase needs before it starts, and the artifacts that usually carry it. The rows name states of the work; these activities carry them:
+
+- product definition is `define`, project planning is `plan`, and requirements is `analyze`;
+- design and design validation are `design`;
+- implementation preparation is the first part of `implement` or `fix`, and implementation the rest;
+- testing is `test`, deployment is `release`, and maintenance is the `run-*` activities, with `run-incident-response` for an incident and `run-postmortem` for a postmortem.
 
 | From | To | What the next phase needs | Carried by |
 | --- | --- | --- | --- |
@@ -36,9 +41,8 @@ Each row is a boundary the work can cross: what the next phase needs before it s
 | Product definition | Project planning | Accepted PRD: outcome, audience, scope and non-goals, first slice, milestone order, open decisions and owners | PRD, research report, product feedback analysis |
 | Project planning | Requirements | A rough milestone plan names the milestone in focus, its outcome and entry criteria, and the PRD sections it rests on | Project plan, PRD |
 | Project planning | Implementation | Milestone readiness answer, ticket in the work-order shape with SRS IDs, design sections, screens, acceptance, dependencies and risk tier | Project plan, issue or tracker ticket |
-| Requirements | Design | Actors and permissions, behavior, quality constraints and observable acceptance are sufficient; open decisions are named | SRS or ECR requirements and acceptance, or a decision blocker; PRD, issue, research report, product feedback analysis |
-| Requirements | Design | In parallel: a material design question can be explored while requirements settle; the open requirement is named | Parallel threads, provisional design options, open decision |
-| Requirements analysis | Implementation | Requirement IDs ready for implementation, acceptance, the settled design choices they depend on, test seam | SRS or ECR requirements, issue |
+| Requirements | Design | Actors and permissions, behavior, quality constraints and observable acceptance are sufficient; open decisions are named. A material design question can be explored in parallel while requirements settle; the open requirement is named | SRS or ECR requirements and acceptance, or a decision blocker; PRD, issue, research report, product feedback analysis; for parallel work, provisional design options |
+| Requirements | Implementation | Requirement IDs ready for implementation, acceptance, the settled design choices they depend on, test seam | SRS or ECR requirements, issue |
 | Design | Design validation | The chosen direction still carries material uncertainty about behavior, feasibility or quality | Validation evidence, revised option or explicit limit |
 | Design validation | Design | Evidence supports, limits or contradicts the direction | Updated proposal, accepted or reopened decision |
 | Design | Project planning | The milestone's accepted SDD sections, ADRs, screens and interfaces, and the accepted validation evidence for each component type; readiness and tickets are next | SDD, ADRs, design spec, API specification, prototype, contract probe, evaluation set, usage examples, project plan |

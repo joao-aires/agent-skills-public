@@ -1,8 +1,8 @@
 # Using Conditor
 
-This page walks through eight common situations, from the largest piece of work to the smallest, then the work that operation starts. Each one has a diagram, a table of the steps, and an example conversation you can expand. [Concepts](concepts.md) explains why it works this way, and the [reference](reference.md) has every route.
+This page walks through four common situations, from the largest piece of work to an emergency, each with a diagram, a table of the steps and an example conversation you can expand. A table then covers four more. [Concepts](concepts.md) explains why it works this way, and the [reference](reference.md) has every route.
 
-[Before you start](#before-you-start) · [Switch a project on](#switch-a-project-on) · [New application](#new-application) · [Large feature](#large-feature-on-an-existing-product) · [Feature](#feature) · [Spike](#spike) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [Security advisory](#security-advisory) · [Product insight](#product-insight) · [Where things live](#where-things-live)
+[Before you start](#before-you-start) · [Switch a project on](#switch-a-project-on) · [New application](#new-application) · [Feature](#feature) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [More situations](#more-situations) · [Other ways to work](#other-ways-to-work)
 
 ## Before you start
 
@@ -17,7 +17,7 @@ This page walks through eight common situations, from the largest piece of work 
 2. **Switch the project on with `/letsgo`** in a session in your repository. It asks two questions, writes a `.conditor.md` file and hands the work to `intake`. [Switch a project on](#switch-a-project-on) shows what changes. When the project lacks working build and test commands or a map of where each document lives, `intake` puts `setup` first on the route. `setup` writes no `AGENTS.md` or `CLAUDE.md`.
 3. **Talk to your coding agent** in plain language. You do not need to name skills. In a switched-on project, `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
 
-In every scenario, each activity stops at its result, shows what it wrote and where, and asks before the next one starts. Merging, deploying and contacting people each need your explicit go-ahead.
+In every scenario, each activity ends in one of three ways: it waits for you to accept its output (as `design` does), asks what comes next (as `intake` does), or hands straight on inside the implement, test and review loop. [Concepts](concepts.md#why-stopping-points-and-why-ask-before-moving-on) explains the three. Merging, deploying and contacting people each need your explicit go-ahead.
 
 Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
@@ -71,7 +71,7 @@ The file says `process: on` and where work records go. It covers its folder and 
 
 `plan` places each ticket in a step table at the earliest step its dependencies allow, with a capability tier and a check. `deliver` runs each step's tickets together, each on its own route:
 
-![Deliver running a milestone, on the phase lanes: plan cuts the tickets, deliver asks before any code, then runs the tickets of each step together; each ticket is checked at intake and runs implement and test in its own worktree with a deep, standard or light capability tier, and a grader also checks R2 and R3 tickets; two tickets that change the same migration run in order; a ticket needing a design decision is blocked; one review covers the milestone and you start release with /release](images/deliver-milestone.svg)
+![Deliver running a milestone: plan cuts the tickets, deliver asks before any code, tickets run in parallel in their own worktrees, one review covers them all, and you start the release](images/deliver-milestone.svg)
 
 Before the first ticket, `setup` lays the foundations: the repository layout, working commands and the developer guide. The [greenfield foundation path](../plugins/sdlc/skills/system/references/work-types.md#the-greenfield-path-an-epic-that-builds-a-baseline) owns the order. Standing documents start as `proposed` and are accepted milestone by milestone.
 
@@ -93,49 +93,10 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 > **You:** Plan it.
 >
 > **Agent (plan):** Milestones are in `docs/plan/project-plan.md` with entry and exit criteria. Milestone 1 needs its requirements and design first. Continue to `analyze` for milestone 1?
-
-</details>
-
-## Large feature on an existing product
-
-**Work type:** epic, change mode. A big feature lands on a product whose documents are already accepted. One feature-level ECR tracks the whole feature.
-
-![Large feature: intake classifies an epic in change mode; define writes the feature PRD; analyze and design edit the standing documents under one feature ECR; plan cuts tickets; deliver runs each on its own route, and one review covers the milestone before release](images/scenario-large-feature.svg)
-
-| Step | You say | Activity | It writes, and where | It stops at |
-| --- | --- | --- | --- | --- |
-| 1 | "Add team workspaces with shared billing" | `intake` | Classification: epic, change mode | The route |
-| 2 | "Go on" | `define` | A feature PRD, or a section of the PRD | An accepted feature PRD |
-| 3 | "Plan it" | `plan` | Rough milestones in the project plan | Milestones |
-| 4 | "Analyze it" | `analyze` | Edits to the SRS in place; the feature-level ECR in `docs/changes/` lists them | Accepted requirement changes |
-| 5 | "Design it" | `design` | Edits to the SDD and API spec in place; an ADR for each real decision | An accepted design |
-| 6 | "Cut the tickets" | `plan` | Tickets that cite SRS IDs and SDD sections | A readiness answer and tickets |
-| 7 | "Build them" | `deliver`, running each ticket's route: `intake`, `implement`, `test` | A pull request and tracker status per ticket | Every ticket merged or blocked, one integrated `review`, and a question before `release` |
-
-<details>
-<summary>Example conversation</summary>
-
-> **You:** We need team workspaces: several users sharing one subscription.
 >
-> **Agent (intake):** This is an epic in change mode. The PRD, SRS and SDD already cover accounts and billing, so the work edits them rather than starting new ones. Continue to `define`?
+> *After you accept the requirements, design and tickets for milestone 1:*
 >
-> **You:** Yes.
->
-> **Agent (define):** I added a "Team workspaces" section to `docs/product/prd.md`: who it is for, the success signal and what is out of scope (per-seat pricing). Continue to `plan`, or change something?
->
-> **You:** Skip ahead. Analyze and design it.
->
-> **Agent (analyze):** I edited `docs/requirements/srs.md`: added REQ-ACC-14 to REQ-ACC-19 and changed REQ-BIL-03. The feature ECR at `docs/changes/0042-team-workspaces.md` lists each edit. Continue to `design`?
->
-> **Agent (design):** I edited SDD §5.2 (added WorkspaceService) and the billing API spec, wrote ADR 0012 on who owns the subscription, and updated the prototype at `prototypes/team-workspaces/` with the invite flow. Click through it: should an invited user land in the workspace or on a welcome page? I recommend the workspace. Once you accept, continue to `plan` to cut the tickets?
->
-> **You:** Yes, and then build them.
->
-> **Agent (plan):** Five tickets are in the tracker and the project plan, each with a capability tier and a check. T1 and T3 both add migrations, so T3 waits for T1; the rest run in two parallel steps, roughly half a day of agent time. Is this the right way to execute it?
->
-> **You:** Go.
->
-> **Agent (deliver):** First batch: T1 workspace schema (standard, CI), T2 invite screen (standard, CI) and T4 seat count on the invoice (deep, CI plus a grader, R3), each in its own worktree under `.worktrees/`. T3 follows T1 because of the shared migration. This host lets me set the model per subagent, so I propose the small model for light work, the mid model for the standard tickets and the strongest model for T4 and every review. Leaving all of them on the default subagent model, which this host reports as the small one, would cost less but risks rework on T4. Start, and is that model use right?
+> **Agent (deliver):** First batch: T1 client schema and T2 meal log form, each in its own worktree. T3 waits for T1 because both add migrations. I propose the mid model for these two and the strongest for the review. Start, and is that model use right?
 
 </details>
 
@@ -171,30 +132,6 @@ Before the first ticket, `setup` lays the foundations: the repository layout, wo
 > **You:** Build it, and open a pull request. Don't merge.
 >
 > **Agent (implement, test, review):** Pushed `feat/shared-search` with tests; CI is green and the review found one issue, now fixed. The ECR lists the SRS and SDD edits. Continue to `release`, or change something?
-
-</details>
-
-## Spike
-
-**Work type:** spike. A question needs an answer before the work can be decided or sized. Nothing ships.
-
-![Spike: intake sets the question and time box, analysis frames the options and sources, design writes a research report and an ADR, and new work items go back to intake](images/scenario-spike.svg)
-
-| Step | You say | Activity | It writes, and where | It stops at |
-| --- | --- | --- | --- | --- |
-| 1 | "Can we dedupe webhooks across workers?" | `intake` | The question and a time box | The route |
-| 2 | "Go on" | `analyze` | The question, the options and the sources that decide | Options worth testing |
-| 3 | "Go on" | `design` | A research report with its sources, an ADR in `docs/decisions/` (proposed or accepted) and the work items, without being asked; a design section or prototype when the answer needs one | The ADR, accepted on your answer |
-| 4 | — | `intake` | New work items from the ADR, always | Each item's own route |
-
-<details>
-<summary>Example conversation</summary>
-
-> **You:** Our webhook consumer processes some events twice after a restart. Can we dedupe across workers? Spend no more than a day.
->
-> **Agent (intake):** This is a spike with a one-day time box. Question: which durable store gives one-time processing across restarts and workers? I opened the spike's issue, `docs/issues/webhook-dedupe.md`, with its route line ending `→ intake`. Continue to `analyze`?
->
-> **Agent (design):** I compared an in-process map, SQLite and the existing Postgres against their documentation and a local probe; the research report with the sources is in `docs/research/webhook-dedupe.md`, linked from the spike's issue, whose route line reads `design ▸ proposed`. ADR 0015 in `docs/decisions/` (proposed) recommends a receipt table in Postgres and raises two work items: the receipt table and a retry test. Accept the ADR and send the items to `intake`?
 
 </details>
 
@@ -251,64 +188,20 @@ If the light check finds that the "bug" asks for behavior nobody specified, `int
 
 </details>
 
-## Security advisory
+## More situations
 
-**Work type:** chore, or a hotfix when the flaw is exploited. A routine upgrade needs no ECR.
+These follow the same pattern, and each has its own diagram. The [route table](reference.md#work-types-and-routes) lists every step and document.
 
-![Security advisory: security maintenance assesses exposure, and the routine upgrade goes through intake as a chore with no ECR](images/scenario-security-advisory.svg)
+| Situation | You say | Route | What you get |
+| --- | --- | --- | --- |
+| **Large feature on an existing product.** An epic in change mode ([diagram](images/scenario-large-feature.svg)) | "Add team workspaces with shared billing" | `intake`, `define`, `plan`, then `analyze`, `design`, `plan` again for the tickets, and `deliver` | A feature PRD, edits to the SRS and SDD under one ECR, a pull request per ticket and one review of the milestone |
+| **Spike.** A question to answer before the work can be decided or sized ([diagram](images/scenario-spike.svg)) | "Can we dedupe webhooks across workers? Spend a day at most" | `intake` sets the question and time box, then `analyze` and `design` | A research report with sources, an ADR for you to accept, and new work items for `intake`. Nothing ships |
+| **Security advisory.** A chore, or a hotfix when the flaw is exploited ([diagram](images/scenario-security-advisory.svg)) | "Dependabot flagged a CVE in our XML parser" | `run-security-maintenance`, `intake`, `implement`, `test`, `review`, `release` | An exposure assessment and an upgrade pull request. A routine upgrade needs no ECR |
+| **Product insight.** An improvement, or an epic when it turns out large ([diagram](images/scenario-product-insight.svg)) | "Half of new users drop off at onboarding step 3" | `run-product-feedback-analysis`, `intake`, `design`, `implement`, `test`, `review`, `release` | Findings with a recommendation, a quality goal in the ECR, edits to the design documents and the change |
 
-| Step | You say | Activity | It writes, and where | It stops at |
-| --- | --- | --- | --- | --- |
-| 1 | "Dependabot flagged a CVE in our XML parser" | `run-security-maintenance` | Exposure assessment | Exposed or not, and how urgent |
-| 2 | "Go on" | `intake` | Classification: chore, R0 | The route |
-| 3 | "Upgrade it" | `implement`, `test`, `review` | Upgrade pull request | A pushed change with green checks |
-| 4 | "Release it" | `release` | Release note | The release you authorized |
+A quality or security review starts like the product insight. Ask "what should we improve next?" or "is this secure?", and `run-quality-review` or `run-security-review` writes work items with evidence and changes no code. Each item then enters `intake`.
 
-<details>
-<summary>Example conversation</summary>
-
-> **You:** The scanner flagged CVE-2026-1234 in our XML parser.
->
-> **Agent (run-security-maintenance):** We parse only our own config files with it, never user input, so exposure is low. A patch release fixes it. This is a routine upgrade: a chore, R0. Continue to `intake`?
->
-> **Agent (implement, test, review):** Upgraded the parser to the patch release. Tests and checks are green. Continue to `release`?
-
-</details>
-
-## Product insight
-
-**Work type:** improvement. A product signal becomes a change. If it turns out large, `intake` reroutes it to `define` as an epic.
-
-A quality or security review starts the same route. Ask "what should we improve next?" or "is this secure?" and `run-quality-review` or `run-security-review` takes step 1: it writes work items with the evidence, a quality goal or threat, and a suggested work type, and changes no code. Each item then enters `intake` at step 2.
-
-![Product insight: analytics feed product feedback analysis, intake classifies an improvement, a light analysis sets the quality goal, design edits the UX spec and SDD, and the improvement ships](images/scenario-product-insight.svg)
-
-| Step | You say | Activity | It writes, and where | It stops at |
-| --- | --- | --- | --- | --- |
-| 1 | "Half of new users drop off at onboarding step 3" | `run-product-feedback-analysis` | Product feedback analysis in the engineering workspace | Findings and a recommended next decision |
-| 2 | "Act on it" | `intake` | Classification: improvement, R1, with the light check: the quality goal in the ECR | The route |
-| 3 | "Go on" | `design` | Edits to the UX/UI design spec and the SDD | A recorded decision |
-| 4 | "Build it" | `implement`, `test`, `review` | Pull request | A verified change |
-| 5 | "Release it" | `release` | Release note | The release you authorized |
-
-<details>
-<summary>Example conversation</summary>
-
-> **You:** Analytics show half of new users drop off at onboarding step 3.
->
-> **Agent (run-product-feedback-analysis):** Step 3 asks for a payment method before users see any value. Session recordings and three support tickets agree. I recommend moving payment after the first project. Send it to `intake` as an improvement?
->
-> **Agent (intake):** This is an improvement, R1. Quality goal, in the ECR: step-3 completion from 50% to 70% within four weeks. Continue to `design`?
->
-> **Agent (design):** I updated the onboarding flow in the UX/UI design spec and SDD §4.1. Continue to `implement`?
-
-</details>
-
-## Where things live
-
-Each document has a default home: a workspace or tracker when the project has one, otherwise a repository folder such as `docs/requirements/` for the SRS or `docs/issues/` for issues. `setup` writes your project's own map, and that map wins. The [reference](reference.md#documents-and-homes) lists every document type with its home, and [artifact homes](../plugins/sdlc/skills/artifacts/references/homes.md) explains how a home is resolved.
-
-The map lives in `docs/README.md` or `docs/artifact-homes.md`, linked from the README. `setup` writes it there and never into `AGENTS.md`, `CLAUDE.md` or another agent instruction file; it leaves an existing instruction file as it is unless you ask. A missing map is a gap in the project's foundations, not permission to pick an arbitrary path.
+Each document has a default home, such as `docs/requirements/` for the SRS, and your project's own map wins. [Documents and homes](reference.md#documents-and-homes) lists them all.
 
 ## Other ways to work
 

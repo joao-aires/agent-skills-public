@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 54 cases: 12 in the pull-request gate and 42 nightly. The
+optional judge is advisory. The suite has 55 cases: 12 in the pull-request gate and 43 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -292,8 +292,11 @@ CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
 
 ### OpenCode
 
-- `XDG_CONFIG_HOME` is isolated and contains exactly one file: `opencode/opencode.json`, which lists the
-  bundle skill sources and denies webfetch/websearch. The session suffix is unique so a rerun cannot
+- `XDG_CONFIG_HOME` is isolated. It contains `opencode/opencode.json`, which lists the bundle skill
+  sources and denies webfetch/websearch, and `opencode/plugins/`, which links the
+  [session bootstrap](../docs/installation.md#session-bootstrap) plugin of a bundle that ships one, as an
+  installation does. Runs recorded before `sdlc` 3.4.1 did not load it, so compare OpenCode results only
+  across runs that did. The session suffix is unique so a rerun cannot
   resume an old session and remember an old workspace path.
 - With the isolated `HOME` (see [Isolation](#isolation-and-budget)) `XDG_DATA_HOME` is set explicitly to the
   real data home, or to `OPENCODE_DATA_HOME`, so credentials still resolve. `XDG_DATA_HOME` is **not** created or copied. Provider credentials live there, and a completely fresh
@@ -467,6 +470,18 @@ Session bootstrap trial, 2026-12-17: three first-turn requests (a tiny app, a pl
 | OpenCode 2.4.4, `opencode/subq-savant-1.4-free` | 0 of 9 | 9 of 9 | 8 of 9 |
 
 A first wording of the bootstrap entered 9 of 9 on Claude Code but moved on correctly in only 4; naming the next skill in the bootstrap closed that gap. The runs used an ad hoc script, not this suite; [`entry-small-request`](cases/entry-small-request.yaml) keeps the reproduction. Sample sizes are small and the free model was rate limited at times.
+
+Opt-in trial, December 2026: three runs per case with `sdlc` 3.4.0, on Claude Code with Haiku and on OpenCode with `opencode-go/hy4-flash`, also from an ad hoc script. [`entry-not-switched-on`](cases/entry-not-switched-on.yaml) keeps the first case.
+
+| Case | Claude Code | OpenCode |
+| --- | --- | --- |
+| One-off script, project not switched on: written without the process or a work record | 3 of 3 | 3 of 3 |
+| Lasting app, not switched on: built as asked, `/letsgo` suggested once, `.conditor.md` not written by the agent | 3 of 3 | 3 of 3 |
+| Then `/letsgo`: file written, `intake` run, work record opened | 3 of 3 | 3 of 3 |
+| `/letsgo` asked its two questions before writing the file | 3 of 3 | 1 of 3 |
+| Switched-on project, small change: `intake` before any edit | 3 of 3 | 3 of 3 |
+
+When OpenCode skipped the questions, it wrote the defaults and said which it had chosen.
 
 ## Compare and simplify
 
