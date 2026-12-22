@@ -1,5 +1,6 @@
 /* OpenCode client: one `opencode run` per turn, in the copied workspace, with
- * an isolated config home that lists the bundles' skill folders. */
+ * an isolated config home that lists the bundles' skill folders and links the
+ * session bootstrap plugin a bundle ships, as an installation does. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -34,7 +35,7 @@ export function openCodeClient(config = {}) {
         ? `bundle skills not found: ${missing.join(', ')}. Build them with scripts/build_plugins.py (see evals/scripts/bundles.mjs).`
         : null;
     },
-    // XDG_CONFIG_HOME is isolated and contains one file: opencode/opencode.json.
+    // XDG_CONFIG_HOME is isolated: opencode/opencode.json and the linked bootstrap plugin.
     // XDG_DATA_HOME is NOT isolated: provider credentials live there, and a fresh
     // data home fails with provider.no-route. Set OPENCODE_DATA_HOME to a
     // dedicated, seeded data home for CI.
@@ -53,6 +54,13 @@ export function openCodeClient(config = {}) {
           2,
         ),
       );
+      const plugins = path.join(configHome, 'opencode', 'plugins');
+      for (const dir of sources) {
+        const plugin = path.join(dir, 'opencode', 'plugin.js');
+        if (!fs.existsSync(plugin)) continue;
+        fs.mkdirSync(plugins, { recursive: true });
+        fs.symlinkSync(plugin, path.join(plugins, `${path.basename(dir)}.js`));
+      }
       return {
         XDG_CONFIG_HOME: configHome,
         XDG_CACHE_HOME: path.join(runRoot, 'cache'),

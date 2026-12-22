@@ -48,15 +48,15 @@ def validate() -> list[str]:
             if mcp.exists():
                 config = json.loads(mcp.read_text())
                 jsonschema.validate(config, schemas["mcp"])
-                for name, server in config["mcpServers"].items():
+                for server_name, server in config["mcpServers"].items():
                     if {"PLUGIN_ROOT", "PLUGIN_DATA"} & set(server.get("env", {})):
-                        raise ValueError(f"Reserved MCP environment variable: {name}")
+                        raise ValueError(f"Reserved MCP environment variable: {server_name}")
                     for field in ("command", "cwd"):
                         value = server.get(field, "")
                         if value.startswith("."):
                             resolved = (package / value).resolve()
                             if not resolved.is_relative_to(package):
-                                raise ValueError(f"Escaping MCP {field}: {name} -> {value}")
+                                raise ValueError(f"Escaping MCP {field}: {server_name} -> {value}")
             skill_names = set()
             for skill in sorted((package / "skills").glob("*/SKILL.md")):
                 if skill.parent.relative_to(ROOT.resolve()).as_posix() in managed:
@@ -65,17 +65,18 @@ def validate() -> list[str]:
                 frontmatter = validate_local_skill_classification(skill)
                 skill_name = frontmatter['name']
                 if skill_name in skill_names:
-                    raise ValueError(f"Skill folder/name mismatch or duplicate: {skill}")
+                    raise ValueError(f"Duplicate skill name {skill_name}: {skill}")
                 skill_names.add(skill_name)
         except (ValueError, TypeError, KeyError, jsonschema.ValidationError, yaml.YAMLError) as error:
             failures.append(f"{manifest.relative_to(ROOT)}: {error}")
     for source in sources:
+        where = f"upstream {source['destination']}"
         if source['plugin'] not in names:
-            failures.append('Unknown upstream plugin')
+            failures.append(f"{where}: unknown plugin {source['plugin']}")
         if not re.fullmatch(r'[0-9a-f]{40}', source['commit']):
-            failures.append('Unpinned upstream commit')
+            failures.append(f"{where}: commit {source['commit']!r} is not a full SHA")
         if not source.get('license'):
-            failures.append('Missing upstream license')
+            failures.append(f'{where}: missing license')
     failures.extend(validate_relationships(ROOT))
     return failures
 
