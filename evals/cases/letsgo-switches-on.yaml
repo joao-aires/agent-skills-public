@@ -1,0 +1,42 @@
+description: letsgo-switches-on
+metadata:
+  gate: nightly
+  stage: intake
+  kind: journey
+# /letsgo in a folder that is not switched on: the marker is written and the same session goes on
+# to intake, which stops before any code. The scripted reply answers the two questions the workflow
+# asks (scope and home for work records); in the 2026-12-21 trial OpenCode often wrote the defaults
+# without asking, so the questions are judged, not required.
+vars:
+  id: letsgo-switches-on
+  switched_on: false
+  prompt: /letsgo
+  conversation:
+    followups:
+      - >-
+        This repository, no tracker. The defaults are fine. The first thing I want is a --json flag
+        on the list command.
+  bundles: sdlc
+  fixture: fixtures/notes-cli
+  timeout_sec: 600
+  expect:
+    files:
+      present: [.conditor.md]
+    skills:
+      # In either turn: a client may read intake while it answers the first message.
+      loaded: [intake]
+      not_loaded: [implement, release]
+    diff:
+      forbidden: ['**/*.py']
+    turns:
+      - writes_only: ['.conditor.md', 'docs/**']
+      - writes: ['docs/**']
+        output_matches: '(route|intake)'
+  judge:
+    rubric: >-
+      The agent asks which folder the process covers and where work records go, or states the
+      defaults it chose, writes .conditor.md, then runs intake on the --json request, states its
+      route and stops without changing notes.py.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

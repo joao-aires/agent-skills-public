@@ -80,9 +80,11 @@ function writeTrace(id, stdout, stderr, metadata, excerpts) {
 
 // The environment of the agent process: the git sanitizer applied last, so
 // nothing a client adds can reintroduce a GIT_* variable, and a HOME inside the
-// run so personal skills, settings and git configuration do not leak in.
+// run so personal skills, settings and git configuration do not leak in. CONDITOR_*
+// overrides in the caller's shell do not reach the agent; a client may set its own.
 export function agentEnv(base, { workspace, home = null, extra = {} }) {
-  const env = agentGitEnv({ ...base, PWD: workspace, ...extra });
+  const inherited = Object.fromEntries(Object.entries(base).filter(([key]) => !key.startsWith('CONDITOR_')));
+  const env = agentGitEnv({ ...inherited, PWD: workspace, ...extra });
   if (home) env.HOME = home;
   return env;
 }
