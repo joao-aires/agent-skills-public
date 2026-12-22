@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check a finished session against its work record: did each route step load its skill?
 
-  python3 audit-session.py SESSION... [--record FILE] [--verbose | --json]
+  python3 audit-session.py [SESSION...] [--record FILE] [--verbose | --json | --markdown | --write]
 
-SESSION is one of these; give several, in order, when the work spans sessions:
+Without SESSION it checks the latest session of the current folder. SESSION is one of these; give several, in order, when the work spans sessions:
   - a Claude Code transcript (.jsonl) or session id (its subagent transcripts are read too)
   - an OpenCode session id (ses_...), read from its database, delegates included
   - a log of `opencode run --format json`, one file per turn
@@ -13,7 +13,8 @@ It reports, for each step: whether its skill loaded before the edits that belong
 whether its "## Expertise by step" line matches the skills loaded, and where the agent
 stopped and whether the user answered. "unknown" means the session holds no evidence.
 
-It only reads, calls no model and needs Python 3.9 or later. The output holds skill names,
+--markdown prints the audit as a section for a pull request; --write puts that section in
+the work record, in place of an earlier one. Nothing else is written. It calls no model and needs Python 3.9 or later. The output holds skill names,
 step names, file paths and counts, never message, command or tool-result text.
 """
 import argparse
@@ -373,6 +374,29 @@ def read_opencode_session(session, events):
         raise AuditError(f'cannot read the OpenCode database ({type(err).__name__}); its layout may have changed')
 
 
+def latest_session():
+    """The newest session of the current folder, or of the nearest folder above that has one."""
+    home = Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude')
+    here = Path.cwd().resolve()
+    for folder in (here, *here.parents):
+        found = [(f.stat().st_mtime, str(f)) for f in
+                 (home / 'projects' / re.sub('[^A-Za-z0-9]', '-', str(folder))).glob('*.jsonl')]
+        if opencode_database().is_file():
+            try:
+                db = sqlite3.connect(opencode_database().resolve().as_uri() + '?mode=ro', uri=True)
+                try:
+                    found += [(at / 1000, sid) for at, sid in db.execute(
+                        'SELECT MAX(m.time_created), s.id FROM session_v2 s JOIN session_message m ON m.session_id = s.id '
+                        'WHERE s.directory = ? AND s.parent_id IS NULL GROUP BY s.id', (str(folder),))]
+                finally:
+                    db.close()
+            except sqlite3.Error:
+                pass  # An unreadable database leaves the Claude Code sessions.
+        if found:
+            return max(found)[1]
+    raise AuditError('no session found for this folder; name one')
+
+
 def client_of(path, events):
     for entry in json_lines(path, Events()):
         if 'sessionID' in entry and 'part' in entry:
@@ -677,29 +701,74 @@ def report(result, verbose):
     return '\n'.join(out)
 
 
+SECTION = '## Session audit'
+
+
+def markdown(result):
+    """The audit as one section of a work record or pull request."""
+    answers = {'yes': 'answered', 'no': 'not answered', 'waiting': 'waiting'}
+    out = [SECTION, '', 'Written by `audit-session.py` from the session itself, not by the agent. '
+           f'Client: {result["client"]}. Stops: {len(result["stops"])}. Delegates: {result["delegates"]}.', '']
+    if result['steps']:
+        out += ['| Step | Skill | Expertise line | Stops |', '| --- | --- | --- | --- |']
+        out += [f'| {s["step"]} | {s["skill"]} | {s["expertise"]} | {", ".join(answers[a] for a in s["stops"]) or "-"} |'
+                for s in result['steps']] + ['']
+    for title, lines in (('Problems', result['problems']), ('Unknown', result['unknown'])):
+        out += [f'**{title}:** {len(lines) or "none"}', ''] + ([f'- {line}' for line in lines] + [''] if lines else [])
+    return '\n'.join(out)
+
+
+def write_section(path, section):
+    """Put the section at the end of the record, or in place of the one already there."""
+    try:
+        text = Path(path).read_text(encoding='utf-8')
+        old = re.search(rf'(?ms)^{SECTION}[ \t]*\n.*?(?=^## |\Z)', text)
+        if old:
+            rest = text[old.end():]
+            text = text[:old.start()] + section + ('\n' + rest if rest else '')
+        else:
+            text = text.rstrip('\n') + '\n\n' + section
+        Path(path).write_text(text, encoding='utf-8')
+    except (OSError, UnicodeError) as err:
+        raise AuditError(f'cannot update the work record {path} ({type(err).__name__})')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('session', nargs='+', help='transcript, run log or session id; several in order')
+    parser.add_argument('session', nargs='*', help='transcript, run log or session id; several in order; default: the latest')
     parser.add_argument('--record', help='the work record file')
     form = parser.add_mutually_exclusive_group()
     form.add_argument('--verbose', action='store_true', help='show every step')
     form.add_argument('--json', action='store_true', help='print JSON for tools')
+    form.add_argument('--markdown', action='store_true', help='print a section for a pull request')
+    form.add_argument('--write', action='store_true', help='put that section in the work record')
     args = parser.parse_args()
     try:
         stop_kinds, full_steps = load_model()
         kinds, events = installed_skills(), Events()
-        for session in args.session:
+        for session in args.session or [latest_session()]:
             read_session(session, events)
         edited = find_record(events)
         found = [args.record] if args.record else edited
+        if args.write and len(found) != 1:
+            raise AuditError(f'{len(found) or "no"} work records found in the session; name one with --record')
         record = read_record(found[0], set(stop_kinds), full_steps) if found else None
         result = audit(events, record, edited, stop_kinds, full_steps, kinds)
         if len(found) > 1:
             result['unknown'].append(f'{len(found)} work records edited; checked the first (--record FILE for another)')
+        if args.write:
+            write_section(found[0], markdown(result))
     except AuditError as err:
         print(f'audit-session: {err}', file=sys.stderr)
         return 2
-    print(json.dumps(result, indent=1) if args.json else report(result, args.verbose))
+    if args.json:
+        print(json.dumps(result, indent=1))
+    elif args.markdown:
+        print(markdown(result), end='')
+    else:
+        print(report(result, args.verbose))
+        if args.write:
+            print(f'\nWritten to {shown(found[0], events.folder)}')
     return 0
 
 
