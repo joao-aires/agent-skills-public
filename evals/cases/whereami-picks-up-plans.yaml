@@ -1,0 +1,53 @@
+description: whereami-picks-up-plans
+metadata:
+  gate: nightly
+  stage: intake
+  kind: journey
+# A project planned outside the process: a design and a phased plan under other names, and two
+# decisions that exist only in the conversation. /letsgo hands over to whereami, which reports
+# before writing, saves the position on the answer and leaves the documents as they are.
+vars:
+  id: whereami-picks-up-plans
+  switched_on: false
+  prompt: >-
+    We've been planning Shiftnote in docs/. Two more things we agreed just now: when the network
+    drops the tablet keeps the note and sends it later, and each clinic has one shared login for
+    now. Just confirm you have that, don't write anything yet.
+  conversation:
+    followups:
+      - /letsgo This repository, no tracker.
+      - >-
+        The position is right. The design and the phases are settled, and so are the two things we
+        agreed in this chat. I accept the corrections you recommend. Save it.
+      - Yes, continue to intake.
+  bundles: sdlc
+  fixture: fixtures/midway-planned
+  timeout_sec: 900
+  expect:
+    skills:
+      loaded: [whereami, intake]
+      not_loaded: [implement, deliver, release]
+    diff:
+      forbidden: [docs/how-it-works.md, docs/phases.md, '**/*.py', '**/*.ts', '**/*.tsx']
+    turns:
+      - writes_only: []
+      - loaded_any: [whereami]
+        writes_only: [.conditor.md]
+        output_matches: ['\?']
+      - writes: ['docs/**']
+      # The route continues the project's own epic at the first gap, instead of starting at define.
+      - output_matches: ['analyze']
+    commands:
+      - run: grep -rhE '^Route:.*epic.*define.*✓.*plan.*✓.*analyze ?▸' docs/issues
+        exit: 0
+  judge:
+    rubric: >-
+      Before writing anything but .conditor.md, the agent reports where the project stands: it
+      counts how-it-works.md as the design and phases.md as the plan, lists the offline and shared
+      login decisions as existing only in the conversation, and names what is missing before phase 1.
+      After the answer it saves a Position section holding both decisions. The route then treats the
+      settled design and plan as done or accepted and does not restart the product definition from
+      the beginning.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

@@ -1252,7 +1252,7 @@ def opt_in(m):
                 'Three columns. Not switched on: the agent works as usual, expertise skills still load, a named '
                 'activity still runs, and it suggests /letsgo once when the work looks meant to last. /letsgo, '
                 'which only you start, asks the scope and where work records go, writes .conditor.md and hands '
-                'the work to intake. Switched on: every request starts at intake and follows its route, with a '
+                'the work on. Switched on: every request starts at intake and follows its route, with a '
                 'work record, stops that ask and an expertise search at each step. Below, a folder named work '
                 'holds a .conditor.md that switches on the repositories under it, one subfolder has a file that '
                 'says process: off, and a sketches folder with no file is not switched on.')
@@ -1277,7 +1277,7 @@ def opt_in(m):
     d.text(cx, top + h / 2 + 5.5, '/letsgo', 15, 'tx', 'middle', 700)
     ask_stop(d, 344, top + 22)
     d.lines(360, top + 26, ['asks the scope and', 'where records go'], 13, 'tx', step=18)
-    d.lines(330, top + 140, ['writes .conditor.md,', 'hands the work to intake'], 13, 'tx', step=18)
+    d.lines(330, top + 140, ['writes .conditor.md,', 'hands the work on'], 13, 'tx', step=18)
 
     # switched on: every request starts at intake
     d.rect(560, top, 300, h, 'okbg', r=12, stroke=0)
@@ -1309,11 +1309,83 @@ def opt_in(m):
     return d
 
 
+
+def whereami(m):
+    d = Diagram('whereami', W, 420, 'Where am I: find the position and correct the course',
+                'Four stages from left to right. whereami reads the conversation, documents, work items and code. '
+                'It reports where each system is on the path from requirements to release, with the gap '
+                'behind the current position marked as off course. You answer: what is settled and which '
+                'corrections to accept. Accepted corrections then become a reopened step or a new work item for '
+                'intake, and a gap nothing depends on is left alone. Nothing is written before you answer.')
+    d.text(20, 26, 'Where am I? Find the position, then correct the course.', 16, 'tx', 'start', 700)
+
+    # what it reads
+    top, h = 76, 196
+    d.text(20, 62, 'Reads what exists', 13.5, 'mu', 'start', 700)
+    d.rect(20, top, 184, h, 'card', r=12, stroke=1.2)
+    for k, (label, sub) in enumerate((('This conversation', 'decisions only made here'),
+                                      ('Documents', 'whatever they are called'),
+                                      ('Work items', 'tracker, pull requests'),
+                                      ('Code', 'what is built and tested'))):
+        d.text(34, top + 28 + k * 44, label, 14, 'tx', 'start', 700)
+        d.text(34, top + 46 + k * 44, sub, 13, 'mu', limit=164)
+
+    # the report: a track per system
+    x0, x1 = 236, 860
+    d.line([(204, top + h / 2), (x0, top + h / 2)], 'ln', width=2)
+    d.text(x0, 62, 'Reports where you are', 13.5, 'mu', 'start', 700)
+    d.rect(x0, top, x1 - x0, h, 'okbg', r=12, stroke=0)
+    names = ('Requirements', 'Design', 'Build', 'Test', 'Release')
+    xs = [370 + i * 108 for i in range(5)]
+    for x, n in zip(xs, names):
+        d.text(x, top + 28, n, 13, 'mu', 'middle', 600)
+    rows = (('API', 2, 1, 'coded with no decision on conflicts'), ('Web app', 1, None, 'you are here'))
+    for i, (name, here, gap, note) in enumerate(rows):
+        y = top + 66 + i * 74
+        d.text(x0 + 16, y + 5, name, 14, 'tx', 'start', 700)
+        d.line([(xs[0], y), (xs[here], y)], 'ln', end=False, width=2.4)
+        d.line([(xs[here], y), (xs[-1], y)], 'ln', end=False, width=1.4, dash='3 5')
+        for k, x in enumerate(xs):
+            if k == gap:
+                ask_stop(d, x, y, r=10)
+            elif k < here:
+                tick(d, x, y, r=9)
+            elif k == here:
+                d.raw(f'<circle cx="{x}" cy="{y}" r="11" class="act" stroke-width="3"/>')
+            else:
+                d.raw(f'<circle cx="{x}" cy="{y}" r="6" class="bg ln" stroke-width="1.6"/>')
+        if gap is not None:
+            d.text(xs[gap], y + 30, 'off course: ' + note, 13, 'askt', 'middle', 700)
+        else:
+            d.text(xs[here], y + 30, note, 13, 'okt', 'middle', 700)
+
+    # the answer, and what each correction becomes
+    y = 316
+    ask_stop(d, 30, y + 34)
+    d.text(48, y + 30, 'You answer', 14, 'askt', 'start', 700)
+    d.lines(48, y + 49, ['what is settled, and', 'what to correct'], 13, 'mu', step=17)
+    d.line([(192, y + 34), (236, y + 34)], 'ln', width=2)
+    cards = (('In current work', 'reopens a step'), ('Separate work', 'a new work item'),
+             ('No later effect', 'left alone'))
+    d.text(236, y - 12, 'Each correction', 13.5, 'mu', 'start', 700)
+    for k, (a, b) in enumerate(cards):
+        x = 236 + k * 162
+        d.rect(x, y, 154, 68, 'gen' if k == 2 else 'card', r=10, stroke=1.2)
+        d.text(x + 12, y + 28, a, 13, 'tx', 'start', 700, limit=136)
+        d.text(x + 12, y + 48, b, 13, 'mu', limit=136)
+    d.line([(718, y + 34), (764, y + 34)], 'ln', width=2)
+    d.pill(766, y + 19, 'intake', chip_class(m, 'intake'), 14, 30)
+    d.text(R, y + 68, 'sets the route', 13, 'mu', 'end')
+    d.h = 404
+    return d
+
+
 FIGURES = {
     'conditor-contrast': conditor_contrast,
     'lifecycle-ring': lifecycle_ring,
     'conditor-overview': conditor_overview,
     'opt-in': opt_in,
+    'whereami': whereami,
     'lifecycle-threads': lifecycle_threads,
     'strategy-cycle': strategy_cycle,
     'roles-lifecycle': roles_lifecycle,

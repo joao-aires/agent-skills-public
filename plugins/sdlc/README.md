@@ -15,7 +15,7 @@ Two shared skills hold the models. [system](skills/system/SKILL.md) owns how wor
 
 The [activity catalog](skills/system/references/catalog.md) owns each activity's result and stopping point.
 
-Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `letsgo`, which switches a project on, `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
+Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `letsgo`, which switches a project on, `whereami`, which finds where a project stands and what is off course, `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
 
 ## Reading paths
 

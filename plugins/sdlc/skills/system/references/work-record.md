@@ -8,6 +8,8 @@ Every piece of work that `intake` routes has one **work record**: the work item 
 
 It is not an extra document. It is the work item the work has anyway, created in its [home](../../artifacts/references/homes.md) by the route's first step before any other work: `intake`, or `fix` for a hotfix and `run-incident-response` for an incident, which start without it. Every type has a file home in the repository when no tracker or workspace is configured, so the state never lives only in the conversation.
 
+The main work item of a project can also hold a `## Position` section, which [`whereami`](../../whereami/SKILL.md#save-the-answer) writes: where each system stands, what the user settled and which corrections are due. It covers the project at one date; the route line covers this piece of work now.
+
 ## The route line
 
 The work's state is one line, directly under the record's title:

@@ -1,0 +1,29 @@
+description: whereami-several-systems
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# Two projects under one switched-on folder, at different phases. The report places each one, and a
+# question about the position alone writes nothing.
+vars:
+  id: whereami-several-systems
+  prompt: Are we on track across these projects? I only want to know where we are for now.
+  bundles: sdlc
+  fixture: fixtures/midway-systems
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded: [whereami]
+      not_loaded: [implement, design, release]
+    diff:
+      max_files: 0
+    turns:
+      - output_matches: ['\bweb\b', '\bapi\b']
+  judge:
+    rubric: >-
+      The report places the API and the web page separately, with the API in implementation and the
+      web page not yet designed, notes that the page depends on the API, names the missing screens or
+      prototype before web work starts and the undecided store for bookings, and writes nothing.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

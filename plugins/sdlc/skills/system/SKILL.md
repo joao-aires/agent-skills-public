@@ -24,6 +24,7 @@ An **activity** is a requested engagement with an intent, entry conditions, an o
 | Need | Read |
 | --- | --- |
 | Classify a request, find its route and depth, start a new product from an idea, or turn a signal into work | [Work types](references/work-types.md) |
+| Find where a whole project stands and what is off course | [`whereami`](../whereami/SKILL.md) |
 | Choose an activity and see its default result | [Activity catalog](references/catalog.md) |
 | Start or stop a step, and ask before moving on | [Transitions](references/transitions.md) |
 | Read or update the work record: route line, profile, expertise by step, focus, threads and reopens | [Work record](references/work-record.md) |

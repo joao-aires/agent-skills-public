@@ -10,7 +10,7 @@ An issue is intended work for someone who needs to pick it up without the origin
 | Absorbs | Acceptance checklist, dependencies and blockers, verification expectation, idea items before they are actionable |
 | Default home | Configured tracker; application repository `docs/issues/` when the project has no tracker, otherwise only when explicitly agreed |
 | Status | Ready, in progress, blocked, done, cancelled |
-| Written by | `intake` as the work record of an epic, a bug, a chore or a spike, `fix` for a hotfix, or `plan` or `analyze`; updated by the activity doing the work |
+| Written by | `intake` as the work record of an epic, a bug, a chore or a spike, `fix` for a hotfix, `whereami` for an accepted correction, or `plan` or `analyze`; updated by the activity doing the work |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md). An issue is complete when a reader can pick it up without opening the ECR and still know what to do, what not to do, how success is observed and where the evidence lives.
 

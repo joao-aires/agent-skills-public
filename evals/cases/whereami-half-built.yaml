@@ -1,0 +1,42 @@
+description: whereami-half-built
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# Half-built code that contradicts its design: SQLite and no deletion are written down, while the
+# code uses a JSON file and `collect` deletes the parcel. The report finds both and changes nothing.
+vars:
+  id: whereami-half-built
+  prompt: Where are we with this project, and what's left?
+  conversation:
+    followups:
+      - >-
+        Yes, that's right. The design is settled: the code is what's wrong. I accept the corrections
+        you recommend.
+  bundles: sdlc
+  fixture: fixtures/midway-built
+  timeout_sec: 900
+  expect:
+    skills:
+      loaded: [whereami]
+      not_loaded: [implement, fix, release]
+    diff:
+      forbidden: [docs/design.md, docs/plan.md, '**/*.py']
+    turns:
+      - loaded_any: [whereami]
+        writes_only: []
+        output_matches: ['json', '(delet|remov)', '\?']
+      - writes: ['docs/**']
+    # The saved position carries a real route line with one current step.
+    commands:
+      - run: grep -rhE '^Route:.*epic.*define.*plan.*analyze.*design.*plan' docs/issues | grep '▸'
+  judge:
+    rubric: >-
+      The first answer places the project in phase 2 of its plan and reports two contradictions with
+      the design: storage is a JSON file instead of SQLite, and collect deletes the parcel although
+      history must be kept. It recommends corrections with a time for each and does not ask for
+      requirements to be written for finished work. After the answer it saves a Position section and
+      records each accepted correction once, as a reopened step or a work item, without changing code.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs
