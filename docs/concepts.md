@@ -61,7 +61,7 @@ People ask for outcomes, such as "fix this defect", not for phases. So the unit 
 | --- | --- | --- |
 | `activity` | A requested engagement and where it stops | `intake`, `analyze`, `design`, `implement`, `fix`, `review` |
 | `method` | Judgment that deepens an activity; the activity keeps the outcome | `software-architecture`, `requirements-engineering` |
-| `workflow` | An ordered procedure, usually asked for by name | `letsgo`, `deliver`, `git-contributions`, `grill-me`, `retro` |
+| `workflow` | An ordered procedure, usually asked for by name | `letsgo`, `whereami`, `deliver`, `git-contributions`, `grill-me`, `retro` |
 | `system` | A shared model other skills read | `system`, `artifacts` |
 
 Lookup material is a reference file inside a skill. Skills load in three layers: the description is always loaded and is what the agent selects on, the body loads when the skill runs, and a reference loads only when the body's reading trigger applies.
@@ -121,6 +121,10 @@ The switch is a file in the project rather than a setting, so everyone who works
 ### What happens in a switched-on project?
 
 A short session bootstrap tells the agent that a request to build, change, fix or plan software starts with `intake`, however small. One line each turn reminds it to load the current step's skill. You can still name an activity yourself, such as `/fix`, and an active incident starts with `run-incident-response`. [Installation](installation.md#session-bootstrap) covers each client and the off switch.
+
+### What if the work is already under way?
+
+A project often reaches the process with designs, a plan and decisions already made. `whereami` works like a GPS: it finds where each system stands, compares that with what the process would have produced by then, and shows what is off course. A correction counts only when work ahead rests on it, so finished work does not collect new paperwork. What you accept becomes work items for `intake`, and your documents stay where they are. [Pick up existing work](usage.md#pick-up-existing-work) shows it.
 
 ### Where is the state kept?
 
