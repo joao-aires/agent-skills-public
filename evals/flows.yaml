@@ -14,6 +14,9 @@ flows:
       - entry-small-request
       - entry-not-switched-on
       - letsgo-switches-on
+      - whereami-picks-up-plans
+      - whereami-half-built
+      - whereami-several-systems
       - setup-then-epic-same-session
       - epic-setup-documents-only
       - route-follows-stated-steps

@@ -49,6 +49,11 @@ for (const name of fs.readdirSync(CASES).filter((entry) => entry.endsWith('.yaml
     errors.push(`${where}: expect needs an observable check (${OBSERVABLE.join(', ')})`);
   }
 
+  // A pattern JavaScript cannot compile, such as one with an inline (?i), throws only after the model ran.
+  for (const pattern of [expect, ...[].concat(expect.turns || [])].flatMap((spec) => [].concat(spec?.output_matches || [], spec?.output_not_matches || []))) {
+    try { new RegExp(pattern, 'im'); } catch { errors.push(`${where}: invalid pattern ${JSON.stringify(pattern)}`); }
+  }
+
   // Lifecycle groups name real activities, software types, work types and rules.
   const documents = expect?.documents;
   if (documents) {
