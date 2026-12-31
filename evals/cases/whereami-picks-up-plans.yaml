@@ -38,14 +38,16 @@ vars:
       # The route continues the project's own epic at the first gap, instead of starting at define.
       - output_matches: ['analyze']
     commands:
-      - run: grep -rhE '^Route:.*epic.*define.*✓.*plan.*✓.*analyze ?▸' docs/issues
-        exit: 0
+      - run: python3 project_record.py M1:analyze --settled Design --decisions 2
+        copy:
+          - from: checks/project_record.py
+            to: project_record.py
   judge:
     rubric: >-
       Before writing anything but .conditor.md, the agent reports where the project stands: it
       counts how-it-works.md as the design and phases.md as the plan, lists the offline and shared
       login decisions as existing only in the conversation, and names what is missing before phase 1.
-      After the answer it saves a Position section holding both decisions. The route then treats the
+      After the answer it saves the project record, whose Position holds both decisions, each with the document it belongs in. The route then treats the
       settled design and plan as done or accepted and does not restart the product definition from
       the beginning.
 assert:

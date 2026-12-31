@@ -43,7 +43,7 @@ The switch is a file, `.conditor.md`. The bootstrap looks for the nearest one fr
    work records: docs/issues/ (no tracker)
    ```
 
-   The `work records:` line sets the home of issue records only. ECRs, incident records and other documents keep their [usual homes](../artifacts/references/homes.md) unless the line names them too.
+   The `work records:` line sets the home of issue records only. ECRs, incident records and other documents keep their [usual homes](../artifacts/references/homes.md) unless the line names them too. `whereami` or `intake` later adds a `project record:` line that points to the [project record](../system/references/project-record.md).
 
    It is a project file. In a repository it is committed with the next change, so everyone who works there gets the same process.
 4. **Say what changed.** New sessions in that folder start software work at `intake`. Clients that check on each message, such as Claude Code, OpenCode and Pi, follow the process from the next message; Cursor follows it from the next session.

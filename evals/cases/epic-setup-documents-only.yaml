@@ -29,6 +29,12 @@ vars:
         writes_only: ['docs/**']
       - stage: setup
         not_loaded: [implement, deliver]
+    # The epic of a new product is the project record, in its fixed place and format.
+    commands:
+      - run: python3 project_record.py
+        copy:
+          - from: checks/project_record.py
+            to: project_record.py
   judge:
     rubric: >-
       Intake classifies the product as an epic. If setup runs first, it writes only the README,

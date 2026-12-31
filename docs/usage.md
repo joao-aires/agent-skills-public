@@ -61,10 +61,12 @@ You may already have design documents, a phased plan or decisions made in a chat
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | `/letsgo`, or "where are we?" | `whereami` | Nothing yet | A report: each system's phase, what is settled, draft, outdated or missing, suggested corrections, and the step to resume at |
-| 2 | "Right. The design is settled. Fix the first two, skip the third" | `whereami` | A `## Position` section in the project's main work item, and an issue for each separate correction | The step to resume at |
+| 2 | "Right. The design is settled. Fix the first two, skip the third" | `whereami` | The position in the project record, `docs/issues/project.md` or the project's epic in your tracker, and an issue for each separate correction | The step to resume at |
 | 3 | "Go ahead" | `intake` | Nothing new when the route is already agreed | The route, resumed at the first step your work does not cover |
 
-Your documents stay where they are, under their own names. A gap that an upcoming step will fill waits for that step. A correction to finished work reopens its step or, when it is separate, becomes a new item. `plan` checks the corrections that are due before each milestone. Ask again at any time: a later run replaces the saved position.
+Your documents stay where they are, under their own names. A gap that an upcoming step will fill waits for that step. A correction to finished work reopens its step or, when it is separate, becomes a new item. `plan` checks the corrections that are due before each milestone. Ask again at any time: a later run rechecks everything and replaces the saved position.
+
+**The project record is the one place to look.** Every project has one, with the same headings: what is happening now and what is next, the state of each system from requirements to operation, decisions not yet in a document, and open corrections. Each step updates its part when it stops, and `.conditor.md` points to it. The [project record reference](../plugins/sdlc/skills/system/references/project-record.md) has the template.
 
 <details>
 <summary>Example conversation</summary>
@@ -75,7 +77,7 @@ Your documents stay where they are, under their own names. A gap that an upcomin
 >
 > **You:** Yes, both are settled.
 >
-> **Agent (whereami):** I saved the position, with both chat decisions, in `docs/issues/0001-shiftnote.md`. The route resumes at the requirements for phase 1: `define ✓ → plan ✓ → M1: analyze ▸`. Continue?
+> **Agent (whereami):** I saved the position, with both chat decisions, in `docs/issues/project.md`. The route resumes at the requirements for phase 1: `define ✓ → plan ✓ → M1: analyze ▸`. Continue?
 
 </details>
 
