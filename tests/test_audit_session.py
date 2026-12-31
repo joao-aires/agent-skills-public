@@ -118,6 +118,18 @@ class AuditSessionTests(unittest.TestCase):
         self.assertIn('design: skill never loaded, although later steps ran', text)
         self.assertIn('analyze: moved on without stopping', text)
 
+    def test_work_that_whereami_picked_up(self):
+        self.record.write_text('Route: epic — intake ✓ → define ✓ → plan ✓ → M2: analyze ✓ → M2: design ▸ → M2: plan → intake (tickets)\n\n'
+                               '## Expertise by step\n\n- M2: analyze: searched forms; loaded: requirements-engineering\n- design (M2): searched forms; loaded: none\n')
+        def session(first):
+            return (self.new().skill(first).say().user().edit('docs/changes/one.md').say().user().skill('intake').say().user()
+                    .skill('analyze').skill('requirements-engineering').edit('docs/changes/one.md').say().user().skill('design').say())
+        result = self.audit(session('whereami'), '--record', self.record)
+        self.assertEqual(result['problems'], [])
+        self.assertIn('define: whereami counted it as done from work that already existed', result['unknown'])
+        # Without whereami, a step marked done that never loaded is still a problem.
+        self.assertIn('define: skill never loaded, although later steps ran', self.audit(session('letsgo'), '--record', self.record)['problems'])
+
     def test_edits_before_an_activity_or_a_build_step(self):
         text = '\n'.join(self.audit(self.new().edit('src/a.ts').skill('intake').say(), '--record', self.record)['problems'])
         self.assertIn('1 edit(s) before any activity loaded, first src/a.ts', text)
