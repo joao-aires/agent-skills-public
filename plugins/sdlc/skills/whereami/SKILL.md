@@ -80,7 +80,7 @@ A gap matters only when work ahead rests on it. Give each one a time:
 | When | Use when | Example |
 | --- | --- | --- |
 | Now | Work in progress rests on it | The export is being coded and nobody has decided its file formats |
-| Before a named milestone | Later work rests on it | The web screens need a prototype before the web milestone starts |
+| Before a named milestone | Later work rests on it | Reports need the ledger's data model before the reporting milestone starts |
 | Leave it | Nothing ahead depends on it | Finished screens have no written requirements |
 
 A document that an upcoming step writes is that step's work, not a correction. When the route resumes at `analyze`, missing requirements for the milestone in focus need no ticket: list them as what the step will do.
@@ -92,12 +92,12 @@ Do not recreate documents for finished work, and do not reopen a settled decisio
 Keep the report to one screen:
 
 ```markdown
-**Now:** M2, invoice export. The API is being coded; the web app is in design.
+**Now:** M2, invoice export. The ledger is live; the export is being coded.
 **Scope and plan:** Draft: `README.md`, `docs/plan.md`
 
 | System | Requirements | Design | Build and tests | Release and operation |
 | --- | --- | --- | --- | --- |
-| API (`api/`) | Draft: `docs/api-notes.md` | Outdated: `docs/design.md` §3 | Draft: export has no tests | Not due |
+| Ledger (`ledger/`) | Draft: `docs/ledger-notes.md` | Outdated: `docs/design.md` §3 | Draft: the export has no tests | Settled: M1 live |
 
 **Only in this conversation:** EU hosting only; invoices are never deleted.
 
@@ -116,11 +116,12 @@ Then ask, in one message: is the position right, which drafts are settled, which
 
 ## Save the answer
 
-1. **Save the position in the [project record](../system/references/project-record.md).** Read that page and follow its five steps. Without a tracker the file is `docs/issues/project.md`, unless the project's epic already has one; never use a plan, a design or a file of another name.
+1. **Save the position in the [project record](../system/references/project-record.md).** Read that page and follow its five steps. Never use a plan, a design or a file of another name.
    - Decisions that existed only in the conversation go in their table with the document each belongs in.
+   - What the user settled is `Settled` in its cell, whatever the document's name or format.
    - Work out the route's `▸` step from what the user settled in the answer, not from the report.
    - When no `.conditor.md` covers the project, suggest `/letsgo`.
-   - A later run replaces the `## Position` section and leaves the rest of the record as it is.
+   - When a record exists, update it instead of starting again: recheck the route line, Now, Next, the date and every state, and keep the decisions and corrections [that page](../system/references/project-record.md#keeping-it-current) says to keep.
 2. **Record each accepted correction once:**
    - Part of a step the route still has to run: a row in *Corrections* that names the step. The step does it.
    - Part of a step already done: reopen that step on its work record, as [reopens](../system/references/work-record.md#reopen-an-earlier-decision) describes.

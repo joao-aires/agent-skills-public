@@ -1315,8 +1315,8 @@ def whereami(m):
                 'Four stages from left to right. whereami reads the conversation, documents, work items and code. '
                 'It reports where each system is on the path from requirements to release, with the gap '
                 'behind the current position marked as off course. You answer: what is settled and which '
-                'corrections to accept. Accepted corrections then become a reopened step or a new work item for '
-                'intake, and a gap nothing depends on is left alone. Nothing is written before you answer.')
+                'corrections to accept. A correction then goes to its step on the route or becomes a new work item, '
+                'and intake sets the route; a gap nothing depends on is left alone. Nothing is written before you answer.')
     d.text(20, 26, 'Where am I? Find the position, then correct the course.', 16, 'tx', 'start', 700)
 
     # what it reads
@@ -1365,15 +1365,17 @@ def whereami(m):
     d.text(48, y + 30, 'You answer', 14, 'askt', 'start', 700)
     d.lines(48, y + 49, ['what is settled, and', 'what to correct'], 13, 'mu', step=17)
     d.line([(192, y + 34), (236, y + 34)], 'ln', width=2)
-    cards = (('In current work', 'reopens a step'), ('Separate work', 'a new work item'),
-             ('No later effect', 'left alone'))
+    cards = (('No later effect', 'left alone'), ('On the route', 'its step handles it'),
+             ('Separate work', 'a new work item'))
     d.text(236, y - 12, 'Each correction', 13.5, 'mu', 'start', 700)
     for k, (a, b) in enumerate(cards):
         x = 236 + k * 162
-        d.rect(x, y, 154, 68, 'gen' if k == 2 else 'card', r=10, stroke=1.2)
+        d.rect(x, y, 154, 68, 'gen' if k == 0 else 'card', r=10, stroke=1.2)
         d.text(x + 12, y + 28, a, 13, 'tx', 'start', 700, limit=136)
         d.text(x + 12, y + 48, b, 13, 'mu', limit=136)
-    d.line([(718, y + 34), (764, y + 34)], 'ln', width=2)
+    # both of the last two go on to intake
+    d.line([(475, y + 68), (475, y + 80), (740, y + 80), (740, y + 34), (764, y + 34)], 'ln', width=2)
+    d.line([(714, y + 34), (740, y + 34)], 'ln', end=False, width=2)
     d.pill(766, y + 19, 'intake', chip_class(m, 'intake'), 14, 30)
     d.text(R, y + 68, 'sets the route', 13, 'mu', 'end')
     d.h = 404

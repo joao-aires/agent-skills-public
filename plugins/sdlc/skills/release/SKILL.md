@@ -75,7 +75,7 @@ Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses 
 
 ## Stopping point
 
-When readiness is established and the action is not yet authorized, ask one explicit question that names the action, the artifact and the target, for example "Deploy `web@4f1c2e9` to production now, with rollback to `web@a1b2c3d`?" Do not ask "Shall I proceed?". After a release, [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the release record and where it lives, and ask whether to continue to the operating activity that follows or change something. That activity is `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use.
+When readiness is established and the action is not yet authorized, ask one explicit question that names the action, the artifact and the target, for example "Deploy `web@4f1c2e9` to production now, with rollback to `web@a1b2c3d`?" Do not ask "Shall I proceed?". After a release, move the [project record](../system/references/project-record.md#keeping-it-current), when there is one, to the next milestone, and [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the release record and where it lives, and ask whether to continue to the operating activity that follows or change something. That activity is `run-production-readiness-review` before a service is depended on, or `run-operations-review` and `run-product-feedback-analysis` once it is in use. When the plan has another milestone, offer its `analyze` step too.
 
 ## Composition
 

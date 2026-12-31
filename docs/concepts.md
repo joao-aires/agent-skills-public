@@ -124,7 +124,7 @@ A short session bootstrap tells the agent that a request to build, change, fix o
 
 ### What if the work is already under way?
 
-A project often reaches the process with designs, a plan and decisions already made. `whereami` works like a GPS: it finds where each system stands, compares that with what the process would have produced by then, and shows what is off course. A correction counts only when work ahead rests on it, so finished work does not collect new paperwork. What you accept is saved in the **project record**, which every project keeps in one place and one format, and becomes work for `intake`. Each step then updates its part of that record, so anyone can open it and see where the project is and what comes next. Your documents stay where they are. [Pick up existing work](usage.md#pick-up-existing-work) shows it.
+A project often reaches the process with designs, a plan and decisions already made. `whereami` works like a GPS: it finds where each system stands, compares that with what the process would have produced by then, and shows what is off course. A correction counts only when work ahead rests on it, so finished work does not collect new paperwork. What you accept is saved in the **project record**, which has one place and one format in every project, and becomes work for `intake`. Each step then updates its part of that record, so anyone can open it and see where the project is and what comes next. Your documents stay where they are. [Pick up existing work](usage.md#pick-up-existing-work) shows it.
 
 ### Where is the state kept?
 

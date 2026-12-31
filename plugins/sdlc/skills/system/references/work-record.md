@@ -33,7 +33,7 @@ The step that opens the record also writes `## Expertise by step` with one empty
 
 ## Reading and updating it
 
-Each step reads the lines before its work and updates the route line at its stop, together with the sections of the record it owns. A new session reads the work record first and resumes from it.
+Each step reads the lines before its work and updates the route line at its stop, together with the sections of the record it owns. A new session reads the work record first and resumes from it. When the project has a [project record](project-record.md), which `.conditor.md` names, the step also [updates its part of it](project-record.md#keeping-it-current) at the same stop.
 
 The phase is not written: it follows from the current activity. A tracker status, the pull request and the conversation show this state and do not replace it; when they disagree, the work record is right and the others are updated. For an epic, the epic's issue carries the line with the milestone in focus, and the project plan keeps the milestone status and ticket index.
 
@@ -50,7 +50,7 @@ The engagement state is a small record of what is actually happening, kept in th
 - implementation starts before the design is settled;
 - another agent or person may pick up the work.
 
-Do not use it for a one-shot question or a small fix: the route line is enough there. For project-level work, such as a new product writing its standing documents milestone by milestone, the work record is the epic's issue. A new session resumes from the state's focus and keeps it current at each transition.
+Do not use it for a one-shot question or a small fix: the route line is enough there. For project-level work, such as a new product writing its standing documents milestone by milestone, the work record is the epic's issue. A new session resumes from the state's focus and keeps it current at each transition. A project record's Now and Next are its focus and next transition: keep only the threads, parked topics and authority in the state block.
 
 ```markdown
 ## Engagement state
