@@ -3,7 +3,7 @@ name: letsgo
 description: >-
   Workflow that switches the sdlc process on for software meant to last: it writes a
   `.conditor.md` file for this folder, or for a parent folder that holds several repositories,
-  and hands the work in progress to intake. `/letsgo off` switches it off again. Applies only when
+  and hands the work in progress on. `/letsgo off` switches it off again. Applies only when
   the user types it.
 user-invocable: true
 disable-model-invocation: true
@@ -26,7 +26,7 @@ The switch is a file, `.conditor.md`. The bootstrap looks for the nearest one fr
 - **First:** look for a `.conditor.md` from the working folder up and say what it covers. Then ask the scope and where work records go, with a default for each, and wait for the answer. Skip the questions only when the user's message already answered them.
 - **Produces:** the `.conditor.md` file.
 - **Stops at:** the two questions, then the file written and what it covers.
-- **Next:** Load the `intake` skill with the work in progress as the request.
+- **Next:** Load the `whereami` skill when the project already has design documents, a plan or decisions to build on; otherwise load the `intake` skill with the work in progress as the request.
 
 ## Switch it on
 
@@ -43,11 +43,14 @@ The switch is a file, `.conditor.md`. The bootstrap looks for the nearest one fr
    work records: docs/issues/ (no tracker)
    ```
 
-   The `work records:` line sets the home of issue records only. ECRs, incident records and other documents keep their [usual homes](../artifacts/references/homes.md) unless the line names them too.
+   The `work records:` line sets the home of issue records only. ECRs, incident records and other documents keep their [usual homes](../artifacts/references/homes.md) unless the line names them too. `whereami` or `intake` later adds a `project record:` line that points to the [project record](../system/references/project-record.md).
 
    It is a project file. In a repository it is committed with the next change, so everyone who works there gets the same process.
 4. **Say what changed.** New sessions in that folder start software work at `intake`. Clients that check on each message, such as Claude Code, OpenCode and Pi, follow the process from the next message; Cursor follows it from the next session.
-5. **Hand off to `intake`.** Load the `intake` skill with the work in progress as the request. Code, notes and decisions that already exist are its inputs, recorded as such in the work record, not rebuilt. When the route needs foundations the project lacks, `intake` puts `setup` first.
+5. **Hand off.** Which skill comes next depends on what already exists:
+   - **A project record,** which the `project record:` line names: load the `intake` skill, which continues from it.
+   - **Design documents, a plan, tickets or decisions made in this conversation:** load the [`whereami`](../whereami/SKILL.md) skill. It finds where the work stands and asks what is settled, so the route starts from there and not from the beginning.
+   - **Little or nothing yet, or only some code:** load the `intake` skill with the work in progress as the request. The code is an input, recorded in the work record, not rebuilt. When the route needs foundations the project lacks, `intake` puts `setup` first.
 
 ## Switch it off
 

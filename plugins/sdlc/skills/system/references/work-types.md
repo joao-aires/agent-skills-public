@@ -52,7 +52,7 @@ When a light check finds real impact, such as a bug that turns out to need a new
 
 ## Mode: build or change a baseline
 
-The mode follows one question: do accepted documents already cover this area?
+The mode follows one question: do accepted documents already cover this area? A document the user settled in a [saved position](../../whereami/SKILL.md#save-the-answer) counts as accepted, whatever its name or format.
 
 - **Build.** No accepted document covers it. Elicit and specify, and write or extend the standing documents: the PRD, the SRS, the SDD with its C4 views, the API specification, ADRs, the security and privacy design. They start `proposed` and are accepted milestone by milestone.
 - **Change.** Accepted documents cover it. Run an impact analysis: find which requirement IDs and which design views or interfaces are added or changed, edit those documents in place in the same pull request as the code, and list each edit in the ECR, for example "SDD §5.2: added NotificationService between Booking and Email". An ECR is required whenever change mode edits a standing document; by default it lives in `docs/changes/`. Create a new document only for something genuinely new: an ADR for a real decision, a UI prototype, an API specification for a new service. There is no separate architecture diff: the Git diff is exact, and the ECR is its readable summary.

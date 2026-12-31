@@ -2,7 +2,7 @@
 
 This page walks through four common situations, from the largest piece of work to an emergency, each with a diagram, a table of the steps and an example conversation you can expand. A table then covers four more. [Concepts](concepts.md) explains why it works this way, and the [reference](reference.md) has every route.
 
-[Before you start](#before-you-start) · [Switch a project on](#switch-a-project-on) · [New application](#new-application) · [Feature](#feature) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [More situations](#more-situations) · [Other ways to work](#other-ways-to-work)
+[Before you start](#before-you-start) · [Switch a project on](#switch-a-project-on) · [Pick up existing work](#pick-up-existing-work) · [New application](#new-application) · [Feature](#feature) · [Bug](#bug-from-a-customer) · [Incident](#incident) · [More situations](#more-situations) · [Other ways to work](#other-ways-to-work)
 
 ## Before you start
 
@@ -14,7 +14,7 @@ This page walks through four common situations, from the largest piece of work t
    ```
 
    [Installation](installation.md) covers Codex, VS Code and other clients.
-2. **Switch the project on with `/letsgo`** in a session in your repository. It asks two questions, writes a `.conditor.md` file and hands the work to `intake`. [Switch a project on](#switch-a-project-on) shows what changes. When the project lacks working build and test commands or a map of where each document lives, `intake` puts `setup` first on the route. `setup` writes no `AGENTS.md` or `CLAUDE.md`.
+2. **Switch the project on with `/letsgo`** in a session in your repository. It asks two questions, writes a `.conditor.md` file and hands the work to `intake`, or to `whereami` when designs, a plan or decisions already exist. [Switch a project on](#switch-a-project-on) shows what changes. When the project lacks working build and test commands or a map of where each document lives, `intake` puts `setup` first on the route. `setup` writes no `AGENTS.md` or `CLAUDE.md`.
 3. **Talk to your coding agent** in plain language. You do not need to name skills. In a switched-on project, `intake` classifies what you ask for and picks the route. You can still name an activity: `/sdlc:design` in Claude Code, `design` in the Codex skill picker, or `@design` in OpenCode.
 
 In every scenario, each activity ends in one of three ways: it waits for you to accept its output (as `design` does), asks what comes next (as `intake` does), or hands straight on inside the implement, test and review loop. [Concepts](concepts.md#why-stopping-points-and-why-ask-before-moving-on) explains the three. Merging, deploying and contacting people each need your explicit go-ahead.
@@ -25,13 +25,13 @@ Not sure where to start? Ask `/sdlc:system` for help choosing an activity.
 
 The process is opt-in for each project, so a throwaway script or a quick page stays quick. Without the file, the agent works as usual. Expertise skills still load, and an activity you name still runs. When the work starts to look meant to last, the agent suggests `/letsgo` once and leaves the choice to you. Only you start it: the agent never writes the file itself.
 
-![The process is opt-in: not switched on, the agent works as usual and suggests /letsgo once the work looks meant to last; /letsgo, which only you start, asks the scope and where records go, writes .conditor.md and hands the work to intake; switched on, every request starts at intake with a work record, stops and an expertise search at each step. A .conditor.md in a parent folder covers the repositories under it, and one that says process: off switches its folder off](images/opt-in.svg)
+![The process is opt-in: not switched on, the agent works as usual and suggests /letsgo once the work looks meant to last; /letsgo, which only you start, asks the scope and where records go, writes .conditor.md and hands the work on; switched on, every request starts at intake with a work record, stops and an expertise search at each step. A .conditor.md in a parent folder covers the repositories under it, and one that says process: off switches its folder off](images/opt-in.svg)
 
 | Step | You say | Activity | It writes, and where | It stops at |
 | --- | --- | --- | --- | --- |
 | 1 | "Make me a page to list my clients" | none | The code you asked for | Your next request, with one suggestion to type `/letsgo` if the work looks meant to last |
 | 2 | `/letsgo` | `letsgo` | Nothing yet | Two questions: the scope, and where work records go |
-| 3 | "This repository, no tracker" | `letsgo`, then `intake` | `.conditor.md` at the root of the scope; then the work record, with what already exists as input | The route |
+| 3 | "This repository, no tracker" | `letsgo`, then `intake`, or `whereami` when plans already exist | `.conditor.md` at the root of the scope; then the work record, with what already exists as input | The route |
 
 The file says `process: on` and where work records go. It covers its folder and every folder under it, so one file in a parent folder covers several repositories. A `.conditor.md` that says `process: off`, which `/letsgo off` writes, switches its folder off again, including a subfolder of a switched-on parent. Commit the file so everyone who works in the repository gets the same process. Claude Code, OpenCode and Pi follow it from your next message; Cursor follows it from the next session.
 
@@ -49,6 +49,35 @@ The file says `process: on` and where work records go. It covers its folder and 
 > **You:** This repository, no tracker.
 >
 > **Agent (intake):** I wrote `.conditor.md` at the repository root. This is an epic in build mode: the clients page is recorded as an input, and the open questions are invoices, PDF export and sharing. I opened `docs/issues/0001-invoicing-app.md` with its route line. Continue to `define` for the PRD?
+
+</details>
+
+## Pick up existing work
+
+You may already have design documents, a phased plan or decisions made in a chat. Ask "where are we?" or type `/whereami`. `/letsgo` runs it for you when it finds that kind of work. It reads what exists, whatever the files are called, and tells you where you are, what is off course and what comes next.
+
+![Where am I: whereami reads the conversation, documents, work items and code; reports where each system is and what is off course; you say what is settled and what to correct; a correction goes to a step on the route, becomes a new work item, or is left alone, and intake sets the route. Nothing is written before you answer](images/whereami.svg)
+
+| Step | You say | Activity | It writes, and where | It stops at |
+| --- | --- | --- | --- | --- |
+| 1 | `/letsgo`, or "where are we?" | `whereami` | Nothing yet | A report: each system's phase, what is settled, draft, outdated or missing, suggested corrections, and the step to resume at |
+| 2 | "Right. The design is settled. Fix the first two, skip the third" | `whereami` | The position in the project record, `docs/issues/project.md` or the project's epic in your tracker, and an issue for each separate correction | The step to resume at |
+| 3 | "Go ahead" | `intake` | Nothing new when the route is already agreed | The route, resumed at the first step your work does not cover |
+
+Your documents stay where they are, under their own names. A gap that an upcoming step will fill waits for that step. A correction to finished work reopens its step or, when it is separate, becomes a new item. `plan` checks the corrections that are due before each milestone. Ask again at any time: a later run rechecks everything and updates the saved position.
+
+**The project record is the one place to look.** A product planned as a whole has one, always with the same headings: what is happening now and what is next, the state of each system from requirements to operation, decisions not yet in a document, and open corrections. Each step updates its part when it stops, and `.conditor.md` points to it. The [project record reference](../plugins/sdlc/skills/system/references/project-record.md) has the template.
+
+<details>
+<summary>Example conversation</summary>
+
+> **You:** /letsgo This repository, no tracker.
+>
+> **Agent (whereami):** `docs/how-it-works.md` covers the design and `docs/phases.md` the plan. Offline notes and the shared login exist only in this chat. Before phase 1 you need testable requirements and a prototype of the note screen. Search can wait for phase 4. Is that right, and are the design and the plan settled?
+>
+> **You:** Yes, both are settled.
+>
+> **Agent (whereami):** I saved the position, with both chat decisions, in `docs/issues/project.md`. The route resumes at the requirements for phase 1: `define ✓ → plan ✓ → M1: analyze ▸`. Continue?
 
 </details>
 
