@@ -1,7 +1,7 @@
 ---
 name: setup
 description: >-
-  Establishes or repairs a project's foundations: commands, layout and the artifact home map.
+  Establishes or repairs a project's foundations: commands, layout, and where documents and work items live.
   Use for "set up this repo", adopting a repository, or commands that fail on a clean checkout.
 user-invocable: true
 metadata:
@@ -50,6 +50,13 @@ Use the [`artifacts`](../artifacts/SKILL.md) skill and its [artifact homes](../a
 For each type, record the authoritative home, owner, update trigger and access boundary. Start with what exists. Do not create empty folders or a theoretical documentation portfolio. If an established map already exists, verify it instead of replacing it. This map is the repository’s one-stop shop for artifact placement. The generic method stays in the artifact system.
 
 Every routed piece of work keeps its state in its [work record](../system/references/work-record.md), so the map must give each work record a home. When the project has no tracker, record the repository home for issues (by default `docs/issues/`); when it has no engineering workspace, record the one for research reports (by default `docs/research/`). Create a folder only when a record goes in it.
+
+When the project has a tracker or a wiki, the map also says how it is used. Read what is connected first, then ask only what it does not show:
+
+- **Tracker:** the project or board, which status means ready, in progress, in review and done, how the work type is marked (an item type or a label), and whether agents may create and move items.
+- **Wiki:** which documents live there rather than in the repository, and who updates them.
+
+Name a tracker or wiki you cannot reach as not connected. Do not set one up unless the user asks.
 
 ## Write no agent instruction files
 

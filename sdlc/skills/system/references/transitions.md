@@ -34,7 +34,7 @@ Each document the step wrote ends with its `## Sources`: what each section rests
 
 When an activity finishes its job, it:
 
-1. presents what it wrote and where: the artifact, section or revision, with links or paths, and its line under `## Expertise by step`;
+1. presents what it wrote and where: the artifact, section or revision, with links or paths, its line under `## Expertise by step`, and the [project record](project-record.md#keeping-it-current) updated when the project has one;
 2. names the next activity that fits the result, and why;
 3. asks the user whether to continue to that activity or change something in what was just done.
 

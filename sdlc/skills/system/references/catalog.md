@@ -62,6 +62,14 @@ Security design is a **method**, not a phase: it attaches to the activity that o
 | --- | --- | --- |
 | [deliver](../../deliver/SKILL.md) | Tickets are ready and someone wants them built: "build milestone M1", "work through the ready tickets" | Each ticket merged into the integration branch or blocked on a recorded decision, with status in the tracker; one integrated review over the milestone's diff, then a question before `release` |
 
+## Find the position
+
+[whereami](../../whereami/SKILL.md) is the workflow that places a whole project, usually one that reached the process halfway.
+
+| Workflow | Use when | Ends on |
+| --- | --- | --- |
+| [whereami](../../whereami/SKILL.md) | "Where are we?", "what's left?", or design documents, a plan and decisions already exist | A report of the position and what is off course; after the user's answer, the saved position and a work item for each separate correction, ready for `intake`; no document or code changes |
+
 ## Design modes
 
 Design is one activity with several modes. They are not separate activities or phases.

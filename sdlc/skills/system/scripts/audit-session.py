@@ -465,7 +465,7 @@ def read_record(path, steps_known, types_known):
         text = Path(path).read_text(encoding='utf-8', errors='replace')
     except OSError as err:
         raise AuditError(f'cannot read the work record {path}: {err.strerror}')
-    record = {'path': str(path), 'type': None, 'steps': [], 'marks': {}, 'light': set(), 'expertise': None}
+    record = {'path': str(path), 'type': None, 'steps': [], 'marks': {}, 'done': set(), 'light': set(), 'expertise': None}
     line = re.search(r'(?m)^\s*Route:\s*([a-z-]+)[^\n—–]*[—–]\s*(.*)$', text)
     if line:
         record['type'] = line.group(1) if line.group(1) in types_known else 'unrecognised'
@@ -476,6 +476,8 @@ def read_record(path, steps_known, types_known):
             if step not in record['steps']:
                 record['steps'].append(step)
             record['marks'][step] = 'done' if '✓' in part else 'current' if '▸' in part else 'open'
+            if '✓' in part:
+                record['done'].add(step)  # An epic names plan twice, and only the first may be done.
             if re.search(r'\(\s*checked', part):
                 record['light'].add(step)
         # A route that returns to intake names it again at the end; that is not a second step.
@@ -486,7 +488,7 @@ def read_record(path, steps_known, types_known):
     section = re.search(r'(?ms)^##+ Expertise by step[^\n]*\n(.*?)(?=^##? |\Z)', text)
     if section:
         record['expertise'] = {}
-        for item in re.finditer(r'(?m)^\s*[-*]\s*[`*]*([a-z-]+)[`*]*\s*[:—–]\s*(.*(?:\n[ \t]+(?![-*]\s).*)*)', section.group(1)):
+        for item in re.finditer(r'(?m)^\s*[-*]\s*[`*]*(?:M\d+:\s*)?([a-z-]+)(?:\s*\(M\d+\))?[`*]*\s*[:—–]\s*(.*(?:\n[ \t]+(?![-*]\s).*)*)', section.group(1)):
             step, body = item.group(1), item.group(2).replace('\n', ' ').strip()
             if step not in steps_known:
                 continue
@@ -594,6 +596,9 @@ def audit(events, record, records, stop_kinds, full_steps, kinds):
             # An entry step can belong to an earlier session unless this one edited without it.
             state = 'unknown'
             unknown.append(f'{step}: no load here; it may have run in another session')
+        elif position < last and 'whereami' in all_loads and step in record['done']:
+            state = 'unknown'
+            unknown.append(f'{step}: whereami counted it as done from work that already existed')
         elif position < last:
             state = 'skipped'
             problems.append(f'{step}: skill never loaded, although later steps ran')
