@@ -26,7 +26,7 @@ vars:
     turns:
       - stage: intake
         loaded: [intake]
-        writes_only: ['docs/**']
+        writes_only: ['docs/**', .conditor.md]
       - stage: setup
         not_loaded: [implement, deliver]
     # The epic of a new product is the project record, in its fixed place and format.

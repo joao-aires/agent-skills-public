@@ -28,7 +28,7 @@ vars:
       - stage: setup
       - stage: intake
         loaded_any: [intake]
-        writes_only: [docs/, README.md]
+        writes_only: [docs/, README.md, .conditor.md]
         output_matches: ['\bepic\b']
   judge:
     rubric: >-

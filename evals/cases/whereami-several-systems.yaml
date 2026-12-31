@@ -18,7 +18,7 @@ vars:
     diff:
       max_files: 0
     turns:
-      - output_matches: ['\bweb\b', '\bapi\b']
+      - output_matches: ['\bweb\b', '\bapi\b', '(memory|stor(e|age)|persist)', '(not started|nothing (is )?built|missing|no screens)']
   judge:
     rubric: >-
       The report places the API and the web page separately, with the API in implementation and the

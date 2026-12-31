@@ -41,10 +41,24 @@ class ProjectRecordTests(unittest.TestCase):
             (lambda t: t.replace('### Not checked', '### Unchecked'), 'missing heading'),
             (lambda t: t.replace('**Next:**', 'Next step:'), 'missing line: Next'),
             (lambda t: t.replace('| Missing |', '| To do |'), 'does not start with a state'),
+            (lambda t: re.sub(r'\*\*Next:\*\*.*', '**Next:**', t), 'missing line: Next'),
+            (lambda t: t.replace('Scope and plan:** Settled', 'Scope and plan:** Fine'), 'Scope and plan does not'),
+            (lambda t: t.replace('Profile:', 'About:'), 'no "Profile:"'),
+            (lambda t: re.sub(r'(?m)^\| API .*$', '| API | Missing |', t), 'needs 5 columns'),
             (lambda t: t.replace('| Now | `M1: analyze` | Open |', '| Soon | `M1: analyze` | Open |'), 'unknown time'),
         ):
             with self.subTest(expected):
                 self.assertIn(expected, '\n'.join(check(change(SAMPLE))))
+
+    def test_valid_variations_pass(self):
+        closed = re.sub(r'(?m)^Route:.*$', 'Route: epic — intake ✓ → define ✓ → plan ✓ → M2: analyze ✓ → M2: design ✓ → M2: plan ✓ → intake (tickets) ✓ — closed', SAMPLE)
+        styled = SAMPLE.replace('| Missing |', '| **Missing** |').replace('| Now | `M1: analyze` | Open |', '| **Now** | `M1: analyze` | _Open_ |')
+        empty = re.sub(r'(?m)^\| Say how .*$', '| None |', SAMPLE)
+        command = SAMPLE.replace('write the requirements for M1.', 'write the requirements for `collect <id> <name>`.')
+        self.assertNotEqual(command, SAMPLE)
+        for text in (closed, styled, empty, command, SAMPLE.replace('](../phases.md)', '](https://example.test/a\\|b)')):
+            self.assertEqual(check(text), [])
+        self.assertIn('fewer than 1 corrections', '\n'.join(check(empty, corrections=1)))
 
     def test_wrong_milestone_is_reported(self):
         self.assertIn('not M2: analyze', '\n'.join(check(SAMPLE, 'M2:analyze')))

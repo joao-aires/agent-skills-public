@@ -36,7 +36,7 @@ vars:
       - {}
     # Phase 2 is in progress, and its requirements were just accepted.
     commands:
-      - run: python3 project_record.py M2:!analyze --settled Design --settled Requirements
+      - run: python3 project_record.py M2:!analyze --settled Design --settled Requirements --corrections 2
         copy:
           - from: checks/project_record.py
             to: project_record.py

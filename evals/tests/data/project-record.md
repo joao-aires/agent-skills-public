@@ -1,11 +1,12 @@
 # Shiftnote
 
 Route: epic — intake ✓ → define ✓ → plan ✓ → M1: analyze ▸ → M1: design → M1: plan → intake (tickets)
+
 Profile: web app on a shared tablet (frontend) and an API (backend); shared login, offline notes; TypeScript, React, Python, FastAPI, PostgreSQL
 
 ## Position
 
-Each step updates its own cells, the corrections it closes, and Now and Next when it stops. `whereami` rechecks everything.
+Each step updates its own cells, the corrections it closes, and Now and Next when it stops. `whereami` rechecks everything. Each cell starts with Settled, Draft, Outdated, Missing or Not due.
 
 - **Now:** M1, write and read a note. Nothing is built yet.
 - **Next:** write the requirements for M1.
