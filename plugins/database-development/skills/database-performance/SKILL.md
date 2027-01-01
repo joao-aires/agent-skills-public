@@ -1,8 +1,9 @@
 ---
 name: database-performance
 description: >-
-  Database performance: latency, throughput, contention, connections and resources. Use when
-  queries are slow, the database is saturated, or an index or cache change is considered.
+  SQL and database performance: slow queries, EXPLAIN plans, throughput, contention, connections
+  and resources. Use when queries are slow, the database is saturated, or an index or cache
+  change is considered.
 license: MIT
 metadata:
   kind: method

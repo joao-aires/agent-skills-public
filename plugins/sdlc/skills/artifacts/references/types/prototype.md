@@ -5,12 +5,12 @@ A prototype is the validation evidence for a frontend component: a clickable mod
 | Field | Value |
 | --- | --- |
 | Set | Validation evidence for a frontend component |
-| Standard | None formal; a clickable prototype at the fidelity the open questions need, with WCAG 2.2 as the accessibility reference where applicable |
+| Standard | None formal; a first slice (the design system the screens share and the key journeys of the accepted scope), with WCAG 2.2 as the accessibility reference where applicable |
 | Answers | Can the user complete the key journeys, and does the interface look and behave the way they expect, before it is built? |
 | Absorbs | Clickable flows, representative screens and states, realistic content, the questions put to the user and their answers |
-| Default home | The design workspace, or `prototypes/<milestone>/` in the application repository, linked from the design specification |
+| Default home | `prototypes/<milestone>/` in the application repository, linked from the design specification; see [artifact homes](../homes.md) for the alternate |
 | Status | draft, proposed, accepted, superseded |
-| Written by | `design`, before `plan` calls the milestone ready; the [prototype](../../../prototype/SKILL.md) method owns the build craft |
+| Written by | `design`, before `plan` calls the milestone ready; the [prototype](../../../prototype/SKILL.md) method owns how it is built |
 
 Apply the [quality bar](../quality-bar.md) and resolve the home with [artifact homes](../homes.md).
 
@@ -44,7 +44,8 @@ error, denied, partial, long content and success.
 The specific choices the user is asked to judge, each with the options shown.
 
 ## Feedback and revisions
-What the user said, what changed in response, and the revision shown again.
+What the user said, what changed in response, the numbered principle each point
+became in the prototype's principles file, and the revision shown again.
 
 ## Limits
 What the prototype fakes or omits, and what it does not prove.
@@ -57,11 +58,11 @@ One row per section: what it rests on, such as a requirement, a standard, offici
 
 **The accepted scope, no more.** Draw the journeys and screens that the accepted requirements and the request cover. A screen for a feature the product does not have or the scope does not include, such as a later milestone's dashboard, appears only when the user asked for exploration: kept apart from the journeys to judge and labelled as out-of-scope exploration. Concept screens mixed into the journeys turn a design review into a scope discussion.
 
-**Fidelity follows the question.** Use the lowest fidelity that lets the user judge the open choice. Navigation and task order need clickable wireframes. Visual direction, density and typography need rendered screens. Interaction timing and feedback need a working prototype. Say which parts are which.
+**A first slice, at the fidelity the question needs.** The evidence a milestone needs is a first slice: the design system its screens share, built first, and the key journeys of the accepted scope, clickable in the states they reach. Further screens follow on request. Within the slice, use the lowest fidelity that lets the user judge the open choice. Navigation and task order need clickable wireframes. Visual direction, density and typography need rendered screens. Interaction timing and feedback need a working prototype. Say which parts are which.
 
 **Real content and states.** Use realistic data, the longest and shortest plausible values and the failure states. A happy path alone hides most of what users reject.
 
-**Ask, do not present.** End each walkthrough with specific questions, for example "Should saving a search confirm in place or open the list?", rather than "Any feedback?". Record each answer and the change it caused.
+**Ask, do not present.** End each walkthrough with specific questions, for example "Should saving a search confirm in place or open the list?", rather than "Any feedback?". Record each answer and the change it caused, and [turn each point into a principle](../../../prototype/references/specified-prototype.md#turn-feedback-into-principles) that binds the screens not yet shown.
 
 **Keep it disposable.** A prototype answers questions; it is not the code implementation keeps. Implementation builds from the accepted design specification and checks its screens against the accepted prototype.
 
@@ -109,7 +110,8 @@ Results → save dialog (empty name, duplicate name, saved) → list (empty, 1, 
 2. Is 40 items without search usable, or does the list need a filter?
 
 ## Feedback and revisions
-v2: user chose A and asked for a filter above 20 items. v3 adds the filter. Accepted on v3.
+v2: user chose A and asked for a filter above 20 items; principle 4 now says any list over
+20 items offers a filter. v3 adds the filter. Accepted on v3.
 
 ## Limits
 No real persistence; delete always succeeds.

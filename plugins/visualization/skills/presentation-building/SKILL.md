@@ -3,11 +3,11 @@ name: presentation-building
 description: >-
   Creates a single-file HTML slide deck with narrative, visual direction and layout. Use when
   someone asks for slides, a deck or a presentation.
+disable-model-invocation: true
 metadata:
   kind: activity
   domain: visualization
   phase: cross-phase
-  version: '1.0'
   scope: generic
   invocation: user
 ---

@@ -1,17 +1,15 @@
 ---
 name: business-strategy
 description: >-
-  Business strategy method and the shared reasoning model of the strategy activities: the six
-  strategy questions, modes, option set, evidence discipline, and the references and templates
-  those activities load for opportunity, positioning, economics, durability and falsifiable
-  choices.
+  Business strategy method behind the strategy activities: the six strategy questions, modes,
+  option set and evidence discipline. Use to reason about opportunity, positioning, economics or
+  durability across activities.
 user-invocable: true
 disable-model-invocation: true
 metadata:
   kind: method
   domain: product
   phase: cross-phase
-  version: '2.7'
   scope: generic
   invocation: user
   references: ../../references/sources.md
@@ -147,233 +145,22 @@ A strategy engagement may leave durable records such as the **strategy brief** �
 
 Product requirements, product roadmaps and engineering change records belong to the development lifecycle (SDLC). Strategy-level outcome and economic measures belong to the operating plan. Product success measures within an accepted strategy belong to product work. This skill supplies the direction those artifacts must remain consistent with. It does not produce a second copy of them.
 
-# Six Fundamental Strategy Questions
+## Six Strategy Questions
 
-These questions are the primary structure of the skill. They are **not a fixed sequence or six mandatory report sections**. Strategy is iterative: evidence from one question can reopen any other question.
+These questions structure the reasoning. They are not a fixed sequence or six mandatory report sections: evidence from one can reopen any other.
 
-For a new deep analysis, start with a provisional thesis, work across the questions that can change the decision, synthesize explicit choices, define falsifiers/tests, and update persistent state.
+| Question | Settles |
+|---|---|
+| 1. What opportunity actually exists? | Who has the problem, what they do today and why now |
+| 2. Where should we play? | The segment, layer, channel and beachhead to concentrate on first |
+| 3. How can we win? | Why customers choose this over the best alternative, and what we will not do |
+| 4. How does this become a great business? | Who pays, the pricing metric, margins and who captures the surplus |
+| 5. Why does the advantage persist? | What compounds, what commoditizes and which control point develops |
+| 6. What must be true, and what changes our mind? | Critical assumptions, falsifiers, tripwires and the cheapest next test |
 
-```text
-provisional thesis
-      ↕
-1. opportunity ↔ 2. where to play ↔ 3. how to win
-      ↕                 ↕                 ↕
-4. great business ↔ 5. durability ↔ 6. what must be true
-      ↓
-explicit choices + tests + updated state
-```
+Before working a question, read its section in [strategy questions](references/strategy-questions.md), which lists what to test and the references to load. For a new deep analysis, start with a provisional thesis, work the questions that can change the decision, make the choices explicit and update persistent state.
 
-## 1. What opportunity actually exists?
-
-Establish the reality underneath the proposed business:
-
-- who has the problem or desired outcome;
-- economic buyer versus user/beneficiary;
-- pain, urgency, frequency, and trigger;
-- current workflow and actual alternatives, including do nothing and internal build;
-- behavior change, trust, organizational norms, culture, and geography when material;
-- why now and what structural change creates the opening;
-- market actors, value chain, budgets, profit pools, platforms, standards, and constraints;
-- current and plausible future market size when it affects the decision;
-- what is fact, inference, assumption, and strategic judgment.
-
-For novel markets, test whether an apparently new category represents real new demand, a shift of an existing budget, or only technical novelty.
-
-Use as relevant:
-
-- `references/decision-framing.md`
-- `references/research-protocol.md`
-- `references/market-system-mapping.md`
-- `references/customer-behavior-and-culture.md`
-- `references/competitive-dynamics.md`
-- `references/market-sizing.md`
-
-## 2. Where should we play?
-
-Choose the part of the opportunity where the company should concentrate first.
-
-Compare genuine alternatives across:
-
-- customer segment and economic buyer;
-- job / use case / workflow;
-- geography;
-- product layer or place in the value chain;
-- channel or ecosystem;
-- beachhead market;
-- high-touch versus self-serve motion;
-- proprietary versus open-source boundary where relevant.
-
-Prefer a coherent beachhead that can be won deeply over an arbitrary small niche or a thin presence in a huge TAM. Ask whether customers share enough pain, workflow, buying criteria, willingness to pay, and distribution for one product/GTM motion to become strongly preferred.
-
-Separate the **first market** from the **long-term destination**.
-
-Use as relevant:
-
-- `references/wedge-selection.md`
-- `references/market-system-mapping.md`
-- `references/customer-behavior-and-culture.md`
-- `references/market-sizing.md`
-
-## 3. How can we win?
-
-Define why customers choose this company and why the position is strategically advantaged.
-
-Test:
-
-- magnitude of customer value versus the best alternative: incremental, meaningful, dramatic, or qualitatively new;
-- whether the difference is large enough to change behavior or the comparison set;
-- positioning and category frame;
-- distribution advantage and route to the buyer;
-- beachhead dominance potential;
-- capabilities the company must uniquely perform well;
-- competitor response, bundling, internal build, and future entrants;
-- expansion geometry: why winning the first market makes the next move easier;
-- what the company intentionally will **not** do.
-
-For novel, exploratory or development work, test non-consensus hypotheses:
-
-```text
-What does the market broadly believe?
-What might it be wrong about?
-What do we believe instead?
-Why might we be right?
-If true, what opportunity follows?
-What evidence would falsify the belief?
-```
-
-Contrarianism is not evidence.
-
-Use as relevant:
-
-- `references/wedge-selection.md`
-- `references/positioning-and-category.md`
-- `references/competitive-dynamics.md`
-- `references/economic-power-and-value-capture.md`
-
-## 4. How does this become a great business?
-
-Treat business model, monetization, market size, and unit economics as part of strategy—not merely downstream calculations.
-
-Explore materially different models when plausible. Ask:
-
-- who pays, for what outcome, and why;
-- what pricing metric aligns with value;
-- willingness to pay and pricing discretion;
-- subscription, usage, transaction, marketplace, services, licensing, OSS/commercial, or hybrid alternatives as relevant;
-- whether the monetization model changes the product, buyer, wedge, or distribution motion;
-- bottom-up TAM / SAM / realistically obtainable market;
-- GTM and distribution economics;
-- gross margin and variable-cost exposure;
-- retention, expansion, concentration, and revenue quality;
-- customer-count × ACV/usage paths and sensitivities;
-- capital intensity and implementation burden when material;
-- which actors can capture or leak the economic surplus;
-- valuation only when it is part of the user's decision.
-
-A monetization model that weakens adoption, power, distribution, or durability can be strategically inferior even if near-term ARPU is higher.
-
-Use as relevant:
-
-- `references/economic-power-and-value-capture.md`
-- `references/market-sizing.md`
-- `references/revenue-quality-and-unit-economics.md`
-- `references/financial-scenario-modeling.md`
-- `references/valuation-framework.md`
-- `references/open-source-commercialization.md`
-
-Do not jump from a large market number to obtainable revenue or from revenue to valuation.
-
-## 5. Why does the advantage persist?
-
-Test whether today's advantage becomes durable economic power rather than being competed away.
-
-Ask:
-
-- what accumulates with customers, scale, usage, ecosystem, or time;
-- what creates switching costs, network effects, economies of scale, trust/brand, proprietary data/context, standards influence, unique distribution, scarce resources, process advantages, or other barriers;
-- whether a strategic control point develops;
-- what technology or capability is likely to commoditize;
-- whether suppliers or platforms can capture the margin;
-- whether customers can multi-home or switch easily;
-- what incumbents can bundle or copy;
-- whether expansion strengthens or dilutes the power mechanism;
-- which customer need is invariant even if the current technical implementation disappears.
-
-For fast-moving or novel markets, build plausible future states and run the mature-market / last-mover test:
-
-> If the company succeeds and the market matures, what has commoditized, what has compounded, and why does the company still earn attractive returns?
-
-Use as relevant:
-
-- `references/economic-power-and-value-capture.md`
-- `references/moats-and-control-points.md`
-- `references/future-market-scenarios.md`
-- `references/competitive-dynamics.md`
-
-## 6. What must be true, and what changes our mind?
-
-Turn the strategy into falsifiable beliefs and decisions.
-
-For each critical assumption, keep compactly in `strategy-state.md`:
-
-- importance;
-- confidence;
-- strongest supporting and contradicting evidence;
-- falsifier or tripwire;
-- next test;
-- review trigger.
-
-Then attack the strategy:
-
-- strongest incumbent response;
-- customer non-adoption;
-- distribution failure;
-- pricing / unit-economic failure;
-- supplier or platform dependency;
-- commoditization;
-- regulatory/cultural friction;
-- future-state obsolescence;
-- team/capability constraints when relevant.
-
-End with the cheapest evidence-producing actions that test the highest-impact uncertainty.
-
-A review loop is:
-
-```text
-what changed
-→ which evidence / assumptions are affected
-→ which of the six questions should reopen
-→ rerun only the affected analysis
-→ mutate or reaffirm the thesis
-→ update strategy-state + decision-log
-```
-
-Use as relevant:
-
-- `references/research-protocol.md`
-- `references/strategy-stress-testing.md`
-- `references/future-market-scenarios.md`
-
-## Synthesize the Strategy
-
-After working the relevant questions, make the choices explicit:
-
-- strategic ambition / objective;
-- customer and economic buyer;
-- where to play;
-- wedge / beachhead;
-- how to win and positioning;
-- distribution / GTM;
-- business model and monetization;
-- expansion sequence;
-- required capabilities;
-- economic-power / durability mechanism;
-- strategic exclusions;
-- critical assumptions and tests;
-- opportunity cost and rejected alternatives, with the reason each was not chosen;
-- current recommendation and what would change it.
-
-Do not hide unresolved contradictions behind a polished narrative.
+When you synthesize the result or write a deep output, read [strategy synthesis](references/strategy-synthesis.md) for the choices to state and the shape to adapt.
 
 ## Named Strategy Frameworks
 
@@ -433,6 +220,8 @@ Load references selectively.
 
 ### Process and evidence
 
+- `references/strategy-questions.md` — what to test for each of the six questions, with the references each one uses
+- `references/strategy-synthesis.md` — the choices a synthesis states and a deep output shape
 - `references/decision-framing.md` — clarify the decision, options, criteria and reversibility
 - `references/strategy-option-set.md` — minimum three-option comparison, matrix, anti-patterns, decision record and revisit triggers
 - `references/research-protocol.md` — claim-led research, compact evidence tracking, contradiction handling
@@ -485,20 +274,6 @@ Load references selectively.
 
 - `assets/` — compact starting templates for a validation plan, interview guide, strategy brief, GTM plan, operating plan, review, capital plan, unit-economics record and bet record; adapt or omit sections rather than filling them with invented evidence
 - [Source and license record](../../references/sources.md) — reviewed sources, license findings and the decision not to acquire
-
-## Recommended Deep Output
-
-Adapt to the decision. Do not mechanically output every section.
-
-- **Decision / recommendation** — what should be done, why, its opportunity cost and the rejected alternatives
-- **Current thesis and alternatives** — including the option set and any thesis mutation
-- **Opportunity reality** — decisive customer, market and competitive evidence
-- **Where to play + how to win** — beachhead, positioning, distribution, value creation, expansion
-- **Business model + economics** — monetization, market size, pricing, GTM, unit economics and scenarios as relevant
-- **Durability** — economic power, accumulating assets, future-market robustness
-- **Risks / assumptions** — what could break the thesis
-- **Experiments / tripwires** — what to learn next and what would change the recommendation
-- **State changes** — for ongoing `develop` / `review` work
 
 ## Anti-Patterns
 

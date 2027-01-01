@@ -1,8 +1,8 @@
 ---
 name: postgresql-performance
 description: >-
-  PostgreSQL performance from workload evidence: query plans, locking, connections, vacuum and
-  bloat. Use when Postgres queries are slow, plans regress or pools run out.
+  PostgreSQL (Postgres) performance from workload evidence: slow queries, EXPLAIN plans, locking,
+  connections, vacuum and bloat. Use when Postgres is slow, a plan regresses or a pool runs out.
 license: MIT
 metadata:
   kind: method

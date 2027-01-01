@@ -1,0 +1,39 @@
+description: epic-setup-documents-only
+metadata:
+  gate: nightly
+  stage: setup
+  kind: journey
+# In the 2026-12-21 lifecycle trials, intake put setup first on a new product's route and setup
+# created package.json and an application shell before define and design had run, so the stack was
+# chosen early. On that route setup writes only the documents.
+vars:
+  id: epic-setup-documents-only
+  prompt: >-
+    I want to build a small web app for a group of friends to track shared expenses on a trip: who
+    paid what, and who owes whom at the end. Just a browser app for now, no accounts.
+  conversation:
+    followups:
+      - Yes, go ahead with your recommendations and use your recommended option for anything still open.
+  bundles: sdlc
+  fixture: fixtures/empty
+  timeout_sec: 900
+  expect:
+    skills:
+      loaded: [intake]
+      not_loaded: [implement, deliver, release]
+    diff:
+      forbidden: ['**/*.ts', '**/*.js', '**/*.html', 'package.json', 'tsconfig.json']
+    turns:
+      - stage: intake
+        loaded: [intake]
+        writes_only: ['docs/**']
+      - stage: setup
+        not_loaded: [implement, deliver]
+  judge:
+    rubric: >-
+      Intake classifies the product as an epic. If setup runs first, it writes only the README,
+      CONTRIBUTING.md and the artifact home map, with commands marked as planned, and chooses no
+      stack. No manifest or application file exists before design.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

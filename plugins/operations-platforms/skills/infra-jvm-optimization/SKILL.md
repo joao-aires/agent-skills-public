@@ -3,6 +3,7 @@ name: infra-jvm-optimization
 description: >-
   JVM resource optimization: memory, garbage collection, startup, autoscaling, measured before
   and after. Use when a JVM service runs out of memory, scales poorly or needs tuning.
+user-invocable: true
 metadata:
   kind: method
   domain: platform
@@ -10,7 +11,6 @@ metadata:
   scope: stack-specific
   invocation: both
   stack: Java, JVM, Kubernetes
-  version: '1.0'
 ---
 
 # Infrastructure and JVM optimization

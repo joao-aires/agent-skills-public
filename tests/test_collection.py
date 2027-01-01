@@ -138,7 +138,17 @@ class CollectionTests(unittest.TestCase):
             claude = built / "example/.claude-plugin/plugin.json"
             claude.parent.mkdir()
             claude.write_text('{}')
+            cursor = built / "example/.cursor-plugin/plugin.json"
+            cursor.parent.mkdir()
+            cursor.write_text('{"skills": "./skills/"}')
             self.assertFalse(collection.check_built(root, built)[0])
+            stray = built / "example/skills/local/notes.txt"
+            stray.write_text('left behind')
+            self.assertEqual(collection.check_built(root, built)[0], ["example: unexpected file skills/local/notes.txt"])
+            stray.unlink()
+            cursor.write_text('{}')
+            self.assertTrue(any(".cursor-plugin/plugin.json differs" in e for e in collection.check_built(root, built)[0]))
+            cursor.write_text('{"skills": "./skills/"}')
             claude.write_text('{"name": "example"}')
             self.assertTrue(any("differs" in e for e in collection.check_built(root, built)[0]))
             claude.unlink()
@@ -155,6 +165,17 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue(any("resource.txt" in error for error in errors))
             self.assertTrue(any("inventory" in error for error in errors))
 
+    def test_bootstrap_names_only_current_skills(self):
+        self.assertEqual(collection.check_bootstrap(collection.ROOT), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'plugins/sdlc/skills/intake').mkdir(parents=True)
+            (root / 'plugins/sdlc/skills/intake/SKILL.md').write_text('')
+            (root / 'plugins/sdlc/hooks').mkdir()
+            (root / 'plugins/sdlc/hooks/session-bootstrap.md').write_text('Start `sdlc` work with `intake`, or `/triage`.')
+            self.assertEqual(collection.check_bootstrap(root),
+                             ['plugins/sdlc/hooks/session-bootstrap.md: names unknown skill triage'])
+
     def test_selected_build_checks_only_requested_packages_but_rejects_extras(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -169,6 +190,8 @@ class CollectionTests(unittest.TestCase):
             (built / 'workflow/UPSTREAM-NOTICES.json').write_text('[]')
             (built / 'workflow/.claude-plugin').mkdir()
             (built / 'workflow/.claude-plugin/plugin.json').write_text('{}')
+            (built / 'workflow/.cursor-plugin').mkdir()
+            (built / 'workflow/.cursor-plugin/plugin.json').write_text('{"skills": "./skills/"}')
             self.assertFalse(collection.check_built(root, built, ['workflow'])[0])
             self.assertTrue(collection.check_built(root, built)[0])
             shutil.copytree(root / 'plugins/technical', built / 'technical')

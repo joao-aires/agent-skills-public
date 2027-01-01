@@ -38,21 +38,18 @@ Edit owning sources under `plugins/<bundle>/`; build output is generated. Put du
 
 ## Checks
 
-Run the checks that cover your change. The full set for a repository change:
+The [maintainer guide](docs/maintainer-reference.md#maintaining-the-collection) owns the full list, and CI runs it. Before you open a pull request, run at least:
 
-| Check | Command |
-| --- | --- |
-| Manifests, metadata, pins, containment and declared relationships | `python scripts/validate_plugins.py` |
-| Maintained links, names and package inventories | `python scripts/check_collection.py` |
-| Artifact, contract and guide registry | `python scripts/artifact_registry.py --check` |
-| Factory port schemas, examples and field tables | `python scripts/ports.py --check` |
-| Skill classification inventory | `python scripts/skill_map.py --inventory` |
-| Packaging and validation regressions | `python -m unittest discover -s tests` |
-| Eval config and case lint | `npm --prefix evals run lint` |
-| Grader self-test | `npm --prefix evals test` |
-| Complete build and built-inventory check | `python scripts/build_plugins.py --all --destination /tmp/built-agent-plugins` then `python scripts/check_collection.py --built /tmp/built-agent-plugins` |
+```bash
+python scripts/validate_plugins.py
+python scripts/check_collection.py
+python -m unittest discover -s tests
+npm --prefix evals run lint
+```
 
-The destination must be new. Use a temporary path outside the checkout. Do not run model evals in a pull request; eval lint and the grader self-test are enough unless the maintainer asks for a recorded run. If a check cannot run, say which one and why in the pull request.
+If you changed a source of generated files, such as skill metadata, work types or the artifact registry, run the matching generator from the guide's [generated files](docs/maintainer-reference.md#generated-files) table. If you changed packaging, build every plugin and check the output as the guide shows.
+
+Do not run model evals in a pull request; eval lint and the grader self-test are enough unless the maintainer asks for a recorded run. If a check cannot run, say which one and why in the pull request.
 
 ## Pull requests
 

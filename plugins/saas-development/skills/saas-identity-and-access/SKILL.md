@@ -1,8 +1,9 @@
 ---
 name: saas-identity-and-access
 description: >-
-  SaaS organization access: roles, invitations, SSO, SCIM, machine identity, support access and
-  tenant isolation. Use when access crosses organizations or enterprise customers.
+  SaaS and enterprise organization access: roles, invitations, SSO, SCIM, machine identity,
+  support access and tenant isolation. Use when access crosses organizations or enterprise
+  customers.
 license: MIT
 metadata:
   kind: method
@@ -21,7 +22,7 @@ organization that identity belongs to, what it may do there, how it got that aut
 how quickly the authority can be removed. Those are product and tenancy contracts, not
 properties of a sign-in library.
 
-This method owns the SaaS organization and access model. General authentication,
+This method narrows general identity and security design to one question: who in which organization may do what. It owns the SaaS organization and access model. General authentication,
 session and authorization mechanics belong to security design; privacy and
 data-flow decisions belong to security design; tenant and lifecycle decisions
 belong to `saas-design`. Use those capabilities where the question is theirs, and keep the

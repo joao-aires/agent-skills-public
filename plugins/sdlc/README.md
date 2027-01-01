@@ -15,7 +15,7 @@ Two shared skills hold the models. [system](skills/system/SKILL.md) owns how wor
 
 The [activity catalog](skills/system/references/catalog.md) owns each activity's result and stopping point.
 
-Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
+Methods deepen the activities: `product-direction`, `requirements-engineering`, `software-architecture`, `software-security`, `domain-modeling`, `research`, `prototype`, `application-configuration`, `project-conventions`, `testing-resilience` and `analyze-capacity-cost`. Workflows: `letsgo`, which switches a project on, `deliver`, which runs a milestone's ready tickets each on its own route, `git-contributions` and `retro`.
 
 ## Reading paths
 
@@ -26,11 +26,13 @@ Methods deepen the activities: `product-direction`, `requirements-engineering`, 
 
 ## Session bootstrap and the work record
 
-A [session bootstrap](hooks/session-bootstrap.md) sends software work to `intake` and reminds the agent each turn to load the current step's skill. It is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; `CONDITOR_BOOTSTRAP=off` turns it off. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
+The process is opt-in for each project: [`/letsgo`](skills/letsgo/SKILL.md) writes the `.conditor.md` file that switches a folder on. [Usage](https://github.com/joao-aires/agent-skills-public/blob/main/docs/usage.md#switch-a-project-on) shows it step by step.
+
+The [session bootstrap](hooks/session-bootstrap.md) is one text, delivered by `hooks/` (Claude Code and Cursor), `opencode/plugin.js` and `pi/extension.ts`; [installation](https://github.com/joao-aires/agent-skills-public/blob/main/docs/installation.md#session-bootstrap) covers each client and the environment variables. `intake` opens the [work record](skills/system/references/work-record.md), whose route line is the work's state.
 
 ## Expertise and fallback
 
-Each step's subjects come from the work record's `Profile:` line (the kind of software, the areas touched and the stack) and from its own work, such as the sections it writes. Before writing, each step runs the [expertise search](skills/system/references/composition.md#search-expertise-per-section) as a visible step: the bundled [search script](skills/system/scripts/search-skills.sh) ranks every installed skill against those subjects, the step loads what applies or falls back to primary sources, and it fills its own line under the work record's `## Expertise by step`, which the step that opened the record wrote empty for each route step. Each document ends with `## Sources`: what each section rests on. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
+Before writing, each step searches the installed skills for expertise that fits the work, loads what applies or falls back to primary sources, and records it in the work record. The [composition reference](skills/system/references/composition.md#search-expertise-per-section) owns the rules and the [search script](skills/system/scripts/search-skills.sh) does the ranking. Cross-plugin connections are declared in `## Composition` sections. Without matching expertise, activities keep the same outcome and acceptance.
 
 ## Documents and evidence by software type
 

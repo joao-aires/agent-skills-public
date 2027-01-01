@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 388" width="880" height="388" role="img" aria-labelledby="opt-in-title opt-in-desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="opt-in-title">The process is opt-in: switch a project on with /letsgo</title>
+<desc id="opt-in-desc">Three columns. Not switched on: the agent works as usual, expertise skills still load, a named activity still runs, and it suggests /letsgo once when the work looks meant to last. /letsgo, which only you start, asks the scope and where work records go, writes .conditor.md and hands the work to intake. Switched on: every request starts at intake and follows its route, with a work record, stops that ask and an expertise search at each step. Below, a folder named work holds a .conditor.md that switches on the repositories under it, one subfolder has a file that says process: off, and a sketches folder with no file is not switched on.</desc>
+<style>.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.halo{stroke:#ffffff}.ln{stroke:#59636e}.lnf{fill:#59636e}.rf{stroke:#c0392b}.rff{fill:#c0392b}.rtx{fill:#b02a1c}.ok{stroke:#1a8062}.sys{fill:#e6ebf3;stroke:#52688c}.act{fill:#dbeafe;stroke:#2563c7}.met{fill:#d5f0e6;stroke:#1a8062}.wf{fill:#fbe9c3;stroke:#a86d12}.up{fill:#eadff6;stroke:#7550ab}.host{fill:#ffffff;stroke:#6e7781;stroke-dasharray:6 4}.card{fill:#f6f8fa;stroke:#8c959f}.gen{fill:#f6f8fa;stroke:#8c959f;stroke-dasharray:2 3}.zone{fill:none;stroke:#8c959f}.zact{fill:#f1f7ff;stroke:#2563c7}.zfill{fill:#f6f8fa}.zs{stroke:#f6f8fa}.rbg{fill:#fbf1ef}.okbg{fill:#eef8f3}.okf{fill:#1a8062}.okt{fill:#135e48}.icon{fill:#ffffff;stroke:#59636e}.iconok{fill:#ffffff;stroke:#1a8062}.iconrf{fill:#ffffff;stroke:#c0392b}.dot{fill:#d0d7de}.ask{fill:#fbe9c3;stroke:#a86d12}.askt{fill:#7a4f0c}.metb{stroke:#cdb8ee}.tdeep{fill:#7a4fd6;stroke:#7a4fd6}.tstd{fill:#ffffff;stroke:#2563c7}.tlite{fill:#eaeef2;stroke:#8c959f}.grd{fill:none;stroke:#c4440f}.grdbg{fill:#fdf0e8;stroke:#c4440f}.grdt{fill:#a8390c}.w0{stroke:#7a4fd6}.w0f{fill:#7a4fd6}.w1{stroke:#2f6fe4}.w1f{fill:#2f6fe4}.w2{stroke:#11808c}.w2f{fill:#11808c}.w3{stroke:#c4440f}.w3f{fill:#c4440f}.w4{stroke:#2b8a3e}.w4f{fill:#2b8a3e}.w5{stroke:#9a6400}.w5f{fill:#9a6400}.w6{stroke:#cc2a52}.w6f{fill:#cc2a52}.w7{stroke:#8a5a44}.w7f{fill:#8a5a44}@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9198a1}.halo{stroke:#0d1117}.ln{stroke:#9198a1}.lnf{fill:#9198a1}.rf{stroke:#ff8a7a}.rff{fill:#ff8a7a}.rtx{fill:#ff9d8f}.ok{stroke:#4fc29c}.sys{fill:#232d40;stroke:#8da4cc}.act{fill:#1a2e55;stroke:#6aa0f5}.met{fill:#15372d;stroke:#4fc29c}.wf{fill:#3b2f15;stroke:#e0a84a}.up{fill:#2c2342;stroke:#b494e2}.host{fill:#0d1117;stroke:#9198a1;stroke-dasharray:6 4}.card{fill:#161b22;stroke:#6e7681}.gen{fill:#161b22;stroke:#6e7681;stroke-dasharray:2 3}.zone{fill:none;stroke:#6e7681}.zact{fill:#0f1a30;stroke:#6aa0f5}.zfill{fill:#12171e}.zs{stroke:#12171e}.rbg{fill:#241513}.okbg{fill:#11261f}.okf{fill:#4fc29c}.okt{fill:#8fe0c2}.icon{fill:#0d1117;stroke:#9198a1}.iconok{fill:#0d1117;stroke:#4fc29c}.iconrf{fill:#0d1117;stroke:#ff8a7a}.dot{fill:#30363d}.ask{fill:#3b2f15;stroke:#e0a84a}.askt{fill:#f0c77a}.metb{stroke:#4a3a6b}.tdeep{fill:#a98bf0;stroke:#a98bf0}.tstd{fill:#0d1117;stroke:#6aa0f5}.tlite{fill:#21262d;stroke:#6e7681}.grd{fill:none;stroke:#ff8a5c}.grdbg{fill:#2e1b12;stroke:#ff8a5c}.grdt{fill:#ffa27e}.w0{stroke:#a98bf0}.w0f{fill:#a98bf0}.w1{stroke:#7ea6ff}.w1f{fill:#7ea6ff}.w2{stroke:#3fc1cf}.w2f{fill:#3fc1cf}.w3{stroke:#ff8a5c}.w3f{fill:#ff8a5c}.w4{stroke:#5cc777}.w4f{fill:#5cc777}.w5{stroke:#e0a84a}.w5f{fill:#e0a84a}.w6{stroke:#ff7a98}.w6f{fill:#ff7a98}.w7{stroke:#c99a82}.w7f{fill:#c99a82}}</style>
+<defs><marker id="opt-in-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="lnf"/></marker><marker id="opt-in-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="rff"/></marker><marker id="opt-in-back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0L0 5L10 10z" class="lnf"/></marker></defs>
+<rect width="880" height="388" class="bg"/>
+<text x="20" y="26" class="tx" font-size="16" font-weight="700" text-anchor="start">The process is opt-in. You switch a project on with /letsgo.</text>
+<text x="20" y="62" class="mu" font-size="13.5" font-weight="700" text-anchor="start">Not switched on</text>
+<text x="330" y="62" class="mu" font-size="13.5" font-weight="700" text-anchor="start">Only you start it</text>
+<text x="568" y="62" class="mu" font-size="13.5" font-weight="700" text-anchor="start">Switched on</text>
+<rect x="20" y="76" width="284" height="184" rx="12" class="card" stroke-width="1.2"/>
+<text x="36" y="106" class="tx" font-size="14" font-weight="700" text-anchor="start">The agent works as usual</text>
+<text x="36" y="132" class="mu" font-size="13" font-weight="400" text-anchor="start">expertise skills still load</text>
+<text x="36" y="152" class="mu" font-size="13" font-weight="400" text-anchor="start">a named activity still runs</text>
+<circle cx="45.0" cy="200.0" r="9" class="ask" stroke-width="1.2"/>
+<text x="45" y="204.5" class="askt" font-size="13" font-weight="800" text-anchor="middle">?</text>
+<text x="62" y="204" class="askt" font-size="13" font-weight="700" text-anchor="start">suggests /letsgo once,</text>
+<text x="62" y="224" class="mu" font-size="13" font-weight="400" text-anchor="start">when the work looks meant to last</text>
+<path d="M304 168 L560 168" class="ln" fill="none" stroke-width="2" marker-end="url(#opt-in-arrow)" stroke-linejoin="round"/>
+<rect x="395" y="151" width="82" height="34" rx="8" class="wf" stroke-width="1.6"/>
+<text x="436" y="173.5" class="tx" font-size="15" font-weight="700" text-anchor="middle">/letsgo</text>
+<circle cx="344.0" cy="98.0" r="9" class="ask" stroke-width="1.2"/>
+<text x="344" y="102.5" class="askt" font-size="13" font-weight="800" text-anchor="middle">?</text>
+<text x="360" y="102" class="tx" font-size="13" font-weight="400" text-anchor="start">asks the scope and</text>
+<text x="360" y="120" class="tx" font-size="13" font-weight="400" text-anchor="start">where records go</text>
+<text x="330" y="216" class="tx" font-size="13" font-weight="400" text-anchor="start">writes .conditor.md,</text>
+<text x="330" y="234" class="tx" font-size="13" font-weight="400" text-anchor="start">hands the work to intake</text>
+<rect x="560" y="76" width="300" height="184" rx="12" class="okbg" stroke-width="0"/>
+<text x="576" y="106" class="okt" font-size="14" font-weight="700" text-anchor="start">Every request starts at intake</text>
+<rect x="576" y="122" width="62.9" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="607.45" y="139.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">intake</text>
+<rect x="646.9" y="122" width="70.7" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="682.25" y="139.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">analyze</text>
+<rect x="725.6" y="122" width="62.9" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="757.05" y="139.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">design</text>
+<rect x="576" y="156" width="88.9" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="620.45" y="173.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">implement</text>
+<rect x="672.9" y="156" width="51.2" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="698.5" y="173.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">test</text>
+<rect x="732.1" y="156" width="66.15" height="26" rx="6" class="act" stroke-width="1.4"/>
+<text x="765.175" y="173.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">review</text>
+<circle cx="582.0" cy="204.0" r="6" class="okf"/>
+<path d="M578.0 204.0l3 3l5 -6" fill="none" class="halo" stroke-width="2"/>
+<text x="594" y="209" class="okt" font-size="13" font-weight="500" text-anchor="start">a work record for every request</text>
+<circle cx="582.0" cy="224.0" r="6" class="okf"/>
+<path d="M578.0 224.0l3 3l5 -6" fill="none" class="halo" stroke-width="2"/>
+<text x="594" y="229" class="okt" font-size="13" font-weight="500" text-anchor="start">stops that ask before moving on</text>
+<circle cx="582.0" cy="244.0" r="6" class="okf"/>
+<path d="M578.0 244.0l3 3l5 -6" fill="none" class="halo" stroke-width="2"/>
+<text x="594" y="249" class="okt" font-size="13" font-weight="500" text-anchor="start">an expertise search at each step</text>
+<text x="20" y="290" class="mu" font-size="13.5" font-weight="700" text-anchor="start">Where the file sits decides what it covers</text>
+<rect x="20" y="300" width="560" height="70" rx="10" class="zact" stroke-width="1.4"/>
+<text x="36" y="328" class="tx" font-size="14" font-weight="700" text-anchor="start">work/</text>
+<text x="36" y="350" class="mu" font-size="13" font-weight="400" text-anchor="start">.conditor.md: process: on</text>
+<rect x="212" y="321" width="47.4" height="28" rx="6" class="act" stroke-width="1.4"/>
+<text x="235.7" y="339.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">api/</text>
+<rect x="267.4" y="321" width="54.55" height="28" rx="6" class="act" stroke-width="1.4"/>
+<text x="294.675" y="339.55" class="tx" font-size="13" font-weight="600" text-anchor="middle">web/</text>
+<rect x="366" y="311" width="200" height="48" rx="8" class="card" stroke-width="1.2"/>
+<text x="380" y="331" class="tx" font-size="13.5" font-weight="700" text-anchor="start">scratch/</text>
+<text x="380" y="350" class="mu" font-size="13" font-weight="400" text-anchor="start">.conditor.md: process: off</text>
+<rect x="600" y="300" width="260" height="70" rx="10" class="gen" stroke-width="1.4"/>
+<text x="616" y="328" class="tx" font-size="14" font-weight="700" text-anchor="start">sketches/</text>
+<text x="616" y="350" class="mu" font-size="13" font-weight="400" text-anchor="start">no file: not switched on</text>
+</svg>

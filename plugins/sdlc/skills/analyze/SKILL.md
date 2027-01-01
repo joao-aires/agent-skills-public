@@ -20,7 +20,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Apply [requireme
 
 ## At a glance
 
-- **First:** name the change as the focus, the document and section you will write and the mode, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the sections you will write: interaction decisions for an interface; state, ownership and recovery for a service; quality targets for each software type. Show the list and load what applies.
+- **First:** name the change as the focus, the document and section you will write and the approach, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line and the sections you will write: interaction decisions for an interface; state, ownership and recovery for a service; quality targets for each software type. Show the list and load what applies.
 - **Produces:** requirements with stable IDs and observable acceptance, in the [SRS](../artifacts/references/types/srs.md) or section 3 of the [ECR](../artifacts/references/types/ecr.md#3-requirements-and-acceptance), each document ending with its `## Sources`, and this step's line under `## Expertise by step`. For a spike, the question, options and evidence for the research report.
 - **Stops at:** the requirements and a disposition, shown to the user and accepted only on their answer. No solution choice and no code.
 - **Next:** Load the `design` skill, on every route that runs analysis in full; skipping it is a change of route, said out loud. Open scope or priority goes back to the `define` skill.
@@ -41,14 +41,14 @@ The request's [work type](../system/references/work-types.md) sets how deep anal
 - **Spike.** State the question, the options and the evidence that would decide between them, and gather it with [research](../research/SKILL.md) for the report `design` closes the spike with. Write no requirements for the answer itself.
 - **Light check.** For a bug, an improvement or a ticket that `plan` cut, the route asks only for confirmation, and the step before analysis makes it, as [intake](../intake/SKILL.md) describes; analyze is not loaded. When the user asks for analysis of such work anyway, make the check, record "no requirement impact" or the impact found, and stop. Real impact goes back to `intake` to reclassify the request.
 
-## Choose the mode
+## Choose the approach
 
-| Mode | Use when | Read |
+| Approach | Use when | Read |
 | --- | --- | --- |
 | **Elicit** | The need, actors, quality targets or acceptance are uncertain and must be drawn out of people or evidence | [Elicitation](references/elicitation.md) for document-grounded interviews and asynchronous questionnaires |
 | **Synthesize** | A conversation, decision or brief already settled the behavior and needs to become requirements | [Synthesis](references/synthesis.md) for the conversation-to-requirements checklist, what to omit and acceptance mapping |
 
-Say which mode you are using. A request can start in synthesize mode and switch to elicit mode for one open area. When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence and link its findings, limits and open questions instead of re-deriving them.
+Say which approach you are using. A request can start by synthesizing and switch to eliciting for one open area. When a current [product feedback analysis](../artifacts/references/types/product-feedback-analysis.md) exists, use it as evidence and link its findings, limits and open questions instead of re-deriving them.
 
 If the conversation settled a technical design rather than behavior, it becomes a design record through `design` in its Decide mode, not a requirements set. If outcome, scope or priority is still open, that is `define` work.
 

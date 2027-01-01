@@ -24,10 +24,10 @@ Compare the current observation with the previous finding and local policy. Pres
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the platform and services under review (registry, databases, backups, scheduled environments) and the project's stack. Load what applies.
+- **First:** name the services and checks in scope as the focus and the review record you will write, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the platform and services under review (registry, databases, backups, scheduled environments) and the project's stack. Show the list and load what applies.
 - **Produces:** a review record in the [review register](references/review-register.md): per check the measured value, window, result, action, owner and due date.
 - **Stops at:** accountable findings or bounded remedies. Without a configured target and action policy it returns candidates and patches and deletes nothing.
-- **Next:** The `intake` skill for each finding that needs a bug or improvement; the `run-incident-response` skill when a check shows active impact.
+- **Next:** Load the `intake` skill for each finding that needs a bug or improvement; the `run-incident-response` skill when a check shows active impact.
 
 ## Modes and general purpose
 
@@ -79,9 +79,11 @@ Check which workloads opt in, which controller owns replicas/suspension, and whi
 
 Record measured value, timestamp/window, policy comparison, result, action, owner, and due date. Carry forward unresolved exceptions without losing their original date. Automate stable read-only checks where useful and link the deeper runbook for remediation.
 
-Report completed checks, unknowns, material exceptions, changes made, and next review. A housekeeping review is complete when its findings are accountable. Deeper remediation can remain explicitly tracked. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the review record and where it lives, and ask whether to continue to the next activity or change the review.
-
 For retired features/services, coordinate consumer migration, remaining jobs/data, access revocation and resource/documentation cleanup with change-verification expertise. Age or naming alone is not evidence that a live dependency can be removed. Routine supported-version reviews can identify upgrade work separately from vulnerability deadlines.
+
+## Stopping point
+
+Report completed checks, unknowns, material exceptions, changes made, and next review. A housekeeping review is complete when its findings are accountable. Deeper remediation can remain explicitly tracked. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the review record and where it lives, and ask whether to continue to the next activity or change the review.
 
 ## Composition
 

@@ -120,7 +120,7 @@ One graph for every audience is rarely the right contract. Internal admin fields
 
 ## Record and verify the design
 
-Put the contract and decisions in the project's design record: the design proposal or ECR section, with a sequence view for ordering and failure, a state machine for long-running work and a compatibility matrix for clients and schema versions. Do not add a second API-design document.
+Put the contract and decisions in the project's design or change record, with a sequence view for ordering and failure, a state machine for long-running work and a compatibility matrix for clients and schema versions. Do not add a second API-design document.
 
 Observe operation name or hash, client name and version, persisted-query status, field paths, error codes, latency, resolver and datastore time, query count and response size. Separate schema validation errors, authorization filtering and resolver failures so an alert points at the right cause, and redact variables and personal data.
 

@@ -23,15 +23,15 @@ For writing the artifact this activity produces, read [postmortem reference](../
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack and platform behind the incident's timeline and contributing factors. Load what applies.
+- **First:** name the incident as the focus and the postmortem you will write, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the stack and platform behind the incident's timeline and contributing factors. Show the list and load what applies.
 - **Produces:** the [postmortem](../artifacts/references/types/postmortem.md) with its evidence ledger and action register.
 - **Stops at:** supported actions with owners and verification criteria. It closes no action from a ticket status.
-- **Next:** The `intake` skill for each learning action and for the backfilled ECR of a hotfix.
+- **Next:** Load the `intake` skill for each learning action and for the backfilled ECR of a hotfix.
 
 ## Choose the mode
 
-- **Facilitation:** build the timeline and evidence ledger, interview only where a gap matters, and draft the review. Read [facilitation](references/facilitation.md) and the [facilitation guide](references/facilitation-guide.md). For proxy/security or detection-gap incidents, use the [worked review](references/proxy-security-review.md) when useful.
-- **Follow-up:** turn the supported failure pathway into actions, owners and verification criteria, then track implementation and effect. Read [follow-up](references/followup.md) and the [follow-up guide](references/followup-guide.md).
+- **Facilitation:** build the timeline and evidence ledger, interview only where a gap matters, and draft the review. Read [facilitation](references/facilitation.md). For proxy/security or detection-gap incidents, use the [worked review](references/proxy-security-review.md) when useful.
+- **Follow-up:** turn the supported failure pathway into actions, owners and verification criteria, then track implementation and effect. Read [follow-up](references/followup.md).
 - **Recurring review:** compare incident histories, action states, overdue controls and recurring patterns. Do not auto-close an action from a ticket status.
 
 ## Working rules
@@ -44,7 +44,7 @@ For writing the artifact this activity produces, read [postmortem reference](../
 - Distinguish proposed, accepted, implementing, locally validated, deployed, outcome-verified, deferred and superseded states.
 - Use the [postmortem contract](../artifacts/references/types/postmortem.md) for the durable review and the incident/issue tracker for action tracking.
 
-## Completion evidence
+## Stopping point
 
 Deliver the postmortem, evidence ledger, unanswered questions, action register, owner states and verification results. Link the source incident and preserve original action age when work moves between tickets. A written or merged action is not proof that the failure mode is controlled. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the postmortem and where it lives, and ask whether to continue to the next activity, usually `intake` for each learning action, or change the postmortem.
 

@@ -22,10 +22,10 @@ Read [system](../system/SKILL.md) for scope and stopping point. For the artifact
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the product's analytics and event data, user research methods (interviews, surveys, usability), and the stack's instrumentation. Load what applies.
+- **First:** name the decision the evidence serves as the focus and the analysis you will write, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the product's analytics and event data, user research methods (interviews, surveys, usability), and the stack's instrumentation. Show the list and load what applies.
 - **Produces:** a `product-feedback-analysis` artifact, at the home given by [artifact homes](../artifacts/references/homes.md).
 - **Stops at:** findings, limits, a recommended action and a follow-up measure. It contacts no users and adds no tracking or experiments without a request.
-- **Next:** The `intake` skill to classify the recommended work; the `plan` skill for the next product decision, or the `analyze` skill when the direction needs detailed requirements.
+- **Next:** Load the `intake` skill to classify the recommended work; the `plan` skill for the next product decision, or the `analyze` skill when the direction needs detailed requirements.
 
 ## Ask a decision question
 
@@ -94,6 +94,8 @@ After the change, check whether the intended outcome improved. Reopen the analys
 Minimize collected personal data and raw contents, define purpose/retention/access and use the project's privacy guidance before changing telemetry. Do not add session replay, third-party analytics or identity tracking by default. Existing exports and a short evidence note can be sufficient.
 
 The upstream [Amplitude feedback skill](https://github.com/amplitude/builder-skills/tree/51838c2d85560466d1bbc174ea0e645bb9c44ea9/analytics-skills/skills/analyze-feedback) is an optional reference for projects already using its feedback/analytics MCP tools. It is vendor-specific and is not bundled here: no explicit redistribution license was found at that reviewed commit. Do not imply it is installed or configure Amplitude automatically. Installed research or clarification skills can support a requested investigation, but they are not substitutes for actual user evidence.
+
+## Stopping point
 
 Finish with the decision question, the artifact's home and revision, evidence and limits, recommended action and follow-up measure. Do not claim causality or broad adoption from a small sample. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): ask whether to continue to the next activity, usually `intake` to classify the recommended work, or change the analysis.
 

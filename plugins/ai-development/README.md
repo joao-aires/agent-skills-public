@@ -9,11 +9,11 @@ All four skills are methods. Each answers a different question.
 | Skill | Owns | Stops at |
 | --- | --- | --- |
 | [ai-development](skills/ai-development/SKILL.md) | Task boundary, model-versus-code split, result design, context, retrieval, tools, harnesses, protocols and verification needs | Choosing a vendor SDK or authorizing live actions |
-| [ai-testing](skills/ai-testing/SKILL.md) | What to evaluate: acceptance levels, cases, slices, measures, graders and what each evidence level proves | Program scheduling, gating or production sampling |
-| [ai-evaluation](skills/ai-evaluation/SKILL.md) | The evaluation program: claims, datasets, baselines, experiments, CI gates, red-team coverage and a go or no-go recommendation | Merge, deployment or publication authority |
+| [ai-testing](skills/ai-testing/SKILL.md) | The levels to check, exact assertions around model output and what each level proves | Case, dataset and grader design |
+| [ai-evaluation](skills/ai-evaluation/SKILL.md) | Criteria, cases, datasets, graders, baselines, experiments, CI gates, red-team coverage and a go or no-go recommendation | Merge, deployment or publication authority |
 | [ai-operations](skills/ai-operations/SKILL.md) | Observability, quality monitoring, latency and cost, provider limits, drift, rollout and recovery | Application design or release approval |
 
-A typical path: design with `ai-development`, set acceptance with `ai-testing`, run the program with `ai-evaluation` for a release or product claim, and turn production failures found by `ai-operations` into regression cases.
+A typical path: design with `ai-development`, define criteria, cases and graders with `ai-evaluation`, check the levels that matter with `ai-testing`, and turn production failures found by `ai-operations` into regression cases.
 
 ## Optional expertise and fallback
 

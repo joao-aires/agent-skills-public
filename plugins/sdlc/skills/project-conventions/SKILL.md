@@ -74,7 +74,7 @@ This map is the one-stop shop for “where does this artifact live in this repos
 
 ## Complete new-project foundations
 
-For a requested new application setup, create and validate the following applicable artifacts. A local-only execution boundary still permits preparing CI, release and deployment procedures; it does not authorize running remote publication or deployment.
+For a new product on an epic's route, [`setup`](../setup/SKILL.md#establish-useful-foundations) says which of these wait until the design is accepted. For a requested new application setup, create and validate the following applicable artifacts. A local-only execution boundary still permits preparing CI, release and deployment procedures; it does not authorize running remote publication or deployment.
 
 | Foundation | Prepare | Verify or distinguish |
 | --- | --- | --- |

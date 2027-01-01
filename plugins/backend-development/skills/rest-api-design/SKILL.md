@@ -122,7 +122,7 @@ Authentication establishes who is calling; authorization decides what this reque
 
 Instrument request and correlation identifiers, consumer identity and version, route template rather than raw path, status class, latency, payload size, saturation and rate-limit rejections. Log authorization denials as policy events without secrets or full personal data. Document authentication, scopes, pagination, filtering, error codes, idempotency, retries, rate limits, versioning, deprecation, examples and a sandbox path; a changelog and support route are part of the interface.
 
-Record the design where the project already keeps decisions: a design proposal or ECR section, with C4 when boundaries changed, a sequence view when ordering or failure matters, a state machine for long-running work, and a compatibility matrix; do not create a second API-design document or artifact type.
+Record the design where the project already keeps decisions: its design or change record, with C4 when boundaries changed, a sequence view when ordering or failure matters, a state machine for long-running work, and a compatibility matrix; do not create a second API-design document or artifact type.
 
 Verification must exercise the contract, not just the happy path: real consumer shapes, denied access, duplicate submission, concurrent update, cache behavior, page boundaries, deprecation notices and the old/new version combination. Generated types and a green schema diff do not establish semantic compatibility.
 

@@ -3,6 +3,7 @@ name: system-flow-explorer
 description: >-
   Builds an explorable HTML architecture and message-flow explorer with C4 views and request
   lifecycles. Use to explore how a service works end to end or refine a proposed design.
+disable-model-invocation: true
 metadata:
   kind: workflow
   domain: visualization

@@ -1,7 +1,7 @@
 ---
 name: database-design
 description: >-
-  Engine-independent database design: schema, constraints, transactions, migrations and data
+  Engine-independent SQL database design: schema, constraints, transactions, migrations and data
   lifecycle. Use when stored data changes or a migration must stay safe for running code.
 license: MIT
 metadata:

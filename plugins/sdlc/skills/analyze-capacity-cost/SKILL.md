@@ -18,7 +18,7 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 
 Capacity asks whether the system can serve observed or projected demand with acceptable latency and failure behavior. Cost asks which resources deliver that outcome and at what measured spend. Both are analysis questions here. The demand plan, sizing decision, cost tradeoff and accepted budget belong to design and the requirements record; this method supplies and tests the evidence behind them.
 
-[Software architecture](../software-architecture/SKILL.md) owns capacity and cost planning through its [capacity planning](../software-architecture/references/capacity-planning.md) and [cost planning](../software-architecture/references/cost-planning.md) references, and owns the design tradeoff. The ECR records the accepted decision. Provider-specific cost mechanics come from the selected provider's platform expertise; do not import another provider's procedure.
+[Software architecture](../software-architecture/SKILL.md) owns capacity and cost planning through its [capacity planning](../software-architecture/references/capacity-planning.md) and [cost planning](../software-architecture/references/cost.md) references, and owns the design tradeoff. The ECR records the accepted decision. Provider-specific cost mechanics come from the selected provider's platform expertise; do not import another provider's procedure.
 
 ## Establish the measured question
 

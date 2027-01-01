@@ -1,8 +1,9 @@
 ---
 name: ai-operations
 description: >-
-  AI in production: task observability, quality monitoring, latency and cost, provider limits,
-  drift and rollout. Use when an AI feature nears production, degrades or costs rise.
+  LLM and AI features in production: task observability, quality monitoring, latency and cost,
+  provider limits, drift and rollout. Use when an AI feature nears production, degrades or costs
+  rise.
 metadata:
   kind: method
   domain: ai

@@ -27,7 +27,7 @@ Read [system](../system/SKILL.md) for scope and stopping point.
 | Concrete blueprint: component behavior, data flow, schema ownership, API boundary, caching, queues, topology | [Tactical design](references/tactical-design.md) |
 | Which quality dimensions the change touches, who owns each and what evidence would settle it | [Quality attributes](references/quality-attributes.md) |
 | Capacity implied by the design: demand, headroom, saturation and scaling | [Capacity planning](references/capacity-planning.md) |
-| Cost drivers, unit economics, attribution and exit cost | [Cost planning](references/cost-planning.md) |
+| Cost drivers, unit economics, attribution and exit cost | [Cost](references/cost.md) |
 | Signals, SLIs, measurement points and telemetry pipeline boundaries | [Observability and monitoring](references/observability-and-monitoring.md) |
 
 For writing the artifact this activity produces, read [design proposal reference](../artifacts/references/types/design-proposal.md), [C4 view reference](../artifacts/references/types/c4-view.md), [state machine reference](../artifacts/references/types/state-machine.md) for structure, conventions and review.
@@ -66,7 +66,7 @@ Read [quality attributes](references/quality-attributes.md) to find the dimensio
 | Latency, throughput, tail behavior, capacity | [Performance](references/performance.md); [capacity planning](references/capacity-planning.md) for the demand, headroom and scaling plan |
 | Security and privacy | [Security](references/security.md), a route to the installed methods |
 | Modifiability, testability, operability | [Maintainability](references/maintainability.md) |
-| Cost consequence of the design | [Cost](references/cost.md); [cost planning](references/cost-planning.md) for unit economics, attribution and exit |
+| Cost consequence of the design | [Cost](references/cost.md), including unit economics, attribution and exit |
 | Compatibility, accessibility, compliance, portability | [Contextual attributes](references/contextual-attributes.md) |
 | Whether the outcome is observable and what absence means | [Observability and monitoring](references/observability-and-monitoring.md) |
 

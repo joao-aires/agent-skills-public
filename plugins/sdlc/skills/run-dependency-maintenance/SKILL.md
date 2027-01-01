@@ -26,10 +26,10 @@ Read [system](../system/SKILL.md) for scope and stopping point. Read [project-co
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the dependency ecosystem and package manager, the runtime and framework in use, and the CI system. Load what applies.
+- **First:** name the updates in scope as the focus and where their dispositions go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the dependency ecosystem and package manager, the runtime and framework in use, and the CI system. Show the list and load what applies.
 - **Produces:** reviewed or updated dependency-update pull requests, each with its disposition, CI evidence and blockers.
 - **Stops at:** a verified change or a reported blocker. It does not merge without explicit policy, remediate vulnerabilities or authorize a release.
-- **Next:** The `intake` skill to record the update; the `run-security-maintenance` skill for vulnerability findings. Suggest `/release` to the user when the update should ship.
+- **Next:** Load the `intake` skill to record the update; the `run-security-maintenance` skill for vulnerability findings. Suggest `/release` to the user when the update should ship.
 
 ## Review the proposed update
 
@@ -60,7 +60,11 @@ Inspect CI and test affected behavior. Resolve conflicts or patch failures only 
 | Explicit auto-merge policy | Enforce eligibility, current head/base, required checks/reviews, branch protections, supported versions and no unresolved findings through available repository controls. |
 | Ambiguous or high-risk change | Keep it open with the evidence and reason. |
 
-Revalidate after every head change. Never merge a different unreviewed revision. Reuse existing update PRs and report per-item disposition, evidence and blockers. No finding is a valid result. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the PRs and records you changed, and ask whether to continue to the next activity or change something.
+Revalidate after every head change. Never merge a different unreviewed revision. Reuse existing update PRs.
+
+## Stopping point
+
+Report per-item disposition, evidence and blockers. No finding is a valid result. Then [ask before moving on](../system/references/transitions.md#ask-before-moving-on): show the PRs and records you changed, and ask whether to continue to the next activity or change something.
 
 ## Composition
 

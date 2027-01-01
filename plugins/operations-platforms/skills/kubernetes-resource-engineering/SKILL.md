@@ -3,6 +3,7 @@ name: kubernetes-resource-engineering
 description: >-
   Kubernetes (K8s, Helm, Kustomize) manifests: probes, resources, networking, rollout and
   validation. Use when a chart or manifest is written or reviewed.
+user-invocable: true
 metadata:
   kind: method
   domain: platform
@@ -10,7 +11,6 @@ metadata:
   scope: stack-specific
   invocation: both
   stack: Kubernetes, Helm, Kustomize
-  version: '1.0'
 ---
 
 # Kubernetes resource engineering

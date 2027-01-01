@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Design system</title>
+<link rel="stylesheet" href="assets/app.css"></head>
+<body>
+<h1 class="page-header">Design system</h1>
+<section id="badges"><h2>Status badge</h2><div id="badge-demo"></div></section>
+<section id="rows"><h2>Request row</h2><div id="row-demo"></div></section>
+<script src="assets/components.js"></script><script src="assets/mock-data.js"></script>
+<script>
+document.getElementById('badge-demo').innerHTML = ['new', 'confirmed', 'declined'].map(UI.badge).join(' ');
+document.getElementById('row-demo').innerHTML = MOCK.requests.map(UI.requestRow).join('');
+</script>
+</body></html>

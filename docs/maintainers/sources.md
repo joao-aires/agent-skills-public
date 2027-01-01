@@ -84,7 +84,7 @@ The selection below reviews 27 upstream skills at [the pinned revision](https://
 | Two-axis code review | Integrate into `review` | The standards and spec axes and the smell baseline become the local `review` activity, with attribution in its smell-baseline reference. Acquisition and its tracker rewrite removed in the Conditor restructure (`sdlc` 2.0.0). |
 | diagnosing-bugs | Keep | Reproduction, hypothesis tests, regression evidence and cleanup. |
 | research | Replace with local method | Speaks the research-report artifact language and resolves its home. |
-| prototype | Replace with local method | Stays separate from design but composes with interface design, UX writing and frontend conventions. |
+| prototype | Replace with local method | A specified prototype, built inside `design` from the journeys and design documents on a design system built first, plus short logic and layout probes; interface design and UX writing expertise comes from the expertise search. |
 | codebase-design | Keep | Module/interface design technique; project vocabulary takes precedence over its terminology preferences. |
 | Architecture scan | Integrate into `run-quality-review` | The scan becomes an optional reference; no HTML/CDN/interview requirement. |
 | retro | Replace with local method | Keeps session learning but drops foreign repository and reviewer-agent assumptions. |
@@ -255,7 +255,16 @@ Database methods are original and engine-independent. The three original Postgre
 
 ## Identity and access sources
 
-Original identity/access guidance uses inspected Keycloak, Better Auth, Ory Kratos and OpenFGA paths plus current protocol/OWASP references. The [package source review](../../plugins/sdlc/skills/software-security/references/sources.md) records revisions, applicability and limitations. No identity framework or external connection is installed. Security/privacy design lives in sdlc; the lifecycle retains essential reasoning and capability-based selection.
+Original identity/access guidance uses inspected Keycloak, Better Auth, Ory Kratos and OpenFGA paths plus current protocol/OWASP references. The table records the revisions inspected and what each informed; no source code, upstream instructions or product defaults are copied. No identity framework or external connection is installed. Security/privacy design lives in sdlc; the lifecycle retains essential reasoning and capability-based selection.
+
+| Project and reviewed revision | Inspected boundary | Guidance informed |
+| --- | --- | --- |
+| [Keycloak](https://github.com/keycloak/keycloak/blob/7c62788efa63ebe99531f29de41ba9c7bf753c5c/docs/documentation/server_admin/topics/identity-broker/first-login-flow.adoc) | First-broker-login and account-linking flow; Apache-2.0 repository | Account linking needs ownership proof and an explicit identity mapping; email coincidence alone is insufficient. |
+| [Better Auth](https://github.com/better-auth/better-auth/blob/fb48619083d292639797eaa3c7168a010f1e3308/packages/better-auth/src/plugins/organization/routes/crud-invites.ts) | Organization invitations and verification conditions; MIT repository | Separate invitation capability, recipient identity, membership and role-grant authority. Defaults vary with configuration. |
+| [Ory Kratos](https://github.com/ory/kratos/blob/b86338da04a040247a07f46100a86dcfb3875909/examples/go/session/tosession/main.go) | Session-validation example and first-party self-service documentation; Apache-2.0 repository | Validate sessions through the actual supported boundary and distinguish identity flows from OAuth authorization-server responsibilities. |
+| [OpenFGA](https://github.com/openfga/openfga/blob/fb8e7df866742a0c947e3066919ee59ac9e70eea/docs/check/README.md) | Relationship-check semantics; Apache-2.0 repository | Model resource authorization independently of login and reason about inherited relationships and policy evaluation. |
+
+A reference example is not a complete security audit or a reason to select its stack. The OWASP authentication, session and authorization cheat sheets, WebAuthn, the OAuth Security BCP and OpenID Connect Core are the primary references.
 
 ## SaaS research sources
 
@@ -279,7 +288,7 @@ The [browser-extension source review](../../plugins/browser-extension-developmen
 
 ## Plugin ownership
 
-The collection has 21 independent packages and 141 skills: 105 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
+The collection has 21 independent packages and 142 skills: 106 local and 36 acquired. SDLC is the default build; 9 generic packages contain no stack-specific skills, and 12 technical packages are explicitly selected. Artifact commit pins, original resource groups and native invocation controls are preserved. Acquisition destinations follow the owners below; Humanizer and writing-for-agents use documentation-local packaging and the Python MCP wrapper uses Python-local conventions.
 
 Skills carry a small classification layer: `kind` (system, activity, method, workflow or reference), `origin` (local or upstream), `scope`, `invocation` and `role`. Local skills are validated for the required fields; acquired labels come from `agent-depot.json` and are injected at build time without editing upstream bytes. Run `python scripts/skill_map.py --inventory` for the generated maintainer matrix.
 
@@ -292,7 +301,7 @@ The collection has 9 generic capability packages and 12 optional technical packa
 | Plugin | Applicability | Skills | Responsibility |
 | --- | --- | --- | --- |
 | `strategy` | Generic | 12 | Business strategy activities and their shared reasoning model: idea validation, customers, markets, positioning, business models, go-to-market, finances, capital and strategy decisions. |
-| `sdlc` | Generic | 42 | Full SDLC: activities, artifact model, software architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
+| `sdlc` | Generic | 43 | Full SDLC: activities, artifact model, software architecture and tactical design, delivery, operations, security, governance, project foundations and verification. |
 | `frontend-development` | Generic | 7 | Integrated interface design, UX research, UX writing, usability research and UI journey testing across web, desktop and mobile. |
 | `backend-development` | Generic | 6 | Service authority, state, failure, durable work, architecture pattern selection, HTTP and GraphQL contracts, event-driven integration and distributed-systems reasoning. |
 | `ai-development` | Generic | 4 | AI application/architecture and protocol design; evaluation methods and programs; AI-specific operating decisions and evidence. |
@@ -350,7 +359,7 @@ Concrete preferences belong in explicitly selected technical guidance or project
 Each row has one owner. Local links lead to source; upstream links lead to the exact acquired revision. Preserve every skill's complete resources, licenses, native controls and scope. The dispositions record the separation of method outcomes from technical implementation; each package is checked independently.
 
 <details>
-<summary>All 141 skills and their current owners</summary>
+<summary>All 142 skills and their current owners</summary>
 
 | Skill | Origin | Plugin |
 | --- | --- | --- |
@@ -385,6 +394,7 @@ Each row has one owner. Local links lead to source; upstream links lead to the e
 | [grilling](https://github.com/mattpocock/skills/tree/4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d/skills/productivity/grilling) | Upstream | `sdlc` |
 | [implement](../../plugins/sdlc/skills/implement/SKILL.md) | Local | `sdlc` |
 | [intake](../../plugins/sdlc/skills/intake/SKILL.md) | Local | `sdlc` |
+| [letsgo](../../plugins/sdlc/skills/letsgo/SKILL.md) | Local | `sdlc` |
 | [plan](../../plugins/sdlc/skills/plan/SKILL.md) | Local | `sdlc` |
 | [product-direction](../../plugins/sdlc/skills/product-direction/SKILL.md) | Local | `sdlc` |
 | [project-conventions](../../plugins/sdlc/skills/project-conventions/SKILL.md) | Local | `sdlc` |

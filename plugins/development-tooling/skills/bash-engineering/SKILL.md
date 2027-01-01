@@ -10,7 +10,6 @@ metadata:
   scope: stack-specific
   invocation: both
   stack: Bash
-  version: '1.0'
 user-invocable: false
 ---
 

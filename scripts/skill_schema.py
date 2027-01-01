@@ -2,13 +2,14 @@
 
 KINDS = {'system', 'activity', 'method', 'workflow', 'reference'}
 PACKS = {'sdlc', 'technical', 'craft', 'product'}
+# Phases are tuples in reading order; every script and diagram reads them from here.
 # Delivery phases (ISO/IEC/IEEE 12207 processes; maintenance types follow ISO/IEC 14764).
-SDLC_PHASES = {'planning', 'requirements', 'design', 'implementation',
-               'testing', 'deployment', 'maintenance'}
+SDLC_PHASES = ('planning', 'requirements', 'design', 'implementation',
+               'testing', 'deployment', 'maintenance')
 # The strategy cycle: understand -> choose -> commit -> review, and review reopens earlier phases.
-STRATEGY_PHASES = {'understand', 'choose', 'commit', 'review'}
+STRATEGY_PHASES = ('understand', 'choose', 'commit', 'review')
 STRATEGY_PLUGIN = 'strategy'
-PHASES = SDLC_PHASES | STRATEGY_PHASES | {'cross-phase'}
+PHASES = {*SDLC_PHASES, *STRATEGY_PHASES, 'cross-phase'}
 DOMAINS = {
     'development', 'delivery', 'operations', 'security', 'governance',
     'product', 'saas', 'frontend', 'backend', 'database', 'ai', 'tooling',

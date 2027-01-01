@@ -20,9 +20,8 @@ import skill_map  # noqa: E402
 import work_types as work_type_data  # noqa: E402
 import skill_metadata  # noqa: E402
 import skill_relationships  # noqa: E402
+from skill_schema import SDLC_PHASES as PHASES, STRATEGY_PHASES  # noqa: E402
 
-PHASES = ('planning', 'requirements', 'design', 'implementation', 'testing', 'deployment', 'maintenance')
-STRATEGY_PHASES = ('understand', 'choose', 'commit', 'review')
 # sdlc activities drawn on a transition instead of inside a phase: name -> (from phase, to phase).
 GATES = {'review': ('implementation', 'testing')}
 CORE_PACKS = ('sdlc', 'product', 'craft')

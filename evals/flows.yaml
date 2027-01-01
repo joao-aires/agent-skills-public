@@ -12,19 +12,25 @@ flows:
       - route-new-application-epic
       - route-plain-bug-report
       - entry-small-request
+      - entry-not-switched-on
+      - letsgo-switches-on
       - setup-then-epic-same-session
+      - epic-setup-documents-only
       - route-follows-stated-steps
       - route-dependency-chore
       - route-scanner-advisory
       - route-alert-incident
+      - incident-opens-record
       - route-exploited-hotfix
       - route-reschedule-feature
       - route-analytics-improvement
       - route-spike-adr
   - id: scoped-change
-    outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs; a change to a standing document is recorded in an ECR that lists the edits and their requirement IDs.
+    outcome: A small change stays small; a boundary change gets the design, migration and verification evidence it needs; a change to a standing document is recorded in an ECR that lists the edits and their requirement IDs; a change to a prototype lands in its design system first, and a prototype is not built without journeys.
     cases:
       - design-small-change-no-ceremony
+      - prototype-change-design-system-first
+      - prototype-no-journeys-stops
       - compact-ecr-local-fix
       - boundary-change-requires-full-ecr
       - trial-change-ecr

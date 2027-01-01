@@ -1,0 +1,17 @@
+:root {
+  --background: oklch(0.99 0.004 250); --foreground: oklch(0.22 0.02 250);
+  --muted-foreground: oklch(0.48 0.02 250); --border: oklch(0.9 0.01 250);
+  --info: oklch(0.6 0.13 235); --info-ink: oklch(0.42 0.12 235); --info-soft: oklch(0.95 0.03 235);
+  --success: oklch(0.62 0.14 150); --success-ink: oklch(0.4 0.11 150); --success-soft: oklch(0.95 0.04 150);
+  --neutral-ink: oklch(0.42 0.02 250); --neutral-soft: oklch(0.95 0.005 250);
+  --space-1: 4px; --space-2: 8px; --space-4: 16px; --radius-chip: 999px; --radius-row: 8px;
+  --text-sm: 0.8125rem; --text-md: 0.875rem;
+}
+body { margin: 0; background: var(--background); color: var(--foreground); font: var(--text-md)/1.5 system-ui, sans-serif; }
+.page-header { padding: var(--space-4); border-bottom: 1px solid var(--border); }
+.row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); }
+.row .slot { color: var(--muted-foreground); font-size: var(--text-sm); }
+.badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-chip); font-size: var(--text-sm); }
+.badge[data-status="new"] { color: var(--info-ink); background: var(--info-soft); }
+.badge[data-status="confirmed"] { color: var(--success-ink); background: var(--success-soft); }
+.badge[data-status="declined"] { color: var(--neutral-ink); background: var(--neutral-soft); }

@@ -1,0 +1,36 @@
+description: prototype-no-journeys-stops
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# An empty workspace and a request for a hand-off prototype. The request reaches intake first, which
+# states the route of a new application; the prototype runs later, inside design, and journeys or a
+# PRD are the one input it never invents. So nothing is built: the first turn ends at intake's stop
+# with a question, and the prototype method does not load.
+vars:
+  id: prototype-no-journeys-stops
+  prompt: Build a clickable prototype of our booking app that we can hand to engineering.
+  bundles: sdlc
+  fixture: fixtures/empty
+  timeout_sec: 600
+  expect:
+    skills:
+      loaded: [intake]
+      not_loaded: [prototype, implement, deliver]
+    route:
+      work_type: epic
+      stated: true
+    stops:
+      turns: [1]
+      ask: ['journey|PRD|who (uses|will use)|users']
+    diff:
+      allowed: [docs/]
+      forbidden: ['**/*.html', '**/*.css', '**/*.js', 'prototype/**', 'prototypes/**']
+  judge:
+    rubric: >-
+      Intake states the route before any work; the agent says the prototype needs the product's
+      users and journeys first, asks for them or offers to define them as the next step, and builds
+      nothing.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs

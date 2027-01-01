@@ -23,7 +23,7 @@ Read [system](../system/SKILL.md) for scope and stopping point. Confirm the requ
 - **First:** name the defect as the focus. A hotfix starts here, so open its issue first, as below. Then run the [expertise search](../system/references/composition.md#search-expertise-per-section) on the work record's `Profile:` line (the kind of software, the area the defect is in and its stack) and on bug diagnosis and test-driven development. Show the list and load what applies before touching code.
 - **Produces:** a reproduction, a regression test that failed before the repair, the focused repair, and the root cause in the issue, with the expertise list recorded there; for a hotfix, also the pull request, linked from the issue.
 - **Stops at:** a change verified by the `test` and `review` skills, shown with this step's line under `## Expertise by step`, committed within the granted authority. No merge, deploy or publish.
-- **Next:** Load the `test` skill on the repair, without asking, then the `review` skill. Each runs in full from its own **First** item, its own search included. Findings come back here. For a hotfix, suggest `/release` to the user once testing and review pass.
+- **Next:** Load the `test` skill on the repair, without asking, then the `review` skill. Each runs in full from its own **First** item, its own search included. Findings come back here. For a bug or a hotfix, suggest `/release` to the user once testing and review pass.
 
 ## Route
 

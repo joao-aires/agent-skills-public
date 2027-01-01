@@ -17,7 +17,7 @@ The work type's route sets which activities run and how deep; do not invoke ever
 ### Trackers and documents
 
 - A tracker is optional. Use the agreed conversation, a local spec or a plan as scope.
-- Use the ECR as the coordination artifact for a change; issues and PRs are audience views, not second authorities.
+- Use the [work record](work-record.md) the route names, such as the ECR for a feature or the issue for a bug, as the coordination artifact for a change; other issues and PRs are audience views, not second authorities.
 - Use the artifact system for type, contract, home and evidence. Resolve repository homes with the artifact home map.
 - Do not create a ticket, PRD, RFC or ADR merely to fill a field.
 - Keep durable project knowledge with its owner and update affected documents when their meaning changes.

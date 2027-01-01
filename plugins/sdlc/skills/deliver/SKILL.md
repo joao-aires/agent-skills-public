@@ -16,6 +16,13 @@ metadata:
 
 Deliver coordinates ready tickets, usually one milestone, until each is merged or blocked, then runs one integrated review and stops to ask before release. It is the coordinator, not a builder: each ticket runs its own route in its own context, and deliver writes no product code, tests or standing documents.
 
+## At a glance
+
+- **First:** name the milestone or ticket set as the focus, take the tickets that are ready, and show the first batch with its tiers, models and checks before any code.
+- **Produces:** merged tickets, each with its `test` result, light-check line and check, and status in the tracker and the project plan.
+- **Stops at:** the first-batch question, a decision that blocks every ready ticket, and the integrated review with the release question.
+- **Next:** suggest `/release` to the user. A gap in the tickets goes back to the `plan` skill, and an open design decision to the `design` skill.
+
 Read [system](../system/SKILL.md) for scope and authority. [Delegation](../system/references/delegation.md) owns when work leaves this context and what the envelope carries. [Dispatch](../system/references/dispatch.md) owns the dispatch prompt, per-task review, the return record, retries, capability tiers, the conflict rule and what changes when the host is limited. Deliver links them and does not repeat them. [Implement](../implement/SKILL.md) remains the executor for a single ticket.
 
 When deliver takes over, say so: name the milestone or ticket set as the focus, the tracker and project plan you will update, and that the epic's issue, its work record, holds the current focus.
@@ -59,13 +66,7 @@ Without a tracker, each ticket's issue file in `docs/issues/` is its tracker ent
 
 ## Choose the tier before dispatch
 
-Before dispatch, assign each ticket a capability tier according to what the work involves. Choose by the likely total cost of finishing the ticket, including retries and review rounds, not by price per token. A cheap model that needs three attempts can cost more than a stronger one that gets it right the first time.
-
-- `deep`: judgement, gate-deciding or high-risk work.
-- `standard`: exact, well-specified work.
-- `light`: lookups, searches and mechanical edits.
-
-Use only these three names. A tier is not a model. When the host lets you set the model per delegate, propose a model per tier: lighter for `light` work, stronger for judgement-heavy `deep` builders and for every reviewer. When it cannot, say so: every tier then runs on the host's default subagent model. Show the model for each tier in the first-batch question, named as the host reports it; the user's answer accepts or changes the mapping. The default subagent model can differ from this session's model, so check the host's setting or name the model in the dispatch; never claim a default you have not checked, and say so when the host does not report it. Once the first workers return, confirm the model they ran on and correct what you told the user if it differs. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns how to check. Reviewers run at least at `standard`, on the stronger model where the host lets you choose. [Dispatch](../system/references/dispatch.md#choose-the-capability-tier) owns the tiers for every delegate.
+Before dispatch, assign each ticket a capability tier and map each tier to a model, as [dispatch](../system/references/dispatch.md#choose-the-capability-tier) defines: it owns the three tiers, how to choose by the total cost of finishing, how to propose the mapping when the host can or cannot set a model per delegate, and how to check a claim about the model. Name the model for each tier in the first-batch question; the user's answer accepts or changes the mapping. Every reviewer runs at least at `standard`, on the stronger model where the host lets you choose.
 
 **Calibrate.** For the first few tickets, record tokens and rework rounds in the result comment. Move similar later tickets up or down a tier when the record shows the estimate was wrong. Calibration corrects the heuristic for the tickets still to run. It is not a way to pick a ticket's tier after it has run.
 

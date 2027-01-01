@@ -30,7 +30,7 @@ Find every source that can set a value before choosing a precedence rule. A key 
 | Runtime overrides | Operational tuning, staged exposure, emergency controls | Bounded, observable, owned and expiring where temporary |
 | Secrets | Passwords, tokens, keys, certificates, connection strings | External custody; never in the layers above |
 
-Resolve precedence explicitly and once. Prefer a small ordered set such as defaults, committed file, target configuration, then a narrow runtime override, with a documented rule for conflicting sources. Do not rely on whichever library or shell exports last. Record the winning source by name in diagnostics, never the value.
+Resolve precedence explicitly and once. Prefer a small ordered set such as defaults, committed file, target configuration, then a narrow runtime override, with a documented rule for conflicting sources. Do not rely on whichever library or shell exports last. Record the winning source by name in diagnostics, never the value. Read [configuration model decisions](references/configuration-model.md) to compare options when precedence, schema strictness, parity, reload, tenant layering or failure behavior is still open.
 
 Environment variables are a transport and a deployment convention, not a data model. Parse them into a typed settings object at one boundary. Variables inherited from a shell, a container image or a CI runner are not evidence that the deployed target received the intended value.
 

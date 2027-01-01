@@ -80,9 +80,11 @@ function writeTrace(id, stdout, stderr, metadata, excerpts) {
 
 // The environment of the agent process: the git sanitizer applied last, so
 // nothing a client adds can reintroduce a GIT_* variable, and a HOME inside the
-// run so personal skills, settings and git configuration do not leak in.
+// run so personal skills, settings and git configuration do not leak in. CONDITOR_*
+// overrides in the caller's shell do not reach the agent; a client may set its own.
 export function agentEnv(base, { workspace, home = null, extra = {} }) {
-  const env = agentGitEnv({ ...base, PWD: workspace, ...extra });
+  const inherited = Object.fromEntries(Object.entries(base).filter(([key]) => !key.startsWith('CONDITOR_')));
+  const env = agentGitEnv({ ...inherited, PWD: workspace, ...extra });
   if (home) env.HOME = home;
   return env;
 }
@@ -126,6 +128,12 @@ export async function runSession(client, prompt, context) {
       error: problem,
       metadata: { caseId: id, provider: client.name, variant, repeat, exitCode: null, skills: sources, changedFiles: [], toolCalls: [] },
     };
+  }
+  // Conditor runs in a project switched on with /letsgo, unless the case tests one that is
+  // not (`vars.switched_on: false`) or the fixture brings its own `.conditor.md`.
+  const marker = path.join(workspace, '.conditor.md');
+  if (variant === 'conditor' && vars.switched_on !== false && !fs.existsSync(marker)) {
+    fs.writeFileSync(marker, '# Conditor\n\nprocess: on\n');
   }
   // A case that checks commits or branches sets `vars.git: true`.
   const gitBase = vars.git ? initRepository(workspace) : null;

@@ -80,7 +80,7 @@ Evidence has two jobs: show that the force exists, and show that the chosen stru
 
 ## Selection record
 
-Record these in the design proposal or ECR owned by the architecture decision; this reference does not create a separate artifact.
+Record these in the project's design or change record, owned by the architecture decision; this reference does not create a separate artifact.
 
 - the binding forces, with measured values where available;
 - the candidates that differ materially, and why each rejected one fails a force;

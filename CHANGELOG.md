@@ -7,6 +7,20 @@ Notable changes to the repository and its bundles. This file records unreleased 
 ### Added
 
 - A *What the evals show* section near the top of the README with a generated `process-outcomes` figure: the same four requests (feature, bug, chore, spike) on Claude Code with Haiku and OpenCode with `hy4-flash`, three runs each, without and with `sdlc`. With `sdlc`, checking in before code went from 0% to 100%, a durable record from 8% to 100%, tests with the change from 8% to 83% and an independent review from 0% to 61%. The counts live in `evals/records/process-outcomes.json`, the grader in `evals/scripts/process-outcomes.py`, and the [evaluation suite](evals/README.md#process-outcomes-with-and-without-sdlc) records the method and limits.
+- **A session audit script**, `skills/system/scripts/audit-session.py` in `sdlc` 3.6.0. It compares a finished Claude Code or OpenCode session with its work record and reports, for each route step, whether the skill loaded before the edits that belong to it, whether the expertise line matches the skills loaded, and where the agent stopped and whether the user answered. You run it yourself: no activity, hook or session text mentions it, and it calls no model, so it adds no tokens to a session. It prints a short summary, with `--verbose` and `--json` for more, and shows only skill names, step names, paths and counts, never message text. [Usage](docs/usage.md#other-ways-to-work) says how to run it.
+- **The `sdlc` process is opt-in for each project**, in `sdlc` 3.4.0. A throwaway script or a quick page stays quick, and the full process starts only when the user asks for it.
+  - **`/letsgo`**, a new workflow that only the user starts. It asks the scope (the repository by default, or a parent folder that holds several repositories) and where work records go, writes a `.conditor.md` file there, and hands the work in progress to `intake`. Existing code and notes become inputs. `/letsgo off`, or a `.conditor.md` that says `process: off`, switches a folder off, including a subfolder under a switched-on parent.
+  - **The session bootstrap follows the nearest `.conditor.md`**, from the working folder up. In a switched-on folder it sends the session text and turn reminder as before. Elsewhere it sends a short dormant text: no `intake` and no route on the agent's own initiative, expertise skills as usual, a named activity still runs, and one suggestion to type `/letsgo` once the work looks meant to last. The agent never writes the file itself. OpenCode and Pi check on each request and the Claude Code turn hook sends the session text once after a mid-session `/letsgo`; Cursor picks it up in the next session. `CONDITOR_BOOTSTRAP=on` acts as switched on, for automated runs.
+  - `intake` puts `setup` first on a route that needs foundations the project lacks, which is common right after `/letsgo`. [Artifact homes](plugins/sdlc/skills/artifacts/references/homes.md) read the file's `work records:` line as a configured home.
+  - Evals: workspaces get a switched-on `.conditor.md` unless a case sets `vars.switched_on: false`; the new nightly case `entry-not-switched-on` checks that a one-off script is written without `intake` or a work record.
+- A specified prototype in `prototype`, `sdlc` 3.3.0: a clickable, multi-screen prototype built from the journeys and the design documents, for review and hand-off. It runs inside `design` after `intake` has stated the route, as the method that builds a frontend's [prototype evidence](plugins/sdlc/skills/artifacts/references/types/prototype.md). It is not a route step.
+  - **Inputs before markup.** Journeys or a PRD are required, and a gap goes back to `define` or `analyze`. Screen specifications and data shapes are `design`'s documents (the design specification and the API specification or data model), so missing ones go back to the design step rather than being drafted inside the prototype. A data canon and starting principles are drafted for review, and a missing visual direction gets three proposals.
+  - **Order of work.** One owner builds the design system first, pages follow in parallel with owned files, each page is critiqued from screenshots over several rounds, and fresh reviewers rank findings. Every later change goes to the design system first, and feedback becomes numbered principles.
+  - **Drift check.** [`scripts/drift_check.py`](plugins/sdlc/skills/prototype/scripts/drift_check.py) reports pages that bypass the design system: colours written in pages (hex, colour functions including `color-mix()`, named colours), page rules and style attributes that change how a design-system class looks, stylesheets linked from outside the design system's folder and inline records. A `drift-ok` comment inside a rule or on the line above it records an exception, and the docstring lists what the check cannot see.
+  - **One contract.** The prototype type reference stays the only definition. Its standard is a first slice (the design system and the key journeys of the accepted scope), its default home `prototypes/<milestone>/` has a row in [artifact homes](plugins/sdlc/skills/artifacts/references/homes.md), and its feedback section records the principle each point became. The method writes that record as its completion evidence.
+  - The two probe references become one short [probes](plugins/sdlc/skills/prototype/references/probes.md) reference, and the description covers both shapes. Expertise comes from the design step's search, and the method declares it in `## Composition` without naming skills.
+  - `interface-design` in `frontend-development` 0.8.3 points to installed prototyping expertise for a prototype's change flow instead of restating it.
+  - Evals: nightly cases `prototype-change-design-system-first`, a conversation on the new `specified-prototype` fixture that starts at `intake`, and `prototype-no-journeys-stops`, which stops at intake's epic route with nothing built. `sources_except` keeps the principles file and design-system conventions out of the sources check in these and the two design trial cases.
 - An *At a glance* block at the top of every activity, in `sdlc` 3.2.0, `strategy` 0.5.3 and `visualization` 0.1.7: **First** (usually the expertise search with the activity's own subjects), **Produces**, **Stops at** and **Next**. [Transitions](plugins/sdlc/skills/system/references/transitions.md#at-a-glance-each-activitys-entry-and-exit) owns the shape; `python scripts/validate_plugins.py` checks that every activity opens with it and that **Next** names every activity that follows it on a work-type route. `fix`, `review`, `plan` and `release` gain an expertise search; `plan` names `deliver` as the way to build tickets; a spike's `design` ends the route. In a lifecycle trial, agents often did a step's work without loading its skill, skipped its expertise and built after `plan` or a spike; the block puts each step's start and end where the agent reads first.
 - Route discipline in `sdlc` 3.2.0, from lifecycle trials on Claude Code (Haiku) and OpenCode:
   - **The work record is the work item.** The ECR for a feature or improvement, the incident record for an incident, and an issue for an epic, bug, chore, spike, hotfix or ticket (`work_record` in `work-types.json`). The route's first step opens it in its home, a repository folder such as `docs/issues/` when there is no tracker: `intake`, or `fix` for a hotfix and `run-incident-response` for an incident. The PRD, project plan and research report are linked from it by the activities that write them. The project-level `docs/engagement-state.md` is gone; an epic's focus lives in its issue.
@@ -64,6 +78,19 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Eval cases for a greenfield drift from product talk to milestone readiness, standard documents instead of topic documents, an API listed only by endpoint, milestone tickets, hostile ticket text at intake and self-certified review.
 
 ### Changed
+
+- **Shorter documentation with one owner per topic.** [Usage](docs/usage.md) keeps the new application, feature, bug and incident in full and lists the large feature, spike, security advisory and product insight in one table with their diagrams. [Concepts](docs/concepts.md) gains "Why does the process hold?", which lists each mechanism, what to inspect and what the trials measured, and turns the opt-in, work record and stops into short sections. The standards and signals tables move to the [reference](docs/reference.md), so `scripts/work_types.py` writes the signals table there. The README, installation and `sdlc` README link to the opt-in and expertise rules instead of restating them, the first step is `/letsgo` everywhere, [CONTRIBUTING](CONTRIBUTING.md) points to the maintainer guide for the full check list, and [docs](docs/README.md) opens with a reading order. The [evaluation suite](evals/README.md#recorded-evidence-and-limits) records the opt-in trial.
+- **Descriptions use the words people type**, so clients and the skill search find them: E2E, Playwright and Cypress; Terraform, OpenTofu and Pulumi; SQL, slow query and EXPLAIN; LLM, RAG, evals and OTel; React Native and Expo; Tailwind and shadcn; Dockerfiles; READMEs and tutorials; Node.js and tsconfig. The CI/CD, repository tooling, infrastructure and SaaS descriptions say which part each one covers.
+- **`ai-evaluation` owns cases, datasets and graders** in `ai-development` 0.16.0. `ai-testing` keeps the levels an AI feature is checked at and what each level proves, and links to it. The evaluation references move with the ownership.
+- **The three `visualization` skills are started only by the user**, in 0.2.0: `disable-model-invocation: true` now enforces the `invocation: user` label they already had. Type the skill's name to start one.
+- `business-strategy` in `strategy` 0.5.4 moves the six questions and the deep output shape into references read when needed, and drops from 533 to 308 lines.
+- Skills outside `sdlc` no longer name its `intake` activity or assume its ECR; they refer to the delivery process and the project's design or change record. Eight stack plugin READMEs follow the README template. Local skills drop the unused `version` metadata, and two operations skills state that users can invoke them.
+- **Consistency pass over the `sdlc` activities and references**, in `sdlc` 3.5.0.
+  - **One shape for the activities.** The `run-*` activities and `setup` open with the same *At a glance* items as the route activities: name the focus, search expertise, show the list. Their **Next** items name skills to load. Every activity that lacked one has a `## Stopping point` heading. `deliver` and `retro` gain an *At a glance* block.
+  - **Next steps match the route.** `setup` continues with the route's next step when `intake` put it on a route. `fix` suggests `/release` for a bug as well as a hotfix.
+  - **`intake`** splits its two longest steps into lists, says that it runs in folders switched on with `/letsgo` or when asked, and links the [risk-tier port](plugins/sdlc/skills/system/references/ports/README.md#risk-assessment) for examples and required evidence.
+  - **One owner per rule.** Overlapping references are merged; [migration](#sdlc-350) lists the files. `deliver` and the breakdown reference link [dispatch](plugins/sdlc/skills/system/references/dispatch.md) for tiers, isolation and merging. The table of what an activity defines moves to the [maintainer guide](docs/maintainer-reference.md#what-an-activity-defines).
+  - **Contradictions fixed.** The `work records:` line of `.conditor.md` sets the home of issue records only, unless it names others. `intake` makes every light check. Shared coordination uses the work record the route names, not always an ECR. Sequence-view links open the sequence guide.
 
 - The `system` references in `sdlc` 3.2.0 are reorganized so each concept lives in one file: the new [work record](plugins/sdlc/skills/system/references/work-record.md) and [proportion](plugins/sdlc/skills/system/references/proportion.md) references absorb six others, `plan` owns the [breakdown](plugins/sdlc/skills/plan/references/breakdown.md), the session bootstrap text sits with the hooks, and each port schema carries its examples. No rule changes; the [migration notes](#system-references-reorganized) map old files to new ones.
 - Light checks no longer load their activity: the step before them makes the check at its own stop. For a bug, `intake` names the violated requirement and checks the design impact, and `fix` reproduces it; for an improvement, `intake` states the quality goal; inside `deliver`, a ticket's `intake` confirms that its cited requirement IDs and design sections still hold. Routes still show the light steps as hollow stops. A spike's `analyze` is now a full step, since it gathers the evidence.
@@ -124,6 +151,21 @@ Notable changes to the repository and its bundles. This file records unreleased 
 - Bundle versions are bumped for every bundle whose packaged content changed: a major version for `sdlc` and a minor version for `frontend-development`, because skills were renamed or removed; a minor version for `strategy`; patch versions for `ai-development`, `ai-python-development`, `backend-development`, `backend-python-development`, `development-tooling`, `documentation`, `operations-platforms`, `saas-development` and `visualization`, whose references and READMEs follow the new names.
 - Eval harness: nightly builds every bundle its cases declare and skips cleanly without its secret; the trigger matrix installs one fixed inventory with distractor domains and scores loaded skills; weak cases now fail do-nothing and prompt-echo runs; the empty release gate is removed and the documented case counts are checked by lint.
 
+### Fixed
+
+- Stops, incident records and new-product foundations, in `sdlc` 3.6.1, from lifecycle trials on Claude Code (Haiku) and OpenCode:
+  - **A cancelled question no longer counts as a yes.** The session bootstrap says that a step that asks waits for the user, and asks in the reply when the client's question tool is missing or cancelled. The rule was only in a reference that some runs never opened.
+  - **`run-incident-response` opens the incident record first**, from what the report says, before it looks for the cause. A handoff or a question to the user also ends with the record up to date.
+  - **On a new product's route, `setup` writes only documents**: the README and `CONTRIBUTING.md` with planned commands, and the artifact home map. `design` chooses the stack, and the application skeleton is the first enabling ticket that `plan` cuts.
+  - Evals: new nightly cases `epic-setup-documents-only` and `incident-opens-record`.
+- Session bootstrap and skill search, in `sdlc` 3.4.1:
+  - Only a line that says exactly `process: off` switches a folder off; `process: office hours` no longer does.
+  - Claude Code records which sessions have had the session text (an empty file per session id under `$TMPDIR`) instead of searching the transcript, so a session that merely read the bootstrap file still gets the text after `/letsgo`.
+  - The OpenCode plugin gives the text it adds its own part id, and keeps a message sent as a plain string.
+  - The skill search matches whole words and their plurals, and the start of a word from four letters: `ui` no longer finds "build". It also reads files with Windows line ends and quoted names.
+- Evals: the OpenCode provider loads the session bootstrap plugin as an installation does, so its entry cases measure the installed behaviour; `CONDITOR_*` variables in the caller's shell no longer reach the agent; the new nightly case `letsgo-switches-on` covers the opt-in, and a `setup` prompt in the trigger matrix is now a near-miss for it.
+- Repository checks: a build fails on files no source accounts for and on a stale Cursor manifest; the session bootstrap may name only current skills; work-type validation fails, rather than passing, when the work-order schema lists no types; upstream errors name their source.
+
 ### Migration
 
 Renamed and removed skills ship without aliases. To upgrade an installation:
@@ -135,6 +177,48 @@ Renamed and removed skills ship without aliases. To upgrade an installation:
 5. Confirm the selected skills are discoverable in the application workspace. Discovery establishes availability; correct agent behavior needs separate verification.
 
 Building does not install or remove client plugins, configure tools or connect accounts. Preserve unrelated installations and settings. For current selection flags and client setup, use [Installation](docs/installation.md).
+
+#### visualization 0.2.0
+
+Start `architecture-diagramming`, `presentation-building` and `system-flow-explorer` by name, such as `/visualization:presentation-building` in Claude Code. A request like "make me a deck" no longer loads them where the client honors `disable-model-invocation`.
+
+#### ai-development 0.16.0
+
+`ai-testing/references/evaluation-program.md` moved to `ai-evaluation/references/`, and `ai-testing/references/evaluation-references.md` is split into `ai-testing/references/evidence-levels.md` and `ai-evaluation/references/cases-and-comparisons.md`.
+
+#### sdlc 3.5.0
+
+##### References merged
+
+Update saved links to these files. The skills and their commands are unchanged.
+
+| Removed | Now in |
+| --- | --- |
+| `run-postmortem/references/facilitation-guide.md` | `run-postmortem/references/facilitation.md` |
+| `run-postmortem/references/followup-guide.md` | `run-postmortem/references/followup.md` |
+| `software-architecture/references/cost-planning.md` | `software-architecture/references/cost.md` |
+| `software-security/references/patterns-and-selection.md` | `software-security/references/identity-and-access.md` |
+| `software-security/references/sources.md` | [Identity and access sources](docs/maintainers/sources.md#identity-and-access-sources) |
+| `artifacts/references/storage/filesystem.md` | `artifacts/references/storage/coordination.md` |
+
+#### sdlc 3.4.0
+
+##### Switch projects on with `/letsgo`
+
+The session bootstrap no longer sends software work to `intake` in every folder. In each project that should follow the process, type `/letsgo` once, or add a `.conditor.md` containing `process: on` at the repository root (or a parent folder for several repositories), and commit it. Automated runs that relied on the bootstrap can set `CONDITOR_BOOTSTRAP=on` instead.
+
+#### sdlc 3.3.0
+
+##### Prototype references merged
+
+`sdlc` 3.3.0 renames no skill. The `prototype` references were reorganized; update private links and saved prompts that name the old paths:
+
+| Old path | New home |
+| --- | --- |
+| `prototype/references/logic-probe.md` | [`prototype/references/probes.md`](plugins/sdlc/skills/prototype/references/probes.md#logic-probe-does-the-rule-hold-up), "Logic probe" |
+| `prototype/references/ui-probe.md` | [`prototype/references/probes.md`](plugins/sdlc/skills/prototype/references/probes.md#layout-probe-which-structure-works-for-this-page), "Layout probe" |
+
+A prototype that a project keeps under its own folder stays there; new ones default to `prototypes/<milestone>/`. A specified prototype's screen specifications and data shapes live in the design specification and the API specification or data model, not in the prototype folder.
 
 #### sdlc 3.2.0
 
@@ -484,7 +568,7 @@ The documentation is now the README plus three pages: concepts, usage and refere
 | `docs/visualizations/` (skill graph and relationship board) | Removed; the [reference](docs/reference.md) and the [concepts](docs/concepts.md#how-do-skills-find-each-other) diagrams show how skills connect |
 | `docs/migration.md` | These migration notes |
 | `docs/decisions/0001-conditor-restructure.md` | Removed; the rationale is in [concepts](docs/concepts.md), the history in Git |
-| `docs/artifact-workflow.md` | [Usage: where things live](docs/usage.md#where-things-live), the [reference](docs/reference.md#documents-and-homes) and the `artifacts` skill |
+| `docs/artifact-workflow.md` | [Documents and homes](docs/reference.md#documents-and-homes) and the `artifacts` skill |
 | `docs/factory.md` | [Concepts](docs/concepts.md#how-does-conditor-fit-a-software-factory) and the [reference](docs/reference.md#software-factory) |
 | `docs/evidence.md` | [Evaluation suite](evals/README.md) |
 | `docs/creative-interface.md` | `creative-interface.md` in the `frontend-development` plugin |

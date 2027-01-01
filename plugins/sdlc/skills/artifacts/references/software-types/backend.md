@@ -22,7 +22,7 @@ The validation evidence for a milestone is a [contract probe](../types/contract-
 Use the guide for the view that answers the question:
 
 - [C4 view](../types/c4-view.md) for boundaries and responsibilities;
-- [sequence view](../types/c4-view.md) for ordering, retry and failure;
+- [sequence view](../types/sequence-view.md) for ordering, retry and failure;
 - [state machine](../types/state-machine.md) for long-running or multi-step work;
 - [compatibility matrix](../types/compatibility-matrix.md) for consumers, versions and platforms.
 

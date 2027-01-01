@@ -47,5 +47,9 @@ test('the agent environment drops every GIT_* variable but the two that isolate 
   assert.equal(agent.HOME, '/run/home');
   assert.equal(agent.PWD, '/work');
   assert.equal(agent.XDG_CACHE_HOME, '/cache');
+  const set = { ...base, CONDITOR_BOOTSTRAP: 'off', CONDITOR_SKILL_PATHS: '/mine' };
+  assert.deepEqual(Object.keys(agentEnv(set, { workspace: '/work' })).filter((key) => key.startsWith('CONDITOR_')), [],
+    'the caller\'s Conditor overrides stay out of the run');
+  assert.equal(agentEnv(set, { workspace: '/work', extra: { CONDITOR_BOOTSTRAP: 'on' } }).CONDITOR_BOOTSTRAP, 'on');
   assert.equal(agentEnv(base, { workspace: '/work' }).HOME, '/home/user', 'EVAL_REAL_HOME keeps the real home');
 });

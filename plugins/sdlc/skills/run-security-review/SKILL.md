@@ -28,10 +28,10 @@ Read [system](../system/SKILL.md) for scope and stopping point. External signals
 
 ## At a glance
 
-- **First:** Run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects:  the stack's language and framework, authentication and identity, data privacy, and the hosting platform. Load what applies.
+- **First:** name the code and data flows in scope as the focus and where the work items go, then run the [expertise search](../system/references/composition.md#search-expertise-per-section) with these subjects: the stack's language and framework, authentication and identity, data privacy, and the hosting platform. Show the list and load what applies.
 - **Produces:** prioritized work items: weakness, evidence, threat, verification, suggested work type and risk tier.
 - **Stops at:** the work items, or the finding that no weakness worth acting on was found. It fixes no code, rotates no credentials and certifies nothing.
-- **Next:** The `intake` skill for each item; the `run-incident-response` skill when a weakness is being exploited; the `run-security-maintenance` skill for dependency and credential findings.
+- **Next:** Load the `intake` skill for each item; the `run-incident-response` skill when a weakness is being exploited; the `run-security-maintenance` skill for dependency and credential findings.
 
 ## Trace the threat
 

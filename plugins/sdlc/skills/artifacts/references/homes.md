@@ -22,6 +22,7 @@ Use this reference to resolve the home before creating, moving or linking an art
 | Software design description | Application repository `docs/architecture/` | Dedicated architecture repository for a multi-repo system |
 | Data model | Application repository `docs/architecture/data-model.md` | Database workspace or package-local docs when the model belongs to one database or package; link it from the software design description |
 | ADR / PDR | Application repository `docs/decisions/` | Engineering workspace while the decision is still proposed |
+| Prototype | Application repository `prototypes/<milestone>/`, linked from the design specification | The design workspace, when the team reviews designs there |
 | API specification | Contract file beside the code (`openapi/`, `asyncapi/`, schema) plus prose in `docs/api/` | Dedicated reference site generated from the contract |
 | Security and privacy design | Application repository `docs/security/` | A chapter of the software design description for a small system; restricted detail in a restricted home with a pointer |
 | Runbook | Operations repository `ops/<application>/runbooks/` | Application repository `docs/operations/` |
@@ -39,7 +40,7 @@ A [work record](../../system/references/work-record.md) always gets a home, beca
 
 ## Resolve the home
 
-1. **Read project instructions and the existing documentation index.** Look for `AGENTS.md`, `CLAUDE.md`, the docs index, an artifact home map and explicit artifact links.
+1. **Read project instructions and the existing documentation index.** Look for `AGENTS.md`, `CLAUDE.md`, the docs index, an artifact home map, the `work records:` line of a `.conditor.md` file and explicit artifact links. That line sets the home of issue records, and of any other record it names; the [home map](#repository-artifact-home-map) holds every other home.
 2. **Identify the artifact type and primary plane** using the [catalog](catalog.md) and [model](model.md).
 3. **Use the established authoritative home** if one exists for that artifact and concern.
 4. **If none exists**, choose the type's default home from the table above, within authorized scope. Ask before creating a new durable root, provider project or repository.

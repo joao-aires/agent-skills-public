@@ -65,7 +65,9 @@ Also record the interfaces each ticket consumes and produces: the APIs, schemas,
 
 When several slices depend on the same API, schema, event, interface or data model, make that contract its own enabling ticket and put it first. Its acceptance is the contract merged and checkable, such as the schema migrated, the interface compiled or the API specification validated, with stubs or fakes where consumers need them. The slices that consume it fan out once it merges. A contract each slice invents for itself becomes a merge conflict or an integration defect.
 
-Do this only for contracts that are actually shared and settled enough to write down. An open design decision goes to `design`, not into an enabling ticket.
+For a new product, the application skeleton is the first enabling ticket: the manifest, build, test and start commands on the stack the accepted design chose.
+
+Write an enabling ticket only for contracts that are actually shared and settled enough to write down. An open design decision goes to `design`, not into an enabling ticket.
 
 Put evidence enablers first as well: a starter fixture, an answer key for expected results, a smoke eval or test harness that later tickets use to show they work. Without them each ticket invents its own evidence, and the checks disagree.
 
@@ -123,8 +125,7 @@ Say which applies. The number of available workers is not a reason to split work
 When the user explicitly authorizes parallel agents or branches, the same increments can proceed concurrently. This is a mode of implementation, not another activity or artifact: the accepted breakdown and notes already describe the slices, so no tracker or tickets are required. Keep the stopping point and review expectations the same. Without that authorization, work the increments sequentially, and prefer sequential work when coordination would cost more than it saves.
 
 - **Model the slices as a dependency graph.** Start from the plan's dependencies, touched paths and hotspot owners when a [parallel breakdown](#break-a-milestone-into-parallel-tickets) exists. Give each slice its delivered behavior, real prerequisites and completion evidence. An edge is a prerequisite that must be resolved first, not a shared folder. Keep a ready frontier of slices whose prerequisites are merged.
-- **Isolate every slice.** Use the integration branch, base and merge rule the user or project already defines. Give each slice its own branch and worktree from the integration branch; do not share a working tree or let two slices edit the same branch concurrently.
-- **Merge completed slices.** Merge a slice only after its focused checks and review pass. Resolve conflicts on the integration branch and check the merged result there. Merge authority and branch policy remain with the user and the project; a worker does not gain them.
+- **Isolate and merge as dispatch says.** [Isolation and duplicate work](../../system/references/dispatch.md#isolation-and-duplicate-work) owns branches, worktrees, shared state and merge order. Use the integration branch, base and merge rule the user or project already defines, merge a slice only after its focused checks and review pass, and check the merged result on the integration branch.
 - **Regenerate generated files on the integration branch.** Lockfiles, generated clients and types, snapshots and catalogs are outputs. After each merge, regenerate them from the merged sources and commit the result instead of merging two generated versions by hand.
 - **Fold standing-document edits in one change at a time.** When parallel ECRs change the SRS, design description or API specification, the standing document is a hotspot. Apply each ECR's standing-document edits as that change merges, in merge order, on top of the previous one, rather than editing the standing document in every slice branch.
 - **Recompute the frontier after each merge.** Start slices that just became ready, and give each worker its slice, context pointers and expected evidence instead of relaying the conversation.

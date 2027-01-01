@@ -5,7 +5,7 @@ Diagrams are **source-controlled knowledge and proposed designs**, not decoratio
 ## Who owns what
 
 - **software-architecture** traces current entry points, runtime relations, data journeys and evidence, and establishes or maintains canonical C4 context/container and relevant component views, sequences, state/dataflow and deployment boundaries. These are evidence-backed descriptions of **what currently exists**, not intended design.
-- **requirements-engineering / interface-design** define user intent, journey/wireflows, actors, branches and observable outcomes; they do not turn a proposed queue or database into a requirement.
+- **requirements-engineering**, with installed interface design expertise when it is available, defines user intent, journey/wireflows, actors, branches and observable outcomes; it does not turn a proposed queue or database into a requirement.
 - **software-architecture / design** own proposed responsibilities/architecture, tradeoffs, affected C4 context/container/component views and critical user-to-system sequence diagrams. Diagrams must label *proposed* and the baseline revision.
 - **plan** uses accepted target views to order slices, migrations and verification; it references them instead of copying them.
 - **implement/test/review** compare actual change with proposal at a specific revision, adjust design decisions and canonical documentation as warranted, and expose unresolved variance.

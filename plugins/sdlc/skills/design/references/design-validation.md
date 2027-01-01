@@ -25,7 +25,7 @@ Do not turn every design into a study. A reversible local change may proceed on 
 | Expert critique | Early structure, interaction or architecture | Reviewer, criteria and findings |
 | Heuristic or accessibility review | UI states, keyboard, focus, contrast, labels | Checklist, screenshots or rendered inspection |
 | Rendered slice | Layout, density, typography, responsive behavior | Rendered target, viewport, observed result |
-| Interactive prototype | Flow, state model, comprehension | Prototype link, tasks, observations |
+| Interactive prototype ([prototype](../../prototype/SKILL.md): a specified prototype or a probe) | Flow, state model, comprehension | Prototype link, tasks, observations |
 | Usability observation | Task success and confusion | Participant or proxy, tasks, observed result |
 | Contract/integration probe | API, schema, event or compatibility | Target, command or scenario, observed result |
 | Bench or device observation | Embedded or platform limits | Target, conditions, measurement |

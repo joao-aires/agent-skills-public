@@ -116,7 +116,19 @@ Diagnose flaky checks before changing waits or retries. A necessary quarantine r
 
 Apply [artifact assurance](../artifacts/references/assurance.md) to compare checked behavior with accepted requirements, protected existing behavior and the proposed design. Missing or failed acceptance evidence remains explicit nonconvergence, not a green result.
 
-Record observations at the checked revision and target: the tests added or changed for the new behavior, the command or scenario, environment, result, evidence path, failed, skipped and unavailable checks, findings with their repair rounds, coverage gaps and design differences. Write them to the change record when authorized, or return a structured record. A test plan or verification record ends with its [`## Sources`](../artifacts/references/quality-bar.md#7-sources), and the step fills its line under `## Expertise by step`; without them the result is not complete. Map each acceptance row to the requirement IDs it establishes; a requirement with no row is a coverage gap, not a pass. Distinguish planned, implemented, verified and deployed states, and the initial implementation, later repairs, independent review and the revision actually exercised. An interrupted run is not proof it would never have completed. Return results, artifacts, boundaries and the next action.
+Record observations at the checked revision and target:
+
+- the tests added or changed for the new behavior;
+- the command or scenario, environment, result and evidence path;
+- failed, skipped and unavailable checks;
+- findings with their repair rounds, coverage gaps and design differences.
+
+Write them to the change record when authorized, or return a structured record. A test plan or verification record ends with its [`## Sources`](../artifacts/references/quality-bar.md#7-sources), and the step fills its line under `## Expertise by step`; without them the result is not complete. Then:
+
+- Map each acceptance row to the requirement IDs it establishes; a requirement with no row is a coverage gap, not a pass.
+- Distinguish planned, implemented, verified and deployed states, and the initial implementation, later repairs, independent review and the revision actually exercised.
+- An interrupted run is not proof it would never have completed.
+- Return results, artifacts, boundaries and the next action.
 
 Apply [artifacts](../artifacts/SKILL.md) to the ECR sections this activity uses or produces, and [coordination storage](../artifacts/references/storage/coordination.md) to locate the authorized filesystem or provider. Read [project conventions](../project-conventions/SKILL.md) for the project's checks and run commands.
 

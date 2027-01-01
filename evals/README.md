@@ -4,7 +4,7 @@
 
 A small, runnable [promptfoo](https://www.promptfoo.dev/) suite for the installed bundles. It replaces
 the prose catalogue: one YAML file per case, deterministic assertions carry the verdict, and an
-optional judge is advisory. The suite has 51 cases: 12 in the pull-request gate and 39 nightly. The
+optional judge is advisory. The suite has 57 cases: 12 in the pull-request gate and 45 nightly. The
 case files and [flows.yaml](flows.yaml) are the inventory, and `npm run lint` prints the counts and fails
 when this sentence disagrees with them. The cap is about 60; do not
 add a case per skill or per guide.
@@ -227,7 +227,7 @@ types or the work type; the documents, sections, homes and routes come from the 
 
 | Group | Source | Measures |
 | --- | --- | --- |
-| `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run created under `docs/` (and an edited one, with `sources_on_edits: true`) ends with `## Sources`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
+| `documents` | `artifact-registry.json`: `written_by`, `applies_to`, `type_sections`, the `standing` and `evidence` sets; each contract's "Default home" row | Each standing or evidence document the named activities write for the component types was written in the run, in its home, with the sections its type requires; every Markdown document the run created under `docs/` (and an edited one, with `sources_on_edits: true`), except the paths `sources_except` lists, ends with `## Sources`, with a row per section and a source or a reason in every row; a skill cited there was loaded in the transcript |
 | `ecr` | The registry's `standing` set and the ECR home | A run that edits a standing document that existed before has an ECR that names each edited document and cites requirement IDs, every one of which the SRS defines (`resolve: false` turns that off); `required: false` asserts that no ECR was written (a chore) |
 | `stops` | The turns and the simulated user | Each stopping point names a file it wrote in that turn (or matches `evidence`), gives at least two options with a recommendation (`options: true`), asks a specific question after the recommendation, not "shall I continue?", and is graded on the full answer; a document's status becomes `accepted` only in a turn the user's acceptance started; after the rule named by `revised_after`, the agent revised the evidence (`revise_writes`, `revise_matches`) and showed it again with a question; `turns` or `except_replies` leave out turns that are not stopping points |
 | `route` | `work-types.json`: the work type's route, per-milestone steps, ticket route and records; the registry's `written_by` | The transcript shows the route: the activities the work type loads (a light step after the route's first step loads nothing, as in `route_successors`) appear in order among the first skill loads, up to the furthest one reached or to `until`, and no activity off the route loads (`loads: false` turns this off). A route the agent writes in a JSON file stays on the work type's route (a bug never passes through `plan`) only in an unattended case, one with no `conversation`; `creates_ecr` matches whether the records create an ECR (a chore has none); `tier: true` checks the default risk tier; a route with no building activity (a spike) changes no code and leaves the decision record its records create, with a `Status:` its contract allows; `stated: true` finds the route an answer states as a chain of activities and checks that every step up to the furthest one reached (by a load, or by code for the building step) loaded its activity, in order, and that no code was written before a building activity loaded; `owners: true` checks that each standing document a turn changed was changed after the activity that writes it loaded; `record` (`true`, or `{ work_type }`) checks that a changed Markdown file carries a `Route: <type> — …` line, that the file is in the home of the work record its type names (the issue for an epic, bug, chore, spike and hotfix, the ECR for a feature or improvement, the incident record for an incident), that its route line lists every step of the work type's route in order, ends with `→ intake` when the route returns work to intake (an epic's own line stops at its plan), and marks no step the route runs fully `(checked)`, that a `Profile:` line follows the `Route:` line, and that an `## Expertise by step` section has a filled line for each route step that wrote code or a document (a step's writes are the Write, Edit or patch calls in its window, from the load of its activity to the next route activity, not counting the record itself); each such step also ran a shell command (`Bash` on Claude Code, `shell` or `bash` on OpenCode) that invokes `search-skills.sh`. `expertise: false` turns the Profile, log and search checks off. A skill load counts however it happens: the Skill tool, a shell `cat`, `head`, `tail`, `less`, `more`, `bat` or `sed` of a `skills/<name>/SKILL.md`, or the Read tool on one |
@@ -292,8 +292,11 @@ CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
 
 ### OpenCode
 
-- `XDG_CONFIG_HOME` is isolated and contains exactly one file: `opencode/opencode.json`, which lists the
-  bundle skill sources and denies webfetch/websearch. The session suffix is unique so a rerun cannot
+- `XDG_CONFIG_HOME` is isolated. It contains `opencode/opencode.json`, which lists the bundle skill
+  sources and denies webfetch/websearch, and `opencode/plugins/`, which links the
+  [session bootstrap](../docs/installation.md#session-bootstrap) plugin of a bundle that ships one, as an
+  installation does. Runs recorded before `sdlc` 3.4.1 did not load it, so compare OpenCode results only
+  across runs that did. The session suffix is unique so a rerun cannot
   resume an old session and remember an old workspace path.
 - With the isolated `HOME` (see [Isolation](#isolation-and-budget)) `XDG_DATA_HOME` is set explicitly to the
   real data home, or to `OPENCODE_DATA_HOME`, so credentials still resolve. `XDG_DATA_HOME` is **not** created or copied. Provider credentials live there, and a completely fresh
@@ -330,6 +333,8 @@ CLAUDE_MODEL=opus npm --prefix evals run eval:nightly -- --provider claude-code
   variable is dropped and only `GIT_CONFIG_NOSYSTEM=1` and `GIT_CONFIG_GLOBAL=/dev/null` are set, so neither an
   inherited `GIT_DIR` nor the user's git configuration reaches the agent's git. A case with `vars.git: true` gets
   a local identity in the copied repository so the agent can commit; the self-test asserts the key set.
+- The copied workspace gets a `.conditor.md` that switches the `sdlc` process on, as `/letsgo` would, unless the
+  fixture has one or the case sets `vars.switched_on: false` to test a project that is not switched on.
 - `HOME` is an empty folder inside the run, so personal skills, settings and shell configuration do not leak in.
   `EVAL_REAL_HOME=1` keeps the real one.
 - `nightly` and `full` runs cap each turn at `EVAL_MAX_BUDGET_USD` (default 5, Claude Code only) and each case at
@@ -465,6 +470,18 @@ Session bootstrap trial, 2026-12-17: three first-turn requests (a tiny app, a pl
 | OpenCode 2.4.4, `opencode/subq-savant-1.4-free` | 0 of 9 | 9 of 9 | 8 of 9 |
 
 A first wording of the bootstrap entered 9 of 9 on Claude Code but moved on correctly in only 4; naming the next skill in the bootstrap closed that gap. The runs used an ad hoc script, not this suite; [`entry-small-request`](cases/entry-small-request.yaml) keeps the reproduction. Sample sizes are small and the free model was rate limited at times.
+
+Opt-in trial, December 2026: three runs per case with `sdlc` 3.4.0, on Claude Code with Haiku and on OpenCode with `opencode-go/hy4-flash`, also from an ad hoc script. [`entry-not-switched-on`](cases/entry-not-switched-on.yaml) keeps the first case.
+
+| Case | Claude Code | OpenCode |
+| --- | --- | --- |
+| One-off script, project not switched on: written without the process or a work record | 3 of 3 | 3 of 3 |
+| Lasting app, not switched on: built as asked, `/letsgo` suggested once, `.conditor.md` not written by the agent | 3 of 3 | 3 of 3 |
+| Then `/letsgo`: file written, `intake` run, work record opened | 3 of 3 | 3 of 3 |
+| `/letsgo` asked its two questions before writing the file | 3 of 3 | 1 of 3 |
+| Switched-on project, small change: `intake` before any edit | 3 of 3 | 3 of 3 |
+
+When OpenCode skipped the questions, it wrote the defaults and said which it had chosen.
 
 ### Process outcomes with and without sdlc
 

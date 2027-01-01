@@ -82,7 +82,7 @@ Telemetry is data with a lifecycle:
 - decide access scope and deletion behavior for each store;
 - connect volume to cost: cardinality, traces, logs, retention and cross-region copies are cost drivers, not free byproducts.
 
-Read [cost planning](cost-planning.md) for the cost driver and attribution; read [contextual attributes](contextual-attributes.md) when residency or contractual retention applies. Apply the accepted data-classification and privacy requirements rather than inventing a retention period.
+Read [cost planning](cost.md) for the cost driver and attribution; read [contextual attributes](contextual-attributes.md) when residency or contractual retention applies. Apply the accepted data-classification and privacy requirements rather than inventing a retention period.
 
 ## Verify that signals are meaningful
 
