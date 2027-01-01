@@ -10,11 +10,11 @@ import yaml
 
 try:
     from upstream_sources import load_sources
-    from skill_metadata import validate_local_skill_classification
+    from skill_metadata import DISPLAY_PREFIX, display_name, validate_local_skill_classification
     from skill_relationships import validate_relationships
 except ModuleNotFoundError:
     from scripts.upstream_sources import load_sources
-    from scripts.skill_metadata import validate_local_skill_classification
+    from scripts.skill_metadata import DISPLAY_PREFIX, display_name, validate_local_skill_classification
     from scripts.skill_relationships import validate_relationships
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +39,8 @@ def validate() -> list[str]:
             if name in names:
                 raise ValueError(f"Duplicate plugin name {name}")
             names.add(name)
+            if not (display_name(metadata) or '').startswith(DISPLAY_PREFIX):
+                raise ValueError(f"display_name must start with '{DISPLAY_PREFIX}'")
             if not (package / "LICENSE").is_file():
                 raise ValueError("Missing package LICENSE for local material")
             for path in package.rglob("*"):

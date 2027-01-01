@@ -12,6 +12,12 @@ except ModuleNotFoundError:
                                       phase_error)
 
 SKILL_EXTENSION = 'com.joao-aires.agent-skills'
+DISPLAY_PREFIX = 'Conditor '
+
+
+def display_name(manifest):
+    """Return the label clients show for a plugin, or None. Installs and commands use `name`."""
+    return manifest.get('extensions', {}).get(SKILL_EXTENSION, {}).get('display_name')
 
 
 def plugin_manifest(skill):

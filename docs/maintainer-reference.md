@@ -49,7 +49,7 @@ For a selected build, repeat the checker's `--plugin` arguments. The built-outpu
 | Route tables in the work-types reference, record tables in the artifact catalog and the signals table in `docs/reference.md` | `scripts/work_types.py --write` | `plugins/sdlc/skills/system/references/work-types.json` |
 | Artifact catalog tables, the documents-by-phase table and the software-type section table | `scripts/artifact_registry.py --write` | `artifact-registry.json` (`written_by`, `applies_to`, `type_sections`), each type reference's field table and the writing skill's `metadata.phase`. The check fails when a reference's `Written by` row does not name a registry writer or a type section is not a contract heading |
 | Port field tables | `scripts/ports.py` | The JSON Schemas in `system/references/ports/` |
-| `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, description and version |
+| `.claude-plugin/marketplace.json` | `scripts/build_plugin_marketplaces.py --repository .` | Each manifest's name, display name, description and version |
 
 The diagram build fails when a diagram names a missing or retired skill, draws one with the wrong kind, or sets text below 13px at GitHub's 880px width. After a change, run it with `--preview <dir>`, render the light and dark copies at 880px and look at them.
 
@@ -71,6 +71,8 @@ Metadata classifies skills for discovery, maintenance and generated inventories.
 | `scope` | `generic`, `stack-specific` | Required. `stack-specific` also needs a non-empty `stack` |
 | `invocation` | `user`, `agent`, `both` | Required. Who the skill mainly serves |
 | `role` | `task`, `support` | Declared only by a `kind: system` skill |
+
+The manifest's `display_name`, under `extensions`, is the label Claude Code shows in `/plugin`. It starts with `Conditor `, which `validate_plugins.py` checks. `name` stays the identifier in install commands, skill prefixes and settings, so changing it breaks existing installs.
 
 Derived labels: `origin` is `local` or `upstream`; `pack` comes from the owning `plugin.json` (`sdlc`, `product` for `strategy`, `craft` for `documentation` and `visualization`, `technical` for the rest); `role` is `task` for an activity and `support` otherwise. A local skill may repeat a derived label only with the same value. Acquired skills get their labels from `agent-depot.json`; their files are not edited. `scripts/skill_schema.py` holds the allowed values.
 

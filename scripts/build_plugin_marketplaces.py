@@ -12,10 +12,21 @@ import json
 import sys
 from pathlib import Path
 
-DESCRIPTION = 'Portable SDLC, strategy and operations skill bundles built from agent-skills-public.'
+try:
+    from skill_metadata import display_name
+except ModuleNotFoundError:
+    from scripts.skill_metadata import display_name
+
+COLLECTION = 'Conditor'
+DESCRIPTION = 'Conditor: portable SDLC, strategy and operations skill bundles built from agent-skills-public.'
 REPOSITORY_URL = 'https://github.com/joao-aires/agent-skills-public.git'
 DISTRIBUTION_REF = 'claude-marketplace'
 CATALOG = Path('.claude-plugin') / 'marketplace.json'
+
+
+def labels(manifest):
+    """Return the entry's `displayName`, which Claude Code shows in place of `name`."""
+    return {'displayName': display_name(manifest)} if display_name(manifest) else {}
 
 
 def write_marketplaces(destination, name, owner):
@@ -32,6 +43,7 @@ def write_marketplaces(destination, name, owner):
             raise ValueError(f'Plugin name does not match its directory: {manifest_path}')
         plugins.append({
             'name': manifest['name'],
+            **labels(manifest),
             'source': './' + manifest_path.parent.name,
             'description': manifest.get('description', ''),
             'version': manifest['version'],
@@ -46,7 +58,7 @@ def write_marketplaces(destination, name, owner):
     }
     codex = {
         'name': name,
-        'interface': {'displayName': 'Agent Skills Public'},
+        'interface': {'displayName': COLLECTION},
         'plugins': [{
             'name': plugin['name'],
             'source': {'source': 'local', 'path': plugin['source']},
@@ -69,6 +81,7 @@ def repository_catalog(root, name, owner, url=REPOSITORY_URL, ref=DISTRIBUTION_R
             raise ValueError(f'Plugin name does not match its directory: {manifest_path}')
         plugins.append({
             'name': manifest['name'],
+            **labels(manifest),
             # Built bundles, not plugins/<name>: sources hold unadapted upstream snapshots.
             'source': {'source': 'git-subdir', 'url': url, 'path': manifest['name'], 'ref': ref},
             'description': manifest.get('description', ''),

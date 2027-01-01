@@ -13,7 +13,7 @@ claude plugin marketplace add joao-aires/agent-skills-public
 claude plugin install sdlc@agent-skills-public
 ```
 
-Add more plugins by name, such as `strategy@agent-skills-public`. In a new session, ask `/sdlc:system` for help or name an activity, such as `/sdlc:design`.
+Add more plugins by name, such as `strategy@agent-skills-public`. `/plugin` lists them as *Conditor SDLC*, *Conditor Strategy* and so on, so searching for "Conditor" finds the whole collection; commands use the plain names. In a new session, ask `/sdlc:system` for help or name an activity, such as `/sdlc:design`.
 
 To update, run `claude plugin marketplace update agent-skills-public`, then `claude plugin update sdlc@agent-skills-public`, then `/reload-plugins` or start a new session. Third-party marketplaces do not auto-update unless you turn it on in `/plugin`. To remove, run `claude plugin uninstall sdlc@agent-skills-public` (add `--scope project` or `--scope local` if you installed at that scope). See [Claude Code's plugin guide](https://code.claude.com/docs/en/discover-plugins).
 
@@ -25,7 +25,7 @@ For a local build, pass each complete plugin directory: `claude --plugin-dir "$A
 codex plugin marketplace add joao-aires/agent-skills-public --ref claude-marketplace
 ```
 
-Open the Plugins Directory (or `/plugins` in Codex CLI), install `sdlc` from Agent Skills Public, and start a new session. Refresh with `codex plugin marketplace upgrade agent-skills-public`; remove with `codex plugin marketplace remove agent-skills-public`. For a local build, copy the built plugin into the repository and add a `local` entry to `.agents/plugins/marketplace.json`, as the [OpenAI plugin guide](https://developers.openai.com/plugins/build/plugins) describes.
+Open the Plugins Directory (or `/plugins` in Codex CLI), install `sdlc` from Conditor, and start a new session. Refresh with `codex plugin marketplace upgrade agent-skills-public`; remove with `codex plugin marketplace remove agent-skills-public`. For a local build, copy the built plugin into the repository and add a `local` entry to `.agents/plugins/marketplace.json`, as the [OpenAI plugin guide](https://developers.openai.com/plugins/build/plugins) describes.
 
 ## VS Code with GitHub Copilot
 
