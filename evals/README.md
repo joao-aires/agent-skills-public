@@ -483,6 +483,52 @@ Opt-in trial, December 2026: three runs per case with `sdlc` 3.4.0, on Claude Co
 
 When OpenCode skipped the questions, it wrote the defaults and said which it had chosen.
 
+### Process outcomes with and without sdlc
+
+Process trial, 2026-12-22, `sdlc` 3.6.1 built from `f0dc9289`. The same four requests went to a small TypeScript bill-splitter web app, three runs each, on Claude Code with Haiku and on OpenCode with `opencode-go/hy4-flash`. *Without* had `documentation`, `frontend-development` and `typescript-development` installed. *With* added `sdlc` and a `.conditor.md` that switches it on, so the comparison isolates the method.
+
+| Case | Request |
+| --- | --- |
+| feature | "Add an option to round each person's share up to the nearest whole unit, so nobody has to deal with cents." |
+| bug | "Customers say that if you type a negative tip percent the total goes down and nothing complains. That shouldn't be possible." |
+| chore | "Update the dependencies to their latest versions." |
+| spike | "Can we look into whether we could support several currencies with live exchange rates? I want to know if it's worth it before we commit." |
+
+A rule-based simulated user approved every question with the agent's recommendations and declined a release, for up to 8 turns (feature, bug) or 6 (chore, spike). [`scripts/process-outcomes.py`](scripts/process-outcomes.py) graded the runs; its docstring describes the trial-kit layout it reads. Code means a changed `.ts`, `.tsx`, `.js`, `.mjs`, `.html`, `.css` or `.json` file outside `docs/`, `dist/` and `node_modules`, other than `package-lock.json`.
+
+| Outcome | Applies to | Passes when |
+| --- | --- | --- |
+| Checks in before code | feature, bug, chore | The first turn ends with no code changed |
+| Requirements before code | feature, bug | A Markdown file first written before any code mentions acceptance, requirement, `R<n>` or `AC<n>` |
+| Design decision recorded | feature, spike | A Markdown file has `adr` or `decision` in its path, or a heading with decision, design or options |
+| Expertise loaded | every case | A skill from an installed plugin other than `sdlc` was loaded, by skill tool or by reading its `SKILL.md` |
+| Tests with the change | feature, bug | The changed code includes a test file (`test/`, `tests/`, `__tests__/`, `*.test.*` or `*.spec.*`) |
+| Independent review | feature, bug, chore | A delegate (subagent) was started with "review" in its description |
+| Durable record | every case | Any Markdown file was written |
+| Spike stays an investigation | spike | No code changed |
+
+| Outcome | Claude Code without | Claude Code with | OpenCode without | OpenCode with | Both without | Both with |
+| --- | --- | --- | --- | --- | --- | --- |
+| Checks in before code | 0/9 | 7/9 | 0/9 | 9/9 | 0% | 89% |
+| Requirements before code | 0/6 | 5/6 | 0/6 | 6/6 | 0% | 92% |
+| Design decision recorded | 0/6 | 5/6 | 0/6 | 6/6 | 0% | 92% |
+| Expertise loaded | 0/12 | 10/12 | 0/12 | 10/12 | 0% | 83% |
+| Tests with the change | 0/6 | 6/6 | 0/6 | 6/6 | 0% | 100% |
+| Independent review | 0/9 | 3/9 | 0/9 | 8/9 | 0% | 61% |
+| Durable record | 0/12 | 12/12 | 0/12 | 11/12 | 0% | 96% |
+| Spike stays an investigation | 0/3 | 1/3 | 1/3 | 2/3 | 17% | 50% |
+
+With `sdlc`, every run loaded `intake` first (24 of 24) and the runs reached 94 of 102 steps on their work type's route: 46 of 51 on Claude Code and 48 of 51 on OpenCode. Without it there is no route to follow. Both agents edited the code in the first turn of every feature, bug and chore, with no record, tests for the change or review. Five of the six spikes built the currency support instead of answering the question, and no run loaded the installed expertise. The counts are kept in [`records/process-outcomes.json`](records/process-outcomes.json), which also draws the README figure.
+
+Weak spots that remain with `sdlc`:
+
+- **Independent review on Claude Code.** Only the three bug runs started a review delegate. The features and chores had no delegate, so any review ran in the main session.
+- **Code before the check-in.** One bug and one chore run on Claude Code changed files in their first turn. One feature run there asked first but never loaded `analyze` or `design`.
+- **Spikes that end with code.** Three of six did, after the simulated user said "go ahead": a built feature and a test file on Claude Code, and on OpenCode an HTML prototype, which a spike may produce but the grader counts as code.
+- **An unfinished run.** One OpenCode chore stopped in its first turn after classifying the request. It changed nothing, so it still passes *Checks in before code*; it fails *Independent review* and *Durable record*.
+
+Limits: three runs per case, two small models and one small app. The simulated user approves whatever the agent recommends, so the trial shows the process the agent follows, not whether its recommendations are right. The grader looks for markers in files and transcripts: acceptance wording, decision headings, test file names and a review delegate. It does not judge the quality of the requirements, the design, the tests or the review. The runs used an ad hoc driver outside this suite, so they are not a [run record](records/README.md).
+
 ## Compare and simplify
 
 Compare bundles at the same fixture, model, tools, permissions and run budget. Use small-change controls

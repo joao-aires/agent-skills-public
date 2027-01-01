@@ -5,6 +5,8 @@ model, with and without Conditor, and how each repeat ended. Records are kept on
 on them. No record has been committed for the current harness yet; `legacy/` holds earlier, non-comparable
 records (see [legacy/README.md](legacy/README.md)).
 
+`process-outcomes.json` is not a harness record. It holds the counts from an ad hoc with-and-without trial, graded by [`process-outcomes.py`](../scripts/process-outcomes.py) and drawn in the README figure. [Process outcomes](../README.md#process-outcomes-with-and-without-sdlc) describes it.
+
 ## Location
 
 ```text
