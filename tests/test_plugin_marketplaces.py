@@ -38,6 +38,21 @@ class PluginMarketplaceTests(unittest.TestCase):
                 self.assertEqual(entry['policy'], {'installation': 'AVAILABLE', 'authentication': 'ON_INSTALL'})
                 self.assertEqual(entry['category'], 'Productivity')
 
+    def test_entries_show_the_display_name_and_keep_the_plugin_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = json.dumps({'name': 'sdlc', 'version': '1.0.0', 'description': 'd', 'extensions': {
+                'com.joao-aires.agent-skills': {'pack': 'sdlc', 'display_name': 'Conditor SDLC'}}})
+            for folder in (root / 'plugins/sdlc', root / 'built/sdlc'):
+                folder.mkdir(parents=True)
+                (folder / 'plugin.json').write_text(manifest)
+            marketplace.write_marketplaces(root / 'built', 'agent-skills-public', 'Owner')
+            built = json.loads((root / 'built/.claude-plugin/marketplace.json').read_text())
+            repository = marketplace.repository_catalog(root, 'agent-skills-public', 'Owner')
+            for data in (built, repository):
+                self.assertEqual(data['plugins'][0]['name'], 'sdlc')
+                self.assertEqual(data['plugins'][0]['displayName'], 'Conditor SDLC')
+
     def test_refuses_to_overwrite_an_existing_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             built = Path(tmp)

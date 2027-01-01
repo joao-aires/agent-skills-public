@@ -12,11 +12,11 @@ import yaml
 
 try:
     from upstream_sources import load_sources
-    from skill_metadata import validate_skill_metadata
+    from skill_metadata import display_name, validate_skill_metadata
     from skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES
 except ModuleNotFoundError:
     from scripts.upstream_sources import load_sources
-    from scripts.skill_metadata import validate_skill_metadata
+    from scripts.skill_metadata import display_name, validate_skill_metadata
     from scripts.skill_schema import DOMAINS, INVOCATIONS, KINDS, ORIGINS, PACKS, PHASES, ROLES, SCOPES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,9 +31,13 @@ def claude_manifest(manifest):
 
     claude.ai accepts a plugin only with its manifest there; Claude Code falls back to
     the marketplace entry without it. Collection-specific fields such as `extensions`
-    are left out because Claude does not define them.
+    are left out because Claude does not define them, except the display name, which
+    Claude reads as `displayName`.
     """
-    return {key: manifest[key] for key in CLAUDE_MANIFEST_FIELDS if key in manifest}
+    result = {key: manifest[key] for key in CLAUDE_MANIFEST_FIELDS if key in manifest}
+    if display_name(manifest):
+        result['displayName'] = display_name(manifest)
+    return result
 
 
 def cursor_manifest(manifest, package):

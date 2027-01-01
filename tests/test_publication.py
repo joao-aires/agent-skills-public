@@ -86,7 +86,8 @@ class PublicationTests(unittest.TestCase):
                 (root / f'schemas/{name}.schema.json').write_text('{}')
             package = root / 'plugins/example'
             package.mkdir(parents=True)
-            (package / 'plugin.json').write_text(json.dumps({'name': 'example'}))
+            (package / 'plugin.json').write_text(json.dumps({'name': 'example', 'extensions': {
+                'com.joao-aires.agent-skills': {'display_name': 'Conditor Example'}}}))
             (package / 'LICENSE').write_text('Synthetic fixture license')
             # A marker outside the distributable must never be accepted for publication.
             outside = root / 'private-marker.txt'
