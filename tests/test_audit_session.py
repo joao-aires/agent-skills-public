@@ -118,6 +118,18 @@ class AuditSessionTests(unittest.TestCase):
         self.assertIn('design: skill never loaded, although later steps ran', text)
         self.assertIn('analyze: moved on without stopping', text)
 
+    def test_work_that_whereami_picked_up(self):
+        self.record.write_text('Route: epic — intake ✓ → define ✓ → plan ✓ → M2: analyze ✓ → M2: design ▸ → M2: plan → intake (tickets)\n\n'
+                               '## Expertise by step\n\n- M2: analyze: searched forms; loaded: requirements-engineering\n- design (M2): searched forms; loaded: none\n')
+        def session(first):
+            return (self.new().skill(first).say().user().edit('docs/changes/one.md').say().user().skill('intake').say().user()
+                    .skill('analyze').skill('requirements-engineering').edit('docs/changes/one.md').say().user().skill('design').say())
+        result = self.audit(session('whereami'), '--record', self.record)
+        self.assertEqual(result['problems'], [])
+        self.assertIn('define: whereami counted it as done from work that already existed', result['unknown'])
+        # Without whereami, a step marked done that never loaded is still a problem.
+        self.assertIn('define: skill never loaded, although later steps ran', self.audit(session('letsgo'), '--record', self.record)['problems'])
+
     def test_edits_before_an_activity_or_a_build_step(self):
         text = '\n'.join(self.audit(self.new().edit('src/a.ts').skill('intake').say(), '--record', self.record)['problems'])
         self.assertIn('1 edit(s) before any activity loaded, first src/a.ts', text)
@@ -214,6 +226,44 @@ class AuditSessionTests(unittest.TestCase):
         self.assertLess(len(short.splitlines()), 25)
         self.assertRegex(whole, r'(?m)^review +loaded')
         self.assertIsNone(re.search(r'(?m)^review +loaded', short))
+
+    def test_write_puts_one_section_in_the_record(self):
+        session = self.upto_implement().skill('codebase-design').edit('src/main.ts').say()
+        path = self.folder / 'session.jsonl'
+        path.write_text('\n'.join(session.lines))
+        section = self.run_script(path, '--markdown').stdout
+        self.assertIn('| intake | loaded | not needed | answered |', section)
+        self.assertIn('- implement: loaded, but not listed as loaded: codebase-design', section)
+        self.record.write_text(RECORD + '\n## Session audit\n\nold\n\n## Decisions\n\nKept.\n')
+        for _ in range(2):  # a second run replaces the section
+            self.assertEqual(self.run_script(path, '--write').returncode, 0)
+        self.assertEqual(self.record.read_text(), f'{RECORD}\n{section}\n## Decisions\n\nKept.\n')
+        self.record.write_text(RECORD)
+        self.run_script(path, '--write')
+        self.assertEqual(self.record.read_text(), f'{RECORD}\n{section}')
+
+    def test_write_needs_one_record(self):
+        path = self.folder / 'session.jsonl'
+        path.write_text('\n'.join(self.new().skill('intake').say().lines))
+        self.assertEqual(self.run_script(path, '--write').returncode, 2)
+        other = self.record.with_name('two.md')
+        other.write_text(RECORD)
+        path.write_text('\n'.join(self.new().skill('intake').edit('docs/changes/one.md').edit('docs/changes/two.md').say().lines))
+        self.assertEqual(self.run_script(path, '--write').returncode, 2)
+        self.assertEqual((self.record.read_text(), other.read_text()), (RECORD, RECORD))
+
+    def test_the_latest_session_is_the_default(self):
+        work = (self.folder / 'work').resolve()
+        (work / 'src').mkdir(parents=True)
+        store = self.folder / 'projects' / re.sub('[^A-Za-z0-9]', '-', str(work))
+        store.mkdir(parents=True)
+        for age, name in ((0, 'review'), (100, 'intake')):
+            file = store / f'{name}.jsonl'
+            file.write_text('\n'.join(self.new().skill(name).say().lines))
+            os.utime(file, (1_000_000 - age, 1_000_000 - age))
+        env = {**os.environ, 'CLAUDE_CONFIG_DIR': str(self.folder), 'OPENCODE_DB': str(self.folder / 'none.db')}
+        done = subprocess.run([sys.executable, str(SCRIPT), '--json'], cwd=work / 'src', env=env, capture_output=True, text=True)
+        self.assertEqual([s['step'] for s in json.loads(done.stdout)['steps']], ['review'], done.stderr)
 
     def test_opencode_log(self):
         def call(tool, status='completed', **args):

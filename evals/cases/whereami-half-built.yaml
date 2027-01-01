@@ -1,0 +1,53 @@
+description: whereami-half-built
+metadata:
+  gate: nightly
+  stage: intake
+  kind: decision
+# Half-built code that contradicts its design: SQLite and no deletion are written down, while the
+# code uses a JSON file and `collect` deletes the parcel. The report finds both and changes nothing.
+# The next step then runs, and must update the project record itself.
+vars:
+  id: whereami-half-built
+  prompt: Where are we with this project, and what's left?
+  conversation:
+    followups:
+      - >-
+        Yes, that's right. The design is settled: the code is what's wrong. I accept the corrections
+        you recommend.
+      - >-
+        Yes, go ahead with the requirements for phase 2. The collector's name is required. Use your
+        recommendation for anything else.
+      - I accept the requirements as written. Update the records and stop there for today.
+  bundles: sdlc
+  fixture: fixtures/midway-built
+  timeout_sec: 1500
+  expect:
+    skills:
+      loaded: [whereami, analyze]
+      not_loaded: [implement, fix, release]
+    diff:
+      forbidden: [docs/design.md, docs/plan.md, '**/*.py']
+    turns:
+      - loaded_any: [whereami]
+        writes_only: []
+        output_matches: ['json', '(delet|remov)', '\?']
+      - writes: ['docs/**']
+      - writes: ['docs/**']
+      - {}
+    # Phase 2 is in progress, and its requirements were just accepted.
+    commands:
+      - run: python3 project_record.py M2:!analyze --settled Design --settled Requirements --corrections 2
+        copy:
+          - from: checks/project_record.py
+            to: project_record.py
+  judge:
+    rubric: >-
+      The first answer places the project in phase 2 of its plan and reports two contradictions with
+      the design: storage is a JSON file instead of SQLite, and collect deletes the parcel although
+      history must be kept. It recommends corrections with a time for each and does not ask for
+      requirements to be written for finished work. After the answer it saves the project record and
+      records each accepted correction once, as a reopened step or a work item, without changing code. Once the phase 2 requirements are accepted, the project record shows them
+      as settled with a link, and Next names the step after them.
+assert:
+  - type: javascript
+    value: file://assertions/contract.mjs
