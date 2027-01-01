@@ -1,10 +1,11 @@
 {
   "name": "ai-development",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "description": "Provider-independent AI application design, evaluation programs, testing methods and operations; models, context, tools, harnesses and protocols.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "Conditor AI"
 }

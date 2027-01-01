@@ -1,10 +1,11 @@
 {
   "name": "ai-python-development",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "description": "Python provider/FastMCP integration, DeepEval evaluation suites and Python OpenTelemetry observability.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "LicenseRef-Mixed"
+  "license": "LicenseRef-Mixed",
+  "displayName": "Conditor AI: Python"
 }

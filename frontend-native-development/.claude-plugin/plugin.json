@@ -1,10 +1,11 @@
 {
   "name": "frontend-native-development",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "TypeScript/Tauri and React Native/Expo clients, platform lifecycle, packaging and native verification.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "Conditor Frontend: desktop and mobile"
 }

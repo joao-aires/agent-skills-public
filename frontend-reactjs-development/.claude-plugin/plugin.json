@@ -1,10 +1,11 @@
 {
   "name": "frontend-reactjs-development",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "React, Next.js, shadcn and Tailwind implementation guidance.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "LicenseRef-Mixed"
+  "license": "LicenseRef-Mixed",
+  "displayName": "Conditor Frontend: React"
 }

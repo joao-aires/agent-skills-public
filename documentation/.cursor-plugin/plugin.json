@@ -1,6 +1,6 @@
 {
   "name": "documentation",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Cross-type technical writing craft, intuitive explanation, skill authoring, agent-instruction craft, session handoff and prose editing.",
   "skills": "./skills/"
 }

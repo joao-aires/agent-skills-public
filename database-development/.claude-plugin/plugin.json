@@ -1,10 +1,11 @@
 {
   "name": "database-development",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Database design and evidence-led performance methods independent of engine, application language or hosting platform.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "Conditor Databases"
 }

@@ -1,10 +1,11 @@
 {
   "name": "ai-adk-development",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Google ADK architecture and agent implementation.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "LicenseRef-Mixed"
+  "license": "LicenseRef-Mixed",
+  "displayName": "Conditor AI: Google ADK"
 }

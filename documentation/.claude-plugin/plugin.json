@@ -1,10 +1,11 @@
 {
   "name": "documentation",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Cross-type technical writing craft, intuitive explanation, skill authoring, agent-instruction craft, session handoff and prose editing.",
   "author": {
     "name": "João Aires"
   },
   "repository": "https://github.com/joao-aires/agent-skills-public",
-  "license": "LicenseRef-Mixed"
+  "license": "LicenseRef-Mixed",
+  "displayName": "Conditor Documentation"
 }
