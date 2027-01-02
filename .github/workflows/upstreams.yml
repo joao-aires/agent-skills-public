@@ -49,7 +49,7 @@ jobs:
           python scripts/check_collection.py --built "$RUNNER_TEMP/upstream-plugins"
       - name: Publish the review candidate
         if: steps.candidate.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8
         with:
           branch: automation/upstream-snapshots
           base: main
